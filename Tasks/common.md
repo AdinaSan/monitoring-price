@@ -16,7 +16,7 @@
 | CMN-0.10 | Общий словарь i18n RU/UZ/EN (ключи из README дизайн-системы) и форматтеры: цена `12 900 сум / söm / UZS`, дата, «38 из 100», неразрывный пробел, узбекский по новому алфавиту (Ö Ğ Ş Ç, тутуқ `ʼ`; 12.2026) | ✅ |
 | CMN-0.11 | Генерация типизированного API-клиента из OpenAPI бэкенда для админки и Mini App (`bun run api:generate`) | ✅ |
 | CMN-0.12 | Единые конфиги: `@pm/eslint-config` (base, react, node, nest), Prettier в корне (`.prettierrc.json`, Markdown не форматируется), max-lines 250 warn / 400 error, pre-commit на lefthook (ESLint, Prettier, ruff по staged-файлам) | ✅ |
-| CMN-0.13 | CI: lint, typecheck, тесты и сборка всех 4 проектов на каждый push (платформа — Q-16) | ⬜ |
+| CMN-0.13 | CI: lint, typecheck, тесты и сборка всех 4 проектов на каждый push (платформа — Q-16) | 🔄 |
 | CMN-0.14 | Тестовые данные: эталонные JSON из `docs/*.xlsb` (`backend/test/fixtures/excel/`, скрипт `tools/excel-fixtures/`); dev-сид в БД (`backend/src/database/seeds/dev/`, только вне production): 446 SKU, 2 корзины (KVI — 2 версии, First Price), 11 сетей и базаров, 3 наших магазина | ✅ |
 | CMN-0.16 | Статусы строки SKU строго по ТЗ (Не отмечено, Актуально, Внесено, Внимание, На доработке, Проверено офисом) в `@pm/i18n` и в Mini App — сейчас каркас показывает «Не проверено/Проверено» из словаря дизайн-системы; перенести строки Mini App из `web-app/src/shared/i18n/messages` и админки из `admin/src/shared/i18n/locales` в `@pm/i18n`, где они общие | ✅ |
 | CMN-0.17 | Типизированный линт (typescript-eslint `strictTypeChecked`) для admin, web-app и `shared/*` — сейчас он только у бэкенда; исправить найденное | ✅ |
@@ -33,9 +33,9 @@
 
 | ID | Задача | Статус |
 | --- | --- | --- |
-| CMN-6.01 | Dockerfile для backend, admin (статика), web-app (статика), bot; `docker-compose.prod.yml` | ⬜ |
-| CMN-6.02 | Окружения dev / stage / prod, reverse proxy с HTTPS, домены для админки, Mini App и API | ⬜ |
-| CMN-6.03 | Ежедневные бэкапы PostgreSQL с хранением 30 дней, бэкап каталога файлов, проверка восстановления | ⬜ |
+| CMN-6.01 | Dockerfile для backend, admin (статика), web-app (статика), bot; `docker-compose.prod.yml` | 🔄 |
+| CMN-6.02 | Окружения dev / stage / prod, reverse proxy с HTTPS, домены для админки, Mini App и API | 🔄 |
+| CMN-6.03 | Ежедневные бэкапы PostgreSQL с хранением 30 дней, бэкап каталога файлов, проверка восстановления | 🔄 |
 | CMN-6.04 | Мониторинг ошибок (Sentry или self-hosted аналог) во всех проектах; алерты при сбое бота и импорта | ⬜ |
 | CMN-6.05 | Нагрузочный тест: 50 операторов одновременно, корзина 300 SKU; проверка целей по скорости из ТЗ | ⬜ |
 | CMN-6.06 | Приёмочный прогон всех негативных сценариев раздела 11 ТЗ (чек-лист + автотесты) | ⬜ |
