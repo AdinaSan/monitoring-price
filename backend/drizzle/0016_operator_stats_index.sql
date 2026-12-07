@@ -1,0 +1,1 @@
+CREATE INDEX "task_rows_entered_by_idx" ON "task_rows" USING btree ("entered_by","entered_at");

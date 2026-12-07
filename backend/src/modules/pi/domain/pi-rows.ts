@@ -49,7 +49,8 @@ function rolePriority(role: StoreRole): number {
   return role === StoreRole.Primary ? 0 : 1;
 }
 
-function toPiRow(source: PiSourceRow): PiRow {
+/** Строка сбора → строка «SKU × конкурент» для формул (без выбора магазина сети). */
+export function toPiRow(source: PiSourceRow): PiRow {
   const competitor = competitorPrice(source);
   return {
     chainId: source.chainId,

@@ -29,9 +29,11 @@ const anchorPrices = aliasedTable(ourStorePrices, 'anchor_prices');
 export class PiSourceRepository {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
+  /** Строки волны; `skuId` — только один SKU (коллаж фото по SKU). */
   async forWave(
     waveId: string,
     executor: DbExecutor = this.db,
+    skuId?: string,
   ): Promise<PiSourceRow[]> {
     const rows = await executor
       .select({
@@ -103,7 +105,12 @@ export class PiSourceRepository {
           eq(anchorPrices.ourStoreId, basketRegionStores.ourStoreId),
         ),
       )
-      .where(eq(tasks.waveId, waveId));
+      .where(
+        and(
+          eq(tasks.waveId, waveId),
+          skuId === undefined ? undefined : eq(taskRows.skuId, skuId),
+        ),
+      );
     return rows.map(
       ({
         indexRule,

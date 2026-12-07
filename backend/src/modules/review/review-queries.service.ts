@@ -6,6 +6,7 @@ import type { RegionScope } from '../access/region-scope';
 import { waveNumberLabel } from '../app-rows/presenters/app-task.mapper';
 import { RowPhotosView } from '../app-rows/presenters/row-photos';
 import { PreviousPricesRepository } from '../app-rows/queries/previous-prices.repository';
+import { deviationPercent } from './domain/deviation';
 import { EMPTY_ROW_COUNTS, sendBlock } from './domain/market-rules';
 import type {
   ReviewRow,
@@ -16,10 +17,6 @@ import type {
 import { MarketReviewService } from './market-review.service';
 import { ReviewRowFilter } from './review.enums';
 import { ReviewQueriesRepository } from './review-queries.repository';
-
-const PERCENT = 100;
-/** Отклонение показываем с одним знаком после запятой. */
-const DEVIATION_FACTOR = 10;
 
 type RowRecord = Awaited<ReturnType<ReviewQueriesRepository['rows']>>[number];
 
@@ -152,20 +149,11 @@ export class ReviewQueriesService {
         warnings: [...row.warnings],
         previous_price: past?.shelfPrice ?? null,
         previous_collected_at: past?.collectedAt.toISOString() ?? null,
-        deviation_percent: deviation(row.shelfPrice, past?.shelfPrice),
+        deviation_percent: deviationPercent(row.shelfPrice, past?.shelfPrice),
         photos: photos.get(row.id) ?? [],
         entered_at: row.enteredAt?.toISOString() ?? null,
         reviewed_at: row.reviewedAt?.toISOString() ?? null,
       };
     });
   }
-}
-
-function deviation(
-  price: number | null,
-  previous: number | undefined,
-): number | null {
-  if (price === null || previous === undefined || previous <= 0) return null;
-  const percent = ((price - previous) / previous) * PERCENT;
-  return Math.round(percent * DEVIATION_FACTOR) / DEVIATION_FACTOR;
 }

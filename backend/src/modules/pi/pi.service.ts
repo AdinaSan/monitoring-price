@@ -99,7 +99,8 @@ export class PiService {
     );
   }
 
-  private async rows(
+  /** Строки «SKU × конкурент» волны для формул метрик (дашборд, предпросмотр, PI). */
+  async rows(
     waveId: string,
     official: boolean,
     scope: RegionScope,

@@ -108,6 +108,8 @@ export const taskRows = pgTable(
     index('task_rows_task_status_idx').on(t.taskId, t.status),
     index('task_rows_sku_store_idx').on(t.skuId, t.storeId, t.createdAt),
     index('task_rows_reviewed_by_idx').on(t.reviewedBy),
+    /** Статистика оператора (BE-5.13): его отметки за период. */
+    index('task_rows_entered_by_idx').on(t.enteredBy, t.enteredAt),
     check(
       'task_rows_prices_chk',
       sql`(${t.shelfPrice} is null or ${t.shelfPrice} > 0) and (${t.regularPrice} is null or ${t.regularPrice} > 0)`,

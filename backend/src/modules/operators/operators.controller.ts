@@ -27,8 +27,11 @@ import {
 import { RequirePermissions } from '../access/decorators/require-permissions.decorator';
 import { Permission } from '../access/permission.enum';
 import {
+  type OperatorListItem,
+  OperatorListPageSchema,
+} from './dto/operator-activity.dto';
+import {
   type Operator,
-  OperatorPageSchema,
   OperatorSchema,
   type OperatorWithInvitation,
   OperatorWithInvitationSchema,
@@ -59,14 +62,14 @@ export class OperatorsController {
   @ApiOperation({ summary: 'Операторы', description: OPERATORS_DOCS.list })
   @ApiOkResponse({
     description: 'Страница операторов.',
-    standardSchema: OperatorPageSchema,
+    standardSchema: OperatorListPageSchema,
     example: OPERATOR_PAGE_EXAMPLE,
   })
   @ApiStandardErrors()
   list(
     @Query({ schema: ListOperatorsQuerySchema }) query: ListOperatorsQuery,
     @CurrentAdmin() admin: AdminPrincipal,
-  ): Promise<Paginated<Operator>> {
+  ): Promise<Paginated<OperatorListItem>> {
     return this.operators.list(query, admin.regionScope);
   }
 
