@@ -69,15 +69,17 @@ export const UpdateCategoryRequestSchema = z
       description: 'Новый код SAP; `null` — убрать код.',
       example: '10101',
     }),
-    name_ru: name().optional().meta({ description: 'Название на русском.' }),
-    name_uz: name()
-      .nullable()
+    name_ru: name()
       .optional()
-      .meta({ description: 'Название на узбекском; `null` — очистить.' }),
-    name_en: name()
-      .nullable()
-      .optional()
-      .meta({ description: 'Название на английском; `null` — очистить.' }),
+      .meta({ description: 'Название на русском.', example: 'Молочное' }),
+    name_uz: name().nullable().optional().meta({
+      description: 'Название на узбекском; `null` — очистить.',
+      example: 'Sut mahsulotlari',
+    }),
+    name_en: name().nullable().optional().meta({
+      description: 'Название на английском; `null` — очистить.',
+      example: 'Dairy',
+    }),
     product_group: ProductGroupSchema.nullable()
       .optional()
       .meta({ description: 'Группа PI; `null` — очистить.' }),

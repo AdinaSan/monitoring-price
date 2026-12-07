@@ -13,6 +13,7 @@ import {
 } from '../src/common/constants/api.constants';
 import { SecurityScheme } from '../src/common/constants/auth.constants';
 import { findCommercialFieldsInAppResponses } from '../src/common/security/commercial-fields.openapi';
+import { auditOpenApi } from '../src/common/swagger/openapi-audit';
 import { createTestApp } from './utils/create-test-app';
 
 /** Минимальная форма документа, которую проверяет тест. */
@@ -26,6 +27,7 @@ const OpenApiShapeSchema = z.object({
 });
 
 const ADMIN_PATH_PREFIX = '/api/v1/admin/';
+const TEST_PROBE_PATH = '/api/v1/test-probe';
 const PUBLIC_ADMIN_OPERATIONS = [
   'POST /api/v1/admin/auth/login',
   'POST /api/v1/admin/auth/logout',
@@ -89,6 +91,18 @@ describe('API docs (e2e)', () => {
     expect(
       findCommercialFieldsInAppResponses(response.body, APP_PATH_PREFIX),
     ).toEqual([]);
+  });
+
+  it('documents every operation and schema field: descriptions, examples, errors (BE-5.15)', async () => {
+    const response = await request(app.getHttpServer()).get(API_DOCS_JSON_PATH);
+
+    const issues = auditOpenApi(
+      z.record(z.string(), z.unknown()).parse(response.body),
+    );
+    // ProbeController есть только в тестовом приложении (ошибки и пайпы), в API его нет.
+    expect(issues.filter((issue) => !issue.includes(TEST_PROBE_PATH))).toEqual(
+      [],
+    );
   });
 
   it('protects every admin operation with the session cookie, except login and logout', async () => {

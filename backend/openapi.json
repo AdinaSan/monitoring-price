@@ -27250,7 +27250,8 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Волна."
+              "description": "Волна.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
             }
           },
           {
@@ -31102,6 +31103,28 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "summary": "Фото по подписанной ссылке",
@@ -31512,7 +31535,8 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Выгрузка."
+              "description": "Выгрузка.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
             }
           }
         ],
@@ -31726,7 +31750,8 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Выгрузка."
+              "description": "Выгрузка.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
             }
           }
         ],
@@ -31985,7 +32010,8 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Выгрузка."
+              "description": "Выгрузка.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
             }
           }
         ],
@@ -32221,7 +32247,8 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Выгрузка."
+              "description": "Выгрузка.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
             }
           }
         ],
@@ -32723,6 +32750,28 @@
                       "message_ru": "Ресурс больше недоступен.",
                       "message_uz": "Resurs endi mavjud emas.",
                       "message_en": "The resource is no longer available.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
                       "details": null
                     }
                   }
@@ -46620,6 +46669,7 @@
           "details": {
             "nullable": true,
             "description": "Дополнительные данные об ошибке или `null`. Для `VALIDATION_FAILED` — `ValidationErrorDetails`; для конфликтов — сведения о конфликте; для `SERVICE_UNAVAILABLE` на health — результат проверок. Для 500 всегда `null` (стек не раскрывается).",
+            "example": null,
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ValidationErrorDetails"
@@ -46805,11 +46855,13 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                "description": "Id сотрудника."
+                "description": "Id сотрудника.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "full_name": {
                 "type": "string",
-                "description": "ФИО."
+                "description": "ФИО.",
+                "example": "Рустам Саидов"
               }
             },
             "required": [
@@ -46857,14 +46909,17 @@
         "properties": {
           "ru": {
             "type": "string",
+            "description": "Русский.",
             "example": "Таймаут блокировки маркета"
           },
           "uz": {
             "type": "string",
+            "description": "Узбекский.",
             "example": "Dökon bandligi taymauti"
           },
           "en": {
             "type": "string",
+            "description": "Английский.",
             "example": "Store lock timeout"
           }
         },
@@ -49046,7 +49101,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Регион маркета."
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -49870,19 +49926,22 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 4096,
-            "description": "Русский."
+            "description": "Русский.",
+            "example": "Новое задание: {{store}}"
           },
           "uz": {
             "type": "string",
             "minLength": 1,
             "maxLength": 4096,
-            "description": "Узбекский (латиница)."
+            "description": "Узбекский (латиница, новый алфавит).",
+            "example": "Yangi topşiriq: {{store}}"
           },
           "en": {
             "type": "string",
             "minLength": 1,
             "maxLength": 4096,
-            "description": "Английский."
+            "description": "Английский.",
+            "example": "New task: {{store}}"
           }
         },
         "required": [
@@ -49912,17 +49971,23 @@
               "ru": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "Тема (RU).",
+                "example": "Ждут проверки: {{rows}}"
               },
               "uz": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "Тема (UZ).",
+                "example": "Tekşiruv: {{rows}}"
               },
               "en": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "Тема (EN).",
+                "example": "Awaiting review: {{rows}}"
               }
             },
             "required": [
@@ -49956,17 +50021,23 @@
               "ru": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 64
+                "maxLength": 64,
+                "description": "Кнопка (RU).",
+                "example": "Открыть"
               },
               "uz": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 64
+                "maxLength": 64,
+                "description": "Кнопка (UZ).",
+                "example": "Oçiş"
               },
               "en": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 64
+                "maxLength": 64,
+                "description": "Кнопка (EN).",
+                "example": "Open"
               }
             },
             "required": [
@@ -51691,12 +51762,14 @@
           },
           "name_ru": {
             "description": "Название на русском.",
+            "example": "Молочное",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "name_uz": {
             "description": "Название на узбекском; `null` — очистить.",
+            "example": "Sut mahsulotlari",
             "nullable": true,
             "type": "string",
             "minLength": 1,
@@ -51704,6 +51777,7 @@
           },
           "name_en": {
             "description": "Название на английском; `null` — очистить.",
+            "example": "Dairy",
             "nullable": true,
             "type": "string",
             "minLength": 1,
@@ -51874,7 +51948,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id категории."
+            "description": "Id категории.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "sap_code": {
             "nullable": true,
@@ -51932,6 +52007,7 @@
             "default": null,
             "nullable": true,
             "description": "Id действующей категории; `null` — без категории. Архивная или несуществующая — 422.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01",
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
@@ -52008,6 +52084,7 @@
           "category_id": {
             "nullable": true,
             "description": "Id действующей категории; `null` — без категории. Архивная или несуществующая — 422.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01",
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
@@ -52907,18 +52984,21 @@
         "properties": {
           "name_ru": {
             "description": "Название на русском.",
+            "example": "3+1",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
           "name_uz": {
             "description": "Название на узбекском.",
+            "example": "3+1",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
           "name_en": {
             "description": "Название на английском.",
+            "example": "3+1",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
@@ -52932,6 +53012,7 @@
           },
           "paid_qty": {
             "description": "N механики N+M; `null` вместе с `free_qty: null` — убрать механику.",
+            "example": 3,
             "nullable": true,
             "type": "integer",
             "minimum": 1,
@@ -52939,6 +53020,7 @@
           },
           "free_qty": {
             "description": "M механики N+M; `null` вместе с `paid_qty: null` — убрать механику.",
+            "example": 1,
             "nullable": true,
             "type": "integer",
             "minimum": 1,
@@ -52954,6 +53036,7 @@
           },
           "is_visible": {
             "description": "Показывать операторам; `false` скрывает тип, история промо остаётся.",
+            "example": true,
             "type": "boolean"
           }
         },
@@ -53229,7 +53312,8 @@
                 "description"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "Поля строки, которые можно использовать в формуле."
           },
           "functions": {
             "type": "array",
@@ -53292,7 +53376,8 @@
                 "description"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "Функции формул: агрегаты и скалярные."
           }
         },
         "required": [
@@ -53307,15 +53392,18 @@
         "properties": {
           "ru": {
             "type": "string",
-            "description": "Русский."
+            "description": "Русский.",
+            "example": "Наша цена, сум"
           },
           "uz": {
             "type": "string",
-            "description": "Узбекский (латиница)."
+            "description": "Узбекский (латиница).",
+            "example": "Bizning narx, söm"
           },
           "en": {
             "type": "string",
-            "description": "Английский."
+            "description": "Английский.",
+            "example": "Our price, sum"
           }
         },
         "required": [
@@ -53562,7 +53650,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Волна."
+            "description": "Волна.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "official": {
             "type": "boolean",
@@ -53592,7 +53681,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PiItem"
-            }
+            },
+            "description": "Значения PI по разрезам (сеть, регион, категория, КМ)."
           }
         },
         "required": [
@@ -53840,7 +53930,8 @@
                 "rows"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "Значения метрики по разрезам."
           }
         },
         "required": [
@@ -53856,7 +53947,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ReviewStore"
-            }
+            },
+            "description": "Маркеты волны в ваших регионах."
           }
         },
         "required": [
@@ -53871,6 +53963,7 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01",
             "description": "Маркет в волне (задание)."
           },
           "version": {
@@ -53891,14 +53984,18 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Маркет конкурента.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "name": {
                 "type": "string",
+                "description": "Название маркета.",
                 "example": "Юнусабад"
               },
               "chain_name": {
                 "type": "string",
+                "description": "Сеть или базар.",
                 "example": "Makro"
               },
               "kind": {
@@ -53916,12 +54013,15 @@
               "chain_name",
               "kind"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "Маркет конкурента."
           },
           "region_id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -53944,10 +54044,13 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Сотрудник или оператор.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "full_name": {
                 "type": "string",
+                "description": "ФИО.",
                 "example": "Малика Т."
               }
             },
@@ -53981,10 +54084,13 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Сотрудник или оператор.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "full_name": {
                 "type": "string",
+                "description": "ФИО.",
                 "example": "Малика Т."
               }
             },
@@ -54118,7 +54224,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ReviewRow"
-            }
+            },
+            "description": "Строки маркета под фильтром."
           }
         },
         "required": [
@@ -54132,7 +54239,9 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Строка маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "version": {
             "type": "integer",
@@ -54151,6 +54260,7 @@
               "rework",
               "office_checked"
             ],
+            "description": "Статус строки (ТЗ §7).",
             "example": "attention"
           },
           "sku": {
@@ -54159,22 +54269,30 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "SKU из справочника.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "code": {
                 "type": "string",
+                "description": "Код SAP.",
                 "example": "101010102-00005"
               },
               "name": {
                 "type": "string",
+                "description": "Название.",
                 "example": "Молоко 2,5% 0,9 л"
               },
               "pack_qty": {
                 "nullable": true,
+                "description": "Фасовка: количество в единицах `pack_unit`.",
+                "example": 0.9,
                 "type": "number"
               },
               "pack_unit": {
                 "nullable": true,
+                "description": "Единица фасовки.",
+                "example": "l",
                 "type": "string",
                 "enum": [
                   "g",
@@ -54192,26 +54310,36 @@
               "pack_qty",
               "pack_unit"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "SKU строки."
           },
           "category": {
             "nullable": true,
+            "description": "Категория SKU; null — без категории.",
             "type": "object",
             "properties": {
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Категория.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "name_ru": {
-                "type": "string"
+                "type": "string",
+                "description": "Название (RU).",
+                "example": "Молочное"
               },
               "name_uz": {
                 "nullable": true,
+                "description": "Название (UZ).",
+                "example": "Sut mahsulotlari",
                 "type": "string"
               },
               "name_en": {
                 "nullable": true,
+                "description": "Название (EN).",
+                "example": "Dairy",
                 "type": "string"
               }
             },
@@ -54258,10 +54386,14 @@
             "maximum": 9007199254740991
           },
           "is_promo": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "На полке акция.",
+            "example": false
           },
           "promo_type_id": {
             "nullable": true,
+            "description": "Тип промо (механика); null — без акции.",
+            "example": null,
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
@@ -54284,15 +54416,20 @@
           },
           "analog_brand": {
             "nullable": true,
+            "description": "Аналог: бренд.",
+            "example": null,
             "type": "string"
           },
           "analog_description": {
             "nullable": true,
+            "description": "Аналог: описание и фасовка.",
+            "example": null,
             "type": "string"
           },
           "comment": {
             "nullable": true,
             "description": "Комментарий оператора.",
+            "example": null,
             "type": "string"
           },
           "warnings": {
@@ -54337,13 +54474,19 @@
                 "id": {
                   "type": "string",
                   "format": "uuid",
-                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Фото.",
+                  "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
                 },
                 "url": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Подписанная ссылка на оригинал (живёт PHOTO_LINK_TTL_SECONDS).",
+                  "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=…&sig=…"
                 },
                 "thumb_url": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Подписанная ссылка на превью.",
+                  "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=…&sig=…"
                 }
               },
               "required": [
@@ -54429,7 +54572,8 @@
                   "type": "string",
                   "format": "uuid",
                   "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                  "description": "Строка."
+                  "description": "Строка.",
+                  "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
                 },
                 "version": {
                   "type": "integer",
@@ -54462,7 +54606,9 @@
                 "row_id": {
                   "type": "string",
                   "format": "uuid",
-                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Строка из запроса.",
+                  "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
                 },
                 "outcome": {
                   "type": "string",
@@ -54497,7 +54643,8 @@
                 "row"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "Итог по каждой строке, в порядке запроса."
           }
         },
         "required": [
@@ -54512,13 +54659,15 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Строка."
+            "description": "Строка.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "task_id": {
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Маркет в волне."
+            "description": "Маркет в волне.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -55360,15 +55509,18 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id фото."
+            "description": "Id фото.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "url": {
             "type": "string",
-            "description": "Подписанная ссылка на фото."
+            "description": "Подписанная ссылка на фото.",
+            "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=1765090800&sig=3f9a…"
           },
           "thumb_url": {
             "type": "string",
-            "description": "Подписанная ссылка на превью."
+            "description": "Подписанная ссылка на превью.",
+            "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=1765090800&sig=7c2b…"
           }
         },
         "required": [
@@ -55924,13 +56076,15 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Ключ изменения из запроса."
+            "description": "Ключ изменения из запроса.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "row_id": {
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id строки."
+            "description": "Id строки.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -55954,7 +56108,8 @@
           },
           "marked": {
             "type": "boolean",
-            "description": "Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`)."
+            "description": "Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`).",
+            "example": false
           },
           "row": {
             "nullable": true,
@@ -55993,7 +56148,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AppPromoType"
-            }
+            },
+            "description": "Видимые в Mini App механики, по порядку."
           }
         },
         "required": [
@@ -56008,7 +56164,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id типа промо (`promo.type_id` строки)."
+            "description": "Id типа промо (`promo.type_id` строки).",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "code": {
             "type": "string",
@@ -56017,14 +56174,17 @@
           },
           "name_ru": {
             "type": "string",
+            "description": "Название (RU).",
             "example": "1+1"
           },
           "name_uz": {
             "type": "string",
+            "description": "Название (UZ).",
             "example": "1+1"
           },
           "name_en": {
             "type": "string",
+            "description": "Название (EN).",
             "example": "1+1"
           },
           "paid_qty": {
@@ -56302,16 +56462,19 @@
           },
           "analog_brand": {
             "nullable": true,
+            "example": null,
             "description": "Бренд аналога.",
             "type": "string"
           },
           "analog_description": {
             "nullable": true,
+            "example": null,
             "description": "Описание аналога.",
             "type": "string"
           },
           "analog_pack_qty": {
             "nullable": true,
+            "example": null,
             "description": "Фасовка аналога.",
             "type": "number"
           },
@@ -56329,30 +56492,36 @@
           },
           "price_per_our_pack": {
             "nullable": true,
+            "example": null,
             "description": "Цена аналога в пересчёте на нашу фасовку, сум.",
             "type": "number"
           },
           "is_bazaar_range": {
             "type": "boolean",
+            "example": false,
             "description": "Цена базара диапазоном."
           },
           "bazaar_min_price": {
             "nullable": true,
+            "example": null,
             "description": "Мин. цена базара, сум.",
             "type": "number"
           },
           "bazaar_max_price": {
             "nullable": true,
+            "example": null,
             "description": "Макс. цена базара, сум.",
             "type": "number"
           },
           "bazaar_avg_price": {
             "nullable": true,
+            "example": null,
             "description": "Средняя базара, сум.",
             "type": "number"
           },
           "promo_type_id": {
             "nullable": true,
+            "example": null,
             "description": "Механика промо.",
             "type": "string",
             "format": "uuid",
@@ -56360,21 +56529,25 @@
           },
           "promo_discount_percent": {
             "nullable": true,
+            "example": null,
             "description": "Скидка, %.",
             "type": "number"
           },
           "promo_until": {
             "nullable": true,
+            "example": null,
             "description": "«Акция до» (YYYY-MM-DD).",
             "type": "string"
           },
           "promo_note": {
             "nullable": true,
+            "example": null,
             "description": "Заметка к акции.",
             "type": "string"
           },
           "card_price": {
             "nullable": true,
+            "example": null,
             "description": "Цена по карте, сум.",
             "type": "integer",
             "minimum": -9007199254740991,
@@ -56391,11 +56564,13 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id фото."
+            "description": "Id фото.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "client_photo_id": {
             "nullable": true,
-            "description": "Id фото на телефоне.",
+            "description": "Id фото на телефоне; null — загружено без него.",
+            "example": null,
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
@@ -56411,14 +56586,17 @@
           },
           "url": {
             "type": "string",
-            "description": "Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`)."
+            "description": "Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`).",
+            "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=1765090800&sig=3f9a…"
           },
           "thumb_url": {
             "type": "string",
-            "description": "Подписанная ссылка на превью."
+            "description": "Подписанная ссылка на превью.",
+            "example": "/api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=1765090800&sig=7c2b…"
           },
           "width": {
             "nullable": true,
+            "description": "Ширина, пикселей; null — неизвестна.",
             "example": 1600,
             "type": "integer",
             "minimum": -9007199254740991,
@@ -56426,6 +56604,7 @@
           },
           "height": {
             "nullable": true,
+            "description": "Высота, пикселей; null — неизвестна.",
             "example": 1200,
             "type": "integer",
             "minimum": -9007199254740991,
@@ -56433,7 +56612,8 @@
           },
           "taken_at": {
             "nullable": true,
-            "description": "Когда снято.",
+            "description": "Когда снято (по данным камеры), ISO 8601; null — неизвестно.",
+            "example": "2026-12-07T10:15:00+05:00",
             "type": "string"
           }
         },
@@ -56509,7 +56689,9 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Выгрузка.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -56526,7 +56708,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Волна."
+            "description": "Волна.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "region_ids": {
             "nullable": true,
@@ -56540,20 +56723,26 @@
           },
           "is_draft": {
             "type": "boolean",
-            "description": "Черновик: в выгрузке и неутверждённые маркеты."
+            "description": "Черновик: в выгрузке и неутверждённые маркеты.",
+            "example": false
           },
           "include_details": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Есть лист «Детали» (промо, комментарии, наличие, статусы).",
+            "example": true
           },
           "include_summary": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Есть лист «Сводка» (метрики по конкурентам и PI).",
+            "example": true
           },
           "photo_link_mode": {
             "type": "string",
             "enum": [
               "admin_only",
               "temporary"
-            ]
+            ],
+            "description": "`admin_only` — ссылки на фото открываются после входа в админку; `temporary` — без входа до срока."
           },
           "file_name": {
             "nullable": true,
@@ -56563,28 +56752,36 @@
           },
           "error_message": {
             "nullable": true,
-            "description": "Текст ошибки для `failed`.",
+            "description": "Технический текст ошибки для `failed` (для поддержки).",
+            "example": null,
             "type": "string"
           },
           "attempts": {
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991,
-            "description": "Сколько раз запускалась сборка."
+            "description": "Сколько раз запускалась сборка.",
+            "example": 1
           },
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Когда поставлена в очередь.",
+            "example": "2026-12-07T09:00:00.000Z"
           },
           "started_at": {
             "nullable": true,
+            "description": "Когда началась сборка; null — ещё в очереди.",
+            "example": "2026-12-07T09:00:02.000Z",
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
           },
           "finished_at": {
             "nullable": true,
+            "description": "Когда закончилась (готово или ошибка).",
+            "example": "2026-12-07T09:00:09.000Z",
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
@@ -56595,10 +56792,14 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Сотрудник.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "full_name": {
-                "type": "string"
+                "type": "string",
+                "description": "ФИО.",
+                "example": "Малика Турсунова"
               }
             },
             "required": [
@@ -56611,6 +56812,7 @@
           "links_revoked_at": {
             "nullable": true,
             "description": "Когда временные ссылки на фото отозваны досрочно; null — действуют до срока.",
+            "example": null,
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
@@ -57344,7 +57546,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Регион маркета."
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",
@@ -57381,7 +57584,8 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                "description": "Id SKU."
+                "description": "Id SKU.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "code": {
                 "type": "string",
@@ -57523,7 +57727,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Регион маркета."
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "operator": {
             "nullable": true,
@@ -57625,7 +57830,8 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                "description": "Id волны."
+                "description": "Id волны.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "iso_year": {
                 "type": "integer",
@@ -57756,13 +57962,15 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Задание (маркет × корзина)."
+            "description": "Задание (маркет × корзина).",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "region_id": {
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Регион маркета."
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "store": {
             "$ref": "#/components/schemas/DashboardStoreRef"
@@ -57777,7 +57985,8 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                "description": "Id волны."
+                "description": "Id волны.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "iso_year": {
                 "type": "integer",
@@ -57834,7 +58043,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Строка задания."
+            "description": "Строка задания.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "sku": {
             "type": "object",
@@ -58114,13 +58324,15 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Регион маркета."
+            "description": "Регион маркета.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "task_id": {
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Задание (маркет × корзина)."
+            "description": "Задание (маркет × корзина).",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "row": {
             "type": "object",
@@ -58129,7 +58341,8 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                "description": "Строка задания."
+                "description": "Строка задания.",
+                "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
               },
               "status": {
                 "type": "string",
@@ -58189,7 +58402,8 @@
               "competitor_price",
               "deviation_from_median_percent"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "Строка этого маркета: статус, цены и отклонение от медианы."
           },
           "photos": {
             "minItems": 1,
@@ -58933,6 +59147,7 @@
           },
           "region_name_ru": {
             "type": "string",
+            "description": "Название региона (RU).",
             "example": "Самаркандская область"
           },
           "our_store": {
@@ -58942,14 +59157,17 @@
                 "type": "string",
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Id магазина.",
                 "example": "0194a1b2-0000-7000-8000-0000000000e1"
               },
               "code": {
                 "type": "string",
+                "description": "Код магазина.",
                 "example": "K215"
               },
               "name": {
                 "type": "string",
+                "description": "Название магазина.",
                 "example": "Korzinka Самарканд"
               }
             },
@@ -59840,14 +60058,17 @@
               "properties": {
                 "code": {
                   "type": "string",
+                  "description": "Код магазина Korzinka.",
                   "example": "K097"
                 },
                 "letter": {
                   "type": "string",
+                  "description": "Буква колонки в файле.",
                   "example": "M"
                 },
                 "header": {
                   "type": "string",
+                  "description": "Заголовок колонки в файле.",
                   "example": "РЦ K097"
                 },
                 "kind": {
@@ -60225,7 +60446,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Магазин Korzinka."
+            "description": "Магазин Korzinka.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "code": {
             "type": "string",
@@ -60287,10 +60509,13 @@
               "id": {
                 "type": "string",
                 "format": "uuid",
-                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "Id магазина Korzinka.",
+                "example": "0194a1b2-0000-7000-8000-0000000000e1"
               },
               "code": {
                 "type": "string",
+                "description": "Код магазина.",
                 "example": "K215"
               }
             },
@@ -60298,7 +60523,8 @@
               "id",
               "code"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "Магазин, чьи цены записаны."
           },
           "updated": {
             "type": "integer",
@@ -60321,6 +60547,7 @@
                 },
                 "code": {
                   "type": "string",
+                  "description": "Код SAP из файла.",
                   "example": "101010102-00099"
                 },
                 "reason": {
@@ -61956,7 +62183,8 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Задание."
+            "description": "Задание.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01"
           },
           "status": {
             "type": "string",

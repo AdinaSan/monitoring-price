@@ -38,20 +38,31 @@ export const CollagePhotoSchema = PhotoFileSchema.extend({
 export const CollageStoreSchema = z
   .object({
     store: StoreRefSchema,
-    region_id: z.uuid().meta({ description: 'Регион маркета.' }),
-    task_id: z.uuid().meta({ description: 'Задание (маркет × корзина).' }),
-    row: PhotoRowSchema.omit({ sku: true }).extend({
-      competitor_price: z.number().nullable().meta({
-        description:
-          'Цена для расчётов, сум за нашу упаковку: как в PI — аналог пересчитан на нашу фасовку, базар — средняя диапазона, промо — по правилу типа промо; `null` — цены нет.',
-        example: 16_500,
-      }),
-      deviation_from_median_percent: z.number().nullable().meta({
-        description:
-          'Отклонение `competitor_price` от медианы, % с одним знаком («+12 % к медиане»); `null` — медианы или цены нет.',
-        example: -10.8,
-      }),
+    region_id: z.uuid().meta({
+      description: 'Регион маркета.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
     }),
+    task_id: z.uuid().meta({
+      description: 'Задание (маркет × корзина).',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
+    row: PhotoRowSchema.omit({ sku: true })
+      .extend({
+        competitor_price: z.number().nullable().meta({
+          description:
+            'Цена для расчётов, сум за нашу упаковку: как в PI — аналог пересчитан на нашу фасовку, базар — средняя диапазона, промо — по правилу типа промо; `null` — цены нет.',
+          example: 16_500,
+        }),
+        deviation_from_median_percent: z.number().nullable().meta({
+          description:
+            'Отклонение `competitor_price` от медианы, % с одним знаком («+12 % к медиане»); `null` — медианы или цены нет.',
+          example: -10.8,
+        }),
+      })
+      .meta({
+        description:
+          'Строка этого маркета: статус, цены и отклонение от медианы.',
+      }),
     photos: z.array(CollagePhotoSchema).min(1).meta({
       description: 'Фото этой строки, новые первыми.',
     }),

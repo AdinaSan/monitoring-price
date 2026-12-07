@@ -4107,7 +4107,10 @@ export interface components {
              * @example The data failed validation.
              */
             message_en: string;
-            /** @description Дополнительные данные об ошибке или `null`. Для `VALIDATION_FAILED` — `ValidationErrorDetails`; для конфликтов — сведения о конфликте; для `SERVICE_UNAVAILABLE` на health — результат проверок. Для 500 всегда `null` (стек не раскрывается). */
+            /**
+             * @description Дополнительные данные об ошибке или `null`. Для `VALIDATION_FAILED` — `ValidationErrorDetails`; для конфликтов — сведения о конфликте; для `SERVICE_UNAVAILABLE` на health — результат проверок. Для 500 всегда `null` (стек не раскрывается).
+             * @example null
+             */
             details: (components["schemas"]["ValidationErrorDetails"] | {
                 [key: string]: unknown;
             }) | null;
@@ -4187,9 +4190,13 @@ export interface components {
                 /**
                  * Format: uuid
                  * @description Id сотрудника.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 id: string;
-                /** @description ФИО. */
+                /**
+                 * @description ФИО.
+                 * @example Рустам Саидов
+                 */
                 full_name: string;
             } | null;
         };
@@ -4201,11 +4208,20 @@ export interface components {
         ParameterGroup: "tasks" | "access" | "index" | "waves" | "notifications" | "storage" | "contacts";
         /** @description Название параметра на трёх языках. */
         ParameterLabel: {
-            /** @example Таймаут блокировки маркета */
+            /**
+             * @description Русский.
+             * @example Таймаут блокировки маркета
+             */
             ru: string;
-            /** @example Dökon bandligi taymauti */
+            /**
+             * @description Узбекский.
+             * @example Dökon bandligi taymauti
+             */
             uz: string;
-            /** @example Store lock timeout */
+            /**
+             * @description Английский.
+             * @example Store lock timeout
+             */
             en: string;
         };
         /**
@@ -5417,6 +5433,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             region_id: string;
             /**
@@ -5844,11 +5861,20 @@ export interface components {
             updated_at: string | null;
         };
         LocalizedText: {
-            /** @description Русский. */
+            /**
+             * @description Русский.
+             * @example Новое задание: {{store}}
+             */
             ru: string;
-            /** @description Узбекский (латиница). */
+            /**
+             * @description Узбекский (латиница, новый алфавит).
+             * @example Yangi topşiriq: {{store}}
+             */
             uz: string;
-            /** @description Английский. */
+            /**
+             * @description Английский.
+             * @example New task: {{store}}
+             */
             en: string;
         };
         UpdateNotificationTemplate: {
@@ -5866,8 +5892,20 @@ export interface components {
              *     }
              */
             subject?: {
+                /**
+                 * @description Тема (RU).
+                 * @example Ждут проверки: {{rows}}
+                 */
                 ru: string;
+                /**
+                 * @description Тема (UZ).
+                 * @example Tekşiruv: {{rows}}
+                 */
                 uz: string;
+                /**
+                 * @description Тема (EN).
+                 * @example Awaiting review: {{rows}}
+                 */
                 en: string;
             };
             /**
@@ -5888,8 +5926,20 @@ export interface components {
              *     }
              */
             button?: {
+                /**
+                 * @description Кнопка (RU).
+                 * @example Открыть
+                 */
                 ru: string;
+                /**
+                 * @description Кнопка (UZ).
+                 * @example Oçiş
+                 */
                 uz: string;
+                /**
+                 * @description Кнопка (EN).
+                 * @example Open
+                 */
                 en: string;
             };
         };
@@ -6881,11 +6931,20 @@ export interface components {
              * @example 10101
              */
             sap_code?: string | null;
-            /** @description Название на русском. */
+            /**
+             * @description Название на русском.
+             * @example Молочное
+             */
             name_ru?: string;
-            /** @description Название на узбекском; `null` — очистить. */
+            /**
+             * @description Название на узбекском; `null` — очистить.
+             * @example Sut mahsulotlari
+             */
             name_uz?: string | null;
-            /** @description Название на английском; `null` — очистить. */
+            /**
+             * @description Название на английском; `null` — очистить.
+             * @example Dairy
+             */
             name_en?: string | null;
             /** @description Группа PI; `null` — очистить. */
             product_group?: components["schemas"]["ProductGroup"] | null;
@@ -6974,6 +7033,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Id категории.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             id: string;
             /**
@@ -7006,6 +7066,7 @@ export interface components {
              * Format: uuid
              * @description Id действующей категории; `null` — без категории. Архивная или несуществующая — 422.
              * @default null
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             category_id: string | null;
             /**
@@ -7051,6 +7112,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Id действующей категории; `null` — без категории. Архивная или несуществующая — 422.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             category_id?: string | null;
             /**
@@ -7561,20 +7623,38 @@ export interface components {
         };
         /** @description Изменения типа промо: переданные поля заменяются. Код не меняется. Изменение действует со следующей волны. */
         UpdatePromoTypeRequest: {
-            /** @description Название на русском. */
+            /**
+             * @description Название на русском.
+             * @example 3+1
+             */
             name_ru?: string;
-            /** @description Название на узбекском. */
+            /**
+             * @description Название на узбекском.
+             * @example 3+1
+             */
             name_uz?: string;
-            /** @description Название на английском. */
+            /**
+             * @description Название на английском.
+             * @example 3+1
+             */
             name_en?: string;
             index_rule?: components["schemas"]["PromoIndexRule"];
-            /** @description N механики N+M; `null` вместе с `free_qty: null` — убрать механику. */
+            /**
+             * @description N механики N+M; `null` вместе с `free_qty: null` — убрать механику.
+             * @example 3
+             */
             paid_qty?: number | null;
-            /** @description M механики N+M; `null` вместе с `paid_qty: null` — убрать механику. */
+            /**
+             * @description M механики N+M; `null` вместе с `paid_qty: null` — убрать механику.
+             * @example 1
+             */
             free_qty?: number | null;
             /** @description Поля ввода оператора (весь список заменяется). */
             input_fields?: components["schemas"]["PromoInputField"][];
-            /** @description Показывать операторам; `false` скрывает тип, история промо остаётся. */
+            /**
+             * @description Показывать операторам; `false` скрывает тип, история промо остаётся.
+             * @example true
+             */
             is_visible?: boolean;
         };
         /** @description Итог удаления типа промо. */
@@ -7694,6 +7774,7 @@ export interface components {
         };
         /** @description Поля и функции для редактора формул. */
         FormulaCatalog: {
+            /** @description Поля строки, которые можно использовать в формуле. */
             fields: {
                 /**
                  * @description Имя поля в формуле.
@@ -7709,6 +7790,7 @@ export interface components {
                 type: "number" | "boolean";
                 description: components["schemas"]["FormulaHint"];
             }[];
+            /** @description Функции формул: агрегаты и скалярные. */
             functions: {
                 /**
                  * @description Функция.
@@ -7737,11 +7819,20 @@ export interface components {
         };
         /** @description Подсказка на 3 языках. */
         FormulaHint: {
-            /** @description Русский. */
+            /**
+             * @description Русский.
+             * @example Наша цена, сум
+             */
             ru: string;
-            /** @description Узбекский (латиница). */
+            /**
+             * @description Узбекский (латиница).
+             * @example Bizning narx, söm
+             */
             uz: string;
-            /** @description Английский. */
+            /**
+             * @description Английский.
+             * @example Our price, sum
+             */
             en: string;
         };
         CheckFormulaRequest: {
@@ -7858,6 +7949,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Волна.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             wave_id: string;
             /**
@@ -7880,6 +7972,7 @@ export interface components {
              * @example 0
              */
             pending_check: number;
+            /** @description Значения PI по разрезам (сеть, регион, категория, КМ). */
             items: components["schemas"]["PiItem"][];
         };
         PiItem: {
@@ -7975,6 +8068,7 @@ export interface components {
         };
         /** @description Значения формулы на данных волны. */
         MetricPreview: {
+            /** @description Значения метрики по разрезам. */
             items: {
                 /**
                  * Format: uuid
@@ -8018,6 +8112,7 @@ export interface components {
             }[];
         };
         ReviewStoreList: {
+            /** @description Маркеты волны в ваших регионах. */
             items: components["schemas"]["ReviewStore"][];
         };
         /** @description Маркет в проверке. */
@@ -8025,6 +8120,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Маркет в волне (задание).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             task_id: string;
             /**
@@ -8037,12 +8133,23 @@ export interface components {
              * @example 2026-W51
              */
             wave_number: string;
+            /** @description Маркет конкурента. */
             store: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Маркет конкурента.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
-                /** @example Юнусабад */
+                /**
+                 * @description Название маркета.
+                 * @example Юнусабад
+                 */
                 name: string;
-                /** @example Makro */
+                /**
+                 * @description Сеть или базар.
+                 * @example Makro
+                 */
                 chain_name: string;
                 /**
                  * @description `chain` — сеть, `bazaar` — базар.
@@ -8050,7 +8157,11 @@ export interface components {
                  */
                 kind: "chain" | "bazaar";
             };
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+             */
             region_id: string;
             /**
              * @description Статус маркета (ТЗ §7).
@@ -8060,9 +8171,16 @@ export interface components {
             status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
             /** @description Назначенный оператор; null — свободный маркет. */
             operator: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Сотрудник или оператор.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
-                /** @example Малика Т. */
+                /**
+                 * @description ФИО.
+                 * @example Малика Т.
+                 */
                 full_name: string;
             } | null;
             /**
@@ -8079,9 +8197,16 @@ export interface components {
             sent_to_approval_at: string | null;
             /** @description Кто передал на утверждение. */
             sent_to_approval_by: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Сотрудник или оператор.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
-                /** @example Малика Т. */
+                /**
+                 * @description ФИО.
+                 * @example Малика Т.
+                 */
                 full_name: string;
             } | null;
             /**
@@ -8142,11 +8267,16 @@ export interface components {
             approve_block: "not_sent" | "already_approved" | "four_eyes" | null;
         };
         ReviewRowList: {
+            /** @description Строки маркета под фильтром. */
             items: components["schemas"]["ReviewRow"][];
         };
         /** @description Строка маркета в проверке. */
         ReviewRow: {
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description Строка маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+             */
             id: string;
             /**
              * @description Версия строки — для действий (409 при гонке).
@@ -8154,26 +8284,63 @@ export interface components {
              */
             version: number;
             /**
+             * @description Статус строки (ТЗ §7).
              * @example attention
              * @enum {string}
              */
             status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /** @description SKU строки. */
             sku: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description SKU из справочника.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
-                /** @example 101010102-00005 */
+                /**
+                 * @description Код SAP.
+                 * @example 101010102-00005
+                 */
                 code: string;
-                /** @example Молоко 2,5% 0,9 л */
+                /**
+                 * @description Название.
+                 * @example Молоко 2,5% 0,9 л
+                 */
                 name: string;
+                /**
+                 * @description Фасовка: количество в единицах `pack_unit`.
+                 * @example 0.9
+                 */
                 pack_qty: number | null;
-                /** @enum {string|null} */
+                /**
+                 * @description Единица фасовки.
+                 * @example l
+                 * @enum {string|null}
+                 */
                 pack_unit: "g" | "kg" | "ml" | "l" | "pcs" | null;
             };
+            /** @description Категория SKU; null — без категории. */
             category: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Категория.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
+                /**
+                 * @description Название (RU).
+                 * @example Молочное
+                 */
                 name_ru: string;
+                /**
+                 * @description Название (UZ).
+                 * @example Sut mahsulotlari
+                 */
                 name_uz: string | null;
+                /**
+                 * @description Название (EN).
+                 * @example Dairy
+                 */
                 name_en: string | null;
             } | null;
             /**
@@ -8196,8 +8363,16 @@ export interface components {
              * @example null
              */
             card_price: number | null;
+            /**
+             * @description На полке акция.
+             * @example false
+             */
             is_promo: boolean;
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description Тип промо (механика); null — без акции.
+             * @example null
+             */
             promo_type_id: string | null;
             /**
              * @description Цена аналога или другой фасовки в пересчёте на нашу фасовку, сум.
@@ -8209,9 +8384,20 @@ export interface components {
              * @example null
              */
             bazaar_avg_price: number | null;
+            /**
+             * @description Аналог: бренд.
+             * @example null
+             */
             analog_brand: string | null;
+            /**
+             * @description Аналог: описание и фасовка.
+             * @example null
+             */
             analog_description: string | null;
-            /** @description Комментарий оператора. */
+            /**
+             * @description Комментарий оператора.
+             * @example null
+             */
             comment: string | null;
             /** @description Предупреждения ввода. */
             warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
@@ -8233,9 +8419,21 @@ export interface components {
             deviation_percent: number | null;
             /** @description Фото строки (подписанные ссылки). */
             photos: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Фото.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
+                /**
+                 * @description Подписанная ссылка на оригинал (живёт PHOTO_LINK_TTL_SECONDS).
+                 * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=…&sig=…
+                 */
                 url: string;
+                /**
+                 * @description Подписанная ссылка на превью.
+                 * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=…&sig=…
+                 */
                 thumb_url: string;
             }[];
             /**
@@ -8264,6 +8462,7 @@ export interface components {
                 /**
                  * Format: uuid
                  * @description Строка.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 row_id: string;
                 /**
@@ -8274,8 +8473,13 @@ export interface components {
             }[];
         };
         BulkAcceptResult: {
+            /** @description Итог по каждой строке, в порядке запроса. */
             results: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Строка из запроса.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 row_id: string;
                 /**
                  * @description `accepted` — принята; `conflict` — версия устарела; `skipped` — принять нельзя.
@@ -8297,11 +8501,13 @@ export interface components {
             /**
              * Format: uuid
              * @description Строка.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             id: string;
             /**
              * Format: uuid
              * @description Маркет в волне.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             task_id: string;
             /**
@@ -8763,11 +8969,18 @@ export interface components {
             /**
              * Format: uuid
              * @description Id фото.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             id: string;
-            /** @description Подписанная ссылка на фото. */
+            /**
+             * @description Подписанная ссылка на фото.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=1765090800&sig=3f9a…
+             */
             url: string;
-            /** @description Подписанная ссылка на превью. */
+            /**
+             * @description Подписанная ссылка на превью.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=1765090800&sig=7c2b…
+             */
             thumb_url: string;
         };
         AppRowAnalog: {
@@ -9049,11 +9262,13 @@ export interface components {
             /**
              * Format: uuid
              * @description Ключ изменения из запроса.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             key: string;
             /**
              * Format: uuid
              * @description Id строки.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             row_id: string;
             /**
@@ -9066,7 +9281,10 @@ export interface components {
              * @enum {string|null}
              */
             conflict_reason: "office_checked" | "row_changed" | "task_taken" | "task_closed" | null;
-            /** @description Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`). */
+            /**
+             * @description Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`).
+             * @example false
+             */
             marked: boolean;
             /** @description Строка после синхронизации (`applied`) или актуальная строка (`conflict`). */
             row: components["schemas"]["AppRow"] | null;
@@ -9074,6 +9292,7 @@ export interface components {
             error: components["schemas"]["ErrorResponse"] | null;
         };
         AppPromoTypeList: {
+            /** @description Видимые в Mini App механики, по порядку. */
             items: components["schemas"]["AppPromoType"][];
         };
         /** @description Механика промо для карточки SKU. */
@@ -9081,6 +9300,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Id типа промо (`promo.type_id` строки).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             id: string;
             /**
@@ -9088,11 +9308,20 @@ export interface components {
              * @example one_plus_one
              */
             code: string;
-            /** @example 1+1 */
+            /**
+             * @description Название (RU).
+             * @example 1+1
+             */
             name_ru: string;
-            /** @example 1+1 */
+            /**
+             * @description Название (UZ).
+             * @example 1+1
+             */
             name_uz: string;
-            /** @example 1+1 */
+            /**
+             * @description Название (EN).
+             * @example 1+1
+             */
             name_en: string;
             /**
              * @description N в механике N+M; `null` — не N+M.
@@ -9228,39 +9457,76 @@ export interface components {
              * @example []
              */
             warnings?: ("price_deviation" | "extra_zero" | "our_price_gap")[];
-            /** @description Бренд аналога. */
+            /**
+             * @description Бренд аналога.
+             * @example null
+             */
             analog_brand?: string | null;
-            /** @description Описание аналога. */
+            /**
+             * @description Описание аналога.
+             * @example null
+             */
             analog_description?: string | null;
-            /** @description Фасовка аналога. */
+            /**
+             * @description Фасовка аналога.
+             * @example null
+             */
             analog_pack_qty?: number | null;
             /**
              * @description Единица фасовки аналога.
              * @enum {string|null}
              */
             analog_pack_unit?: "g" | "kg" | "ml" | "l" | "pcs" | null;
-            /** @description Цена аналога в пересчёте на нашу фасовку, сум. */
+            /**
+             * @description Цена аналога в пересчёте на нашу фасовку, сум.
+             * @example null
+             */
             price_per_our_pack?: number | null;
-            /** @description Цена базара диапазоном. */
+            /**
+             * @description Цена базара диапазоном.
+             * @example false
+             */
             is_bazaar_range?: boolean;
-            /** @description Мин. цена базара, сум. */
+            /**
+             * @description Мин. цена базара, сум.
+             * @example null
+             */
             bazaar_min_price?: number | null;
-            /** @description Макс. цена базара, сум. */
+            /**
+             * @description Макс. цена базара, сум.
+             * @example null
+             */
             bazaar_max_price?: number | null;
-            /** @description Средняя базара, сум. */
+            /**
+             * @description Средняя базара, сум.
+             * @example null
+             */
             bazaar_avg_price?: number | null;
             /**
              * Format: uuid
              * @description Механика промо.
+             * @example null
              */
             promo_type_id?: string | null;
-            /** @description Скидка, %. */
+            /**
+             * @description Скидка, %.
+             * @example null
+             */
             promo_discount_percent?: number | null;
-            /** @description «Акция до» (YYYY-MM-DD). */
+            /**
+             * @description «Акция до» (YYYY-MM-DD).
+             * @example null
+             */
             promo_until?: string | null;
-            /** @description Заметка к акции. */
+            /**
+             * @description Заметка к акции.
+             * @example null
+             */
             promo_note?: string | null;
-            /** @description Цена по карте, сум. */
+            /**
+             * @description Цена по карте, сум.
+             * @example null
+             */
             card_price?: number | null;
         };
         /** @description Фото ценника или полки. */
@@ -9268,24 +9534,41 @@ export interface components {
             /**
              * Format: uuid
              * @description Id фото.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             id: string;
             /**
              * Format: uuid
-             * @description Id фото на телефоне.
+             * @description Id фото на телефоне; null — загружено без него.
+             * @example null
              */
             client_photo_id: string | null;
             /** @description Строки, к которым привязано фото. */
             row_ids: string[];
-            /** @description Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`). */
+            /**
+             * @description Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`).
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/original?exp=1765090800&sig=3f9a…
+             */
             url: string;
-            /** @description Подписанная ссылка на превью. */
+            /**
+             * @description Подписанная ссылка на превью.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01/thumb?exp=1765090800&sig=7c2b…
+             */
             thumb_url: string;
-            /** @example 1600 */
+            /**
+             * @description Ширина, пикселей; null — неизвестна.
+             * @example 1600
+             */
             width: number | null;
-            /** @example 1200 */
+            /**
+             * @description Высота, пикселей; null — неизвестна.
+             * @example 1200
+             */
             height: number | null;
-            /** @description Когда снято. */
+            /**
+             * @description Когда снято (по данным камеры), ISO 8601; null — неизвестно.
+             * @example 2026-12-07T10:15:00+05:00
+             */
             taken_at: string | null;
         };
         CreateExportRequest: {
@@ -9325,7 +9608,11 @@ export interface components {
         };
         /** @description Выгрузка xlsx. */
         ExportJob: {
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description Выгрузка.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+             */
             id: string;
             /**
              * @description `queued` — в очереди; `running` — собирается; `completed` — файл готов; `failed` — ошибка (можно повторить).
@@ -9336,40 +9623,82 @@ export interface components {
             /**
              * Format: uuid
              * @description Волна.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             wave_id: string;
             /** @description Регионы; null — все доступные автору. */
             region_ids: string[] | null;
-            /** @description Черновик: в выгрузке и неутверждённые маркеты. */
+            /**
+             * @description Черновик: в выгрузке и неутверждённые маркеты.
+             * @example false
+             */
             is_draft: boolean;
+            /**
+             * @description Есть лист «Детали» (промо, комментарии, наличие, статусы).
+             * @example true
+             */
             include_details: boolean;
+            /**
+             * @description Есть лист «Сводка» (метрики по конкурентам и PI).
+             * @example true
+             */
             include_summary: boolean;
-            /** @enum {string} */
+            /**
+             * @description `admin_only` — ссылки на фото открываются после входа в админку; `temporary` — без входа до срока.
+             * @enum {string}
+             */
             photo_link_mode: "admin_only" | "temporary";
             /**
              * @description Имя файла; null — ещё не готов.
              * @example KVI_2026-W51.xlsx
              */
             file_name: string | null;
-            /** @description Текст ошибки для `failed`. */
+            /**
+             * @description Технический текст ошибки для `failed` (для поддержки).
+             * @example null
+             */
             error_message: string | null;
-            /** @description Сколько раз запускалась сборка. */
+            /**
+             * @description Сколько раз запускалась сборка.
+             * @example 1
+             */
             attempts: number;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Когда поставлена в очередь.
+             * @example 2026-12-07T09:00:00.000Z
+             */
             created_at: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Когда началась сборка; null — ещё в очереди.
+             * @example 2026-12-07T09:00:02.000Z
+             */
             started_at: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Когда закончилась (готово или ошибка).
+             * @example 2026-12-07T09:00:09.000Z
+             */
             finished_at: string | null;
             /** @description Автор. */
             created_by: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Сотрудник.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
+                 */
                 id: string;
+                /**
+                 * @description ФИО.
+                 * @example Малика Турсунова
+                 */
                 full_name: string;
             };
             /**
              * Format: date-time
              * @description Когда временные ссылки на фото отозваны досрочно; null — действуют до срока.
+             * @example null
              */
             links_revoked_at: string | null;
         };
@@ -9722,6 +10051,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             region_id: string;
             /**
@@ -9742,6 +10072,7 @@ export interface components {
                 /**
                  * Format: uuid
                  * @description Id SKU.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 id: string;
                 /**
@@ -9811,6 +10142,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             region_id: string;
             /** @description Назначенный оператор; `null` — свободный маркет. */
@@ -9859,6 +10191,7 @@ export interface components {
                 /**
                  * Format: uuid
                  * @description Id волны.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 id: string;
                 /**
@@ -9937,11 +10270,13 @@ export interface components {
             /**
              * Format: uuid
              * @description Задание (маркет × корзина).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             task_id: string;
             /**
              * Format: uuid
              * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             region_id: string;
             store: components["schemas"]["DashboardStoreRef"];
@@ -9951,6 +10286,7 @@ export interface components {
                 /**
                  * Format: uuid
                  * @description Id волны.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 id: string;
                 /**
@@ -9972,6 +10308,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Строка задания.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             row_id: string;
             /** @description SKU. */
@@ -10122,17 +10459,21 @@ export interface components {
             /**
              * Format: uuid
              * @description Регион маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             region_id: string;
             /**
              * Format: uuid
              * @description Задание (маркет × корзина).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             task_id: string;
+            /** @description Строка этого маркета: статус, цены и отклонение от медианы. */
             row: {
                 /**
                  * Format: uuid
                  * @description Строка задания.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
                  */
                 row_id: string;
                 /**
@@ -10585,18 +10926,28 @@ export interface components {
              * @example 0194a1b2-0000-7000-8000-000000000002
              */
             region_id: string;
-            /** @example Самаркандская область */
+            /**
+             * @description Название региона (RU).
+             * @example Самаркандская область
+             */
             region_name_ru: string;
             /** @description Опорный магазин Korzinka в регионе. */
             our_store: {
                 /**
                  * Format: uuid
+                 * @description Id магазина.
                  * @example 0194a1b2-0000-7000-8000-0000000000e1
                  */
                 id: string;
-                /** @example K215 */
+                /**
+                 * @description Код магазина.
+                 * @example K215
+                 */
                 code: string;
-                /** @example Korzinka Самарканд */
+                /**
+                 * @description Название магазина.
+                 * @example Korzinka Самарканд
+                 */
                 name: string;
             };
         };
@@ -11089,11 +11440,20 @@ export interface components {
             };
             /** @description Найденные колонки цен магазинов Korzinka. При применении цены из них заменяют перенесённые из прошлой версии. */
             store_columns: {
-                /** @example K097 */
+                /**
+                 * @description Код магазина Korzinka.
+                 * @example K097
+                 */
                 code: string;
-                /** @example M */
+                /**
+                 * @description Буква колонки в файле.
+                 * @example M
+                 */
                 letter: string;
-                /** @example РЦ K097 */
+                /**
+                 * @description Заголовок колонки в файле.
+                 * @example РЦ K097
+                 */
                 header: string;
                 /**
                  * @description `price` — цена магазина, `regular` — цена без акции.
@@ -11266,6 +11626,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Магазин Korzinka.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             our_store_id: string;
             /**
@@ -11298,10 +11659,18 @@ export interface components {
             our_store_id?: string;
         };
         RegionPricesResult: {
+            /** @description Магазин, чьи цены записаны. */
             our_store: {
-                /** Format: uuid */
+                /**
+                 * Format: uuid
+                 * @description Id магазина Korzinka.
+                 * @example 0194a1b2-0000-7000-8000-0000000000e1
+                 */
                 id: string;
-                /** @example K215 */
+                /**
+                 * @description Код магазина.
+                 * @example K215
+                 */
                 code: string;
             };
             /**
@@ -11316,7 +11685,10 @@ export interface components {
                  * @example 41
                  */
                 row: number;
-                /** @example 101010102-00099 */
+                /**
+                 * @description Код SAP из файла.
+                 * @example 101010102-00099
+                 */
                 code: string;
                 /**
                  * @description `not_in_version` — SKU нет в версии корзины.
@@ -12152,6 +12524,7 @@ export interface components {
             /**
              * Format: uuid
              * @description Задание.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01
              */
             task_id: string;
             /**
@@ -25839,6 +26212,15 @@ export interface operations {
                     "image/jpeg": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
         };
     };
     exportsList: {
@@ -26492,6 +26874,15 @@ export interface operations {
             };
             /** @description `GONE` — Файл удалён по сроку хранения. */
             410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };

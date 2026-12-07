@@ -47,7 +47,10 @@ export const AttentionRowSchema = z
       description: 'Задание (маркет × корзина).',
       example: DASHBOARD_EXAMPLE.taskId,
     }),
-    region_id: z.uuid().meta({ description: 'Регион маркета.' }),
+    region_id: z.uuid().meta({
+      description: 'Регион маркета.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     status: z.enum(RowStatus).meta({
       description: 'Статус строки — здесь всегда `attention`.',
       example: RowStatus.Attention,
@@ -59,7 +62,10 @@ export const AttentionRowSchema = z
     }),
     sku: z
       .object({
-        id: z.uuid().meta({ description: 'Id SKU.' }),
+        id: z.uuid().meta({
+          description: 'Id SKU.',
+          example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+        }),
         code: z
           .string()
           .meta({ description: 'Код SAP.', example: '101010102-00005' }),
@@ -119,7 +125,10 @@ export const AttentionMarketSchema = z
       }),
     store: StoreRefSchema,
     basket: BasketRefSchema,
-    region_id: z.uuid().meta({ description: 'Регион маркета.' }),
+    region_id: z.uuid().meta({
+      description: 'Регион маркета.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     operator: PersonRefSchema.nullable().meta({
       description: 'Назначенный оператор; `null` — свободный маркет.',
     }),

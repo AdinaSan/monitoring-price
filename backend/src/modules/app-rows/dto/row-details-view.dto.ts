@@ -1,3 +1,7 @@
+import {
+  PHOTO_URL_EXAMPLE,
+  THUMB_URL_EXAMPLE,
+} from '../../photos/dto/photo.dto';
 import { z } from 'zod';
 import { PackUnit } from '../../../common/enums';
 
@@ -62,11 +66,18 @@ export const AppRowPromoSchema = z
 
 export const AppRowPhotoSchema = z
   .object({
-    id: z.uuid().meta({ description: 'Id фото.' }),
-    url: z.string().meta({ description: 'Подписанная ссылка на фото.' }),
-    thumb_url: z
-      .string()
-      .meta({ description: 'Подписанная ссылка на превью.' }),
+    id: z.uuid().meta({
+      description: 'Id фото.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
+    url: z.string().meta({
+      description: 'Подписанная ссылка на фото.',
+      example: PHOTO_URL_EXAMPLE,
+    }),
+    thumb_url: z.string().meta({
+      description: 'Подписанная ссылка на превью.',
+      example: THUMB_URL_EXAMPLE,
+    }),
   })
   .meta({ id: 'AppRowPhoto' });
 

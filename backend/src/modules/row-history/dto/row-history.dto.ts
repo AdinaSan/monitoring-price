@@ -38,48 +38,61 @@ export const RowSnapshotSchema = z
         'Предупреждения: `price_deviation`, `extra_zero`, `our_price_gap`.',
       example: [],
     }),
-    analog_brand: z.string().nullable().meta({ description: 'Бренд аналога.' }),
+    analog_brand: z
+      .string()
+      .nullable()
+      .meta({ example: null, description: 'Бренд аналога.' }),
     analog_description: z
       .string()
       .nullable()
-      .meta({ description: 'Описание аналога.' }),
+      .meta({ example: null, description: 'Описание аналога.' }),
     analog_pack_qty: z
       .number()
       .nullable()
-      .meta({ description: 'Фасовка аналога.' }),
+      .meta({ example: null, description: 'Фасовка аналога.' }),
     analog_pack_unit: z
       .enum(PackUnit)
       .nullable()
       .meta({ description: 'Единица фасовки аналога.' }),
     price_per_our_pack: z.number().nullable().meta({
+      example: null,
       description: 'Цена аналога в пересчёте на нашу фасовку, сум.',
     }),
     is_bazaar_range: z
       .boolean()
-      .meta({ description: 'Цена базара диапазоном.' }),
+      .meta({ example: false, description: 'Цена базара диапазоном.' }),
     bazaar_min_price: z
       .number()
       .nullable()
-      .meta({ description: 'Мин. цена базара, сум.' }),
+      .meta({ example: null, description: 'Мин. цена базара, сум.' }),
     bazaar_max_price: z
       .number()
       .nullable()
-      .meta({ description: 'Макс. цена базара, сум.' }),
+      .meta({ example: null, description: 'Макс. цена базара, сум.' }),
     bazaar_avg_price: z
       .number()
       .nullable()
-      .meta({ description: 'Средняя базара, сум.' }),
-    promo_type_id: z.uuid().nullable().meta({ description: 'Механика промо.' }),
+      .meta({ example: null, description: 'Средняя базара, сум.' }),
+    promo_type_id: z
+      .uuid()
+      .nullable()
+      .meta({ example: null, description: 'Механика промо.' }),
     promo_discount_percent: z
       .number()
       .nullable()
-      .meta({ description: 'Скидка, %.' }),
+      .meta({ example: null, description: 'Скидка, %.' }),
     promo_until: z
       .string()
       .nullable()
-      .meta({ description: '«Акция до» (YYYY-MM-DD).' }),
-    promo_note: z.string().nullable().meta({ description: 'Заметка к акции.' }),
-    card_price: z.int().nullable().meta({ description: 'Цена по карте, сум.' }),
+      .meta({ example: null, description: '«Акция до» (YYYY-MM-DD).' }),
+    promo_note: z
+      .string()
+      .nullable()
+      .meta({ example: null, description: 'Заметка к акции.' }),
+    card_price: z
+      .int()
+      .nullable()
+      .meta({ example: null, description: 'Цена по карте, сум.' }),
   })
   .partial()
   .meta({

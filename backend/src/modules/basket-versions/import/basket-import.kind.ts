@@ -38,7 +38,10 @@ const ourFields = {
 
 const StorePriceValueSchema = z
   .object({
-    our_store_id: z.uuid().meta({ description: 'Магазин Korzinka.' }),
+    our_store_id: z.uuid().meta({
+      description: 'Магазин Korzinka.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     code: z.string().meta({ description: 'Код магазина.', example: 'K097' }),
     price: z
       .int()
@@ -133,9 +136,16 @@ export const BasketImportDetailsSchema = z.object({
   store_columns: z
     .array(
       z.object({
-        code: z.string().meta({ example: 'K097' }),
-        letter: z.string().meta({ example: 'M' }),
-        header: z.string().meta({ example: 'РЦ K097' }),
+        code: z
+          .string()
+          .meta({ description: 'Код магазина Korzinka.', example: 'K097' }),
+        letter: z
+          .string()
+          .meta({ description: 'Буква колонки в файле.', example: 'M' }),
+        header: z.string().meta({
+          description: 'Заголовок колонки в файле.',
+          example: 'РЦ K097',
+        }),
         kind: z.enum(StorePriceKind).meta({
           description: '`price` — цена магазина, `regular` — цена без акции.',
         }),

@@ -25,7 +25,10 @@ export const LiveLockSchema = z
     basket: BasketRefSchema,
     wave: z
       .object({
-        id: z.uuid().meta({ description: 'Id волны.' }),
+        id: z.uuid().meta({
+          description: 'Id волны.',
+          example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+        }),
         iso_year: z.int().meta({ description: 'ISO-год.', example: 2026 }),
         number: z.int().meta({ description: 'Номер волны.', example: 51 }),
       })

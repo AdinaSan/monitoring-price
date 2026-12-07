@@ -81,7 +81,10 @@ export const BulkAcceptSchema = z
     items: z
       .array(
         z.object({
-          row_id: z.uuid().meta({ description: 'Строка.' }),
+          row_id: z.uuid().meta({
+            description: 'Строка.',
+            example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+          }),
           version: RowVersion,
         }),
       )
@@ -101,8 +104,14 @@ export const TaskVersionSchema = z
 
 export const ReviewRowStateSchema = z
   .object({
-    id: z.uuid().meta({ description: 'Строка.' }),
-    task_id: z.uuid().meta({ description: 'Маркет в волне.' }),
+    id: z.uuid().meta({
+      description: 'Строка.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
+    task_id: z.uuid().meta({
+      description: 'Маркет в волне.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     status: z.enum(RowStatus).meta({
       description: 'Статус после действия.',
       example: RowStatus.OfficeChecked,
@@ -135,25 +144,30 @@ export enum BulkItemOutcome {
 
 export const BulkAcceptResultSchema = z
   .object({
-    results: z.array(
-      z.object({
-        row_id: z.uuid(),
-        outcome: z.enum(BulkItemOutcome).meta({
-          description:
-            '`accepted` — принята; `conflict` — версия устарела; `skipped` — принять нельзя.',
-          example: BulkItemOutcome.Accepted,
+    results: z
+      .array(
+        z.object({
+          row_id: z.uuid().meta({
+            description: 'Строка из запроса.',
+            example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+          }),
+          outcome: z.enum(BulkItemOutcome).meta({
+            description:
+              '`accepted` — принята; `conflict` — версия устарела; `skipped` — принять нельзя.',
+            example: BulkItemOutcome.Accepted,
+          }),
+          reason: z.string().nullable().meta({
+            description:
+              'Для `skipped`: `market_sent_to_approval`, `market_approved`, `row_not_marked`, `not_found`, `region_not_allowed`.',
+            example: null,
+          }),
+          row: ReviewRowStateSchema.nullable().meta({
+            description:
+              'Строка после действия или актуальная при конфликте; null — нет строки.',
+          }),
         }),
-        reason: z.string().nullable().meta({
-          description:
-            'Для `skipped`: `market_sent_to_approval`, `market_approved`, `row_not_marked`, `not_found`, `region_not_allowed`.',
-          example: null,
-        }),
-        row: ReviewRowStateSchema.nullable().meta({
-          description:
-            'Строка после действия или актуальная при конфликте; null — нет строки.',
-        }),
-      }),
-    ),
+      )
+      .meta({ description: 'Итог по каждой строке, в порядке запроса.' }),
   })
   .meta({ id: 'BulkAcceptResult' });
 

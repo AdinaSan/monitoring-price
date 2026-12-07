@@ -62,6 +62,7 @@ export const ErrorResponseSchema = z
       .meta({
         description:
           'Дополнительные данные об ошибке или `null`. Для `VALIDATION_FAILED` — `ValidationErrorDetails`; для конфликтов — сведения о конфликте; для `SERVICE_UNAVAILABLE` на health — результат проверок. Для 500 всегда `null` (стек не раскрывается).',
+        example: null,
       }),
   })
   .meta({

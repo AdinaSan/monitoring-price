@@ -12,11 +12,18 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 
 export const LocalizedTextSchema = z
   .object({
-    ru: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({ description: 'Русский.' }),
-    uz: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({
-      description: 'Узбекский (латиница).',
+    ru: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({
+      description: 'Русский.',
+      example: 'Новое задание: {{store}}',
     }),
-    en: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({ description: 'Английский.' }),
+    uz: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({
+      description: 'Узбекский (латиница, новый алфавит).',
+      example: 'Yangi topşiriq: {{store}}',
+    }),
+    en: text(TELEGRAM_MESSAGE_MAX_LENGTH).meta({
+      description: 'Английский.',
+      example: 'New task: {{store}}',
+    }),
   })
   .meta({ id: 'LocalizedText' });
 
@@ -109,9 +116,18 @@ export const UpdateNotificationTemplateSchema = z
     }),
     subject: z
       .object({
-        ru: text(EMAIL_SUBJECT_MAX_LENGTH),
-        uz: text(EMAIL_SUBJECT_MAX_LENGTH),
-        en: text(EMAIL_SUBJECT_MAX_LENGTH),
+        ru: text(EMAIL_SUBJECT_MAX_LENGTH).meta({
+          description: 'Тема (RU).',
+          example: 'Ждут проверки: {{rows}}',
+        }),
+        uz: text(EMAIL_SUBJECT_MAX_LENGTH).meta({
+          description: 'Тема (UZ).',
+          example: 'Tekşiruv: {{rows}}',
+        }),
+        en: text(EMAIL_SUBJECT_MAX_LENGTH).meta({
+          description: 'Тема (EN).',
+          example: 'Awaiting review: {{rows}}',
+        }),
       })
       .optional()
       .meta({
@@ -128,9 +144,18 @@ export const UpdateNotificationTemplateSchema = z
     }),
     button: z
       .object({
-        ru: text(BUTTON_TEXT_MAX_LENGTH),
-        uz: text(BUTTON_TEXT_MAX_LENGTH),
-        en: text(BUTTON_TEXT_MAX_LENGTH),
+        ru: text(BUTTON_TEXT_MAX_LENGTH).meta({
+          description: 'Кнопка (RU).',
+          example: 'Открыть',
+        }),
+        uz: text(BUTTON_TEXT_MAX_LENGTH).meta({
+          description: 'Кнопка (UZ).',
+          example: 'Oçiş',
+        }),
+        en: text(BUTTON_TEXT_MAX_LENGTH).meta({
+          description: 'Кнопка (EN).',
+          example: 'Open',
+        }),
       })
       .optional()
       .meta({

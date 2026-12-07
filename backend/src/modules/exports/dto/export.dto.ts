@@ -1,3 +1,4 @@
+import { idField } from '../../../common/dto/doc-fields';
 import { z } from 'zod';
 import { ExportStatus, PhotoLinkMode } from '../../../common/enums';
 
@@ -56,44 +57,69 @@ export type CreateExport = z.infer<typeof CreateExportSchema>;
 
 export const ExportJobSchema = z
   .object({
-    id: Id,
+    id: idField('Выгрузка.'),
     status: z.enum(ExportStatus).meta({
       description:
         '`queued` — в очереди; `running` — собирается; `completed` — файл готов; `failed` — ошибка (можно повторить).',
       example: ExportStatus.Completed,
     }),
-    wave_id: Id.meta({ description: 'Волна.' }),
+    wave_id: idField('Волна.'),
     region_ids: z
       .array(Id)
       .nullable()
       .meta({ description: 'Регионы; null — все доступные автору.' }),
-    is_draft: z
-      .boolean()
-      .meta({ description: 'Черновик: в выгрузке и неутверждённые маркеты.' }),
-    include_details: z.boolean(),
-    include_summary: z.boolean(),
-    photo_link_mode: z.enum(PhotoLinkMode),
+    is_draft: z.boolean().meta({
+      description: 'Черновик: в выгрузке и неутверждённые маркеты.',
+      example: false,
+    }),
+    include_details: z.boolean().meta({
+      description: 'Есть лист «Детали» (промо, комментарии, наличие, статусы).',
+      example: true,
+    }),
+    include_summary: z.boolean().meta({
+      description: 'Есть лист «Сводка» (метрики по конкурентам и PI).',
+      example: true,
+    }),
+    photo_link_mode: z.enum(PhotoLinkMode).meta({
+      description:
+        '`admin_only` — ссылки на фото открываются после входа в админку; `temporary` — без входа до срока.',
+    }),
     file_name: z.string().nullable().meta({
       description: 'Имя файла; null — ещё не готов.',
       example: 'KVI_2026-W51.xlsx',
     }),
-    error_message: z
-      .string()
-      .nullable()
-      .meta({ description: 'Текст ошибки для `failed`.' }),
+    error_message: z.string().nullable().meta({
+      description: 'Технический текст ошибки для `failed` (для поддержки).',
+      example: null,
+    }),
     attempts: z
       .int()
       .min(0)
-      .meta({ description: 'Сколько раз запускалась сборка.' }),
-    created_at: z.iso.datetime({ offset: true }),
-    started_at: z.iso.datetime({ offset: true }).nullable(),
-    finished_at: z.iso.datetime({ offset: true }).nullable(),
+      .meta({ description: 'Сколько раз запускалась сборка.', example: 1 }),
+    created_at: z.iso.datetime({ offset: true }).meta({
+      description: 'Когда поставлена в очередь.',
+      example: '2026-12-07T09:00:00.000Z',
+    }),
+    started_at: z.iso.datetime({ offset: true }).nullable().meta({
+      description: 'Когда началась сборка; null — ещё в очереди.',
+      example: '2026-12-07T09:00:02.000Z',
+    }),
+    finished_at: z.iso.datetime({ offset: true }).nullable().meta({
+      description: 'Когда закончилась (готово или ошибка).',
+      example: '2026-12-07T09:00:09.000Z',
+    }),
     created_by: z
-      .object({ id: Id, full_name: z.string() })
+      .object({
+        id: idField('Сотрудник.'),
+        full_name: z
+          .string()
+          .meta({ description: 'ФИО.', example: 'Малика Турсунова' }),
+      })
       .meta({ description: 'Автор.' }),
     links_revoked_at: z.iso.datetime({ offset: true }).nullable().meta({
       description:
         'Когда временные ссылки на фото отозваны досрочно; null — действуют до срока.',
+      example: null,
     }),
   })
   .meta({ id: 'ExportJob', description: 'Выгрузка xlsx.' });
@@ -106,7 +132,10 @@ export const ExportJobListSchema = z
   })
   .meta({ id: 'ExportJobList' });
 
-export const ExportIdParamSchema = z.uuid().meta({ description: 'Выгрузка.' });
+export const ExportIdParamSchema = z.uuid().meta({
+  description: 'Выгрузка.',
+  example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+});
 export const PhotoLinkTokenSchema = z
   .string()
   .min(20)

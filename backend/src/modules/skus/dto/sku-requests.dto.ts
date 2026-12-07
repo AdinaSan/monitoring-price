@@ -77,6 +77,7 @@ const optionalFields = {
   category_id: z.uuid().nullable().meta({
     description:
       'Id действующей категории; `null` — без категории. Архивная или несуществующая — 422.',
+    example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
   }),
   brand: SkuBrandSchema.nullable().meta({
     description: 'Бренд; `null` — без бренда.',

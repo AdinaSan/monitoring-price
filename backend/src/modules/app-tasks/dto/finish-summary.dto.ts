@@ -3,7 +3,10 @@ import { MarketStatus } from '../../../common/enums';
 
 export const FinishSummarySchema = z
   .object({
-    task_id: z.uuid().meta({ description: 'Задание.' }),
+    task_id: z.uuid().meta({
+      description: 'Задание.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     status: z.enum(MarketStatus).meta({
       description: 'Статус маркета после завершения: `collected`.',
       example: MarketStatus.Collected,

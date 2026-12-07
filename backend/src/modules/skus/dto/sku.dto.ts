@@ -17,7 +17,10 @@ export const SkuSourceSchema = z.enum(SkuSource).meta({
 
 export const SkuCategoryRefSchema = z
   .object({
-    id: z.uuid().meta({ description: 'Id категории.' }),
+    id: z.uuid().meta({
+      description: 'Id категории.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     sap_code: z
       .string()
       .nullable()

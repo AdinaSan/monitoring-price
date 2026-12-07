@@ -57,8 +57,14 @@ export type SyncRowItem = z.infer<typeof SyncRowItemSchema>;
 
 export const SyncRowResultSchema = z
   .object({
-    key: z.uuid().meta({ description: 'Ключ изменения из запроса.' }),
-    row_id: z.uuid().meta({ description: 'Id строки.' }),
+    key: z.uuid().meta({
+      description: 'Ключ изменения из запроса.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
+    row_id: z.uuid().meta({
+      description: 'Id строки.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     status: z.enum(SyncItemStatus).meta({
       description:
         '`applied` — сохранено; `conflict` — не применено, у офиса приоритет; `rejected` — ошибка (см. `error`).',
@@ -70,6 +76,7 @@ export const SyncRowResultSchema = z
     marked: z.boolean().meta({
       description:
         'Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`).',
+      example: false,
     }),
     row: AppRowSchema.nullable().meta({
       description:

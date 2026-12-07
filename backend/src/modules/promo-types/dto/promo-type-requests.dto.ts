@@ -83,17 +83,25 @@ export type CreatePromoTypeRequest = z.infer<
 
 export const UpdatePromoTypeRequestSchema = z
   .object({
-    name_ru: name().optional().meta({ description: 'Название на русском.' }),
-    name_uz: name().optional().meta({ description: 'Название на узбекском.' }),
-    name_en: name().optional().meta({ description: 'Название на английском.' }),
+    name_ru: name()
+      .optional()
+      .meta({ description: 'Название на русском.', example: '3+1' }),
+    name_uz: name()
+      .optional()
+      .meta({ description: 'Название на узбекском.', example: '3+1' }),
+    name_en: name()
+      .optional()
+      .meta({ description: 'Название на английском.', example: '3+1' }),
     index_rule: PromoIndexRuleSchema.optional(),
     paid_qty: bundleQty().nullable().optional().meta({
       description:
         'N механики N+M; `null` вместе с `free_qty: null` — убрать механику.',
+      example: 3,
     }),
     free_qty: bundleQty().nullable().optional().meta({
       description:
         'M механики N+M; `null` вместе с `paid_qty: null` — убрать механику.',
+      example: 1,
     }),
     input_fields: inputFields().optional().meta({
       description: 'Поля ввода оператора (весь список заменяется).',
@@ -101,6 +109,7 @@ export const UpdatePromoTypeRequestSchema = z
     is_visible: z.boolean().optional().meta({
       description:
         'Показывать операторам; `false` скрывает тип, история промо остаётся.',
+      example: true,
     }),
   })
   .meta({

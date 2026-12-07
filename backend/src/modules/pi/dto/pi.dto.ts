@@ -66,7 +66,10 @@ export const PiItemSchema = z
 
 export const PiReportSchema = z
   .object({
-    wave_id: z.uuid().meta({ description: 'Волна.' }),
+    wave_id: z.uuid().meta({
+      description: 'Волна.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     official: Official,
     formula: z.string().meta({
       description:
@@ -82,7 +85,9 @@ export const PiReportSchema = z
         'Строк с ценой в 2+ раза от нашей, которые ждут проверки офиса и в PI не вошли.',
       example: 0,
     }),
-    items: z.array(PiItemSchema),
+    items: z.array(PiItemSchema).meta({
+      description: 'Значения PI по разрезам (сеть, регион, категория, КМ).',
+    }),
   })
   .meta({ id: 'PiReport', description: 'Прайс-индекс волны по разрезам.' });
 
@@ -107,26 +112,28 @@ export type MetricPreviewRequest = z.infer<typeof MetricPreviewRequestSchema>;
 
 export const MetricPreviewSchema = z
   .object({
-    items: z.array(
-      z.object({
-        chain_id: Id('Сеть; null — все.'),
-        region_id: Id('Регион; null — все.'),
-        sku_id: Id('SKU; null — все.'),
-        category_id: Id('Категория; null — все.'),
-        km_number: z
-          .int()
-          .nullable()
-          .meta({ description: 'КМ; null — все.', example: null }),
-        value: z.number().nullable().meta({
-          description:
-            'Значение метрики; null — посчитать нельзя (пусто в Excel).',
-          example: 14800,
+    items: z
+      .array(
+        z.object({
+          chain_id: Id('Сеть; null — все.'),
+          region_id: Id('Регион; null — все.'),
+          sku_id: Id('SKU; null — все.'),
+          category_id: Id('Категория; null — все.'),
+          km_number: z
+            .int()
+            .nullable()
+            .meta({ description: 'КМ; null — все.', example: null }),
+          value: z.number().nullable().meta({
+            description:
+              'Значение метрики; null — посчитать нельзя (пусто в Excel).',
+            example: 14800,
+          }),
+          rows: z
+            .int()
+            .meta({ description: 'Строк «SKU × сеть» в разрезе.', example: 6 }),
         }),
-        rows: z
-          .int()
-          .meta({ description: 'Строк «SKU × сеть» в разрезе.', example: 6 }),
-      }),
-    ),
+      )
+      .meta({ description: 'Значения метрики по разрезам.' }),
   })
   .meta({
     id: 'MetricPreview',

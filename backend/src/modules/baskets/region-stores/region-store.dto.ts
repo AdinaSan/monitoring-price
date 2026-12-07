@@ -8,12 +8,22 @@ export const BasketRegionStoreSchema = z
     region_id: z
       .uuid()
       .meta({ description: 'Id региона.', example: REGION_ID_EXAMPLE }),
-    region_name_ru: z.string().meta({ example: 'Самаркандская область' }),
+    region_name_ru: z.string().meta({
+      description: 'Название региона (RU).',
+      example: 'Самаркандская область',
+    }),
     our_store: z
       .object({
-        id: z.uuid().meta({ example: OUR_STORE_ID_EXAMPLE }),
-        code: z.string().meta({ example: 'K215' }),
-        name: z.string().meta({ example: 'Korzinka Самарканд' }),
+        id: z
+          .uuid()
+          .meta({ description: 'Id магазина.', example: OUR_STORE_ID_EXAMPLE }),
+        code: z
+          .string()
+          .meta({ description: 'Код магазина.', example: 'K215' }),
+        name: z.string().meta({
+          description: 'Название магазина.',
+          example: 'Korzinka Самарканд',
+        }),
       })
       .meta({ description: 'Опорный магазин Korzinka в регионе.' }),
   })

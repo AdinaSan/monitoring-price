@@ -10,9 +10,14 @@ import {
 
 const DescriptionSchema = z
   .object({
-    ru: z.string().meta({ description: 'Русский.' }),
-    uz: z.string().meta({ description: 'Узбекский (латиница).' }),
-    en: z.string().meta({ description: 'Английский.' }),
+    ru: z.string().meta({ description: 'Русский.', example: 'Наша цена, сум' }),
+    uz: z.string().meta({
+      description: 'Узбекский (латиница).',
+      example: 'Bizning narx, söm',
+    }),
+    en: z
+      .string()
+      .meta({ description: 'Английский.', example: 'Our price, sum' }),
   })
   .meta({ id: 'FormulaHint', description: 'Подсказка на 3 языках.' });
 
@@ -77,40 +82,46 @@ export type FormulaCheck = z.infer<typeof FormulaCheckSchema>;
 
 export const FormulaCatalogSchema = z
   .object({
-    fields: z.array(
-      z.object({
-        name: z.enum(FormulaField).meta({
-          description: 'Имя поля в формуле.',
-          example: FormulaField.OurPrice,
+    fields: z
+      .array(
+        z.object({
+          name: z.enum(FormulaField).meta({
+            description: 'Имя поля в формуле.',
+            example: FormulaField.OurPrice,
+          }),
+          type: z.enum(FormulaFieldType).meta({
+            description:
+              '`number` — число (пусто — строка не входит в агрегат); `boolean` — да/нет (пусто — нет).',
+            example: FormulaFieldType.Number,
+          }),
+          description: DescriptionSchema,
         }),
-        type: z.enum(FormulaFieldType).meta({
-          description:
-            '`number` — число (пусто — строка не входит в агрегат); `boolean` — да/нет (пусто — нет).',
-          example: FormulaFieldType.Number,
-        }),
-        description: DescriptionSchema,
+      )
+      .meta({
+        description: 'Поля строки, которые можно использовать в формуле.',
       }),
-    ),
-    functions: z.array(
-      z.object({
-        name: z
-          .enum(FormulaFunction)
-          .meta({ description: 'Функция.', example: FormulaFunction.Sum }),
-        kind: z.enum(FunctionKind).meta({
-          description:
-            '`aggregate` — считает по строкам группы; `scalar` — над значениями.',
-          example: FunctionKind.Aggregate,
+    functions: z
+      .array(
+        z.object({
+          name: z
+            .enum(FormulaFunction)
+            .meta({ description: 'Функция.', example: FormulaFunction.Sum }),
+          kind: z.enum(FunctionKind).meta({
+            description:
+              '`aggregate` — считает по строкам группы; `scalar` — над значениями.',
+            example: FunctionKind.Aggregate,
+          }),
+          min_args: z
+            .int()
+            .meta({ description: 'Наименьшее число аргументов.', example: 1 }),
+          max_args: z.int().nullable().meta({
+            description: 'Наибольшее; null — без предела.',
+            example: 2,
+          }),
+          description: DescriptionSchema,
         }),
-        min_args: z
-          .int()
-          .meta({ description: 'Наименьшее число аргументов.', example: 1 }),
-        max_args: z
-          .int()
-          .nullable()
-          .meta({ description: 'Наибольшее; null — без предела.', example: 2 }),
-        description: DescriptionSchema,
-      }),
-    ),
+      )
+      .meta({ description: 'Функции формул: агрегаты и скалярные.' }),
   })
   .meta({
     id: 'FormulaCatalog',

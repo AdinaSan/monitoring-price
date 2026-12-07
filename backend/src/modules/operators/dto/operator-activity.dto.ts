@@ -109,7 +109,10 @@ export const OperatorMarketSchema = z
       .meta({ description: 'Задание.', example: DASHBOARD_EXAMPLE.taskId }),
     store: StoreRefSchema,
     basket: BasketRefSchema,
-    region_id: z.uuid().meta({ description: 'Регион маркета.' }),
+    region_id: z.uuid().meta({
+      description: 'Регион маркета.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     status: z.enum(MarketStatus).meta({
       description: 'Статус маркета в волне.',
       example: MarketStatus.InProgress,

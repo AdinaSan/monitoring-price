@@ -56,6 +56,7 @@ export class FilesController {
   @ApiErrorResponse(ErrorCode.PHOTO_LINK_INVALID, {
     description: 'Подпись неверна или устарела.',
   })
+  @ApiErrorResponse(ErrorCode.INTERNAL_ERROR)
   @ApiErrorResponse(ErrorCode.GONE, {
     description: 'Файл удалён по сроку хранения.',
   })

@@ -18,10 +18,17 @@ export enum RegionPriceSkipReason {
 
 export const RegionPricesResultSchema = z
   .object({
-    our_store: z.object({
-      id: z.uuid(),
-      code: z.string().meta({ example: 'K215' }),
-    }),
+    our_store: z
+      .object({
+        id: z.uuid().meta({
+          description: 'Id магазина Korzinka.',
+          example: '0194a1b2-0000-7000-8000-0000000000e1',
+        }),
+        code: z
+          .string()
+          .meta({ description: 'Код магазина.', example: 'K215' }),
+      })
+      .meta({ description: 'Магазин, чьи цены записаны.' }),
     updated: z.int().min(0).meta({
       description: 'Записано цен (новые и заменённые).',
       example: 98,
@@ -30,7 +37,10 @@ export const RegionPricesResultSchema = z
       .array(
         z.object({
           row: z.int().meta({ description: 'Строка файла.', example: 41 }),
-          code: z.string().meta({ example: '101010102-00099' }),
+          code: z.string().meta({
+            description: 'Код SAP из файла.',
+            example: '101010102-00099',
+          }),
           reason: z.enum(RegionPriceSkipReason).meta({
             description: '`not_in_version` — SKU нет в версии корзины.',
           }),

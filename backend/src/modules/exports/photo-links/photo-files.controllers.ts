@@ -70,6 +70,7 @@ export class PublicPhotoLinkController {
   @ApiErrorResponse(ErrorCode.PHOTO_LINK_INVALID, {
     description: 'Ссылка неверна, отозвана или истекла.',
   })
+  @ApiErrorResponse(ErrorCode.INTERNAL_ERROR)
   @ApiErrorResponse(ErrorCode.GONE, {
     description: 'Файл удалён по сроку хранения.',
   })

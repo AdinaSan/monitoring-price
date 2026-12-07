@@ -74,7 +74,10 @@ export const PhotoFileSchema = z
 
 export const PhotoRowSchema = z
   .object({
-    row_id: z.uuid().meta({ description: 'Строка задания.' }),
+    row_id: z.uuid().meta({
+      description: 'Строка задания.',
+      example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+    }),
     sku: z
       .object({
         id: z
@@ -112,13 +115,22 @@ export const PhotoFeedItemSchema = PhotoFileSchema.extend({
   id: z
     .uuid()
     .meta({ description: 'Id фото.', example: PHOTO_FEED_EXAMPLE.photoId }),
-  task_id: z.uuid().meta({ description: 'Задание (маркет × корзина).' }),
-  region_id: z.uuid().meta({ description: 'Регион маркета.' }),
+  task_id: z.uuid().meta({
+    description: 'Задание (маркет × корзина).',
+    example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+  }),
+  region_id: z.uuid().meta({
+    description: 'Регион маркета.',
+    example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+  }),
   store: StoreRefSchema,
   basket: BasketRefSchema,
   wave: z
     .object({
-      id: z.uuid().meta({ description: 'Id волны.' }),
+      id: z.uuid().meta({
+        description: 'Id волны.',
+        example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+      }),
       iso_year: z.int().meta({ description: 'ISO-год.', example: 2026 }),
       number: z.int().meta({ description: 'Номер волны.', example: 51 }),
     })

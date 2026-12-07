@@ -19,9 +19,15 @@ export const ParameterValueSchema = z
 
 const ParameterLabelSchema = z
   .object({
-    ru: z.string().meta({ example: 'Таймаут блокировки маркета' }),
-    uz: z.string().meta({ example: 'Dökon bandligi taymauti' }),
-    en: z.string().meta({ example: 'Store lock timeout' }),
+    ru: z
+      .string()
+      .meta({ description: 'Русский.', example: 'Таймаут блокировки маркета' }),
+    uz: z
+      .string()
+      .meta({ description: 'Узбекский.', example: 'Dökon bandligi taymauti' }),
+    en: z
+      .string()
+      .meta({ description: 'Английский.', example: 'Store lock timeout' }),
   })
   .meta({
     id: 'ParameterLabel',
@@ -89,8 +95,13 @@ export const ParameterSchema = z
     }),
     updated_by: z
       .object({
-        id: z.uuid().meta({ description: 'Id сотрудника.' }),
-        full_name: z.string().meta({ description: 'ФИО.' }),
+        id: z.uuid().meta({
+          description: 'Id сотрудника.',
+          example: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a01',
+        }),
+        full_name: z
+          .string()
+          .meta({ description: 'ФИО.', example: 'Рустам Саидов' }),
       })
       .nullable()
       .meta({
