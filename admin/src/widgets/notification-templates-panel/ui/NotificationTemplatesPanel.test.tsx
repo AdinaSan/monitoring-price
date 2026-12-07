@@ -79,7 +79,7 @@ describe("Уведомления Telegram: список", () => {
 describe("Письма офису", () => {
   it("предпросмотр письма: тема и текст, без кнопки", async () => {
     await renderSettingsScreen(<NotificationTemplatesPanel channel="email" />);
-    expect(await screen.findByText("Ждут проверки: 2 строки")).toBeInTheDocument();
+    expect(await screen.findByText("Ждут проверки: маркетов 3, строк 214")).toBeInTheDocument();
     expect(screen.getAllByRole("checkbox")).toHaveLength(4);
   });
 });

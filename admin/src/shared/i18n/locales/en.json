@@ -1163,10 +1163,7 @@
     "accepted": "96 rows",
     "thanks": "3 times",
     "link": "t.me/korzinka_price_bot?start=••••",
-    "valid_for": "72 h",
-    "region": "Tashkent city",
-    "file": "prices_wave_51.xlsx",
-    "phone": "+998 90 123 45 67"
+    "valid_for": "72 h"
   },
   "profile_email": {
     "title": "Email notifications",
@@ -1192,5 +1189,21 @@
         "hint": "When the operator phone did not match the invitation"
       }
     }
+  },
+  "notif_samples_email": {
+    "date": "08.12.2026",
+    "markets": "3",
+    "rows": "214",
+    "regions": "Tashkent City, Samarkand Region",
+    "region": "Tashkent City",
+    "basket": "KVI",
+    "wave": "51",
+    "collected": "11",
+    "not_collected": "1",
+    "name": "KVI · wave 51 · Tashkent City",
+    "operator": "Дилноза Юсупова",
+    "phone": "+998 93 555 00 00",
+    "invited_phone": "+998 90 555 11 22",
+    "link": "https://admin.korzinka.uz/review"
   }
 }

@@ -47,8 +47,8 @@
 
 | ID | Задача | Статус | Макет |
 | --- | --- | --- | --- |
-| AD-4.01 | Телеграм-бот: статус, включение и тексты уведомлений на 3 языках с предпросмотром | 🔄 | SettingsBot |
-| AD-4.02 | «Мой профиль»: подписки на письма с API `GET/PUT /admin/me/email-subscriptions` вместо мока (`notification_subscriptions` в `shared/api/mock/context.ts`); список писем — по роли из ответа; «Настройки → Телеграм-бот» и письма — шаблоны `/admin/notification-templates` (каналы `telegram`, `email`) | 🔄 | MyProfile, SettingsBot |
+| AD-4.01 | Телеграм-бот: статус, включение и тексты уведомлений на 3 языках с предпросмотром; сделано (субагент + доработка): уведомления Telegram и письма офису — включение, правка текста на 3 языках с переменными-чипами, ошибки сервера у поля, сброс к стандартному, предпросмотр с примерами (у писем — свои примеры и тема); статус «онлайн» — с heartbeat BOT-4.06 | ✅ | SettingsBot |
+| AD-4.02 | «Мой профиль»: подписки на письма с API `GET/PUT /admin/me/email-subscriptions` вместо мока (`notification_subscriptions` в `shared/api/mock/context.ts`); список писем — по роли из ответа; «Настройки → Телеграм-бот» и письма — шаблоны `/admin/notification-templates` (каналы `telegram`, `email`); сделано: «Уведомления на почту» в профиле через `GET/PUT /admin/me/email-subscriptions`, оптимистичное переключение с откатом, подсказка без почты; поле `notification_subscriptions` убрано из `Me` и `PATCH /admin/me` | ✅ | MyProfile, SettingsBot |
 
 ## S5 · Проверка, дашборд, экспорт
 

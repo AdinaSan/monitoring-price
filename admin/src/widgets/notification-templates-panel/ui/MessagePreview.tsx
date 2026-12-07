@@ -1,7 +1,11 @@
 import { buttonVariants, Button, Card, LangSwitch } from "@pm/ui";
 import type { Locale } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
-import { isSampleVariable, renderTemplate } from "@/entities/notification-template";
+import {
+  isEmailSampleVariable,
+  isSampleVariable,
+  renderTemplate,
+} from "@/entities/notification-template";
 import type { LocalizedText, NotificationTemplate } from "@/shared/api";
 import { LOCALE_OPTIONS } from "@/shared/config/locales";
 import { i18n } from "@/shared/i18n";
@@ -15,12 +19,19 @@ interface MessagePreviewProps {
   onReset: () => void;
 }
 
-/** Подставляет примеры значений на языке предпросмотра (`notif_samples.*`). */
-function renderSample(source: string, language: Locale): string {
+/** Подставляет примеры значений на языке предпросмотра: Telegram — `notif_samples.*`, письма — `notif_samples_email.*`. */
+function renderSample(
+  source: string,
+  language: Locale,
+  channel: NotificationTemplate["channel"],
+): string {
   const sample = i18n.getFixedT(language);
-  return renderTemplate(source, (name) =>
-    isSampleVariable(name) ? sample(`notif_samples.${name}`) : null,
-  );
+  return renderTemplate(source, (name) => {
+    if (channel === "email") {
+      return isEmailSampleVariable(name) ? sample(`notif_samples_email.${name}`) : null;
+    }
+    return isSampleVariable(name) ? sample(`notif_samples.${name}`) : null;
+  });
 }
 
 function pick(text: LocalizedText | null, language: Locale): string | null {
@@ -38,7 +49,7 @@ export function MessagePreview({
 }: MessagePreviewProps) {
   const { t } = useTranslation();
   const subject = pick(template.subject, language);
-  const body = renderSample(template.body[language], language);
+  const body = renderSample(template.body[language], language, template.channel);
   const button = pick(template.button, language);
   const isEmail = template.channel === "email";
   return (
@@ -57,7 +68,9 @@ export function MessagePreview({
       </p>
       <div className="flex flex-col gap-2 rounded-card bg-surface-2 p-4">
         {subject ? (
-          <p className="text-body-strong break-words">{renderSample(subject, language)}</p>
+          <p className="text-body-strong break-words">
+            {renderSample(subject, language, template.channel)}
+          </p>
         ) : null}
         <div
           className={
@@ -70,7 +83,7 @@ export function MessagePreview({
         </div>
         {button ? (
           <span className={buttonVariants({ variant: "secondary", size: "sm" })}>
-            {renderSample(button, language)}
+            {renderSample(button, language, template.channel)}
           </span>
         ) : null}
       </div>

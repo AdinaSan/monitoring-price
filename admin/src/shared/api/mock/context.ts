@@ -47,7 +47,6 @@ export function toMe(record: MockUserRecord): Me {
     created_at: user.created_at,
     auth_method: "password",
     // Устаревшее поле схемы `Me`: подписки теперь живут в `/admin/me/email-subscriptions`.
-    notification_subscriptions: [],
   };
 }
 

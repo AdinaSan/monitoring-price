@@ -1163,10 +1163,7 @@
     "accepted": "96 строк",
     "thanks": "3 раза",
     "link": "t.me/korzinka_price_bot?start=••••",
-    "valid_for": "72 ч",
-    "region": "г. Ташкент",
-    "file": "prices_wave_51.xlsx",
-    "phone": "+998 90 123 45 67"
+    "valid_for": "72 ч"
   },
   "profile_email": {
     "title": "Уведомления на почту",
@@ -1192,5 +1189,21 @@
         "hint": "Когда номер оператора не совпал с приглашением"
       }
     }
+  },
+  "notif_samples_email": {
+    "date": "08.12.2026",
+    "markets": "3",
+    "rows": "214",
+    "regions": "г. Ташкент, Самаркандская область",
+    "region": "г. Ташкент",
+    "basket": "KVI",
+    "wave": "51",
+    "collected": "11",
+    "not_collected": "1",
+    "name": "KVI · волна 51 · г. Ташкент",
+    "operator": "Дилноза Юсупова",
+    "phone": "+998 93 555 00 00",
+    "invited_phone": "+998 90 555 11 22",
+    "link": "https://admin.korzinka.uz/review"
   }
 }

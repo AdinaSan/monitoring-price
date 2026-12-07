@@ -6,7 +6,10 @@ export {
   useUpdateTemplate,
 } from "./api/use-notification-templates";
 export {
+  EMAIL_SAMPLE_VARIABLES,
+  isEmailSampleVariable,
   isSampleVariable,
+  type EmailSampleVariable,
   renderTemplate,
   SAMPLE_VARIABLES,
   type SampleVariable,

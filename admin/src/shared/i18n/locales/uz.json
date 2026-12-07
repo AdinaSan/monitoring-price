@@ -1163,10 +1163,7 @@
     "accepted": "96 ta qator",
     "thanks": "3 marta",
     "link": "t.me/korzinka_price_bot?start=••••",
-    "valid_for": "72 soat",
-    "region": "Toshkent sh.",
-    "file": "prices_wave_51.xlsx",
-    "phone": "+998 90 123 45 67"
+    "valid_for": "72 soat"
   },
   "profile_email": {
     "title": "Pochtaga bildirishnomalar",
@@ -1192,5 +1189,21 @@
         "hint": "Operator raqami taklifnomaga mos kelmaganda"
       }
     }
+  },
+  "notif_samples_email": {
+    "date": "08.12.2026",
+    "markets": "3",
+    "rows": "214",
+    "regions": "Toshkent shahri, Samarqand viloyati",
+    "region": "Toshkent shahri",
+    "basket": "KVI",
+    "wave": "51",
+    "collected": "11",
+    "not_collected": "1",
+    "name": "KVI · 51-davr · Toshkent shahri",
+    "operator": "Дилноза Юсупова",
+    "phone": "+998 93 555 00 00",
+    "invited_phone": "+998 90 555 11 22",
+    "link": "https://admin.korzinka.uz/review"
   }
 }
