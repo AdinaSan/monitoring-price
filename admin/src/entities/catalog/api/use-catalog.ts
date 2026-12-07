@@ -28,11 +28,12 @@ export function useCategories(query: CategoriesQuery) {
 }
 
 /** SKU с фильтрами, сортировкой и страницей (`GET /admin/skus`). */
-export function useSkus(query: SkusQuery) {
+export function useSkus(query: SkusQuery, enabled = true) {
   return useQuery({
     queryKey: catalogKeys.skuList(query),
     queryFn: () => adminApi.listSkus(query),
     placeholderData: keepPreviousData,
+    enabled,
   });
 }
 

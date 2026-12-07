@@ -14,6 +14,7 @@ export const ROUTES = {
   settingsSkusImport: "/settings/skus/import",
   settingsLocations: "/settings/locations",
   settingsParameters: "/settings/parameters",
+  settingsMetrics: "/settings/metrics",
   settingsRoles: "/settings/roles",
   settingsBot: "/settings/bot",
   login: "/login",

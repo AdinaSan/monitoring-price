@@ -16,6 +16,7 @@ export const ROUTE_PERMISSION = {
   [ROUTES.settingsSkusImport]: "settings.manage",
   [ROUTES.settingsLocations]: "settings.manage",
   [ROUTES.settingsParameters]: "settings.manage",
+  [ROUTES.settingsMetrics]: "settings.manage",
   [ROUTES.settingsBot]: "settings.manage",
   [ROUTES.settingsRoles]: "users.manage",
 } as const satisfies Partial<Record<string, Permission>>;
@@ -34,6 +35,7 @@ export const SECTION_ORDER: readonly GuardedRoute[] = [
   ROUTES.settingsSkus,
   ROUTES.settingsLocations,
   ROUTES.settingsParameters,
+  ROUTES.settingsMetrics,
   ROUTES.settingsBot,
   ROUTES.settingsRoles,
 ];
@@ -44,6 +46,7 @@ export const SETTINGS_ROUTES: readonly GuardedRoute[] = [
   ROUTES.settingsSkus,
   ROUTES.settingsLocations,
   ROUTES.settingsParameters,
+  ROUTES.settingsMetrics,
   ROUTES.settingsBot,
   ROUTES.settingsRoles,
 ];

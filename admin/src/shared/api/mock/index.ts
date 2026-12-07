@@ -10,6 +10,7 @@ import { createCatalogHandlers } from "./catalog";
 import { createDirectoryHandlers } from "./directory";
 import { createLocationHandlers } from "./locations";
 import { seedLocations } from "./locations-seed";
+import { createMetricHandlers } from "./metrics";
 import { createNotificationHandlers } from "./notifications";
 import { createOurStoreHandlers } from "./our-stores";
 import { createParameterHandlers } from "./parameters";
@@ -53,7 +54,7 @@ function readStoredLogin(storage: MockStorage | null): string | null {
 }
 
 /**
- * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список, приглашения, отвязка, журнал доступа), справочник SKU и категории, регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, корзины (расписание, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма.
+ * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список, приглашения, отвязка, журнал доступа), справочник SKU и категории, регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (расписание, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма.
  * Журнал аудита (`/admin/audit`) не мокается: экрана для него пока нет. Данные сбрасываются перезагрузкой вкладки,
  * кроме признака «вошёл» (localStorage).
  */
@@ -95,6 +96,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createOurStoreHandlers(ctx, locations),
     ...createParameterHandlers(ctx),
     ...createPromoTypeHandlers(ctx),
+    ...createMetricHandlers(ctx, baskets, locations),
     ...createBasketHandlers(ctx, baskets, locations),
     ...createVersionHandlers(ctx, baskets),
     ...createImportHandlers(ctx, baskets),
