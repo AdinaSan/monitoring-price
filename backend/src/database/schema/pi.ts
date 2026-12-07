@@ -5,6 +5,7 @@ import {
   index,
   integer,
   pgTable,
+  text,
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
@@ -50,6 +51,9 @@ export const piSnapshots = pgTable(
     ourTurnover: turnoverSum(),
     /** Знаменатель: оборот конкурента по найденным SKU, сум. */
     competitorTurnover: turnoverSum(),
+    /** Формула метрики `pi`, по которой посчитан снимок (Q-48), и её версия в справочнике. */
+    formula: text(),
+    metricVersion: integer(),
   },
   (t) => [
     unique('pi_snapshots_slice_uq')

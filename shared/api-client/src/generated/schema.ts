@@ -2239,6 +2239,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/pi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Прайс-индекс волны
+         * @description Прайс-индекс волны по разрезам: сеть в регионе, сеть во всех регионах, сеть × категория, сеть × КМ (право `indexes.view`, только свои регионы).
+         *
+         *     - Формула — метрика `pi` из «Метрики и формулы» (по умолчанию Σ(наша цена × Q) / Σ(цена конкурента × Q) по найденным SKU); в ответе формула и её версия.
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик по всем внесённым ценам.
+         *     - Наша цена: парный зональный магазин → опорный магазин корзины в регионе → РЦ корзины. Цена конкурента: базар — средняя «от–до», аналог и другая фасовка — пересчёт на нашу фасовку, промо «учитывать» — «N+M» за штуку и цена по карте, иначе цена на полке (Q-41, Q-44, Q-50).
+         *     - У сети в регионе цена SKU — из основного магазина, резервный — только для SKU, не найденных в основном (Q-43).
+         *     - Цена в 2+ раза от нашей не входит до проверки офиса: их число — `pending_check`.
+         *     - Покрытие «N из M» без порога.
+         */
+        get: operations["piReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/pi/recalculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Пересчитать официальный PI
+         * @description Пересчитывает и сохраняет официальный снимок PI волны (`pi_snapshots`) по действующей формуле — кнопка «Пересчитать» после смены формулы (Q-48). Право `review.approve`.
+         *
+         *     - В снимок идут разрезы «сеть в регионе» и «сеть во всех регионах» по утверждённым маркетам видимых регионов; снимок хранит формулу и её версию. Прежний снимок волны заменяется.
+         */
+        post: operations["piRecalculate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Предпросмотр формулы на волне
+         * @description Считает формулу (можно несохранённую) на данных волны — предпросмотр в «Метрики и формулы» (право `settings.manage`, только свои регионы).
+         *
+         *     - Разрезы — по уровню: `sku` — регион × SKU; `competitor` — сеть в регионе и сеть во всех регионах; `category`, `km` — сеть × категория/КМ; `basket` — регион и вся волна; `region`; `wave`.
+         *     - По умолчанию черновик (`official = false`). Ошибка в формуле — 422 `METRIC_FORMULA_INVALID`.
+         */
+        post: operations["metricPreviewPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -6725,6 +6797,170 @@ export interface components {
              * @enum {string}
              */
             level?: "sku" | "competitor" | "basket" | "category" | "km" | "region" | "wave";
+        };
+        /** @description Прайс-индекс волны по разрезам. */
+        PiReport: {
+            /**
+             * Format: uuid
+             * @description Волна.
+             */
+            wave_id: string;
+            /**
+             * @description true — официальный PI: только утверждённые маркеты (Q-41); false — черновик по всем внесённым ценам.
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Формула метрики `pi`, по которой посчитано (из справочника метрик).
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы.
+             * @example 1
+             */
+            formula_version: number;
+            /**
+             * @description Строк с ценой в 2+ раза от нашей, которые ждут проверки офиса и в PI не вошли.
+             * @example 0
+             */
+            pending_check: number;
+            items: components["schemas"]["PiItem"][];
+        };
+        PiItem: {
+            /**
+             * @description Разрез: `chain_region` — сеть в регионе; `chain` — сеть во всех регионах; `chain_category` — сеть × категория; `chain_km` — сеть × КМ.
+             * @example chain_region
+             * @enum {string}
+             */
+            slice: "chain_region" | "chain" | "chain_category" | "chain_km";
+            /**
+             * Format: uuid
+             * @description Сеть (конкурент).
+             * @example null
+             */
+            chain_id: string | null;
+            /**
+             * Format: uuid
+             * @description Регион; null — все регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * Format: uuid
+             * @description Категория в разрезе `chain_category`; null — без категории или не этот разрез.
+             * @example null
+             */
+            category_id: string | null;
+            /**
+             * @description Номер КМ в разрезе `chain_km`.
+             * @example null
+             */
+            km_number: number | null;
+            /**
+             * @description PI по формуле метрики `pi` (полная точность; на экране — 2 знака). null — нет найденных SKU.
+             * @example 0.989467
+             */
+            pi: number | null;
+            /**
+             * @description Найдено SKU (входят в PI).
+             * @example 60
+             */
+            found: number;
+            /**
+             * @description Всего SKU в разрезе («N из M»).
+             * @example 101
+             */
+            total: number;
+            /**
+             * @description Из найденных — по аналогу.
+             * @example 4
+             */
+            analog: number;
+        };
+        PiRecalculateRequest: {
+            /**
+             * Format: uuid
+             * @description Волна.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+        };
+        PiRecalculateResult: {
+            /**
+             * @description Сколько разрезов записано в снимок (сеть в регионе и сеть во всех регионах).
+             * @example 24
+             */
+            snapshots: number;
+        };
+        MetricPreviewRequest: {
+            /**
+             * Format: uuid
+             * @description Волна.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * @description Формула (можно несохранённую из редактора).
+             * @example MEDIAN(competitor_price, found)
+             */
+            formula: string;
+            /**
+             * @description Уровень: в каких разрезах считать (как у метрики).
+             * @example sku
+             * @enum {string}
+             */
+            level: "sku" | "competitor" | "basket" | "category" | "km" | "region" | "wave";
+            /**
+             * @description true — официальный PI: только утверждённые маркеты (Q-41); false — черновик по всем внесённым ценам.
+             * @default false
+             * @example true
+             */
+            official: boolean;
+        };
+        /** @description Значения формулы на данных волны. */
+        MetricPreview: {
+            items: {
+                /**
+                 * Format: uuid
+                 * @description Сеть; null — все.
+                 * @example null
+                 */
+                chain_id: string | null;
+                /**
+                 * Format: uuid
+                 * @description Регион; null — все.
+                 * @example null
+                 */
+                region_id: string | null;
+                /**
+                 * Format: uuid
+                 * @description SKU; null — все.
+                 * @example null
+                 */
+                sku_id: string | null;
+                /**
+                 * Format: uuid
+                 * @description Категория; null — все.
+                 * @example null
+                 */
+                category_id: string | null;
+                /**
+                 * @description КМ; null — все.
+                 * @example null
+                 */
+                km_number: number | null;
+                /**
+                 * @description Значение метрики; null — посчитать нельзя (пусто в Excel).
+                 * @example 14800
+                 */
+                value: number | null;
+                /**
+                 * @description Строк «SKU × сеть» в разрезе.
+                 * @example 6
+                 */
+                rows: number;
+            }[];
         };
         /** @description Постраничный список. */
         BasketPage: {
@@ -20104,6 +20340,242 @@ export interface operations {
                 };
             };
             /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    piReport: {
+        parameters: {
+            query: {
+                /** @description Волна. */
+                wave_id: string;
+                /** @description `true` (по умолчанию) — официальный PI по утверждённым маркетам; `false` — черновик. */
+                official?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PI по разрезам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PiReport"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    piRecalculate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PiRecalculateRequest"];
+            };
+        };
+        responses: {
+            /** @description Снимок записан. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PiRecalculateResult"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricPreviewPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetricPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Значения по разрезам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricPreview"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.
+             */
             422: {
                 headers: {
                     [name: string]: unknown;

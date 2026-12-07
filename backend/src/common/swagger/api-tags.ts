@@ -26,6 +26,7 @@ export enum ApiTag {
   AdminNotifications = 'Admin · Settings · Notifications',
   AdminBot = 'Admin · Settings · Bot',
   AdminMetrics = 'Admin · Settings · Metrics',
+  AdminIndexes = 'Admin · Indexes',
   // waves
   AdminBaskets = 'Admin · Settings · Baskets',
   AdminBasketVersions = 'Admin · Settings · Basket versions',
@@ -113,6 +114,11 @@ export const API_TAGS: readonly ApiTagInfo[] = [
     name: ApiTag.AdminBot,
     description:
       'Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`).',
+  },
+  {
+    name: ApiTag.AdminIndexes,
+    description:
+      'Прайс-индекс (PI) волны по сетям, регионам, категориям и КМ на формулах из «Метрики и формулы» (BE-5.07, Q-41, Q-48): черновик и официальный по утверждённым маркетам, снимок с версией формулы. Право `indexes.view`, данные только своих регионов.',
   },
   {
     name: ApiTag.AdminMetrics,

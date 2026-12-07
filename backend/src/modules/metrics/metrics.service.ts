@@ -14,6 +14,7 @@ import {
 } from './defaults/standard-metrics';
 import type { CreateMetric, Metric, UpdateMetric } from './dto/metric.dto';
 import { compileOrThrow } from './formula-check';
+import type { CompiledFormula } from './formula';
 import {
   type MetricEditable,
   metricDiff,
@@ -29,6 +30,12 @@ export enum MetricConflict {
 }
 
 type AuditDiff = Record<string, { old: unknown; new: unknown }>;
+
+/** Метрика и её разобранная формула. */
+export interface ActiveMetric {
+  metric: Metric;
+  formula: CompiledFormula;
+}
 
 /**
  * Справочник метрик (BE-5.17, Q-48): стандартные метрики из кода с правками офиса и свои метрики.
@@ -52,6 +59,17 @@ export class MetricsService {
       .filter((row) => !row.isStandard && row.archivedAt === null)
       .map((row) => metricView(undefined, row));
     return [...standard, ...custom];
+  }
+
+  /** Действующие метрики с разобранными формулами — для расчётов (BE-5.18). */
+  async active(executor?: DbExecutor): Promise<Map<string, ActiveMetric>> {
+    const metrics = await this.list(executor);
+    return new Map(
+      metrics.map((metric) => [
+        metric.code,
+        { metric, formula: compileOrThrow(metric.formula) },
+      ]),
+    );
   }
 
   async create(request: CreateMetric, actor: ActorContext): Promise<Metric> {

@@ -23488,6 +23488,603 @@
         ]
       }
     },
+    "/api/v1/admin/pi": {
+      "get": {
+        "description": "Прайс-индекс волны по разрезам: сеть в регионе, сеть во всех регионах, сеть × категория, сеть × КМ (право `indexes.view`, только свои регионы).\n\n- Формула — метрика `pi` из «Метрики и формулы» (по умолчанию Σ(наша цена × Q) / Σ(цена конкурента × Q) по найденным SKU); в ответе формула и её версия.\n- `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик по всем внесённым ценам.\n- Наша цена: парный зональный магазин → опорный магазин корзины в регионе → РЦ корзины. Цена конкурента: базар — средняя «от–до», аналог и другая фасовка — пересчёт на нашу фасовку, промо «учитывать» — «N+M» за штуку и цена по карте, иначе цена на полке (Q-41, Q-44, Q-50).\n- У сети в регионе цена SKU — из основного магазина, резервный — только для SKU, не найденных в основном (Q-43).\n- Цена в 2+ раза от нашей не входит до проверки офиса: их число — `pending_check`.\n- Покрытие «N из M» без порога.",
+        "operationId": "piReport",
+        "parameters": [
+          {
+            "name": "wave_id",
+            "required": true,
+            "in": "query",
+            "description": "Волна.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Волна.",
+              "example": "019a8d2e-4c10-7f00-8000-000000000051"
+            }
+          },
+          {
+            "name": "official",
+            "required": false,
+            "in": "query",
+            "description": "`true` (по умолчанию) — официальный PI по утверждённым маркетам; `false` — черновик.",
+            "schema": {
+              "description": "`true` (по умолчанию) — официальный PI по утверждённым маркетам; `false` — черновик.",
+              "example": "true",
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PI по разрезам.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PiReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Soʻralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Прайс-индекс волны",
+        "tags": [
+          "Admin · Indexes"
+        ],
+        "x-required-permissions": [
+          "indexes.view"
+        ]
+      }
+    },
+    "/api/v1/admin/pi/recalculate": {
+      "post": {
+        "description": "Пересчитывает и сохраняет официальный снимок PI волны (`pi_snapshots`) по действующей формуле — кнопка «Пересчитать» после смены формулы (Q-48). Право `review.approve`.\n\n- В снимок идут разрезы «сеть в регионе» и «сеть во всех регионах» по утверждённым маркетам видимых регионов; снимок хранит формулу и её версию. Прежний снимок волны заменяется.",
+        "operationId": "piRecalculate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PiRecalculateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Снимок записан.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PiRecalculateResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Soʻralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Пересчитать официальный PI",
+        "tags": [
+          "Admin · Indexes"
+        ],
+        "x-required-permissions": [
+          "review.approve"
+        ]
+      }
+    },
+    "/api/v1/admin/metrics/preview": {
+      "post": {
+        "description": "Считает формулу (можно несохранённую) на данных волны — предпросмотр в «Метрики и формулы» (право `settings.manage`, только свои регионы).\n\n- Разрезы — по уровню: `sku` — регион × SKU; `competitor` — сеть в регионе и сеть во всех регионах; `category`, `km` — сеть × категория/КМ; `basket` — регион и вся волна; `region`; `wave`.\n- По умолчанию черновик (`official = false`). Ошибка в формуле — 422 `METRIC_FORMULA_INVALID`.",
+        "operationId": "metricPreviewPreview",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetricPreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Значения по разрезам.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricPreview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Soʻralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "METRIC_FORMULA_INVALID": {
+                    "summary": "METRIC_FORMULA_INVALID",
+                    "value": {
+                      "code": "METRIC_FORMULA_INVALID",
+                      "message_ru": "Формула с ошибкой. Исправьте выделенное место.",
+                      "message_uz": "Formulada xato bor. Belgilangan joyni tuzating.",
+                      "message_en": "The formula has an error. Fix the highlighted place.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Предпросмотр формулы на волне",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/baskets": {
       "get": {
         "description": "Постраничный список корзин с расписанием, активной версией и счётчиками конкурентов и маркетов.\n\n- Кто вызывает: все офисные роли (`dashboard.view`) — списки корзин нужны фильтрам волн, проверки и экспорта.\n- Сортировка по коду. По умолчанию только действующие (`archive=active`).",
@@ -36462,6 +37059,10 @@
       "description": "Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`)."
     },
     {
+      "name": "Admin · Indexes",
+      "description": "Прайс-индекс (PI) волны по сетям, регионам, категориям и КМ на формулах из «Метрики и формулы» (BE-5.07, Q-41, Q-48): черновик и официальный по утверждённым маркетам, снимок с версией формулы. Право `indexes.view`, данные только своих регионов."
+    },
+    {
       "name": "Admin · Settings · Metrics",
       "description": "Справочник метрик и формул («Настройки → Метрики и формулы», Q-48): формулы в стиле Excel для PI, медианы, покрытия и других метрик дашбордов, индексов и выгрузки. Стандартные метрики из ТЗ меняются и сбрасываются, свои — добавляются. Только суперадмин (`settings.manage`)."
     },
@@ -42666,6 +43267,300 @@
           }
         },
         "description": "Передаются только меняемые поля."
+      },
+      "PiReport": {
+        "type": "object",
+        "properties": {
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Волна."
+          },
+          "official": {
+            "type": "boolean",
+            "description": "true — официальный PI: только утверждённые маркеты (Q-41); false — черновик по всем внесённым ценам.",
+            "example": true
+          },
+          "formula": {
+            "type": "string",
+            "description": "Формула метрики `pi`, по которой посчитано (из справочника метрик).",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)"
+          },
+          "formula_version": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Версия формулы.",
+            "example": 1
+          },
+          "pending_check": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Строк с ценой в 2+ раза от нашей, которые ждут проверки офиса и в PI не вошли.",
+            "example": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PiItem"
+            }
+          }
+        },
+        "required": [
+          "wave_id",
+          "official",
+          "formula",
+          "formula_version",
+          "pending_check",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Прайс-индекс волны по разрезам."
+      },
+      "PiItem": {
+        "type": "object",
+        "properties": {
+          "slice": {
+            "type": "string",
+            "enum": [
+              "chain_region",
+              "chain",
+              "chain_category",
+              "chain_km"
+            ],
+            "description": "Разрез: `chain_region` — сеть в регионе; `chain` — сеть во всех регионах; `chain_category` — сеть × категория; `chain_km` — сеть × КМ.",
+            "example": "chain_region"
+          },
+          "chain_id": {
+            "nullable": true,
+            "description": "Сеть (конкурент).",
+            "example": null,
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "region_id": {
+            "nullable": true,
+            "description": "Регион; null — все регионы.",
+            "example": null,
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "category_id": {
+            "nullable": true,
+            "description": "Категория в разрезе `chain_category`; null — без категории или не этот разрез.",
+            "example": null,
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "km_number": {
+            "nullable": true,
+            "description": "Номер КМ в разрезе `chain_km`.",
+            "example": null,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pi": {
+            "nullable": true,
+            "description": "PI по формуле метрики `pi` (полная точность; на экране — 2 знака). null — нет найденных SKU.",
+            "example": 0.989467,
+            "type": "number"
+          },
+          "found": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Найдено SKU (входят в PI).",
+            "example": 60
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Всего SKU в разрезе («N из M»).",
+            "example": 101
+          },
+          "analog": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Из найденных — по аналогу.",
+            "example": 4
+          }
+        },
+        "required": [
+          "slice",
+          "chain_id",
+          "region_id",
+          "category_id",
+          "km_number",
+          "pi",
+          "found",
+          "total",
+          "analog"
+        ],
+        "additionalProperties": false
+      },
+      "PiRecalculateRequest": {
+        "type": "object",
+        "properties": {
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Волна.",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          }
+        },
+        "required": [
+          "wave_id"
+        ]
+      },
+      "PiRecalculateResult": {
+        "type": "object",
+        "properties": {
+          "snapshots": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Сколько разрезов записано в снимок (сеть в регионе и сеть во всех регионах).",
+            "example": 24
+          }
+        },
+        "required": [
+          "snapshots"
+        ],
+        "additionalProperties": false
+      },
+      "MetricPreviewRequest": {
+        "type": "object",
+        "properties": {
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Волна.",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Формула (можно несохранённую из редактора).",
+            "example": "MEDIAN(competitor_price, found)"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "sku",
+              "competitor",
+              "basket",
+              "category",
+              "km",
+              "region",
+              "wave"
+            ],
+            "description": "Уровень: в каких разрезах считать (как у метрики).",
+            "example": "sku"
+          },
+          "official": {
+            "default": false,
+            "type": "boolean",
+            "description": "true — официальный PI: только утверждённые маркеты (Q-41); false — черновик по всем внесённым ценам.",
+            "example": true
+          }
+        },
+        "required": [
+          "wave_id",
+          "formula",
+          "level"
+        ]
+      },
+      "MetricPreview": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chain_id": {
+                  "nullable": true,
+                  "description": "Сеть; null — все.",
+                  "example": null,
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "region_id": {
+                  "nullable": true,
+                  "description": "Регион; null — все.",
+                  "example": null,
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "sku_id": {
+                  "nullable": true,
+                  "description": "SKU; null — все.",
+                  "example": null,
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "category_id": {
+                  "nullable": true,
+                  "description": "Категория; null — все.",
+                  "example": null,
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "km_number": {
+                  "nullable": true,
+                  "description": "КМ; null — все.",
+                  "example": null,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "value": {
+                  "nullable": true,
+                  "description": "Значение метрики; null — посчитать нельзя (пусто в Excel).",
+                  "example": 14800,
+                  "type": "number"
+                },
+                "rows": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Строк «SKU × сеть» в разрезе.",
+                  "example": 6
+                }
+              },
+              "required": [
+                "chain_id",
+                "region_id",
+                "sku_id",
+                "category_id",
+                "km_number",
+                "value",
+                "rows"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Значения формулы на данных волны."
       },
       "BasketPage": {
         "type": "object",

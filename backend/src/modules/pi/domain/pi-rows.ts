@@ -26,7 +26,9 @@ export function buildPiRows(sources: readonly PiSourceRow[]): PiRow[] {
   const groups = new Map<string, PiSourceRow[]>();
   for (const source of sources) {
     const key = [source.chainId, source.regionId, source.skuId].join('|');
-    groups.set(key, [...(groups.get(key) ?? []), source]);
+    const members = groups.get(key);
+    if (members) members.push(source);
+    else groups.set(key, [source]);
   }
   return [...groups.values()].map((group) => toPiRow(pick(group)));
 }
