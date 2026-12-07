@@ -6,9 +6,12 @@
   "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && bun scripts/check-bundle-size.ts",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
+    "check:bundle": "bun scripts/check-bundle-size.ts",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -31,6 +34,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@pm/eslint-config": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
