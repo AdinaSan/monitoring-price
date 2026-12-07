@@ -71,6 +71,9 @@ export const router = createBrowserRouter([
                   guarded(ROUTES.settingsParameters, () =>
                     import("@/pages/settings-parameters").then((m) => m.SettingsParametersPage),
                   ),
+                  guarded(ROUTES.settingsMetrics, () =>
+                    import("@/pages/settings-metrics").then((m) => m.SettingsMetricsPage),
+                  ),
                   guarded(ROUTES.settingsRoles, () =>
                     import("@/pages/settings-roles").then((m) => m.SettingsRolesPage),
                   ),

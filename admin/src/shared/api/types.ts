@@ -3,6 +3,7 @@ import type { components, operations } from "@pm/api-client";
 export * from "./types-baskets";
 export * from "./types-assignments";
 export * from "./types-notifications";
+export * from "./types-metrics";
 
 type Schemas = components["schemas"];
 

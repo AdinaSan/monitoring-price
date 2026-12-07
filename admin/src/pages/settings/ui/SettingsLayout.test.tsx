@@ -41,6 +41,7 @@ describe("Настройки: навигация по разделам", () => {
       i18n.t("sections.settings_skus"),
       i18n.t("sections.settings_locations"),
       i18n.t("sections.settings_parameters"),
+      i18n.t("sections.settings_metrics"),
       i18n.t("sections.settings_bot"),
       i18n.t("sections.settings_roles"),
     ]);
@@ -66,7 +67,7 @@ describe("Настройки: навигация по разделам", () => {
     await signIn("r.saidov");
     const { router } = renderRoutes(routes, "/settings");
     const list = await screen.findByRole("navigation", { name: i18n.t("sections.settings") });
-    expect(within(list).getAllByRole("link")).toHaveLength(6);
+    expect(within(list).getAllByRole("link")).toHaveLength(7);
     expect(router.state.location.pathname).toBe("/settings");
 
     const user = userEvent.setup();

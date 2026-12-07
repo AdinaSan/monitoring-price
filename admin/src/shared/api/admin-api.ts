@@ -22,6 +22,7 @@ import type { BasketsApi } from "./baskets-api";
 import type { CatalogApi } from "./catalog-api";
 import type { ImportsApi } from "./imports-api";
 import type { LocationsApi } from "./locations-api";
+import type { MetricsApi } from "./metrics-api";
 import type { NotificationsApi } from "./notifications-api";
 import type { SettingsApi } from "./settings-api";
 
@@ -35,6 +36,7 @@ export interface AdminApi
     CatalogApi,
     LocationsApi,
     SettingsApi,
+    MetricsApi,
     BasketsApi,
     ImportsApi,
     AssignmentsApi,

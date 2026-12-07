@@ -4,6 +4,7 @@ import { env } from "@/shared/config/env";
 import { delegateCatalog, delegateLocations, delegateSettings } from "./delegate";
 import { delegateBaskets, delegateImports } from "./delegate-baskets";
 import { delegateAssignments } from "./delegate-assignments";
+import { delegateMetrics } from "./delegate-metrics";
 import { delegateNotifications } from "./delegate-notifications";
 import { createRealAdminApi } from "./real/real-admin-api";
 
@@ -43,6 +44,7 @@ export const adminApi: AdminApi = {
   ...delegateCatalog(() => implementation),
   ...delegateLocations(() => implementation),
   ...delegateSettings(() => implementation),
+  ...delegateMetrics(() => implementation),
   ...delegateBaskets(() => implementation),
   ...delegateImports(() => implementation),
   ...delegateAssignments(() => implementation),
