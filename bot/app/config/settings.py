@@ -3,13 +3,18 @@
 import re
 from enum import StrEnum
 from functools import lru_cache
-from typing import Self
+from pathlib import Path
+from typing import Any, Self
 
-from pydantic import Field, HttpUrl, SecretStr, model_validator
+from pydantic import Field, HttpUrl, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.config.constants import (
     DEFAULT_INVITATION_TTL_HOURS,
+    DEFAULT_LIVENESS_FILE,
+    DEFAULT_LIVENESS_INTERVAL_SECONDS,
+    DEFAULT_LIVENESS_MAX_AGE_SECONDS,
+    DEFAULT_SENTRY_ENVIRONMENT,
     DEFAULT_STRANGER_TTL_SECONDS,
     DEFAULT_TIMEZONE,
     SECONDS_PER_HOUR,
@@ -93,6 +98,45 @@ class Settings(BaseSettings):
         default=DEFAULT_TIMEZONE, description="Часовой пояс дат в сообщениях"
     )
     outbox: OutboxSettings = Field(default_factory=OutboxSettings)
+
+    sentry_dsn: SecretStr | None = Field(
+        default=None, description="DSN Sentry; пусто — отправка ошибок выключена (no-op)"
+    )
+    sentry_environment: str = Field(
+        default=DEFAULT_SENTRY_ENVIRONMENT, min_length=1, description="Окружение в Sentry"
+    )
+    sentry_release: str | None = Field(default=None, description="Версия релиза для Sentry")
+    sentry_traces_sample_rate: float = Field(
+        default=0.0, ge=0, le=1, description="Доля трассировок (0 — не собирать)"
+    )
+
+    liveness_file: Path = Field(
+        default=Path(DEFAULT_LIVENESS_FILE),
+        description="Файл, mtime которого обновляет работающий бот; читает healthcheck контейнера",
+    )
+    liveness_interval_seconds: float = Field(
+        default=DEFAULT_LIVENESS_INTERVAL_SECONDS, gt=0, description="Как часто обновлять файл"
+    )
+    liveness_max_age_seconds: float = Field(
+        default=DEFAULT_LIVENESS_MAX_AGE_SECONDS,
+        gt=0,
+        description="Файл старше этого значения — бот считается зависшим",
+    )
+
+    @field_validator(
+        "webhook_base_url",
+        "webhook_secret",
+        "mini_app_direct_link",
+        "sentry_dsn",
+        "sentry_release",
+        mode="before",
+    )
+    @classmethod
+    def _empty_to_none(cls, value: Any) -> Any:
+        """Пустая строка из env-файла (`VAR=`) означает «не задано»."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @model_validator(mode="after")
     def _check_webhook(self) -> Self:

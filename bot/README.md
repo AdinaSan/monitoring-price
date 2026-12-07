@@ -102,3 +102,10 @@ uv run ruff format --check
 uv run mypy app
 uv run pytest
 ```
+
+## Docker, логи, Sentry, healthcheck (BOT-6.02)
+
+- **Образ:** `bot/Dockerfile` (multi-stage: `uv sync --frozen --no-dev` -> slim-образ только с venv, непривилегированный пользователь `bot`, uid 10001). Сборка: `docker build -t pm-bot bot`. В составе стека — `docker/docker-compose.prod.yml`, инструкция — `docs/deploy.md`.
+- **Логи:** structlog, в образе `LOG_FORMAT=json` (одна JSON-строка на запись с полями `timestamp`, `level`, `event`, `service=bot`).
+- **Sentry:** `SENTRY_DSN` пуст -> отправка выключена (no-op, пакет не инициализируется). Заданный DSN включает отправку необработанных ошибок aiogram/asyncio и записей `log.error(..., exc_info=...)`; `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_TRACES_SAMPLE_RATE` настраивают окружение, релиз и долю трассировок. Персональные данные в Sentry не отправляются.
+- **Healthcheck:** работающий бот каждые `LIVENESS_INTERVAL_SECONDS` обновляет файл `LIVENESS_FILE`, `python -m app.healthcheck` возвращает 0, если файл не старше `LIVENESS_MAX_AGE_SECONDS`. Так проверяются и polling, и webhook; недоступность бэкенда healthcheck не ломает (она видна по статусу «онлайн» в админке, BOT-4.06).

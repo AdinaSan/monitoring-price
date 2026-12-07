@@ -1,0 +1,328 @@
+# Production-стек «Мониторинг цен Korzinka»: PostgreSQL, Redis, backend, бот, Caddy (HTTPS + SPA), бэкапы.
+# Запуск и все команды - через docker/prod.sh (подставляет docker/.env.prod), см. docs/deploy.md.
+# Версии PostgreSQL и Redis совпадают с разработкой (docker-compose.dev.yml).
+# Наружу открыты только порты 80 и 443 контейнера web; БД и Redis доступны лишь во внутренней сети.
+
+name: price-monitoring-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-backend-image: &backend-image
+  image: ${IMAGE_PREFIX:-pm}/backend:${IMAGE_TAG:-latest}
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+
+# Общие переменные backend: рабочий сервис, миграции и сид читают одну конфигурацию.
+x-backend-env: &backend-env
+  NODE_ENV: production
+  TZ: ${TZ:-Asia/Tashkent}
+  APP_TZ: ${TZ:-Asia/Tashkent}
+  LOG_LEVEL: ${BACKEND_LOG_LEVEL:-info}
+  API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+  DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+  CORS_ORIGINS: https://${ADMIN_DOMAIN},https://${APP_DOMAIN}
+  ADMIN_APP_URL: https://${ADMIN_DOMAIN}
+  API_PUBLIC_URL: https://${API_DOMAIN}
+  SMTP_HOST: ${SMTP_HOST:?SMTP_HOST is required}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_SECURE: ${SMTP_SECURE:-true}
+  SMTP_USER: ${SMTP_USER:?SMTP_USER is required}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:?SMTP_PASSWORD is required}
+  SMTP_FROM: ${SMTP_FROM:?SMTP_FROM is required}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?TELEGRAM_BOT_TOKEN is required}
+  TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:?TELEGRAM_BOT_USERNAME is required}
+  INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?INTERNAL_API_TOKEN is required}
+  FILE_URL_SECRET: ${FILE_URL_SECRET:?FILE_URL_SECRET is required}
+  STORAGE_DIR: /data/storage
+  PHOTO_MAX_UPLOAD_BYTES: ${PHOTO_MAX_UPLOAD_BYTES:-10485760}
+  PHOTO_LINK_TTL_SECONDS: ${PHOTO_LINK_TTL_SECONDS:-900}
+  # За Caddy стоит один прокси: req.ip берётся из X-Forwarded-For (Caddy его передаёт).
+  TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+  RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+  RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+  RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+  RATE_LIMIT_AUTH_MAX: ${RATE_LIMIT_AUTH_MAX:-20}
+  RATE_LIMIT_INTERNAL_MAX: ${RATE_LIMIT_INTERNAL_MAX:-1200}
+  HTTP_JSON_BODY_LIMIT_BYTES: ${HTTP_JSON_BODY_LIMIT_BYTES:-1048576}
+  ADMIN_SESSION_MAX_DAYS: ${ADMIN_SESSION_MAX_DAYS:-90}
+
+# Любые другие переменные backend (см. backend/.env.example) - в необязательный файл docker/.env.backend.extra.
+x-backend-extra-env: &backend-extra-env
+  - path: .env.backend.extra
+    required: false
+
+services:
+  postgres:
+    image: postgres:${POSTGRES_VERSION:-19}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-price_monitoring}
+      POSTGRES_USER: ${POSTGRES_USER:-pm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      TZ: ${TZ:-Asia/Tashkent}
+    volumes:
+      # PostgreSQL 18+ хранит данные в подкаталоге версии, поэтому монтируем /var/lib/postgresql.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [data]
+    logging: *default-logging
+    mem_limit: ${POSTGRES_MEM_LIMIT:-1g}
+    shm_size: 256m
+    stop_grace_period: 60s
+
+  redis:
+    image: redis:${REDIS_VERSION:-8}
+    restart: unless-stopped
+    # Пароль берётся из окружения контейнера, а не из командной строки compose.
+    command: ["sh", "-c", 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks: [data]
+    logging: *default-logging
+    mem_limit: ${REDIS_MEM_LIMIT:-256m}
+
+  # Одноразовый сервис: применяет миграции БД и завершается. backend стартует только после успеха.
+  migrate:
+    <<: *backend-image
+    restart: "no"
+    command: ["node", "dist/database/scripts/migrate.js"]
+    environment: *backend-env
+    env_file: *backend-extra-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+    logging: *default-logging
+
+  backend:
+    <<: *backend-image
+    restart: unless-stopped
+    init: true
+    environment: *backend-env
+    env_file: *backend-extra-env
+    volumes:
+      # Фото и xlsx-выгрузки: том нужно бэкапить (см. сервис backup).
+      - storage-data:/data/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # Готовность: PostgreSQL, Redis и диск (/api/v1/health/ready). Снаружи этот маршрут закрыт Caddy.
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks: [data, edge]
+    logging: *default-logging
+    mem_limit: ${BACKEND_MEM_LIMIT:-1g}
+    stop_grace_period: 30s
+
+  bot:
+    image: ${IMAGE_PREFIX:-pm}/bot:${IMAGE_TAG:-latest}
+    build:
+      context: ../bot
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+      BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      BOT_MODE: ${BOT_MODE:-webhook}
+      WEBHOOK_BASE_URL: https://${API_DOMAIN}
+      WEBHOOK_PATH: ${BOT_WEBHOOK_PATH:-/telegram/webhook}
+      WEBHOOK_SECRET: ${BOT_WEBHOOK_SECRET:-}
+      BACKEND_API_URL: http://backend:3000/api/v1
+      BACKEND_SERVICE_TOKEN: ${INTERNAL_API_TOKEN}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      MINI_APP_URL: https://${APP_DOMAIN}
+      MINI_APP_DIRECT_LINK: ${MINI_APP_DIRECT_LINK:-}
+      DEFAULT_LANGUAGE: ${BOT_DEFAULT_LANGUAGE:-ru}
+      DISPLAY_TIMEZONE: ${TZ:-Asia/Tashkent}
+      LOG_LEVEL: ${BOT_LOG_LEVEL:-INFO}
+      LOG_FORMAT: json
+      SENTRY_DSN: ${BOT_SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+      SENTRY_RELEASE: ${IMAGE_TAG:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [data, edge]
+    logging: *default-logging
+    mem_limit: ${BOT_MEM_LIMIT:-256m}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  # Reverse-proxy: HTTPS (Let's Encrypt), SPA админки и Mini App, прокси /api (SSE без буфера).
+  web:
+    image: ${IMAGE_PREFIX:-pm}/web:${IMAGE_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: docker/caddy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL is required}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?ADMIN_DOMAIN is required}
+      APP_DOMAIN: ${APP_DOMAIN:?APP_DOMAIN is required}
+      API_DOMAIN: ${API_DOMAIN:?API_DOMAIN is required}
+      BOT_WEBHOOK_PATH: ${BOT_WEBHOOK_PATH:-/telegram/webhook}
+      MAX_BODY_SIZE: ${MAX_BODY_SIZE:-50MB}
+    volumes:
+      # Сертификаты и ключи ACME: потеря тома = перевыпуск (лимиты Let's Encrypt!), поэтому том именованный.
+      - caddy-data:/data
+      - caddy-config:/config
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:2019/config/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks: [edge]
+    logging: *default-logging
+    mem_limit: ${WEB_MEM_LIMIT:-256m}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+
+  # Ежедневный бэкап: pg_dump (custom) + архив хранилища файлов; хранение BACKUP_RETENTION_DAYS дней.
+  backup:
+    image: postgres:${POSTGRES_VERSION:-19}
+    restart: unless-stopped
+    entrypoint: ["/scripts/entrypoint.sh"]
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-pm}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-price_monitoring}
+      BACKUP_SCHEDULE_HOUR: ${BACKUP_SCHEDULE_HOUR:-3}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      - ./backup:/scripts:ro
+      - storage-data:/storage:ro
+      - ${BACKUP_DIR:-/var/backups/price-monitoring}:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # Последний успешный бэкап не старше 36 часов
+      test: ["CMD-SHELL", "/scripts/healthcheck.sh"]
+      interval: 1h
+      timeout: 10s
+      retries: 1
+      start_period: 1m
+    networks: [data]
+    logging: *default-logging
+    mem_limit: ${BACKUP_MEM_LIMIT:-256m}
+
+  # --- Служебные сервисы: запускаются вручную (docker/prod.sh run --rm <имя>), в обычный up не входят ---
+
+  # Первичное наполнение справочников (регионы, типы акций, параметры системы) и суперадмин.
+  seed:
+    <<: *backend-image
+    profiles: [tools]
+    restart: "no"
+    command: ["node", "dist/database/scripts/seed.js"]
+    environment:
+      <<: *backend-env
+      SEED_SUPERADMIN_EMAIL: ${SEED_SUPERADMIN_EMAIL:-}
+      SEED_SUPERADMIN_PASSWORD: ${SEED_SUPERADMIN_PASSWORD:-}
+    env_file: *backend-extra-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data]
+    logging: *default-logging
+
+  # Восстановление из бэкапа (скрипт restore.sh); том хранилища смонтирован на запись.
+  restore:
+    image: postgres:${POSTGRES_VERSION:-19}
+    profiles: [tools]
+    restart: "no"
+    entrypoint: ["/scripts/restore.sh"]
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-pm}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-price_monitoring}
+    volumes:
+      - ./backup:/scripts:ro
+      - storage-data:/storage
+      - ${BACKUP_DIR:-/var/backups/price-monitoring}:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+
+  # Проверка восстановления: свежий дамп разворачивается во временную БД и проверяется (verify.sh).
+  restore-check:
+    image: postgres:${POSTGRES_VERSION:-19}
+    profiles: [tools]
+    restart: "no"
+    entrypoint: ["/scripts/verify.sh"]
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-pm}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-price_monitoring}
+    volumes:
+      - ./backup:/scripts:ro
+      - ${BACKUP_DIR:-/var/backups/price-monitoring}:/backups:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+
+networks:
+  # Внутренняя сеть без выхода наружу: PostgreSQL и Redis недоступны из интернета.
+  data:
+    internal: true
+  # Сеть с выходом наружу: Caddy и сервисы, которым нужен интернет (SMTP, Telegram API).
+  edge:
+
+volumes:
+  postgres-data:
+  redis-data:
+  storage-data:
+  caddy-data:
+  caddy-config:

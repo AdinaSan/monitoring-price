@@ -39,3 +39,9 @@ DEFAULT_TIMEZONE: Final = "Asia/Tashkent"
 OUTBOX_DEAD_STREAM_MAXLEN: Final = 10_000
 MS_PER_SECOND: Final = 1000
 TELEGRAM_BLOCKED_MARKER: Final = "bot was blocked by the user"
+
+DEFAULT_SENTRY_ENVIRONMENT: Final = "production"
+# Файл жизни лежит внутри контейнера; в compose путь можно сменить переменной LIVENESS_FILE.
+DEFAULT_LIVENESS_FILE: Final = "/tmp/bot-alive"
+DEFAULT_LIVENESS_INTERVAL_SECONDS: Final = 15.0
+DEFAULT_LIVENESS_MAX_AGE_SECONDS: Final = 60.0

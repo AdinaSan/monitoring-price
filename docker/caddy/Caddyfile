@@ -1,0 +1,103 @@
+# Reverse-proxy «Мониторинг цен Korzinka». Домены и почта ACME — только из env (см. docker/.env.prod.example):
+#   ADMIN_DOMAIN  - админка офиса (SPA + /api на тот же origin)
+#   APP_DOMAIN    - Telegram Mini App оператора (SPA + /api на тот же origin)
+#   API_DOMAIN    - «чистый» API: ссылки на фото в xlsx-выгрузках, документация, webhook бота
+# HTTPS выпускается и продлевается автоматически (Let's Encrypt); для localhost и *.localhost Caddy
+# сам использует свой внутренний CA - так стек проверяется локально.
+#
+# SPA ходят на /api СВОЕГО домена (cookie-сессия админки и проверка Origin на бэкенде работают без
+# cross-site cookie); backend получает запросы по внутренней сети docker, наружу его порт не открыт.
+
+{
+	email {$ACME_EMAIL}
+}
+
+# --- Общие заголовки безопасности ---
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(), microphone=(), payment=(), usb=()"
+		-Server
+	}
+}
+
+# --- Проксирование API в backend ---
+(api_proxy) {
+	# Закрытые снаружи маршруты:
+	#  - /api/v1/health/ready раскрывает состояние БД, Redis и диска (публично - только liveness /api/v1/health);
+	#  - /api/v1/internal/* - внутренний API бота (сервисный токен, бот ходит напрямую по сети docker).
+	@internal path /api/v1/health/ready /api/v1/health/ready/* /api/v1/internal /api/v1/internal/*
+	handle @internal {
+		respond "Not Found" 404
+	}
+
+	handle /api/* {
+		request_body {
+			max_size {$MAX_BODY_SIZE:50MB}
+		}
+		# JSON сжимаем; SSE (text/event-stream), xlsx и фото не трогаем - иначе поток буферизуется.
+		encode {
+			zstd
+			gzip
+			match {
+				header Content-Type application/json*
+			}
+		}
+		reverse_proxy backend:3000 {
+			# SSE: сбрасывать ответ сразу, без буфера (живые события админки и Mini App).
+			flush_interval -1
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 120s
+			}
+		}
+	}
+}
+
+# --- Раздача собранной SPA: args[0] - каталог, args[1] - кто может встраивать страницу во frame ---
+(spa) {
+	handle {
+		root * {args[0]}
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://{$API_DOMAIN}; font-src 'self' data:; connect-src 'self' https://{$API_DOMAIN}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {args[1]}"
+		# Файлы с хешем в имени неизменны - кэшируем на год; всё остальное (index.html) - всегда перепроверяем.
+		@hashed path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@revalidate not path /assets/*
+		header @revalidate Cache-Control "no-cache"
+		# Клиентский роутинг: неизвестный путь без расширения отдаёт index.html.
+		try_files {path} /index.html
+		encode zstd gzip
+		file_server
+	}
+}
+
+{$ADMIN_DOMAIN} {
+	import security_headers
+	log
+	import api_proxy
+	import spa /srv/admin "'none'"
+}
+
+# Mini App открывается внутри Telegram: web-клиент Telegram встраивает её во frame.
+{$APP_DOMAIN} {
+	import security_headers
+	log
+	import api_proxy
+	import spa /srv/app "https://web.telegram.org https://*.telegram.org"
+}
+
+{$API_DOMAIN} {
+	# Заголовки безопасности API ставит сам backend (helmet): здесь их не дублируем.
+	header -Server
+	log
+	# Webhook бота (BOT_MODE=webhook): путь совпадает с WEBHOOK_PATH бота, секрет проверяет сам бот.
+	handle {$BOT_WEBHOOK_PATH:/telegram/webhook} {
+		reverse_proxy bot:8080
+	}
+	import api_proxy
+	handle {
+		respond "Not Found" 404
+	}
+}
