@@ -2,7 +2,8 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Button, Icon, StatusTag, appIcons, cn } from "@pm/ui";
 import type { AppRow } from "@/shared/api/contracts/collection";
-import { EMPTY_VALUE, META_SEPARATOR } from "@/shared/config/constants";
+import { EMPTY_VALUE } from "@/shared/config/constants";
+import { MetaParts } from "@/shared/ui/meta-parts";
 import { usePriceFormatter } from "@/shared/i18n/use-locale";
 import { canMarkActual, skuStatusView } from "../model/row-state";
 import { packLabel } from "../model/pack-label";
@@ -45,7 +46,9 @@ export function SkuRow({ row, to, onMarkActual }: SkuRowProps) {
         className="flex min-w-0 flex-1 flex-col gap-1 self-stretch py-3 focus-visible:focus-ring-inset"
       >
         <span className="text-item">{sku.name}</span>
-        <span className="text-label text-text-secondary tnum">{meta.join(META_SEPARATOR)}</span>
+        <span className="text-label text-text-secondary tnum">
+          <MetaParts parts={meta} />
+        </span>
         <span className="flex flex-wrap gap-2">
           <StatusTag status={view.tag}>{t(view.labelKey)}</StatusTag>
           {row.availability === "oos" ? (

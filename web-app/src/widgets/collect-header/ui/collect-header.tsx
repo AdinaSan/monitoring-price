@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { IconButton, ResponsiveMenu, TimerRing, appIcons, type MenuEntry } from "@pm/ui";
 import { storeLabel, useLockTimer } from "@/entities/task";
 import type { AppTask } from "@/shared/api/contracts/collection";
-import { META_SEPARATOR } from "@/shared/config/constants";
+import { MetaParts } from "@/shared/ui/meta-parts";
 import { useShortDuration } from "@/shared/i18n/use-short-duration";
 
 export interface CollectHeaderProps {
@@ -24,7 +24,7 @@ export function CollectHeader({ task, menuItems }: CollectHeaderProps) {
     <header data-slot="collect-header" className="flex items-start gap-3 px-4 py-3">
       <div className="min-w-0 flex-1">
         <p className="text-label text-text-secondary">
-          {[task.basket.code, `${t("nav.wave")} ${task.wave.number}`].join(META_SEPARATOR)}
+          <MetaParts parts={[task.basket.code, `${t("nav.wave")} ${task.wave.number}`]} />
         </p>
         <h1 className="text-app-title">{storeLabel(task.store)}</h1>
       </div>

@@ -5,7 +5,7 @@ import { ROUTES, paths } from "@/app/routes";
 import { useTaskRows } from "@/entities/sku";
 import { storeLabel } from "@/entities/task";
 import { useFinishSummary } from "@/features/finish-task";
-import { META_SEPARATOR } from "@/shared/config/constants";
+import { MetaParts } from "@/shared/ui/meta-parts";
 import { useHoursMinutes } from "@/shared/i18n/use-short-duration";
 import { TopBar } from "@/widgets/top-bar";
 
@@ -33,14 +33,16 @@ export function SummaryPage() {
   return (
     <main className="flex min-h-dvh flex-col bg-surface-1 pb-safe">
       <TopBar />
-      <div className="flex flex-1 flex-col gap-5 px-4">
+      <div className="flex flex-1 flex-col gap-5 px-4 pt-4">
         <div className="flex flex-col gap-2">
           <span className="grid size-empty-icon place-items-center rounded-pill bg-status-approved-bg text-status-approved-fg">
             <Icon icon={appIcons.success} />
           </span>
           <h1 className="text-app-title">{t("app.summary.title")}</h1>
           {meta.length > 0 ? (
-            <p className="text-body text-text-secondary">{meta.join(META_SEPARATOR)}</p>
+            <p className="text-body text-text-secondary">
+              <MetaParts parts={meta} />
+            </p>
           ) : null}
         </div>
         <GroupList>

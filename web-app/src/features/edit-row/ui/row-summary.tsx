@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Icon, StatusTag, appIcons } from "@pm/ui";
 import { skuStatusView } from "@/entities/sku";
 import type { AppRow } from "@/shared/api/contracts/collection";
-import { META_SEPARATOR } from "@/shared/config/constants";
+import { MetaParts } from "@/shared/ui/meta-parts";
 import { useDateFormatter, usePriceFormatter } from "@/shared/i18n/use-locale";
 import { packLabel } from "@/entities/sku/model/pack-label";
 
@@ -31,7 +31,9 @@ export function RowSummary({ row, hasInputError }: RowSummaryProps) {
   return (
     <div className="flex flex-col gap-2">
       <h1 className="text-app-title">{sku.name}</h1>
-      <p className="text-label text-text-secondary tnum">{meta.join(META_SEPARATOR)}</p>
+      <p className="text-label text-text-secondary tnum">
+        <MetaParts parts={meta} />
+      </p>
       {sku.spec ? (
         <p className="flex gap-2 rounded-tag bg-surface-2 px-3 py-2 text-body">
           <Icon icon={appIcons.search} size="sm" className="mt-0.5 shrink-0" />

@@ -208,9 +208,9 @@ export const uz: AppMessages = {
     not_registered_title: "Siz hali ulanmagansiz",
     not_registered_text:
       "Botdagi taklif havolasi orqali kiring. Taklif boʻlmasa, monitoring boʻlimiga murojaat qiling.",
-    reopen_title: "Mini App’ni qaytadan oching",
+    reopen_title: "Mini Appʼni qaytadan oching",
     reopen_text:
-      "Telegram orqali kirishni tasdiqlab boʻlmadi. Oynani yopib, Mini App’ni bot orqali qaytadan oching.",
+      "Telegram orqali kirishni tasdiqlab boʻlmadi. Oynani yopib, Mini Appʼni bot orqali qaytadan oching.",
     revoked_title: "Ruxsat oʻchirilgan",
     revoked_text:
       "Telegramingiz narxlar monitoringidan ajratilgan. Siz kiritgan maʼlumotlar saqlangan. Agar bu xato boʻlsa, monitoring boʻlimiga murojaat qiling — sizga yangi taklifnoma yuborishadi.",
