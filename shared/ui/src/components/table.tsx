@@ -70,7 +70,8 @@ export function TableRow({
       aria-selected={selected || undefined}
       className={cn(
         "group/tr [tbody>&]:hover:bg-surface-2 data-selected:bg-surface-2",
-        "data-inactive:text-text-tertiary data-inactive:[&_*]:text-text-tertiary",
+        // Неактивная строка — серым `text-secondary`: `text-tertiary` не проходит контраст AA, а текст строки нужно читать.
+        "data-inactive:text-text-secondary data-inactive:[&_*]:text-text-secondary",
         className,
       )}
       {...props}

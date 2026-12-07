@@ -28,7 +28,9 @@ describe("Маркеты оператора: постоянные назначе
     expect(await within(sheet).findByText(i18n.t("operator_markets.empty"))).toBeInTheDocument();
 
     await user.click(
-      await within(sheet).findByRole("combobox", { name: i18n.t("operator_markets.add_title") }),
+      await within(sheet).findByRole("combobox", {
+        name: new RegExp(i18n.t("operator_markets.add_title")),
+      }),
     );
     const [option] = await screen.findAllByRole("option");
     if (!option) throw new Error("в регионе нет маркетов для назначения");

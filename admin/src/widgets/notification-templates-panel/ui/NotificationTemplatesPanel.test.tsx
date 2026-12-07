@@ -63,7 +63,7 @@ describe("Уведомления Telegram: список", () => {
       await screen.findByText(/Вернули на доработку 2 строки в «Сеть Б · Юнусабад»\./),
     ).toBeInTheDocument();
     expect(screen.getByText("Открыть")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "English" }));
+    await user.click(screen.getByRole("button", { name: /English/ }));
     expect(
       screen.getByText(/2 rows in “Сеть Б · Юнусабад” returned for rework\./),
     ).toBeInTheDocument();
@@ -90,12 +90,12 @@ describe("Изменение текста", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: t("notif_templates.edit") }));
     const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("button", { name: "Özbekça" }));
+    await user.click(within(dialog).getByRole("button", { name: /Özbekça/ }));
     const uz = within(dialog).getByLabelText(t("notif_templates.f_body", { language: "UZ" }));
     await user.clear(uz);
     await user.click(uz);
     await user.paste("Salom {{foo}}");
-    await user.click(within(dialog).getByRole("button", { name: "Русский" }));
+    await user.click(within(dialog).getByRole("button", { name: /Русский/ }));
     await user.click(within(dialog).getByRole("button", { name: t("actions.save") }));
     expect(
       await within(dialog).findByText(t("notif_templates.err_unknown_variable")),

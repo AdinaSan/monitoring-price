@@ -27,7 +27,7 @@ export function Avatar({ name, src, size = "md", inactive = false, className }: 
       data-slot="avatar"
       className={cn(
         "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill",
-        inactive ? "bg-surface-2 text-text-tertiary" : "bg-surface-3 text-ink",
+        inactive ? "bg-surface-2 text-text-secondary" : "bg-surface-3 text-ink",
         SIZE_CLASS[size],
         className,
       )}

@@ -18,7 +18,9 @@ export interface LangSwitchProps<V extends string> {
 }
 
 /**
- * Текстовый переключатель языка «Ru Uz En»: активный — `ink`, жирный, подчёркнут 2px; остальные — `text-tertiary`.
+ * Текстовый переключатель языка «Ru Uz En»: активный — `ink`, жирный, подчёркнут 2px; остальные — `text-secondary`
+ * (`text-tertiary` из макета не проходит контраст WCAG AA 4.5:1). Доступное имя — видимая подпись и полное
+ * название («Uz Özbekça»): видимый текст входит в имя (WCAG 2.5.3 «Label in Name»).
  * Презентационный: язык хранит и меняет приложение (i18n).
  */
 export function LangSwitch<V extends string>({
@@ -43,16 +45,16 @@ export function LangSwitch<V extends string>({
             type="button"
             lang={option.value}
             aria-pressed={active}
-            aria-label={option.ariaLabel}
             onClick={() => onValueChange(option.value)}
             className={cn(
               "min-h-tap min-w-6 cursor-pointer text-body focus-visible:focus-ring",
               active
                 ? "font-bold text-ink underline decoration-2 underline-offset-4"
-                : "text-text-tertiary hover:text-text-secondary",
+                : "text-text-secondary hover:text-ink",
             )}
           >
             {option.label}
+            {option.ariaLabel ? <span className="sr-only"> {option.ariaLabel}</span> : null}
           </button>
         );
       })}

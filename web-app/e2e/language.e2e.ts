@@ -6,7 +6,7 @@ import { ACTIVE_TASK_ID } from "./support/mock-data";
 
 function languageButton(page: Page, value: "ru" | "uz" | "en") {
   const option = LANGUAGE_OPTIONS.find((item) => item.value === value);
-  return page.getByRole("button", { name: option?.ariaLabel, exact: true });
+  return page.getByRole("button", { name: option?.ariaLabel });
 }
 
 test("переключатель языка меняет тексты экранов RU → UZ → EN → RU", async ({ page }) => {

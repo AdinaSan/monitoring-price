@@ -16,7 +16,7 @@ describe("LanguageSwitcher", () => {
     await manager.start();
     const { i18n } = await renderWithSession(<LanguageSwitcher />, manager);
 
-    fireEvent.click(screen.getByRole("button", { name: "Özbekça" }));
+    fireEvent.click(screen.getByRole("button", { name: /Özbekça/ }));
 
     await waitFor(() => expect(calls.languages).toEqual(["uz"]));
     expect(i18n.language).toBe("uz");
@@ -31,7 +31,7 @@ describe("LanguageSwitcher", () => {
     const manager = createSessionManager({ api, tokens, getInitData: () => TEST_INIT_DATA });
     await manager.start();
     await renderWithSession(<LanguageSwitcher />, manager);
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    fireEvent.click(screen.getByRole("button", { name: /English/ }));
     await waitFor(() => expect(document.documentElement.lang).toBe("en"));
     expect(calls.languages).toEqual([]);
   });

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { ChoiceGroup, type ChoiceOption } from "../components/choice";
 import {
   Drawer,
@@ -65,6 +65,8 @@ export function ResponsiveSelect<V extends string>({
     },
   });
   const [open, setOpen] = useState(false);
+  const labelId = useId();
+  const valueId = useId();
 
   if (isMobile) {
     const selected = options.find((option) => option.value === current);
@@ -115,11 +117,16 @@ export function ResponsiveSelect<V extends string>({
     <Select value={current ?? ""} onValueChange={handleChange} disabled={disabled}>
       <SelectTrigger
         id={id}
-        aria-label={title}
+        // Имя — подпись поля и видимое значение («Регион Все регионы»): у combobox имя не берётся
+        // из содержимого, а `aria-label` без значения нарушает WCAG 2.5.3 «Label in Name».
+        aria-labelledby={`${labelId} ${valueId}`}
         aria-invalid={invalid ? true : undefined}
         className={className}
       >
-        <SelectValue placeholder={placeholder} />
+        <span id={labelId} className="sr-only">
+          {title}
+        </span>
+        <SelectValue id={valueId} placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (
