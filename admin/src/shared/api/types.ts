@@ -24,7 +24,8 @@ export type CreateOfficeUserRequest = Schemas["CreateOfficeUserRequest"];
 export type UpdateOfficeUserRequest = Schemas["UpdateOfficeUserRequest"];
 
 export type Operator = Schemas["Operator"];
-export type OperatorPage = Schemas["OperatorPage"];
+export type OperatorPage = Schemas["OperatorListPage"];
+export type OperatorListItem = Schemas["OperatorListItem"];
 export type OperatorWithInvitation = Schemas["OperatorWithInvitation"];
 export type IssuedInvitation = Schemas["IssuedInvitation"];
 export type CreateOperatorRequest = Schemas["CreateOperatorRequest"];

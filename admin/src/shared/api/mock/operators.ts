@@ -15,6 +15,7 @@ import {
   stateConflictError,
   visibleOperators,
 } from "./operators-helpers";
+import { withActivity } from "./operator-activity";
 import { MOCK_REGIONS } from "./seed";
 import { validationError } from "./staff-validation";
 
@@ -58,7 +59,8 @@ export function createOperatorHandlers(ctx: MockContext): OperatorHandlers {
       const found = visibleOperators(ctx)
         .map((item) => item.operator)
         .filter((operator) => matchesQuery(operator, query))
-        .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"));
+        .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"))
+        .map(withActivity);
       return paginate(found, query.page ?? 1, query.page_size ?? DEFAULT_PAGE_SIZE);
     },
     getOperator: async (id) => {

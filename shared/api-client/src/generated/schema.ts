@@ -604,9 +604,10 @@ export interface paths {
         };
         /**
          * Операторы
-         * @description Постраничный список операторов с колонкой «Доступ» и последним приглашением.
+         * @description Постраничный список операторов с колонкой «Доступ», последним приглашением и работой (`activity`): где оператор сейчас («В маркете · …» / «Не в сети»), «Маркетов за волну» и «Доля предупреждений» в последней волне.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экраны «Операторы» и «Профиль оператора».
+         *     - `activity` считается по последней волне (ISO-неделя, Q-07) в регионах пользователя: маркеты — назначенные оператору, собранные или взятые им; доля предупреждений — строки с предупреждениями среди отмеченных им. Фиксированное число запросов на страницу, без N+1.
          *     - Менеджер видит операторов только своих регионов (фильтр по чужому региону даёт пустой список).
          *     - Фильтры: статусы (через запятую), «Доступ», регион, поиск по ФИО и цифрам телефона. Сортировка по ФИО.
          */
@@ -772,6 +773,81 @@ export interface paths {
          *     - Побочные эффекты: журнал `access_restored` и `invite_created`, аудит `enable`.
          */
         post: operations["operatorAccessRestore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/operators/{id}/markets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Маркеты оператора в волне
+         * @description «Маркеты за волну»: задания волны, назначенные оператору, собранные им или взятые им хотя бы раз, со статусом маркета и числом отмеченных строк; `current_market` — где он сейчас («Статус: В маркете · …»).
+         *
+         *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экран «Профиль оператора».
+         *     - Оператор чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора (или он в архиве сотрудников) — 404 `NOT_FOUND`.
+         *     - Волна (Q-07) — ISO-неделя: по умолчанию последняя волна в регионах пользователя, `iso_year` + `number` — другая.
+         *     - Маркеты вне регионов пользователя не показываются.
+         */
+        get: operations["operatorProfileMarkets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/operators/{id}/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Статистика оператора
+         * @description Статистика оператора за период: визиты, время в маркетах, «Проверено SKU», доля строк с предупреждениями, сравнение с прошлым таким же периодом, столбцы по дням / неделям (волнам) / месяцам и «Где собирал».
+         *
+         *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экран «Профиль оператора».
+         *     - Оператор чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора (или он в архиве сотрудников) — 404 `NOT_FOUND`.
+         *     - Визит — взятие маркета (блокировка). Время визита — от взятия до последней активности в маркете: простой до автоосвобождения (3 ч) не считается. День визита — день взятия по Asia/Tashkent.
+         *     - Строка считается в дне своей последней отметки оператором (`entered_at`); если строку потом перезаписал другой оператор, она уходит в его статистику. Доля предупреждений — строки с предупреждениями (отклонение от прошлой цены, лишний ноль, разрыв с ценой Korzinka) среди отмеченных, в том числе уже принятые офисом.
+         *     - `from` позже `to` или период длиннее года — 422 `VALIDATION_FAILED`.
+         */
+        get: operations["operatorProfileStatistics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/operators/{id}/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Календарь визитов
+         * @description Календарь визитов за месяц: дни, когда оператор брал маркет или отмечал строки, с числом визитов, минутами и строками.
+         *
+         *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экран «Профиль оператора».
+         *     - Оператор чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора (или он в архиве сотрудников) — 404 `NOT_FOUND`.
+         *     - Визит — взятие маркета (блокировка). Время визита — от взятия до последней активности в маркете: простой до автоосвобождения (3 ч) не считается. День визита — день взятия по Asia/Tashkent.
+         */
+        get: operations["operatorProfileCalendar"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2842,6 +2918,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Сводка дашборда
+         * @description Сводка дашборда: ход волны по регионам (задания по статусам маркета, строки по статусам, % отмеченных), покрытие и «Сбор по дням волны».
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
+         *     - Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.
+         *     - `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - «Покрытие волны»: `tasks` — задания (маркет × корзина) по статусам, `stores` — разных маркетов («из 21 маркета»).
+         *     - `price_coverage` — метрика `coverage` из справочника «Метрики и формулы» (BE-5.18; по умолчанию `COUNT(found) / COUNT()`), посчитанная по строкам «SKU × конкурент», как у PI, по всем внесённым ценам (черновик). Формула меняется в настройках — дашборд её не дублирует.
+         *     - «Сбор по дням»: строка считается в дне своей последней отметки оператором (`entered_at`, Asia/Tashkent); «Проверено» — все отмеченные строки, «Сегодня» — отмеченные сегодня. Будущие дни волны приходят с `is_future = true` и нулями.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["dashboardSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dashboard/matrix": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Матрица покрытия
+         * @description «Матрица покрытия»: маркеты (строки) × корзины недели (колонки — `wave.waves[].basket`) со статусом маркета в волне, оператором и числом отмеченных строк.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
+         *     - Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.
+         *     - `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Ячейки есть только там, где у маркета есть задание по корзине; маркеты — по сети и названию.
+         */
+        get: operations["dashboardMatrix"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dashboard/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Требуют внимания
+         * @description «Требуют внимания»: строки со статусом «Внимание» (предупреждения при вводе) и проблемные маркеты.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
+         *     - Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.
+         *     - `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Строки: отклонение от прошлой проверенной цены (как в проверке), предупреждения, `version` для «Принять» (`POST /admin/rows/{id}/accept`) и «Вернуть» (`POST /admin/rows/{id}/return`) прямо с дашборда (право `review.edit`).
+         *     - Маркеты: `overdue` — срок волны прошёл, маркет не утверждён (Q-08: проверка и утверждение после срока — с предупреждением на дашборде); `not_collected` — срок прошёл, маркет никто не взял; `rework` — есть строки на доработке; `stuck` — «В работе», но сейчас его никто не держит (оператор освободил маркет или блокировка истекла, сбор не завершён).
+         *     - Списки ограничены `limit`, полные счётчики — `rows.total`, `markets.total`, `markets.by_kind`.
+         */
+        get: operations["dashboardAttention"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dashboard/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Сейчас в маркетах
+         * @description «Сейчас в маркетах»: операторы, которые держат маркет (активная блокировка), с временем до автоосвобождения.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
+         *     - Не зависит от выбора волны: все активные блокировки в своих регионах (`region_id` — только один регион, чужой — 403). Истёкшая, но ещё не снятая фоновой задачей блокировка не показывается.
+         *     - Кольцо: остаток = `expires_at` − `server_time`, полный круг — `lock_timeout_minutes`; меньше `lock_reminder_minutes` — предупреждающий цвет.
+         *     - «Снять блокировку» — `POST /admin/tasks/{task_id}/unlock` (право `operators.manage`). Список обновляется по SSE `task.locked` / `task.released` (`GET /admin/events`).
+         */
+        get: operations["dashboardLive"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Лента фото
+         * @description Лента фото «Все фото»: новые первыми (по времени загрузки), с маркетом, корзиной, волной, оператором, датой съёмки и строками (SKU, цена на полке, промо), к которым фото привязано.
+         *
+         *     - Кто вызывает: все офисные роли (`photos.view`). Менеджер и утверждающий видят фото только своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - `url` / `thumb_url` — подписанные ссылки с коротким сроком (`PHOTO_LINK_TTL_SECONDS`), открываются в `<img>` без сессии; после истечения перезапросите список. Фото, чей файл удалён по сроку хранения (`photo_retention_months`, 12 мес.), не показываются.
+         *     - Фильтры (все необязательные, сочетаются): `wave_id`, `region_id`, `store_id`, `basket_id`, `sku_id` (фото, привязанные к строке этого SKU), `operator_id`. Пагинация — `page`, `page_size`; «Найдено 86 фото» — `meta.total`.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["photoFeedFeed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/photos/collage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Коллаж по SKU
+         * @description Коллаж «По SKU»: все фото одного SKU в волне, сгруппированные по маркету, со сводкой «7 фото из 7 маркетов · 3 региона» и мин., медианой и макс. цены.
+         *
+         *     - Кто вызывает: все офисные роли (`photos.view`). Менеджер и утверждающий видят фото только своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - `url` / `thumb_url` — подписанные ссылки с коротким сроком (`PHOTO_LINK_TTL_SECONDS`), открываются в `<img>` без сессии; после истечения перезапросите список. Фото, чей файл удалён по сроку хранения (`photo_retention_months`, 12 мес.), не показываются.
+         *     - Мин., медиана и макс. — метрики `min_price`, `market_median`, `max_price` из справочника «Метрики и формулы» (BE-5.18), посчитанные по ценам SKU во всех видимых маркетах волны (в том числе без фото), по каждому маркету отдельно; цена — как в PI (аналог пересчитан на нашу фасовку, базар — средняя диапазона, промо — по правилу типа промо). Медиана по умолчанию — от 3 цен (Q-41), иначе `value = null`.
+         *     - У каждого маркета — `deviation_from_median_percent` для подписи «+12 % к медиане».
+         *     - Нет волны или SKU — 404; у волны нет заданий в своих регионах — 403. SKU без фото — 200 с пустым `items`.
+         */
+        get: operations["photoFeedCollage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -4707,10 +4939,208 @@ export interface components {
             password: string;
         };
         /** @description Постраничный список. */
-        OperatorPage: {
+        OperatorListPage: {
             /** @description Элементы текущей страницы. */
-            items: components["schemas"]["Operator"][];
+            items: components["schemas"]["OperatorListItem"][];
             meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Оператор в списке: карточка и колонки «Статус», «Маркетов за волну», «Доля предупреждений». */
+        OperatorListItem: {
+            /**
+             * Format: uuid
+             * @description Id оператора.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b
+             */
+            id: string;
+            /**
+             * @description ФИО.
+             * @example Дилноза Юсупова
+             */
+            full_name: string;
+            /**
+             * @description Телефон в E.164 — с ним сверяется номер из Telegram при входе по приглашению.
+             * @example +998901234567
+             */
+            phone: string;
+            /** @description Регион оператора. */
+            region: components["schemas"]["Region"];
+            /**
+             * @description Язык бота и Mini App. До активации — `ru`; при активации берётся из бота, дальше оператор меняет его сам.
+             * @example uz
+             * @enum {string}
+             */
+            language: "ru" | "uz" | "en";
+            /**
+             * @description `invited` — приглашён, ещё не вошёл через бота; `active` — Telegram привязан, работает; `disabled` — отвязан офисом: бот и Mini App закрыты, данные сохранены (вкладка «Архив»).
+             * @example active
+             * @enum {string}
+             */
+            status: "invited" | "active" | "disabled";
+            /**
+             * @description Колонка «Доступ»: `linked` — привязан к Telegram; `awaiting_activation` — ссылка действует, ждём входа; `no_invitation` — приглашён, но действующей ссылки нет (истекла, отозвана, номер не совпал) — нужен перевыпуск; `unlinked` — отвязан.
+             * @example linked
+             * @enum {string}
+             */
+            access: "linked" | "awaiting_activation" | "no_invitation" | "unlinked";
+            /**
+             * @description Привязанный Telegram-аккаунт; `null` — ещё не привязан (или отвязан и восстановлен).
+             * @example 123456789
+             */
+            telegram_id: number | null;
+            /** @description Последнее приглашение; `null` — приглашений не было. */
+            invitation: components["schemas"]["OperatorInvitationSummary"] | null;
+            /**
+             * Format: date-time
+             * @description Последний вход в Mini App; `null` — не входил.
+             * @example 2026-12-06T04:02:00.000Z
+             */
+            last_login_at: string | null;
+            /**
+             * Format: date-time
+             * @description Когда добавлен.
+             * @example 2026-09-12T06:00:00.000Z
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Когда изменён.
+             * @example 2026-11-02T04:02:00.000Z
+             */
+            updated_at: string;
+            activity: components["schemas"]["OperatorActivity"];
+        };
+        /** @description Последнее приглашение оператора. Самой ссылки здесь нет: токен хранится только как хеш, ссылка показывается один раз — в ответе создания, перевыпуска или восстановления. */
+        OperatorInvitationSummary: {
+            /**
+             * Format: uuid
+             * @description Id приглашения.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a71
+             */
+            id: string;
+            /**
+             * @description Действительное состояние ссылки: `active` — действует; `used` — по ней вошли; `revoked` — погашена перевыпуском, отзывом, отвязкой или после «номер не совпал»; `expired` — истёк срок (`invitation_ttl_hours`).
+             * @example active
+             * @enum {string}
+             */
+            status: "active" | "used" | "revoked" | "expired";
+            /**
+             * Format: date-time
+             * @description Когда выдана.
+             * @example 2026-11-01T13:30:00.000Z
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description До какого момента действует («Ссылка действует до 5 ноя»).
+             * @example 2026-11-04T13:30:00.000Z
+             */
+            expires_at: string;
+            /**
+             * Format: date-time
+             * @description Когда оператор вошёл по ссылке; `null` — не использована.
+             * @example null
+             */
+            used_at: string | null;
+        };
+        /** @description Работа оператора: где он сейчас и как прошла последняя волна. */
+        OperatorActivity: {
+            /** @description Маркет под активной блокировкой оператора; `null` — «Не в сети» (или «Неактивен» при `status = disabled`). */
+            current_market: components["schemas"]["OperatorCurrentMarket"] | null;
+            /** @description Волна (ISO-неделя), за которую посчитаны колонки: последняя волна в регионах пользователя; `null` — волн ещё нет. */
+            wave: {
+                /**
+                 * @description ISO-год.
+                 * @example 2026
+                 */
+                iso_year: number;
+                /**
+                 * @description Номер волны.
+                 * @example 51
+                 */
+                number: number;
+            } | null;
+            /**
+             * @description «Маркетов за волну»: задания волны, назначенные оператору, собранные им или взятые им хотя бы раз.
+             * @example 5
+             */
+            markets: number;
+            /**
+             * @description Строк, отмеченных оператором в этой волне.
+             * @example 180
+             */
+            rows_checked: number;
+            /**
+             * @description «Доля предупреждений»: строки с предупреждениями среди отмеченных им в волне, % (один знак); `null` — строк нет («—»).
+             * @example 4
+             */
+            warning_share_percent: number | null;
+        };
+        /** @description Маркет, который оператор держит сейчас: «В маркете · Сеть Б · Юнусабад». */
+        OperatorCurrentMarket: {
+            /**
+             * Format: uuid
+             * @description Задание — для «Снять блокировку» (`POST /admin/tasks/{id}/unlock`).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            store: components["schemas"]["DashboardStoreRef"];
+            basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: date-time
+             * @description Когда взял маркет.
+             * @example 2026-12-15T05:10:00.000Z
+             */
+            locked_at: string;
+            /**
+             * Format: date-time
+             * @description Автоосвобождение без активности.
+             * @example 2026-12-15T09:30:00.000Z
+             */
+            expires_at: string;
+        };
+        /** @description Маркет конкурента. */
+        DashboardStoreRef: {
+            /**
+             * Format: uuid
+             * @description Id маркета.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c20
+             */
+            id: string;
+            /**
+             * @description Название маркета.
+             * @example Makro Чиланзар
+             */
+            name: string;
+            /**
+             * @description Сеть или базар.
+             * @example Makro
+             */
+            chain_name: string;
+            /**
+             * @description `chain` — сеть, `bazaar` — базар.
+             * @example chain
+             * @enum {string}
+             */
+            kind: "chain" | "bazaar";
+        };
+        /** @description Корзина. */
+        DashboardBasketRef: {
+            /**
+             * Format: uuid
+             * @description Id корзины.
+             * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+             */
+            id: string;
+            /**
+             * @description Код корзины.
+             * @example KVI
+             */
+            code: string;
+            /**
+             * @description Название корзины.
+             * @example KVI
+             */
+            name: string;
         };
         /** @description Оператор (работает в боте и Mini App). */
         Operator: {
@@ -4775,39 +5205,6 @@ export interface components {
              * @example 2026-11-02T04:02:00.000Z
              */
             updated_at: string;
-        };
-        /** @description Последнее приглашение оператора. Самой ссылки здесь нет: токен хранится только как хеш, ссылка показывается один раз — в ответе создания, перевыпуска или восстановления. */
-        OperatorInvitationSummary: {
-            /**
-             * Format: uuid
-             * @description Id приглашения.
-             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a71
-             */
-            id: string;
-            /**
-             * @description Действительное состояние ссылки: `active` — действует; `used` — по ней вошли; `revoked` — погашена перевыпуском, отзывом, отвязкой или после «номер не совпал»; `expired` — истёк срок (`invitation_ttl_hours`).
-             * @example active
-             * @enum {string}
-             */
-            status: "active" | "used" | "revoked" | "expired";
-            /**
-             * Format: date-time
-             * @description Когда выдана.
-             * @example 2026-11-01T13:30:00.000Z
-             */
-            created_at: string;
-            /**
-             * Format: date-time
-             * @description До какого момента действует («Ссылка действует до 5 ноя»).
-             * @example 2026-11-04T13:30:00.000Z
-             */
-            expires_at: string;
-            /**
-             * Format: date-time
-             * @description Когда оператор вошёл по ссылке; `null` — не использована.
-             * @example null
-             */
-            used_at: string | null;
         };
         /** @description Новый оператор: создаётся со статусом `invited` и ссылкой-приглашением. */
         CreateOperatorRequest: {
@@ -4924,6 +5321,332 @@ export interface components {
             details: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** @description Маркеты оператора в волне. */
+        OperatorMarkets: {
+            /** @description Волна (ISO-неделя); `null` — волн нет. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /** @description Где оператор сейчас («Статус» в профиле); `null` — не в маркете. */
+            current_market: components["schemas"]["OperatorCurrentMarket"] | null;
+            /** @description «Маркеты за волну»: назначенные оператору, собранные им или взятые им хотя бы раз — по сети и маркету. */
+            items: components["schemas"]["OperatorMarket"][];
+        };
+        /** @description Выбранная волна (Q-07): у каждой корзины своя волна, в интерфейсе они группируются по ISO-неделе старта. */
+        WaveWeek: {
+            /**
+             * @description ISO-год недели старта (на стыке лет показывается рядом с номером).
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны (ISO-неделя старта): «Волна 51».
+             * @example 51
+             */
+            number: number;
+            /**
+             * Format: date-time
+             * @description Самый ранний старт среди волн; `null` — волн нет.
+             * @example 2026-12-13T19:00:00.000Z
+             */
+            starts_at: string | null;
+            /**
+             * Format: date-time
+             * @description Самый поздний срок сбора среди волн; `null` — волн нет.
+             * @example 2026-12-16T19:00:00.000Z
+             */
+            ends_at: string | null;
+            /** @description Волны корзин этой недели, которые видит пользователь (по коду корзины). С `wave_id` — одна волна. */
+            waves: components["schemas"]["WeekWave"][];
+        };
+        /** @description Волна одной корзины в выбранной неделе. */
+        WeekWave: {
+            /**
+             * Format: uuid
+             * @description Id волны.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            id: string;
+            /** @description Корзина волны. */
+            basket: {
+                /**
+                 * Format: uuid
+                 * @description Id корзины.
+                 * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+                 */
+                id: string;
+                /**
+                 * @description Код корзины.
+                 * @example KVI
+                 */
+                code: string;
+                /**
+                 * @description Название корзины.
+                 * @example KVI
+                 */
+                name: string;
+            };
+            /**
+             * Format: date-time
+             * @description Старт волны.
+             * @example 2026-12-13T19:00:00.000Z
+             */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description Срок сбора (Q-08): после него неутверждённые маркеты попадают в «Требуют внимания».
+             * @example 2026-12-16T19:00:00.000Z
+             */
+            ends_at: string;
+            /**
+             * @description `active` — идёт сбор; `closed` — срок истёк или закрыта досрочно.
+             * @example active
+             * @enum {string}
+             */
+            status: "active" | "closed";
+        };
+        /** @description Маркет оператора в волне. */
+        OperatorMarket: {
+            /**
+             * Format: uuid
+             * @description Задание.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            store: components["schemas"]["DashboardStoreRef"];
+            basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             */
+            region_id: string;
+            /**
+             * @description Статус маркета в волне.
+             * @example in_progress
+             * @enum {string}
+             */
+            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+            /**
+             * @description Маркет сейчас назначен этому оператору.
+             * @example true
+             */
+            assigned: boolean;
+            /**
+             * @description Как назначен: `permanent`, `one_time`, `self_picked`; `null` — не назначен ему (собирал или брал маркет, но назначение снято).
+             * @example permanent
+             * @enum {string|null}
+             */
+            assignment_kind: "permanent" | "one_time" | "self_picked" | null;
+            /**
+             * @description Строк в задании.
+             * @example 40
+             */
+            rows_total: number;
+            /**
+             * @description Отмечено (кем угодно).
+             * @example 36
+             */
+            rows_marked: number;
+        };
+        /** @description Статистика оператора за период (Asia/Tashkent). */
+        OperatorStats: {
+            /**
+             * Format: date
+             * @description Начало периода.
+             * @example 2026-10-01
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description Конец периода.
+             * @example 2026-10-31
+             */
+            to: string;
+            /**
+             * @description Шаг столбцов.
+             * @enum {string}
+             */
+            group_by: "day" | "week" | "month";
+            totals: components["schemas"]["OperatorStatsTotals"];
+            /** @description Такой же по длине период прямо перед выбранным — для «+4 к прошлому периоду». */
+            previous: {
+                /**
+                 * @description Визитов: сколько раз оператор брал маркет (блокировка) в периоде.
+                 * @example 27
+                 */
+                visits: number;
+                /**
+                 * @description Время в маркетах, минут: от взятия маркета до последней активности в нём (простой до автоосвобождения не считается).
+                 * @example 3024
+                 */
+                visit_minutes_total: number;
+                /**
+                 * @description «В среднем на визит», минут (целое); `null` — визитов нет.
+                 * @example 112
+                 */
+                visit_minutes_avg: number | null;
+                /**
+                 * @description «Проверено SKU»: строк, отмеченных оператором.
+                 * @example 2270
+                 */
+                rows_checked: number;
+                /**
+                 * @description Из них с предупреждениями.
+                 * @example 68
+                 */
+                rows_with_warnings: number;
+                /**
+                 * @description «Доля предупреждений», % (один знак); `null` — строк нет.
+                 * @example 3
+                 */
+                warning_share_percent: number | null;
+                /**
+                 * Format: date
+                 * @description Начало прошлого периода.
+                 * @example 2026-08-31
+                 */
+                from: string;
+                /**
+                 * Format: date
+                 * @description Конец прошлого периода.
+                 * @example 2026-09-30
+                 */
+                to: string;
+            };
+            /** @description Столбцы по порядку; пустые тоже есть (нули). */
+            buckets: components["schemas"]["OperatorStatsBucket"][];
+            /** @description «Где собирал»: до 10 маркетов с наибольшим числом визитов. */
+            stores: components["schemas"]["OperatorStatsStore"][];
+        };
+        /** @description Итоги за период. */
+        OperatorStatsTotals: {
+            /**
+             * @description Визитов: сколько раз оператор брал маркет (блокировка) в периоде.
+             * @example 27
+             */
+            visits: number;
+            /**
+             * @description Время в маркетах, минут: от взятия маркета до последней активности в нём (простой до автоосвобождения не считается).
+             * @example 3024
+             */
+            visit_minutes_total: number;
+            /**
+             * @description «В среднем на визит», минут (целое); `null` — визитов нет.
+             * @example 112
+             */
+            visit_minutes_avg: number | null;
+            /**
+             * @description «Проверено SKU»: строк, отмеченных оператором.
+             * @example 2270
+             */
+            rows_checked: number;
+            /**
+             * @description Из них с предупреждениями.
+             * @example 68
+             */
+            rows_with_warnings: number;
+            /**
+             * @description «Доля предупреждений», % (один знак); `null` — строк нет.
+             * @example 3
+             */
+            warning_share_percent: number | null;
+        };
+        /** @description Столбец графиков. */
+        OperatorStatsBucket: {
+            /**
+             * Format: date
+             * @description Первый день столбца.
+             * @example 2026-10-05
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description Последний день столбца (обрезан границами периода).
+             * @example 2026-10-11
+             */
+            to: string;
+            /**
+             * @description Для `group_by = week` — номер ISO-недели (= номер волны, «W41»); иначе `null`.
+             * @example 41
+             */
+            iso_week: number | null;
+            /**
+             * @description Визитов: сколько раз оператор брал маркет (блокировка) в периоде.
+             * @example 27
+             */
+            visits: number;
+            /**
+             * @description Время в маркетах, минут: от взятия маркета до последней активности в нём (простой до автоосвобождения не считается).
+             * @example 3024
+             */
+            visit_minutes_total: number;
+            /**
+             * @description «В среднем на визит», минут (целое); `null` — визитов нет.
+             * @example 112
+             */
+            visit_minutes_avg: number | null;
+            /**
+             * @description «Проверено SKU»: строк, отмеченных оператором.
+             * @example 2270
+             */
+            rows_checked: number;
+            /**
+             * @description Из них с предупреждениями.
+             * @example 68
+             */
+            rows_with_warnings: number;
+            /**
+             * @description «Доля предупреждений», % (один знак); `null` — строк нет.
+             * @example 3
+             */
+            warning_share_percent: number | null;
+        };
+        /** @description «Где собирал»: маркет и визиты. */
+        OperatorStatsStore: {
+            store: components["schemas"]["DashboardStoreRef"];
+            /**
+             * @description Визитов в маркет.
+             * @example 9
+             */
+            visits: number;
+            /**
+             * @description Минут в маркете.
+             * @example 990
+             */
+            visit_minutes_total: number;
+        };
+        /** @description Календарь визитов оператора за месяц. */
+        OperatorCalendar: {
+            /**
+             * @description Месяц `YYYY-MM`.
+             * @example 2026-10
+             */
+            month: string;
+            /** @description Только дни, когда оператор был в маркете или отмечал строки, по порядку. */
+            days: components["schemas"]["OperatorCalendarDay"][];
+        };
+        /** @description День с визитами или отметками. */
+        OperatorCalendarDay: {
+            /**
+             * Format: date
+             * @description День.
+             * @example 2026-10-06
+             */
+            date: string;
+            /**
+             * @description Визитов в этот день (по времени взятия маркета).
+             * @example 2
+             */
+            visits: number;
+            /**
+             * @description Минут в маркетах.
+             * @example 190
+             */
+            visit_minutes_total: number;
+            /**
+             * @description Строк отмечено.
+             * @example 84
+             */
+            rows_checked: number;
         };
         /** @description Проверка ссылки-приглашения. */
         BotInvitationCheck: {
@@ -8654,6 +9377,831 @@ export interface components {
             /** @description Новые первыми. */
             items: components["schemas"]["ExportJob"][];
         };
+        /** @description Сводка дашборда: ход волны, покрытие, сбор по дням. Только регионы пользователя. */
+        DashboardSummary: {
+            /** @description Выбранная волна; `null` — видимых волн ещё нет (остальное пусто). */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /**
+             * Format: uuid
+             * @description Фильтр региона из запроса; `null` — все свои регионы.
+             * @example null
+             */
+            region_id: string | null;
+            tasks: components["schemas"]["WaveStatusCounts"];
+            /**
+             * @description Маркетов (разных) с заданиями: «из 21 маркета».
+             * @example 21
+             */
+            stores: number;
+            rows: components["schemas"]["DashboardRowProgress"];
+            /**
+             * @description Отмечено строк, % от всех строк (один знак после запятой); `null` — строк нет.
+             * @example 75
+             */
+            progress_percent: number | null;
+            /** @description Покрытие цен по всем видимым строкам (метрика `coverage` справочника по черновым данным, Q-41); `null` — метрики нет в справочнике. */
+            price_coverage: components["schemas"]["DashboardMetricValue"] | null;
+            /** @description «Ход волны по регионам» — в порядке справочника регионов. */
+            regions: components["schemas"]["DashboardRegionProgress"][];
+            collection: components["schemas"]["DashboardCollection"];
+        };
+        /** @description Сколько заданий волны в каждом статусе маркета. Менеджер и утверждающий видят только свои регионы. */
+        WaveStatusCounts: {
+            /**
+             * @description Всего заданий (маркет × корзина) в зоне видимости.
+             * @example 7
+             */
+            total: number;
+            /**
+             * @description «Не начат».
+             * @example 2
+             */
+            not_started: number;
+            /**
+             * @description «В работе».
+             * @example 1
+             */
+            in_progress: number;
+            /**
+             * @description «Собрано».
+             * @example 2
+             */
+            collected: number;
+            /**
+             * @description «На доработке».
+             * @example 0
+             */
+            rework: number;
+            /**
+             * @description «Утверждено» — идут в экспорт и PI.
+             * @example 1
+             */
+            approved: number;
+            /**
+             * @description «Не собрано» — срок истёк, маркет никто не взял (Q-08).
+             * @example 1
+             */
+            not_collected: number;
+        };
+        /** @description Строки по статусам. */
+        DashboardRowProgress: {
+            /**
+             * @description Строк (SKU × маркет) в заданиях.
+             * @example 1200
+             */
+            total: number;
+            /**
+             * @description «Не отмечено» — оператор ещё не трогал.
+             * @example 300
+             */
+            not_marked: number;
+            /**
+             * @description Отмечено оператором (любой статус, кроме «Не отмечено»).
+             * @example 900
+             */
+            marked: number;
+            /**
+             * @description «Внимание» — ждут решения офиса.
+             * @example 12
+             */
+            attention: number;
+            /**
+             * @description «На доработке».
+             * @example 4
+             */
+            rework: number;
+            /**
+             * @description «Проверено офисом».
+             * @example 640
+             */
+            office_checked: number;
+            /**
+             * @description Строки с предупреждениями (отклонение от прошлой цены, лишний ноль, разрыв с ценой Korzinka) — в том числе уже принятые.
+             * @example 30
+             */
+            with_warnings: number;
+        };
+        /** @description Метрика из справочника (`GET /admin/metrics`) и её значение: формула не зашита в код, офис меняет её в настройках. */
+        DashboardMetricValue: {
+            /**
+             * @description Код метрики справочника.
+             * @example coverage
+             */
+            code: string;
+            name: components["schemas"]["MetricName"];
+            /**
+             * @description Формат показа: `percent` — доля (0,85 → 85 %), `number`, `sum` — сумы.
+             * @example percent
+             * @enum {string}
+             */
+            format: "number" | "percent" | "sum";
+            /**
+             * @description Знаков после запятой при показе.
+             * @example 0
+             */
+            decimals: number;
+            /**
+             * @description Версия формулы, по которой посчитано значение.
+             * @example 1
+             */
+            version: number;
+            /**
+             * @description Значение по формуле справочника «Метрики и формулы» (BE-5.18); `null` — не считается (нет строк, деление на ноль, `NA()`).
+             * @example 0.85
+             */
+            value: number | null;
+        };
+        /** @description Ход волны в регионе. */
+        DashboardRegionProgress: {
+            region: components["schemas"]["Region"];
+            tasks: components["schemas"]["WaveStatusCounts"];
+            /**
+             * @description Маркетов (разных) с заданиями.
+             * @example 7
+             */
+            stores: number;
+            rows: components["schemas"]["DashboardRowProgress"];
+            /**
+             * @description Отмечено строк, % от всех строк (один знак после запятой); `null` — строк нет.
+             * @example 75
+             */
+            progress_percent: number | null;
+            /**
+             * @description Метрика `coverage` справочника по строкам региона (доля 0…1, формат — в `price_coverage` сводки); `null` — не считается.
+             * @example 0.82
+             */
+            price_coverage: number | null;
+        };
+        /** @description «Сбор по дням волны»: строка считается в дне своей последней отметки оператором (`entered_at`). */
+        DashboardCollection: {
+            /**
+             * @description «Проверено» на карточке: строк, отмеченных оператором за волну.
+             * @example 1340
+             */
+            checked_total: number;
+            /**
+             * @description Из них отмечено сегодня.
+             * @example 212
+             */
+            checked_today: number;
+            /** @description Дни волны от самого раннего старта до последнего дня срока сбора (и дни поздних отметок, если были), по порядку. */
+            days: components["schemas"]["DashboardCollectionDay"][];
+        };
+        /** @description Сбор за день. */
+        DashboardCollectionDay: {
+            /**
+             * Format: date
+             * @description День по Asia/Tashkent (`APP_TZ`).
+             * @example 2026-12-15
+             */
+            date: string;
+            /**
+             * @description Сегодня.
+             * @example false
+             */
+            is_today: boolean;
+            /**
+             * @description День ещё не наступил (столбец пустой).
+             * @example false
+             */
+            is_future: boolean;
+            /**
+             * @description Строк отмечено в этот день, все корзины.
+             * @example 134
+             */
+            total: number;
+            /** @description По корзинам — для стопки столбца; корзины без строк опущены. */
+            by_basket: components["schemas"]["DashboardBasketRows"][];
+        };
+        DashboardBasketRows: {
+            /**
+             * Format: uuid
+             * @description Id корзины (см. `wave.waves[].basket`).
+             * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * @description Строк отмечено в этот день по корзине.
+             * @example 60
+             */
+            rows: number;
+        };
+        /** @description «Матрица покрытия»: маркеты × корзины со статусом маркета в волне. */
+        DashboardMatrix: {
+            /** @description Выбранная волна; колонки — `wave.waves[].basket`. `null` — волн нет. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /** @description Маркеты по сети и названию. */
+            items: components["schemas"]["DashboardMatrixRow"][];
+        };
+        /** @description Строка матрицы — маркет. */
+        DashboardMatrixRow: {
+            store: components["schemas"]["DashboardStoreRef"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id: string;
+            /** @description Ячейки по корзинам, где у маркета есть задание; корзины без задания у маркета опущены («—»). */
+            cells: components["schemas"]["DashboardMatrixCell"][];
+        };
+        /** @description Ячейка матрицы. */
+        DashboardMatrixCell: {
+            /**
+             * Format: uuid
+             * @description Колонка: корзина из `wave.waves[].basket`.
+             * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Задание (маркет × корзина) — для перехода в проверку и снятия блокировки.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            /**
+             * @description Статус маркета в волне: `not_started`, `in_progress`, `collected`, `rework`, `approved`, `not_collected` (срок истёк, никто не взял).
+             * @example collected
+             * @enum {string}
+             */
+            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+            /** @description Назначенный оператор; `null` — свободный маркет. */
+            operator: components["schemas"]["DashboardPersonRef"] | null;
+            /**
+             * @description Строк в задании.
+             * @example 40
+             */
+            rows_total: number;
+            /**
+             * @description Отмечено оператором.
+             * @example 38
+             */
+            rows_marked: number;
+        };
+        /** @description Оператор (кратко). */
+        DashboardPersonRef: {
+            /**
+             * Format: uuid
+             * @description Id оператора.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b
+             */
+            id: string;
+            /**
+             * @description ФИО.
+             * @example Дилноза Юсупова
+             */
+            full_name: string;
+        };
+        /** @description «Требуют внимания»: строки с предупреждениями и проблемные маркеты. */
+        DashboardAttention: {
+            /** @description Выбранная волна; `null` — волн нет. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /** @description Строки со статусом «Внимание». */
+            rows: {
+                /**
+                 * @description Всего строк «Внимание».
+                 * @example 3
+                 */
+                total: number;
+                /** @description Первые `limit` строк, новые первыми. */
+                items: components["schemas"]["DashboardAttentionRow"][];
+            };
+            /** @description Маркеты, требующие внимания. */
+            markets: {
+                /**
+                 * @description Всего маркетов, требующих внимания.
+                 * @example 2
+                 */
+                total: number;
+                /** @description Сколько маркетов по каждой причине. */
+                by_kind: {
+                    /**
+                     * @description Просрочены.
+                     * @example 1
+                     */
+                    overdue: number;
+                    /**
+                     * @description Не собраны.
+                     * @example 0
+                     */
+                    not_collected: number;
+                    /**
+                     * @description На доработке.
+                     * @example 1
+                     */
+                    rework: number;
+                    /**
+                     * @description Брошены «В работе».
+                     * @example 0
+                     */
+                    stuck: number;
+                };
+                /** @description Первые `limit` маркетов: сначала просроченные, затем «Не собрано», доработка, брошенные; внутри — по сети и маркету. */
+                items: components["schemas"]["DashboardAttentionMarket"][];
+            };
+        };
+        /** @description Строка, ждущая решения офиса. */
+        DashboardAttentionRow: {
+            /**
+             * Format: uuid
+             * @description Строка — для `POST /admin/rows/{id}/accept` и `/return`.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d30
+             */
+            id: string;
+            /**
+             * @description Версия строки для действий «Принять» / «Вернуть».
+             * @example 3
+             */
+            version: number;
+            /**
+             * Format: uuid
+             * @description Задание (маркет × корзина).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             */
+            region_id: string;
+            /**
+             * @description Статус строки — здесь всегда `attention`.
+             * @example attention
+             * @enum {string}
+             */
+            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /**
+             * @description Предупреждения: `price_deviation` — отличие от прошлой цены больше порога (тег «Внимание»); `extra_zero` — похоже на лишний ноль, `our_price_gap` — в 2+ раза от цены Korzinka (тег «Ошибка ввода»).
+             * @example [
+             *       "price_deviation"
+             *     ]
+             */
+            warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
+            /** @description SKU строки. */
+            sku: {
+                /**
+                 * Format: uuid
+                 * @description Id SKU.
+                 */
+                id: string;
+                /**
+                 * @description Код SAP.
+                 * @example 101010102-00005
+                 */
+                code: string;
+                /**
+                 * @description Название.
+                 * @example Сахар-песок 1 кг
+                 */
+                name: string;
+            };
+            store: components["schemas"]["DashboardStoreRef"];
+            /** @description Кто внёс цену; `null` — неизвестно. */
+            operator: components["schemas"]["DashboardPersonRef"] | null;
+            /**
+             * @description Цена на полке, сум за упаковку.
+             * @example 17900
+             */
+            shelf_price: number | null;
+            /**
+             * @description Прошлая проверенная цена SKU в этом маркете, сум (как в проверке); `null` — нет.
+             * @example 13500
+             */
+            previous_price: number | null;
+            /**
+             * @description Отклонение от прошлой цены, % с одним знаком: «+33 %».
+             * @example 32.6
+             */
+            deviation_percent: number | null;
+            /**
+             * Format: date-time
+             * @description Когда оператор внёс цену.
+             * @example 2026-12-15T06:31:00.000Z
+             */
+            entered_at: string | null;
+        };
+        /** @description Маркет, требующий внимания. */
+        DashboardAttentionMarket: {
+            /**
+             * Format: uuid
+             * @description Задание.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            /**
+             * @description Версия задания (для передачи на утверждение и утверждения).
+             * @example 4
+             */
+            version: number;
+            /**
+             * @description Статус маркета в волне.
+             * @example rework
+             * @enum {string}
+             */
+            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+            /**
+             * @description Причины: `overdue` — срок волны прошёл, маркет не утверждён (Q-08); `not_collected` — срок прошёл, маркет никто не взял; `rework` — есть строки на доработке; `stuck` — «В работе», но маркет сейчас никто не держит (освобождён или истёк, сбор не завершён).
+             * @example [
+             *       "rework"
+             *     ]
+             */
+            kinds: ("overdue" | "not_collected" | "rework" | "stuck")[];
+            store: components["schemas"]["DashboardStoreRef"];
+            basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             */
+            region_id: string;
+            /** @description Назначенный оператор; `null` — свободный маркет. */
+            operator: components["schemas"]["DashboardPersonRef"] | null;
+            /**
+             * Format: date-time
+             * @description Срок сбора волны.
+             * @example 2026-12-16T19:00:00.000Z
+             */
+            wave_ends_at: string;
+        };
+        /** @description «Сейчас в маркетах»: активные блокировки в регионах пользователя. */
+        DashboardLive: {
+            /**
+             * Format: date-time
+             * @description Время сервера — чтобы считать остаток без расхождения часов.
+             * @example 2026-12-15T07:30:00.000Z
+             */
+            server_time: string;
+            /**
+             * @description Таймаут блокировки без активности, минут (параметр `lock_timeout_minutes`, 180): полный круг кольца.
+             * @example 180
+             */
+            lock_timeout_minutes: number;
+            /**
+             * @description За сколько минут до автоосвобождения приходит напоминание (параметр `lock_reminder_minutes`, 15): с этого момента кольцо предупреждающего цвета.
+             * @example 15
+             */
+            lock_reminder_minutes: number;
+            /** @description Активные блокировки — раньше всех истекающие первыми. */
+            items: components["schemas"]["DashboardLiveLock"][];
+        };
+        /** @description Оператор, который сейчас в маркете. */
+        DashboardLiveLock: {
+            /**
+             * Format: uuid
+             * @description Задание — для `POST /admin/tasks/{id}/unlock` («Снять блокировку»).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+            operator: components["schemas"]["DashboardPersonRef"];
+            store: components["schemas"]["DashboardStoreRef"];
+            basket: components["schemas"]["DashboardBasketRef"];
+            /** @description Волна задания. */
+            wave: {
+                /**
+                 * Format: uuid
+                 * @description Id волны.
+                 */
+                id: string;
+                /**
+                 * @description ISO-год.
+                 * @example 2026
+                 */
+                iso_year: number;
+                /**
+                 * @description Номер волны.
+                 * @example 51
+                 */
+                number: number;
+            };
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id: string;
+            /**
+             * Format: date-time
+             * @description Когда оператор взял маркет.
+             * @example 2026-12-15T05:10:00.000Z
+             */
+            locked_at: string;
+            /**
+             * Format: date-time
+             * @description Последняя запись оператора в маркете.
+             * @example 2026-12-15T06:30:00.000Z
+             */
+            last_activity_at: string;
+            /**
+             * Format: date-time
+             * @description Автоосвобождение: последняя активность + `lock_timeout_minutes`. Кольцо на карточке — сколько осталось до этого момента.
+             * @example 2026-12-15T09:30:00.000Z
+             */
+            expires_at: string;
+        };
+        /** @description Постраничный список. */
+        PhotoFeedPage: {
+            /** @description Элементы текущей страницы. */
+            items: components["schemas"]["PhotoFeedItem"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Фото в ленте. */
+        PhotoFeedItem: {
+            /**
+             * @description Оригинал по подписанной ссылке (без сессии, срок — `PHOTO_LINK_TTL_SECONDS`): открывается по клику.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01/full?exp=1765800000&sig=Qk9…
+             */
+            url: string;
+            /**
+             * @description Превью до 400 px по большей стороне — для сетки.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01/thumb?exp=1765800000&sig=dGh…
+             */
+            thumb_url: string;
+            /**
+             * Format: date-time
+             * @description Когда снято на телефоне; `null` — неизвестно (тогда показывайте `uploaded_at`).
+             * @example 2026-12-15T07:31:00.000Z
+             */
+            taken_at: string | null;
+            /**
+             * Format: date-time
+             * @description Когда фото дошло до сервера (при офлайне может быть позже съёмки).
+             * @example 2026-12-15T07:31:05.000Z
+             */
+            uploaded_at: string;
+            operator: components["schemas"]["DashboardPersonRef"];
+            /**
+             * Format: uuid
+             * @description Id фото.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Задание (маркет × корзина).
+             */
+            task_id: string;
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             */
+            region_id: string;
+            store: components["schemas"]["DashboardStoreRef"];
+            basket: components["schemas"]["DashboardBasketRef"];
+            /** @description Волна. */
+            wave: {
+                /**
+                 * Format: uuid
+                 * @description Id волны.
+                 */
+                id: string;
+                /**
+                 * @description ISO-год.
+                 * @example 2026
+                 */
+                iso_year: number;
+                /**
+                 * @description Номер волны.
+                 * @example 51
+                 */
+                number: number;
+            };
+            /** @description Строки, к которым привязано фото (обычно одна; фото полки — несколько), по названию SKU. Пусто — фото ещё не привязано. */
+            rows: components["schemas"]["PhotoRow"][];
+        };
+        /** @description Строка, к которой привязано фото. */
+        PhotoRow: {
+            /**
+             * Format: uuid
+             * @description Строка задания.
+             */
+            row_id: string;
+            /** @description SKU. */
+            sku: {
+                /**
+                 * Format: uuid
+                 * @description Id SKU.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6b02
+                 */
+                id: string;
+                /**
+                 * @description Код SAP.
+                 * @example 101010102-00005
+                 */
+                code: string;
+                /**
+                 * @description Название.
+                 * @example Масло подсолнечное 1 л
+                 */
+                name: string;
+            };
+            /**
+             * @description Статус строки.
+             * @example entered
+             * @enum {string}
+             */
+            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /**
+             * @description Цена на полке, сум за упаковку; `null` — не указана.
+             * @example 16500
+             */
+            shelf_price: number | null;
+            /**
+             * @description Регулярная цена без акции, сум; `null` — не указана.
+             * @example null
+             */
+            regular_price: number | null;
+            /**
+             * @description Промо (жёлтая полоса на ценнике).
+             * @example false
+             */
+            is_promo: boolean;
+        };
+        /** @description Коллаж по SKU: фото одного SKU во всех маркетах волны, сгруппированные по маркету. */
+        PhotoCollage: {
+            /** @description SKU. */
+            sku: {
+                /**
+                 * Format: uuid
+                 * @description Id SKU.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6b02
+                 */
+                id: string;
+                /**
+                 * @description Код SAP.
+                 * @example 101010102-00005
+                 */
+                code: string;
+                /**
+                 * @description Название.
+                 * @example Масло подсолнечное 1 л
+                 */
+                name: string;
+            };
+            /** @description Волна коллажа. */
+            wave: {
+                /**
+                 * Format: uuid
+                 * @description Id волны.
+                 * @example 019a8d2e-4c10-7f00-8000-000000000051
+                 */
+                id: string;
+                /** @description Корзина волны. */
+                basket: {
+                    /**
+                     * Format: uuid
+                     * @description Id корзины.
+                     * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+                     */
+                    id: string;
+                    /**
+                     * @description Код корзины.
+                     * @example KVI
+                     */
+                    code: string;
+                    /**
+                     * @description Название корзины.
+                     * @example KVI
+                     */
+                    name: string;
+                };
+                /**
+                 * Format: date-time
+                 * @description Старт волны.
+                 * @example 2026-12-13T19:00:00.000Z
+                 */
+                starts_at: string;
+                /**
+                 * Format: date-time
+                 * @description Срок сбора (Q-08): после него неутверждённые маркеты попадают в «Требуют внимания».
+                 * @example 2026-12-16T19:00:00.000Z
+                 */
+                ends_at: string;
+                /**
+                 * @description `active` — идёт сбор; `closed` — срок истёк или закрыта досрочно.
+                 * @example active
+                 * @enum {string}
+                 */
+                status: "active" | "closed";
+                /**
+                 * @description ISO-год.
+                 * @example 2026
+                 */
+                iso_year: number;
+                /**
+                 * @description Номер волны.
+                 * @example 51
+                 */
+                number: number;
+            };
+            /**
+             * @description Фото в коллаже: «7 фото».
+             * @example 7
+             */
+            photos: number;
+            /**
+             * @description Маркетов с фото: «из 7 маркетов».
+             * @example 7
+             */
+            stores: number;
+            /**
+             * @description Регионов с фото: «3 региона».
+             * @example 3
+             */
+            regions: number;
+            /** @description Метрика `min_price` справочника по ценам SKU во всех видимых маркетах волны (с фото и без); `null` — метрики нет. */
+            min_price: components["schemas"]["DashboardMetricValue"] | null;
+            /** @description Метрика `market_median` справочника (по умолчанию — медиана от 3 цен, Q-41) по тем же ценам; `value = null` — цен меньше порога. */
+            median_price: components["schemas"]["DashboardMetricValue"] | null;
+            /** @description Метрика `max_price` справочника по тем же ценам. */
+            max_price: components["schemas"]["DashboardMetricValue"] | null;
+            /** @description Маркеты с фото этого SKU — по сети и названию. */
+            items: components["schemas"]["CollageStore"][];
+        };
+        /** @description Маркет в коллаже: строка SKU и её фото. */
+        CollageStore: {
+            store: components["schemas"]["DashboardStoreRef"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             */
+            region_id: string;
+            /**
+             * Format: uuid
+             * @description Задание (маркет × корзина).
+             */
+            task_id: string;
+            row: {
+                /**
+                 * Format: uuid
+                 * @description Строка задания.
+                 */
+                row_id: string;
+                /**
+                 * @description Статус строки.
+                 * @example entered
+                 * @enum {string}
+                 */
+                status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+                /**
+                 * @description Цена на полке, сум за упаковку; `null` — не указана.
+                 * @example 16500
+                 */
+                shelf_price: number | null;
+                /**
+                 * @description Регулярная цена без акции, сум; `null` — не указана.
+                 * @example null
+                 */
+                regular_price: number | null;
+                /**
+                 * @description Промо (жёлтая полоса на ценнике).
+                 * @example false
+                 */
+                is_promo: boolean;
+                /**
+                 * @description Цена для расчётов, сум за нашу упаковку: как в PI — аналог пересчитан на нашу фасовку, базар — средняя диапазона, промо — по правилу типа промо; `null` — цены нет.
+                 * @example 16500
+                 */
+                competitor_price: number | null;
+                /**
+                 * @description Отклонение `competitor_price` от медианы, % с одним знаком («+12 % к медиане»); `null` — медианы или цены нет.
+                 * @example -10.8
+                 */
+                deviation_from_median_percent: number | null;
+            };
+            /** @description Фото этой строки, новые первыми. */
+            photos: components["schemas"]["CollagePhoto"][];
+        };
+        /** @description Фото в коллаже. */
+        CollagePhoto: {
+            /**
+             * @description Оригинал по подписанной ссылке (без сессии, срок — `PHOTO_LINK_TTL_SECONDS`): открывается по клику.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01/full?exp=1765800000&sig=Qk9…
+             */
+            url: string;
+            /**
+             * @description Превью до 400 px по большей стороне — для сетки.
+             * @example /api/v1/files/photos/0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01/thumb?exp=1765800000&sig=dGh…
+             */
+            thumb_url: string;
+            /**
+             * Format: date-time
+             * @description Когда снято на телефоне; `null` — неизвестно (тогда показывайте `uploaded_at`).
+             * @example 2026-12-15T07:31:00.000Z
+             */
+            taken_at: string | null;
+            /**
+             * Format: date-time
+             * @description Когда фото дошло до сервера (при офлайне может быть позже съёмки).
+             * @example 2026-12-15T07:31:05.000Z
+             */
+            uploaded_at: string;
+            operator: components["schemas"]["DashboardPersonRef"];
+            /**
+             * Format: uuid
+             * @description Id фото.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01
+             */
+            id: string;
+        };
         /** @description Постраничный список. */
         BasketPage: {
             /** @description Элементы текущей страницы. */
@@ -9878,44 +11426,6 @@ export interface components {
              * @example 6
              */
             unapproved: number;
-        };
-        /** @description Сколько заданий волны в каждом статусе маркета. Менеджер и утверждающий видят только свои регионы. */
-        WaveStatusCounts: {
-            /**
-             * @description Всего заданий (маркет × корзина) в зоне видимости.
-             * @example 7
-             */
-            total: number;
-            /**
-             * @description «Не начат».
-             * @example 2
-             */
-            not_started: number;
-            /**
-             * @description «В работе».
-             * @example 1
-             */
-            in_progress: number;
-            /**
-             * @description «Собрано».
-             * @example 2
-             */
-            collected: number;
-            /**
-             * @description «На доработке».
-             * @example 0
-             */
-            rework: number;
-            /**
-             * @description «Утверждено» — идут в экспорт и PI.
-             * @example 1
-             */
-            approved: number;
-            /**
-             * @description «Не собрано» — срок истёк, маркет никто не взял (Q-08).
-             * @example 1
-             */
-            not_collected: number;
         };
         /** @description Карточка волны. */
         WaveDetail: {
@@ -13234,7 +14744,17 @@ export interface operations {
                      *           },
                      *           "last_login_at": null,
                      *           "created_at": "2026-11-01T13:30:00.000Z",
-                     *           "updated_at": "2026-11-01T13:30:00.000Z"
+                     *           "updated_at": "2026-11-01T13:30:00.000Z",
+                     *           "activity": {
+                     *             "current_market": null,
+                     *             "wave": {
+                     *               "iso_year": 2026,
+                     *               "number": 51
+                     *             },
+                     *             "markets": 0,
+                     *             "rows_checked": 0,
+                     *             "warning_share_percent": null
+                     *           }
                      *         }
                      *       ],
                      *       "meta": {
@@ -13245,7 +14765,7 @@ export interface operations {
                      *       }
                      *     }
                      */
-                    "application/json": components["schemas"]["OperatorPage"];
+                    "application/json": components["schemas"]["OperatorListPage"];
                 };
             };
             /**
@@ -14099,6 +15619,249 @@ export interface operations {
             };
             /** @description `SERVICE_UNAVAILABLE` — На сервере не задано имя бота (`TELEGRAM_BOT_USERNAME`), ссылку не собрать: `details.reason = telegram_bot_username_not_configured`. Ничего не сохраняется. */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    operatorProfileMarkets: {
+        parameters: {
+            query?: {
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Id оператора. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Маркеты. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorMarkets"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    operatorProfileStatistics: {
+        parameters: {
+            query: {
+                /** @description Первый день периода (Asia/Tashkent), включительно. Пресеты макета: волна, месяц, 3 месяца, свой период. */
+                from: string;
+                /** @description Последний день периода, включительно; не раньше `from`, период — до 366 дней. */
+                to: string;
+                /** @description Столбцы графиков: `day` — по дням (период «Волна»), `week` — по ISO-неделям = номерам волн (период «Месяц»), `month` — по месяцам («3 месяца»). */
+                group_by?: "day" | "week" | "month";
+            };
+            header?: never;
+            path: {
+                /** @description Id оператора. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Статистика. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorStats"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    operatorProfileCalendar: {
+        parameters: {
+            query: {
+                /** @description Месяц календаря `YYYY-MM` (Asia/Tashkent). */
+                month: string;
+            };
+            header?: never;
+            path: {
+                /** @description Id оператора. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Дни месяца. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorCalendar"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23510,6 +25273,482 @@ export interface operations {
                 };
                 content: {
                     "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardSummary: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403 `FORBIDDEN`. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сводка. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardSummary"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardMatrix: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403 `FORBIDDEN`. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Матрица. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardMatrix"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardAttention: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403 `FORBIDDEN`. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Сколько строк и сколько маркетов вернуть (по отдельности): 1–100, по умолчанию 20. Полные счётчики — в `total`. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Строки и маркеты. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardAttention"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardLive: {
+        parameters: {
+            query?: {
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Активные блокировки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardLive"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    photoFeedFeed: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Волна (одна корзина). Не задана — все волны. */
+                wave_id?: string;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Маркет конкурента. */
+                store_id?: string;
+                /** @description Корзина. */
+                basket_id?: string;
+                /** @description SKU: фото, привязанные к строке этого SKU. */
+                sku_id?: string;
+                /** @description Оператор, снявший фото. */
+                operator_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Страница фото. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoFeedPage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    photoFeedCollage: {
+        parameters: {
+            query: {
+                /** @description SKU коллажа. */
+                sku_id: string;
+                /** @description Волна (корзина × неделя). Нет такой — 404; у волны нет заданий в своих регионах — 403 `FORBIDDEN`. */
+                wave_id: string;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Коллаж. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoCollage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
