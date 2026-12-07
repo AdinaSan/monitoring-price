@@ -85,6 +85,13 @@
       "when": 1796654678742,
       "tag": "0011_promo_input_card_price",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796656857235,
+      "tag": "0012_bot_status",
+      "breakpoints": true
     }
   ]
 }

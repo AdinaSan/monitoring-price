@@ -1064,7 +1064,13 @@
     "row_language": "Til",
     "row_language_value": "Telegram sozlamalaridan, Mini Appda oʻzgartirish mumkin",
     "row_login": "Kirish",
-    "row_login_value": "Faqat shaxsiy taklif havolasi va telefon raqami orqali"
+    "row_login_value": "Faqat shaxsiy taklif havolasi va telefon raqami orqali",
+    "row_status": "Holati",
+    "status_online": "onlayn",
+    "status_offline": "tarmoqda emas",
+    "last_seen": "Aloqada: {{time}}",
+    "never_seen": "Bot hali aloqaga chiqmagan",
+    "status_error": "Holat mavjud emas"
   },
   "notif_templates": {
     "title_telegram": "Operatorlarga bildirishnomalar",

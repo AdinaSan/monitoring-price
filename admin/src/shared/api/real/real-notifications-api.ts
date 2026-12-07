@@ -22,6 +22,7 @@ export function createRealNotificationsApi(api: ApiClient): NotificationsApi {
           params: { path: { channel, event } },
         }),
       ),
+    getBotStatus: async () => requireData(await api.GET("/api/v1/admin/bot/status")),
     listEmailSubscriptions: async () =>
       requireData(await api.GET("/api/v1/admin/me/email-subscriptions")).items,
     updateEmailSubscriptions: async (items) =>

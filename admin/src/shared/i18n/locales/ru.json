@@ -1064,7 +1064,13 @@
     "row_language": "Язык",
     "row_language_value": "Из настроек Telegram, можно сменить в Mini App",
     "row_login": "Вход",
-    "row_login_value": "Только по личной ссылке-приглашению и номеру телефона"
+    "row_login_value": "Только по личной ссылке-приглашению и номеру телефона",
+    "row_status": "Статус",
+    "status_online": "онлайн",
+    "status_offline": "не в сети",
+    "last_seen": "На связи: {{time}}",
+    "never_seen": "Бот ещё не выходил на связь",
+    "status_error": "Статус недоступен"
   },
   "notif_templates": {
     "title_telegram": "Уведомления операторам",

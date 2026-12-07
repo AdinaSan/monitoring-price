@@ -11,6 +11,7 @@ from app.config import BotMode, Settings, get_settings
 from app.handlers import build_root_router
 from app.log import setup_logging
 from app.middlewares.i18n import I18nMiddleware
+from app.services.heartbeat import HeartbeatRunner
 from app.services.language_store import LanguageStore, RedisLanguageStore
 from app.services.menu_button import setup_menu_button
 from app.services.outbox import build_outbox_runner
@@ -61,9 +62,11 @@ async def run(settings: Settings) -> None:
         RedisStorage(redis, state_ttl=settings.fsm_ttl_seconds, data_ttl=settings.fsm_ttl_seconds),
     )
     outbox = build_outbox_runner(settings, bot, outbox_redis, backend)
+    heartbeat = HeartbeatRunner(backend, settings.bot_heartbeat_interval_seconds)
     try:
         await setup_menu_button(bot, str(settings.mini_app_url), settings.default_language)
         log.info("bot_starting", mode=settings.bot_mode.value)
+        heartbeat.start()
         if settings.outbox.bot_outbox_enabled:
             outbox.start()
         if settings.bot_mode is BotMode.WEBHOOK:
@@ -71,6 +74,7 @@ async def run(settings: Settings) -> None:
         else:
             await run_polling(bot, dispatcher)
     finally:
+        await heartbeat.stop()
         await outbox.stop()
         await backend.aclose()
         await outbox_redis.aclose()

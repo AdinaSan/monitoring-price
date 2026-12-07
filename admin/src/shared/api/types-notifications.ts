@@ -12,6 +12,9 @@ export type NotificationTemplatesQuery = NonNullable<
   operations["notificationTemplatesList"]["parameters"]["query"]
 >;
 
+// ── Статус бота (heartbeat) ──
+export type BotStatus = Schemas["BotStatus"];
+
 // ── Подписки сотрудника на письма ──
 export type EmailSubscription = Schemas["EmailSubscription"];
 export type EmailEvent = EmailSubscription["event"];

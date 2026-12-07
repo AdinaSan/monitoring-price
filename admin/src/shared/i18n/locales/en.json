@@ -1064,7 +1064,13 @@
     "row_language": "Language",
     "row_language_value": "From Telegram settings, can be changed in the Mini App",
     "row_login": "Sign-in",
-    "row_login_value": "Only with a personal invite link and phone number"
+    "row_login_value": "Only with a personal invite link and phone number",
+    "row_status": "Status",
+    "status_online": "online",
+    "status_offline": "offline",
+    "last_seen": "Last seen: {{time}}",
+    "never_seen": "The bot has not connected yet",
+    "status_error": "Status unavailable"
   },
   "notif_templates": {
     "title_telegram": "Notifications to operators",
