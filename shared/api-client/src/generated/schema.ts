@@ -2311,6 +2311,387 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/review/stores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Маркеты в проверке
+         * @description Маркеты волны для экрана «Проверка» (право `review.view`, только свои регионы): статус, оператор, строки по статусам.
+         *
+         *     - `send_block` — можно ли передать на утверждение (null — можно); `approve_block` — может ли утвердить текущий сотрудник (`four_eyes` — сам проверял строки или передал маркет).
+         */
+        get: operations["reviewStoresList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/review/stores/{id}/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Строки маркета
+         * @description Строки маркета: цены оператора, прошлая проверенная цена и отклонение от неё, предупреждения, фото, комментарий. Порядок — как в корзине.
+         *
+         *     - Фильтр `filter`: все, с предупреждениями, ещё не проверенные, на доработке.
+         *     - `version` строки передаётся в действия; закупочная цена и оборот здесь не отдаются.
+         */
+        get: operations["reviewStoresRows"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/review/stores/{id}/send-to-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Передать на утверждение
+         * @description Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.
+         *
+         *     - Нужно: маркет «Собрано», нет строк «На доработке» и «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).
+         *     - `version` маркета устарела — 409 `CONFLICT` (`task_version`).
+         */
+        post: operations["reviewStoresSend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/review/stores/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Утвердить маркет
+         * @description Утвердить маркет (право `review.approve`): статус «Утверждено», данные идут в экспорт и официальный PI.
+         *
+         *     - Принцип четырёх глаз (ТЗ §2): утверждающий не принимал, не правил и не возвращал строки маркета и не передавал его — иначе 403 `FORBIDDEN` (`details.reason = four_eyes`); суперадмина это тоже касается.
+         *     - Маркет не передан — 409 (`not_sent`), уже утверждён — 409 (`already_approved`), `version` устарела — 409 (`task_version`).
+         *     - Побочные эффекты: SSE `task.changed`; снимок PI волны пересчитывается по действующей формуле (`pi_snapshots`, Q-02, Q-48).
+         */
+        post: operations["reviewStoresApprove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rows/accept-bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Принять выбранные
+         * @description «Принять выбранные» (право `review.edit`): каждая строка принимается отдельно, ответ — итог по каждой.
+         *
+         *     - `accepted` — принята; `conflict` — версия устарела (в `row` — актуальная); `skipped` — принять нельзя (`reason`).
+         */
+        post: operations["reviewRowsAcceptBulk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rows/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Принять строку
+         * @description Принять строку (право `review.edit`): статус «Проверено офисом», оператор её больше не меняет (ТЗ §7, правило 3).
+         *
+         *     - Можно поправить `shelf_price`/`regular_price`: правка видна в истории строки (`edit`, затем `accept`).
+         *     - Только отмеченные строки и только до передачи маркета на утверждение: иначе 409 `CONFLICT` (`details.reason`: `row_not_marked`, `market_sent_to_approval`, `market_approved`).
+         *     - `version` устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная строка (BE-5.04).
+         *     - Побочные эффекты: история строки, SSE `row.changed` оператору и офису региона.
+         */
+        post: operations["reviewRowsAccept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rows/{id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Вернуть на доработку
+         * @description Вернуть строку на доработку с причиной (право `review.edit`): статус «На доработке», маркет «Собрано» → «На доработке».
+         *
+         *     - `reason` = `other` требует `comment`. Принятую строку вернуть можно (если цена изменилась); уже возвращённую — 409 (`already_returned`).
+         *     - Побочные эффекты: история (`return` с `reason`), SSE `row.changed` и `task.changed`, сообщение оператору в бот (`rows.returned`, кнопка «Открыть» ведёт в маркет).
+         */
+        post: operations["reviewRowsReturn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rows/{id}/thanks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «Спасибо» оператору
+         * @description «Спасибо» оператору за строку (право `review.edit`): строка не меняется, благодарность пишется в историю и попадает в сводку благодарностей в 19:00. Неотмеченная строка — 409 (`row_not_marked`).
+         */
+        post: operations["reviewRowsThanks"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/tasks/{id}/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Строки задания
+         * @description Строки задания одним ответом для экрана «Список SKU» (до ~500, без пагинации — Mini App виртуализирует; ≤ 2 с на 300 SKU).
+         *
+         *     - Кто вызывает: оператор, взявший маркет; назначенный оператор (в т.ч. после истечения блокировки); при включённом свободном выборе (`free_store_choice_enabled`) — оператор региона задания, если маркет никому не назначен и волна активна. Иначе 403 `TASK_NOT_AVAILABLE`; нет задания — 404 `NOT_FOUND`.
+         *     - Фильтры (необязательные): `category_id`, `status` (через запятую), `q` — подстрока названия, кода SAP или EAN без учёта регистра. Пустой результат — экран «Ничего не найдено».
+         *     - `task` — шапка (`AppTask`), `categories` — все категории задания с `total`/`done` без учёта фильтров (для «Остальные N — актуальны»: N = total − done).
+         *     - `previous` — прошлая цена SKU в этом маркете: последняя строка «Есть» из более ранней волны, если маркет той волны утверждён или строка «Проверено офисом». Нет — `null`, «Актуально» для строки недоступно.
+         *     - `editable = false` — строка «Проверено офисом» (ТЗ §7, правило 3) или маркет не взят мной.
+         *     - Закупочная цена, объём продаж и оборот в ответ не попадают никогда. Чтение блокировку не продлевает.
+         */
+        get: operations["appTaskRowsList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/rows/actual": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Отметить «Актуально»
+         * @description «✓ Актуально» для одной или нескольких строк (`row_ids`) и «Остальные N в категории — актуальны» (`category_id`, по умолчанию только «Не отмечено»).
+         *
+         *     - Ставит `status = actual`, наличие «Есть», цены = прошлым (`previous`), без предупреждений; комментарий сохраняется. Всё — одной транзакцией.
+         *     - Пропускаются с причиной: `no_previous_price` — прошлой цены нет; `office_checked` — «Проверено офисом»; `not_found` — строки нет в этом задании (чужая или несуществующая).
+         *     - Нет задания — 404 `NOT_FOUND`.
+         *     - Кто вызывает: оператор, взявший маркет (`POST /app/tasks/{id}/take`). Нет активной блокировки за ним (не брал, освободил, истекла, у другого) — 409 `TASK_NOT_LOCKED_BY_YOU` с `details.task_id`.
+         *     - Запись — активность: блокировка продлевается (`expires_at = now + lock_timeout_minutes`, 180 мин), напоминание сбрасывается. Чтение не продлевает.
+         *     - «Не начат» → «В работе» при первой записи.
+         *     - Заголовок `Idempotency-Key` (UUID) обязателен: нет или не UUID — 400 `IDEMPOTENCY_KEY_MISSING` (`details.reason`: `missing` / `invalid_format`). Повтор с тем же ключом и телом отдаёт сохранённый ответ без повторного выполнения и без событий; тот же ключ с другим телом или на другом ресурсе — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. Сохраняются только успешные ответы (после 409/422 можно повторить с тем же ключом). Ключ живёт 7 суток.
+         *     - История: запись в `row_events` (кто, когда, было → стало). События SSE: `row.changed` на каждую изменённую строку, `task.changed` при смене статуса маркета.
+         */
+        post: operations["appRowsMarkActual"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/rows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Сохранить строку
+         * @description Сохраняет наличие, цены и комментарий строки (карточка SKU; ТЗ §4).
+         *
+         *     - «Есть» (`in`): `shelf_price` обязательна (целое > 0, сум); `regular_price` необязательна, но не меньше `shelf_price`; промо определяется само (`shelf_price < regular_price`). Пустая цена при «Есть», регулярная ниже цены на полке — 422 `VALIDATION_FAILED` (ошибка по полю), строка не сохраняется.
+         *     - «Нет в наличии» (`oos`): цены и предупреждения сбрасываются, переданные цены игнорируются; строка не идёт в PI.
+         *     - Предупреждения к прошлой цене: `price_deviation` — |цена − прошлая| / прошлая > `price_deviation_threshold_percent` (30%); `extra_zero` — цена в `price_ratio_review_threshold` (2) раз и более выше или ниже прошлой. К цене Korzinka: `our_price_gap` — в тот же порог раз и более от цены нашего парного магазина или корзины (работает и в первой волне; нашу цену API не отдаёт). Есть предупреждение — статус `attention` и `photo_requested = true`, иначе `entered`. Сохранение не блокируется.
+         *     - `version` устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная `AppRow`. Строка «Проверено офисом» — 409 `ROW_LOCKED_BY_OFFICE` (правило 3: если цена изменилась, офис вернёт строку на доработку).
+         *     - Кто вызывает: оператор, взявший маркет (`POST /app/tasks/{id}/take`). Нет активной блокировки за ним (не брал, освободил, истекла, у другого) — 409 `TASK_NOT_LOCKED_BY_YOU` с `details.task_id`.
+         *     - Запись — активность: блокировка продлевается (`expires_at = now + lock_timeout_minutes`, 180 мин), напоминание сбрасывается. Чтение не продлевает.
+         *     - «Не начат» → «В работе» при первой записи.
+         *     - Заголовок `Idempotency-Key` (UUID) обязателен: нет или не UUID — 400 `IDEMPOTENCY_KEY_MISSING` (`details.reason`: `missing` / `invalid_format`). Повтор с тем же ключом и телом отдаёт сохранённый ответ без повторного выполнения и без событий; тот же ключ с другим телом или на другом ресурсе — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. Сохраняются только успешные ответы (после 409/422 можно повторить с тем же ключом). Ключ живёт 7 суток.
+         *     - История: запись в `row_events` (кто, когда, было → стало). События SSE: `row.changed` на каждую изменённую строку, `task.changed` при смене статуса маркета.
+         */
+        patch: operations["appRowsUpdate"];
+        trace?: never;
+    };
+    "/api/v1/app/sync/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Отправить офлайн-очередь строк
+         * @description Отправляет очередь строк, накопленную на телефоне без связи (WA-4.05; ТЗ §11 «Нет связи», «Блокировка истекла без связи»).
+         *
+         *     - До 100 изменений в пакете, обрабатываются по порядку, каждое — отдельной транзакцией. Ответ 200 всегда, итог — по каждому изменению.
+         *     - Дубли: `key` изменения — тот же ключ идемпотентности, что у `PATCH /app/rows/{id}`. Повтор пакета или изменения, уже сохранённого обычным PATCH, возвращает `applied` без повторной записи.
+         *     - Блокировка маркета моя — как обычное сохранение (продлевает блокировку); строка изменена или принята офисом — `conflict` без пометки.
+         *     - Блокировка истекла: ввод применяется, если маркет свободен (или снова мой), не закрыт и строку никто не менял (версия совпала). Иначе приоритет у офиса — `conflict`, `marked: true`: строка не меняется, получает пометку для офиса, присланные значения — в истории строки (`offline_conflict`).
+         *     - Маркет, который оператор никогда не брал, — `rejected` с `TASK_NOT_LOCKED_BY_YOU`; базар не в базаре или скрытое промо — `rejected` с `VALIDATION_FAILED`. Изменение, не прошедшее схему (пустая цена при «Есть» и т.п.), отклоняет весь пакет: 422 `VALIDATION_FAILED` с путём `items.N…` — телефон проверяет форму теми же правилами до постановки в очередь.
+         *     - Источник изменения в истории — `offline_sync`, время ввода — `saved_at` (не позже времени сервера).
+         *     - Телефон удаляет из очереди всё, кроме сетевых сбоев и 5xx; по `conflict` показывает актуальную строку.
+         */
+        post: operations["appSyncRows"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/promo-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Механики промо
+         * @description Типы промо для карточки SKU (BE-4.03): видимые операторам и не в архиве, в порядке из настроек. Названия на трёх языках; `input_fields` — какие поля показать. Скрытые и архивные типы в `PATCH /app/rows/{id}` дают 422.
+         */
+        get: operations["appPromoTypesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rows/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * История строки
+         * @description История строки задания: кто, когда, что было и что стало (ТЗ §7, правило 7). Пишется при каждом изменении строки — оператором в Mini App («Внесено», «Актуально») и офисом при проверке (S5).
+         *
+         *     - Кто вызывает: менеджер, утверждающий, суперадмин (`review.view`) — панель SKU на экране проверки.
+         *     - Регион: строка задания чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет строки — 404 `NOT_FOUND`.
+         *     - `old_value` / `new_value` содержат только изменившиеся поля (`RowSnapshot`); закупочной цены, объёма продаж и оборота в истории нет.
+         *     - События от старых к новым, без пагинации (у строки единицы событий).
+         */
+        get: operations["rowHistoryList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Загрузить фото
+         * @description Фото ценника или полки (BE-4.04, макеты PhotoCamera, PhotoTag, PhotoUpload): одно фото — к нескольким строкам одного задания. На телефоне фото сжимается до ~1600 px; сервер проверяет, что это изображение, поворачивает по EXIF, убирает метаданные и делает превью. Повтор с тем же `client_photo_id` (офлайн-очередь) не создаёт дубль. После истечения блокировки догрузить фото может тот, кто держал маркет последним, пока маркет не утверждён.
+         */
+        post: operations["appPhotosUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/photos/{id}/{variant}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Фото по подписанной ссылке
+         * @description Открывает фото или превью по ссылке из `url` / `thumb_url` (поле `photos` строки, ответ загрузки). Подпись неверна или срок истёк — 403 `PHOTO_LINK_INVALID`; файл удалён по сроку хранения — 410 `GONE`.
+         */
+        get: operations["filesFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -3157,46 +3538,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/app/photos": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Загрузить фото
-         * @description Фото ценника или полки (BE-4.04, макеты PhotoCamera, PhotoTag, PhotoUpload): одно фото — к нескольким строкам одного задания. На телефоне фото сжимается до ~1600 px; сервер проверяет, что это изображение, поворачивает по EXIF, убирает метаданные и делает превью. Повтор с тем же `client_photo_id` (офлайн-очередь) не создаёт дубль. После истечения блокировки догрузить фото может тот, кто держал маркет последним, пока маркет не утверждён.
-         */
-        post: operations["appPhotosUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/files/photos/{id}/{variant}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Фото по подписанной ссылке
-         * @description Открывает фото или превью по ссылке из `url` / `thumb_url` (поле `photos` строки, ответ загрузки). Подпись неверна или срок истёк — 403 `PHOTO_LINK_INVALID`; файл удалён по сроку хранения — 410 `GONE`.
-         */
-        get: operations["filesFile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/app/tasks": {
         parameters: {
             query?: never;
@@ -3349,165 +3690,6 @@ export interface paths {
          *     - `task.released` — `{task_id, wave_id, reason}` (`released`, `expired`, `unlocked_by_office`, `operator_disabled`, `wave_closed`, `finished`).
          */
         get: operations["adminEventsStream"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/rows/{id}/history": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * История строки
-         * @description История строки задания: кто, когда, что было и что стало (ТЗ §7, правило 7). Пишется при каждом изменении строки — оператором в Mini App («Внесено», «Актуально») и офисом при проверке (S5).
-         *
-         *     - Кто вызывает: менеджер, утверждающий, суперадмин (`review.view`) — панель SKU на экране проверки.
-         *     - Регион: строка задания чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет строки — 404 `NOT_FOUND`.
-         *     - `old_value` / `new_value` содержат только изменившиеся поля (`RowSnapshot`); закупочной цены, объёма продаж и оборота в истории нет.
-         *     - События от старых к новым, без пагинации (у строки единицы событий).
-         */
-        get: operations["rowHistoryList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/tasks/{id}/rows": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Строки задания
-         * @description Строки задания одним ответом для экрана «Список SKU» (до ~500, без пагинации — Mini App виртуализирует; ≤ 2 с на 300 SKU).
-         *
-         *     - Кто вызывает: оператор, взявший маркет; назначенный оператор (в т.ч. после истечения блокировки); при включённом свободном выборе (`free_store_choice_enabled`) — оператор региона задания, если маркет никому не назначен и волна активна. Иначе 403 `TASK_NOT_AVAILABLE`; нет задания — 404 `NOT_FOUND`.
-         *     - Фильтры (необязательные): `category_id`, `status` (через запятую), `q` — подстрока названия, кода SAP или EAN без учёта регистра. Пустой результат — экран «Ничего не найдено».
-         *     - `task` — шапка (`AppTask`), `categories` — все категории задания с `total`/`done` без учёта фильтров (для «Остальные N — актуальны»: N = total − done).
-         *     - `previous` — прошлая цена SKU в этом маркете: последняя строка «Есть» из более ранней волны, если маркет той волны утверждён или строка «Проверено офисом». Нет — `null`, «Актуально» для строки недоступно.
-         *     - `editable = false` — строка «Проверено офисом» (ТЗ §7, правило 3) или маркет не взят мной.
-         *     - Закупочная цена, объём продаж и оборот в ответ не попадают никогда. Чтение блокировку не продлевает.
-         */
-        get: operations["appTaskRowsList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/rows/actual": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Отметить «Актуально»
-         * @description «✓ Актуально» для одной или нескольких строк (`row_ids`) и «Остальные N в категории — актуальны» (`category_id`, по умолчанию только «Не отмечено»).
-         *
-         *     - Ставит `status = actual`, наличие «Есть», цены = прошлым (`previous`), без предупреждений; комментарий сохраняется. Всё — одной транзакцией.
-         *     - Пропускаются с причиной: `no_previous_price` — прошлой цены нет; `office_checked` — «Проверено офисом»; `not_found` — строки нет в этом задании (чужая или несуществующая).
-         *     - Нет задания — 404 `NOT_FOUND`.
-         *     - Кто вызывает: оператор, взявший маркет (`POST /app/tasks/{id}/take`). Нет активной блокировки за ним (не брал, освободил, истекла, у другого) — 409 `TASK_NOT_LOCKED_BY_YOU` с `details.task_id`.
-         *     - Запись — активность: блокировка продлевается (`expires_at = now + lock_timeout_minutes`, 180 мин), напоминание сбрасывается. Чтение не продлевает.
-         *     - «Не начат» → «В работе» при первой записи.
-         *     - Заголовок `Idempotency-Key` (UUID) обязателен: нет или не UUID — 400 `IDEMPOTENCY_KEY_MISSING` (`details.reason`: `missing` / `invalid_format`). Повтор с тем же ключом и телом отдаёт сохранённый ответ без повторного выполнения и без событий; тот же ключ с другим телом или на другом ресурсе — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. Сохраняются только успешные ответы (после 409/422 можно повторить с тем же ключом). Ключ живёт 7 суток.
-         *     - История: запись в `row_events` (кто, когда, было → стало). События SSE: `row.changed` на каждую изменённую строку, `task.changed` при смене статуса маркета.
-         */
-        post: operations["appRowsMarkActual"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/rows/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Сохранить строку
-         * @description Сохраняет наличие, цены и комментарий строки (карточка SKU; ТЗ §4).
-         *
-         *     - «Есть» (`in`): `shelf_price` обязательна (целое > 0, сум); `regular_price` необязательна, но не меньше `shelf_price`; промо определяется само (`shelf_price < regular_price`). Пустая цена при «Есть», регулярная ниже цены на полке — 422 `VALIDATION_FAILED` (ошибка по полю), строка не сохраняется.
-         *     - «Нет в наличии» (`oos`): цены и предупреждения сбрасываются, переданные цены игнорируются; строка не идёт в PI.
-         *     - Предупреждения к прошлой цене: `price_deviation` — |цена − прошлая| / прошлая > `price_deviation_threshold_percent` (30%); `extra_zero` — цена в `price_ratio_review_threshold` (2) раз и более выше или ниже прошлой. К цене Korzinka: `our_price_gap` — в тот же порог раз и более от цены нашего парного магазина или корзины (работает и в первой волне; нашу цену API не отдаёт). Есть предупреждение — статус `attention` и `photo_requested = true`, иначе `entered`. Сохранение не блокируется.
-         *     - `version` устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная `AppRow`. Строка «Проверено офисом» — 409 `ROW_LOCKED_BY_OFFICE` (правило 3: если цена изменилась, офис вернёт строку на доработку).
-         *     - Кто вызывает: оператор, взявший маркет (`POST /app/tasks/{id}/take`). Нет активной блокировки за ним (не брал, освободил, истекла, у другого) — 409 `TASK_NOT_LOCKED_BY_YOU` с `details.task_id`.
-         *     - Запись — активность: блокировка продлевается (`expires_at = now + lock_timeout_minutes`, 180 мин), напоминание сбрасывается. Чтение не продлевает.
-         *     - «Не начат» → «В работе» при первой записи.
-         *     - Заголовок `Idempotency-Key` (UUID) обязателен: нет или не UUID — 400 `IDEMPOTENCY_KEY_MISSING` (`details.reason`: `missing` / `invalid_format`). Повтор с тем же ключом и телом отдаёт сохранённый ответ без повторного выполнения и без событий; тот же ключ с другим телом или на другом ресурсе — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. Сохраняются только успешные ответы (после 409/422 можно повторить с тем же ключом). Ключ живёт 7 суток.
-         *     - История: запись в `row_events` (кто, когда, было → стало). События SSE: `row.changed` на каждую изменённую строку, `task.changed` при смене статуса маркета.
-         */
-        patch: operations["appRowsUpdate"];
-        trace?: never;
-    };
-    "/api/v1/app/sync/rows": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Отправить офлайн-очередь строк
-         * @description Отправляет очередь строк, накопленную на телефоне без связи (WA-4.05; ТЗ §11 «Нет связи», «Блокировка истекла без связи»).
-         *
-         *     - До 100 изменений в пакете, обрабатываются по порядку, каждое — отдельной транзакцией. Ответ 200 всегда, итог — по каждому изменению.
-         *     - Дубли: `key` изменения — тот же ключ идемпотентности, что у `PATCH /app/rows/{id}`. Повтор пакета или изменения, уже сохранённого обычным PATCH, возвращает `applied` без повторной записи.
-         *     - Блокировка маркета моя — как обычное сохранение (продлевает блокировку); строка изменена или принята офисом — `conflict` без пометки.
-         *     - Блокировка истекла: ввод применяется, если маркет свободен (или снова мой), не закрыт и строку никто не менял (версия совпала). Иначе приоритет у офиса — `conflict`, `marked: true`: строка не меняется, получает пометку для офиса, присланные значения — в истории строки (`offline_conflict`).
-         *     - Маркет, который оператор никогда не брал, — `rejected` с `TASK_NOT_LOCKED_BY_YOU`; базар не в базаре или скрытое промо — `rejected` с `VALIDATION_FAILED`. Изменение, не прошедшее схему (пустая цена при «Есть» и т.п.), отклоняет весь пакет: 422 `VALIDATION_FAILED` с путём `items.N…` — телефон проверяет форму теми же правилами до постановки в очередь.
-         *     - Источник изменения в истории — `offline_sync`, время ввода — `saved_at` (не позже времени сервера).
-         *     - Телефон удаляет из очереди всё, кроме сетевых сбоев и 5xx; по `conflict` показывает актуальную строку.
-         */
-        post: operations["appSyncRows"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/promo-types": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Механики промо
-         * @description Типы промо для карточки SKU (BE-4.03): видимые операторам и не в архиве, в порядке из настроек. Названия на трёх языках; `input_fields` — какие поля показать. Скрытые и архивные типы в `PATCH /app/rows/{id}` дают 422.
-         */
-        get: operations["appPromoTypesList"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6962,6 +7144,1236 @@ export interface components {
                 rows: number;
             }[];
         };
+        ReviewStoreList: {
+            items: components["schemas"]["ReviewStore"][];
+        };
+        /** @description Маркет в проверке. */
+        ReviewStore: {
+            /**
+             * Format: uuid
+             * @description Маркет в волне (задание).
+             */
+            task_id: string;
+            /**
+             * @description Версия маркета — передать в «на утверждение» и «утвердить» (409 при гонке).
+             * @example 7
+             */
+            version: number;
+            /**
+             * @description Номер волны.
+             * @example 2026-W51
+             */
+            wave_number: string;
+            store: {
+                /** Format: uuid */
+                id: string;
+                /** @example Юнусабад */
+                name: string;
+                /** @example Makro */
+                chain_name: string;
+                /**
+                 * @description `chain` — сеть, `bazaar` — базар.
+                 * @enum {string}
+                 */
+                kind: "chain" | "bazaar";
+            };
+            /** Format: uuid */
+            region_id: string;
+            /**
+             * @description Статус маркета (ТЗ §7).
+             * @example collected
+             * @enum {string}
+             */
+            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+            /** @description Назначенный оператор; null — свободный маркет. */
+            operator: {
+                /** Format: uuid */
+                id: string;
+                /** @example Малика Т. */
+                full_name: string;
+            } | null;
+            /**
+             * Format: date-time
+             * @description Когда оператор завершил сбор.
+             * @example null
+             */
+            collected_at: string | null;
+            /**
+             * Format: date-time
+             * @description Когда передан на утверждение; null — ещё нет.
+             * @example null
+             */
+            sent_to_approval_at: string | null;
+            /** @description Кто передал на утверждение. */
+            sent_to_approval_by: {
+                /** Format: uuid */
+                id: string;
+                /** @example Малика Т. */
+                full_name: string;
+            } | null;
+            /**
+             * Format: date-time
+             * @description Когда утверждён.
+             * @example null
+             */
+            approved_at: string | null;
+            /** @description Строки по статусам. */
+            rows: {
+                /**
+                 * @description Всего строк.
+                 * @example 0
+                 */
+                total: number;
+                /**
+                 * @description Не отмечено оператором.
+                 * @example 0
+                 */
+                not_marked: number;
+                /**
+                 * @description «Актуально».
+                 * @example 0
+                 */
+                actual: number;
+                /**
+                 * @description Внесено.
+                 * @example 0
+                 */
+                entered: number;
+                /**
+                 * @description «Внимание» — ждут решения офиса.
+                 * @example 0
+                 */
+                attention: number;
+                /**
+                 * @description На доработке.
+                 * @example 0
+                 */
+                rework: number;
+                /**
+                 * @description Проверено офисом.
+                 * @example 0
+                 */
+                office_checked: number;
+            };
+            /**
+             * @description Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).
+             * @example null
+             * @enum {string|null}
+             */
+            send_block: "not_collected" | "already_sent" | "rows_in_rework" | "rows_need_attention" | null;
+            /**
+             * @description Почему этот сотрудник не может утвердить; null — может. `four_eyes` — сам проверял строки или передал маркет (подсказка о четырёх глазах).
+             * @example not_sent
+             * @enum {string|null}
+             */
+            approve_block: "not_sent" | "already_approved" | "four_eyes" | null;
+        };
+        ReviewRowList: {
+            items: components["schemas"]["ReviewRow"][];
+        };
+        /** @description Строка маркета в проверке. */
+        ReviewRow: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Версия строки — для действий (409 при гонке).
+             * @example 3
+             */
+            version: number;
+            /**
+             * @example attention
+             * @enum {string}
+             */
+            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            sku: {
+                /** Format: uuid */
+                id: string;
+                /** @example 101010102-00005 */
+                code: string;
+                /** @example Молоко 2,5% 0,9 л */
+                name: string;
+                pack_qty: number | null;
+                /** @enum {string|null} */
+                pack_unit: "g" | "kg" | "ml" | "l" | "pcs" | null;
+            };
+            category: {
+                /** Format: uuid */
+                id: string;
+                name_ru: string;
+                name_uz: string | null;
+                name_en: string | null;
+            } | null;
+            /**
+             * @description `in` — есть, `oos` — нет в наличии, `analog` — аналог; null — не отмечено.
+             * @enum {string|null}
+             */
+            availability: "in" | "oos" | "analog" | null;
+            /**
+             * @description Цена на полке, сум.
+             * @example null
+             */
+            shelf_price: number | null;
+            /**
+             * @description Регулярная цена (без акции), сум.
+             * @example null
+             */
+            regular_price: number | null;
+            /**
+             * @description Цена по карте, сум (Q-44).
+             * @example null
+             */
+            card_price: number | null;
+            is_promo: boolean;
+            /** Format: uuid */
+            promo_type_id: string | null;
+            /**
+             * @description Цена аналога или другой фасовки в пересчёте на нашу фасовку, сум.
+             * @example null
+             */
+            price_per_our_pack: number | null;
+            /**
+             * @description Базар: средняя из «от–до», сум.
+             * @example null
+             */
+            bazaar_avg_price: number | null;
+            analog_brand: string | null;
+            analog_description: string | null;
+            /** @description Комментарий оператора. */
+            comment: string | null;
+            /** @description Предупреждения ввода. */
+            warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
+            /**
+             * @description Прошлая проверенная цена на полке, сум.
+             * @example null
+             */
+            previous_price: number | null;
+            /**
+             * Format: date-time
+             * @description Когда собрана прошлая цена.
+             * @example null
+             */
+            previous_collected_at: string | null;
+            /**
+             * @description Отклонение от прошлой цены, % (+12,5 — дороже); null — сравнить не с чем.
+             * @example 12.5
+             */
+            deviation_percent: number | null;
+            /** @description Фото строки (подписанные ссылки). */
+            photos: {
+                /** Format: uuid */
+                id: string;
+                url: string;
+                thumb_url: string;
+            }[];
+            /**
+             * Format: date-time
+             * @description Когда оператор внёс.
+             * @example null
+             */
+            entered_at: string | null;
+            /**
+             * Format: date-time
+             * @description Когда офис принял.
+             * @example null
+             */
+            reviewed_at: string | null;
+        };
+        ReviewTaskVersionRequest: {
+            /**
+             * @description Версия маркета (`ReviewStore.version`). Устарела — 409 `CONFLICT` (`details.reason = task_version`): маркет уже изменил кто-то другой.
+             * @example 7
+             */
+            version: number;
+        };
+        BulkAcceptRequest: {
+            /** @description Выбранные строки, до 500; можно из разных маркетов. */
+            items: {
+                /**
+                 * Format: uuid
+                 * @description Строка.
+                 */
+                row_id: string;
+                /**
+                 * @description Версия строки, которую видел менеджер (`ReviewRow.version`). Устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная строка (BE-5.04).
+                 * @example 3
+                 */
+                version: number;
+            }[];
+        };
+        BulkAcceptResult: {
+            results: {
+                /** Format: uuid */
+                row_id: string;
+                /**
+                 * @description `accepted` — принята; `conflict` — версия устарела; `skipped` — принять нельзя.
+                 * @example accepted
+                 * @enum {string}
+                 */
+                outcome: "accepted" | "conflict" | "skipped";
+                /**
+                 * @description Для `skipped`: `market_sent_to_approval`, `market_approved`, `row_not_marked`, `not_found`, `region_not_allowed`.
+                 * @example null
+                 */
+                reason: string | null;
+                /** @description Строка после действия или актуальная при конфликте; null — нет строки. */
+                row: components["schemas"]["ReviewRowState"] | null;
+            }[];
+        };
+        /** @description Строка после действия офиса. */
+        ReviewRowState: {
+            /**
+             * Format: uuid
+             * @description Строка.
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Маркет в волне.
+             */
+            task_id: string;
+            /**
+             * @description Статус после действия.
+             * @example office_checked
+             * @enum {string}
+             */
+            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /**
+             * @description Новая версия строки.
+             * @example 4
+             */
+            version: number;
+            /**
+             * @description Цена на полке, сум.
+             * @example 32900
+             */
+            shelf_price: number | null;
+            /**
+             * @description Регулярная цена, сум.
+             * @example null
+             */
+            regular_price: number | null;
+            /**
+             * Format: date-time
+             * @description Когда офис принял строку; null — не принята.
+             * @example 2026-12-16T09:12:00.000+05:00
+             */
+            reviewed_at: string | null;
+        };
+        AcceptRowRequest: {
+            /**
+             * @description Версия строки, которую видел менеджер (`ReviewRow.version`). Устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная строка (BE-5.04).
+             * @example 3
+             */
+            version: number;
+            /**
+             * @description Поправить цену на полке при принятии, сум; правка видна в истории (`edit`). Не передано — цена оператора.
+             * @example 32900
+             */
+            shelf_price?: number | null;
+            /**
+             * @description Поправить регулярную цену, сум.
+             * @example 32900
+             */
+            regular_price?: number | null;
+            /**
+             * @description Комментарий оператору, до 500 символов; виден в истории строки.
+             * @example Цена на ценнике 32 900, проверьте фото.
+             */
+            comment?: string | null;
+        };
+        ReturnRowRequest: {
+            /**
+             * @description Версия строки, которую видел менеджер (`ReviewRow.version`). Устарела — 409 `ROW_VERSION_CONFLICT`, в `details.row` — актуальная строка (BE-5.04).
+             * @example 3
+             */
+            version: number;
+            /**
+             * @description Причина: `photo` — переснять фото; `price` — уточнить цену; `analog` — уточнить аналог; `other` — другое (нужен `comment`).
+             * @example price
+             * @enum {string}
+             */
+            reason: "photo" | "price" | "analog" | "other";
+            /**
+             * @description Комментарий оператору, до 500 символов; виден в истории строки.
+             * @example Цена на ценнике 32 900, проверьте фото.
+             */
+            comment?: string | null;
+        };
+        ThanksRowRequest: {
+            /**
+             * @description Комментарий оператору, до 500 символов; виден в истории строки.
+             * @example Цена на ценнике 32 900, проверьте фото.
+             */
+            comment?: string | null;
+        };
+        /** @description Строки задания для экрана «Список SKU». */
+        AppTaskRows: {
+            task: components["schemas"]["AppTask"];
+            /** @description Все категории задания (без учёта фильтров) по названию; SKU без категории в список не входят. */
+            categories: components["schemas"]["AppCategory"][];
+            /** @description Строки по фильтрам, в порядке состава корзины; без пагинации (до ~500). */
+            rows: components["schemas"]["AppRow"][];
+        };
+        /** @description Задание оператора: маркет × корзина в волне. Без закупочной цены и оборота. */
+        AppTask: {
+            /**
+             * Format: uuid
+             * @description Id задания (маркет × корзина в волне).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            id: string;
+            /** @description Волна. */
+            wave: {
+                /**
+                 * Format: uuid
+                 * @description Id волны.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b01
+                 */
+                id: string;
+                /**
+                 * @description Номер волны: ISO-год и неделя старта.
+                 * @example 2026-W51
+                 */
+                number: string;
+                /**
+                 * Format: date-time
+                 * @description Старт волны.
+                 * @example 2026-12-13T19:00:00.000Z
+                 */
+                starts_at: string;
+                /**
+                 * Format: date-time
+                 * @description Срок сбора: после него маркет взять нельзя.
+                 * @example 2026-12-16T19:00:00.000Z
+                 */
+                ends_at: string;
+            };
+            /** @description Корзина. */
+            basket: {
+                /**
+                 * Format: uuid
+                 * @description Id корзины.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b02
+                 */
+                id: string;
+                /**
+                 * @description Код корзины.
+                 * @example KVI
+                 */
+                code: string;
+                /**
+                 * @description Название корзины.
+                 * @example KVI
+                 */
+                name: string;
+            };
+            /** @description Маркет. */
+            store: {
+                /**
+                 * Format: uuid
+                 * @description Id маркета.
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b03
+                 */
+                id: string;
+                /**
+                 * @description Маркет.
+                 * @example Makro — Ташкент
+                 */
+                name: string;
+                /**
+                 * @description Сеть.
+                 * @example Makro
+                 */
+                chain_name: string;
+                /**
+                 * @description `chain` — сеть, `bazaar` — базар (можно указать диапазон цен).
+                 * @example chain
+                 * @enum {string}
+                 */
+                kind: "chain" | "bazaar";
+                /**
+                 * @description Адрес; `null` — не указан.
+                 * @example null
+                 */
+                address: string | null;
+            };
+            /**
+             * @description Статус маркета в волне: `not_started`, `in_progress`, `collected`, `rework`, `approved`, `not_collected`.
+             * @example in_progress
+             * @enum {string}
+             */
+            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+            /** @description Прогресс сбора по строкам задания. */
+            progress: {
+                /**
+                 * @description Отмечено строк (статус не `not_marked`).
+                 * @example 64
+                 */
+                done: number;
+                /**
+                 * @description Всего строк (SKU) в задании.
+                 * @example 120
+                 */
+                total: number;
+                /**
+                 * @description Строк «Внимание» (есть предупреждение).
+                 * @example 3
+                 */
+                attention: number;
+                /**
+                 * @description Строк «На доработке» (вернул офис).
+                 * @example 0
+                 */
+                rework: number;
+            };
+            /** @description Активная блокировка; `null` — маркет никем не взят (истёкшая блокировка считается снятой). */
+            lock: {
+                /**
+                 * @description `true` — маркет взят мной; `false` — другим оператором.
+                 * @example true
+                 */
+                is_mine: boolean;
+                /**
+                 * @description Кто взял: имя и инициал фамилии («Шахзод Р.»), без контактов; `null` для своей блокировки.
+                 * @example null
+                 */
+                locked_by_name: string | null;
+                /**
+                 * Format: date-time
+                 * @description Когда взят.
+                 * @example 2026-12-14T09:10:00.000Z
+                 */
+                locked_at: string;
+                /**
+                 * Format: date-time
+                 * @description Когда освободится сам без активности (последняя активность + `lock_duration_minutes`).
+                 * @example 2026-12-14T12:40:00.000Z
+                 */
+                expires_at: string;
+                /**
+                 * Format: date-time
+                 * @description Последняя активность (взятие, запись строки).
+                 * @example 2026-12-14T09:40:00.000Z
+                 */
+                last_activity_at: string;
+            } | null;
+            /**
+             * @description `permanent` — постоянно закреплён за мной; `one_time` — назначен на эту волну; `free` — свободный маркет (в т.ч. взятый мной в режиме свободного выбора).
+             * @example permanent
+             * @enum {string}
+             */
+            assignment: "permanent" | "one_time" | "free";
+            /**
+             * @description Кнопка на карточке (макет Tasks): `busy` — взят другим (StateBusy), `fix` — на доработке, `continue` — продолжить (мой или уже начат), `start` — начать, `open` — только просмотр (собран, утверждён, не собран).
+             * @example continue
+             * @enum {string}
+             */
+            action: "start" | "continue" | "fix" | "open" | "busy";
+        };
+        /** @description Категория задания со счётчиками. */
+        AppCategory: {
+            /**
+             * Format: uuid
+             * @description Id категории.
+             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
+             */
+            id: string;
+            /**
+             * @description Название на языке оператора (RU, если перевода нет).
+             * @example Молочные продукты
+             */
+            name: string;
+            /**
+             * @description Строк в категории.
+             * @example 24
+             */
+            total: number;
+            /**
+             * @description Отмечено (не `not_marked`) — для «Остальные N — актуальны».
+             * @example 10
+             */
+            done: number;
+        };
+        /** @description Строка задания (SKU в маркете) для оператора. */
+        AppRow: {
+            /**
+             * Format: uuid
+             * @description Id строки задания.
+             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
+             */
+            id: string;
+            /**
+             * @description Версия для оптимистической блокировки: передайте в `PATCH /rows/{id}`; каждое изменение +1.
+             * @example 3
+             */
+            version: number;
+            /**
+             * Format: uuid
+             * @description Категория SKU (фильтр и группировка); `null` — у SKU в справочнике не задана категория.
+             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
+             */
+            category_id: string | null;
+            sku: components["schemas"]["AppRowSku"];
+            /**
+             * @description Статус строки (ТЗ §7): `not_marked` — не отмечено; `actual` — «Актуально» (цена = прошлой); `entered` — внесено; `attention` — внесено с предупреждением; `rework` — офис вернул на доработку; `office_checked` — проверено офисом (оператор не меняет).
+             * @example entered
+             * @enum {string}
+             */
+            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /**
+             * @description Наличие: `in` — есть, `oos` — нет в наличии, `analog` — аналог (с S4); `null` — не отмечено.
+             * @example in
+             * @enum {string|null}
+             */
+            availability: "in" | "oos" | "analog" | null;
+            /**
+             * @description Цена на полке за упаковку (с акцией, если есть), сум, целое; `null` — не указана.
+             * @example 145000
+             */
+            shelf_price: number | null;
+            /**
+             * @description Регулярная цена (без акции), сум, целое; `null` — не указана.
+             * @example null
+             */
+            regular_price: number | null;
+            /**
+             * @description Промо: цена на полке ниже регулярной (определяется сервером).
+             * @example false
+             */
+            is_promo: boolean;
+            /**
+             * @description Комментарий оператора.
+             * @example null
+             */
+            comment: string | null;
+            /**
+             * @description Предупреждения: `price_deviation` — отличие от прошлой цены больше порога (параметр, 30%); `extra_zero` — цена в 2 раза (параметр) и более выше или ниже прошлой; `our_price_gap` — цена (для аналога — за нашу фасовку) в 2 раза (тот же параметр) и более выше или ниже цены Korzinka для этого маркета; сама цена Korzinka оператору не отдаётся.
+             * @example [
+             *       "price_deviation",
+             *       "extra_zero"
+             *     ]
+             */
+            warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
+            /**
+             * @description Есть предупреждение — попросите фото ценника (загрузка фото — S4). Сохранение не блокируется.
+             * @example true
+             */
+            photo_requested: boolean;
+            /** @description Прошлая цена этого SKU в этом маркете: последняя строка «Есть» из более ранней волны, утверждённой (маркет «Утверждено») или принятой офисом («Проверено офисом»). `null` — не было; тогда «Актуально» недоступно. */
+            previous: {
+                /**
+                 * @description Прошлая цена на полке, сум.
+                 * @example 14500
+                 */
+                shelf_price: number;
+                /**
+                 * @description Прошлая регулярная цена, сум; `null` — не было.
+                 * @example 16900
+                 */
+                regular_price: number | null;
+                /**
+                 * Format: date-time
+                 * @description Когда прошлая цена собрана.
+                 * @example 2026-12-07T06:00:00.000Z
+                 */
+                collected_at: string;
+            } | null;
+            /**
+             * @description Причина возврата «На доработке» (только в статусе `rework`).
+             * @example null
+             */
+            office_comment: string | null;
+            /**
+             * @description `false` — строка «Проверено офисом» или маркет не взят мной (блокировки нет, истекла, у другого).
+             * @example true
+             */
+            editable: boolean;
+            /** @description Фото, привязанные к строке (ссылки живут `PHOTO_LINK_TTL_SECONDS`). */
+            photos: components["schemas"]["AppRowPhoto"][];
+            /** @description Аналог вместо нашего SKU (`availability = analog`). */
+            analog: components["schemas"]["AppRowAnalog"] | null;
+            /**
+             * @description Цена аналога в пересчёте на нашу фасовку, сум (с копейками): «900 г за 29 900 → 33 222,22 за 1 кг». `null` — не аналог или фасовки несравнимы.
+             * @example null
+             */
+            price_per_our_pack: number | null;
+            /** @description Диапазон цен на базаре. */
+            bazaar: components["schemas"]["AppRowBazaar"] | null;
+            /** @description Детали промо, если указаны. */
+            promo: components["schemas"]["AppRowPromo"] | null;
+        };
+        /** @description SKU строки. */
+        AppRowSku: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04
+             */
+            id: string;
+            /**
+             * @description Код SAP (`101010102-00005`) или ручной `M-000001`.
+             * @example 101010102-00005
+             */
+            code: string;
+            /**
+             * @description Название.
+             * @example Молоко Nestle 3,2% 1л
+             */
+            name: string;
+            /** @description Фасовка; `null` — не указана. */
+            pack: {
+                /**
+                 * @description Количество в единицах `unit` (1.5 л, 900 г).
+                 * @example 1
+                 */
+                qty: number;
+                /**
+                 * @description Единица: `g`, `kg`, `ml`, `l`, `pcs`.
+                 * @example l
+                 * @enum {string}
+                 */
+                unit: "g" | "kg" | "ml" | "l" | "pcs";
+            } | null;
+            /**
+             * @description «Что искать» — спецификация от КМ (ТЗ §4); `null` — нет.
+             * @example Только в бутылке, не тетрапак
+             */
+            spec: string | null;
+            /**
+             * @description Заводской штрихкод EAN; `null` — не указан.
+             * @example 4600680000000
+             */
+            ean: string | null;
+        };
+        AppRowPhoto: {
+            /**
+             * Format: uuid
+             * @description Id фото.
+             */
+            id: string;
+            /** @description Подписанная ссылка на фото. */
+            url: string;
+            /** @description Подписанная ссылка на превью. */
+            thumb_url: string;
+        };
+        AppRowAnalog: {
+            /**
+             * @description Бренд аналога.
+             * @example Lactel
+             */
+            brand: string;
+            /**
+             * @description Фасовка аналога.
+             * @example 900
+             */
+            pack_qty: number;
+            /**
+             * @description Единица фасовки аналога.
+             * @example g
+             * @enum {string}
+             */
+            pack_unit: "g" | "kg" | "ml" | "l" | "pcs";
+            /**
+             * @description Описание аналога.
+             * @example null
+             */
+            description: string | null;
+        };
+        AppRowBazaar: {
+            /**
+             * @description Минимальная цена, сум.
+             * @example 9000
+             */
+            min_price: number;
+            /**
+             * @description Максимальная цена, сум.
+             * @example 12000
+             */
+            max_price: number;
+            /**
+             * @description Средняя, сум (идёт в PI).
+             * @example 10500
+             */
+            avg_price: number;
+        };
+        AppRowPromo: {
+            /**
+             * Format: uuid
+             * @description Механика промо.
+             * @example null
+             */
+            type_id: string | null;
+            /**
+             * @description Скидка, %.
+             * @example 20
+             */
+            discount_percent: number | null;
+            /**
+             * Format: date
+             * @description «Акция до».
+             * @example 2027-01-20
+             */
+            until: string | null;
+            /**
+             * @description Заметка к акции.
+             * @example null
+             */
+            note: string | null;
+            /**
+             * @description Цена по карте магазина, сум (Q-44).
+             * @example null
+             */
+            card_price: number | null;
+        };
+        /** @description Либо `row_ids`, либо `category_id` (+ `only_not_marked`). */
+        MarkActualRequest: components["schemas"]["MarkActualByIds"] | components["schemas"]["MarkActualByCategory"];
+        /** @description «Актуально» для перечисленных строк. */
+        MarkActualByIds: {
+            /**
+             * Format: uuid
+             * @description Задание, взятое оператором.
+             * @example 0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30
+             */
+            task_id: string;
+            /**
+             * @description Строки задания (1–500): «✓ Актуально» в строке или выбранные.
+             * @example [
+             *       "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41"
+             *     ]
+             */
+            row_ids: string[];
+        };
+        /** @description «Актуально» для строк категории. */
+        MarkActualByCategory: {
+            /**
+             * Format: uuid
+             * @description Задание, взятое оператором.
+             * @example 0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30
+             */
+            task_id: string;
+            /**
+             * Format: uuid
+             * @description Категория: «Остальные N в категории — актуальны».
+             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
+             */
+            category_id: string;
+            /**
+             * @description `true` (по умолчанию) — только «Не отмечено»; `false` — все строки категории, кроме «Проверено офисом» (внесённые цены заменятся прошлыми).
+             * @default true
+             * @example true
+             */
+            only_not_marked: boolean;
+        };
+        /** @description Итог «Актуально». */
+        MarkActualResult: {
+            /** @description Отмечены «Актуально»: цены = прошлым, без предупреждений. */
+            updated: {
+                /**
+                 * Format: uuid
+                 * @description Строка.
+                 * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
+                 */
+                id: string;
+                /**
+                 * @description Всегда `actual`.
+                 * @example actual
+                 * @enum {string}
+                 */
+                status: "actual";
+                /**
+                 * @description Новая версия.
+                 * @example 4
+                 */
+                version: number;
+            }[];
+            /** @description Пропущенные строки с причиной. */
+            skipped: {
+                /**
+                 * Format: uuid
+                 * @description Строка.
+                 * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
+                 */
+                id: string;
+                /**
+                 * @description `no_previous_price` — прошлой цены нет (внесите цену); `office_checked` — проверено офисом; `not_found` — нет такой строки в задании.
+                 * @example no_previous_price
+                 * @enum {string}
+                 */
+                reason: "no_previous_price" | "office_checked" | "not_found";
+            }[];
+        };
+        /** @description Строка, введённая оператором. Пустая цена при «Есть» и регулярная ниже цены на полке — 422 `VALIDATION_FAILED` с ошибкой по полю. */
+        UpdateAppRowRequest: {
+            /**
+             * @description Версия строки из `AppRow.version`. Устарела — 409 `ROW_VERSION_CONFLICT` с актуальной строкой.
+             * @example 3
+             */
+            version: number;
+            /**
+             * @description `in` — есть на полке (нужна `shelf_price` или `bazaar`); `oos` — нет в наличии (цены, аналог, базар и промо сбрасываются, строка не идёт в PI); `analog` — вместо нашего SKU аналог (нужны `analog` и `shelf_price`).
+             * @example in
+             * @enum {string}
+             */
+            availability: "in" | "oos" | "analog";
+            /**
+             * @description Цена на полке за упаковку, сум, целое > 0. Обязательна при `in`; при `oos` игнорируется.
+             * @example 14500
+             */
+            shelf_price?: number | null;
+            /**
+             * @description Регулярная цена (без акции), сум, целое > 0, не меньше `shelf_price`. Необязательна; при `oos` игнорируется.
+             * @example 14500
+             */
+            regular_price?: number | null;
+            /**
+             * @description Комментарий оператора до 1000 символов. Не передан — без изменений; `null` или пустая строка — удалить.
+             * @example null
+             */
+            comment?: string | null;
+            analog?: components["schemas"]["AnalogInput"] | null;
+            bazaar?: components["schemas"]["BazaarInput"] | null;
+            promo?: components["schemas"]["PromoInput"] | null;
+        };
+        /** @description Аналог вместо нашего SKU (BE-4.01): `shelf_price` — цена аналога за его упаковку; сервер пересчитывает её на нашу фасовку (`price_per_our_pack`): «900 г за 29 900 → 33 222,22 за 1 кг». */
+        AnalogInput: {
+            /**
+             * @description Бренд аналога.
+             * @example Lactel
+             */
+            brand: string;
+            /**
+             * @description Фасовка аналога: количество в единицах `pack_unit`.
+             * @example 900
+             */
+            pack_qty: number;
+            /**
+             * @description Единица фасовки аналога: `g`, `kg`, `ml`, `l`, `pcs`.
+             * @example g
+             * @enum {string}
+             */
+            pack_unit: "g" | "kg" | "ml" | "l" | "pcs";
+            /**
+             * @description Чем аналог отличается (вкус, жирность), если важно.
+             * @example null
+             */
+            description?: string | null;
+        };
+        /** @description Цена на базаре диапазоном (BE-4.02), только в маркетах вида `bazaar`. Вместо `shelf_price`: цена на полке = средняя `(min + max) / 2`, она идёт в PI. */
+        BazaarInput: {
+            /**
+             * @description Минимальная цена, сум.
+             * @example 9000
+             */
+            min_price: number;
+            /**
+             * @description Максимальная цена, сум.
+             * @example 12000
+             */
+            max_price: number;
+        };
+        /** @description Детали промо (BE-4.03). Промо определяется само (полка ниже регулярной) или по выбранной механике. */
+        PromoInput: {
+            /**
+             * Format: uuid
+             * @description Механика из типов промо (`GET /app/promo-types`); `null` — промо только по ценам (полка ниже регулярной).
+             * @example null
+             */
+            type_id?: string | null;
+            /**
+             * @description Скидка, % (0–100), если указана на ценнике.
+             * @example 20
+             */
+            discount_percent?: number | null;
+            /**
+             * Format: date
+             * @description «Акция до» (YYYY-MM-DD), если указано на ценнике.
+             * @example 2027-01-20
+             */
+            until?: string | null;
+            /**
+             * @description Заметка к акции.
+             * @example null
+             */
+            note?: string | null;
+            /**
+             * @description Цена по карте магазина, сум (Q-44), если на ценнике две цены; `shelf_price` — цена без карты. Не выше `shelf_price`. Какая цена идёт в PI — правило типа промо «Цена по карте».
+             * @example 13990
+             */
+            card_price?: number | null;
+        };
+        SyncRowsRequest: {
+            /** @description Изменения в порядке ввода, до 100 в пакете. Одна строка — одно изменение (последнее), телефон схлопывает правки одной строки. */
+            items: components["schemas"]["SyncRowItem"][];
+        };
+        SyncRowItem: {
+            /**
+             * Format: uuid
+             * @description Ключ идемпотентности изменения — тот же, что телефон слал бы в `Idempotency-Key` для `PATCH /app/rows/{id}`. Повтор (в т.ч. после потерянного ответа на PATCH) не создаёт дубль.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f7a01
+             */
+            key: string;
+            /**
+             * Format: uuid
+             * @description Id строки задания.
+             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
+             */
+            row_id: string;
+            /**
+             * Format: date-time
+             * @description Когда оператор сохранил строку на телефоне, ISO 8601. Становится временем ввода (не позже времени сервера).
+             * @example 2026-12-14T10:05:00+05:00
+             */
+            saved_at: string;
+            /** @description Тело, как у `PATCH /app/rows/{id}`, с версией строки, которую видел телефон. */
+            change: components["schemas"]["UpdateAppRowRequest"];
+        };
+        SyncRowsResponse: {
+            /** @description Итоги в порядке `items`. */
+            results: components["schemas"]["SyncRowResult"][];
+        };
+        SyncRowResult: {
+            /**
+             * Format: uuid
+             * @description Ключ изменения из запроса.
+             */
+            key: string;
+            /**
+             * Format: uuid
+             * @description Id строки.
+             */
+            row_id: string;
+            /**
+             * @description `applied` — сохранено; `conflict` — не применено, у офиса приоритет; `rejected` — ошибка (см. `error`).
+             * @enum {string}
+             */
+            status: "applied" | "conflict" | "rejected";
+            /**
+             * @description Для `conflict`: `office_checked` — строку принял офис; `row_changed` — строку уже изменили; `task_taken` — блокировка истекла и маркет взял другой; `task_closed` — маркет принят или закрыт.
+             * @enum {string|null}
+             */
+            conflict_reason: "office_checked" | "row_changed" | "task_taken" | "task_closed" | null;
+            /** @description Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`). */
+            marked: boolean;
+            /** @description Строка после синхронизации (`applied`) или актуальная строка (`conflict`). */
+            row: components["schemas"]["AppRow"] | null;
+            /** @description Для `rejected`: ошибка в едином формате (422, 404, 403…). */
+            error: components["schemas"]["ErrorResponse"] | null;
+        };
+        AppPromoTypeList: {
+            items: components["schemas"]["AppPromoType"][];
+        };
+        /** @description Механика промо для карточки SKU. */
+        AppPromoType: {
+            /**
+             * Format: uuid
+             * @description Id типа промо (`promo.type_id` строки).
+             */
+            id: string;
+            /**
+             * @description Стабильный код.
+             * @example one_plus_one
+             */
+            code: string;
+            /** @example 1+1 */
+            name_ru: string;
+            /** @example 1+1 */
+            name_uz: string;
+            /** @example 1+1 */
+            name_en: string;
+            /**
+             * @description N в механике N+M; `null` — не N+M.
+             * @example 1
+             */
+            paid_qty: number | null;
+            /**
+             * @description M в механике N+M.
+             * @example 1
+             */
+            free_qty: number | null;
+            /**
+             * @description Какие поля показать оператору: `regular_price`, `promo_until`, `discount_percent`, `mechanic_note`, `card_price` (цена по карте, Q-44).
+             * @example [
+             *       "promo_until"
+             *     ]
+             */
+            input_fields: ("regular_price" | "promo_until" | "discount_percent" | "mechanic_note" | "card_price")[];
+        };
+        /** @description История строки: кто, когда, что было и что стало. */
+        RowHistory: {
+            /**
+             * Format: uuid
+             * @description Id строки задания.
+             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
+             */
+            row_id: string;
+            /** @description События от старых к новым. */
+            items: components["schemas"]["RowEvent"][];
+        };
+        /** @description Событие истории строки. */
+        RowEvent: {
+            /**
+             * Format: uuid
+             * @description Id события.
+             * @example 0194c2a1-9e00-7d4a-9a0e-3f5b2c8d1e99
+             */
+            id: string;
+            /**
+             * Format: date-time
+             * @description Когда.
+             * @example 2026-12-14T06:12:45.000Z
+             */
+            created_at: string;
+            /**
+             * @description Что сделано: `enter` — оператор внёс/изменил строку; `actual` — «Актуально» (цена = прошлой); `accept` — офис принял; `edit` — офис поправил цену; `return` — вернул на доработку; `thanks` — благодарность.
+             * @example enter
+             * @enum {string}
+             */
+            action: "enter" | "actual" | "accept" | "edit" | "return" | "thanks" | "offline_conflict";
+            /**
+             * @description Откуда: `mini_app`, `admin`, `offline_sync` (досылка из офлайн-очереди), `system`.
+             * @example mini_app
+             * @enum {string}
+             */
+            source: "mini_app" | "admin" | "offline_sync" | "system";
+            /** @description Кто; `null` — система. */
+            actor: {
+                /**
+                 * Format: uuid
+                 * @description Id пользователя.
+                 * @example 0194c2a1-1111-7d4a-9a0e-3f5b2c8d1e10
+                 */
+                id: string;
+                /**
+                 * @description ФИО.
+                 * @example Шахзод Рахимов
+                 */
+                full_name: string;
+                /**
+                 * @description Роль.
+                 * @example operator
+                 * @enum {string}
+                 */
+                role: "operator" | "manager" | "approver" | "super";
+            } | null;
+            /** @description Было (только изменившиеся поля); `null` — нет данных. */
+            old_value: components["schemas"]["RowSnapshot"] | null;
+            /** @description Стало (только изменившиеся поля); `null` — нет данных. */
+            new_value: components["schemas"]["RowSnapshot"] | null;
+            /**
+             * @description Причина возврата, комментарий к правке или благодарности.
+             * @example null
+             */
+            comment: string | null;
+            /**
+             * @description У `return` — причина кодом: `photo` — переснять фото, `price` — уточнить цену, `analog` — уточнить аналог, `other` — другое (см. `comment`); у остальных — null.
+             * @example null
+             */
+            reason: string | null;
+            /**
+             * @description Версия строки после изменения.
+             * @example 2
+             */
+            row_version: number;
+        };
+        /** @description Изменившиеся поля строки (snake_case). В `old_value` — значения до изменения, в `new_value` — после; поля, которые не менялись, отсутствуют. */
+        RowSnapshot: {
+            /**
+             * @description Статус строки.
+             * @example entered
+             * @enum {string}
+             */
+            status?: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
+            /**
+             * @description Наличие: `in`, `oos`, `analog`; `null` — не отмечено.
+             * @example in
+             * @enum {string|null}
+             */
+            availability?: "in" | "oos" | "analog" | null;
+            /**
+             * @description Цена на полке за упаковку, сум (целое).
+             * @example 14500
+             */
+            shelf_price?: number | null;
+            /**
+             * @description Регулярная цена (без акции) за упаковку, сум.
+             * @example 14500
+             */
+            regular_price?: number | null;
+            /**
+             * @description Промо: цена на полке ниже регулярной.
+             * @example false
+             */
+            is_promo?: boolean;
+            /**
+             * @description Комментарий оператора.
+             * @example null
+             */
+            comment?: string | null;
+            /**
+             * @description Предупреждения: `price_deviation`, `extra_zero`, `our_price_gap`.
+             * @example []
+             */
+            warnings?: ("price_deviation" | "extra_zero" | "our_price_gap")[];
+            /** @description Бренд аналога. */
+            analog_brand?: string | null;
+            /** @description Описание аналога. */
+            analog_description?: string | null;
+            /** @description Фасовка аналога. */
+            analog_pack_qty?: number | null;
+            /**
+             * @description Единица фасовки аналога.
+             * @enum {string|null}
+             */
+            analog_pack_unit?: "g" | "kg" | "ml" | "l" | "pcs" | null;
+            /** @description Цена аналога в пересчёте на нашу фасовку, сум. */
+            price_per_our_pack?: number | null;
+            /** @description Цена базара диапазоном. */
+            is_bazaar_range?: boolean;
+            /** @description Мин. цена базара, сум. */
+            bazaar_min_price?: number | null;
+            /** @description Макс. цена базара, сум. */
+            bazaar_max_price?: number | null;
+            /** @description Средняя базара, сум. */
+            bazaar_avg_price?: number | null;
+            /**
+             * Format: uuid
+             * @description Механика промо.
+             */
+            promo_type_id?: string | null;
+            /** @description Скидка, %. */
+            promo_discount_percent?: number | null;
+            /** @description «Акция до» (YYYY-MM-DD). */
+            promo_until?: string | null;
+            /** @description Заметка к акции. */
+            promo_note?: string | null;
+            /** @description Цена по карте, сум. */
+            card_price?: number | null;
+        };
+        /** @description Фото ценника или полки. */
+        Photo: {
+            /**
+             * Format: uuid
+             * @description Id фото.
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Id фото на телефоне.
+             */
+            client_photo_id: string | null;
+            /** @description Строки, к которым привязано фото. */
+            row_ids: string[];
+            /** @description Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`). */
+            url: string;
+            /** @description Подписанная ссылка на превью. */
+            thumb_url: string;
+            /** @example 1600 */
+            width: number | null;
+            /** @example 1200 */
+            height: number | null;
+            /** @description Когда снято. */
+            taken_at: string | null;
+        };
         /** @description Постраничный список. */
         BasketPage: {
             /** @description Элементы текущей страницы. */
@@ -8913,31 +10325,6 @@ export interface components {
              */
             message: string;
         };
-        /** @description Фото ценника или полки. */
-        Photo: {
-            /**
-             * Format: uuid
-             * @description Id фото.
-             */
-            id: string;
-            /**
-             * Format: uuid
-             * @description Id фото на телефоне.
-             */
-            client_photo_id: string | null;
-            /** @description Строки, к которым привязано фото. */
-            row_ids: string[];
-            /** @description Подписанная ссылка на фото (живёт `PHOTO_LINK_TTL_SECONDS`). */
-            url: string;
-            /** @description Подписанная ссылка на превью. */
-            thumb_url: string;
-            /** @example 1600 */
-            width: number | null;
-            /** @example 1200 */
-            height: number | null;
-            /** @description Когда снято. */
-            taken_at: string | null;
-        };
         /** @description Мои задания и свободные маркеты. */
         AppTaskList: {
             /**
@@ -8960,162 +10347,6 @@ export interface components {
              * @example 15
              */
             lock_reminder_minutes: number;
-        };
-        /** @description Задание оператора (маркет × корзина в волне). */
-        AppTask: {
-            /**
-             * Format: uuid
-             * @description Задание: маркет × корзина в волне.
-             * @example 0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30
-             */
-            id: string;
-            /** @description Волна. */
-            wave: {
-                /**
-                 * Format: uuid
-                 * @description Id волны.
-                 * @example 0194c2a0-1a00-7d4a-9a0e-3f5b2c8d1e01
-                 */
-                id: string;
-                /**
-                 * @description Номер волны: ISO-год и неделя старта.
-                 * @example 2026-W51
-                 */
-                number: string;
-                /**
-                 * Format: date-time
-                 * @description Старт волны.
-                 * @example 2026-12-13T19:00:00.000Z
-                 */
-                starts_at: string;
-                /**
-                 * Format: date-time
-                 * @description Срок сбора.
-                 * @example 2026-12-16T19:00:00.000Z
-                 */
-                ends_at: string;
-            };
-            /** @description Корзина. */
-            basket: {
-                /**
-                 * Format: uuid
-                 * @description Id корзины.
-                 * @example 0194c2a0-0b00-7d4a-9a0e-3f5b2c8d1e02
-                 */
-                id: string;
-                /**
-                 * @description Код корзины.
-                 * @example KVI
-                 */
-                code: string;
-                /**
-                 * @description Название.
-                 * @example KVI
-                 */
-                name: string;
-            };
-            /** @description Маркет. */
-            store: {
-                /**
-                 * Format: uuid
-                 * @description Id маркета.
-                 * @example 0194c2a0-0c00-7d4a-9a0e-3f5b2c8d1e03
-                 */
-                id: string;
-                /**
-                 * @description Маркет.
-                 * @example Makro — Ташкент
-                 */
-                name: string;
-                /**
-                 * @description Сеть.
-                 * @example Makro
-                 */
-                chain_name: string;
-                /**
-                 * @description `chain` — сеть, `bazaar` — базар.
-                 * @example chain
-                 * @enum {string}
-                 */
-                kind: "chain" | "bazaar";
-                /**
-                 * @description Адрес; `null` — не указан.
-                 * @example null
-                 */
-                address: string | null;
-            };
-            /**
-             * @description Статус маркета: `not_started`, `in_progress`, `collected`, `rework`, `approved`, `not_collected`.
-             * @example in_progress
-             * @enum {string}
-             */
-            status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
-            /** @description Прогресс сбора. */
-            progress: {
-                /**
-                 * @description Строк не в `not_marked`.
-                 * @example 64
-                 */
-                done: number;
-                /**
-                 * @description Всего строк.
-                 * @example 120
-                 */
-                total: number;
-                /**
-                 * @description Строк «Внимание».
-                 * @example 2
-                 */
-                attention: number;
-                /**
-                 * @description Строк «На доработке».
-                 * @example 0
-                 */
-                rework: number;
-            };
-            /** @description Активная блокировка; `null` — маркет свободен. */
-            lock: {
-                /**
-                 * @description Маркет взят мной.
-                 * @example true
-                 */
-                is_mine: boolean;
-                /**
-                 * @description Кто взял — только имя, без контактов.
-                 * @example Шахзод Рахимов
-                 */
-                locked_by_name: string | null;
-                /**
-                 * Format: date-time
-                 * @description Когда взят.
-                 * @example 2026-12-14T04:00:00.000Z
-                 */
-                locked_at: string;
-                /**
-                 * Format: date-time
-                 * @description Когда освободится без активности.
-                 * @example 2026-12-14T07:12:45.000Z
-                 */
-                expires_at: string;
-                /**
-                 * Format: date-time
-                 * @description Последняя запись строки или взятие.
-                 * @example 2026-12-14T04:12:45.000Z
-                 */
-                last_activity_at: string;
-            } | null;
-            /**
-             * @description `permanent` — постоянный, `one_time` — разовый, `free` — свободный маркет.
-             * @example permanent
-             * @enum {string}
-             */
-            assignment: "permanent" | "one_time" | "free";
-            /**
-             * @description Кнопка карточки: `start` — начать, `continue` — продолжить, `fix` — исправить (на доработке), `open` — открыть (собрано/закрыто), `busy` — занят другим.
-             * @example continue
-             * @enum {string}
-             */
-            action: "start" | "continue" | "fix" | "open" | "busy";
         };
         /** @description Взять маркет в работу. */
         AppTaskTakeRequest: {
@@ -9169,688 +10400,6 @@ export interface components {
              * @example 87
              */
             duration_minutes: number | null;
-        };
-        /** @description История строки: кто, когда, что было и что стало. */
-        RowHistory: {
-            /**
-             * Format: uuid
-             * @description Id строки задания.
-             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
-             */
-            row_id: string;
-            /** @description События от старых к новым. */
-            items: components["schemas"]["RowEvent"][];
-        };
-        /** @description Событие истории строки. */
-        RowEvent: {
-            /**
-             * Format: uuid
-             * @description Id события.
-             * @example 0194c2a1-9e00-7d4a-9a0e-3f5b2c8d1e99
-             */
-            id: string;
-            /**
-             * Format: date-time
-             * @description Когда.
-             * @example 2026-12-14T06:12:45.000Z
-             */
-            created_at: string;
-            /**
-             * @description Что сделано: `enter` — оператор внёс/изменил строку; `actual` — «Актуально» (цена = прошлой); `accept` — офис принял; `edit` — офис поправил цену; `return` — вернул на доработку; `thanks` — благодарность.
-             * @example enter
-             * @enum {string}
-             */
-            action: "enter" | "actual" | "accept" | "edit" | "return" | "thanks" | "offline_conflict";
-            /**
-             * @description Откуда: `mini_app`, `admin`, `offline_sync` (досылка из офлайн-очереди), `system`.
-             * @example mini_app
-             * @enum {string}
-             */
-            source: "mini_app" | "admin" | "offline_sync" | "system";
-            /** @description Кто; `null` — система. */
-            actor: {
-                /**
-                 * Format: uuid
-                 * @description Id пользователя.
-                 * @example 0194c2a1-1111-7d4a-9a0e-3f5b2c8d1e10
-                 */
-                id: string;
-                /**
-                 * @description ФИО.
-                 * @example Шахзод Рахимов
-                 */
-                full_name: string;
-                /**
-                 * @description Роль.
-                 * @example operator
-                 * @enum {string}
-                 */
-                role: "operator" | "manager" | "approver" | "super";
-            } | null;
-            /** @description Было (только изменившиеся поля); `null` — нет данных. */
-            old_value: components["schemas"]["RowSnapshot"] | null;
-            /** @description Стало (только изменившиеся поля); `null` — нет данных. */
-            new_value: components["schemas"]["RowSnapshot"] | null;
-            /**
-             * @description Причина возврата, комментарий к правке или благодарности.
-             * @example null
-             */
-            comment: string | null;
-            /**
-             * @description Версия строки после изменения.
-             * @example 2
-             */
-            row_version: number;
-        };
-        /** @description Изменившиеся поля строки (snake_case). В `old_value` — значения до изменения, в `new_value` — после; поля, которые не менялись, отсутствуют. */
-        RowSnapshot: {
-            /**
-             * @description Статус строки.
-             * @example entered
-             * @enum {string}
-             */
-            status?: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
-            /**
-             * @description Наличие: `in`, `oos`, `analog`; `null` — не отмечено.
-             * @example in
-             * @enum {string|null}
-             */
-            availability?: "in" | "oos" | "analog" | null;
-            /**
-             * @description Цена на полке за упаковку, сум (целое).
-             * @example 14500
-             */
-            shelf_price?: number | null;
-            /**
-             * @description Регулярная цена (без акции) за упаковку, сум.
-             * @example 14500
-             */
-            regular_price?: number | null;
-            /**
-             * @description Промо: цена на полке ниже регулярной.
-             * @example false
-             */
-            is_promo?: boolean;
-            /**
-             * @description Комментарий оператора.
-             * @example null
-             */
-            comment?: string | null;
-            /**
-             * @description Предупреждения: `price_deviation`, `extra_zero`, `our_price_gap`.
-             * @example []
-             */
-            warnings?: ("price_deviation" | "extra_zero" | "our_price_gap")[];
-            /** @description Бренд аналога. */
-            analog_brand?: string | null;
-            /** @description Описание аналога. */
-            analog_description?: string | null;
-            /** @description Фасовка аналога. */
-            analog_pack_qty?: number | null;
-            /**
-             * @description Единица фасовки аналога.
-             * @enum {string|null}
-             */
-            analog_pack_unit?: "g" | "kg" | "ml" | "l" | "pcs" | null;
-            /** @description Цена аналога в пересчёте на нашу фасовку, сум. */
-            price_per_our_pack?: number | null;
-            /** @description Цена базара диапазоном. */
-            is_bazaar_range?: boolean;
-            /** @description Мин. цена базара, сум. */
-            bazaar_min_price?: number | null;
-            /** @description Макс. цена базара, сум. */
-            bazaar_max_price?: number | null;
-            /** @description Средняя базара, сум. */
-            bazaar_avg_price?: number | null;
-            /**
-             * Format: uuid
-             * @description Механика промо.
-             */
-            promo_type_id?: string | null;
-            /** @description Скидка, %. */
-            promo_discount_percent?: number | null;
-            /** @description «Акция до» (YYYY-MM-DD). */
-            promo_until?: string | null;
-            /** @description Заметка к акции. */
-            promo_note?: string | null;
-            /** @description Цена по карте, сум. */
-            card_price?: number | null;
-        };
-        /** @description Строки задания для экрана «Список SKU». */
-        AppTaskRows: {
-            task: components["schemas"]["AppTask"];
-            /** @description Все категории задания (без учёта фильтров) по названию; SKU без категории в список не входят. */
-            categories: components["schemas"]["AppCategory"][];
-            /** @description Строки по фильтрам, в порядке состава корзины; без пагинации (до ~500). */
-            rows: components["schemas"]["AppRow"][];
-        };
-        /** @description Категория задания со счётчиками. */
-        AppCategory: {
-            /**
-             * Format: uuid
-             * @description Id категории.
-             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
-             */
-            id: string;
-            /**
-             * @description Название на языке оператора (RU, если перевода нет).
-             * @example Молочные продукты
-             */
-            name: string;
-            /**
-             * @description Строк в категории.
-             * @example 24
-             */
-            total: number;
-            /**
-             * @description Отмечено (не `not_marked`) — для «Остальные N — актуальны».
-             * @example 10
-             */
-            done: number;
-        };
-        /** @description Строка задания (SKU в маркете) для оператора. */
-        AppRow: {
-            /**
-             * Format: uuid
-             * @description Id строки задания.
-             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
-             */
-            id: string;
-            /**
-             * @description Версия для оптимистической блокировки: передайте в `PATCH /rows/{id}`; каждое изменение +1.
-             * @example 3
-             */
-            version: number;
-            /**
-             * Format: uuid
-             * @description Категория SKU (фильтр и группировка); `null` — у SKU в справочнике не задана категория.
-             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
-             */
-            category_id: string | null;
-            sku: components["schemas"]["AppRowSku"];
-            /**
-             * @description Статус строки (ТЗ §7): `not_marked` — не отмечено; `actual` — «Актуально» (цена = прошлой); `entered` — внесено; `attention` — внесено с предупреждением; `rework` — офис вернул на доработку; `office_checked` — проверено офисом (оператор не меняет).
-             * @example entered
-             * @enum {string}
-             */
-            status: "not_marked" | "actual" | "entered" | "attention" | "rework" | "office_checked";
-            /**
-             * @description Наличие: `in` — есть, `oos` — нет в наличии, `analog` — аналог (с S4); `null` — не отмечено.
-             * @example in
-             * @enum {string|null}
-             */
-            availability: "in" | "oos" | "analog" | null;
-            /**
-             * @description Цена на полке за упаковку (с акцией, если есть), сум, целое; `null` — не указана.
-             * @example 145000
-             */
-            shelf_price: number | null;
-            /**
-             * @description Регулярная цена (без акции), сум, целое; `null` — не указана.
-             * @example null
-             */
-            regular_price: number | null;
-            /**
-             * @description Промо: цена на полке ниже регулярной (определяется сервером).
-             * @example false
-             */
-            is_promo: boolean;
-            /**
-             * @description Комментарий оператора.
-             * @example null
-             */
-            comment: string | null;
-            /**
-             * @description Предупреждения: `price_deviation` — отличие от прошлой цены больше порога (параметр, 30%); `extra_zero` — цена в 2 раза (параметр) и более выше или ниже прошлой; `our_price_gap` — цена (для аналога — за нашу фасовку) в 2 раза (тот же параметр) и более выше или ниже цены Korzinka для этого маркета; сама цена Korzinka оператору не отдаётся.
-             * @example [
-             *       "price_deviation",
-             *       "extra_zero"
-             *     ]
-             */
-            warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
-            /**
-             * @description Есть предупреждение — попросите фото ценника (загрузка фото — S4). Сохранение не блокируется.
-             * @example true
-             */
-            photo_requested: boolean;
-            /** @description Прошлая цена этого SKU в этом маркете: последняя строка «Есть» из более ранней волны, утверждённой (маркет «Утверждено») или принятой офисом («Проверено офисом»). `null` — не было; тогда «Актуально» недоступно. */
-            previous: {
-                /**
-                 * @description Прошлая цена на полке, сум.
-                 * @example 14500
-                 */
-                shelf_price: number;
-                /**
-                 * @description Прошлая регулярная цена, сум; `null` — не было.
-                 * @example 16900
-                 */
-                regular_price: number | null;
-                /**
-                 * Format: date-time
-                 * @description Когда прошлая цена собрана.
-                 * @example 2026-12-07T06:00:00.000Z
-                 */
-                collected_at: string;
-            } | null;
-            /**
-             * @description Причина возврата «На доработке» (только в статусе `rework`).
-             * @example null
-             */
-            office_comment: string | null;
-            /**
-             * @description `false` — строка «Проверено офисом» или маркет не взят мной (блокировки нет, истекла, у другого).
-             * @example true
-             */
-            editable: boolean;
-            /** @description Фото, привязанные к строке (ссылки живут `PHOTO_LINK_TTL_SECONDS`). */
-            photos: components["schemas"]["AppRowPhoto"][];
-            /** @description Аналог вместо нашего SKU (`availability = analog`). */
-            analog: components["schemas"]["AppRowAnalog"] | null;
-            /**
-             * @description Цена аналога в пересчёте на нашу фасовку, сум (с копейками): «900 г за 29 900 → 33 222,22 за 1 кг». `null` — не аналог или фасовки несравнимы.
-             * @example null
-             */
-            price_per_our_pack: number | null;
-            /** @description Диапазон цен на базаре. */
-            bazaar: components["schemas"]["AppRowBazaar"] | null;
-            /** @description Детали промо, если указаны. */
-            promo: components["schemas"]["AppRowPromo"] | null;
-        };
-        /** @description SKU строки. */
-        AppRowSku: {
-            /**
-             * Format: uuid
-             * @description Id SKU.
-             * @example 0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04
-             */
-            id: string;
-            /**
-             * @description Код SAP (`101010102-00005`) или ручной `M-000001`.
-             * @example 101010102-00005
-             */
-            code: string;
-            /**
-             * @description Название.
-             * @example Молоко Nestle 3,2% 1л
-             */
-            name: string;
-            /** @description Фасовка; `null` — не указана. */
-            pack: {
-                /**
-                 * @description Количество в единицах `unit` (1.5 л, 900 г).
-                 * @example 1
-                 */
-                qty: number;
-                /**
-                 * @description Единица: `g`, `kg`, `ml`, `l`, `pcs`.
-                 * @example l
-                 * @enum {string}
-                 */
-                unit: "g" | "kg" | "ml" | "l" | "pcs";
-            } | null;
-            /**
-             * @description «Что искать» — спецификация от КМ (ТЗ §4); `null` — нет.
-             * @example Только в бутылке, не тетрапак
-             */
-            spec: string | null;
-            /**
-             * @description Заводской штрихкод EAN; `null` — не указан.
-             * @example 4600680000000
-             */
-            ean: string | null;
-        };
-        AppRowPhoto: {
-            /**
-             * Format: uuid
-             * @description Id фото.
-             */
-            id: string;
-            /** @description Подписанная ссылка на фото. */
-            url: string;
-            /** @description Подписанная ссылка на превью. */
-            thumb_url: string;
-        };
-        AppRowAnalog: {
-            /**
-             * @description Бренд аналога.
-             * @example Lactel
-             */
-            brand: string;
-            /**
-             * @description Фасовка аналога.
-             * @example 900
-             */
-            pack_qty: number;
-            /**
-             * @description Единица фасовки аналога.
-             * @example g
-             * @enum {string}
-             */
-            pack_unit: "g" | "kg" | "ml" | "l" | "pcs";
-            /**
-             * @description Описание аналога.
-             * @example null
-             */
-            description: string | null;
-        };
-        AppRowBazaar: {
-            /**
-             * @description Минимальная цена, сум.
-             * @example 9000
-             */
-            min_price: number;
-            /**
-             * @description Максимальная цена, сум.
-             * @example 12000
-             */
-            max_price: number;
-            /**
-             * @description Средняя, сум (идёт в PI).
-             * @example 10500
-             */
-            avg_price: number;
-        };
-        AppRowPromo: {
-            /**
-             * Format: uuid
-             * @description Механика промо.
-             * @example null
-             */
-            type_id: string | null;
-            /**
-             * @description Скидка, %.
-             * @example 20
-             */
-            discount_percent: number | null;
-            /**
-             * Format: date
-             * @description «Акция до».
-             * @example 2027-01-20
-             */
-            until: string | null;
-            /**
-             * @description Заметка к акции.
-             * @example null
-             */
-            note: string | null;
-            /**
-             * @description Цена по карте магазина, сум (Q-44).
-             * @example null
-             */
-            card_price: number | null;
-        };
-        /** @description Либо `row_ids`, либо `category_id` (+ `only_not_marked`). */
-        MarkActualRequest: components["schemas"]["MarkActualByIds"] | components["schemas"]["MarkActualByCategory"];
-        /** @description «Актуально» для перечисленных строк. */
-        MarkActualByIds: {
-            /**
-             * Format: uuid
-             * @description Задание, взятое оператором.
-             * @example 0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30
-             */
-            task_id: string;
-            /**
-             * @description Строки задания (1–500): «✓ Актуально» в строке или выбранные.
-             * @example [
-             *       "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41"
-             *     ]
-             */
-            row_ids: string[];
-        };
-        /** @description «Актуально» для строк категории. */
-        MarkActualByCategory: {
-            /**
-             * Format: uuid
-             * @description Задание, взятое оператором.
-             * @example 0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30
-             */
-            task_id: string;
-            /**
-             * Format: uuid
-             * @description Категория: «Остальные N в категории — актуальны».
-             * @example 0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05
-             */
-            category_id: string;
-            /**
-             * @description `true` (по умолчанию) — только «Не отмечено»; `false` — все строки категории, кроме «Проверено офисом» (внесённые цены заменятся прошлыми).
-             * @default true
-             * @example true
-             */
-            only_not_marked: boolean;
-        };
-        /** @description Итог «Актуально». */
-        MarkActualResult: {
-            /** @description Отмечены «Актуально»: цены = прошлым, без предупреждений. */
-            updated: {
-                /**
-                 * Format: uuid
-                 * @description Строка.
-                 * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
-                 */
-                id: string;
-                /**
-                 * @description Всегда `actual`.
-                 * @example actual
-                 * @enum {string}
-                 */
-                status: "actual";
-                /**
-                 * @description Новая версия.
-                 * @example 4
-                 */
-                version: number;
-            }[];
-            /** @description Пропущенные строки с причиной. */
-            skipped: {
-                /**
-                 * Format: uuid
-                 * @description Строка.
-                 * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
-                 */
-                id: string;
-                /**
-                 * @description `no_previous_price` — прошлой цены нет (внесите цену); `office_checked` — проверено офисом; `not_found` — нет такой строки в задании.
-                 * @example no_previous_price
-                 * @enum {string}
-                 */
-                reason: "no_previous_price" | "office_checked" | "not_found";
-            }[];
-        };
-        /** @description Строка, введённая оператором. Пустая цена при «Есть» и регулярная ниже цены на полке — 422 `VALIDATION_FAILED` с ошибкой по полю. */
-        UpdateAppRowRequest: {
-            /**
-             * @description Версия строки из `AppRow.version`. Устарела — 409 `ROW_VERSION_CONFLICT` с актуальной строкой.
-             * @example 3
-             */
-            version: number;
-            /**
-             * @description `in` — есть на полке (нужна `shelf_price` или `bazaar`); `oos` — нет в наличии (цены, аналог, базар и промо сбрасываются, строка не идёт в PI); `analog` — вместо нашего SKU аналог (нужны `analog` и `shelf_price`).
-             * @example in
-             * @enum {string}
-             */
-            availability: "in" | "oos" | "analog";
-            /**
-             * @description Цена на полке за упаковку, сум, целое > 0. Обязательна при `in`; при `oos` игнорируется.
-             * @example 14500
-             */
-            shelf_price?: number | null;
-            /**
-             * @description Регулярная цена (без акции), сум, целое > 0, не меньше `shelf_price`. Необязательна; при `oos` игнорируется.
-             * @example 14500
-             */
-            regular_price?: number | null;
-            /**
-             * @description Комментарий оператора до 1000 символов. Не передан — без изменений; `null` или пустая строка — удалить.
-             * @example null
-             */
-            comment?: string | null;
-            analog?: components["schemas"]["AnalogInput"] | null;
-            bazaar?: components["schemas"]["BazaarInput"] | null;
-            promo?: components["schemas"]["PromoInput"] | null;
-        };
-        /** @description Аналог вместо нашего SKU (BE-4.01): `shelf_price` — цена аналога за его упаковку; сервер пересчитывает её на нашу фасовку (`price_per_our_pack`): «900 г за 29 900 → 33 222,22 за 1 кг». */
-        AnalogInput: {
-            /**
-             * @description Бренд аналога.
-             * @example Lactel
-             */
-            brand: string;
-            /**
-             * @description Фасовка аналога: количество в единицах `pack_unit`.
-             * @example 900
-             */
-            pack_qty: number;
-            /**
-             * @description Единица фасовки аналога: `g`, `kg`, `ml`, `l`, `pcs`.
-             * @example g
-             * @enum {string}
-             */
-            pack_unit: "g" | "kg" | "ml" | "l" | "pcs";
-            /**
-             * @description Чем аналог отличается (вкус, жирность), если важно.
-             * @example null
-             */
-            description?: string | null;
-        };
-        /** @description Цена на базаре диапазоном (BE-4.02), только в маркетах вида `bazaar`. Вместо `shelf_price`: цена на полке = средняя `(min + max) / 2`, она идёт в PI. */
-        BazaarInput: {
-            /**
-             * @description Минимальная цена, сум.
-             * @example 9000
-             */
-            min_price: number;
-            /**
-             * @description Максимальная цена, сум.
-             * @example 12000
-             */
-            max_price: number;
-        };
-        /** @description Детали промо (BE-4.03). Промо определяется само (полка ниже регулярной) или по выбранной механике. */
-        PromoInput: {
-            /**
-             * Format: uuid
-             * @description Механика из типов промо (`GET /app/promo-types`); `null` — промо только по ценам (полка ниже регулярной).
-             * @example null
-             */
-            type_id?: string | null;
-            /**
-             * @description Скидка, % (0–100), если указана на ценнике.
-             * @example 20
-             */
-            discount_percent?: number | null;
-            /**
-             * Format: date
-             * @description «Акция до» (YYYY-MM-DD), если указано на ценнике.
-             * @example 2027-01-20
-             */
-            until?: string | null;
-            /**
-             * @description Заметка к акции.
-             * @example null
-             */
-            note?: string | null;
-            /**
-             * @description Цена по карте магазина, сум (Q-44), если на ценнике две цены; `shelf_price` — цена без карты. Не выше `shelf_price`. Какая цена идёт в PI — правило типа промо «Цена по карте».
-             * @example 13990
-             */
-            card_price?: number | null;
-        };
-        SyncRowsRequest: {
-            /** @description Изменения в порядке ввода, до 100 в пакете. Одна строка — одно изменение (последнее), телефон схлопывает правки одной строки. */
-            items: components["schemas"]["SyncRowItem"][];
-        };
-        SyncRowItem: {
-            /**
-             * Format: uuid
-             * @description Ключ идемпотентности изменения — тот же, что телефон слал бы в `Idempotency-Key` для `PATCH /app/rows/{id}`. Повтор (в т.ч. после потерянного ответа на PATCH) не создаёт дубль.
-             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f7a01
-             */
-            key: string;
-            /**
-             * Format: uuid
-             * @description Id строки задания.
-             * @example 0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41
-             */
-            row_id: string;
-            /**
-             * Format: date-time
-             * @description Когда оператор сохранил строку на телефоне, ISO 8601. Становится временем ввода (не позже времени сервера).
-             * @example 2026-12-14T10:05:00+05:00
-             */
-            saved_at: string;
-            /** @description Тело, как у `PATCH /app/rows/{id}`, с версией строки, которую видел телефон. */
-            change: components["schemas"]["UpdateAppRowRequest"];
-        };
-        SyncRowsResponse: {
-            /** @description Итоги в порядке `items`. */
-            results: components["schemas"]["SyncRowResult"][];
-        };
-        SyncRowResult: {
-            /**
-             * Format: uuid
-             * @description Ключ изменения из запроса.
-             */
-            key: string;
-            /**
-             * Format: uuid
-             * @description Id строки.
-             */
-            row_id: string;
-            /**
-             * @description `applied` — сохранено; `conflict` — не применено, у офиса приоритет; `rejected` — ошибка (см. `error`).
-             * @enum {string}
-             */
-            status: "applied" | "conflict" | "rejected";
-            /**
-             * @description Для `conflict`: `office_checked` — строку принял офис; `row_changed` — строку уже изменили; `task_taken` — блокировка истекла и маркет взял другой; `task_closed` — маркет принят или закрыт.
-             * @enum {string|null}
-             */
-            conflict_reason: "office_checked" | "row_changed" | "task_taken" | "task_closed" | null;
-            /** @description Конфликт после истечения блокировки: строка помечена для офиса, присланные значения сохранены в истории (`offline_conflict`). */
-            marked: boolean;
-            /** @description Строка после синхронизации (`applied`) или актуальная строка (`conflict`). */
-            row: components["schemas"]["AppRow"] | null;
-            /** @description Для `rejected`: ошибка в едином формате (422, 404, 403…). */
-            error: components["schemas"]["ErrorResponse"] | null;
-        };
-        AppPromoTypeList: {
-            items: components["schemas"]["AppPromoType"][];
-        };
-        /** @description Механика промо для карточки SKU. */
-        AppPromoType: {
-            /**
-             * Format: uuid
-             * @description Id типа промо (`promo.type_id` строки).
-             */
-            id: string;
-            /**
-             * @description Стабильный код.
-             * @example one_plus_one
-             */
-            code: string;
-            /** @example 1+1 */
-            name_ru: string;
-            /** @example 1+1 */
-            name_uz: string;
-            /** @example 1+1 */
-            name_en: string;
-            /**
-             * @description N в механике N+M; `null` — не N+M.
-             * @example 1
-             */
-            paid_qty: number | null;
-            /**
-             * @description M в механике N+M.
-             * @example 1
-             */
-            free_qty: number | null;
-            /**
-             * @description Какие поля показать оператору: `regular_price`, `promo_until`, `discount_percent`, `mechanic_note`, `card_price` (цена по карте, Q-44).
-             * @example [
-             *       "promo_until"
-             *     ]
-             */
-            input_fields: ("regular_price" | "promo_until" | "discount_percent" | "mechanic_note" | "card_price")[];
         };
     };
     responses: never;
@@ -20595,6 +21144,1489 @@ export interface operations {
             };
         };
     };
+    reviewStoresList: {
+        parameters: {
+            query: {
+                /** @description Волна. */
+                wave_id: string;
+                /** @description Только маркеты в этом статусе. */
+                status?: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected";
+                /** @description Только этот регион (в пределах своих). */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Маркеты волны. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewStoreList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewStoresRows: {
+        parameters: {
+            query?: {
+                /** @description `all` — все; `warnings` — с предупреждениями; `not_checked` — отмечены оператором, офис не решил; `rework` — на доработке. */
+                filter?: "all" | "warnings" | "not_checked" | "rework";
+            };
+            header?: never;
+            path: {
+                /** @description Id задания (маркет × корзина в волне). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Строки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewRowList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewStoresSend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id задания (маркет × корзина в волне). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewTaskVersionRequest"];
+            };
+        };
+        responses: {
+            /** @description Маркет ждёт утверждения. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewStoresApprove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id задания (маркет × корзина в волне). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewTaskVersionRequest"];
+            };
+        };
+        responses: {
+            /** @description Маркет утверждён. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewRowsAcceptBulk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkAcceptRequest"];
+            };
+        };
+        responses: {
+            /** @description Итог по строкам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkAcceptResult"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewRowsAccept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id строки задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptRowRequest"];
+            };
+        };
+        responses: {
+            /** @description Строка после действия. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewRowState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `ROW_VERSION_CONFLICT` — Строку уже изменил другой пользователь. Обновите данные и повторите.
+             *
+             *     `CONFLICT` — Конфликт данных. Обновите страницу и повторите.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewRowsReturn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id строки задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnRowRequest"];
+            };
+        };
+        responses: {
+            /** @description Строка после действия. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewRowState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `ROW_VERSION_CONFLICT` — Строку уже изменил другой пользователь. Обновите данные и повторите.
+             *
+             *     `CONFLICT` — Конфликт данных. Обновите страницу и повторите.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reviewRowsThanks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id строки задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ThanksRowRequest"];
+            };
+        };
+        responses: {
+            /** @description Строка после действия. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewRowState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appTaskRowsList: {
+        parameters: {
+            query?: {
+                /** @description Только строки этой категории. */
+                category_id?: string;
+                /** @description Статусы строк через запятую: `not_marked`, `actual`, `entered`, `attention`, `rework`, `office_checked`. Не задан — все. */
+                status?: string;
+                /** @description Поиск по названию, коду SAP или EAN (подстрока, без учёта регистра), до 100 символов. Пусто — пустой экран «Ничего не найдено». */
+                q?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Id задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Шапка задания, категории и строки по фильтрам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "task": {
+                     *         "id": "0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30",
+                     *         "wave": {
+                     *           "id": "0194c2a0-1a00-7d4a-9a0e-3f5b2c8d1e01",
+                     *           "number": "2026-W51",
+                     *           "starts_at": "2026-12-13T19:00:00.000Z",
+                     *           "ends_at": "2026-12-16T19:00:00.000Z"
+                     *         },
+                     *         "basket": {
+                     *           "id": "0194c2a0-0b00-7d4a-9a0e-3f5b2c8d1e02",
+                     *           "code": "KVI",
+                     *           "name": "KVI"
+                     *         },
+                     *         "store": {
+                     *           "id": "0194c2a0-0c00-7d4a-9a0e-3f5b2c8d1e03",
+                     *           "name": "Makro — Ташкент",
+                     *           "chain_name": "Makro",
+                     *           "kind": "chain",
+                     *           "address": null
+                     *         },
+                     *         "status": "in_progress",
+                     *         "progress": {
+                     *           "done": 64,
+                     *           "total": 120,
+                     *           "attention": 2,
+                     *           "rework": 0
+                     *         },
+                     *         "lock": {
+                     *           "is_mine": true,
+                     *           "locked_by_name": "Шахзод Рахимов",
+                     *           "locked_at": "2026-12-14T04:00:00.000Z",
+                     *           "expires_at": "2026-12-14T07:12:45.000Z",
+                     *           "last_activity_at": "2026-12-14T04:12:45.000Z"
+                     *         },
+                     *         "assignment": "permanent",
+                     *         "action": "continue"
+                     *       },
+                     *       "categories": [
+                     *         {
+                     *           "id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
+                     *           "name": "Молочные продукты",
+                     *           "total": 24,
+                     *           "done": 10
+                     *         }
+                     *       ],
+                     *       "rows": [
+                     *         {
+                     *           "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
+                     *           "version": 3,
+                     *           "category_id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
+                     *           "sku": {
+                     *             "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
+                     *             "code": "101010102-00005",
+                     *             "name": "Молоко Nestle 3,2% 1л",
+                     *             "pack": {
+                     *               "qty": 1,
+                     *               "unit": "l"
+                     *             },
+                     *             "spec": "Только в бутылке, не тетрапак",
+                     *             "ean": "4600680000000"
+                     *           },
+                     *           "status": "attention",
+                     *           "availability": "in",
+                     *           "shelf_price": 145000,
+                     *           "regular_price": null,
+                     *           "is_promo": false,
+                     *           "comment": null,
+                     *           "warnings": [
+                     *             "price_deviation",
+                     *             "extra_zero"
+                     *           ],
+                     *           "photo_requested": true,
+                     *           "previous": {
+                     *             "shelf_price": 14500,
+                     *             "regular_price": 16900,
+                     *             "collected_at": "2026-12-07T06:00:00.000Z"
+                     *           },
+                     *           "office_comment": null,
+                     *           "editable": true
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AppTaskRows"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TASK_NOT_AVAILABLE` — Задание не назначено мне, не взято мной и не доступно для свободного выбора (выключен, другой регион, волна закрыта). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appRowsMarkActual: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Ключ идемпотентности (UUID), который клиент генерирует один раз на операцию и повторяет при каждой повторной отправке (офлайн-очередь Mini App, ретраи). Повтор с тем же ключом и теми же данными возвращает сохранённый результат без повторного выполнения. Тот же ключ с другими данными — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkActualRequest"];
+            };
+        };
+        responses: {
+            /** @description Отмеченные и пропущенные строки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "updated": [
+                     *         {
+                     *           "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
+                     *           "status": "actual",
+                     *           "version": 4
+                     *         }
+                     *       ],
+                     *       "skipped": [
+                     *         {
+                     *           "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
+                     *           "reason": "no_previous_price"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MarkActualResult"];
+                };
+            };
+            /** @description `IDEMPOTENCY_KEY_MISSING` — Не передан заголовок Idempotency-Key. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App предлагает взять маркет снова.
+             *
+             *     `IDEMPOTENCY_REQUEST_IN_PROGRESS` — Запрос с этим ключом идемпотентности ещё обрабатывается.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IDEMPOTENCY_KEY_REUSED` — Ключ идемпотентности уже использован с другими данными.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appRowsUpdate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Ключ идемпотентности (UUID), который клиент генерирует один раз на операцию и повторяет при каждой повторной отправке (офлайн-очередь Mini App, ретраи). Повтор с тем же ключом и теми же данными возвращает сохранённый результат без повторного выполнения. Тот же ключ с другими данными — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. */
+                "Idempotency-Key": string;
+            };
+            path: {
+                /** @description Id строки задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAppRowRequest"];
+            };
+        };
+        responses: {
+            /** @description Обновлённая строка: `entered` или `attention`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
+                     *       "version": 3,
+                     *       "category_id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
+                     *       "sku": {
+                     *         "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
+                     *         "code": "101010102-00005",
+                     *         "name": "Молоко Nestle 3,2% 1л",
+                     *         "pack": {
+                     *           "qty": 1,
+                     *           "unit": "l"
+                     *         },
+                     *         "spec": "Только в бутылке, не тетрапак",
+                     *         "ean": "4600680000000"
+                     *       },
+                     *       "status": "attention",
+                     *       "availability": "in",
+                     *       "shelf_price": 145000,
+                     *       "regular_price": null,
+                     *       "is_promo": false,
+                     *       "comment": null,
+                     *       "warnings": [
+                     *         "price_deviation",
+                     *         "extra_zero"
+                     *       ],
+                     *       "photo_requested": true,
+                     *       "previous": {
+                     *         "shelf_price": 14500,
+                     *         "regular_price": 16900,
+                     *         "collected_at": "2026-12-07T06:00:00.000Z"
+                     *       },
+                     *       "office_comment": null,
+                     *       "editable": true
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AppRow"];
+                };
+            };
+            /** @description `IDEMPOTENCY_KEY_MISSING` — Не передан заголовок Idempotency-Key. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App предлагает взять маркет снова.
+             *
+             *     `ROW_VERSION_CONFLICT` — `version` устарела (строку изменили — другой запрос, офис). В `details.row` — актуальная `AppRow`.
+             *
+             *     `ROW_LOCKED_BY_OFFICE` — Строка «Проверено офисом» — оператор её не меняет (ТЗ §7, правило 3).
+             *
+             *     `IDEMPOTENCY_REQUEST_IN_PROGRESS` — Запрос с этим ключом идемпотентности ещё обрабатывается.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IDEMPOTENCY_KEY_REUSED` — Ключ идемпотентности уже использован с другими данными.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appSyncRows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncRowsRequest"];
+            };
+        };
+        responses: {
+            /** @description Итог по каждому изменению в порядке `items`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncRowsResponse"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appPromoTypesList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Список механик. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppPromoTypeList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    rowHistoryList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id строки задания. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description События строки от старых к новым. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "row_id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
+                     *       "items": [
+                     *         {
+                     *           "id": "0194c2a1-9e00-7d4a-9a0e-3f5b2c8d1e99",
+                     *           "created_at": "2026-12-14T06:12:45.000Z",
+                     *           "action": "enter",
+                     *           "source": "mini_app",
+                     *           "actor": {
+                     *             "id": "0194c2a1-1111-7d4a-9a0e-3f5b2c8d1e10",
+                     *             "full_name": "Шахзод Рахимов",
+                     *             "role": "operator"
+                     *           },
+                     *           "old_value": {
+                     *             "status": "not_marked",
+                     *             "availability": null,
+                     *             "shelf_price": null
+                     *           },
+                     *           "new_value": {
+                     *             "status": "entered",
+                     *             "availability": "in",
+                     *             "shelf_price": 14500
+                     *           },
+                     *           "comment": null,
+                     *           "reason": null,
+                     *           "row_version": 2
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["RowHistory"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    appPhotosUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: uuid
+                     * @description Id фото на телефоне: повторная отправка (офлайн-очередь) с тем же id не создаёт дубль, а возвращает уже загруженное фото.
+                     * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01
+                     */
+                    client_photo_id: string;
+                    /**
+                     * @description Строки, к которым относится фото (SKU на снимке), через запятую; до 50.
+                     * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b20,0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b21
+                     */
+                    row_ids: string;
+                    /**
+                     * Format: date-time
+                     * @description Когда снято на телефоне (при офлайне раньше загрузки), ISO 8601.
+                     * @example 2027-01-12T10:05:00+05:00
+                     */
+                    taken_at?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Фото загружено (или уже было). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Photo"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TASK_NOT_LOCKED_BY_YOU` — Маркет строк взят не мной или уже утверждён. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `PAYLOAD_TOO_LARGE` — Слишком большой объём данных в запросе. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `PHOTO_FILE_INVALID` — Файл не изображение.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    filesFile: {
+        parameters: {
+            query: {
+                exp: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+                variant: "full" | "thumb";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description JPEG. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            /** @description `PHOTO_LINK_INVALID` — Подпись неверна или устарела. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `GONE` — Файл удалён по сроку хранения. */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     basketsList: {
         parameters: {
             query?: {
@@ -25003,163 +27035,6 @@ export interface operations {
             };
         };
     };
-    appPhotosUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: uuid
-                     * @description Id фото на телефоне: повторная отправка (офлайн-очередь) с тем же id не создаёт дубль, а возвращает уже загруженное фото.
-                     * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01
-                     */
-                    client_photo_id: string;
-                    /**
-                     * @description Строки, к которым относится фото (SKU на снимке), через запятую; до 50.
-                     * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b20,0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b21
-                     */
-                    row_ids: string;
-                    /**
-                     * Format: date-time
-                     * @description Когда снято на телефоне (при офлайне раньше загрузки), ISO 8601.
-                     * @example 2027-01-12T10:05:00+05:00
-                     */
-                    taken_at?: string;
-                };
-            };
-        };
-        responses: {
-            /** @description Фото загружено (или уже было). */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Photo"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `TASK_NOT_LOCKED_BY_YOU` — Маркет строк взят не мной или уже утверждён. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `PAYLOAD_TOO_LARGE` — Слишком большой объём данных в запросе. */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
-             *
-             *     `PHOTO_FILE_INVALID` — Файл не изображение.
-             */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    filesFile: {
-        parameters: {
-            query: {
-                exp: number;
-                sig: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-                variant: "full" | "thumb";
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description JPEG. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/jpeg": string;
-                };
-            };
-            /** @description `PHOTO_LINK_INVALID` — Подпись неверна или устарела. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/jpeg": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `GONE` — Файл удалён по сроку хранения. */
-            410: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/jpeg": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
     appTasksList: {
         parameters: {
             query?: never;
@@ -25711,664 +27586,6 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    rowHistoryList: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id строки задания. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description События строки от старых к новым. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "row_id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
-                     *       "items": [
-                     *         {
-                     *           "id": "0194c2a1-9e00-7d4a-9a0e-3f5b2c8d1e99",
-                     *           "created_at": "2026-12-14T06:12:45.000Z",
-                     *           "action": "enter",
-                     *           "source": "mini_app",
-                     *           "actor": {
-                     *             "id": "0194c2a1-1111-7d4a-9a0e-3f5b2c8d1e10",
-                     *             "full_name": "Шахзод Рахимов",
-                     *             "role": "operator"
-                     *           },
-                     *           "old_value": {
-                     *             "status": "not_marked",
-                     *             "availability": null,
-                     *             "shelf_price": null
-                     *           },
-                     *           "new_value": {
-                     *             "status": "entered",
-                     *             "availability": "in",
-                     *             "shelf_price": 14500
-                     *           },
-                     *           "comment": null,
-                     *           "row_version": 2
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/json": components["schemas"]["RowHistory"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
-             *
-             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    appTaskRowsList: {
-        parameters: {
-            query?: {
-                /** @description Только строки этой категории. */
-                category_id?: string;
-                /** @description Статусы строк через запятую: `not_marked`, `actual`, `entered`, `attention`, `rework`, `office_checked`. Не задан — все. */
-                status?: string;
-                /** @description Поиск по названию, коду SAP или EAN (подстрока, без учёта регистра), до 100 символов. Пусто — пустой экран «Ничего не найдено». */
-                q?: string;
-            };
-            header?: never;
-            path: {
-                /** @description Id задания. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Шапка задания, категории и строки по фильтрам. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "task": {
-                     *         "id": "0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30",
-                     *         "wave": {
-                     *           "id": "0194c2a0-1a00-7d4a-9a0e-3f5b2c8d1e01",
-                     *           "number": "2026-W51",
-                     *           "starts_at": "2026-12-13T19:00:00.000Z",
-                     *           "ends_at": "2026-12-16T19:00:00.000Z"
-                     *         },
-                     *         "basket": {
-                     *           "id": "0194c2a0-0b00-7d4a-9a0e-3f5b2c8d1e02",
-                     *           "code": "KVI",
-                     *           "name": "KVI"
-                     *         },
-                     *         "store": {
-                     *           "id": "0194c2a0-0c00-7d4a-9a0e-3f5b2c8d1e03",
-                     *           "name": "Makro — Ташкент",
-                     *           "chain_name": "Makro",
-                     *           "kind": "chain",
-                     *           "address": null
-                     *         },
-                     *         "status": "in_progress",
-                     *         "progress": {
-                     *           "done": 64,
-                     *           "total": 120,
-                     *           "attention": 2,
-                     *           "rework": 0
-                     *         },
-                     *         "lock": {
-                     *           "is_mine": true,
-                     *           "locked_by_name": "Шахзод Рахимов",
-                     *           "locked_at": "2026-12-14T04:00:00.000Z",
-                     *           "expires_at": "2026-12-14T07:12:45.000Z",
-                     *           "last_activity_at": "2026-12-14T04:12:45.000Z"
-                     *         },
-                     *         "assignment": "permanent",
-                     *         "action": "continue"
-                     *       },
-                     *       "categories": [
-                     *         {
-                     *           "id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
-                     *           "name": "Молочные продукты",
-                     *           "total": 24,
-                     *           "done": 10
-                     *         }
-                     *       ],
-                     *       "rows": [
-                     *         {
-                     *           "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
-                     *           "version": 3,
-                     *           "category_id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
-                     *           "sku": {
-                     *             "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
-                     *             "code": "101010102-00005",
-                     *             "name": "Молоко Nestle 3,2% 1л",
-                     *             "pack": {
-                     *               "qty": 1,
-                     *               "unit": "l"
-                     *             },
-                     *             "spec": "Только в бутылке, не тетрапак",
-                     *             "ean": "4600680000000"
-                     *           },
-                     *           "status": "attention",
-                     *           "availability": "in",
-                     *           "shelf_price": 145000,
-                     *           "regular_price": null,
-                     *           "is_promo": false,
-                     *           "comment": null,
-                     *           "warnings": [
-                     *             "price_deviation",
-                     *             "extra_zero"
-                     *           ],
-                     *           "photo_requested": true,
-                     *           "previous": {
-                     *             "shelf_price": 14500,
-                     *             "regular_price": 16900,
-                     *             "collected_at": "2026-12-07T06:00:00.000Z"
-                     *           },
-                     *           "office_comment": null,
-                     *           "editable": true
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AppTaskRows"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `TASK_NOT_AVAILABLE` — Задание не назначено мне, не взято мной и не доступно для свободного выбора (выключен, другой регион, волна закрыта). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    appRowsMarkActual: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Ключ идемпотентности (UUID), который клиент генерирует один раз на операцию и повторяет при каждой повторной отправке (офлайн-очередь Mini App, ретраи). Повтор с тем же ключом и теми же данными возвращает сохранённый результат без повторного выполнения. Тот же ключ с другими данными — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. */
-                "Idempotency-Key": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MarkActualRequest"];
-            };
-        };
-        responses: {
-            /** @description Отмеченные и пропущенные строки. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "updated": [
-                     *         {
-                     *           "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
-                     *           "status": "actual",
-                     *           "version": 4
-                     *         }
-                     *       ],
-                     *       "skipped": [
-                     *         {
-                     *           "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
-                     *           "reason": "no_previous_price"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/json": components["schemas"]["MarkActualResult"];
-                };
-            };
-            /** @description `IDEMPOTENCY_KEY_MISSING` — Не передан заголовок Idempotency-Key. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App предлагает взять маркет снова.
-             *
-             *     `IDEMPOTENCY_REQUEST_IN_PROGRESS` — Запрос с этим ключом идемпотентности ещё обрабатывается.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
-             *
-             *     `IDEMPOTENCY_KEY_REUSED` — Ключ идемпотентности уже использован с другими данными.
-             */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    appRowsUpdate: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Ключ идемпотентности (UUID), который клиент генерирует один раз на операцию и повторяет при каждой повторной отправке (офлайн-очередь Mini App, ретраи). Повтор с тем же ключом и теми же данными возвращает сохранённый результат без повторного выполнения. Тот же ключ с другими данными — 422 `IDEMPOTENCY_KEY_REUSED`; пока первый запрос выполняется — 409 `IDEMPOTENCY_REQUEST_IN_PROGRESS`. */
-                "Idempotency-Key": string;
-            };
-            path: {
-                /** @description Id строки задания. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAppRowRequest"];
-            };
-        };
-        responses: {
-            /** @description Обновлённая строка: `entered` или `attention`. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "id": "0194c2a1-7c1e-7d4a-9a0e-3f5b2c8d1e41",
-                     *       "version": 3,
-                     *       "category_id": "0194c2a0-0e00-7d4a-9a0e-3f5b2c8d1e05",
-                     *       "sku": {
-                     *         "id": "0194c2a0-0d00-7d4a-9a0e-3f5b2c8d1e04",
-                     *         "code": "101010102-00005",
-                     *         "name": "Молоко Nestle 3,2% 1л",
-                     *         "pack": {
-                     *           "qty": 1,
-                     *           "unit": "l"
-                     *         },
-                     *         "spec": "Только в бутылке, не тетрапак",
-                     *         "ean": "4600680000000"
-                     *       },
-                     *       "status": "attention",
-                     *       "availability": "in",
-                     *       "shelf_price": 145000,
-                     *       "regular_price": null,
-                     *       "is_promo": false,
-                     *       "comment": null,
-                     *       "warnings": [
-                     *         "price_deviation",
-                     *         "extra_zero"
-                     *       ],
-                     *       "photo_requested": true,
-                     *       "previous": {
-                     *         "shelf_price": 14500,
-                     *         "regular_price": 16900,
-                     *         "collected_at": "2026-12-07T06:00:00.000Z"
-                     *       },
-                     *       "office_comment": null,
-                     *       "editable": true
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AppRow"];
-                };
-            };
-            /** @description `IDEMPOTENCY_KEY_MISSING` — Не передан заголовок Idempotency-Key. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App предлагает взять маркет снова.
-             *
-             *     `ROW_VERSION_CONFLICT` — `version` устарела (строку изменили — другой запрос, офис). В `details.row` — актуальная `AppRow`.
-             *
-             *     `ROW_LOCKED_BY_OFFICE` — Строка «Проверено офисом» — оператор её не меняет (ТЗ §7, правило 3).
-             *
-             *     `IDEMPOTENCY_REQUEST_IN_PROGRESS` — Запрос с этим ключом идемпотентности ещё обрабатывается.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
-             *
-             *     `IDEMPOTENCY_KEY_REUSED` — Ключ идемпотентности уже использован с другими данными.
-             */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    appSyncRows: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SyncRowsRequest"];
-            };
-        };
-        responses: {
-            /** @description Итог по каждому изменению в порядке `items`. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SyncRowsResponse"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    appPromoTypesList: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Список механик. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppPromoTypeList"];
-                };
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

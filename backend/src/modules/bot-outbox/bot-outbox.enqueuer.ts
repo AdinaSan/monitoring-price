@@ -10,6 +10,7 @@ import {
   type DomainEvent,
   DomainEventType,
   type CollectionFinishedEvent,
+  type RowsReturnedEvent,
   type LockReminderDueEvent,
   type TasksAssignedEvent,
 } from '../../common/events/domain-events';
@@ -49,6 +50,8 @@ export class BotOutboxEnqueuer implements OnModuleInit, OnModuleDestroy {
       await this.enqueueCollectionSummary(event);
     } else if (event.type === DomainEventType.LockReminderDue) {
       await this.enqueueLockReminder(event);
+    } else if (event.type === DomainEventType.RowsReturned) {
+      await this.enqueueRowsReturned(event);
     }
   }
 
@@ -104,6 +107,36 @@ export class BotOutboxEnqueuer implements OnModuleInit, OnModuleDestroy {
           total: event.summary.total,
           photos: event.summary.photos,
           warnings: event.summary.warnings,
+        },
+      },
+    ]);
+  }
+
+  /**
+   * Возврат строк на доработку (`rows.returned`, BOT-4.02): одно сообщение на действие офиса;
+   * бот собирает текст «что исправить» по причинам на языке оператора.
+   */
+  async enqueueRowsReturned(event: RowsReturnedEvent): Promise<number> {
+    if (event.operatorId === null || event.rows.length === 0) return 0;
+    const [recipient] = await this.repository.recipients([event.operatorId]);
+    if (recipient === undefined) return 0;
+    return this.repository.enqueue([
+      {
+        type: BotOutboxType.RowsReturned,
+        userId: recipient.userId,
+        dedupKey: `rows.returned:${event.taskId}:${event.occurredAt}`,
+        telegramId: recipient.telegramId,
+        language: recipient.language,
+        payload: {
+          task_id: event.taskId,
+          store_name: event.storeName,
+          count: event.rows.length,
+          rows: event.rows.map((row) => ({
+            row_id: row.rowId,
+            sku_name: row.skuName,
+            reason: row.reason,
+            comment: row.comment,
+          })),
         },
       },
     ]);

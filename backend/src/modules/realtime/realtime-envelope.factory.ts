@@ -22,12 +22,13 @@ import type { RealtimeEnvelope } from './realtime-envelope';
 export class RealtimeEnvelopeFactory {
   constructor(private readonly audience: RealtimeAudienceRepository) {}
 
-  /** `null` — событие не для SSE (`tasks.assigned`, `collection.finished` идут только в outbox бота) или задания нет. */
+  /** `null` — событие не для SSE (`tasks.assigned`, `collection.finished`, `rows.returned` идут только в outbox бота; строки — через `row.changed`) или задания нет. */
   async fromDomainEvent(event: DomainEvent): Promise<RealtimeEnvelope | null> {
     if (
       event.type === DomainEventType.TasksAssigned ||
       event.type === DomainEventType.CollectionFinished ||
-      event.type === DomainEventType.LockReminderDue
+      event.type === DomainEventType.LockReminderDue ||
+      event.type === DomainEventType.RowsReturned
     ) {
       return null;
     }

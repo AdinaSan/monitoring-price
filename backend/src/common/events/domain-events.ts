@@ -20,6 +20,8 @@ export enum DomainEventType {
   CollectionFinished = 'collection.finished',
   /** До автоосвобождения маркета осталось `lock_reminder_minutes` (напоминание в бот). */
   LockReminderDue = 'lock.reminder_due',
+  /** Офис вернул строки маркета на доработку (сообщение оператору в бот, BOT-4.02). */
+  RowsReturned = 'rows.returned',
 }
 
 interface EventBase {
@@ -85,6 +87,23 @@ export interface LockReminderDueEvent extends EventBase {
   expiresAt: string;
 }
 
+/** Строка, возвращённая на доработку: что исправить. */
+export interface ReturnedRow {
+  rowId: string;
+  skuName: string;
+  reason: string;
+  comment: string | null;
+}
+
+export interface RowsReturnedEvent extends EventBase {
+  type: DomainEventType.RowsReturned;
+  taskId: string;
+  /** Кому писать: назначенный оператор или собиравший маркет; null — некому. */
+  operatorId: string | null;
+  storeName: string;
+  rows: ReturnedRow[];
+}
+
 export type DomainEvent =
   | RowChangedEvent
   | TaskChangedEvent
@@ -92,4 +111,5 @@ export type DomainEvent =
   | TaskReleasedEvent
   | TasksAssignedEvent
   | CollectionFinishedEvent
-  | LockReminderDueEvent;
+  | LockReminderDueEvent
+  | RowsReturnedEvent;

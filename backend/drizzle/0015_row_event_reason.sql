@@ -1,0 +1,1 @@
+ALTER TABLE "row_events" ADD COLUMN "reason" text;

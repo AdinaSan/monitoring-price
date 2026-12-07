@@ -24,6 +24,7 @@ import { PromoTypesModule } from './modules/promo-types/promo-types.module';
 import { BotStatusModule } from './modules/bot-status/bot-status.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 import { PiModule } from './modules/pi/pi.module';
+import { ReviewModule } from './modules/review/review.module';
 import { NotificationTemplatesModule } from './modules/notification-templates/notification-templates.module';
 import { OfficeMailModule } from './modules/office-mail/office-mail.module';
 import { BotInternalModule } from './modules/bot-internal/bot-internal.module';
@@ -91,6 +92,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     BotStatusModule,
     MetricsModule,
     PiModule,
+    ReviewModule,
     OfficeMailModule,
     // waves
     BasketsModule,

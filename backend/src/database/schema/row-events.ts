@@ -33,6 +33,8 @@ export const rowEvents = pgTable(
     newValue: jsonb(),
     /** Причина возврата, комментарий к правке или благодарности. */
     comment: text(),
+    /** Причина возврата на доработку кодом (`photo`, `price`, `analog`, `other`; BE-5.03). */
+    reason: text(),
     /** Версия строки после изменения (task_rows.version). */
     rowVersion: integer().notNull(),
   },

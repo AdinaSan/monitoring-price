@@ -135,6 +135,11 @@ export const RowEventSchema = z
       description: 'Причина возврата, комментарий к правке или благодарности.',
       example: null,
     }),
+    reason: z.string().nullable().meta({
+      description:
+        'У `return` — причина кодом: `photo` — переснять фото, `price` — уточнить цену, `analog` — уточнить аналог, `other` — другое (см. `comment`); у остальных — null.',
+      example: null,
+    }),
     row_version: z.int().positive().meta({
       description: 'Версия строки после изменения.',
       example: 2,

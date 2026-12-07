@@ -36,6 +36,7 @@ export const ROW_HISTORY_RESPONSE_EXAMPLE = {
         shelf_price: 14_500,
       },
       comment: null,
+      reason: null,
       row_version: 2,
     },
   ],

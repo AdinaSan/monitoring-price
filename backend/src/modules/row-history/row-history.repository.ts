@@ -14,6 +14,7 @@ export interface NewRowEvent {
   before: PartialRowSnapshot | null;
   after: PartialRowSnapshot | null;
   comment: string | null;
+  reason: string | null;
   rowVersion: number;
   at: Date;
 }
@@ -36,6 +37,7 @@ export class RowHistoryRepository {
         oldValue: event.before,
         newValue: event.after,
         comment: event.comment,
+        reason: event.reason,
         rowVersion: event.rowVersion,
         createdAt: event.at,
       })),

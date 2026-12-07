@@ -20,6 +20,8 @@ export interface RowChange {
   /** Версия строки после изменения. */
   rowVersion: number;
   comment?: string | null;
+  /** Причина возврата кодом (`return`). */
+  reason?: string | null;
   at: Date;
 }
 
@@ -44,6 +46,7 @@ export class RowHistoryService {
           before: diff.before,
           after: diff.after,
           comment: change.comment ?? null,
+          reason: change.reason ?? null,
           rowVersion: change.rowVersion,
           at: change.at,
         };
@@ -81,6 +84,7 @@ export class RowHistoryService {
         old_value: RowSnapshotSchema.nullable().parse(event.oldValue),
         new_value: RowSnapshotSchema.nullable().parse(event.newValue),
         comment: event.comment,
+        reason: event.reason,
         row_version: event.rowVersion,
       })),
     };

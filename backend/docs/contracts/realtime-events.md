@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | `task.assigned` | создана волна и оператору назначены маркеты (одно сообщение на оператора на волну) | `{ "wave_number": "2026-W51", "basket_name": "KVI", "deadline": "2027-01-14T00:00:00+05:00", "tasks": [{ "task_id", "store_name" }] }` |
 | `lock.reminder` (S4) | за 15 мин до автоосвобождения | `{ "task_id", "store_name", "expires_at" }` |
-| `rows.returned` (S4) | офис вернул строки на доработку | `{ "task_id", "store_name", "count", "comment" }` |
+| `rows.returned` (S5) | офис вернул строки на доработку (одно сообщение на действие) | `{ "task_id", "store_name", "count", "rows": [{ "row_id", "sku_name", "reason", "comment" }] }`; `reason` — `photo`, `price`, `analog`, `other` |
 | `collection.summary` (S4) | сбор завершён | `{ "store_name", "done", "total", "photos", "warnings" }` |
 | `thanks.digest` (S4) | 19:00 Asia/Tashkent | `{ "count", "items": [...] }` |
 
