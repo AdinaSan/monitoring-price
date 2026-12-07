@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { currentTestAdminApi } from "@/test/api-double";
 import { mockError } from "@/shared/api/mock/errors";
 import { i18n } from "@/shared/i18n";
-import { renderOperators, TASHKENT_ID } from "@/test/operators";
+import { AZIZ_ID, renderOperators, TASHKENT_ID } from "@/test/operators";
 import { signIn } from "@/test/sign-in";
 
 const AZIZ = "Азиз Каримов";
@@ -202,20 +202,16 @@ describe("Действия над доступом", () => {
     );
   });
 
-  it("лист доступа: тег, срок ссылки и журнал событий", async () => {
+  it("«Профиль оператора» в меню строки открывает страницу профиля", async () => {
     await signIn("r.saidov");
-    renderOperators();
+    const { router } = renderOperators();
     const user = userEvent.setup();
     await screen.findByText(AZIZ);
     await user.click(await menuButton(AZIZ));
     await user.click(
       await screen.findByRole("menuitem", { name: i18n.t("operators.action_open") }),
     );
-    const sheet = await screen.findByRole("dialog", { name: i18n.t("operators.sheet_title") });
-    expect(await within(sheet).findByText(i18n.t("operator_events.activated"))).toBeInTheDocument();
-    expect(within(sheet).getByText(i18n.t("operator_events.invite_created"))).toBeInTheDocument();
-    expect(
-      within(sheet).getByRole("button", { name: i18n.t("operators.action_unlink") }),
-    ).toBeVisible();
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/operators/${AZIZ_ID}`));
+    expect(await screen.findByRole("heading", { level: 1, name: AZIZ })).toBeInTheDocument();
   });
 });

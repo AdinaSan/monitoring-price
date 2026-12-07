@@ -25,6 +25,9 @@ import type { LocationsApi } from "./locations-api";
 import type { MetricsApi } from "./metrics-api";
 import type { ReviewApi } from "./review-api";
 import type { ExportsApi } from "./exports-api";
+import type { DashboardApi } from "./dashboard-api";
+import type { OperatorProfileApi } from "./operator-profile-api";
+import type { PhotosApi } from "./photos-api";
 import type { NotificationsApi } from "./notifications-api";
 import type { SettingsApi } from "./settings-api";
 
@@ -44,7 +47,10 @@ export interface AdminApi
     AssignmentsApi,
     NotificationsApi,
     ReviewApi,
-    ExportsApi {
+    ExportsApi,
+    DashboardApi,
+    PhotosApi,
+    OperatorProfileApi {
   /** `POST /admin/auth/login`: 200 → `Me`; 401/403/422/429 — `ApiError`. */
   login: (request: LoginRequest) => Promise<Me>;
   /** `POST /admin/auth/logout`: всегда успешен, даже без сессии. */

@@ -5,6 +5,11 @@ import { delegateAssignments } from "@/shared/api/delegate-assignments";
 import { delegateMetrics } from "@/shared/api/delegate-metrics";
 import { delegateReview } from "@/shared/api/delegate-review";
 import { delegateExports } from "@/shared/api/delegate-exports";
+import {
+  delegateDashboard,
+  delegateOperatorProfile,
+  delegatePhotos,
+} from "@/shared/api/delegate-dashboard";
 import { delegateNotifications } from "@/shared/api/delegate-notifications";
 import { createMockAdminApi } from "@/shared/api/mock";
 
@@ -53,4 +58,7 @@ export const delegatingAdminApi: AdminApi = {
   ...delegateNotifications(() => Promise.resolve(current)),
   ...delegateReview(() => Promise.resolve(current)),
   ...delegateExports(() => Promise.resolve(current)),
+  ...delegateDashboard(() => Promise.resolve(current)),
+  ...delegatePhotos(() => Promise.resolve(current)),
+  ...delegateOperatorProfile(() => Promise.resolve(current)),
 };

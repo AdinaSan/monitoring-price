@@ -1,5 +1,6 @@
-import { SectionPlaceholder } from "@/widgets/section-placeholder";
+import { DashboardBoard } from "@/widgets/dashboard";
 
+/** Страница `/` (право `dashboard.view`): ход недели волн, матрица, внимание, «Сейчас в маркетах». */
 export function DashboardPage() {
-  return <SectionPlaceholder titleKey="nav.dashboard" />;
+  return <DashboardBoard />;
 }

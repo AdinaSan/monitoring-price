@@ -1,0 +1,112 @@
+import { formatDelta, formatPrice } from "@pm/i18n";
+import { Button, GroupList, StatusTag, type StatusTagStatus } from "@pm/ui";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import type {
+  AttentionMarketKind,
+  DashboardAttentionMarket,
+  DashboardAttentionRow,
+} from "@/shared/api";
+import { ROUTES } from "@/shared/config/routes";
+import { useLocale } from "@/shared/i18n";
+
+/** Вид тега причины, по которой маркет требует внимания. */
+const KIND_TAG: Readonly<Record<AttentionMarketKind, StatusTagStatus>> = {
+  overdue: "error",
+  not_collected: "error",
+  rework: "rework",
+  stuck: "in-progress",
+};
+
+const DEVIATION_DIGITS = 1;
+
+function ReviewLink() {
+  const { t } = useTranslation();
+  return (
+    <Button asChild variant="link" size="sm">
+      <Link to={ROUTES.review}>{t("dashboard_screen.attention_review")}</Link>
+    </Button>
+  );
+}
+
+/** Маркеты, требующие решения: сеть · маркет, корзина и оператор, причины тегами (Q-53). */
+export function AttentionMarkets({ items }: { items: readonly DashboardAttentionMarket[] }) {
+  const { t } = useTranslation();
+  return (
+    <GroupList variant="outline">
+      {items.map((market) => (
+        <div
+          key={market.task_id}
+          className="flex flex-wrap items-start justify-between gap-3 border-b border-border p-4 last:border-b-0"
+        >
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className="text-body-strong break-words">
+              {market.store.chain_name} · {market.store.name}
+            </span>
+            <span className="text-label text-text-secondary">
+              {market.basket.code}
+              {market.operator ? ` · ${market.operator.full_name}` : ""}
+            </span>
+            <span className="flex flex-wrap gap-1.5">
+              {market.kinds.map((kind) => (
+                <StatusTag key={kind} status={KIND_TAG[kind]}>
+                  {t(`dashboard_screen.kind_${kind}`)}
+                </StatusTag>
+              ))}
+            </span>
+          </div>
+          <ReviewLink />
+        </div>
+      ))}
+    </GroupList>
+  );
+}
+
+/** Строки «Внимание»: SKU, маркет, «прошлая → новая цена · отклонение» и первое предупреждение. */
+export function AttentionRows({ items }: { items: readonly DashboardAttentionRow[] }) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  return (
+    <GroupList variant="outline">
+      {items.map((row) => {
+        const warning = row.warnings[0];
+        const change =
+          row.previous_price !== null && row.shelf_price !== null
+            ? `${formatPrice(row.previous_price, locale)} → ${formatPrice(row.shelf_price, locale)}`
+            : null;
+        return (
+          <div
+            key={row.id}
+            className="flex flex-wrap items-start justify-between gap-3 border-b border-border p-4 last:border-b-0"
+          >
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="text-body-strong break-words">{row.sku.name}</span>
+              <span className="text-label text-text-secondary">
+                {row.store.chain_name} · {row.store.name}
+              </span>
+              {change ? (
+                <span className="text-label tnum">
+                  {change}
+                  {row.deviation_percent === null
+                    ? ""
+                    : ` · ${formatDelta(row.deviation_percent, locale, {
+                        unit: "percent",
+                        fractionDigits: DEVIATION_DIGITS,
+                      })} ${t("dashboard_screen.vs_previous")}`}
+                </span>
+              ) : null}
+              {warning ? (
+                <span>
+                  <StatusTag status={warning === "extra_zero" ? "error" : "warning"}>
+                    {t(`dashboard_screen.warn_${warning}`)}
+                  </StatusTag>
+                </span>
+              ) : null}
+            </div>
+            <ReviewLink />
+          </div>
+        );
+      })}
+    </GroupList>
+  );
+}

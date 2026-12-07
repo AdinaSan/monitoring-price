@@ -23,6 +23,6 @@ export const selectTriggerClass = [
   "text-left text-item text-ink hover:bg-surface-3",
   "focus-visible:focus-ring data-[state=open]:border-ink data-[state=open]:bg-surface-1",
   "aria-invalid:border-brand-red aria-invalid:bg-surface-1",
-  "data-placeholder:text-text-tertiary disabled:cursor-default disabled:text-text-tertiary disabled:hover:bg-surface-2",
+  "data-placeholder:text-text-secondary disabled:cursor-default disabled:text-text-tertiary disabled:hover:bg-surface-2",
   "[&>span]:min-w-0 [&>span]:truncate",
 ].join(" ");

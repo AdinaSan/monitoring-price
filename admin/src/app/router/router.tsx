@@ -38,6 +38,9 @@ export const router = createBrowserRouter([
               guarded(ROUTES.operators, () =>
                 import("@/pages/operators").then((m) => m.OperatorsPage),
               ),
+              guarded(ROUTES.operator, () =>
+                import("@/pages/operator-profile").then((m) => m.OperatorProfilePage),
+              ),
               {
                 path: ROUTES.settings,
                 lazy: async () => ({

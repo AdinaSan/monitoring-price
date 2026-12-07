@@ -9,6 +9,11 @@ import { createRealLocationsApi } from "./real-locations-api";
 import { createRealMetricsApi } from "./real-metrics-api";
 import { createRealReviewApi } from "./real-review-api";
 import { createRealExportsApi } from "./real-exports-api";
+import {
+  createRealDashboardApi,
+  createRealOperatorProfileApi,
+  createRealPhotosApi,
+} from "./real-monitoring-api";
 import { createRealNotificationsApi } from "./real-notifications-api";
 import { createRealSettingsApi } from "./real-settings-api";
 
@@ -86,5 +91,8 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
     ...createRealNotificationsApi(api),
     ...createRealReviewApi(api),
     ...createRealExportsApi(api),
+    ...createRealDashboardApi(api),
+    ...createRealPhotosApi(api),
+    ...createRealOperatorProfileApi(api),
   };
 }

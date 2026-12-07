@@ -9,6 +9,7 @@ export const ROUTE_PERMISSION = {
   [ROUTES.export]: "export.create",
   [ROUTES.indexes]: "indexes.view",
   [ROUTES.operators]: "operators.view",
+  [ROUTES.operator]: "operators.view",
   [ROUTES.settingsBaskets]: "settings.manage",
   [ROUTES.settingsBasket]: "settings.manage",
   [ROUTES.settingsBasketImport]: "settings.manage",

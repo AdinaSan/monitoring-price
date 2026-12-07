@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Разделы админки для проверки доступности (AD-6.03): WCAG 2.2 A/AA через axe-core. */
@@ -7,7 +7,10 @@ const PAGES = [
   "/",
   "/review",
   "/export",
+  "/photos",
+  "/photos?view=sku",
   "/operators",
+  "/operators/0194a1b2-7c3d-7e8f-9a0b-000900000100",
   "/profile",
   "/settings/baskets",
   "/settings/skus",
@@ -21,7 +24,7 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 /** Панель инструментов dev-сервера Vite — не часть приложения. */
 const DEV_OVERLAY = "devframes-dock-embedded";
 
-function axe(page: Parameters<typeof AxeBuilder>[0]["page"]) {
+function axe(page: Page) {
   return new AxeBuilder({ page }).withTags(WCAG_TAGS).exclude(DEV_OVERLAY);
 }
 

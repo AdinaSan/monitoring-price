@@ -7,6 +7,8 @@ export const ACCOUNTS = {
   superadmin: { login: "r.saidov", locale: "ru" },
   manager: { login: "m.tursunova", locale: "ru" },
   approver: { login: "l.nuriddinova", locale: "en" },
+  /** Менеджер Ферганы: в мире мока там нет маркетов, волн он не видит. */
+  fergana: { login: "b.nazarov", locale: "ru" },
 } as const satisfies Record<string, { login: string; locale: TestLocale }>;
 
 export type Account = (typeof ACCOUNTS)[keyof typeof ACCOUNTS];

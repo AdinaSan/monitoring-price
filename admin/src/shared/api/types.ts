@@ -6,6 +6,9 @@ export * from "./types-notifications";
 export * from "./types-metrics";
 export * from "./types-review";
 export * from "./types-exports";
+export * from "./types-dashboard";
+export * from "./types-photos";
+export * from "./types-operator-profile";
 
 type Schemas = components["schemas"];
 

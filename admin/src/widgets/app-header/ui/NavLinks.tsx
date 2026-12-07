@@ -1,6 +1,7 @@
 import { cn } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import { ROUTES } from "@/shared/config/routes";
 import { useSession } from "@/entities/session";
 import { visibleNavItems } from "../model/nav-items";
 
@@ -25,7 +26,9 @@ export function NavLinks({ layout, onNavigate }: NavLinksProps) {
         <NavLink
           key={item.route}
           to={item.route}
-          end
+          // «Дашборд» (`/`) — только точное совпадение; остальные разделы подсвечены и на вложенных
+          // страницах (профиль оператора `/operators/:id`).
+          end={item.route === ROUTES.dashboard}
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(

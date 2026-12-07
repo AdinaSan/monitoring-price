@@ -1,18 +1,19 @@
 import { appIcons, Button, EmptyState, Icon, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import { useCanManageOperators, useOperatorList, type OperatorAction } from "@/entities/operator";
 import { CreateOperatorDialog } from "@/features/create-operator";
 import { InvitationLinkDialog } from "@/features/operator-invitation-link";
-import { OperatorAccessSheet, OperatorActionConfirm } from "@/features/operator-access";
+import { OperatorActionConfirm } from "@/features/operator-access";
 import type { Operator, OperatorWithInvitation } from "@/shared/api";
+import { operatorPath } from "@/shared/config/routes";
 import { ListPagination, PageTitle, QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import { useOperatorFilters } from "../model/use-operator-filters";
 import { OperatorCards } from "./OperatorCards";
 import { OperatorFilters } from "./OperatorFilters";
 import type { OperatorMenuAction } from "./OperatorRowMenu";
 import { OperatorTable } from "./OperatorTable";
-import { OperatorMarkets } from "@/features/operator-markets";
 
 interface PendingAction {
   action: OperatorAction;
@@ -33,10 +34,10 @@ export function OperatorsList() {
   const [creating, setCreating] = useState(false);
   const [issued, setIssued] = useState<OperatorWithInvitation | null>(null);
   const [pending, setPending] = useState<PendingAction | null>(null);
-  const [sheetId, setSheetId] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const handleAction = (action: OperatorMenuAction, operator: Operator) => {
-    if (action === "open") setSheetId(operator.id);
+    if (action === "open") void navigate(operatorPath(operator.id));
     else setPending({ action, operator });
   };
 
@@ -98,19 +99,6 @@ export function OperatorsList() {
           action={pending.action}
           onClose={() => setPending(null)}
           onIssued={setIssued}
-        />
-      ) : null}
-      {sheetId ? (
-        <OperatorAccessSheet
-          extra={(operator) =>
-            operator.status === "disabled" ? null : <OperatorMarkets operator={operator} />
-          }
-          operatorId={sheetId}
-          onClose={() => setSheetId(null)}
-          onAction={(action, operator) => {
-            setSheetId(null);
-            setPending({ action, operator });
-          }}
         />
       ) : null}
     </section>

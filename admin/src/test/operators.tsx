@@ -3,6 +3,7 @@ import { RequireAuth } from "@/app/router/guards";
 import { RegionProvider } from "@/entities/region";
 import { MOCK_REGIONS } from "@/shared/api/mock/seed";
 import { OperatorsList } from "@/widgets/operators-list";
+import { OperatorProfilePage } from "@/pages/operator-profile";
 import { renderRoutes } from "./render";
 import { currentTestAdminApi } from "./api-double";
 import { vi } from "vitest";
@@ -22,7 +23,10 @@ const routes: RouteObject[] = [
             <Outlet />
           </RegionProvider>
         ),
-        children: [{ path: "/operators", element: <OperatorsList /> }],
+        children: [
+          { path: "/operators", element: <OperatorsList /> },
+          { path: "/operators/:id", element: <OperatorProfilePage /> },
+        ],
       },
     ],
   },
@@ -31,6 +35,14 @@ const routes: RouteObject[] = [
 /** Рисует список операторов внутри закрытой зоны (сессия, регион шапки), как на странице `/operators`. */
 export function renderOperators(path = "/operators") {
   return renderRoutes(routes, path);
+}
+
+/** Id оператора «Азиз Каримов» (сид мока): привязан, регион — Ташкент. */
+export const AZIZ_ID = "0194a1b2-7c3d-7e8f-9a0b-000900000100";
+
+/** Рисует профиль оператора внутри закрытой зоны, как на странице `/operators/:id`. */
+export function renderOperatorProfile(id = AZIZ_ID) {
+  return renderRoutes(routes, `/operators/${id}`);
 }
 
 /** Шпион за запросами списка операторов текущего тестового адаптера. */

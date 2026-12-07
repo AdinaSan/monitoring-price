@@ -1,13 +1,13 @@
 import { appIcons, IconButton, ResponsiveMenu, type MenuEntry } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { availableActions, useCanManageOperators, type OperatorAction } from "@/entities/operator";
-import type { Operator } from "@/shared/api";
+import type { OperatorListItem } from "@/shared/api";
 
 export type OperatorMenuAction = OperatorAction | "open";
 
 interface OperatorRowMenuProps {
-  operator: Operator;
-  onAction: (action: OperatorMenuAction, operator: Operator) => void;
+  operator: OperatorListItem;
+  onAction: (action: OperatorMenuAction, operator: OperatorListItem) => void;
 }
 
 const ACTION_ICON = {

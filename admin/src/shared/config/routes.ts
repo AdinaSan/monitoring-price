@@ -6,6 +6,7 @@ export const ROUTES = {
   export: "/export",
   indexes: "/indexes",
   operators: "/operators",
+  operator: "/operators/:id",
   settings: "/settings",
   settingsBaskets: "/settings/baskets",
   settingsBasket: "/settings/baskets/:id",
@@ -24,6 +25,9 @@ export const ROUTES = {
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
+
+/** Профиль оператора. */
+export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 
 /** Адрес корзины и экрана загрузки её версии. */
 export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;

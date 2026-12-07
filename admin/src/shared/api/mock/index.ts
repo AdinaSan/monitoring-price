@@ -20,6 +20,10 @@ import { createReviewHandlers } from "./review";
 import { createExportHandlers } from "./exports";
 import { createStoreHandlers } from "./stores";
 import { createOperatorHandlers } from "./operators";
+import { createDashboardHandlers } from "./dashboard";
+import { seedMonitoring } from "./monitoring-seed";
+import { createOperatorProfileHandlers } from "./operator-profile";
+import { createPhotoHandlers } from "./photos";
 import { seedOperators } from "./operators-seed";
 import { createSessionHandlers } from "./sessions";
 import { startSession } from "./sessions-store";
@@ -56,7 +60,7 @@ function readStoredLogin(storage: MockStorage | null): string | null {
 }
 
 /**
- * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список, приглашения, отвязка, журнал доступа), справочник SKU и категории, регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (расписание, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма.
+ * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список с активностью, приглашения, отвязка, журнал доступа, маркеты, статистика и календарь визитов), справочник SKU и категории, регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (расписание, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма, дашборд (волна, матрица, «Требуют внимания», блокировки) и фото (лента, коллаж SKU).
  * Журнал аудита (`/admin/audit`) не мокается: экрана для него пока нет. Данные сбрасываются перезагрузкой вкладки,
  * кроме признака «вошёл» (localStorage).
  */
@@ -85,13 +89,15 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
 
   const locations = seedLocations();
   const baskets = seedBaskets();
+  const world = seedMonitoring(baskets, ctx.operators, ctx.now());
 
   return {
     ...createAuthHandlers(ctx),
     ...createSessionHandlers(ctx),
     ...createDirectoryHandlers(ctx),
     ...createStaffHandlers(ctx),
-    ...createOperatorHandlers(ctx),
+    ...createOperatorHandlers(ctx, world),
+    ...createOperatorProfileHandlers(ctx, world),
     ...createCatalogHandlers(ctx),
     ...createLocationHandlers(ctx, locations),
     ...createStoreHandlers(ctx, locations),
@@ -107,5 +113,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createNotificationHandlers(ctx),
     ...createReviewHandlers(ctx, baskets),
     ...createExportHandlers(ctx, baskets),
+    ...createDashboardHandlers(ctx, world),
+    ...createPhotoHandlers(ctx, world),
   };
 }
