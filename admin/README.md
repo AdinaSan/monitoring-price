@@ -12,6 +12,8 @@ bun run dev                 # http://localhost:5173
 bun run build               # tsc -b + vite build
 bun run lint                # eslint (max-lines, без any и as)
 bun run test                # vitest + Testing Library (jsdom)
+bun run test:e2e:install    # один раз: браузер Chromium для Playwright
+bun run test:e2e            # E2E на моке: десктоп 1440 и телефон 375 (e2e/*.e2e.ts)
 bunx tsc -b                 # проверка типов
 bun run preview             # предпросмотр сборки
 ```

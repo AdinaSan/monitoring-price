@@ -50,14 +50,18 @@ const ROWS: readonly [string, number | null, number | null, ReviewRowStatus, boo
   ["Fairy 450 мл", 21_900, 23_400, "rework", false],
 ];
 
-const MARKETS: readonly [string, string, string, ReviewMarketStatus, boolean][] = [
-  ["Юнусабад", "Сеть Б", TASHKENT, "collected", false],
-  ["Чиланзар", "Makro", TASHKENT, "rework", false],
-  ["Сергели", "Havas", TASHKENT, "collected", true],
-  ["Мирзо-Улугбек", "Korzinka Go", TASHKENT, "in_progress", false],
-  ["Самарканд центр", "Makro", SAMARKAND, "approved", true],
-  ["Сиаб", "Сеть Б", SAMARKAND, "collected", false],
+/** Маркеты: магазин, сеть, регион, статус, передан ли на утверждение, все ли SKU отмечены (Q-51). */
+const MARKETS: readonly [string, string, string, ReviewMarketStatus, boolean, boolean][] = [
+  ["Юнусабад", "Сеть Б", TASHKENT, "collected", false, false],
+  ["Чиланзар", "Makro", TASHKENT, "rework", false, false],
+  ["Сергели", "Havas", TASHKENT, "collected", true, true],
+  ["Мирзо-Улугбек", "Korzinka Go", TASHKENT, "in_progress", false, false],
+  ["Самарканд центр", "Makro", SAMARKAND, "approved", true, true],
+  ["Сиаб", "Сеть Б", SAMARKAND, "collected", false, true],
 ];
+
+/** Строка, которую оператор не отметил в «неполном» маркете («Рис девзира»). */
+const UNMARKED_INDEX = 6;
 
 const OPERATORS = ["Дилноза Юсупова", "Азиз Каримов", "Шахзод Рахимов"];
 /** Малика Турсунова (менеджер мока, `m.tursunova`): она проверяла и передала «отправленные» маркеты. */
@@ -81,7 +85,7 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
     },
     category: null,
     availability: marked ? "in" : null,
-    shelf_price: marked ? price : null,
+    shelf_price: marked ? (price ?? previous) : null,
     regular_price: null,
     card_price: null,
     is_promo: false,
@@ -106,12 +110,12 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
 
 /** Маркеты волны для проверки: строятся при первом обращении к волне. */
 export function seedReviewMarkets(waveId: string, waveIndex: number): MockReviewMarket[] {
-  return MARKETS.map(([store, chain, regionId, status, sent], n) => {
+  return MARKETS.map(([store, chain, regionId, status, sent, complete], n) => {
     const market = waveIndex * 10 + n;
     const approved = status === "approved";
     const rows = ROWS.map((_, index) => {
-      if (approved || (sent && index !== 6))
-        return row(market, index, index === 6 ? "not_marked" : "office_checked");
+      if (approved || sent) return row(market, index, "office_checked");
+      if (complete && index === UNMARKED_INDEX) return row(market, index, "actual");
       if (status !== "rework" && ROWS[index]?.[3] === "rework")
         return row(market, index, "entered");
       return row(market, index);

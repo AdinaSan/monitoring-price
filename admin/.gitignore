@@ -25,3 +25,7 @@ dist-ssr
 
 # Режим разработки без секретов: включает мок API (см. .env.development)
 !.env.development
+
+# Playwright
+playwright-report
+test-results
