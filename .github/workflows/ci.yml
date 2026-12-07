@@ -1,0 +1,189 @@
+# CI: проверки на каждый push и pull request в main. Job-ы идут параллельно.
+# Версии: bun — packageManager в package.json (дублируется в .github/actions/setup-js),
+# Node — .nvmrc, Python — bot/.python-version (корневой .python-version).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Новый коммит в ту же ветку или PR отменяет устаревший запуск.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (lint, typecheck, unit, e2e, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+      - run: bun run --cwd backend lint
+      - run: bun run --cwd backend typecheck
+      - run: bun run --cwd backend test
+      # e2e идут на PGlite внутри процесса, Redis подменён (test/utils/fake-redis.ts): внешние сервисы не нужны.
+      - run: bun run --cwd backend test:e2e
+      - run: bun run --cwd backend build
+
+  admin:
+    name: Admin (lint, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+      - run: bun run --cwd admin lint
+      - run: bun run --cwd admin test
+      # build включает tsc -b (проверку типов) и vite build
+      - run: bun run --cwd admin build
+
+  web-app:
+    name: Mini App (lint, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+      - run: bun run --cwd web-app lint
+      - run: bun run --cwd web-app test
+      # build включает tsc -b, vite build и проверку бюджета размера бандла
+      - run: bun run --cwd web-app build
+
+  web-app-e2e:
+    name: Mini App (Playwright E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+      - name: Resolve Playwright version
+        id: playwright
+        working-directory: web-app
+        run: echo "version=$(bunx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium with system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        working-directory: web-app
+        run: bunx playwright install --with-deps chromium
+      - name: Install system dependencies (browser restored from cache)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        working-directory: web-app
+        run: bunx playwright install-deps chromium
+      - run: bun run --cwd web-app test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            web-app/playwright-report
+            web-app/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  shared:
+    name: Shared packages (lint, typecheck, test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+      - name: eslint-config
+        run: bun run --cwd shared/eslint-config lint
+      - name: design-system
+        run: |
+          bun run --cwd shared/design-system lint
+          bun run --cwd shared/design-system build
+      - name: ui
+        run: |
+          bun run --cwd shared/ui lint
+          bun run --cwd shared/ui typecheck
+      - name: i18n
+        run: |
+          bun run --cwd shared/i18n lint
+          bun run --cwd shared/i18n typecheck
+          bun run --cwd shared/i18n test
+      - name: api-client
+        run: |
+          bun run --cwd shared/api-client lint
+          bun run --cwd shared/api-client typecheck
+          bun run --cwd shared/api-client test
+
+  format:
+    name: Prettier
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-js
+        with:
+          with-node: "false"
+      - run: bun run format:check
+
+  bot:
+    name: Bot (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version-file: .python-version
+          enable-cache: true
+          cache-dependency-glob: bot/uv.lock
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  docker:
+    name: Docker (compose config, image builds)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Validate compose files
+        run: |
+          docker compose --env-file docker/.env.prod.example -f docker/docker-compose.prod.yml config --quiet
+          docker compose -f docker/docker-compose.dev.yml config --quiet
+      - name: Build backend image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Build bot image
+        uses: docker/build-push-action@v7
+        with:
+          context: bot
+          file: bot/Dockerfile
+          push: false
+          cache-from: type=gha,scope=bot
+          cache-to: type=gha,mode=max,scope=bot
+      - name: Build web image (admin + Mini App + Caddy)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/caddy/Dockerfile
+          push: false
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web

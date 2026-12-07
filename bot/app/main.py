@@ -9,13 +9,15 @@ from redis.asyncio import Redis
 from app.clients import BackendClient
 from app.config import BotMode, Settings, get_settings
 from app.handlers import build_root_router
-from app.log import setup_logging
+from app.log import SERVICE_NAME, setup_logging
 from app.middlewares.i18n import I18nMiddleware
 from app.services.heartbeat import HeartbeatRunner
 from app.services.language_store import LanguageStore, RedisLanguageStore
+from app.services.liveness import LivenessRunner
 from app.services.menu_button import setup_menu_button
 from app.services.outbox import build_outbox_runner
 from app.services.polling import run_polling
+from app.services.sentry import init_sentry
 from app.services.stranger_store import RedisStrangerStore, StrangerStore
 from app.services.webhook import run_webhook
 
@@ -63,10 +65,12 @@ async def run(settings: Settings) -> None:
     )
     outbox = build_outbox_runner(settings, bot, outbox_redis, backend)
     heartbeat = HeartbeatRunner(backend, settings.bot_heartbeat_interval_seconds)
+    liveness = LivenessRunner(settings.liveness_file, settings.liveness_interval_seconds)
     try:
         await setup_menu_button(bot, str(settings.mini_app_url), settings.default_language)
         log.info("bot_starting", mode=settings.bot_mode.value)
         heartbeat.start()
+        liveness.start()
         if settings.outbox.bot_outbox_enabled:
             outbox.start()
         if settings.bot_mode is BotMode.WEBHOOK:
@@ -74,6 +78,7 @@ async def run(settings: Settings) -> None:
         else:
             await run_polling(bot, dispatcher)
     finally:
+        await liveness.stop()
         await heartbeat.stop()
         await outbox.stop()
         await backend.aclose()
@@ -88,5 +93,7 @@ def main() -> None:
     import asyncio
 
     settings = get_settings()
-    setup_logging(settings)
+    sentry_enabled = init_sentry(settings, SERVICE_NAME)
+    setup_logging(settings, sentry_enabled=sentry_enabled)
+    log.info("sentry", enabled=sentry_enabled)
     asyncio.run(run(settings))

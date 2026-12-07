@@ -1,0 +1,24 @@
+# Контекст backend-образа — корень репозитория (BuildKit читает этот файл рядом с backend/Dockerfile).
+# Белый список: в образ попадает только нужное для сборки backend.
+*
+
+!package.json
+!bun.lock
+!admin/package.json
+!web-app/package.json
+!backend/
+!shared/*/package.json
+!shared/eslint-config/
+
+# Из backend и shared не берём артефакты, секреты и тесты
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+backend/storage
+backend/test
+backend/docs
+backend/README.md
+shared/eslint-config/node_modules

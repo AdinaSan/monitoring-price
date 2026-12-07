@@ -1,0 +1,33 @@
+# Общая подготовка JS/TS-job-ов: bun, Node, кэш пакетов, bun install --frozen-lockfile.
+name: Setup JS workspace
+description: Установка bun и Node, кэш зависимостей и bun install --frozen-lockfile
+
+inputs:
+  bun-version:
+    description: Версия bun; по умолчанию совпадает с полем packageManager корневого package.json
+    required: false
+    default: "1.4.4"
+  with-node:
+    description: Ставить Node (версия из .nvmrc); нужен тестам backend и сборкам
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: ${{ inputs.bun-version }}
+    - uses: actions/setup-node@v7
+      if: inputs.with-node == 'true'
+      with:
+        node-version-file: .nvmrc
+    - name: Cache bun packages
+      uses: actions/cache@v6
+      with:
+        path: ~/.bun/install/cache
+        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+        restore-keys: bun-${{ runner.os }}-
+    - name: Install dependencies
+      shell: bash
+      run: bun install --frozen-lockfile
