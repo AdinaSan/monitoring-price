@@ -1,3 +1,4 @@
+import { reportError } from '../../common/monitoring/error-reporting';
 import { Injectable, Logger } from '@nestjs/common';
 import { NotificationEvent } from '../../common/enums';
 import { FileStorage } from '../../common/storage/file-storage';
@@ -64,6 +65,7 @@ export class ExportProcessor {
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.error(`Export ${job.id} failed: ${message}`);
+      reportError(error, { job: 'export', export_id: job.id });
       await this.jobs.fail(job.id, message, this.clock.now());
     }
     return true;

@@ -1,3 +1,4 @@
+import { reportError } from '../../../common/monitoring/error-reporting';
 import { Injectable, Logger } from '@nestjs/common';
 import { type ClosedWave, WaveClosingService } from './wave-closing.service';
 import { WaveClosingRepository } from './wave-closing.repository';
@@ -36,6 +37,7 @@ export class DeadlineProcessor {
         }
       } catch (error: unknown) {
         this.logger.error(error, `Wave ${waveId} deadline close failed`);
+        reportError(error, { job: 'wave_deadline', wave_id: waveId });
         result.failed.push({ waveId, error });
       }
     }

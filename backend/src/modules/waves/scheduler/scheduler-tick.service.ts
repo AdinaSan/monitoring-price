@@ -1,3 +1,4 @@
+import { reportError } from '../../../common/monitoring/error-reporting';
 import { Injectable, Logger } from '@nestjs/common';
 import { DomainException } from '../../../common/errors/domain.exception';
 import { Clock } from '../../../common/time/clock';
@@ -105,6 +106,7 @@ export class SchedulerTickService {
       return;
     }
     this.logger.error(error, `Wave generation failed for ${basketCode}`);
+    reportError(error, { job: 'wave_generation', basket: basketCode });
     result.failed.push({ target, message: messageOf(error) });
   }
 }

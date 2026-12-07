@@ -1,3 +1,4 @@
+import { reportError } from '../../common/monitoring/error-reporting';
 import {
   Inject,
   Injectable,
@@ -149,6 +150,7 @@ export class QueueRuntime
         error,
         `Job ${job?.name ?? 'unknown'} ${job?.id ?? ''} failed`,
       );
+      reportError(error, { job: job?.name ?? 'unknown' });
     });
     await queue.upsertJobScheduler(
       SCHEDULER_TICK_ID,

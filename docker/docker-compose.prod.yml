@@ -45,6 +45,10 @@ x-backend-env: &backend-env
   PHOTO_LINK_TTL_SECONDS: ${PHOTO_LINK_TTL_SECONDS:-900}
   # За Caddy стоит один прокси: req.ip берётся из X-Forwarded-For (Caddy его передаёт).
   TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+  # Мониторинг ошибок API (CMN-6.04); пусто — выключено.
+  SENTRY_DSN: ${BACKEND_SENTRY_DSN:-}
+  SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+  SENTRY_RELEASE: ${IMAGE_TAG:-}
   RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
   RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
   RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}

@@ -1,3 +1,4 @@
+import { reportError } from '../../common/monitoring/error-reporting';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { Redis } from 'ioredis';
 import { Clock } from '../../common/time/clock';
@@ -126,6 +127,7 @@ export class BotOutboxPublisher {
         { err: deadError, id: record.id },
         'outbox dead-letter failed',
       );
+      reportError(deadError, { job: 'bot_outbox', outbox_id: record.id });
     }
   }
 }

@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Logger } from 'nestjs-pino';
 import { configureApp } from './bootstrap/configure-app';
+import { initErrorReporting } from './common/monitoring/error-reporting';
 import { setupApiDocs } from './common/swagger/api-docs.setup';
 import { createOpenApiDocument } from './common/swagger/openapi-document';
 import { AppConfigService } from './config/app-config.service';
@@ -19,6 +20,11 @@ async function bootstrap(): Promise<void> {
   app.useLogger(app.get(Logger));
 
   const config = app.get(AppConfigService);
+  initErrorReporting({
+    dsn: config.get('SENTRY_DSN'),
+    environment: config.get('SENTRY_ENVIRONMENT') ?? config.get('NODE_ENV'),
+    release: config.get('SENTRY_RELEASE'),
+  });
   configureApp(app, config);
   if (config.get('API_DOCS_ENABLED')) {
     setupApiDocs(app, createOpenApiDocument(app));

@@ -1,3 +1,4 @@
+import { reportError } from '../../common/monitoring/error-reporting';
 import {
   Injectable,
   Logger,
@@ -121,6 +122,7 @@ export class CollectionTicker
       await this.run();
     } catch (error: unknown) {
       this.logger.error({ err: error }, 'collection tick failed');
+      reportError(error, { job: 'collection_tick' });
     } finally {
       this.running = false;
     }

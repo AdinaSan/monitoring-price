@@ -112,6 +112,14 @@ const rawEnvSchema = z.object({
     .max(1)
     .default(ENV_DEFAULTS.HEALTH_DISK_THRESHOLD_PERCENT),
 
+  // monitoring (CMN-6.04)
+  /** DSN Sentry (или совместимого self-hosted); не задан — ошибки только в логе. */
+  SENTRY_DSN: z.url().optional(),
+  /** Окружение в Sentry (`staging`, `production`); не задано — NODE_ENV. */
+  SENTRY_ENVIRONMENT: z.string().min(1).optional(),
+  /** Версия для группировки ошибок (тег образа или git sha). */
+  SENTRY_RELEASE: z.string().min(1).optional(),
+
   // security (BE-6.02)
   /** false — без лимитов частоты (только для отладки и нагрузочных тестов). */
   RATE_LIMIT_ENABLED: z.stringbool().default(ENV_DEFAULTS.RATE_LIMIT_ENABLED),

@@ -5,6 +5,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
+import { reportError } from '../monitoring/error-reporting';
 import { isUnexpectedException, mapException } from './exception-mapper';
 
 const UNEXPECTED_ERROR_LOG_MESSAGE = 'Unhandled exception';
@@ -24,6 +25,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const { status, body, headers } = mapException(exception);
     if (isUnexpectedException(exception, status)) {
       this.logger.error(exception, UNEXPECTED_ERROR_LOG_MESSAGE);
+      reportError(exception, { kind: 'http' });
     }
     const response: unknown = host.switchToHttp().getResponse();
     const { httpAdapter } = this.httpAdapterHost;

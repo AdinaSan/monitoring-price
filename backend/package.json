@@ -37,6 +37,7 @@
     "@nestjs/throttler": "^6.8.0",
     "@node-rs/argon2": "^2.2.2",
     "@scalar/nestjs-api-reference": "^1.2.47",
+    "@sentry/node": "^11.23.0",
     "@standard-schema/spec": "^1.1.0",
     "bullmq": "6.7.12",
     "drizzle-orm": "^0.45.4",

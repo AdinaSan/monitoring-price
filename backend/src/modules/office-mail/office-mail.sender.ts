@@ -1,3 +1,4 @@
+import { reportError } from '../../common/monitoring/error-reporting';
 import { Injectable, Logger } from '@nestjs/common';
 import { addMs, Clock } from '../../common/time/clock';
 import { AppConfigService } from '../../config/app-config.service';
@@ -68,6 +69,7 @@ export class OfficeMailSender {
               { err: error, id: email.id },
               'email dead after retries',
             );
+            reportError(error, { job: 'office_mail', email_id: email.id });
             result.dead += 1;
           } else {
             result.failed += 1;
