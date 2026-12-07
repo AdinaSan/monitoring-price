@@ -2692,6 +2692,156 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * История выгрузок
+         * @description История выгрузок, новые первыми (50 последних): свои; суперадмин видит все.
+         */
+        get: operations["exportsList"];
+        put?: never;
+        /**
+         * Создать выгрузку xlsx
+         * @description Ставит выгрузку xlsx в очередь (право `export.create`). Ответ сразу — статус `queued`; файл собирается в фоне (до минуты), автору приходит письмо «Выгрузка готова».
+         *
+         *     - Лист 1 — строго по шаблону `upd.xlsx` (Q-24): товары корзины, блок из 6 колонок на конкурента (сеть в регионе), медиана, мин. и макс. цена конкурентов; PI в строке 3 — живой формулой Excel по формуле метрики `pi` из «Метрик и формул» (Q-48). Если у конкурента своя наша цена (базар и парный магазин) или формула читает поля, которых нет на листе, — число из системы.
+         *     - «Детали»: каждая строка сбора — аналог, промо, базар, отклонение от нашей цены. «Сводка»: PI и все метрики уровня «конкурент» по каждому конкуренту, живыми формулами по листу 1, где это возможно.
+         *     - `draft=false` — только утверждённые маркеты; `true` — все с пометкой «Черновик». Отсутствующий товар — пустая цена и «Товар отсутствует», PI пуст. Цена в 2+ раза от нашей без проверки офиса — пусто и пометка.
+         *     - Регионы — в пределах своих (чужой — 403). Закупочная цена — только если у автора есть `purchase_price.view`.
+         *     - «Средняя разница» в сводке — от нашей цены или от цены конкурента: параметр `first_price_diff_from_competitor` (Q-45).
+         */
+        post: operations["exportsCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Выгрузка
+         * @description Одна выгрузка (своя; суперадмин — любая): статус, параметры, имя файла, ошибка.
+         */
+        get: operations["exportsGet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Скачать файл выгрузки
+         * @description Скачать готовый файл. Не готов — 409 `CONFLICT` (`details.reason = not_ready`); файл удалён — 410 `GONE`.
+         */
+        get: operations["exportsFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Повторить выгрузку
+         * @description Повторить упавшую выгрузку (`failed` → `queued`). Другой статус — 409 `CONFLICT` (`details.reason = not_failed`).
+         */
+        post: operations["exportsRetry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/{id}/revoke-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Отозвать временные ссылки на фото
+         * @description Досрочно отозвать временные ссылки на фото выгрузки (BE-5.11): после этого они отвечают 403 `PHOTO_LINK_INVALID`. Повтор безопасен.
+         */
+        post: operations["exportsRevokeLinks"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/photos/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Фото для ссылки из выгрузки
+         * @description Фото целиком для ссылок «только для админки» из xlsx: открывается при входе в админку (право `photos.view`). Файл удалён по сроку хранения — 410 `GONE`.
+         */
+        get: operations["adminPhotoFileFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/export-photos/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Фото по временной ссылке
+         * @description Фото по временной ссылке из xlsx (BE-5.11): без входа, пока ссылка не истекла (`export_temporary_link_ttl_days`) и не отозвана; каждое открытие пишется в журнал (IP, браузер). Иначе — 403 `PHOTO_LINK_INVALID`; файл удалён по сроку хранения — 410 `GONE`.
+         */
+        get: operations["publicPhotoLinkOpen"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -3765,7 +3915,7 @@ export interface components {
              * @example lock_timeout_minutes
              * @enum {string}
              */
-            key: "price_deviation_threshold_percent" | "price_ratio_review_threshold" | "lock_timeout_minutes" | "lock_reminder_minutes" | "free_store_choice_enabled" | "invitation_ttl_hours" | "invitation_revoke_on_phone_mismatch" | "app_init_data_max_age_seconds" | "app_session_ttl_hours" | "login_max_failed_attempts" | "login_lockout_minutes" | "admin_session_ttl_hours" | "admin_session_remember_ttl_days" | "pi_coverage_threshold_percent" | "market_median_min_competitors" | "sales_weight_period_days" | "collection_days_week" | "collection_days_two_weeks" | "collection_days_month" | "thanks_digest_time" | "review_digest_email_time" | "export_temporary_link_ttl_days" | "photo_retention_months" | "photo_max_dimension_px" | "password_min_length" | "superadmin_contact_name" | "superadmin_contact_email" | "superadmin_contact_phone";
+            key: "price_deviation_threshold_percent" | "price_ratio_review_threshold" | "lock_timeout_minutes" | "lock_reminder_minutes" | "free_store_choice_enabled" | "invitation_ttl_hours" | "invitation_revoke_on_phone_mismatch" | "app_init_data_max_age_seconds" | "app_session_ttl_hours" | "login_max_failed_attempts" | "login_lockout_minutes" | "admin_session_ttl_hours" | "admin_session_remember_ttl_days" | "pi_coverage_threshold_percent" | "market_median_min_competitors" | "first_price_diff_from_competitor" | "sales_weight_period_days" | "collection_days_week" | "collection_days_two_weeks" | "collection_days_month" | "thanks_digest_time" | "review_digest_email_time" | "export_temporary_link_ttl_days" | "photo_retention_months" | "photo_max_dimension_px" | "password_min_length" | "superadmin_contact_name" | "superadmin_contact_email" | "superadmin_contact_phone";
             group: components["schemas"]["ParameterGroup"];
             label: components["schemas"]["ParameterLabel"];
             /**
@@ -8415,6 +8565,95 @@ export interface components {
             /** @description Когда снято. */
             taken_at: string | null;
         };
+        CreateExportRequest: {
+            /**
+             * Format: uuid
+             * @description Волна.
+             * @example 019a8d2e-4c10-7f00-8000-000000000049
+             */
+            wave_id: string;
+            /** @description Только эти регионы (в пределах своих). Не передано — все свои регионы. */
+            region_ids?: string[];
+            /**
+             * @description false (по умолчанию) — только утверждённые маркеты (официальный PI); true — все внесённые цены с пометкой «черновик» на листе.
+             * @default false
+             * @example false
+             */
+            draft: boolean;
+            /**
+             * @description `admin_only` — ссылки на фото открываются только после входа в админку; `temporary` — открываются без входа, срок — параметр `export_temporary_link_ttl_days` (30 дней), можно отозвать.
+             * @default admin_only
+             * @example admin_only
+             * @enum {string}
+             */
+            photo_link_mode: "admin_only" | "temporary";
+            /**
+             * @description Лист «Детали»: аналоги, промо, базары, отклонение от нашей цены.
+             * @default true
+             * @example true
+             */
+            include_details: boolean;
+            /**
+             * @description Лист «Сводка»: PI и метрики по конкурентам из «Метрик и формул».
+             * @default true
+             * @example true
+             */
+            include_summary: boolean;
+        };
+        /** @description Выгрузка xlsx. */
+        ExportJob: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description `queued` — в очереди; `running` — собирается; `completed` — файл готов; `failed` — ошибка (можно повторить).
+             * @example completed
+             * @enum {string}
+             */
+            status: "queued" | "running" | "completed" | "failed";
+            /**
+             * Format: uuid
+             * @description Волна.
+             */
+            wave_id: string;
+            /** @description Регионы; null — все доступные автору. */
+            region_ids: string[] | null;
+            /** @description Черновик: в выгрузке и неутверждённые маркеты. */
+            is_draft: boolean;
+            include_details: boolean;
+            include_summary: boolean;
+            /** @enum {string} */
+            photo_link_mode: "admin_only" | "temporary";
+            /**
+             * @description Имя файла; null — ещё не готов.
+             * @example KVI_2026-W51.xlsx
+             */
+            file_name: string | null;
+            /** @description Текст ошибки для `failed`. */
+            error_message: string | null;
+            /** @description Сколько раз запускалась сборка. */
+            attempts: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            started_at: string | null;
+            /** Format: date-time */
+            finished_at: string | null;
+            /** @description Автор. */
+            created_by: {
+                /** Format: uuid */
+                id: string;
+                full_name: string;
+            };
+            /**
+             * Format: date-time
+             * @description Когда временные ссылки на фото отозваны досрочно; null — действуют до срока.
+             */
+            links_revoked_at: string | null;
+        };
+        ExportJobList: {
+            /** @description Новые первыми. */
+            items: components["schemas"]["ExportJob"][];
+        };
         /** @description Постраничный список. */
         BasketPage: {
             /** @description Элементы текущей страницы. */
@@ -10541,7 +10780,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description Ключ параметра из `GET /admin/params`. */
-                key: "price_deviation_threshold_percent" | "price_ratio_review_threshold" | "lock_timeout_minutes" | "lock_reminder_minutes" | "free_store_choice_enabled" | "invitation_ttl_hours" | "invitation_revoke_on_phone_mismatch" | "app_init_data_max_age_seconds" | "app_session_ttl_hours" | "login_max_failed_attempts" | "login_lockout_minutes" | "admin_session_ttl_hours" | "admin_session_remember_ttl_days" | "pi_coverage_threshold_percent" | "market_median_min_competitors" | "sales_weight_period_days" | "collection_days_week" | "collection_days_two_weeks" | "collection_days_month" | "thanks_digest_time" | "review_digest_email_time" | "export_temporary_link_ttl_days" | "photo_retention_months" | "photo_max_dimension_px" | "password_min_length" | "superadmin_contact_name" | "superadmin_contact_email" | "superadmin_contact_phone";
+                key: "price_deviation_threshold_percent" | "price_ratio_review_threshold" | "lock_timeout_minutes" | "lock_reminder_minutes" | "free_store_choice_enabled" | "invitation_ttl_hours" | "invitation_revoke_on_phone_mismatch" | "app_init_data_max_age_seconds" | "app_session_ttl_hours" | "login_max_failed_attempts" | "login_lockout_minutes" | "admin_session_ttl_hours" | "admin_session_remember_ttl_days" | "pi_coverage_threshold_percent" | "market_median_min_competitors" | "first_price_diff_from_competitor" | "sales_weight_period_days" | "collection_days_week" | "collection_days_two_weeks" | "collection_days_month" | "thanks_digest_time" | "review_digest_email_time" | "export_temporary_link_ttl_days" | "photo_retention_months" | "photo_max_dimension_px" | "password_min_length" | "superadmin_contact_name" | "superadmin_contact_email" | "superadmin_contact_phone";
             };
             cookie?: never;
         };
@@ -22659,6 +22898,603 @@ export interface operations {
                 };
             };
             /** @description `PHOTO_LINK_INVALID` — Подпись неверна или устарела. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `GONE` — Файл удалён по сроку хранения. */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Выгрузки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJobList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsCreate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateExportRequest"];
+            };
+        };
+        responses: {
+            /** @description Выгрузка. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJob"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsGet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Выгрузка. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Выгрузка. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJob"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Выгрузка. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл xlsx. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `GONE` — Ресурс больше недоступен. */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsRetry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Выгрузка. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Выгрузка. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJob"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsRevokeLinks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Выгрузка. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Выгрузка. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportJob"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    adminPhotoFileFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description JPEG. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `GONE` — Ресурс больше недоступен. */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    publicPhotoLinkOpen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Токен временной ссылки. */
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description JPEG. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            /** @description `PHOTO_LINK_INVALID` — Ссылка неверна, отозвана или истекла. */
             403: {
                 headers: {
                     [name: string]: unknown;

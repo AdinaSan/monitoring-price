@@ -137,6 +137,12 @@ export const SYSTEM_PARAMETER_DEFAULTS: readonly SystemParameterDefault[] = [
     value: '10:00',
   },
   // ТЗ §5 «Экспорт», §12 «Фото»: временные ссылки на фото — 30 дней.
+  // Q-45: «Средняя разница» в сводке First Price — от нашей цены (по умолчанию) или от цены конкурента.
+  {
+    key: SystemParameterKey.FirstPriceDiffFromCompetitor,
+    valueType: Boolean,
+    value: false,
+  },
   {
     key: SystemParameterKey.ExportTemporaryLinkTtlDays,
     valueType: Integer,

@@ -3,6 +3,7 @@ import { IdempotencyModule } from '../../common/idempotency/idempotency.module';
 import { BotOutboxModule } from '../bot-outbox/bot-outbox.module';
 import { LocksModule } from '../locks/locks.module';
 import { OfficeMailModule } from '../office-mail/office-mail.module';
+import { ExportsModule } from '../exports/exports.module';
 import { PhotosModule } from '../photos/photos.module';
 import { WavesModule } from '../waves/waves.module';
 import { CollectionTicker } from './collection-ticker.service';
@@ -22,6 +23,7 @@ import { QueuesService } from './queues.service';
     PhotosModule,
     IdempotencyModule,
     OfficeMailModule,
+    ExportsModule,
   ],
   controllers: [QueuesController],
   providers: [QueueRuntime, QueuesService, CollectionTicker],

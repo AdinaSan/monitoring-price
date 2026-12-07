@@ -19,6 +19,7 @@ import {
   type EmailDrainResult,
   OfficeMailSender,
 } from '../office-mail/office-mail.sender';
+import { ExportProcessor } from '../exports/export.processor';
 import { ReviewDigestScheduler } from '../office-mail/triggers/review-digest.scheduler';
 import {
   type PhotoRetentionResult,
@@ -34,13 +35,15 @@ export interface CollectionTickResult {
   /** Поставлено писем утренней сводки «ждут проверки». */
   reviewDigestQueued: number;
   mail: EmailDrainResult;
+  /** Собрано выгрузок xlsx из очереди (BE-5.10). */
+  exports: number;
 }
 
 /**
  * Частый тик сбора (BE-3.03, BE-3.11), раз в `LOCKS_TICK_EVERY_MS` (1 мин): снять истёкшие
  * блокировки, отправить напоминания, выгрузить outbox бота в Redis; уборка — фото старше срока
  * хранения (BE-4.10) и истёкшие ключи идемпотентности; письма офису — сводка в 10:00 и отправка
- * outbox по SMTP (BE-4.11). Работает без Redis
+ * outbox по SMTP (BE-4.11); выгрузки xlsx из очереди (BE-5.10). Работает без Redis
  * (блокировки снимаются, outbox ждёт), поэтому не зависит от BullMQ. Несколько инстансов —
  * безопасно: снятие блокировки и выгрузка записи идут под блокировкой строки.
  */
@@ -59,6 +62,7 @@ export class CollectionTicker
     private readonly idempotency: IdempotencyService,
     private readonly reviewDigest: ReviewDigestScheduler,
     private readonly mail: OfficeMailSender,
+    private readonly exports: ExportProcessor,
     private readonly config: AppConfigService,
     private readonly clock: Clock,
   ) {}
@@ -90,6 +94,7 @@ export class CollectionTicker
     const idempotencyKeysPurged = await this.idempotency.purgeExpired();
     const reviewDigestQueued = await this.reviewDigest.run(now);
     const mail = await this.mail.drain();
+    const exports = await this.exports.drain();
     return {
       locks,
       outbox,
@@ -97,6 +102,7 @@ export class CollectionTicker
       idempotencyKeysPurged,
       reviewDigestQueued,
       mail,
+      exports,
     };
   }
 

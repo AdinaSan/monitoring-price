@@ -29,6 +29,15 @@ export const REST_PARAMETER_METADATA = {
     'Медиана рынка считается, если товар найден хотя бы у стольких конкурентов (ТЗ §6: 3).',
     { unit: Count, min: 1, max: 20 },
   ),
+  [SystemParameterKey.FirstPriceDiffFromCompetitor]: meta(
+    Index,
+    {
+      ru: 'Средняя разница от цены конкурента',
+      uz: 'Örtaça farq raqobatçi narxidan',
+      en: 'Average difference from competitor price',
+    },
+    'База «Средней разницы» в сводке выгрузки (Q-45): выключено — цена конкурента / наша − 1 (по умолчанию); включено — наша / цена конкурента − 1. Действует, пока формулы средней разницы в «Метриках и формулах» не изменены.',
+  ),
   [SystemParameterKey.SalesWeightPeriodDays]: meta(
     Index,
     {

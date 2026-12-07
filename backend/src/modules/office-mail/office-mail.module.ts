@@ -55,6 +55,7 @@ import { WaveProgressRepository } from './triggers/wave-progress.repository';
     OfficeMailSender,
     LoginDeniedNotifier,
     ReviewDigestScheduler,
+    AdminLinks,
   ],
 })
 export class OfficeMailModule {}

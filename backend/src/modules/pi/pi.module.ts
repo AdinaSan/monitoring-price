@@ -11,6 +11,6 @@ import { PiSourceRepository } from './pi-source.repository';
   imports: [MetricsModule],
   controllers: [PiController, MetricPreviewController],
   providers: [PiService, PiSourceRepository, PiSnapshotsRepository],
-  exports: [PiService],
+  exports: [PiService, PiSourceRepository],
 })
 export class PiModule {}

@@ -81,6 +81,8 @@ const rawEnvSchema = z.object({
   ),
   /** Адрес админки для ссылок в письмах (`https://admin.korzinka.uz`); в production обязателен. */
   ADMIN_APP_URL: z.url().optional(),
+  /** Внешний адрес API для ссылок в xlsx-выгрузках (временные ссылки на фото); в production обязателен. */
+  API_PUBLIC_URL: z.url().optional(),
 
   TELEGRAM_BOT_TOKEN: z
     .string()
@@ -246,6 +248,7 @@ export const envSchema = rawEnvSchema
     SMTP_PORT: env.SMTP_PORT ?? DEV_ENV_DEFAULTS.SMTP_PORT,
     SMTP_FROM: env.SMTP_FROM ?? DEV_ENV_DEFAULTS.SMTP_FROM,
     ADMIN_APP_URL: env.ADMIN_APP_URL ?? DEV_ENV_DEFAULTS.ADMIN_APP_URL,
+    API_PUBLIC_URL: env.API_PUBLIC_URL ?? DEV_ENV_DEFAULTS.API_PUBLIC_URL,
   }));
 
 /** Провалидированная конфигурация приложения. */

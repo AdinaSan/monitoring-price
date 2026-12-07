@@ -19,6 +19,7 @@ export enum SystemParameterKey {
   AdminSessionRememberTtlDays = 'admin_session_remember_ttl_days',
   PiCoverageThresholdPercent = 'pi_coverage_threshold_percent',
   MarketMedianMinCompetitors = 'market_median_min_competitors',
+  FirstPriceDiffFromCompetitor = 'first_price_diff_from_competitor',
   SalesWeightPeriodDays = 'sales_weight_period_days',
   CollectionDaysWeek = 'collection_days_week',
   CollectionDaysTwoWeeks = 'collection_days_two_weeks',

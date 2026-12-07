@@ -23,6 +23,7 @@ const PRODUCTION_ENV = {
   INTERNAL_API_TOKEN: 'x'.repeat(48),
   FILE_URL_SECRET: 'f'.repeat(48),
   ADMIN_APP_URL: 'https://admin.korzinka.test',
+  API_PUBLIC_URL: 'https://api.korzinka.test',
 };
 
 function captureError(raw: Record<string, unknown>): EnvValidationError {

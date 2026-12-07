@@ -27,6 +27,7 @@ export enum ApiTag {
   AdminBot = 'Admin · Settings · Bot',
   AdminMetrics = 'Admin · Settings · Metrics',
   AdminIndexes = 'Admin · Indexes',
+  AdminExports = 'Admin · Exports',
   // waves
   AdminBaskets = 'Admin · Settings · Baskets',
   AdminBasketVersions = 'Admin · Settings · Basket versions',
@@ -114,6 +115,11 @@ export const API_TAGS: readonly ApiTagInfo[] = [
     name: ApiTag.AdminBot,
     description:
       'Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`).',
+  },
+  {
+    name: ApiTag.AdminExports,
+    description:
+      'Выгрузки xlsx по шаблону `upd.xlsx` (BE-5.10): очередь, история, скачивание, повтор; ссылки на фото — «только для админки» или временные с отзывом (BE-5.11). Право `export.create`.',
   },
   {
     name: ApiTag.AdminIndexes,

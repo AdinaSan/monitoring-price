@@ -30,6 +30,7 @@ export const DEV_ENV_DEFAULTS = {
   SMTP_PORT: 1025,
   SMTP_FROM: 'Korzinka Price Monitoring <no-reply@localhost>',
   ADMIN_APP_URL: 'http://localhost:5173',
+  API_PUBLIC_URL: 'http://localhost:3000',
 } as const;
 
 /** Значения по умолчанию, одинаковые для всех окружений. */
@@ -91,6 +92,7 @@ export const PRODUCTION_REQUIRED_ENV = [
   'INTERNAL_API_TOKEN',
   'FILE_URL_SECRET',
   'ADMIN_APP_URL',
+  'API_PUBLIC_URL',
 ] as const;
 
 /** Ограничения значений переменных окружения. */
