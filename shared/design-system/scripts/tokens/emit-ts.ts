@@ -39,6 +39,7 @@ export function emitTokensTs(source: TokenSource): string {
     `export const typography = {\n${typography.join("\n")}\n} as const;`,
     "",
     `export const fontSans = ${JSON.stringify(source.fontSans)};`,
+    `export const fontMono = ${JSON.stringify(source.fontMono)};`,
     "",
     `export const breakpointsPx = {\n${breakpointsPx.join("\n")}\n} as const;`,
     "",

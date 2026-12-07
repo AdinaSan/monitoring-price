@@ -1,13 +1,3 @@
 @import "tailwindcss";
 @import "@pm/design-system/theme.css";
 @import "@pm/ui/styles.css";
-
-/*
- * Моноширинный шрифт для формул («Настройки → Метрики и формулы», AD-5.11): в дизайн-системе его токена нет
- * (`--font-*` в теме сброшены), поэтому он объявлен здесь системным стеком. Когда токен появится в
- * `@pm/design-system`, эту запись убрать.
- */
-@theme {
-  --font-mono:
-    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-}

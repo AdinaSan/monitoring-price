@@ -161,6 +161,7 @@
   --radius-modal: 16px; /* Модальные окна, шторки Mini App (верхние углы). */
   --radius-pill: 9999px; /* Главные кнопки, аватары, счётчики, круговой таймер. */
   --font-sans: "Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --text-page-title: 700 64px/68px var(--font-sans); /* Заголовок страницы админки (Дашборд, Операторы), один на экран. Bold, не Black. */
   --text-profile-title: 700 48px/52px var(--font-sans); /* Имя в профиле оператора. */
   --text-section-title: 700 24px/30px var(--font-sans); /* Заголовок виджета, модального окна, секции (Информация, Комментарии, В работе). */

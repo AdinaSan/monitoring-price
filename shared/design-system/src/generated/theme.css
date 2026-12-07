@@ -196,6 +196,7 @@
   --radius-modal: 16px;
   --radius-pill: 9999px;
   --font-sans: "Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
   --text-page-title: 64px;

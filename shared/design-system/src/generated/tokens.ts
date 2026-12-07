@@ -219,6 +219,7 @@ export const typography = {
 } as const;
 
 export const fontSans = "\"Korzinka\", \"Golos Text\", \"Helvetica Neue\", Arial, sans-serif";
+export const fontMono = "ui-monospace, \"SFMono-Regular\", \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace";
 
 export const breakpointsPx = {
   "sm": 640,

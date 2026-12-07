@@ -56,6 +56,7 @@ export function emitThemeCss(source: TokenSource): string {
     ...sizes,
     ...radius,
     line("font-sans", source.fontSans),
+    line("font-mono", source.fontMono),
     line("font-weight-normal", "400"),
     line("font-weight-bold", "700"),
     ...type,

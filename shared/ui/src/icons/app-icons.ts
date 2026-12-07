@@ -47,6 +47,7 @@ import {
   SearchX,
   Send,
   Settings,
+  Sigma,
   ShoppingBasket,
   Store,
   Tag,
@@ -132,6 +133,8 @@ export const appIcons = {
   language: Languages,
   logout: LogOut,
   settings: Settings,
+  /** Формулы и метрики («Настройки → Метрики и формулы»). */
+  formula: Sigma,
   user: User,
   users: Users,
 } as const satisfies Record<string, LucideIcon>;

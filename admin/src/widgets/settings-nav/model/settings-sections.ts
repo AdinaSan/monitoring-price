@@ -1,6 +1,5 @@
 import { appIcons, type LucideIcon } from "@pm/ui";
 import type { ParseKeys } from "i18next";
-import { Sigma } from "lucide-react";
 import { canOpenRoute, useSession } from "@/entities/session";
 import { SETTINGS_ROUTES, type GuardedRoute } from "@/shared/config/access";
 import { ROUTES } from "@/shared/config/routes";
@@ -20,7 +19,7 @@ const SECTION_META: Record<string, Omit<SettingsSection, "route">> = {
     labelKey: "sections.settings_parameters",
     icon: appIcons.settings,
   },
-  [ROUTES.settingsMetrics]: { labelKey: "sections.settings_metrics", icon: Sigma },
+  [ROUTES.settingsMetrics]: { labelKey: "sections.settings_metrics", icon: appIcons.formula },
   [ROUTES.settingsBot]: { labelKey: "sections.settings_bot", icon: appIcons.send },
   [ROUTES.settingsRoles]: { labelKey: "sections.settings_roles", icon: appIcons.users },
 };
