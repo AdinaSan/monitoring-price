@@ -236,7 +236,7 @@ docker stats --no-stream                  # потребление памяти 
 | Адрес отправителя | `SMTP_FROM` | поле «От» писем | Формат `Korzinka Price Monitoring <адрес>` |
 | Email суперадмина | `SEED_SUPERADMIN_EMAIL` | логин первого администратора (сид) | Выбирает владелец |
 | Пароль суперадмина | `SEED_SUPERADMIN_PASSWORD` | пароль первого администратора, от 12 символов | Придумывает владелец; сменить после первого входа и убрать из env |
-| DSN Sentry (необязательно) | `BACKEND_SENTRY_DSN`, `BOT_SENTRY_DSN` | ошибки API, фоновых задач (выгрузки, импорт, волны, почта, outbox) и бота | sentry.io или self-hosted GlitchTip: два проекта — Node.js (API) и Python (бот), Settings → Client Keys (DSN) |
+| DSN Sentry (необязательно) | `BACKEND_SENTRY_DSN`, `BOT_SENTRY_DSN`, `ADMIN_SENTRY_DSN`, `APP_SENTRY_DSN`, `SENTRY_CSP_ORIGIN` | ошибки API и фоновых задач (выгрузки, волны, почта, outbox), бота, админки и Mini App | sentry.io или self-hosted GlitchTip: проекты Node.js (API), Python (бот) и два Browser JavaScript (админка, Mini App), Settings → Client Keys (DSN). `SENTRY_CSP_ORIGIN` — `https://<host>` из DSN фронтендов (для CSP) |
 | Куда копировать бэкапы (рекомендуется) | — | копия вне сервера | Доступ по SSH/rsync к другой машине или S3-бакет с ключами; настраивается на стороне владельца |
 | Пароль PostgreSQL | `POSTGRES_PASSWORD` | backend, бэкапы | Генерируется |
 | Пароль Redis | `REDIS_PASSWORD` | backend, бот | Генерируется |

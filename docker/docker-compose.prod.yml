@@ -208,6 +208,12 @@ services:
       API_DOMAIN: ${API_DOMAIN:?API_DOMAIN is required}
       BOT_WEBHOOK_PATH: ${BOT_WEBHOOK_PATH:-/telegram/webhook}
       MAX_BODY_SIZE: ${MAX_BODY_SIZE:-50MB}
+      # Мониторинг ошибок фронтендов (CMN-6.04): DSN отдаётся SPA через /client-config.json,
+      # SENTRY_CSP_ORIGIN — origin приёма событий для CSP connect-src (например https://o123.ingest.sentry.io).
+      ADMIN_SENTRY_DSN: ${ADMIN_SENTRY_DSN:-}
+      APP_SENTRY_DSN: ${APP_SENTRY_DSN:-}
+      SENTRY_CSP_ORIGIN: ${SENTRY_CSP_ORIGIN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
     volumes:
       # Сертификаты и ключи ACME: потеря тома = перевыпуск (лимиты Let's Encrypt!), поэтому том именованный.
       - caddy-data:/data

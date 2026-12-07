@@ -7,11 +7,13 @@ import { bootstrapTelegram } from "@/app/telegram/init";
 import { createSessionManager, createTokenStore, SessionProvider } from "@/entities/session";
 import { createAppApi } from "@/shared/api/app";
 import { createCollectionApi } from "@/shared/api/collection";
+import { initMonitoring } from "@/shared/lib/monitoring";
 import { getInitDataRaw } from "@/shared/lib/telegram";
 import { initI18n, resolveInitialLocale } from "@/shared/i18n";
 import "@/app/styles/index.css";
 
 async function start(): Promise<void> {
+  void initMonitoring();
   const container = document.getElementById("root");
   if (!container) throw new Error("#root not found");
 

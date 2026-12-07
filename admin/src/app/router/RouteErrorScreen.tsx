@@ -1,5 +1,8 @@
 import { appIcons, Button, EmptyState } from "@pm/ui";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useRouteError } from "react-router";
+import { reportClientError } from "@/shared/lib/monitoring";
 import { ROUTES } from "@/shared/config/routes";
 
 /**
@@ -8,6 +11,8 @@ import { ROUTES } from "@/shared/config/routes";
  */
 export function RouteErrorScreen() {
   const { t } = useTranslation();
+  const error = useRouteError();
+  useEffect(() => reportClientError(error), [error]);
   return (
     <div className="grid min-h-dvh place-items-center bg-bg-page p-4 text-ink">
       <div className="w-full max-w-modal rounded-card bg-surface-1">

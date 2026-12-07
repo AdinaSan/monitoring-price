@@ -56,11 +56,18 @@
 	}
 }
 
-# --- Раздача собранной SPA: args[0] - каталог, args[1] - кто может встраивать страницу во frame ---
+# --- Раздача собранной SPA: args[0] - каталог, args[1] - кто может встраивать страницу во frame,
+#     args[2] - DSN Sentry этого фронтенда (пусто - мониторинг ошибок выключен) ---
 (spa) {
+	# Настройки клиента во время работы (CMN-6.04): один образ на любые окружения, DSN не вшит в сборку.
+	handle /client-config.json {
+		header Content-Type application/json
+		header Cache-Control "no-cache"
+		respond `{"sentry_dsn":"{args[2]}","environment":"{$SENTRY_ENVIRONMENT:production}"}` 200
+	}
 	handle {
 		root * {args[0]}
-		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://{$API_DOMAIN}; font-src 'self' data:; connect-src 'self' https://{$API_DOMAIN}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {args[1]}"
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://{$API_DOMAIN}; font-src 'self' data:; connect-src 'self' https://{$API_DOMAIN} {$SENTRY_CSP_ORIGIN:}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {args[1]}"
 		# Файлы с хешем в имени неизменны - кэшируем на год; всё остальное (index.html) - всегда перепроверяем.
 		@hashed path /assets/*
 		header @hashed Cache-Control "public, max-age=31536000, immutable"
@@ -77,7 +84,7 @@
 	import security_headers
 	log
 	import api_proxy
-	import spa /srv/admin "'none'"
+	import spa /srv/admin "'none'" "{$ADMIN_SENTRY_DSN:}"
 }
 
 # Mini App открывается внутри Telegram: web-клиент Telegram встраивает её во frame.
@@ -85,7 +92,7 @@
 	import security_headers
 	log
 	import api_proxy
-	import spa /srv/app "https://web.telegram.org https://*.telegram.org"
+	import spa /srv/app "https://web.telegram.org https://*.telegram.org" "{$APP_SENTRY_DSN:}"
 }
 
 {$API_DOMAIN} {
