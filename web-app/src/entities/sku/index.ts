@@ -3,7 +3,13 @@ export { SkuRow, type SkuRowProps } from "./ui/sku-row";
 export { rowKeys, ROW_MUTATION_KEY } from "./model/row-keys";
 export { useTaskRows } from "./model/use-task-rows";
 export { useSaveRow, type SaveRowResult, type SaveRowVariables } from "./model/use-save-row";
-export { SYNC_BATCH_SIZE, countQueuedRows, nextRowBatch, removeRowChange } from "./model/row-queue";
+export {
+  SYNC_BATCH_SIZE,
+  countQueuedRows,
+  countQueuedTaskRows,
+  nextRowBatch,
+  removeRowChange,
+} from "./model/row-queue";
 export { useMarkActual } from "./model/use-mark-actual";
 export {
   applyDraft,

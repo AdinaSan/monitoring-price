@@ -83,6 +83,14 @@ export const uz: AppMessages = {
     title: "Band qilish muddati tugadi",
     text: "Uzoq vaqt faollik boʻlmadi va doʻkon boʻshatildi. Kiritilgan maʼlumotlar saqlangan.",
     retake: "Doʻkonni qayta band qilish",
+    offline_title: "Aloqa yoʻqligida band qilish muddati tugadi",
+    offline_text:
+      "Doʻkon boʻshatildi. Agar u hali boʻsh boʻlsa, uni qayta band qiling va yigʻishni davom ettiring.",
+    saved_prices_one: "{{count}} ta narx telefonda saqlangan",
+    saved_prices_few: "{{count}} ta narx telefonda saqlangan",
+    saved_prices_many: "{{count}} ta narx telefonda saqlangan",
+    saved_prices_other: "{{count}} ta narx telefonda saqlangan",
+    saved_prices_hint: "Tarmoq paydo boʻlganda ular oʻzi yuboriladi va yoʻqolmaydi.",
   },
   offline: {
     saved_on_phone: "Telefonda saqlandi",

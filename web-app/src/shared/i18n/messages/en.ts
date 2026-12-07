@@ -82,6 +82,15 @@ export const en: AppMessages = {
     title: "Store lock expired",
     text: "There was no activity for a long time, so the store was released. Your data is saved.",
     retake: "Take the store again",
+    offline_title: "The lock expired while you were offline",
+    offline_text:
+      "The store was released. If it is still free, take it again and continue collecting.",
+    saved_prices_one: "{{count}} price is saved on your phone",
+    saved_prices_few: "{{count}} prices are saved on your phone",
+    saved_prices_many: "{{count}} prices are saved on your phone",
+    saved_prices_other: "{{count}} prices are saved on your phone",
+    saved_prices_hint:
+      "They will be sent automatically once you are back online and will not be lost.",
   },
   offline: {
     saved_on_phone: "Saved on the phone",

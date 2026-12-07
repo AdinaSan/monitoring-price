@@ -2,7 +2,13 @@ import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildRows } from "@/shared/api/collection/mock/fixtures-rows";
 import { offlineDb } from "@/shared/lib/offline-db";
-import { countQueuedRows, dropQueuedRow, enqueueRowChange, nextRowBatch } from "./row-queue";
+import {
+  countQueuedRows,
+  countQueuedTaskRows,
+  dropQueuedRow,
+  enqueueRowChange,
+  nextRowBatch,
+} from "./row-queue";
 
 const NO_COLLECTED = { collected: 0, rework: 0, withOfficeChecked: false };
 const [first, second] = buildRows("t1", 2, NO_COLLECTED);
@@ -42,5 +48,13 @@ describe("row offline queue (WA-4.05)", () => {
     });
     await dropQueuedRow(rowA.id);
     expect(await countQueuedRows()).toBe(0);
+  });
+
+  it("counts queued changes per task (offline lock-lost banner)", async () => {
+    const change = { version: 1, availability: "oos" as const };
+    await enqueueRowChange({ taskId: "t1", row: rowA, change, key: "k1" });
+    await enqueueRowChange({ taskId: "t2", row: rowB, change, key: "k2" });
+    expect(await countQueuedTaskRows("t1")).toBe(1);
+    expect(await countQueuedTaskRows("t3")).toBe(0);
   });
 });

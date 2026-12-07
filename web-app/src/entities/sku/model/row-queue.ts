@@ -46,3 +46,8 @@ export async function removeRowChange(key: string): Promise<void> {
 export function countQueuedRows(): Promise<number> {
   return offlineDb.rows.count();
 }
+
+/** Правки одного задания, ещё не дошедшие до сервера. */
+export function countQueuedTaskRows(taskId: string): Promise<number> {
+  return offlineDb.rows.where("taskId").equals(taskId).count();
+}
