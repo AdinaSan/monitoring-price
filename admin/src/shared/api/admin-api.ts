@@ -23,6 +23,7 @@ import type { CatalogApi } from "./catalog-api";
 import type { ImportsApi } from "./imports-api";
 import type { LocationsApi } from "./locations-api";
 import type { MetricsApi } from "./metrics-api";
+import type { ReviewApi } from "./review-api";
 import type { NotificationsApi } from "./notifications-api";
 import type { SettingsApi } from "./settings-api";
 
@@ -40,7 +41,8 @@ export interface AdminApi
     BasketsApi,
     ImportsApi,
     AssignmentsApi,
-    NotificationsApi {
+    NotificationsApi,
+    ReviewApi {
   /** `POST /admin/auth/login`: 200 → `Me`; 401/403/422/429 — `ApiError`. */
   login: (request: LoginRequest) => Promise<Me>;
   /** `POST /admin/auth/logout`: всегда успешен, даже без сессии. */
