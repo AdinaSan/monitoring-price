@@ -1,0 +1,45 @@
+{
+  "source_file": "Таблица_PI_по_корзинке_ЯН KVI 04.11.2026.xlsb",
+  "sheet": "KVI ",
+  "sheet_state": "visible",
+  "sales_period_header": "Объём продаж 12.09 - 22.09",
+  "row_pi_formula_shapes": {
+    "makro": {
+      "=MROUND(c/c,0.01)": 99
+    },
+    "havas": {
+      "=MROUND(c/c,0.01)": 99
+    },
+    "baraka": {
+      "=MROUND(c/c,0.01)": 99
+    },
+    "olma": {
+      "=c/c": 99
+    },
+    "galmart": {
+      "=c/c": 99
+    },
+    "m_cosmetic": {
+      "=c/c": 99
+    },
+    "assorti": {
+      "=c/c": 99
+    }
+  },
+  "note": "Актуальная волна: видимый лист, РМ до 2026-11-05, файл от 04.11.2026. group взята сопоставлением по SAP с листом «KVI Медиана», где совпало; иначе null. km — колонка A без заголовка (по аналогии с «КМ» в других листах).",
+  "group_matched_by_sap": 18,
+  "sku_count": 99,
+  "competitor_count": 7,
+  "competitor_price_records": 448,
+  "found_prices": 426,
+  "anomaly_counts": {
+    "name_whitespace": 2,
+    "pack_comment_with_price": 9,
+    "pack_comment_without_price": 7,
+    "price_formula": 8,
+    "promo_comment_without_regular_price": 1,
+    "row_pi_formula_differs_between_competitors": 1,
+    "sales_period_header_stale": 1,
+    "zero_price": 15
+  }
+}

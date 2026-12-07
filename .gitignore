@@ -1,0 +1,32 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+backend/storage/
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Agent worktrees
+.claude/worktrees/

@@ -1,0 +1,79 @@
+import type { ApiClient } from "@pm/api-client";
+import { requireData } from "../client";
+import type { ImportsApi } from "../imports-api";
+import { buildFormData, fileNameFromDisposition, formDataSerializer } from "./multipart";
+
+const TEMPLATE_FALLBACK_NAME = "sku-import-template.xlsx";
+
+/** Загрузки xlsx поверх сгенерированного клиента: multipart через `bodySerializer`, шаблон — как blob. */
+export function createRealImportsApi(api: ApiClient): ImportsApi {
+  return {
+    downloadSkuImportTemplate: async () => {
+      const result = await api.GET("/api/v1/admin/skus/import/template", { parseAs: "blob" });
+      return {
+        blob: requireData(result),
+        fileName:
+          fileNameFromDisposition(result.response.headers.get("content-disposition")) ??
+          TEMPLATE_FALLBACK_NAME,
+      };
+    },
+    uploadSkuImport: async (file) =>
+      requireData(
+        await api.POST("/api/v1/admin/skus/imports", {
+          body: { file: file.name },
+          bodySerializer: formDataSerializer(buildFormData(file)),
+        }),
+      ),
+    getSkuImport: async (importId, { page, pageSize, filter }) =>
+      requireData(
+        await api.GET("/api/v1/admin/skus/imports/{importId}", {
+          params: { path: { importId }, query: { page, page_size: pageSize, filter } },
+        }),
+      ),
+    applySkuImport: async (importId) =>
+      requireData(
+        await api.POST("/api/v1/admin/skus/imports/{importId}/apply", {
+          params: { path: { importId } },
+        }),
+      ),
+    discardSkuImport: async (importId) => {
+      await api.DELETE("/api/v1/admin/skus/imports/{importId}", {
+        params: { path: { importId } },
+      });
+    },
+    uploadBasketImport: async (basketId, upload) =>
+      requireData(
+        await api.POST("/api/v1/admin/baskets/{id}/versions/imports", {
+          params: { path: { id: basketId } },
+          body: { file: upload.file.name },
+          bodySerializer: formDataSerializer(
+            buildFormData(upload.file, {
+              valid_from: upload.valid_from,
+              sales_period_from: upload.sales_period_from,
+              sales_period_to: upload.sales_period_to,
+            }),
+          ),
+        }),
+      ),
+    getBasketImport: async (basketId, importId, { page, pageSize, filter }) =>
+      requireData(
+        await api.GET("/api/v1/admin/baskets/{id}/versions/imports/{importId}", {
+          params: {
+            path: { id: basketId, importId },
+            query: { page, page_size: pageSize, filter },
+          },
+        }),
+      ),
+    applyBasketImport: async (basketId, importId) =>
+      requireData(
+        await api.POST("/api/v1/admin/baskets/{id}/versions/imports/{importId}/apply", {
+          params: { path: { id: basketId, importId } },
+        }),
+      ),
+    discardBasketImport: async (basketId, importId) => {
+      await api.DELETE("/api/v1/admin/baskets/{id}/versions/imports/{importId}", {
+        params: { path: { id: basketId, importId } },
+      });
+    },
+  };
+}

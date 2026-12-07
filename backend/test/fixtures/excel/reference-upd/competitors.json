@@ -1,0 +1,26 @@
+[
+  {
+    "id": "havas",
+    "name": "Havas",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "M",
+      "regular_price": "N",
+      "comment": "O",
+      "turnover": "Q",
+      "pi": "R"
+    }
+  },
+  {
+    "id": "baraka",
+    "name": "Baraka",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "S",
+      "regular_price": "T",
+      "comment": "U",
+      "turnover": "W",
+      "pi": "X"
+    }
+  }
+]

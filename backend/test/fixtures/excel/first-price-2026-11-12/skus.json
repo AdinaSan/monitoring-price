@@ -1,0 +1,882 @@
+[
+  {
+    "sap_code": "113000006-00144",
+    "name": "Куриное филе Arzon, вес***",
+    "km": 4,
+    "group": null,
+    "purchase_price": 40320,
+    "excel_row": 3
+  },
+  {
+    "sap_code": "114010003-00054",
+    "name": "Яйца 365kun 2й-сорт 30шт***",
+    "km": 4,
+    "group": null,
+    "purchase_price": 45920,
+    "excel_row": 4
+  },
+  {
+    "sap_code": "U02030301-00009",
+    "name": "Фарш говяжий жирный Nasldor, вес",
+    "km": 4,
+    "group": null,
+    "purchase_price": 78400,
+    "excel_row": 5
+  },
+  {
+    "sap_code": "122000010-00051",
+    "name": "Картофель жёлтый фасованный 365 kun, 3 кг*",
+    "km": 8,
+    "group": null,
+    "purchase_price": 17976,
+    "excel_row": 6
+  },
+  {
+    "sap_code": "122000012-00019",
+    "name": "Лук репчатый фасованный,вес",
+    "km": 8,
+    "group": null,
+    "purchase_price": 4368,
+    "excel_row": 7
+  },
+  {
+    "sap_code": "137030201-00071",
+    "name": "Молоко Fatty Milk 1%, 1л***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 7950.7344,
+    "excel_row": 8
+  },
+  {
+    "sap_code": "137030201-00072",
+    "name": "Молоко Fatty Milk 2,5%, 1л***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 8733.0096,
+    "excel_row": 9
+  },
+  {
+    "sap_code": "137030201-00073",
+    "name": "Молоко Fatty Milk 3,2%, 1л***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 9456.3728,
+    "excel_row": 10
+  },
+  {
+    "sap_code": "136010102-00047",
+    "name": "Катык 2% 365 kun 900мл***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 8500.016,
+    "excel_row": 11
+  },
+  {
+    "sap_code": "136090201-00136",
+    "name": "Творог 365 kun 5% , вес***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 33600,
+    "excel_row": 12
+  },
+  {
+    "sap_code": "136050201-00021",
+    "name": "Сметана домашняя 20%, вес***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 30499.9968,
+    "excel_row": 13
+  },
+  {
+    "sap_code": "136090201-00096",
+    "name": "Творог нежирный Arzon, вес***",
+    "km": 14,
+    "group": null,
+    "purchase_price": 40000.0048,
+    "excel_row": 14
+  },
+  {
+    "sap_code": "160030102-00004",
+    "name": "Alsafi, сыр плавленый сливочный, 200 г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 21899.9984,
+    "excel_row": 15
+  },
+  {
+    "sap_code": "160030102-00005",
+    "name": "Alsafi, сыр плавленый сливочный, 400 г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 41100.0016,
+    "excel_row": 16
+  },
+  {
+    "sap_code": "158020201-00034",
+    "name": "МАСЛО СЛИВОЧНОЕ 82,5% 365 kun 200Г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 14720.0032,
+    "excel_row": 17
+  },
+  {
+    "sap_code": "158020201-00035",
+    "name": "МАСЛО СЛИВОЧНОЕ 82,5% 365 kun 500Г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 36799.9968,
+    "excel_row": 18
+  },
+  {
+    "sap_code": "159020101-00018",
+    "name": "Спред Milter Classic 82.5% 200г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 6300,
+    "excel_row": 19
+  },
+  {
+    "sap_code": "159020101-00019",
+    "name": "Спред Milter Classic 82.5% 500г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 15599.9984,
+    "excel_row": 20
+  },
+  {
+    "sap_code": "157020103-00013",
+    "name": "МАРГАРИН.СЛИВ.72% ЖИРН. 365 kun 200г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 5291.1712,
+    "excel_row": 21
+  },
+  {
+    "sap_code": "157020103-00014",
+    "name": "МАРГАРИН.СЛИВ.72% ЖИРН. 365 kun 500г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 13227.928,
+    "excel_row": 22
+  },
+  {
+    "sap_code": "157020103-00007",
+    "name": "Маселко_Маргарин Десертный 40% 200г***",
+    "km": 27,
+    "group": null,
+    "purchase_price": 3610.0064,
+    "excel_row": 23
+  },
+  {
+    "sap_code": "108020002-00010",
+    "name": "Мороженое 365 kun рожок кофейный 120г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 3696,
+    "excel_row": 24
+  },
+  {
+    "sap_code": "108020002-00011",
+    "name": "Мороженое 365 kun рожок пломбир 120г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 3696,
+    "excel_row": 25
+  },
+  {
+    "sap_code": "108050002-00010",
+    "name": "Мороженое 365 kun шоколадный стакан 100г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 2520,
+    "excel_row": 26
+  },
+  {
+    "sap_code": "108050002-00011",
+    "name": "Мороженое 365 kun пломбир стакан 100г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 2520,
+    "excel_row": 27
+  },
+  {
+    "sap_code": "108060002-00009",
+    "name": "Мороженое лёд 365 kun арбузный 80г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 2520,
+    "excel_row": 28
+  },
+  {
+    "sap_code": "150010101-00100",
+    "name": "Лап.быстр.приг. CG foods кур.75г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 1424.9984,
+    "excel_row": 29
+  },
+  {
+    "sap_code": "150010101-00099",
+    "name": "Лап.быстр.приг. CG foods пицца 60г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 1140.0032,
+    "excel_row": 30
+  },
+  {
+    "sap_code": "D01040204-00004",
+    "name": "⚡️Лапша быстр.пригот.365kun Говядина 50г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 1400,
+    "excel_row": 31
+  },
+  {
+    "sap_code": "D01040204-00002",
+    "name": "⚡️Лапша быстр.пригот.365kun Курица 50г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 1400,
+    "excel_row": 32
+  },
+  {
+    "sap_code": "150040101-00085",
+    "name": "МУКА ПШЕНИЧНАЯ 1-СОРТ Arzon, 2КГ***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 10878.6832,
+    "excel_row": 33
+  },
+  {
+    "sap_code": "150040101-00084",
+    "name": "МУКА ПШЕНИЧНАЯ ВЫСШИЙ СОРТ Arzon, 2КГ***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 12213.1744,
+    "excel_row": 34
+  },
+  {
+    "sap_code": "150020502-00054",
+    "name": "РИС ДЛИННОЗЕРНЫЙ Arzon, 1КГ***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 9201.8304,
+    "excel_row": 35
+  },
+  {
+    "sap_code": "150020502-00053",
+    "name": "РИС СРЕДНЕЗЕРНЫЙ Arzon, 1КГ***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 12401.5696,
+    "excel_row": 36
+  },
+  {
+    "sap_code": "150020202-00001",
+    "name": "КРУПА ГРЕЧНЕВАЯ 365 kun 900Г***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 9150.4,
+    "excel_row": 37
+  },
+  {
+    "sap_code": "150060101-00001",
+    "name": "Сахар 365 kun 900г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 8431.528,
+    "excel_row": 38
+  },
+  {
+    "sap_code": "150060101-00002",
+    "name": "Сахар 365 kun 2кг",
+    "km": 19,
+    "group": null,
+    "purchase_price": 18928.2912,
+    "excel_row": 39
+  },
+  {
+    "sap_code": "150060101-00003",
+    "name": "Сахар 365 kun 5кг",
+    "km": 19,
+    "group": null,
+    "purchase_price": 46544.176,
+    "excel_row": 40
+  },
+  {
+    "sap_code": "150050202-00018",
+    "name": "МАСЛО 365 KUN ПОДСОЛНЕЧНОЕ 900МЛ***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 17712.016,
+    "excel_row": 41
+  },
+  {
+    "sap_code": "150030202-00150",
+    "name": "Макароны Спирали Arzon 1кг***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 7696.2928,
+    "excel_row": 42
+  },
+  {
+    "sap_code": "150030202-00151",
+    "name": "Макароны Рожки Arzon 1кг***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 7716.912,
+    "excel_row": 43
+  },
+  {
+    "sap_code": "150030202-00149",
+    "name": "Макароны Перья Arzon 1кг***",
+    "km": 19,
+    "group": null,
+    "purchase_price": 7735.5712,
+    "excel_row": 44
+  },
+  {
+    "sap_code": "139010103-00058",
+    "name": "ЧАЙ ЗЕЛЕНЫЙ 365 kun №110 80Г***",
+    "km": 15,
+    "group": null,
+    "purchase_price": 3850,
+    "excel_row": 45
+  },
+  {
+    "sap_code": "139030108-00067",
+    "name": "Черный чай гранул. 365 kun 80г***",
+    "km": 15,
+    "group": null,
+    "purchase_price": 4959.9984,
+    "excel_row": 46
+  },
+  {
+    "sap_code": "152010302-00069",
+    "name": "Туалетная бумага Arzon, 6шт***",
+    "km": 3,
+    "group": null,
+    "purchase_price": 8899.9904,
+    "excel_row": 47
+  },
+  {
+    "sap_code": "152010102-00008",
+    "name": "Бумажное Полотенце 365 kun 2сл 2рул***",
+    "km": 3,
+    "group": null,
+    "purchase_price": 7752.0016,
+    "excel_row": 48
+  },
+  {
+    "sap_code": "152050102-00071",
+    "name": "ВЛАЖНЫЕ САЛФЕТКИ 365kun АНТИБАК 120ШТ***",
+    "km": 3,
+    "group": null,
+    "purchase_price": 8278.256,
+    "excel_row": 49
+  },
+  {
+    "sap_code": "140040201-00004",
+    "name": "ГЕЛЬ Д/МЫТЬЯ ПОСУДЫ ЛИМОН 365 kun 1Л***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 15008,
+    "excel_row": 50
+  },
+  {
+    "sap_code": "140060402-00031",
+    "name": "Порошок для ручной стирки 365kun 900г***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 10020.0016,
+    "excel_row": 51
+  },
+  {
+    "sap_code": "140060402-00032",
+    "name": "Порошок для ручной стирки 365kun1,8кг***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 19200.0032,
+    "excel_row": 52
+  },
+  {
+    "sap_code": "101010102-00038",
+    "name": "Вода без газа 365 kun 500мл***",
+    "km": 1,
+    "group": null,
+    "purchase_price": 990.0016,
+    "excel_row": 53
+  },
+  {
+    "sap_code": "101010102-00037",
+    "name": "Вода без газа 365 kun 1л***",
+    "km": 1,
+    "group": null,
+    "purchase_price": 1260,
+    "excel_row": 54
+  },
+  {
+    "sap_code": "101010102-00036",
+    "name": "Вода без газа 365 kun 1,5л***",
+    "km": 1,
+    "group": null,
+    "purchase_price": 1515.0016,
+    "excel_row": 55
+  },
+  {
+    "sap_code": "105050001-00027",
+    "name": "Тесто Из Корзинки слоён.д.самсы 500г***",
+    "km": 2,
+    "group": null,
+    "purchase_price": 12583.1776,
+    "excel_row": 56
+  },
+  {
+    "sap_code": "118030005-00157",
+    "name": "Булочки Гамбургер 365 kun 320г***",
+    "km": 6,
+    "group": null,
+    "purchase_price": 5799.9984,
+    "excel_row": 57
+  },
+  {
+    "sap_code": "118030005-00156",
+    "name": "Хлеб тостерный белый 365 kun 600г***",
+    "km": 6,
+    "group": null,
+    "purchase_price": 8000.0032,
+    "excel_row": 58
+  },
+  {
+    "sap_code": "128080301-00032",
+    "name": "Сгущенка Мари Молоко д/п 250г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 8739.9984,
+    "excel_row": 59
+  },
+  {
+    "sap_code": "128050401-00086",
+    "name": "КЕТЧУП КЛАССИЧЕСКИЙ 365 kun 500Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 4838.4,
+    "excel_row": 60
+  },
+  {
+    "sap_code": "128050401-00087",
+    "name": "КЕТЧУП КЛАССИЧЕСКИЙ 365 kun 300Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 3830.4,
+    "excel_row": 61
+  },
+  {
+    "sap_code": "128050401-00088",
+    "name": "КЕТЧУП ОСТРЫЙ 365 kun 500Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 4838.4,
+    "excel_row": 62
+  },
+  {
+    "sap_code": "128050401-00089",
+    "name": "КЕТЧУП ОСТРЫЙ 365 kun 300Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 3830.4,
+    "excel_row": 63
+  },
+  {
+    "sap_code": "128050401-00090",
+    "name": "КЕТЧУП СЛАДКИЙ 365 kun 500Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 4838.4,
+    "excel_row": 64
+  },
+  {
+    "sap_code": "128050401-00091",
+    "name": "КЕТЧУП СЛАДКИЙ 365 kun 300Г",
+    "km": 11,
+    "group": null,
+    "purchase_price": 3830.4,
+    "excel_row": 65
+  },
+  {
+    "sap_code": "128050101-00094",
+    "name": "Майонез Milter дом.переп яйц.67% 190г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 5700.0048,
+    "excel_row": 66
+  },
+  {
+    "sap_code": "128050101-00096",
+    "name": "Майонез Milter пикантный сыр 67% 190г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 5700.0048,
+    "excel_row": 67
+  },
+  {
+    "sap_code": "128050101-00098",
+    "name": "Майонез Milter празд. лим 50.5% 190г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 5499.9952,
+    "excel_row": 68
+  },
+  {
+    "sap_code": "128080102-00057",
+    "name": "Джем из клубники 365 kun 360г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 9446.696,
+    "excel_row": 69
+  },
+  {
+    "sap_code": "128080102-00059",
+    "name": "Джем из Инжира 365 kun 360г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 8891.008,
+    "excel_row": 70
+  },
+  {
+    "sap_code": "128080102-00060",
+    "name": "Джем из Лепестков Роз 365 kun 360г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 8663.2,
+    "excel_row": 71
+  },
+  {
+    "sap_code": "128080102-00061",
+    "name": "Джем из айвы 365 kun 360г***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 9264.5952,
+    "excel_row": 72
+  },
+  {
+    "sap_code": "128050403-00016",
+    "name": "Томатная паста 365 kun 1100гр***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 23849.9968,
+    "excel_row": 73
+  },
+  {
+    "sap_code": "128050403-00017",
+    "name": "Томатная паста 365 kun 430гр***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 13499.9984,
+    "excel_row": 74
+  },
+  {
+    "sap_code": "128080501-00008",
+    "name": "АССОРТИ ЧЕРРИ И ОГУРЦЫ 365 kun 1000МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 13003.2,
+    "excel_row": 75
+  },
+  {
+    "sap_code": "128080501-00011",
+    "name": "Ассорти Черри и Корнишоны 365kun720мл***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 12284.16,
+    "excel_row": 76
+  },
+  {
+    "sap_code": "128080503-00015",
+    "name": "МАРИН. ШАМПИНЬОНЫ 365 kun 430МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 14000,
+    "excel_row": 77
+  },
+  {
+    "sap_code": "128080503-00016",
+    "name": "МАРИН. ШАМПИНЬОНЫ 365 kun 1000МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 28000,
+    "excel_row": 78
+  },
+  {
+    "sap_code": "128080504-00007",
+    "name": "МАРИН. ОГУРЦЫ 6-9СМ 365 kun 1000МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 12631.36,
+    "excel_row": 79
+  },
+  {
+    "sap_code": "128080504-00008",
+    "name": "МАРИН. ОГУРЦЫ 6-9СМ 365 kun 720 МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 10726.24,
+    "excel_row": 80
+  },
+  {
+    "sap_code": "128080504-00027",
+    "name": "Марин Огурцы Деликатесные 365 kun 1л***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 12631.36,
+    "excel_row": 81
+  },
+  {
+    "sap_code": "128080504-00028",
+    "name": "Маринованные Корниш. 3-6 365kun 720мл***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 12284.16,
+    "excel_row": 82
+  },
+  {
+    "sap_code": "128080506-00011",
+    "name": "МАРИН. ПОМИДОРЫ \"ЧЕРРИ\" 365 kun 720МЛ***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 10584,
+    "excel_row": 83
+  },
+  {
+    "sap_code": "128080506-00020",
+    "name": "Маринованные Томаты 365 kun 1000мл***",
+    "km": 11,
+    "group": null,
+    "purchase_price": 11244.8,
+    "excel_row": 84
+  },
+  {
+    "sap_code": "138030003-00194",
+    "name": "Кофе 3в1 365 kun 20г,шт***",
+    "km": 15,
+    "group": null,
+    "purchase_price": 800.0048,
+    "excel_row": 85
+  },
+  {
+    "sap_code": "140040201-00001",
+    "name": "СР. ДЛЯ МЫТЬЯ ПОСУДЫ ЯБЛ.365 kun 0,5Л***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 5229.9968,
+    "excel_row": 86
+  },
+  {
+    "sap_code": "140040201-00002",
+    "name": "СР. ДЛЯ МЫТЬЯ ПОСУДЫ ЛИМОН 365kun0,5Л***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 5229.9968,
+    "excel_row": 87
+  },
+  {
+    "sap_code": "140040201-00081",
+    "name": "БАЛЬЗАМ Д/ПОС.ЗЕЛ.ЧАЙ МЯТА 365kun500г***",
+    "km": 16,
+    "group": null,
+    "purchase_price": 5229.9968,
+    "excel_row": 88
+  },
+  {
+    "sap_code": "152040103-00248",
+    "name": "Мыло бодрящая свежесть 365 kun 140г***",
+    "km": 20,
+    "group": null,
+    "purchase_price": 4928,
+    "excel_row": 89
+  },
+  {
+    "sap_code": "152040103-00249",
+    "name": "Мыло баланс и мякгость 365 kun 140г***",
+    "km": 20,
+    "group": null,
+    "purchase_price": 4928,
+    "excel_row": 90
+  },
+  {
+    "sap_code": "152040103-00250",
+    "name": "Мыло увлаженение и свеж. 365 kun 140г***",
+    "km": 20,
+    "group": null,
+    "purchase_price": 4928,
+    "excel_row": 91
+  },
+  {
+    "sap_code": "152040103-00251",
+    "name": "Мыло интенсивное увлаж. 365 kun 140г***",
+    "km": 20,
+    "group": null,
+    "purchase_price": 4928,
+    "excel_row": 92
+  },
+  {
+    "sap_code": "154060004-00204",
+    "name": "ПЕЧЕНЬЕ ГАЛЕТНОЕ КРУГЛОЕ 365 kun 200Г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 4454.4864,
+    "excel_row": 93
+  },
+  {
+    "sap_code": "154060004-00205",
+    "name": "ПЕЧЕНЬЕ ГАЛЕТНОЕ 365 kun 200Г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 4454.4864,
+    "excel_row": 94
+  },
+  {
+    "sap_code": "154060004-00209",
+    "name": "Печенье 365 KUN Топлёное Молоко 250г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 5716.3792,
+    "excel_row": 95
+  },
+  {
+    "sap_code": "154060004-00206",
+    "name": "Печенье сахарное с какао 365 kun 250г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 5846.2544,
+    "excel_row": 96
+  },
+  {
+    "sap_code": "154060004-00207",
+    "name": "Печенье сахарное ванил.365 kun 250г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 5716.3792,
+    "excel_row": 97
+  },
+  {
+    "sap_code": "154060004-00208",
+    "name": "Печенье 365 KUN сах Юбилейное 250г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 5716.3792,
+    "excel_row": 98
+  },
+  {
+    "sap_code": "154020004-00074",
+    "name": "Вафли с шоколадной начин.365 kun 250г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 7894.4432,
+    "excel_row": 99
+  },
+  {
+    "sap_code": "154020004-00069",
+    "name": "ВАФЛИ МОЛОЧНЫЕ 365 kun 250Г***",
+    "km": 21,
+    "group": null,
+    "purchase_price": 7486.2704,
+    "excel_row": 100
+  },
+  {
+    "sap_code": "F05020303-00001",
+    "name": "Сыр плавленый колбасный Arzon 500г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 19499.9952,
+    "excel_row": 101
+  },
+  {
+    "sap_code": "F05020303-00002",
+    "name": "Сыр плавленый колбасный Arzon 900г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 36999.9952,
+    "excel_row": 102
+  },
+  {
+    "sap_code": "118040003-00059",
+    "name": "Лаваш 365 kun 300гр***",
+    "km": 28,
+    "group": null,
+    "purchase_price": 6899.9952,
+    "excel_row": 103
+  },
+  {
+    "sap_code": "111010004-00168",
+    "name": "Губки д/посуды Color 365 KUN 10шт",
+    "km": 3,
+    "group": null,
+    "purchase_price": 7364,
+    "excel_row": 104
+  },
+  {
+    "sap_code": "111010004-00289",
+    "name": "Салфетки Универсальные 365 KUN 3шт",
+    "km": 3,
+    "group": null,
+    "purchase_price": 5488,
+    "excel_row": 105
+  },
+  {
+    "sap_code": "128090603-00066",
+    "name": "Семечки 365 kun не солёные 180г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 8556.8,
+    "excel_row": 106
+  },
+  {
+    "sap_code": "128090603-00067",
+    "name": "Семечки 365 kun солёные 180г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 8556.8,
+    "excel_row": 107
+  },
+  {
+    "sap_code": "128090603-00068",
+    "name": "Семечки 365 kun не солёные 100г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 5040,
+    "excel_row": 108
+  },
+  {
+    "sap_code": "128090603-00069",
+    "name": "Семечки 365 kun солёные 100г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 5040,
+    "excel_row": 109
+  },
+  {
+    "sap_code": "115020304-00070",
+    "name": "Samo_П/К_Османская 500гр±20гр",
+    "km": 5,
+    "group": null,
+    "purchase_price": 20720,
+    "excel_row": 110
+  },
+  {
+    "sap_code": "115020102-00090",
+    "name": "Samo_В/К_Для завтрака 700гр±20гр",
+    "km": 5,
+    "group": null,
+    "purchase_price": 29232,
+    "excel_row": 111
+  },
+  {
+    "sap_code": "115050101-00030",
+    "name": "Samo_Сосиски Куриные в/у 400г±20",
+    "km": 5,
+    "group": null,
+    "purchase_price": 14420,
+    "excel_row": 112
+  }
+]

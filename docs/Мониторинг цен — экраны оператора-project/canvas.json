@@ -1,0 +1,405 @@
+{
+  "artboards": [
+    {
+      "file": "Bot.dc.html",
+      "x": 520,
+      "y": -3700,
+      "w": 390,
+      "h": 1900,
+      "title": "A.1 · Успех: вход по приглашению и уведомления",
+      "is_interactive": true
+    },
+    {
+      "file": "BotManual.dc.html",
+      "x": 1070,
+      "y": -3700,
+      "w": 390,
+      "h": 844,
+      "title": "A.2 · Негатив: номер введён вручную",
+      "is_interactive": true
+    },
+    {
+      "file": "BotMismatch.dc.html",
+      "x": 1540,
+      "y": -3700,
+      "w": 390,
+      "h": 844,
+      "title": "A.3 · Негатив: номер не совпал",
+      "is_interactive": true
+    },
+    {
+      "file": "BotStranger.dc.html",
+      "x": 2010,
+      "y": -3700,
+      "w": 390,
+      "h": 844,
+      "title": "A.4 · Негатив: посторонний без приглашения",
+      "is_interactive": true
+    },
+    {
+      "file": "BotExpired.dc.html",
+      "x": 2480,
+      "y": -3700,
+      "w": 390,
+      "h": 844,
+      "title": "A.5 · Негатив: ссылка устарела или использована",
+      "is_interactive": true
+    },
+    {
+      "file": "BotRevoked.dc.html",
+      "x": 2950,
+      "y": -3700,
+      "w": 390,
+      "h": 844,
+      "title": "A.6 · Негатив: доступ отключён офисом",
+      "is_interactive": true
+    },
+    {
+      "file": "Tasks.dc.html",
+      "x": 520,
+      "y": -1270,
+      "w": 390,
+      "h": 844,
+      "title": "0.1 · Мои задания",
+      "is_interactive": true
+    },
+    {
+      "file": "TasksEmpty.dc.html",
+      "x": 990,
+      "y": -1270,
+      "w": 390,
+      "h": 844,
+      "title": "0.2 · Заданий пока нет",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Список SKU",
+      "is_interactive": true
+    },
+    {
+      "file": "SkuCard.dc.html",
+      "x": 990,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2а · Карточка SKU — обычное",
+      "is_interactive": true
+    },
+    {
+      "file": "CardWarning.dc.html",
+      "x": 1460,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2б · Предупреждение о цене",
+      "is_interactive": true
+    },
+    {
+      "file": "CardOOS.dc.html",
+      "x": 1930,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2в · Нет в наличии",
+      "is_interactive": true
+    },
+    {
+      "file": "CardAnalog.dc.html",
+      "x": 2400,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2г · Аналог: другая фасовка с пересчётом",
+      "is_interactive": true
+    },
+    {
+      "file": "CardPromo.dc.html",
+      "x": 2870,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2д · Промо",
+      "is_interactive": true
+    },
+    {
+      "file": "CardRework.dc.html",
+      "x": 3340,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2е · На доработке",
+      "is_interactive": true
+    },
+    {
+      "file": "PhotoCamera.dc.html",
+      "x": 520,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "3.1 · Фото — камера",
+      "is_interactive": true
+    },
+    {
+      "file": "PhotoTag.dc.html",
+      "x": 990,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "3.2 · Фото — отметка SKU",
+      "is_interactive": true
+    },
+    {
+      "file": "PhotoUpload.dc.html",
+      "x": 1460,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "3.3 · Фото — загрузка",
+      "is_interactive": true
+    },
+    {
+      "file": "Scanner.dc.html",
+      "x": 1930,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "4.1 · Сканер (этап 2)",
+      "is_interactive": true
+    },
+    {
+      "file": "ScanResult.dc.html",
+      "x": 2400,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "4.2 · Найден в корзине",
+      "is_interactive": true
+    },
+    {
+      "file": "ScanAnalog.dc.html",
+      "x": 2870,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "4.3 · Найден как аналог",
+      "is_interactive": true
+    },
+    {
+      "file": "ScanNotFound.dc.html",
+      "x": 3340,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "4.4 · Не найден → привязать аналог",
+      "is_interactive": true
+    },
+    {
+      "file": "FinishModal.dc.html",
+      "x": 520,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "5.1 · Завершить сбор?",
+      "is_interactive": true
+    },
+    {
+      "file": "Summary.dc.html",
+      "x": 990,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "5.2 · Сводка и освобождение",
+      "is_interactive": true
+    },
+    {
+      "file": "StateOffline.dc.html",
+      "x": 1460,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.1 · Нет связи",
+      "is_interactive": true
+    },
+    {
+      "file": "StateEmptySearch.dc.html",
+      "x": 1930,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.2 · Пустой поиск",
+      "is_interactive": true
+    },
+    {
+      "file": "StateScreen.dc.html",
+      "x": 2400,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.3 · Блокировка истекла",
+      "is_interactive": true
+    },
+    {
+      "file": "StateBusy.dc.html",
+      "x": 2870,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.4 · Маркет занят",
+      "is_interactive": true
+    },
+    {
+      "file": "TasksSwitch.dc.html",
+      "x": 1460,
+      "y": -1270,
+      "w": 390,
+      "h": 844,
+      "title": "0.3 · Второй маркет при занятом первом",
+      "is_interactive": true
+    },
+    {
+      "file": "CardError.dc.html",
+      "x": 3810,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2ж · Ошибка ввода",
+      "is_interactive": true
+    },
+    {
+      "file": "CardThanks.dc.html",
+      "x": 4280,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2з · Офис принял строку и сказал спасибо",
+      "is_interactive": true
+    },
+    {
+      "file": "CardBazaar.dc.html",
+      "x": 4750,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2и · Базар: диапазон мин–макс",
+      "is_interactive": true
+    },
+    {
+      "file": "PhotoFromCard.dc.html",
+      "x": 3810,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "3.4 · Фото из карточки — сразу к SKU",
+      "is_interactive": true
+    },
+    {
+      "file": "ReleaseSheet.dc.html",
+      "x": 3340,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.5 · Освободить маркет до завершения",
+      "is_interactive": true
+    },
+    {
+      "file": "StateLockOffline.dc.html",
+      "x": 3810,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.6 · Блокировка истекла без связи",
+      "is_interactive": true
+    },
+    {
+      "file": "StateRevoked.dc.html",
+      "x": 4280,
+      "y": 2540,
+      "w": 390,
+      "h": 844,
+      "title": "6.7 · Доступ отключён",
+      "is_interactive": true
+    },
+    {
+      "file": "LangMain.dc.html",
+      "x": 520,
+      "y": 3810,
+      "w": 1250,
+      "h": 844,
+      "title": "Список SKU · RU / UZ / EN",
+      "is_interactive": true
+    },
+    {
+      "file": "LangPromo.dc.html",
+      "x": 1850,
+      "y": 3810,
+      "w": 1250,
+      "h": 844,
+      "title": "Карточка SKU (промо) · RU / UZ / EN",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "rowBot",
+      "x": 520,
+      "y": -4000,
+      "w": 240,
+      "maxW": 2820,
+      "text": "Telegram-бот: успешный вход и негативные случаи",
+      "kind": "title1"
+    },
+    {
+      "id": "row0",
+      "x": 520,
+      "y": -1570,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Вход и задания на волну",
+      "kind": "title1"
+    },
+    {
+      "id": "row1",
+      "x": 520,
+      "y": -300,
+      "w": 240,
+      "maxW": 4150,
+      "text": "Mini App · список и карточка SKU",
+      "kind": "title1"
+    },
+    {
+      "id": "row2",
+      "x": 520,
+      "y": 970,
+      "w": 240,
+      "maxW": 3680,
+      "text": "Фото и сканер штрихкода",
+      "kind": "title1"
+    },
+    {
+      "id": "row3",
+      "x": 520,
+      "y": 2240,
+      "w": 240,
+      "maxW": 4150,
+      "text": "Завершение и системные состояния",
+      "kind": "title1"
+    },
+    {
+      "id": "rowLang",
+      "x": 520,
+      "y": 3510,
+      "w": 240,
+      "maxW": 2580,
+      "text": "Проверка языков: RU · UZ · EN",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

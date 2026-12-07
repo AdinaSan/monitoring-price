@@ -1,0 +1,197 @@
+[
+  {
+    "type": "name_whitespace",
+    "description": "В названии лишние/неразрывные пробелы (нормализованы)",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "C63",
+        "detail": "'Молоко стерилиз. Pure Milky\\xa01% 1л'"
+      }
+    ]
+  },
+  {
+    "type": "pack_comment_with_price",
+    "description": "В комментарии цена за другую фасовку; в ячейке цены стоит (возможно пересчитанное) значение",
+    "count": 2,
+    "examples": [
+      {
+        "cell": "O100",
+        "detail": "havas: 'Цена за 240г 35900 сум', цена=149583.33333333334"
+      },
+      {
+        "cell": "O101",
+        "detail": "havas: 'Цена за 240г 35900 сум', цена=149583.33333333334"
+      }
+    ]
+  },
+  {
+    "type": "price_cell_error",
+    "description": "В ячейке цены ошибка Excel (#N/A и т.п.)",
+    "count": 6,
+    "examples": [
+      {
+        "cell": "M63",
+        "detail": "#N/A"
+      },
+      {
+        "cell": "S63",
+        "detail": "#N/A"
+      },
+      {
+        "cell": "M64",
+        "detail": "#N/A"
+      },
+      {
+        "cell": "S64",
+        "detail": "#N/A"
+      },
+      {
+        "cell": "M65",
+        "detail": "#N/A"
+      },
+      {
+        "cell": "S65",
+        "detail": "#N/A"
+      }
+    ]
+  },
+  {
+    "type": "turnover_error_without_price",
+    "description": "Оборот конкурента — ошибка (#N/A) при нулевой/пустой цене; SUMIF их пропускает",
+    "count": 6,
+    "examples": [
+      {
+        "cell": "Q63",
+        "detail": "havas: #N/A"
+      },
+      {
+        "cell": "W63",
+        "detail": "baraka: #N/A"
+      },
+      {
+        "cell": "Q64",
+        "detail": "havas: #N/A"
+      },
+      {
+        "cell": "W64",
+        "detail": "baraka: #N/A"
+      },
+      {
+        "cell": "Q65",
+        "detail": "havas: #N/A"
+      },
+      {
+        "cell": "W65",
+        "detail": "baraka: #N/A"
+      }
+    ]
+  },
+  {
+    "type": "zero_price",
+    "description": "Цена 0 (= товар не найден; отличается от пустой ячейки только видом)",
+    "count": 60,
+    "examples": [
+      {
+        "cell": "M4",
+        "detail": "havas"
+      },
+      {
+        "cell": "M5",
+        "detail": "havas"
+      },
+      {
+        "cell": "M6",
+        "detail": "havas"
+      },
+      {
+        "cell": "M7",
+        "detail": "havas"
+      },
+      {
+        "cell": "M10",
+        "detail": "havas"
+      },
+      {
+        "cell": "M13",
+        "detail": "havas"
+      },
+      {
+        "cell": "M14",
+        "detail": "havas"
+      },
+      {
+        "cell": "S14",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M18",
+        "detail": "havas"
+      },
+      {
+        "cell": "S18",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M24",
+        "detail": "havas"
+      },
+      {
+        "cell": "S24",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M32",
+        "detail": "havas"
+      },
+      {
+        "cell": "M33",
+        "detail": "havas"
+      },
+      {
+        "cell": "M34",
+        "detail": "havas"
+      },
+      {
+        "cell": "M35",
+        "detail": "havas"
+      },
+      {
+        "cell": "M36",
+        "detail": "havas"
+      },
+      {
+        "cell": "S37",
+        "detail": "baraka"
+      },
+      {
+        "cell": "S38",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M41",
+        "detail": "havas"
+      },
+      {
+        "cell": "S41",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M42",
+        "detail": "havas"
+      },
+      {
+        "cell": "S42",
+        "detail": "baraka"
+      },
+      {
+        "cell": "M43",
+        "detail": "havas"
+      },
+      {
+        "cell": "S43",
+        "detail": "baraka"
+      }
+    ]
+  }
+]

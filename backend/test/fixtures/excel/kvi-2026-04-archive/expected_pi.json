@@ -1,0 +1,333 @@
+{
+  "formula": "PI = SUMIF(оборот конкурента > 0; наш оборот) / SUMIF(оборот конкурента > 0), оборот = цена x объём продаж; цена конкурента 0/пусто = товар не найден",
+  "report_tolerance": 0.005,
+  "source_sheet": "KVI Медиана",
+  "data_rows": [3, 257],
+  "sku_count": 255,
+  "overall": [
+    {
+      "competitor": "makro",
+      "pi_cell": "O2",
+      "excel_formula": "=SUMIF(L3:L257,\">0\",J3:J257)/SUMIF(L3:L257,\">0\",L3:L257)",
+      "excel_value": 0.942789394912,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 204,
+        "total": 255,
+        "our_turnover_found": 31099178598.03,
+        "competitor_turnover": 32986347498.03,
+        "pi": 0.942789394912
+      },
+      "our_pi_all_rows": 0.942789394912,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.942789394912,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "havas",
+      "pi_cell": "T2",
+      "excel_formula": "=SUMIF(Q3:Q257,\">0\",J3:J257)/SUMIF(Q3:Q257,\">0\",Q3:Q257)",
+      "excel_value": 1.047741982272,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 110,
+        "total": 255,
+        "our_turnover_found": 22004825210,
+        "competitor_turnover": 21002141350,
+        "pi": 1.047741982272
+      },
+      "our_pi_all_rows": 1.047741982272,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 1.047741982272,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "baraka",
+      "pi_cell": "Y2",
+      "excel_formula": "=SUMIF(V3:V257,\">0\",J3:J257)/SUMIF(V3:V257,\">0\",V3:V257)",
+      "excel_value": 1.003390694361,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 152,
+        "total": 255,
+        "our_turnover_found": 28970340730,
+        "competitor_turnover": 28872443100,
+        "pi": 1.003390694361
+      },
+      "our_pi_all_rows": 1.003390694361,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 1.003390694361,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "olma",
+      "pi_cell": "AD2",
+      "excel_formula": "=SUMIF(AA3:AA257,\">0\",J3:J257)/SUMIF(AA3:AA257,\">0\",AA3:AA257)",
+      "excel_value": 1.01449669571,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 157,
+        "total": 255,
+        "our_turnover_found": 28839926920,
+        "competitor_turnover": 28427817500,
+        "pi": 1.01449669571
+      },
+      "our_pi_all_rows": 1.01449669571,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 1.01449669571,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "galmart",
+      "pi_cell": "AI2",
+      "excel_formula": "=SUMIF(AF3:AF257,\">0\",J3:J257)/SUMIF(AF3:AF257,\">0\",AF3:AF257)",
+      "excel_value": 0.873003066932,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 201,
+        "total": 255,
+        "our_turnover_found": 30999825450,
+        "competitor_turnover": 35509411850,
+        "pi": 0.873003066932
+      },
+      "our_pi_all_rows": 0.873003066932,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.873003066932,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "m_cosmetic",
+      "pi_cell": "AN2",
+      "excel_formula": "=SUMIF(AK3:AK257,\">0\",J3:J257)/SUMIF(AK3:AK257,\">0\",AK3:AK257)",
+      "excel_value": 0.990838294617,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 120,
+        "total": 255,
+        "our_turnover_found": 6128492990,
+        "competitor_turnover": 6185159600,
+        "pi": 0.990838294617
+      },
+      "our_pi_all_rows": 0.990838294617,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.990838294617,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "assorti",
+      "pi_cell": "AS2",
+      "excel_formula": "=SUMIF(AP3:AP257,\">0\",J3:J257)/SUMIF(AP3:AP257,\">0\",AP3:AP257)",
+      "excel_value": 1.023992895973,
+      "excel_error": null,
+      "excel_row_range": [3, 257],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 154,
+        "total": 255,
+        "our_turnover_found": 26928199228.03,
+        "competitor_turnover": 26297251996.5,
+        "pi": 1.023992895973
+      },
+      "our_pi_all_rows": 1.023992895973,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 1.023992895973,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    }
+  ],
+  "groups_our_calculation_only": [
+    {
+      "group": "dry",
+      "competitor": "makro",
+      "excel_value": null,
+      "our_pi": 0.947788518075,
+      "found": 101,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "havas",
+      "excel_value": null,
+      "our_pi": 1.058349853205,
+      "found": 53,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "baraka",
+      "excel_value": null,
+      "our_pi": 1.008687673919,
+      "found": 103,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "olma",
+      "excel_value": null,
+      "our_pi": 1.018514972292,
+      "found": 94,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "galmart",
+      "excel_value": null,
+      "our_pi": 0.88236973624,
+      "found": 88,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "m_cosmetic",
+      "excel_value": null,
+      "our_pi": 0.990019306981,
+      "found": 9,
+      "total": 114
+    },
+    {
+      "group": "dry",
+      "competitor": "assorti",
+      "excel_value": null,
+      "our_pi": 1.020438111543,
+      "found": 83,
+      "total": 114
+    },
+    {
+      "group": "fresh",
+      "competitor": "makro",
+      "excel_value": null,
+      "our_pi": 0.881015754293,
+      "found": 16,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "havas",
+      "excel_value": null,
+      "our_pi": 0.99782934729,
+      "found": 7,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "baraka",
+      "excel_value": null,
+      "our_pi": 1.09010819085,
+      "found": 11,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "olma",
+      "excel_value": null,
+      "our_pi": 0.931063353867,
+      "found": 2,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "galmart",
+      "excel_value": null,
+      "our_pi": 0.85854736,
+      "found": 14,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "m_cosmetic",
+      "excel_value": null,
+      "our_pi": null,
+      "found": 0,
+      "total": 16
+    },
+    {
+      "group": "fresh",
+      "competitor": "assorti",
+      "excel_value": null,
+      "our_pi": 1.055496929763,
+      "found": 6,
+      "total": 16
+    },
+    {
+      "group": "non-food",
+      "competitor": "makro",
+      "excel_value": null,
+      "our_pi": 0.942852035256,
+      "found": 87,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "havas",
+      "excel_value": null,
+      "our_pi": 1.00177032924,
+      "found": 50,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "baraka",
+      "excel_value": null,
+      "our_pi": 0.908885475769,
+      "found": 38,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "olma",
+      "excel_value": null,
+      "our_pi": 0.990094434422,
+      "found": 61,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "galmart",
+      "excel_value": null,
+      "our_pi": 0.836115910998,
+      "found": 99,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "m_cosmetic",
+      "excel_value": null,
+      "our_pi": 0.990860374832,
+      "found": 111,
+      "total": 125
+    },
+    {
+      "group": "non-food",
+      "competitor": "assorti",
+      "excel_value": null,
+      "our_pi": 1.039678448924,
+      "found": 65,
+      "total": 125
+    }
+  ]
+}

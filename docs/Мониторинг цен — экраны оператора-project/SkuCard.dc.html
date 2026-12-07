@@ -1,0 +1,295 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ink:#000000;--ink-hover:#111111;--on-ink:#ffffff;--text-secondary:#5e5f61;--text-tertiary:#c5c6c8;--bg-page:#f3f3f3;--surface-1:#ffffff;--surface-2:#f0f1f2;--surface-3:#e2e3e5;--border:#e3e3e3;--border-strong:#000000;--brand-red:#d32f37;--scrim:#00000066;--focus-ring:#000000;--status-not-started-bg:#eff1f3;--status-not-started-fg:#454749;--status-in-progress-bg:#fcf4a7;--status-in-progress-fg:#8e4e1d;--status-collected-bg:#c7e8fd;--status-collected-fg:#1e4c62;--status-rework-bg:#f9dcd4;--status-rework-fg:#7e2810;--status-approved-bg:#cffdd1;--status-approved-fg:#21512c;--sku-unchecked-bg:#eff1f3;--sku-unchecked-fg:#454749;--sku-checked-bg:#cffdd1;--sku-checked-fg:#21512c;--sku-warning-bg:#fcf4a7;--sku-warning-fg:#8e4e1d;--sku-error-bg:#fceeeb;--sku-error-fg:#af242a;--sku-promo-bg:#ecdcfc;--sku-promo-fg:#553580;--sku-variant-bg:#e4f3fe;--sku-variant-fg:#394952;--tag-office-edit-bg:#d4e5f1;--tag-office-edit-fg:#394952;--warning-surface:#fdf8c9;--error-surface:#fceeeb;--delta-up:#a13a1d;--delta-down:#2e6b3c;--chart-1:#2e6b3c;--chart-2:#79bc82;--chart-3:#9dadb9;--positive-10:#09200e;--positive-20:#15381c;--positive-30:#21512c;--positive-40:#2e6b3c;--positive-50:#458652;--positive-60:#5ea06a;--positive-70:#79bc82;--positive-80:#93d89b;--positive-90:#aef5b6;--positive-95:#cffdd1;--positive-99:#f7fff4;--negative-10:#370d03;--negative-20:#591a08;--negative-30:#7e2810;--negative-40:#a13a1d;--negative-50:#c25231;--negative-60:#e36b47;--negative-70:#f09173;--negative-80:#f4b7a5;--negative-90:#f9dcd4;--negative-95:#fceeea;--negative-99:#fefbff;--neutral-10:#1a1c1e;--neutral-20:#2f3133;--neutral-30:#454749;--neutral-40:#5d5f61;--neutral-50:#757779;--neutral-60:#8f9193;--neutral-70:#a9abad;--neutral-80:#c5c7c9;--neutral-90:#e1e2e4;--neutral-95:#eff1f3;--neutral-99:#fbfcfe;--neutral-variant-10:#0e1e26;--neutral-variant-20:#23323b;--neutral-variant-30:#394952;--neutral-variant-40:#51606b;--neutral-variant-50:#697984;--neutral-variant-60:#83939e;--neutral-variant-70:#9dadb9;--neutral-variant-80:#b8c9d5;--neutral-variant-90:#d4e5f1;--neutral-variant-95:#e4f3fe;--neutral-variant-99:#fafcff;--complaint-10:#3b0608;--complaint-20:#5f0f13;--complaint-30:#86191e;--complaint-40:#af242a;--complaint-50:#d93239;--complaint-60:#ec605c;--complaint-70:#ef8f89;--complaint-80:#f4b6b1;--complaint-90:#f9dbd8;--complaint-95:#fceeeb;--complaint-99:#fefbff;--suggestion-10:#081e29;--suggestion-20:#133444;--suggestion-30:#1e4c62;--suggestion-40:#2a6481;--suggestion-50:#387fa1;--suggestion-60:#469ac3;--suggestion-70:#64b5df;--suggestion-80:#84d1fb;--suggestion-90:#c7e8fd;--suggestion-95:#e4f3fe;--suggestion-99:#fafcff;--other-10:#27034f;--other-20:#3e1c67;--other-30:#553580;--other-40:#6d4e98;--other-50:#8767b3;--other-60:#a180cf;--other-70:#bd9beb;--other-80:#d6b9fa;--other-90:#ecdcfc;--other-95:#f7ecfe;--other-99:#fefbff;--gratitude-10:#122004;--gratitude-20:#21360a;--gratitude-30:#324f12;--gratitude-40:#446a1c;--gratitude-50:#588427;--gratitude-60:#719f3d;--gratitude-70:#8aba54;--gratitude-80:#a5d76c;--gratitude-90:#c0f484;--gratitude-95:#d9feae;--gratitude-99:#f9ffec;--question-10:#8e4e1d;--question-20:#e68537;--question-30:#edab46;--question-40:#f2c24f;--question-50:#f7d959;--question-60:#fcec60;--question-70:#fcef72;--question-80:#fdf288;--question-90:#fcf4a7;--question-95:#fdf8c9;--question-99:#fffde9;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--tap-min:44px;--radius-tag:6px;--radius-field:10px;--radius-card:12px;--radius-modal:16px;--radius-pill:9999px;--font-sans:"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;--text-page-title:700 64px/68px var(--font-sans);--text-profile-title:700 48px/52px var(--font-sans);--text-section-title:700 24px/30px var(--font-sans);--text-kpi:400 28px/34px var(--font-sans);--text-app-title:700 22px/28px var(--font-sans);--text-price-input:400 28px/34px var(--font-sans);--text-item:400 16px/22px var(--font-sans);--text-body:400 14px/20px var(--font-sans);--text-body-strong:700 14px/20px var(--font-sans);--text-button:700 15px/20px var(--font-sans);--text-label:400 12px/16px var(--font-sans);--text-th:700 12px/16px var(--font-sans);--text-tag:700 12px/16px var(--font-sans);--text-caption:400 11px/14px var(--font-sans);}}</style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карточка SKU</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/korzinka/tokens.css">
+<link rel="stylesheet" href="ds/korzinka/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="kz kz-app" style="font-family: var(--font-sans);">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; min-height: 48px;">
+    <a class="kz-iconbtn" href="Main.dc.html" aria-label="{{t.back}}">
+      <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg>
+    </a>
+    <span class="kz-num" style="flex: 1; color: var(--text-secondary); font-size: 13px;">{{v.pos}}</span>
+    <div class="kz-lang" role="group" aria-label="Язык / Til / Language">
+      <sc-for list="{{langs}}" as="lg" hint-placeholder-count="3">
+        <button class="kz-lang__opt" aria-pressed="{{lg.on}}" onClick="{{lg.pick}}">{{lg.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div class="kz-app__body" style="gap: 16px; padding-bottom: 16px;">
+    <sc-if value="{{v.rework}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.officeComment}}</span>
+        <div class="kz-thread" style="padding: 12px;">
+          <div class="kz-bubble">
+            <span class="kz-avatar kz-avatar--sm">МТ</span>
+            <div class="kz-bubble__body"><span class="kz-bubble__who">Малика Турсунова</span>Цена на фото 12 900, в строке 129 000. Уточните, пожалуйста.<span class="kz-bubble__time">14:20</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{v.thanks}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.thanksTitle}}</span>
+        <div class="kz-thread" style="padding: 12px;">
+          <div class="kz-bubble">
+            <span class="kz-avatar kz-avatar--sm">МТ</span>
+            <div class="kz-bubble__body"><span class="kz-bubble__who">Малика Турсунова</span>{{t.thanksMsg}}<span class="kz-bubble__time">14:21</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700;">{{v.name}}</h1>
+      <span class="kz-num" style="font-size: 12px; line-height: 16px; color: var(--text-secondary); white-space: normal;">{{metaLine}}</span>
+      <sc-if value="{{hasHint}}" hint-placeholder-val="{{false}}">
+        <span style="display: flex; gap: 8px; padding: 8px 10px; border-radius: var(--radius-tag); background: var(--surface-2); font-size: 13px; line-height: 18px;"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 16px; height: 16px; flex: none; margin-top: 1px;"><circle cx="9" cy="9" r="6"></circle><path d="M14 14l4 4"></path></svg><span><b>{{t.lookFor}}:</b> {{hint}}</span></span>
+      </sc-if>
+      <sc-if value="{{bazaar}}" hint-placeholder-val="{{false}}">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--text-secondary);">
+          <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M3 8l1.5-4h11L17 8M3 8h14v8H3zM8 16v-4h4v4"></path></svg>{{t.bazaarStore}}
+        </span>
+      </sc-if>
+      <span style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <sc-for list="{{tags}}" as="tg" hint-placeholder-count="1">
+          <span class="{{tg.cls}}">
+            <sc-if value="{{tg.warn}}" hint-placeholder-val="{{false}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"></path><path d="M10 8v4M10 14.5v.01"></path></svg></sc-if>
+            <sc-if value="{{tg.check}}" hint-placeholder-val="{{false}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg></sc-if>
+            <sc-if value="{{tg.promo}}" hint-placeholder-val="{{false}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h7l7 7-7 7-7-7z"></path><circle cx="7" cy="7" r="1.2"></circle></svg></sc-if>
+            {{tg.label}}
+          </span>
+        </sc-for>
+      </span>
+    </div>
+    <sc-if value="{{warn}}" hint-placeholder-val="{{false}}">
+      <div class="kz-banner" role="status">
+        <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"></path><path d="M10 8v4M10 14.5v.01"></path></svg>
+        <span class="kz-banner__text"><span class="kz-banner__title">{{t.warnTitle}}</span>{{t.warnText}}<br><a class="kz-link" href="PhotoFromCard.dc.html" style="color: inherit; min-height: 36px;">{{t.addPhoto}}</a></span>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.availability}}</span>
+      <div class="kz-seg kz-seg--block" role="group" aria-label="{{t.availability}}">
+        <sc-for list="{{avails}}" as="a" hint-placeholder-count="3">
+          <button class="kz-seg__opt" aria-pressed="{{a.on}}" onClick="{{a.pick}}">{{a.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{showVariant}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label class="kz-field"><span class="kz-field__label">{{t.brand}}</span><input class="kz-field__input" value="{{v.brand}}" onChange="{{noop}}"></label>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.packOnShelf}}</span>
+          <div style="display: flex; gap: 8px; align-items: stretch;">
+            <label class="kz-field" style="width: 96px; flex: none;"><span class="kz-field__row"><input class="kz-field__input kz-num" inputmode="decimal" value="{{qtyStr}}" onChange="{{onQty}}" aria-label="{{t.packOnShelf}}"></span></label>
+            <div class="kz-seg" role="group" aria-label="{{t.unitLbl}}" style="flex: 1;">
+              <sc-for list="{{units}}" as="u" hint-placeholder-count="5">
+                <button class="kz-seg__opt" aria-pressed="{{u.on}}" onClick="{{u.pick}}" style="flex: 1; padding-left: 4px; padding-right: 4px;">{{u.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.ourPack}} {{refStr}}</span>
+        </div>
+        <label class="kz-field"><span class="kz-field__label">{{t.description}}</span><textarea class="kz-field__input" rows="2" value="{{v.desc}}" onChange="{{noop}}"></textarea></label>
+      </div>
+    </sc-if>
+    <sc-if value="{{showBazaar}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label class="kz-choice" style="margin: 0;"><input type="checkbox" checked="{{range}}" onChange="{{toggleRange}}"><span class="kz-choice__text">{{t.rangeLbl}}<span class="kz-choice__meta">{{t.rangeHint}}</span></span></label>
+        <sc-if value="{{range}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <label class="kz-field kz-field--price"><span class="kz-field__label">{{t.min}}</span><span class="kz-field__row"><input class="kz-field__input" inputmode="numeric" value="{{minStr}}" onChange="{{onMin}}"><span class="kz-field__unit">{{unit}}</span></span></label>
+              <label class="kz-field kz-field--price"><span class="kz-field__label">{{t.max}}</span><span class="kz-field__row"><input class="kz-field__input" inputmode="numeric" value="{{maxStr}}" onChange="{{onMax}}"><span class="kz-field__unit">{{unit}}</span></span></label>
+            </div>
+            <sc-if value="{{rangeBad}}" hint-placeholder-val="{{false}}"><div class="kz-field__hint kz-field__hint--error">{{t.rangeErr}}</div></sc-if>
+            <div class="kz-banner kz-banner--neutral" role="status">
+              <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 9v5M10 6.5v.01"></path></svg>
+              <span class="kz-banner__text"><span class="kz-banner__title kz-num">{{t.avg}}: {{avgStr}}</span>{{t.avgHint}}</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{showPrices}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div>
+          <label class="{{shelfCls}}">
+            <span class="kz-field__label">{{t.shelf}}</span>
+            <span class="kz-field__row"><input class="kz-field__input" inputmode="numeric" value="{{shelfStr}}" onChange="{{onShelf}}"><span class="kz-field__unit">{{unit}}</span></span>
+          </label>
+          <sc-if value="{{error}}" hint-placeholder-val="{{false}}"><div class="kz-field__hint kz-field__hint--error">{{t.errText}}</div></sc-if>
+          <sc-if value="{{hasDelta}}" hint-placeholder-val="{{false}}"><div class="kz-field__hint kz-num" style="color: var(--sku-warning-fg);">{{deltaHint}}</div></sc-if>
+          <sc-if value="{{perUnit}}" hint-placeholder-val="{{false}}"><div class="kz-field__hint kz-num">{{perUnitHint}}</div></sc-if>
+        </div>
+        <sc-if value="{{showReg}}" hint-placeholder-val="{{true}}">
+        <label class="kz-field kz-field--price">
+          <span class="kz-field__label">{{t.regular}}</span>
+          <span class="kz-field__row"><input class="kz-field__input" inputmode="numeric" value="{{regStr}}" onChange="{{onReg}}"><span class="kz-field__unit">{{unit}}</span></span>
+        </label>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{promo}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.mech}}</span>
+        <div class="kz-choices" role="radiogroup" aria-label="{{t.mech}}">
+          <sc-for list="{{mechs}}" as="m" hint-placeholder-count="4">
+            <label class="kz-choice"><input type="radio" name="mech" checked="{{m.on}}" onChange="{{m.pick}}"><span class="kz-choice__text">{{m.label}}</span></label>
+          </sc-for>
+        </div>
+        <span class="kz-num" style="font-size: 12px; line-height: 16px; color: var(--sku-promo-fg); margin-top: 4px;">{{t.discount}}: −{{promoPct}}%</span>
+        <label class="kz-field" style="margin-top: 4px;"><span class="kz-field__label">{{t.until}}</span><span class="kz-field__row"><input class="kz-field__input kz-num" inputmode="numeric" placeholder="{{t.untilPh}}" value="{{untilStr}}" onChange="{{noop}}"></span></label>
+        <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.untilHint}}</span>
+      </div>
+    </sc-if>
+    <label class="kz-field">
+      <span class="kz-field__label">{{t.comment}}</span>
+      <textarea class="kz-field__input" rows="2" placeholder="{{t.optional}}"></textarea>
+    </label>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.photo}}</span>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{thumbs}}" as="th" hint-placeholder-count="1">
+          <span class="kz-thumb" style="width: 64px; height: 64px;" role="img" aria-label="{{t.photo}} {{th.n}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="10.5" rx="2"></rect><path d="M7 6l1.2-2h3.6L13 6"></path><circle cx="10" cy="11.25" r="2.75"></circle></svg></span>
+        </sc-for>
+        <a href="PhotoFromCard.dc.html" aria-label="{{t.addPhoto}}" style="width: 64px; height: 64px; border-radius: var(--radius-tag); border: 1px dashed var(--text-secondary); display: grid; place-items: center; color: var(--ink);">
+          <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+        </a>
+      </div>
+      <sc-if value="{{hasPhotos}}" hint-placeholder-val="{{true}}">
+        <a class="kz-link" href="PhotoTag.dc.html" style="min-height: 36px; font-size: 13px;">+ {{t.tagMore}}</a>
+      </sc-if>
+    </div>
+  </div>
+  <div class="kz-app__foot" style="flex-direction: column; gap: 8px;">
+    <span style="display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--text-secondary);">
+      <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg>{{t.autosaved}}
+    </span>
+    <a class="kz-btn kz-btn--primary kz-btn--block" href="Main.dc.html" style="text-decoration: none;">{{t.next}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","uz","en"],"default":"ru"},"variant":{"editor":"enum","options":["default","warning","oos","analog","promo","rework","error","thanks","bazaar"],"default":"default"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: null, avail: null, shelf: null, reg: null, mech: 'disc', qty: null, u: null, range: null, min: null, max: null };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lang || this.props.lang || 'ru';
+    var variant = this.props.variant || 'default';
+    var D = {
+      ru: { thanksTitle: 'Офис принял строку', lookFor: 'Что искать', discount: 'Скидка', until: 'Акция до (с ценника)', untilPh: 'дд.мм, если указано', untilHint: 'Необязательно. Если даты на ценнике нет, период акции офис увидит по волнам.', thanksMsg: 'Спасибо!', back: 'Назад к списку', officeComment: 'Комментарий отдела мониторинга', last: 'Прошлая', availability: 'Наличие', instock: 'Есть', oos: 'Нет в наличии', analog: 'Аналог', packOnShelf: 'Фасовка на полке', unitLbl: 'Единица', ourPack: 'У нас:', perUnitPre: 'Пересчёт на нашу фасовку', bazaarStore: 'Базар Чорсу · торг на месте', rangeLbl: 'Указать диапазон', rangeHint: 'Продавцы называют разные цены — внесите самую низкую и самую высокую', min: 'Мин.', max: 'Макс.', avg: 'Средняя', avgHint: 'В индекс пойдёт средняя цена. Мин. и макс. видны офису.', rangeErr: 'Мин. не может быть больше макс.', u_g: 'г', u_kg: 'кг', u_ml: 'мл', u_l: 'л', u_pc: 'шт', shelf: 'Цена на полке', regular: 'Регулярная цена', comment: 'Комментарий', optional: 'Необязательно', photo: 'Фото', addPhoto: 'Добавить фото', next: 'Следующий SKU', autosaved: 'Сохранено автоматически', brand: 'Бренд', volume: 'Объём/вес', description: 'Описание', mech: 'Механика промо', m_disc: 'Скидка %', m_11: '1+1', m_card: 'Цена по карте', m_other: 'Другое', warnTitle: 'Проверьте цену', warnText: 'Цена отличается от прошлой больше чем на 30% или похожа на лишний ноль. Добавьте фото ценника.', checked: 'Проверено офисом', entered: 'Внесено', unchecked: 'Не отмечено', attention: 'Внимание', rework: 'На доработке', promo: 'Промо', vsLast: 'к прошлой цене', unit: 'сум', of: 'из', tagMore: 'Отметить другие SKU на этом фото', errTag: 'Ошибка ввода', errText: 'Укажите цену на полке или отметьте «Нет в наличии»' },
+      uz: { thanksTitle: 'Ofis qatorni qabul qildi', lookFor: 'Nimani qidirish', discount: 'Chegirma', until: 'Aksiya muddati (yorliqdan)', untilPh: 'kk.oo, agar koʻrsatilgan boʻlsa', untilHint: 'Ixtiyoriy. Yorliqda sana boʻlmasa, aksiya davrini ofis davrlar boʻyicha koʻradi.', thanksMsg: 'Rahmat!', back: 'Roʻyxatga qaytish', officeComment: 'Monitoring boʻlimi izohi', last: 'Oldingi', availability: 'Mavjudligi', instock: 'Bor', oos: 'Mavjud emas', analog: 'Analog', packOnShelf: 'Javondagi qadoq', unitLbl: 'Birlik', ourPack: 'Bizda:', perUnitPre: 'Bizning qadoqqa qayta hisob', bazaarStore: 'Chorsu bozori · joyida savdolashuv', rangeLbl: 'Oraliqni koʻrsatish', rangeHint: 'Sotuvchilar turli narx aytadi — eng past va eng yuqorisini kiriting', min: 'Min.', max: 'Maks.', avg: 'Oʻrtacha', avgHint: 'Indeksga oʻrtacha narx kiradi. Min. va maks. ofisga koʻrinadi.', rangeErr: 'Min. maks.dan katta boʻlishi mumkin emas', u_g: 'g', u_kg: 'kg', u_ml: 'ml', u_l: 'l', u_pc: 'dona', shelf: 'Javondagi narx', regular: 'Odatiy narx', comment: 'Izoh', optional: 'Ixtiyoriy', photo: 'Rasm', addPhoto: 'Rasm qoʻshish', next: 'Keyingi SKU', autosaved: 'Avtomatik saqlandi', brand: 'Brend', volume: 'Hajm/ogʻirlik', description: 'Tavsif', mech: 'Aksiya mexanikasi', m_disc: 'Chegirma %', m_11: '1+1', m_card: 'Karta boʻyicha narx', m_other: 'Boshqa', warnTitle: 'Narxni tekshiring', warnText: 'Narx oldingisidan 30% dan koʻproq farq qiladi yoki ortiqcha nolga oʻxshaydi. Narx yorligʻi rasmini qoʻshing.', checked: 'Ofis tekshirdi', entered: 'Kiritildi', unchecked: 'Belgilanmagan', attention: 'Diqqat', rework: 'Qayta ishlashda', promo: 'Aksiya', vsLast: 'oldingi narxga nisbatan', unit: 'soʻm', of: 'dan', tagMore: 'Bu rasmdagi boshqa SKUlarni belgilash', errTag: 'Kiritishda xato', errText: 'Javondagi narxni kiriting yoki «Mavjud emas»ni belgilang' },
+      en: { thanksTitle: 'The office accepted this row', lookFor: 'What to look for', discount: 'Discount', until: 'Promo until (from the tag)', untilPh: 'dd.mm, if shown', untilHint: 'Optional. If the tag has no date, the office sees the promo period from the waves.', thanksMsg: 'Thank you!', back: 'Back to list', officeComment: 'Monitoring team comment', last: 'Last', availability: 'Availability', instock: 'In stock', oos: 'Out of stock', analog: 'Substitute', packOnShelf: 'Pack size on shelf', unitLbl: 'Unit', ourPack: 'Ours:', perUnitPre: 'Converted to our pack', bazaarStore: 'Chorsu Bazaar · prices are haggled', rangeLbl: 'Enter a range', rangeHint: 'Sellers quote different prices — enter the lowest and the highest', min: 'Min', max: 'Max', avg: 'Average', avgHint: 'The average goes into the index. The office sees min and max.', rangeErr: 'Min cannot be greater than max', u_g: 'g', u_kg: 'kg', u_ml: 'ml', u_l: 'l', u_pc: 'pcs', shelf: 'Shelf price', regular: 'Regular price', comment: 'Comment', optional: 'Optional', photo: 'Photo', addPhoto: 'Add photo', next: 'Next SKU', autosaved: 'Saved automatically', brand: 'Brand', volume: 'Volume/weight', description: 'Description', mech: 'Promo mechanics', m_disc: 'Discount %', m_11: '1+1', m_card: 'Card price', m_other: 'Other', warnTitle: 'Check the price', warnText: 'The price differs from the last one by more than 30% or looks like an extra zero. Add a photo of the price tag.', checked: 'Checked by office', entered: 'Entered', unchecked: 'Not marked', attention: 'Attention', rework: 'Needs rework', promo: 'Promo', vsLast: 'vs last price', unit: 'UZS', of: 'of', tagMore: 'Mark other SKUs on this photo', errTag: 'Input error', errText: 'Enter the shelf price or mark “Out of stock”' }
+    };
+    var t = D[l];
+    var MON = { ru: '26 окт', uz: '26-okt', en: 'Oct 26' };
+    var V = {
+      default: { name: 'Молоко 2,5% 1 л', sap: '104233', ref: [1, 'l'], last: 12900, shelf: 12900, reg: 12900, avail: 'instock', photos: 2, n: 12 },
+      warning: { name: 'Сахар-песок 1 кг', sap: '102917', last: 13500, shelf: 17900, reg: 17900, avail: 'instock', photos: 0, n: 13 },
+      oos: { name: 'Яйца С1', spec: '30 шт · 1700 г', hint: 'Категория С1, лоток 30 шт; самые дешёвые на полке', sap: '106615', last: 48500, shelf: null, reg: null, avail: 'oos', photos: 1, n: 17 },
+      analog: { name: 'Рис девзира 1 кг', sap: '110372', ref: [1, 'kg'], last: 32000, shelf: 29900, reg: 29900, avail: 'analog', photos: 1, n: 21, brand: 'Devzira Gold', qty: 900, u: 'g', desc: 'Другой бренд, пакет 900 г' },
+      bazaar: { name: 'Картофель', spec: 'весовой · 1 кг', hint: 'Жёлтый, не молодой; мытый не брать', sap: '120034', ref: [1, 'kg'], last: 7000, shelf: null, reg: null, avail: 'instock', photos: 1, n: 31, bazaar: true, min: 6000, max: 8000 },
+      promo: { name: 'Масло подсолнечное 1 л', sap: '108544', last: 22900, shelf: 19900, reg: 22900, avail: 'instock', photos: 1, n: 14 },
+      rework: { name: 'Рис девзира 1 кг', sap: '110372', last: 32000, shelf: 129000, reg: 32000, avail: 'instock', photos: 1, n: 21, rework: true },
+      thanks: { name: 'Молоко 2,5% 1 л', sap: '104233', last: 12900, shelf: 12900, reg: 12900, avail: 'instock', photos: 2, n: 12, thanks: true },
+      error: { name: 'Хлеб формовой 500 г', sap: '101548', last: 4500, shelf: '', reg: '', avail: 'instock', photos: 0, n: 6, error: true }
+    };
+    var v = V[variant];
+    var avail = this.state.avail || v.avail;
+    var shelf = this.state.shelf !== null ? this.state.shelf : v.shelf;
+    var reg = this.state.reg !== null ? this.state.reg : v.reg;
+    function grp(n) { return n === null || n === '' || isNaN(n) ? '' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === 'en' ? ',' : ' '); }
+    function price(n) { return grp(n) + ' ' + t.unit; }
+    function num(e) { var d = String(e.target.value).replace(/\D/g, ''); return d === '' ? '' : parseInt(d, 10); }
+    var bazaar = !!v.bazaar;
+    var range = bazaar && (this.state.range !== null ? this.state.range : true);
+    var mn = this.state.min !== null ? this.state.min : v.min, mx = this.state.max !== null ? this.state.max : v.max;
+    var showBazaar = bazaar && avail !== 'oos';
+    var showPrices = avail !== 'oos' && !(showBazaar && range);
+    var UK = { g: ['g', 1], kg: ['g', 1000], ml: ['ml', 1], l: ['ml', 1000], pc: ['pc', 1] };
+    var ref = v.ref || [1, 'pc'];
+    var qty = this.state.qty !== null ? this.state.qty : (v.qty || ref[0]);
+    var u = this.state.u || v.u || ref[1];
+    var refStr = String(ref[0]).replace('.', l === 'en' ? '.' : ',') + ' ' + t['u_' + (ref[1] === 'pc' ? 'pc' : ref[1])];
+    var qtyBase = qty * UK[u][1], refBase = ref[0] * UK[ref[1]][1];
+    var conv = UK[u][0] === UK[ref[1]][0] && qtyBase > 0;
+    var shelfRef = conv && avail === 'analog' && qtyBase !== refBase && shelf ? Math.round(shelf * refBase / qtyBase) : null;
+    var cmp = shelfRef || shelf;
+    var delta = showPrices && shelf ? Math.round((cmp - v.last) / v.last * 100) : 0;
+    var warn = showPrices && !!shelf && (Math.abs(delta) > 30 || cmp >= v.last * 5);
+    var promo = !bazaar && showPrices && !!shelf && !!reg && shelf < reg;
+    var error = showPrices && !!v.error && !shelf;
+    var tags = [];
+    if (error) tags.push({ cls: 'kz-tag kz-tag--error', label: t.errTag, warn: true });
+    else if (v.rework) tags.push({ cls: 'kz-tag kz-tag--rework', label: t.rework });
+    else if (warn) tags.push({ cls: 'kz-tag kz-tag--warning', label: t.attention, warn: true });
+    else if (avail !== 'instock') tags.push({ cls: 'kz-tag kz-tag--variant', label: t[avail] });
+    else if (v.thanks) tags.push({ cls: 'kz-tag kz-tag--checked', label: t.checked, check: true });
+    else if (shelf || (range && mn && mx)) tags.push({ cls: 'kz-tag kz-tag--collected', label: t.entered });
+    else tags.push({ cls: 'kz-tag kz-tag--unchecked', label: t.unchecked });
+    if (promo) tags.push({ cls: 'kz-tag kz-tag--promo', label: t.promo, promo: true });
+    var avails = ['instock', 'oos', 'analog'].map(function (k) {
+      return { label: t[k], on: avail === k, pick: function () { self.setState({ avail: k }); } };
+    });
+    var mechs = [['disc', t.m_disc], ['11', t.m_11], ['card', t.m_card], ['other', t.m_other]].map(function (m) {
+      return { label: m[1], on: self.state.mech === m[0], pick: function () { self.setState({ mech: m[0] }); } };
+    });
+    var units = ['g', 'kg', 'ml', 'l', 'pc'].map(function (k) {
+      return { label: t['u_' + k], on: u === k, pick: function () { self.setState({ u: k }); } };
+    });
+    var langs = [['ru', 'Ru'], ['uz', 'Uz'], ['en', 'En']].map(function (x) {
+      return { label: x[1], on: l === x[0], pick: function () { self.setState({ lang: x[0] }); } };
+    });
+    var thumbs = [];
+    for (var i = 0; i < v.photos; i++) thumbs.push({ n: i + 1 });
+    var pos = l === 'uz' ? '100 tadan ' + v.n + '-SKU' : v.n + ' ' + t.of + ' 100';
+    var sign = delta > 0 ? '+' : (delta < 0 ? '−' : '');
+    var deltaHint = l === 'uz' ? t.vsLast + ' ' + sign + Math.abs(delta) + '%' : sign + Math.abs(delta) + '% ' + t.vsLast;
+    var meta = 'SAP ' + v.sap + (v.spec ? ' · ' + v.spec : '') + ' · ' + t.last + ' ' + price(v.last) + ' · ' + MON[l];
+    var rangeBad = range && mn && mx && mn > mx;
+    var avg = range && mn && mx && !rangeBad ? Math.round((mn + mx) / 2 / 100) * 100 : null;
+    return {
+      metaLine: meta, hint: v.hint || '', hasHint: !!v.hint, promoPct: promo ? Math.round((1 - shelf / reg) * 100) : 0, untilStr: promo ? (l === 'en' ? '' : '') : '',
+      bazaar: bazaar, showBazaar: showBazaar, range: range, rangeBad: !!rangeBad,
+      minStr: grp(mn), maxStr: grp(mx), avgStr: avg ? price(avg) : '—', showReg: !bazaar,
+      toggleRange: function () { self.setState({ range: !range }); },
+      onMin: function (e) { self.setState({ min: num(e) }); }, onMax: function (e) { self.setState({ max: num(e) }); },
+      units: units, qtyStr: String(qty).replace('.', l === 'en' ? '.' : ','), refStr: refStr,
+      onQty: function (e) { var d = parseFloat(String(e.target.value).replace(',', '.')); self.setState({ qty: isNaN(d) ? 0 : d }); },
+      perUnit: !!shelfRef, perUnitHint: shelfRef ? t.perUnitPre + ' (' + refStr + '): ' + price(shelfRef) : '',
+      t: t, langs: langs, avails: avails, mechs: mechs, tags: tags, thumbs: thumbs,
+      v: { name: v.name, sap: v.sap, date: MON[l], pos: pos, rework: !!v.rework, thanks: !!v.thanks, brand: v.brand || '', volume: v.volume || '', desc: v.desc || '' },
+      lastStr: price(v.last), unit: t.unit,
+      shelfStr: grp(shelf), regStr: grp(reg),
+      shelfCls: error ? 'kz-field kz-field--price is-error' : 'kz-field kz-field--price',
+      error: error, hasPhotos: v.photos > 0,
+      hasDelta: warn, deltaHint: deltaHint,
+      warn: warn, promo: promo, showPrices: showPrices,
+      showVariant: avail === 'analog',
+      onShelf: function (e) { self.setState({ shelf: num(e) }); },
+      onReg: function (e) { self.setState({ reg: num(e) }); },
+      noop: function () {}
+    };
+  }
+}
+</script>
+</body>
+</html>

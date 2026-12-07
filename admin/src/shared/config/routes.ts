@@ -1,0 +1,29 @@
+/** Пути админки. Страницы и ссылки берут адреса отсюда, а не пишут строки руками. */
+export const ROUTES = {
+  dashboard: "/",
+  review: "/review",
+  photos: "/photos",
+  export: "/export",
+  indexes: "/indexes",
+  operators: "/operators",
+  settings: "/settings",
+  settingsBaskets: "/settings/baskets",
+  settingsBasket: "/settings/baskets/:id",
+  settingsBasketImport: "/settings/baskets/:id/import",
+  settingsSkus: "/settings/skus",
+  settingsSkusImport: "/settings/skus/import",
+  settingsLocations: "/settings/locations",
+  settingsParameters: "/settings/parameters",
+  settingsRoles: "/settings/roles",
+  settingsBot: "/settings/bot",
+  login: "/login",
+  profile: "/profile",
+  noAccess: "/no-access",
+  notFound: "*",
+} as const;
+
+export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
+
+/** Адрес корзины и экрана загрузки её версии. */
+export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;
+export const basketImportPath = (id: string): string => `${basketPath(id)}/import`;

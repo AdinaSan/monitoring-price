@@ -1,0 +1,27 @@
+{
+  "name": "@pm/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../backend/openapi.json -o src/generated/schema.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@pm/i18n": "workspace:*",
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "@pm/eslint-config": "workspace:*",
+    "@types/bun": "1.4.5",
+    "eslint": "^10.16.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "6.0.3"
+  }
+}

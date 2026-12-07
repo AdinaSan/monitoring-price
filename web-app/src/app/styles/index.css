@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@pm/design-system/theme.css";
+@import "@pm/ui/styles.css";
+
+/* Mini App всегда светлая (Q-13): тёмную тему Telegram не наследуем. */
+:root {
+  color-scheme: light;
+}

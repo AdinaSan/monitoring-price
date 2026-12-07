@@ -1,0 +1,257 @@
+{
+  "manifestVersion": 3,
+  "name": "Мониторинг цен",
+  "namespace": "Korzinka",
+  "files": [
+    "assets/Screens/README.md",
+    "components/Avatar/README.md",
+    "components/Banner/README.md",
+    "components/Bubble/README.md",
+    "components/Button/README.md",
+    "components/ChartCard/README.md",
+    "components/Choice/README.md",
+    "components/DataTable/README.md",
+    "components/GroupList/README.md",
+    "components/Header/README.md",
+    "components/LangSwitch/README.md",
+    "components/Modal/README.md",
+    "components/ProgressBar/README.md",
+    "components/ScreenSkuList/README.md",
+    "components/SearchField/README.md",
+    "components/Segment/README.md",
+    "components/Sidebar/README.md",
+    "components/SkuRow/README.md",
+    "components/StatusTag/README.md",
+    "components/TaskCard/README.md",
+    "components/TextField/README.md",
+    "components/TimerRing/README.md",
+    "components/bundle.css",
+    "fonts/Korzinka-Bold.otf",
+    "fonts/Korzinka-Italic.otf",
+    "fonts/Korzinka-Regular.otf",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Avatar",
+      "group": "Данные",
+      "summary": "Серый круг surface-3 с инициалами ink (Regular) или фото."
+    },
+    {
+      "name": "Banner",
+      "group": "Статусы",
+      "summary": "Плашка состояния внутри экрана: всегда иконка + текст."
+    },
+    {
+      "name": "Bubble",
+      "group": "Данные",
+      "summary": "Белые скруглённые пузыри сообщений на светло-сером фоне — комментарии офиса к строке и ответы оператора."
+    },
+    {
+      "name": "Button",
+      "group": "Действия",
+      "summary": "Кнопки трёх уровней: чёрная главная (pill), белая с тёмной обводкой второстепенная, подчёркнутая текстовая ссылка третьего уровня; плюс иконки."
+    },
+    {
+      "name": "ChartCard",
+      "group": "Данные",
+      "summary": "Виджет дашборда в белой карточке: заголовок и панель «Дни / Статус / фильтр / ⋮», крупные числа, легенда, столбцы со скруглёнными верхушками."
+    },
+    {
+      "name": "Choice",
+      "group": "Формы",
+      "summary": "Строки выбора с разделителями: радиокнопки (механика промо, причина возврата) и чекбоксы (SKU на фото, массовое «Принять выбранные»)."
+    },
+    {
+      "name": "DataTable",
+      "group": "Данные",
+      "summary": "Таблица в белой карточке с тонкой обводкой: жирные мелкие заголовки с сортировкой, чёрная линия под шапкой, строки с разделителями border."
+    },
+    {
+      "name": "GroupList",
+      "group": "Данные",
+      "summary": "Сгруппированные строки с линейными иконками и разделителями — как блоки «Информация» и «Контакты» в профиле; белый вариант с обводкой — для списков-ссылок."
+    },
+    {
+      "name": "Header",
+      "group": "Навигация",
+      "summary": "Белая шапка админки: логотип слева, текстовая навигация справа, серые иконки настроек и профиля."
+    },
+    {
+      "name": "LangSwitch",
+      "group": "Навигация",
+      "summary": "Текстовый переключатель языка «Ru Uz En»: активный — ink, жирный, подчёркнут 2px; остальные — text-tertiary."
+    },
+    {
+      "name": "Modal",
+      "group": "Формы",
+      "summary": "Белое окно на затемнённом фоне scrim: крупный жирный заголовок, крестик, радиокнопки с разделителями, поле, чёрная кнопка на всю ширину."
+    },
+    {
+      "name": "ProgressBar",
+      "group": "Статусы",
+      "summary": "Тонкая чёрная полоса 4px на светло-сером треке и текст «38 из 100» над ней."
+    },
+    {
+      "name": "ScreenSkuList",
+      "group": "Экраны",
+      "summary": "Образец сборки экрана Mini App «Список SKU» (390×844) только из компонентов системы: шапка с маркетом, корзиной, волной и TimerRing, ProgressBar, поиск со скан…",
+      "page": true
+    },
+    {
+      "name": "SearchField",
+      "group": "Формы",
+      "summary": "Залитое поле поиска SKU со встроенной кнопкой сканера штрихкода справа — единая точка входа «найти товар» в Mini App."
+    },
+    {
+      "name": "Segment",
+      "group": "Формы",
+      "summary": "Переключатель-сегмент: серая дорожка surface-2, активный сегмент — белая плашка, текст ink."
+    },
+    {
+      "name": "Sidebar",
+      "group": "Навигация",
+      "summary": "Светло-серая левая панель раздела «Проверка»: фильтры-пункты со счётчиками и карточки маркетов «В работе»."
+    },
+    {
+      "name": "SkuRow",
+      "group": "Mini App",
+      "summary": "Строка списка SKU в Mini App: название, SAP и прошлая цена серым, текущая цена справа, теги статуса и промо, счётчик фото."
+    },
+    {
+      "name": "StatusTag",
+      "group": "Статусы",
+      "summary": "Небольшая скруглённая плашка: светлый фон тон 90–95 + тёмный текст той же палитры. Цвет всегда дублирует слово, у предупреждения и ошибки — ещё иконка."
+    },
+    {
+      "name": "TaskCard",
+      "group": "Mini App",
+      "summary": "Карточка задания на волну в Mini App («Мои задания»): маркет, корзина, прогресс и статус; одно касание открывает список SKU."
+    },
+    {
+      "name": "TextField",
+      "group": "Формы",
+      "summary": "Поле, залитое surface-2, с маленькой подписью внутри сверху (как «Логин» и «Пароль» на экране входа)."
+    },
+    {
+      "name": "TimerRing",
+      "group": "Статусы",
+      "summary": "Круговой индикатор времени 44px (как «13ч» в шапке обращения): трек surface-3, дуга ink, подпись в центре."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Screens",
+      "tile": "l",
+      "order": [
+        "tonal-palettes.png",
+        "context-colors.png",
+        "contexts-overview.png",
+        "dashboard-charts.png",
+        "dashboard-filters.png",
+        "employees-list.png",
+        "employee-profile.png",
+        "edit-modal.png",
+        "locations-list.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Screens/tonal-palettes.png",
+          "id": "deb5ece97e5e38b8bdceb7bc5952cdfc"
+        },
+        {
+          "path": "assets/Screens/context-colors.png",
+          "id": "38296fff95c784ae0a5ededbcf8137ae"
+        },
+        {
+          "path": "assets/Screens/contexts-overview.png",
+          "id": "952a3087713b631b3e5ca7c811ad5192"
+        },
+        {
+          "path": "assets/Screens/dashboard-charts.png",
+          "id": "b2a5e119397145537b0c6a2a8995e78d"
+        },
+        {
+          "path": "assets/Screens/dashboard-filters.png",
+          "id": "7526053d157638cbe2cc2a5b5495312d"
+        },
+        {
+          "path": "assets/Screens/employees-list.png",
+          "id": "70751148454c092ea08868d99b5c4ea9"
+        },
+        {
+          "path": "assets/Screens/employee-profile.png",
+          "id": "309ea66c0d0bd5b4344aca0426131f46"
+        },
+        {
+          "path": "assets/Screens/edit-modal.png",
+          "id": "2e7d8f819fd2fdd564dce2391e739889"
+        },
+        {
+          "path": "assets/Screens/locations-list.png",
+          "id": "5282058420a43212f3a9e4d99cb22492"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Screens/context-colors.png": {
+        "store": "blob",
+        "id": "38296fff95c784ae0a5ededbcf8137ae",
+        "bytes": 69203,
+        "type": "image/png"
+      },
+      "assets/Screens/contexts-overview.png": {
+        "store": "blob",
+        "id": "952a3087713b631b3e5ca7c811ad5192",
+        "bytes": 43539,
+        "type": "image/png"
+      },
+      "assets/Screens/dashboard-charts.png": {
+        "store": "blob",
+        "id": "b2a5e119397145537b0c6a2a8995e78d",
+        "bytes": 261404,
+        "type": "image/png"
+      },
+      "assets/Screens/dashboard-filters.png": {
+        "store": "blob",
+        "id": "7526053d157638cbe2cc2a5b5495312d",
+        "bytes": 139323,
+        "type": "image/png"
+      },
+      "assets/Screens/edit-modal.png": {
+        "store": "blob",
+        "id": "2e7d8f819fd2fdd564dce2391e739889",
+        "bytes": 89289,
+        "type": "image/png"
+      },
+      "assets/Screens/employee-profile.png": {
+        "store": "blob",
+        "id": "309ea66c0d0bd5b4344aca0426131f46",
+        "bytes": 71918,
+        "type": "image/png"
+      },
+      "assets/Screens/employees-list.png": {
+        "store": "blob",
+        "id": "70751148454c092ea08868d99b5c4ea9",
+        "bytes": 123297,
+        "type": "image/png"
+      },
+      "assets/Screens/locations-list.png": {
+        "store": "blob",
+        "id": "5282058420a43212f3a9e4d99cb22492",
+        "bytes": 69955,
+        "type": "image/png"
+      },
+      "assets/Screens/tonal-palettes.png": {
+        "store": "blob",
+        "id": "deb5ece97e5e38b8bdceb7bc5952cdfc",
+        "bytes": 98106,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 966034
+  }
+}

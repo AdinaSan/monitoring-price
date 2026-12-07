@@ -1,0 +1,63 @@
+{
+  "source_file": "First Price 12.11.2026 Ташкент.xlsb",
+  "sheet": "First Price Ташкент",
+  "sheet_state": "visible",
+  "sales_period_header": "Объем продаж 27.08 - 02.09",
+  "row_pi_formula_shapes": {
+    "havas": {
+      "=c/c": 110
+    },
+    "makro": {
+      "=c/c": 110
+    },
+    "baraka": {
+      "=c/c": 110
+    },
+    "olma": {
+      "=c/c": 110
+    },
+    "galmart": {
+      "=c/c": 110
+    },
+    "bi1": {
+      "=c/c": 110
+    },
+    "assorti": {
+      "=c/c": 110
+    },
+    "farkhad": {
+      "=c/c": 110
+    },
+    "universam": {
+      "=c/c": 110
+    },
+    "chorsu": {
+      "=c/c": 110
+    }
+  },
+  "note": "PI сетей считается от «Текущей цены» (F); PI базаров — от цены нашего парного магазина (G/H/I) и его оборота (K/L/M). Колонок «без акции» у конкурентов нет.",
+  "recommended_prices_filled": 0,
+  "recommended_columns": {
+    "N": "Новая рек цена",
+    "O": "Новая рек цена Фархадский",
+    "P": "Новая рек цена Чорсу",
+    "Q": "Новая рек цена Универсам"
+  },
+  "sku_count": 110,
+  "competitor_count": 10,
+  "competitor_price_records": 1100,
+  "found_prices": 929,
+  "anomaly_counts": {
+    "cyrillic_store_code": 2,
+    "hardcoded_total": 1,
+    "name_whitespace": 4,
+    "not_found_comment": 163,
+    "not_found_comment_with_price": 2,
+    "pack_comment_with_price": 140,
+    "price_formula": 80,
+    "promo_comment_without_regular_price": 3,
+    "sales_period_header_stale": 1,
+    "stale_range": 15,
+    "zero_price": 171
+  }
+}

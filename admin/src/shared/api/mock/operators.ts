@@ -1,0 +1,171 @@
+import type { AdminApi } from "../admin-api";
+import type { Operator } from "../types";
+import type { MockContext } from "./context";
+import {
+  botUnavailableError,
+  findOperator,
+  issueInvitation,
+  logEvent,
+  matchesQuery,
+  MOCK_BOT_UNAVAILABLE_PHONE_SUFFIX,
+  normalizePhone,
+  phoneTakenError,
+  requireOperatorsPermission,
+  revokeActiveInvitation,
+  stateConflictError,
+  visibleOperators,
+} from "./operators-helpers";
+import { MOCK_REGIONS } from "./seed";
+import { validationError } from "./staff-validation";
+
+type OperatorHandlers = Pick<
+  AdminApi,
+  | "listOperators"
+  | "getOperator"
+  | "listOperatorAccessEvents"
+  | "createOperator"
+  | "reissueOperatorInvitation"
+  | "revokeOperatorInvitation"
+  | "revokeOperatorAccess"
+  | "restoreOperatorAccess"
+>;
+
+const DEFAULT_PAGE_SIZE = 20;
+
+function paginate<T>(items: readonly T[], page: number, pageSize: number) {
+  return {
+    items: items.slice((page - 1) * pageSize, page * pageSize),
+    meta: {
+      page,
+      page_size: pageSize,
+      total: items.length,
+      total_pages: Math.ceil(items.length / pageSize),
+    },
+  };
+}
+
+/**
+ * Операторы (`/admin/operators…`): список с фильтрами, карточка, журнал доступа, создание со ссылкой,
+ * перевыпуск, отзыв ссылки, отвязка и восстановление. Права `operators.view` / `operators.manage`
+ * и региональная зона менеджера — как на бэкенде; ошибки — `OPERATOR_PHONE_TAKEN`, `OPERATOR_STATE_CONFLICT`,
+ * 503 (телефон на `0503`), 403 чужой регион.
+ */
+export function createOperatorHandlers(ctx: MockContext): OperatorHandlers {
+  return {
+    listOperators: async (query) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "view");
+      const found = visibleOperators(ctx)
+        .map((item) => item.operator)
+        .filter((operator) => matchesQuery(operator, query))
+        .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"));
+      return paginate(found, query.page ?? 1, query.page_size ?? DEFAULT_PAGE_SIZE);
+    },
+    getOperator: async (id) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "view");
+      return findOperator(ctx, id).operator;
+    },
+    listOperatorAccessEvents: async (id, query) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "view");
+      return paginate(
+        findOperator(ctx, id).events,
+        query.page ?? 1,
+        query.page_size ?? DEFAULT_PAGE_SIZE,
+      );
+    },
+    createOperator: async (body) => {
+      await ctx.pause();
+      const actor = requireOperatorsPermission(ctx, "manage");
+      const fullName = body.full_name.trim();
+      const region = MOCK_REGIONS.find((item) => item.id === body.region_id);
+      if (fullName === "") {
+        throw validationError([{ path: "full_name", code: "too_small", message: "too_small" }]);
+      }
+      if (!region) {
+        throw validationError([{ path: "region_id", code: "invalid", message: "invalid" }]);
+      }
+      const phone = normalizePhone(body.phone);
+      if (!actor.user.all_regions && !actor.user.regions.some((item) => item.id === region.id)) {
+        throw validationError([{ path: "region_id", code: "invalid", message: "invalid" }]);
+      }
+      const taken = ctx.operators.some(
+        (item) => item.operator.phone === phone && item.operator.status !== "disabled",
+      );
+      if (taken) throw phoneTakenError();
+      if (phone.endsWith(MOCK_BOT_UNAVAILABLE_PHONE_SUFFIX)) throw botUnavailableError();
+      const now = new Date(ctx.now()).toISOString();
+      const operator: Operator = {
+        id: ctx.nextId(),
+        full_name: fullName,
+        phone,
+        region,
+        language: "ru",
+        status: "invited",
+        access: "no_invitation",
+        telegram_id: null,
+        invitation: null,
+        last_login_at: null,
+        created_at: now,
+        updated_at: now,
+      };
+      const record = { operator, events: [] };
+      ctx.operators.push(record);
+      const issued = issueInvitation(ctx, record);
+      logEvent(ctx, record, "invite_created");
+      return issued;
+    },
+    reissueOperatorInvitation: async (id) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "manage");
+      const record = findOperator(ctx, id);
+      if (record.operator.status !== "invited") {
+        throw stateConflictError(record.operator.status, ["invited"]);
+      }
+      const previous = record.operator.invitation?.id ?? null;
+      revokeActiveInvitation(ctx, record);
+      const issued = issueInvitation(ctx, record);
+      logEvent(ctx, record, "invite_reissued", { previous_invitation_id: previous });
+      return issued;
+    },
+    revokeOperatorInvitation: async (id) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "manage");
+      const record = findOperator(ctx, id);
+      const invitationId = record.operator.invitation?.id ?? null;
+      if (revokeActiveInvitation(ctx, record)) {
+        record.operator = { ...record.operator, access: "no_invitation" };
+        logEvent(ctx, record, "invite_revoked", { invitation_revoked: invitationId });
+      }
+      return record.operator;
+    },
+    revokeOperatorAccess: async (id) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "manage");
+      const record = findOperator(ctx, id);
+      if (record.operator.status === "disabled") return record.operator;
+      revokeActiveInvitation(ctx, record);
+      record.operator = {
+        ...record.operator,
+        status: "disabled",
+        access: "unlinked",
+        updated_at: new Date(ctx.now()).toISOString(),
+      };
+      logEvent(ctx, record, "access_disabled", { sessions_revoked: 1, released_task_id: null });
+      return record.operator;
+    },
+    restoreOperatorAccess: async (id) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "manage");
+      const record = findOperator(ctx, id);
+      if (record.operator.status !== "disabled") {
+        throw stateConflictError(record.operator.status, ["disabled"]);
+      }
+      const issued = issueInvitation(ctx, record);
+      logEvent(ctx, record, "access_restored");
+      logEvent(ctx, record, "invite_created");
+      return issued;
+    },
+  };
+}

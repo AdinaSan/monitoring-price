@@ -1,0 +1,217 @@
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  and,
+  asc,
+  count,
+  eq,
+  ilike,
+  inArray,
+  isNotNull,
+  isNull,
+  or,
+  type SQL,
+} from 'drizzle-orm';
+import { BasketVersionStatus, UserStatus } from '../../common/enums';
+import { DRIZZLE } from '../../database/database.constants';
+import type { Database, DbExecutor } from '../../database/database.types';
+import {
+  basketCompetitors,
+  basketItems,
+  basketSchedules,
+  basketStores,
+  basketVersions,
+  baskets,
+  users,
+} from '../../database/schema';
+import { OFFICE_ROLES } from '../access/permission.enum';
+import { BasketArchiveFilter } from './baskets.constants';
+import { containsPattern } from './search-pattern';
+
+export type BasketRow = typeof baskets.$inferSelect;
+export type ScheduleRow = typeof basketSchedules.$inferSelect;
+export type BasketInsert = Pick<
+  typeof baskets.$inferInsert,
+  'code' | 'name' | 'description' | 'ownerId' | 'updatedBy'
+>;
+export type BasketPatch = Partial<
+  Pick<
+    BasketRow,
+    'name' | 'description' | 'ownerId' | 'archivedAt' | 'updatedBy'
+  >
+>;
+
+export interface BasketRecord {
+  basket: BasketRow;
+  ownerName: string | null;
+  schedule: ScheduleRow | null;
+  version: typeof basketVersions.$inferSelect | null;
+  itemsCount: number;
+  competitorsCount: number;
+  storesCount: number;
+}
+
+export interface BasketListFilter {
+  archive: BasketArchiveFilter;
+  search?: string;
+  limit: number;
+  offset: number;
+}
+
+/** Корзины с расписанием, активной версией и счётчиками (BE-2.06). */
+@Injectable()
+export class BasketsRepository {
+  constructor(@Inject(DRIZZLE) private readonly db: Database) {}
+
+  transaction<T>(work: (tx: DbExecutor) => Promise<T>): Promise<T> {
+    return this.db.transaction(work);
+  }
+
+  async list(
+    filter: BasketListFilter,
+  ): Promise<{ rows: BasketRecord[]; total: number }> {
+    const where = and(
+      this.archiveCondition(filter.archive),
+      this.search(filter.search),
+    );
+    const [rows, [total]] = await Promise.all([
+      this.query(this.db)
+        .where(where)
+        .orderBy(asc(baskets.code))
+        .limit(filter.limit)
+        .offset(filter.offset),
+      this.db.select({ value: count() }).from(baskets).where(where),
+    ]);
+    return {
+      rows: rows.map((row) => this.toRecord(row)),
+      total: total?.value ?? 0,
+    };
+  }
+
+  async find(
+    id: string,
+    executor: DbExecutor = this.db,
+  ): Promise<BasketRecord | undefined> {
+    const [row] = await this.query(executor).where(eq(baskets.id, id));
+    return row === undefined ? undefined : this.toRecord(row);
+  }
+
+  /** Строка корзины с блокировкой до конца транзакции (изменения не теряются при гонке). */
+  async lock(tx: DbExecutor, id: string): Promise<BasketRow | undefined> {
+    const [row] = await tx
+      .select()
+      .from(baskets)
+      .where(eq(baskets.id, id))
+      .for('update');
+    return row;
+  }
+
+  async insert(tx: DbExecutor, values: BasketInsert): Promise<BasketRow> {
+    const [row] = await tx.insert(baskets).values(values).returning();
+    if (row === undefined) {
+      throw new Error('Basket insert returned no row');
+    }
+    return row;
+  }
+
+  async update(tx: DbExecutor, id: string, patch: BasketPatch): Promise<void> {
+    await tx.update(baskets).set(patch).where(eq(baskets.id, id));
+  }
+
+  async upsertSchedule(
+    tx: DbExecutor,
+    values: Omit<typeof basketSchedules.$inferInsert, 'id'>,
+  ): Promise<void> {
+    await tx
+      .insert(basketSchedules)
+      .values(values)
+      .onConflictDoUpdate({
+        target: basketSchedules.basketId,
+        set: {
+          frequency: values.frequency,
+          startWeekday: values.startWeekday,
+          collectionDays: values.collectionDays,
+          isActive: values.isActive,
+          updatedBy: values.updatedBy,
+        },
+      });
+  }
+
+  /** Действующий сотрудник офиса — кандидат в ответственные. */
+  async isActiveOfficeUser(id: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(
+        and(
+          eq(users.id, id),
+          inArray(users.role, [...OFFICE_ROLES]),
+          eq(users.status, UserStatus.Active),
+          isNull(users.archivedAt),
+        ),
+      );
+    return row !== undefined;
+  }
+
+  private query(executor: DbExecutor) {
+    return executor
+      .select({
+        basket: baskets,
+        ownerName: users.fullName,
+        schedule: basketSchedules,
+        version: basketVersions,
+        itemsCount: executor.$count(
+          basketItems,
+          eq(basketItems.versionId, basketVersions.id),
+        ),
+        competitorsCount: executor.$count(
+          basketCompetitors,
+          eq(basketCompetitors.basketId, baskets.id),
+        ),
+        storesCount: executor.$count(
+          basketStores,
+          eq(basketStores.basketId, baskets.id),
+        ),
+      })
+      .from(baskets)
+      .leftJoin(users, eq(users.id, baskets.ownerId))
+      .leftJoin(basketSchedules, eq(basketSchedules.basketId, baskets.id))
+      .leftJoin(
+        basketVersions,
+        and(
+          eq(basketVersions.basketId, baskets.id),
+          eq(basketVersions.status, BasketVersionStatus.Active),
+        ),
+      );
+  }
+
+  private toRecord(row: {
+    basket: BasketRow;
+    ownerName: string | null;
+    schedule: ScheduleRow | null;
+    version: typeof basketVersions.$inferSelect | null;
+    itemsCount: number;
+    competitorsCount: number;
+    storesCount: number;
+  }): BasketRecord {
+    return { ...row, itemsCount: row.version === null ? 0 : row.itemsCount };
+  }
+
+  private archiveCondition(filter: BasketArchiveFilter): SQL | undefined {
+    switch (filter) {
+      case BasketArchiveFilter.Active:
+        return isNull(baskets.archivedAt);
+      case BasketArchiveFilter.Archived:
+        return isNotNull(baskets.archivedAt);
+      case BasketArchiveFilter.All:
+        return undefined;
+    }
+  }
+
+  private search(value: string | undefined): SQL | undefined {
+    if (value === undefined) {
+      return undefined;
+    }
+    const pattern = containsPattern(value);
+    return or(ilike(baskets.code, pattern), ilike(baskets.name, pattern));
+  }
+}

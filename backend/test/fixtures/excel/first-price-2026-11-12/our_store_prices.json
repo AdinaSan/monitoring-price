@@ -1,0 +1,1652 @@
+[
+  {
+    "sap_code": "113000006-00144",
+    "store_code": "K097",
+    "price": 39990
+  },
+  {
+    "sap_code": "113000006-00144",
+    "store_code": "K083",
+    "price": 39990
+  },
+  {
+    "sap_code": "113000006-00144",
+    "store_code": "K102",
+    "price": 39990
+  },
+  {
+    "sap_code": "114010003-00054",
+    "store_code": "K097",
+    "price": 44700
+  },
+  {
+    "sap_code": "114010003-00054",
+    "store_code": "K083",
+    "price": 44700
+  },
+  {
+    "sap_code": "114010003-00054",
+    "store_code": "K102",
+    "price": 44700
+  },
+  {
+    "sap_code": "U02030301-00009",
+    "store_code": "K097",
+    "price": 89990
+  },
+  {
+    "sap_code": "U02030301-00009",
+    "store_code": "K083",
+    "price": 89990
+  },
+  {
+    "sap_code": "U02030301-00009",
+    "store_code": "K102",
+    "price": 89990
+  },
+  {
+    "sap_code": "122000010-00051",
+    "store_code": "K097",
+    "price": 18990
+  },
+  {
+    "sap_code": "122000010-00051",
+    "store_code": "K083",
+    "price": 18990
+  },
+  {
+    "sap_code": "122000010-00051",
+    "store_code": "K102",
+    "price": 18990
+  },
+  {
+    "sap_code": "122000012-00019",
+    "store_code": "K097",
+    "price": 3890
+  },
+  {
+    "sap_code": "122000012-00019",
+    "store_code": "K083",
+    "price": 3890
+  },
+  {
+    "sap_code": "122000012-00019",
+    "store_code": "K102",
+    "price": 3890
+  },
+  {
+    "sap_code": "137030201-00071",
+    "store_code": "K097",
+    "price": 10890
+  },
+  {
+    "sap_code": "137030201-00071",
+    "store_code": "K083",
+    "price": 10890
+  },
+  {
+    "sap_code": "137030201-00071",
+    "store_code": "K102",
+    "price": 10890
+  },
+  {
+    "sap_code": "137030201-00072",
+    "store_code": "K097",
+    "price": 11890
+  },
+  {
+    "sap_code": "137030201-00072",
+    "store_code": "K083",
+    "price": 11890
+  },
+  {
+    "sap_code": "137030201-00072",
+    "store_code": "K102",
+    "price": 11890
+  },
+  {
+    "sap_code": "137030201-00073",
+    "store_code": "K097",
+    "price": 12890
+  },
+  {
+    "sap_code": "137030201-00073",
+    "store_code": "K083",
+    "price": 12890
+  },
+  {
+    "sap_code": "137030201-00073",
+    "store_code": "K102",
+    "price": 12890
+  },
+  {
+    "sap_code": "136010102-00047",
+    "store_code": "K097",
+    "price": 12490
+  },
+  {
+    "sap_code": "136010102-00047",
+    "store_code": "K083",
+    "price": 12490
+  },
+  {
+    "sap_code": "136010102-00047",
+    "store_code": "K102",
+    "price": 12490
+  },
+  {
+    "sap_code": "136090201-00136",
+    "store_code": "K097",
+    "price": 39990
+  },
+  {
+    "sap_code": "136090201-00136",
+    "store_code": "K083",
+    "price": 39990
+  },
+  {
+    "sap_code": "136090201-00136",
+    "store_code": "K102",
+    "price": 39990
+  },
+  {
+    "sap_code": "136050201-00021",
+    "store_code": "K097",
+    "price": 39990
+  },
+  {
+    "sap_code": "136050201-00021",
+    "store_code": "K083",
+    "price": 39990
+  },
+  {
+    "sap_code": "136050201-00021",
+    "store_code": "K102",
+    "price": 39990
+  },
+  {
+    "sap_code": "136090201-00096",
+    "store_code": "K097",
+    "price": 39990
+  },
+  {
+    "sap_code": "136090201-00096",
+    "store_code": "K083",
+    "price": 39990
+  },
+  {
+    "sap_code": "136090201-00096",
+    "store_code": "K102",
+    "price": 39990
+  },
+  {
+    "sap_code": "160030102-00004",
+    "store_code": "K097",
+    "price": 23890
+  },
+  {
+    "sap_code": "160030102-00004",
+    "store_code": "K083",
+    "price": 23890
+  },
+  {
+    "sap_code": "160030102-00004",
+    "store_code": "K102",
+    "price": 23890
+  },
+  {
+    "sap_code": "160030102-00005",
+    "store_code": "K097",
+    "price": 44890
+  },
+  {
+    "sap_code": "160030102-00005",
+    "store_code": "K083",
+    "price": 44890
+  },
+  {
+    "sap_code": "160030102-00005",
+    "store_code": "K102",
+    "price": 44890
+  },
+  {
+    "sap_code": "158020201-00034",
+    "store_code": "K097",
+    "price": 17990
+  },
+  {
+    "sap_code": "158020201-00034",
+    "store_code": "K083",
+    "price": 17990
+  },
+  {
+    "sap_code": "158020201-00034",
+    "store_code": "K102",
+    "price": 17990
+  },
+  {
+    "sap_code": "158020201-00035",
+    "store_code": "K097",
+    "price": 39990
+  },
+  {
+    "sap_code": "158020201-00035",
+    "store_code": "K083",
+    "price": 39990
+  },
+  {
+    "sap_code": "158020201-00035",
+    "store_code": "K102",
+    "price": 39990
+  },
+  {
+    "sap_code": "159020101-00018",
+    "store_code": "K097",
+    "price": 8890
+  },
+  {
+    "sap_code": "159020101-00018",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "159020101-00018",
+    "store_code": "K102",
+    "price": 8890
+  },
+  {
+    "sap_code": "159020101-00019",
+    "store_code": "K097",
+    "price": 22190
+  },
+  {
+    "sap_code": "159020101-00019",
+    "store_code": "K083",
+    "price": 19890
+  },
+  {
+    "sap_code": "159020101-00019",
+    "store_code": "K102",
+    "price": 22190
+  },
+  {
+    "sap_code": "157020103-00013",
+    "store_code": "K097",
+    "price": 6890
+  },
+  {
+    "sap_code": "157020103-00013",
+    "store_code": "K083",
+    "price": 6890
+  },
+  {
+    "sap_code": "157020103-00013",
+    "store_code": "K102",
+    "price": 6890
+  },
+  {
+    "sap_code": "157020103-00014",
+    "store_code": "K097",
+    "price": 14490
+  },
+  {
+    "sap_code": "157020103-00014",
+    "store_code": "K083",
+    "price": 14490
+  },
+  {
+    "sap_code": "157020103-00014",
+    "store_code": "K102",
+    "price": 14490
+  },
+  {
+    "sap_code": "157020103-00007",
+    "store_code": "K097",
+    "price": 4890
+  },
+  {
+    "sap_code": "157020103-00007",
+    "store_code": "K083",
+    "price": 4890
+  },
+  {
+    "sap_code": "157020103-00007",
+    "store_code": "K102",
+    "price": 4890
+  },
+  {
+    "sap_code": "108020002-00010",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "108020002-00010",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "108020002-00010",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "108020002-00011",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "108020002-00011",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "108020002-00011",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "108050002-00010",
+    "store_code": "K097",
+    "price": 4890
+  },
+  {
+    "sap_code": "108050002-00010",
+    "store_code": "K083",
+    "price": 4890
+  },
+  {
+    "sap_code": "108050002-00010",
+    "store_code": "K102",
+    "price": 4890
+  },
+  {
+    "sap_code": "108050002-00011",
+    "store_code": "K097",
+    "price": 4890
+  },
+  {
+    "sap_code": "108050002-00011",
+    "store_code": "K083",
+    "price": 4890
+  },
+  {
+    "sap_code": "108050002-00011",
+    "store_code": "K102",
+    "price": 4890
+  },
+  {
+    "sap_code": "108060002-00009",
+    "store_code": "K097",
+    "price": 4890
+  },
+  {
+    "sap_code": "108060002-00009",
+    "store_code": "K083",
+    "price": 4890
+  },
+  {
+    "sap_code": "108060002-00009",
+    "store_code": "K102",
+    "price": 4890
+  },
+  {
+    "sap_code": "150010101-00100",
+    "store_code": "K097",
+    "price": 2690
+  },
+  {
+    "sap_code": "150010101-00100",
+    "store_code": "K083",
+    "price": 2690
+  },
+  {
+    "sap_code": "150010101-00100",
+    "store_code": "K102",
+    "price": 2690
+  },
+  {
+    "sap_code": "150010101-00099",
+    "store_code": "K097",
+    "price": 1890
+  },
+  {
+    "sap_code": "150010101-00099",
+    "store_code": "K083",
+    "price": 1890
+  },
+  {
+    "sap_code": "150010101-00099",
+    "store_code": "K102",
+    "price": 1890
+  },
+  {
+    "sap_code": "D01040204-00004",
+    "store_code": "K097",
+    "price": 3090
+  },
+  {
+    "sap_code": "D01040204-00004",
+    "store_code": "K083",
+    "price": 3090
+  },
+  {
+    "sap_code": "D01040204-00004",
+    "store_code": "K102",
+    "price": 3090
+  },
+  {
+    "sap_code": "D01040204-00002",
+    "store_code": "K097",
+    "price": 3090
+  },
+  {
+    "sap_code": "D01040204-00002",
+    "store_code": "K083",
+    "price": 3090
+  },
+  {
+    "sap_code": "D01040204-00002",
+    "store_code": "K102",
+    "price": 3090
+  },
+  {
+    "sap_code": "150040101-00085",
+    "store_code": "K097",
+    "price": 15890
+  },
+  {
+    "sap_code": "150040101-00085",
+    "store_code": "K083",
+    "price": 13990
+  },
+  {
+    "sap_code": "150040101-00085",
+    "store_code": "K102",
+    "price": 15890
+  },
+  {
+    "sap_code": "150040101-00084",
+    "store_code": "K097",
+    "price": 18890
+  },
+  {
+    "sap_code": "150040101-00084",
+    "store_code": "K083",
+    "price": 17990
+  },
+  {
+    "sap_code": "150040101-00084",
+    "store_code": "K102",
+    "price": 18890
+  },
+  {
+    "sap_code": "150020502-00054",
+    "store_code": "K097",
+    "price": 14490
+  },
+  {
+    "sap_code": "150020502-00054",
+    "store_code": "K083",
+    "price": 14490
+  },
+  {
+    "sap_code": "150020502-00054",
+    "store_code": "K102",
+    "price": 14490
+  },
+  {
+    "sap_code": "150020502-00053",
+    "store_code": "K097",
+    "price": 14990
+  },
+  {
+    "sap_code": "150020502-00053",
+    "store_code": "K083",
+    "price": 14990
+  },
+  {
+    "sap_code": "150020502-00053",
+    "store_code": "K102",
+    "price": 14990
+  },
+  {
+    "sap_code": "150020202-00001",
+    "store_code": "K097",
+    "price": 11490
+  },
+  {
+    "sap_code": "150020202-00001",
+    "store_code": "K083",
+    "price": 11490
+  },
+  {
+    "sap_code": "150020202-00001",
+    "store_code": "K102",
+    "price": 11490
+  },
+  {
+    "sap_code": "150060101-00001",
+    "store_code": "K097",
+    "price": 10990
+  },
+  {
+    "sap_code": "150060101-00001",
+    "store_code": "K083",
+    "price": 10990
+  },
+  {
+    "sap_code": "150060101-00001",
+    "store_code": "K102",
+    "price": 10990
+  },
+  {
+    "sap_code": "150060101-00002",
+    "store_code": "K097",
+    "price": 23990
+  },
+  {
+    "sap_code": "150060101-00002",
+    "store_code": "K083",
+    "price": 23990
+  },
+  {
+    "sap_code": "150060101-00002",
+    "store_code": "K102",
+    "price": 23990
+  },
+  {
+    "sap_code": "150060101-00003",
+    "store_code": "K097",
+    "price": 59490
+  },
+  {
+    "sap_code": "150060101-00003",
+    "store_code": "K083",
+    "price": 59490
+  },
+  {
+    "sap_code": "150060101-00003",
+    "store_code": "K102",
+    "price": 59490
+  },
+  {
+    "sap_code": "150050202-00018",
+    "store_code": "K097",
+    "price": 17890
+  },
+  {
+    "sap_code": "150050202-00018",
+    "store_code": "K083",
+    "price": 17890
+  },
+  {
+    "sap_code": "150050202-00018",
+    "store_code": "K102",
+    "price": 17890
+  },
+  {
+    "sap_code": "150030202-00150",
+    "store_code": "K097",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00150",
+    "store_code": "K083",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00150",
+    "store_code": "K102",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00151",
+    "store_code": "K097",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00151",
+    "store_code": "K083",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00151",
+    "store_code": "K102",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00149",
+    "store_code": "K097",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00149",
+    "store_code": "K083",
+    "price": 11890
+  },
+  {
+    "sap_code": "150030202-00149",
+    "store_code": "K102",
+    "price": 11890
+  },
+  {
+    "sap_code": "139010103-00058",
+    "store_code": "K097",
+    "price": 6890
+  },
+  {
+    "sap_code": "139010103-00058",
+    "store_code": "K083",
+    "price": 6890
+  },
+  {
+    "sap_code": "139010103-00058",
+    "store_code": "K102",
+    "price": 6890
+  },
+  {
+    "sap_code": "139030108-00067",
+    "store_code": "K097",
+    "price": 7890
+  },
+  {
+    "sap_code": "139030108-00067",
+    "store_code": "K083",
+    "price": 7890
+  },
+  {
+    "sap_code": "139030108-00067",
+    "store_code": "K102",
+    "price": 7890
+  },
+  {
+    "sap_code": "152010302-00069",
+    "store_code": "K097",
+    "price": 14990
+  },
+  {
+    "sap_code": "152010302-00069",
+    "store_code": "K083",
+    "price": 14990
+  },
+  {
+    "sap_code": "152010302-00069",
+    "store_code": "K102",
+    "price": 11990
+  },
+  {
+    "sap_code": "152010102-00008",
+    "store_code": "K097",
+    "price": 9890
+  },
+  {
+    "sap_code": "152010102-00008",
+    "store_code": "K083",
+    "price": 9890
+  },
+  {
+    "sap_code": "152010102-00008",
+    "store_code": "K102",
+    "price": 9890
+  },
+  {
+    "sap_code": "152050102-00071",
+    "store_code": "K097",
+    "price": 11990
+  },
+  {
+    "sap_code": "152050102-00071",
+    "store_code": "K083",
+    "price": 11990
+  },
+  {
+    "sap_code": "152050102-00071",
+    "store_code": "K102",
+    "price": 11990
+  },
+  {
+    "sap_code": "140040201-00004",
+    "store_code": "K097",
+    "price": 15990
+  },
+  {
+    "sap_code": "140040201-00004",
+    "store_code": "K083",
+    "price": 15990
+  },
+  {
+    "sap_code": "140040201-00004",
+    "store_code": "K102",
+    "price": 15990
+  },
+  {
+    "sap_code": "140060402-00031",
+    "store_code": "K097",
+    "price": 12990
+  },
+  {
+    "sap_code": "140060402-00031",
+    "store_code": "K083",
+    "price": 12990
+  },
+  {
+    "sap_code": "140060402-00031",
+    "store_code": "K102",
+    "price": 12990
+  },
+  {
+    "sap_code": "140060402-00032",
+    "store_code": "K097",
+    "price": 21990
+  },
+  {
+    "sap_code": "140060402-00032",
+    "store_code": "K083",
+    "price": 21990
+  },
+  {
+    "sap_code": "140060402-00032",
+    "store_code": "K102",
+    "price": 21990
+  },
+  {
+    "sap_code": "101010102-00038",
+    "store_code": "K097",
+    "price": 1590
+  },
+  {
+    "sap_code": "101010102-00038",
+    "store_code": "K083",
+    "price": 1590
+  },
+  {
+    "sap_code": "101010102-00038",
+    "store_code": "K102",
+    "price": 1590
+  },
+  {
+    "sap_code": "101010102-00037",
+    "store_code": "K097",
+    "price": 2490
+  },
+  {
+    "sap_code": "101010102-00037",
+    "store_code": "K083",
+    "price": 2490
+  },
+  {
+    "sap_code": "101010102-00037",
+    "store_code": "K102",
+    "price": 2490
+  },
+  {
+    "sap_code": "101010102-00036",
+    "store_code": "K097",
+    "price": 3490
+  },
+  {
+    "sap_code": "101010102-00036",
+    "store_code": "K083",
+    "price": 3490
+  },
+  {
+    "sap_code": "101010102-00036",
+    "store_code": "K102",
+    "price": 3490
+  },
+  {
+    "sap_code": "105050001-00027",
+    "store_code": "K097",
+    "price": 18790
+  },
+  {
+    "sap_code": "105050001-00027",
+    "store_code": "K083",
+    "price": 16990
+  },
+  {
+    "sap_code": "105050001-00027",
+    "store_code": "K102",
+    "price": 16990
+  },
+  {
+    "sap_code": "118030005-00157",
+    "store_code": "K097",
+    "price": 6290
+  },
+  {
+    "sap_code": "118030005-00157",
+    "store_code": "K083",
+    "price": 6290
+  },
+  {
+    "sap_code": "118030005-00157",
+    "store_code": "K102",
+    "price": 6290
+  },
+  {
+    "sap_code": "118030005-00156",
+    "store_code": "K097",
+    "price": 9490
+  },
+  {
+    "sap_code": "118030005-00156",
+    "store_code": "K083",
+    "price": 9490
+  },
+  {
+    "sap_code": "118030005-00156",
+    "store_code": "K102",
+    "price": 9490
+  },
+  {
+    "sap_code": "128080301-00032",
+    "store_code": "K097",
+    "price": 10890
+  },
+  {
+    "sap_code": "128080301-00032",
+    "store_code": "K083",
+    "price": 10890
+  },
+  {
+    "sap_code": "128080301-00032",
+    "store_code": "K102",
+    "price": 10890
+  },
+  {
+    "sap_code": "128050401-00086",
+    "store_code": "K097",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00086",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00086",
+    "store_code": "K102",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00087",
+    "store_code": "K097",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00087",
+    "store_code": "K083",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00087",
+    "store_code": "K102",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00088",
+    "store_code": "K097",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00088",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00088",
+    "store_code": "K102",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00089",
+    "store_code": "K097",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00089",
+    "store_code": "K083",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00089",
+    "store_code": "K102",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00090",
+    "store_code": "K097",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00090",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00090",
+    "store_code": "K102",
+    "price": 7990
+  },
+  {
+    "sap_code": "128050401-00091",
+    "store_code": "K097",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00091",
+    "store_code": "K083",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050401-00091",
+    "store_code": "K102",
+    "price": 5990
+  },
+  {
+    "sap_code": "128050101-00094",
+    "store_code": "K097",
+    "price": 8890
+  },
+  {
+    "sap_code": "128050101-00094",
+    "store_code": "K083",
+    "price": 8890
+  },
+  {
+    "sap_code": "128050101-00094",
+    "store_code": "K102",
+    "price": 8890
+  },
+  {
+    "sap_code": "128050101-00096",
+    "store_code": "K097",
+    "price": 7390
+  },
+  {
+    "sap_code": "128050101-00096",
+    "store_code": "K083",
+    "price": 7390
+  },
+  {
+    "sap_code": "128050101-00096",
+    "store_code": "K102",
+    "price": 7390
+  },
+  {
+    "sap_code": "128050101-00098",
+    "store_code": "K097",
+    "price": 7390
+  },
+  {
+    "sap_code": "128050101-00098",
+    "store_code": "K083",
+    "price": 7390
+  },
+  {
+    "sap_code": "128050101-00098",
+    "store_code": "K102",
+    "price": 7390
+  },
+  {
+    "sap_code": "128080102-00057",
+    "store_code": "K097",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00057",
+    "store_code": "K083",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00057",
+    "store_code": "K102",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00059",
+    "store_code": "K097",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00059",
+    "store_code": "K083",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00059",
+    "store_code": "K102",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00060",
+    "store_code": "K097",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00060",
+    "store_code": "K083",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00060",
+    "store_code": "K102",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00061",
+    "store_code": "K097",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00061",
+    "store_code": "K083",
+    "price": 19990
+  },
+  {
+    "sap_code": "128080102-00061",
+    "store_code": "K102",
+    "price": 19990
+  },
+  {
+    "sap_code": "128050403-00016",
+    "store_code": "K097",
+    "price": 29990
+  },
+  {
+    "sap_code": "128050403-00016",
+    "store_code": "K083",
+    "price": 29990
+  },
+  {
+    "sap_code": "128050403-00016",
+    "store_code": "K102",
+    "price": 29990
+  },
+  {
+    "sap_code": "128050403-00017",
+    "store_code": "K097",
+    "price": 14490
+  },
+  {
+    "sap_code": "128050403-00017",
+    "store_code": "K083",
+    "price": 14490
+  },
+  {
+    "sap_code": "128050403-00017",
+    "store_code": "K102",
+    "price": 14490
+  },
+  {
+    "sap_code": "128080501-00008",
+    "store_code": "K097",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080501-00008",
+    "store_code": "K083",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080501-00008",
+    "store_code": "K102",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080501-00011",
+    "store_code": "K097",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080501-00011",
+    "store_code": "K083",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080501-00011",
+    "store_code": "K102",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080503-00015",
+    "store_code": "K097",
+    "price": 21990
+  },
+  {
+    "sap_code": "128080503-00015",
+    "store_code": "K083",
+    "price": 21990
+  },
+  {
+    "sap_code": "128080503-00015",
+    "store_code": "K102",
+    "price": 21990
+  },
+  {
+    "sap_code": "128080503-00016",
+    "store_code": "K097",
+    "price": 44990
+  },
+  {
+    "sap_code": "128080503-00016",
+    "store_code": "K083",
+    "price": 44990
+  },
+  {
+    "sap_code": "128080503-00016",
+    "store_code": "K102",
+    "price": 44990
+  },
+  {
+    "sap_code": "128080504-00007",
+    "store_code": "K097",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080504-00007",
+    "store_code": "K083",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080504-00007",
+    "store_code": "K102",
+    "price": 17490
+  },
+  {
+    "sap_code": "128080504-00008",
+    "store_code": "K097",
+    "price": 15590
+  },
+  {
+    "sap_code": "128080504-00008",
+    "store_code": "K083",
+    "price": 15590
+  },
+  {
+    "sap_code": "128080504-00008",
+    "store_code": "K102",
+    "price": 15590
+  },
+  {
+    "sap_code": "128080504-00027",
+    "store_code": "K097",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080504-00027",
+    "store_code": "K083",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080504-00027",
+    "store_code": "K102",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080504-00028",
+    "store_code": "K097",
+    "price": 18390
+  },
+  {
+    "sap_code": "128080504-00028",
+    "store_code": "K083",
+    "price": 18390
+  },
+  {
+    "sap_code": "128080504-00028",
+    "store_code": "K102",
+    "price": 18390
+  },
+  {
+    "sap_code": "128080506-00011",
+    "store_code": "K097",
+    "price": 14890
+  },
+  {
+    "sap_code": "128080506-00011",
+    "store_code": "K083",
+    "price": 14890
+  },
+  {
+    "sap_code": "128080506-00011",
+    "store_code": "K102",
+    "price": 14890
+  },
+  {
+    "sap_code": "128080506-00020",
+    "store_code": "K097",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080506-00020",
+    "store_code": "K083",
+    "price": 17990
+  },
+  {
+    "sap_code": "128080506-00020",
+    "store_code": "K102",
+    "price": 17990
+  },
+  {
+    "sap_code": "138030003-00194",
+    "store_code": "K097",
+    "price": 1490
+  },
+  {
+    "sap_code": "138030003-00194",
+    "store_code": "K083",
+    "price": 1490
+  },
+  {
+    "sap_code": "138030003-00194",
+    "store_code": "K102",
+    "price": 1490
+  },
+  {
+    "sap_code": "140040201-00001",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00001",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00001",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00002",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00002",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00002",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00081",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00081",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "140040201-00081",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00248",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00248",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00248",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00249",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00249",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00249",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00250",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00250",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00250",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00251",
+    "store_code": "K097",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00251",
+    "store_code": "K083",
+    "price": 6490
+  },
+  {
+    "sap_code": "152040103-00251",
+    "store_code": "K102",
+    "price": 6490
+  },
+  {
+    "sap_code": "154060004-00204",
+    "store_code": "K097",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00204",
+    "store_code": "K083",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00204",
+    "store_code": "K102",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00205",
+    "store_code": "K097",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00205",
+    "store_code": "K083",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00205",
+    "store_code": "K102",
+    "price": 6990
+  },
+  {
+    "sap_code": "154060004-00209",
+    "store_code": "K097",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00209",
+    "store_code": "K083",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00209",
+    "store_code": "K102",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00206",
+    "store_code": "K097",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00206",
+    "store_code": "K083",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00206",
+    "store_code": "K102",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00207",
+    "store_code": "K097",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00207",
+    "store_code": "K083",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00207",
+    "store_code": "K102",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00208",
+    "store_code": "K097",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00208",
+    "store_code": "K083",
+    "price": 8990
+  },
+  {
+    "sap_code": "154060004-00208",
+    "store_code": "K102",
+    "price": 8990
+  },
+  {
+    "sap_code": "154020004-00074",
+    "store_code": "K097",
+    "price": 11990
+  },
+  {
+    "sap_code": "154020004-00074",
+    "store_code": "K083",
+    "price": 11990
+  },
+  {
+    "sap_code": "154020004-00074",
+    "store_code": "K102",
+    "price": 11990
+  },
+  {
+    "sap_code": "154020004-00069",
+    "store_code": "K097",
+    "price": 11990
+  },
+  {
+    "sap_code": "154020004-00069",
+    "store_code": "K083",
+    "price": 11990
+  },
+  {
+    "sap_code": "154020004-00069",
+    "store_code": "K102",
+    "price": 11990
+  },
+  {
+    "sap_code": "F05020303-00001",
+    "store_code": "K097",
+    "price": 33390
+  },
+  {
+    "sap_code": "F05020303-00001",
+    "store_code": "K083",
+    "price": 33390
+  },
+  {
+    "sap_code": "F05020303-00001",
+    "store_code": "K102",
+    "price": 33390
+  },
+  {
+    "sap_code": "F05020303-00002",
+    "store_code": "K097",
+    "price": 59890
+  },
+  {
+    "sap_code": "F05020303-00002",
+    "store_code": "K083",
+    "price": 59890
+  },
+  {
+    "sap_code": "F05020303-00002",
+    "store_code": "K102",
+    "price": 59890
+  },
+  {
+    "sap_code": "118040003-00059",
+    "store_code": "K097",
+    "price": 8890
+  },
+  {
+    "sap_code": "118040003-00059",
+    "store_code": "K083",
+    "price": 8890
+  },
+  {
+    "sap_code": "118040003-00059",
+    "store_code": "K102",
+    "price": 8890
+  },
+  {
+    "sap_code": "111010004-00168",
+    "store_code": "K097",
+    "price": 8890
+  },
+  {
+    "sap_code": "111010004-00168",
+    "store_code": "K083",
+    "price": 8890
+  },
+  {
+    "sap_code": "111010004-00168",
+    "store_code": "K102",
+    "price": 8890
+  },
+  {
+    "sap_code": "111010004-00289",
+    "store_code": "K097",
+    "price": 6890
+  },
+  {
+    "sap_code": "111010004-00289",
+    "store_code": "K083",
+    "price": 6890
+  },
+  {
+    "sap_code": "111010004-00289",
+    "store_code": "K102",
+    "price": 6890
+  },
+  {
+    "sap_code": "128090603-00066",
+    "store_code": "K097",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00066",
+    "store_code": "K083",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00066",
+    "store_code": "K102",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00067",
+    "store_code": "K097",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00067",
+    "store_code": "K083",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00067",
+    "store_code": "K102",
+    "price": 14990
+  },
+  {
+    "sap_code": "128090603-00068",
+    "store_code": "K097",
+    "price": 7990
+  },
+  {
+    "sap_code": "128090603-00068",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "128090603-00068",
+    "store_code": "K102",
+    "price": 7990
+  },
+  {
+    "sap_code": "128090603-00069",
+    "store_code": "K097",
+    "price": 7990
+  },
+  {
+    "sap_code": "128090603-00069",
+    "store_code": "K083",
+    "price": 7990
+  },
+  {
+    "sap_code": "128090603-00069",
+    "store_code": "K102",
+    "price": 7990
+  },
+  {
+    "sap_code": "115020304-00070",
+    "store_code": "K097",
+    "price": 22890
+  },
+  {
+    "sap_code": "115020304-00070",
+    "store_code": "K083",
+    "price": 22890
+  },
+  {
+    "sap_code": "115020304-00070",
+    "store_code": "K102",
+    "price": 22890
+  },
+  {
+    "sap_code": "115020102-00090",
+    "store_code": "K097",
+    "price": 33890
+  },
+  {
+    "sap_code": "115020102-00090",
+    "store_code": "K083",
+    "price": 33890
+  },
+  {
+    "sap_code": "115020102-00090",
+    "store_code": "K102",
+    "price": 33890
+  },
+  {
+    "sap_code": "115050101-00030",
+    "store_code": "K097",
+    "price": 15390
+  },
+  {
+    "sap_code": "115050101-00030",
+    "store_code": "K083",
+    "price": 15390
+  },
+  {
+    "sap_code": "115050101-00030",
+    "store_code": "K102",
+    "price": 15390
+  }
+]

@@ -1,0 +1,60 @@
+/** Серьёзность замечания: ошибка блокирует применение файла, предупреждение — нет. */
+export enum ImportIssueSeverity {
+  Error = 'error',
+  Warning = 'warning',
+}
+
+/**
+ * Коды замечаний по строкам и колонкам загрузки xlsx. Админка показывает текст по коду
+ * на языке пользователя (шаблоны RU/UZ/EN — `import-issue-messages.ts`, параметры — `params`).
+ */
+export enum ImportIssueCode {
+  // Ячейка
+  ValueRequired = 'value_required',
+  InvalidNumber = 'invalid_number',
+  InvalidInteger = 'invalid_integer',
+  InvalidDate = 'invalid_date',
+  MustBePositive = 'must_be_positive',
+  MustBeNonNegative = 'must_be_non_negative',
+  ValueTooLarge = 'value_too_large',
+  ValueTooLong = 'value_too_long',
+  InvalidValue = 'invalid_value',
+  InvalidCode = 'invalid_code',
+  InvalidEan = 'invalid_ean',
+  PackIncomplete = 'pack_incomplete',
+  FormulaError = 'formula_error',
+  // Строка и справочники
+  DuplicateInFile = 'duplicate_in_file',
+  SkuNotFound = 'sku_not_found',
+  SkuArchived = 'sku_archived',
+  ManualSku = 'manual_sku',
+  CategoryNotFound = 'category_not_found',
+  CategoryArchived = 'category_archived',
+  // Предупреждения строки
+  PurchasePriceMissing = 'purchase_price_missing',
+  SalesVolumeZero = 'sales_volume_zero',
+  PriceChangeOverThreshold = 'price_change_over_threshold',
+  RegularPriceBelowPrice = 'regular_price_below_price',
+  PromoEnded = 'promo_ended',
+  // Предупреждения файла
+  ColumnMissing = 'column_missing',
+  SalesPeriodFromHeader = 'sales_period_from_header',
+  SalesPeriodMissing = 'sales_period_missing',
+}
+
+const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
+  ImportIssueCode.PurchasePriceMissing,
+  ImportIssueCode.SalesVolumeZero,
+  ImportIssueCode.PriceChangeOverThreshold,
+  ImportIssueCode.RegularPriceBelowPrice,
+  ImportIssueCode.PromoEnded,
+  ImportIssueCode.ColumnMissing,
+  ImportIssueCode.SalesPeriodFromHeader,
+  ImportIssueCode.SalesPeriodMissing,
+]);
+
+export function severityOf(code: ImportIssueCode): ImportIssueSeverity {
+  return WARNINGS.has(code)
+    ? ImportIssueSeverity.Warning
+    : ImportIssueSeverity.Error;
+}

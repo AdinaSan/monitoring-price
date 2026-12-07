@@ -1,0 +1,54 @@
+# Локальная инфраструктура разработки «Мониторинг цен Korzinka».
+# Запуск: bun run infra:up (из корня репозитория).
+# Все значения берутся из переменных окружения с дефолтами — см. docker/.env.example.
+
+name: price-monitoring
+
+services:
+  postgres:
+    image: postgres:${POSTGRES_VERSION:-19}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-price_monitoring}
+      POSTGRES_USER: ${POSTGRES_USER:-pm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pm}
+      TZ: ${PM_TZ:-Asia/Tashkent}
+    volumes:
+      # PostgreSQL 18+ образ хранит данные в подкаталоге версии, поэтому монтируем /var/lib/postgresql.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  redis:
+    image: redis:${REDIS_VERSION:-8}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  mailpit:
+    # Перехватывает письма разработки: SMTP-сервер на 1025, веб-интерфейс на 8025.
+    # Письма не уходят во внешнюю почту (в проде — SMTP Gmail, см. docker/README.md).
+    image: axllent/mailpit:${MAILPIT_VERSION:-v1.34.1}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+
+volumes:
+  postgres-data:
+  redis-data:

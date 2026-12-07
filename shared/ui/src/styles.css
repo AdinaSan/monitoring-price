@@ -1,0 +1,12 @@
+/*
+ * @pm/ui — стили кита. Подключать в CSS приложения после темы:
+ *
+ *   @import "tailwindcss";
+ *   @import "@pm/design-system/theme.css";
+ *   @import "@pm/ui/styles.css";
+ *
+ * @source говорит Tailwind сканировать классы компонентов кита (путь относительно этого файла).
+ */
+@import "tw-animate-css";
+
+@source "./";

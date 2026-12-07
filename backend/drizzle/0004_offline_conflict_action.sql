@@ -1,0 +1,1 @@
+ALTER TYPE "public"."row_event_action" ADD VALUE 'offline_conflict';

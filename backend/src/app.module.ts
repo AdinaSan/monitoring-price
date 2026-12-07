@@ -1,0 +1,118 @@
+import { Module } from '@nestjs/common';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { LoggerModule } from 'nestjs-pino';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { createLoggerParams } from './common/logging/logger.config';
+import { createValidationPipe } from './common/pipes/validation.pipe';
+import { DomainEventsModule } from './common/events/domain-events.module';
+import { StorageModule } from './common/storage/storage.module';
+import { TimeModule } from './common/time/time.module';
+import { AppConfigModule } from './config/app-config.module';
+import { AppConfigService } from './config/app-config.service';
+import { DatabaseModule } from './database/database.module';
+import { AccessModule } from './modules/access/access.module';
+import { AppAuthModule } from './modules/app-auth/app-auth.module';
+import { AppSessionGuard } from './modules/app-auth/guards/app-session.guard';
+import { PermissionsGuard } from './modules/access/guards/permissions.guard';
+import { CommercialFieldsInterceptor } from './modules/access/interceptors/commercial-fields.interceptor';
+import { AuditModule } from './modules/audit/audit.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { CategoriesModule } from './modules/categories/categories.module';
+import { SkusModule } from './modules/skus/skus.module';
+import { SkuImportModule } from './modules/sku-import/sku-import.module';
+import { PromoTypesModule } from './modules/promo-types/promo-types.module';
+import { NotificationTemplatesModule } from './modules/notification-templates/notification-templates.module';
+import { OfficeMailModule } from './modules/office-mail/office-mail.module';
+import { BotInternalModule } from './modules/bot-internal/bot-internal.module';
+import { HealthModule } from './modules/health/health.module';
+// locations
+import { LocationsModule } from './modules/locations/locations.module';
+import { OurStoresModule } from './modules/our-stores/our-stores.module';
+import { OperatorsModule } from './modules/operators/operators.module';
+import { ParametersModule } from './modules/parameters/parameters.module';
+import { RegionsModule } from './modules/regions/regions.module';
+import { AdminSessionGuard } from './modules/sessions/guards/admin-session.guard';
+import { OriginGuard } from './modules/sessions/guards/origin.guard';
+import { SessionsModule } from './modules/sessions/sessions.module';
+import { UsersModule } from './modules/users/users.module';
+import { RedisModule } from './redis/redis.module';
+// waves
+import { BasketsModule } from './modules/baskets/baskets.module';
+import { BasketVersionsModule } from './modules/basket-versions/basket-versions.module';
+import { WavesModule } from './modules/waves/waves.module';
+import { AssignmentsModule } from './modules/assignments/assignments.module';
+import { QueueModule } from './modules/queue/queue.module';
+// locks
+import { LocksModule } from './modules/locks/locks.module';
+import { AppTasksModule } from './modules/app-tasks/app-tasks.module';
+import { RealtimeModule } from './modules/realtime/realtime.module';
+import { BotOutboxModule } from './modules/bot-outbox/bot-outbox.module';
+// photos
+import { PhotosModule } from './modules/photos/photos.module';
+// rows
+import { AppRowsModule } from './modules/app-rows/app-rows.module';
+import { RowHistoryModule } from './modules/row-history/row-history.module';
+
+@Module({
+  imports: [
+    AppConfigModule,
+    LoggerModule.forRootAsync({
+      inject: [AppConfigService],
+      useFactory: createLoggerParams,
+    }),
+    TimeModule,
+    DomainEventsModule,
+    StorageModule,
+    DatabaseModule,
+    RedisModule,
+    ParametersModule,
+    AuditModule,
+    AccessModule,
+    SessionsModule,
+    AuthModule,
+    AppAuthModule,
+    RegionsModule,
+    UsersModule,
+    OperatorsModule,
+    BotInternalModule,
+    HealthModule,
+    // locations
+    LocationsModule,
+    OurStoresModule,
+    // catalog
+    CategoriesModule,
+    SkusModule,
+    SkuImportModule,
+    PromoTypesModule,
+    NotificationTemplatesModule,
+    OfficeMailModule,
+    // waves
+    BasketsModule,
+    BasketVersionsModule,
+    WavesModule,
+    AssignmentsModule,
+    QueueModule,
+    // locks
+    LocksModule,
+    AppTasksModule,
+    RealtimeModule,
+    BotOutboxModule,
+    PhotosModule,
+    // rows
+    RowHistoryModule,
+    AppRowsModule,
+  ],
+  providers: [
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_PIPE, useFactory: createValidationPipe },
+    // Порядок guard'ов важен: CSRF (Origin) → сессия и principal → права по матрице.
+    // Сессия Mini App — свой guard для `/app/**`; внутренний API бота — ServiceTokenGuard на контроллере.
+    { provide: APP_GUARD, useExisting: OriginGuard },
+    { provide: APP_GUARD, useExisting: AdminSessionGuard },
+    { provide: APP_GUARD, useExisting: AppSessionGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
+    // BE-1.07: закупка и оборот вырезаются из всех ответов, кроме админки с правом.
+    { provide: APP_INTERCEPTOR, useClass: CommercialFieldsInterceptor },
+  ],
+})
+export class AppModule {}

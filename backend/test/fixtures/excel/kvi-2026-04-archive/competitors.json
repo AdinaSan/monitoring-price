@@ -1,0 +1,86 @@
+[
+  {
+    "id": "makro",
+    "name": "Makro",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "K",
+      "regular_price": "M",
+      "comment": "N",
+      "turnover": "L",
+      "pi": "O"
+    }
+  },
+  {
+    "id": "havas",
+    "name": "Havas",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "P",
+      "regular_price": "R",
+      "comment": "S",
+      "turnover": "Q",
+      "pi": "T"
+    }
+  },
+  {
+    "id": "baraka",
+    "name": "Baraka",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "U",
+      "regular_price": "W",
+      "comment": "X",
+      "turnover": "V",
+      "pi": "Y"
+    }
+  },
+  {
+    "id": "olma",
+    "name": "Olma",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "Z",
+      "regular_price": "AB",
+      "comment": "AC",
+      "turnover": "AA",
+      "pi": "AD"
+    }
+  },
+  {
+    "id": "galmart",
+    "name": "Galmart",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AE",
+      "regular_price": "AG",
+      "comment": "AH",
+      "turnover": "AF",
+      "pi": "AI"
+    }
+  },
+  {
+    "id": "m_cosmetic",
+    "name": "M Cosmetic",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AJ",
+      "regular_price": "AL",
+      "comment": "AM",
+      "turnover": "AK",
+      "pi": "AN"
+    }
+  },
+  {
+    "id": "assorti",
+    "name": "Assorti",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AO",
+      "regular_price": "AQ",
+      "comment": "AR",
+      "turnover": "AP",
+      "pi": "AS"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "bazaar": "farkhad",
+    "bazaar_header": "Фархадский",
+    "our_store_code": "K097",
+    "our_price_column": "G",
+    "pair_header": "vs фархадский K097"
+  },
+  {
+    "bazaar": "universam",
+    "bazaar_header": "Универсам",
+    "our_store_code": "K083",
+    "our_price_column": "H",
+    "pair_header": "vs универсам К083"
+  },
+  {
+    "bazaar": "chorsu",
+    "bazaar_header": "Чорсу",
+    "our_store_code": "K102",
+    "our_price_column": "I",
+    "pair_header": "vs Чорсу К102"
+  }
+]

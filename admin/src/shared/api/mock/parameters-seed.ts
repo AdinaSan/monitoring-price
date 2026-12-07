@@ -1,0 +1,213 @@
+import type { SystemParameter } from "../types";
+import type { ParamDef } from "./parameters-defs";
+import { REST_PARAMS } from "./parameters-seed-rest";
+
+const DAY_MINUTES = 1440;
+
+/** Копия справочника параметров бэкенда (`parameter-metadata`, сид): названия, единицы и границы. */
+const CORE_PARAMS: readonly ParamDef[] = [
+  {
+    key: "price_deviation_threshold_percent",
+    group: "tasks",
+    names: [
+      "Порог отклонения цены от прошлой",
+      "Narxning oldingisidan chetlanish chegarasi",
+      "Price deviation threshold",
+    ],
+    description:
+      "Если цена отличается от прошлой волны больше чем на этот процент, оператор видит «Внимание».",
+    type: "integer",
+    value: 30,
+    unit: "percent",
+    min: 1,
+    max: 1000,
+  },
+  {
+    key: "price_ratio_review_threshold",
+    group: "tasks",
+    names: [
+      "Порог отличия цен для проверки",
+      "Tekshiruv uchun narxlar farqi chegarasi",
+      "Price ratio review threshold",
+    ],
+    description: "Строка, где цены отличаются больше чем в это число раз, ждёт проверки офиса.",
+    type: "decimal",
+    value: 2,
+    unit: "ratio",
+    min: 1.1,
+    max: 100,
+  },
+  {
+    key: "lock_timeout_minutes",
+    group: "tasks",
+    names: ["Таймаут блокировки маркета", "Doʻkon bandligi taymauti", "Store lock timeout"],
+    description: "Через сколько минут без активности маркет автоматически освобождается.",
+    type: "integer",
+    value: 180,
+    unit: "minutes",
+    min: 5,
+    max: DAY_MINUTES,
+  },
+  {
+    key: "lock_reminder_minutes",
+    group: "tasks",
+    names: [
+      "Напоминание до автоосвобождения",
+      "Avtomatik boʻshatishdan oldingi eslatma",
+      "Lock expiry reminder",
+    ],
+    description:
+      "За сколько минут до автоосвобождения бот напоминает оператору; меньше таймаута блокировки.",
+    type: "integer",
+    value: 15,
+    unit: "minutes",
+    min: 1,
+    max: DAY_MINUTES,
+  },
+  {
+    key: "free_store_choice_enabled",
+    group: "tasks",
+    names: ["Свободный выбор маркетов", "Doʻkonlarni erkin tanlash", "Free store choice"],
+    description:
+      "Включено — оператор берёт и неназначенные маркеты; выключено — только назначенные.",
+    type: "boolean",
+    value: false,
+  },
+  {
+    key: "invitation_ttl_hours",
+    group: "access",
+    names: ["Срок действия приглашения", "Taklifnoma amal qilish muddati", "Invitation lifetime"],
+    description: "Сколько часов действует ссылка-приглашение оператора.",
+    type: "integer",
+    value: 72,
+    unit: "hours",
+    min: 1,
+    max: 720,
+  },
+  {
+    key: "invitation_revoke_on_phone_mismatch",
+    group: "access",
+    names: [
+      "Гасить приглашение при чужом номере",
+      "Notoʻgʻri raqamda taklifnomani bekor qilish",
+      "Revoke invitation on phone mismatch",
+    ],
+    description: "Включено — после несовпадения номера ссылка гаснет и офис перевыпускает её.",
+    type: "boolean",
+    value: true,
+  },
+  {
+    key: "app_init_data_max_age_seconds",
+    group: "access",
+    names: [
+      "Срок годности initData Mini App",
+      "Mini App initData yaroqlilik muddati",
+      "Mini App initData max age",
+    ],
+    description: "Насколько старым может быть подписанный Telegram initData при входе в Mini App.",
+    type: "integer",
+    value: 86_400,
+    unit: "seconds",
+    min: 60,
+    max: 604_800,
+  },
+  {
+    key: "app_session_ttl_hours",
+    group: "access",
+    names: ["Время жизни сессии Mini App", "Mini App sessiyasi umri", "Mini App session lifetime"],
+    description: "Через сколько часов бездействия сессия оператора истекает.",
+    type: "integer",
+    value: 12,
+    unit: "hours",
+    min: 1,
+    max: 720,
+  },
+  {
+    key: "login_max_failed_attempts",
+    group: "access",
+    names: [
+      "Неудачных попыток входа до блокировки",
+      "Bloklashdan oldingi muvaffaqiyatsiz urinishlar",
+      "Failed sign-in attempts before lockout",
+    ],
+    description: "После стольких неудачных попыток подряд вход в админку блокируется.",
+    type: "integer",
+    value: 5,
+    unit: "count",
+    min: 1,
+    max: 100,
+  },
+  {
+    key: "login_lockout_minutes",
+    group: "access",
+    names: [
+      "Длительность блокировки входа",
+      "Kirishni bloklash davomiyligi",
+      "Sign-in lockout duration",
+    ],
+    description: "На сколько минут блокируется вход после неудачных попыток.",
+    type: "integer",
+    value: 15,
+    unit: "minutes",
+    min: 1,
+    max: DAY_MINUTES,
+  },
+  {
+    key: "admin_session_ttl_hours",
+    group: "access",
+    names: ["Сессия админки", "Admin sessiyasi", "Admin session lifetime"],
+    description: "Через сколько часов бездействия сессия админки истекает.",
+    type: "integer",
+    value: 12,
+    unit: "hours",
+    min: 1,
+    max: 720,
+  },
+  {
+    key: "admin_session_remember_ttl_days",
+    group: "access",
+    names: [
+      "Сессия админки с «Запомнить меня»",
+      "«Eslab qolish» bilan admin sessiyasi",
+      "Admin session lifetime with “Remember me”",
+    ],
+    description: "Срок сессии админки, если сотрудник выбрал «Запомнить меня».",
+    type: "integer",
+    value: 30,
+    unit: "days",
+    min: 1,
+    max: 365,
+  },
+  {
+    key: "password_min_length",
+    group: "access",
+    names: ["Минимальная длина пароля", "Parolning minimal uzunligi", "Minimum password length"],
+    description: "Минимальное число символов пароля сотрудника офиса.",
+    type: "integer",
+    value: 12,
+    unit: "count",
+    min: 8,
+    max: 64,
+  },
+];
+
+const PARAMS: readonly ParamDef[] = [...CORE_PARAMS, ...REST_PARAMS];
+
+export function seedParameters(): SystemParameter[] {
+  return PARAMS.map((def) => ({
+    key: def.key,
+    group: def.group,
+    label: { ru: def.names[0], uz: def.names[1], en: def.names[2] },
+    description: def.description,
+    value_type: def.type,
+    value: def.value,
+    default_value: def.value,
+    is_default: true,
+    unit: def.unit ?? null,
+    min: def.min ?? null,
+    max: def.max ?? null,
+    format: def.format ?? null,
+    updated_at: null,
+    updated_by: null,
+  }));
+}

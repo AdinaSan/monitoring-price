@@ -1,0 +1,26 @@
+{
+  "source_file": "Эталон файла мониторинга upd.xlsx",
+  "sheet": "Лист1",
+  "sheet_state": "visible",
+  "sales_period_header": "Объём продаж (посл 10дн)",
+  "row_pi_formula_shapes": {
+    "havas": {
+      "=c/c": 101
+    },
+    "baraka": {
+      "=c/c": 101
+    }
+  },
+  "note": "Эталон от отдела ценообразования (07.12.2026): шаблон upd, 101 SKU, Havas и Baraka. Итоговые PI в строке 3. Категория в колонке E названием, «Спецификация» (F) везде «Товар к товару». Fairy 450 мл у Baraka — цена за 500 мл без пересчёта (Q-47).",
+  "sku_count": 101,
+  "competitor_count": 2,
+  "competitor_price_records": 196,
+  "found_prices": 136,
+  "anomaly_counts": {
+    "name_whitespace": 1,
+    "pack_comment_with_price": 2,
+    "price_cell_error": 6,
+    "turnover_error_without_price": 6,
+    "zero_price": 60
+  }
+}

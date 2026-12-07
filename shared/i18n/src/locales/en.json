@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "monitoring": "Price monitoring",
+    "store": "Store",
+    "basket": "Basket",
+    "wave": "Wave",
+    "dashboard": "Dashboard",
+    "review": "Review",
+    "photos": "Photos",
+    "warnings": "Warnings",
+    "refs": "Reference data",
+    "operators": "Operators",
+    "indexes": "Price index",
+    "sku_tab": "SKU",
+    "store_tab": "Store"
+  },
+  "common": {
+    "all": "All",
+    "search": "Search",
+    "scan": "Scan",
+    "edit": "Edit",
+    "delete": "Delete",
+    "export": "Export",
+    "export_xlsx": "Export to Excel",
+    "finish": "Finish",
+    "accept": "Accept",
+    "return": "Return",
+    "approve": "Approve",
+    "back_to_list": "Back to list",
+    "release": "Release store",
+    "open_list": "Open list",
+    "of": "of",
+    "error": "Input error",
+    "login": "Login",
+    "cities": "Tashkent",
+    "all_stores": "All stores",
+    "add_widget": "Add widget",
+    "add_photo": "Add photo",
+    "status": "Status",
+    "operator": "Operator",
+    "loading": "Loading",
+    "language": "Language",
+    "page_not_found": "Page not found",
+    "progress": "{{done}} of {{total}}"
+  },
+  "dashboard": {
+    "today": "Today",
+    "by_days": "Days",
+    "collect_by_day": "Collection by wave day"
+  },
+  "status": {
+    "available": "Available",
+    "busy": "Busy",
+    "yours": "Yours",
+    "released_in": "Free in {{minutes}} min",
+    "edited_office": "edited by office",
+    "stage3": "stage 3"
+  },
+  "row_status": {
+    "not_marked": "Not marked",
+    "actual": "Up to date",
+    "entered": "Entered",
+    "attention": "Attention",
+    "rework": "Needs rework",
+    "office_checked": "Checked by office"
+  },
+  "market_status": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "collected": "Collected",
+    "rework": "Needs rework",
+    "approved": "Approved",
+    "not_collected": "Not collected"
+  },
+  "units": {
+    "hours_short": "{{count}}h",
+    "minutes_short": "{{count}}m"
+  },
+  "sku": {
+    "sku_list": "SKU list",
+    "shelf": "Shelf price",
+    "regular": "Regular price",
+    "promo": "Promo",
+    "availability": "Availability",
+    "instock": "In stock",
+    "oos": "Out of stock",
+    "analog": "Substitute",
+    "pack": "Different pack",
+    "comment": "Comment",
+    "photo": "Photo",
+    "next": "Next SKU",
+    "last_price": "Last",
+    "name": "Name",
+    "brand": "Brand",
+    "volume": "Volume/weight",
+    "description": "Description",
+    "photos_count": "Photos: {{count}}"
+  },
+  "promo": {
+    "mech": "Promo mechanics",
+    "m_disc": "Discount %",
+    "m_11": "1+1",
+    "m_card": "Card price"
+  },
+  "review": {
+    "finish_q": "Finish collection?",
+    "unchecked_left_one": "{{count}} row is not marked yet. Finish anyway?",
+    "unchecked_left_other": "{{count}} rows are not marked yet. Finish anyway?",
+    "warn_price": "The price differs from the last one by more than {{threshold}}%. Check for an extra zero and add a photo of the price tag.",
+    "only_warn": "Warnings only",
+    "return_rework": "Return for rework",
+    "send_operator": "Send to operator",
+    "reason_photo": "Retake photo",
+    "reason_price": "Clarify price",
+    "reason_analog": "Clarify substitute",
+    "reason_other": "Other"
+  },
+  "offline": {
+    "offline": "No connection, changes will be saved on your phone",
+    "autosaved": "Saved automatically"
+  },
+  "errors": {
+    "network": "Cannot reach the server. Check your connection and try again.",
+    "unexpected": "The server returned an unexpected error. Try again later.",
+    "unknown": "Something went wrong. Please try again."
+  }
+}

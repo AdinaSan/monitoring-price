@@ -1,0 +1,273 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ink:#000000;--ink-hover:#111111;--on-ink:#ffffff;--text-secondary:#5e5f61;--text-tertiary:#c5c6c8;--bg-page:#f3f3f3;--surface-1:#ffffff;--surface-2:#f0f1f2;--surface-3:#e2e3e5;--border:#e3e3e3;--border-strong:#000000;--brand-red:#d32f37;--scrim:#00000066;--focus-ring:#000000;--status-not-started-bg:#eff1f3;--status-not-started-fg:#454749;--status-in-progress-bg:#fcf4a7;--status-in-progress-fg:#8e4e1d;--status-collected-bg:#c7e8fd;--status-collected-fg:#1e4c62;--status-rework-bg:#f9dcd4;--status-rework-fg:#7e2810;--status-approved-bg:#cffdd1;--status-approved-fg:#21512c;--sku-unchecked-bg:#eff1f3;--sku-unchecked-fg:#454749;--sku-checked-bg:#cffdd1;--sku-checked-fg:#21512c;--sku-warning-bg:#fcf4a7;--sku-warning-fg:#8e4e1d;--sku-error-bg:#fceeeb;--sku-error-fg:#af242a;--sku-promo-bg:#ecdcfc;--sku-promo-fg:#553580;--sku-variant-bg:#e4f3fe;--sku-variant-fg:#394952;--tag-office-edit-bg:#d4e5f1;--tag-office-edit-fg:#394952;--warning-surface:#fdf8c9;--error-surface:#fceeeb;--delta-up:#a13a1d;--delta-down:#2e6b3c;--chart-1:#2e6b3c;--chart-2:#79bc82;--chart-3:#9dadb9;--positive-10:#09200e;--positive-20:#15381c;--positive-30:#21512c;--positive-40:#2e6b3c;--positive-50:#458652;--positive-60:#5ea06a;--positive-70:#79bc82;--positive-80:#93d89b;--positive-90:#aef5b6;--positive-95:#cffdd1;--positive-99:#f7fff4;--negative-10:#370d03;--negative-20:#591a08;--negative-30:#7e2810;--negative-40:#a13a1d;--negative-50:#c25231;--negative-60:#e36b47;--negative-70:#f09173;--negative-80:#f4b7a5;--negative-90:#f9dcd4;--negative-95:#fceeea;--negative-99:#fefbff;--neutral-10:#1a1c1e;--neutral-20:#2f3133;--neutral-30:#454749;--neutral-40:#5d5f61;--neutral-50:#757779;--neutral-60:#8f9193;--neutral-70:#a9abad;--neutral-80:#c5c7c9;--neutral-90:#e1e2e4;--neutral-95:#eff1f3;--neutral-99:#fbfcfe;--neutral-variant-10:#0e1e26;--neutral-variant-20:#23323b;--neutral-variant-30:#394952;--neutral-variant-40:#51606b;--neutral-variant-50:#697984;--neutral-variant-60:#83939e;--neutral-variant-70:#9dadb9;--neutral-variant-80:#b8c9d5;--neutral-variant-90:#d4e5f1;--neutral-variant-95:#e4f3fe;--neutral-variant-99:#fafcff;--complaint-10:#3b0608;--complaint-20:#5f0f13;--complaint-30:#86191e;--complaint-40:#af242a;--complaint-50:#d93239;--complaint-60:#ec605c;--complaint-70:#ef8f89;--complaint-80:#f4b6b1;--complaint-90:#f9dbd8;--complaint-95:#fceeeb;--complaint-99:#fefbff;--suggestion-10:#081e29;--suggestion-20:#133444;--suggestion-30:#1e4c62;--suggestion-40:#2a6481;--suggestion-50:#387fa1;--suggestion-60:#469ac3;--suggestion-70:#64b5df;--suggestion-80:#84d1fb;--suggestion-90:#c7e8fd;--suggestion-95:#e4f3fe;--suggestion-99:#fafcff;--other-10:#27034f;--other-20:#3e1c67;--other-30:#553580;--other-40:#6d4e98;--other-50:#8767b3;--other-60:#a180cf;--other-70:#bd9beb;--other-80:#d6b9fa;--other-90:#ecdcfc;--other-95:#f7ecfe;--other-99:#fefbff;--gratitude-10:#122004;--gratitude-20:#21360a;--gratitude-30:#324f12;--gratitude-40:#446a1c;--gratitude-50:#588427;--gratitude-60:#719f3d;--gratitude-70:#8aba54;--gratitude-80:#a5d76c;--gratitude-90:#c0f484;--gratitude-95:#d9feae;--gratitude-99:#f9ffec;--question-10:#8e4e1d;--question-20:#e68537;--question-30:#edab46;--question-40:#f2c24f;--question-50:#f7d959;--question-60:#fcec60;--question-70:#fcef72;--question-80:#fdf288;--question-90:#fcf4a7;--question-95:#fdf8c9;--question-99:#fffde9;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--tap-min:44px;--radius-tag:6px;--radius-field:10px;--radius-card:12px;--radius-modal:16px;--radius-pill:9999px;--font-sans:"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;--text-page-title:700 64px/68px var(--font-sans);--text-profile-title:700 48px/52px var(--font-sans);--text-section-title:700 24px/30px var(--font-sans);--text-kpi:400 28px/34px var(--font-sans);--text-app-title:700 22px/28px var(--font-sans);--text-price-input:400 28px/34px var(--font-sans);--text-item:400 16px/22px var(--font-sans);--text-body:400 14px/20px var(--font-sans);--text-body-strong:700 14px/20px var(--font-sans);--text-button:700 15px/20px var(--font-sans);--text-label:400 12px/16px var(--font-sans);--text-th:700 12px/16px var(--font-sans);--text-tag:700 12px/16px var(--font-sans);--text-caption:400 11px/14px var(--font-sans);}}</style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Профиль оператора</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/korzinka/tokens.css">
+<link rel="stylesheet" href="ds/korzinka/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.pg{padding:24px 48px 64px;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media (max-width:900px){.pg{padding:16px}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="kz" style="position: relative; min-height: 1200px; background: var(--bg-page); font-family: var(--font-sans);">
+  <dc-import name="AdminHeader" active="none" lang="{{l}}" on-lang="{{setLang}}" hint-size="100%,64px"></dc-import>
+  <main class="pg" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <a class="kz-iconbtn" href="Operators.dc.html" aria-label="{{t.back}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></a>
+      <a class="kz-link" href="Login.dc.html">{{t.logout}}</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+      <span class="kz-avatar kz-avatar--lg">ДЮ</span>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h1 style="margin: 0; font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.01em;">Дилноза Юсупова</h1>
+        <button class="kz-link" style="align-self: flex-start; min-height: 32px;">{{t.edit}}</button>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <section>
+          <h2 class="kz-group__title">{{t.info}}</h2>
+          <div class="kz-group">
+            <sc-for list="{{info}}" as="i" hint-placeholder-count="5">
+              <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">{{i.k}}</span>{{i.v}}</span></div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="kz-group__title">{{t.access}}</h2>
+          <div class="kz-group kz-group--outline" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+              <span class="{{accCls}}">{{accLabel}}</span>
+              <span class="kz-muted">{{accMeta}}</span>
+            </div>
+            <sc-if value="{{newLink}}" hint-placeholder-val="{{false}}">
+              <div class="kz-banner kz-banner--neutral" role="status"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg><span class="kz-banner__text"><span class="kz-banner__title">{{t.linkCreated}}</span>{{t.linkCreatedText}}</span></div>
+            </sc-if>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{sendInvite}}">{{t.sendInvite}}</button>
+              <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{regen}}">{{t.regen}}</button>
+              <sc-if value="{{linked}}" hint-placeholder-val="{{true}}">
+                <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{askUnlink}}">{{t.unlink}}</button>
+              </sc-if>
+            </div>
+            <div>
+              <div style="font-size: 12px; line-height: 16px; color: var(--text-secondary); margin-bottom: 6px;">{{t.log}}</div>
+              <div class="kz-group">
+                <sc-for list="{{log}}" as="g" hint-placeholder-count="4">
+                  <div class="kz-row" style="min-height: 44px; padding: 8px 14px;">
+                    <span class="kz-row__main">{{g.text}}<span class="kz-row__meta">{{g.meta}}</span></span>
+                    <sc-if value="{{g.bad}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--error">{{t.failed}}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <section>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+            <h2 class="kz-group__title" style="margin: 0;">{{t.stores}}</h2>
+            <button class="kz-link" style="min-height: 32px;">+ {{t.assign}}</button>
+          </div>
+          <div class="kz-group kz-group--outline">
+            <sc-for list="{{stores}}" as="s" hint-placeholder-count="4">
+              <a class="kz-row kz-row--link" href="Review.dc.html" style="text-decoration: none;">
+                <span class="kz-row__main">{{s.name}}<span class="kz-row__meta">{{s.meta}}</span></span>
+                <span class="{{s.cls}}">{{s.tag}}</span><span class="kz-chevron"></span>
+              </a>
+            </sc-for>
+          </div>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.mode}}</span>
+            <div class="kz-seg" role="group" style="align-self: flex-start;">
+              <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+                <button class="kz-seg__opt" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+            <h2 class="kz-group__title" style="margin: 0; flex: 1;">{{t.stats}}</h2>
+            <button type="button" class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{toggleCal}}" aria-expanded="{{calOpen}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"></rect><path d="M3 8.5h14M7 2.5v4M13 2.5v4"></path></svg>{{range}}</button>
+          </div>
+          <div class="kz-seg" role="group" aria-label="{{S.period}}" style="align-self: flex-start;">
+            <sc-for list="{{periods}}" as="pp" hint-placeholder-count="4">
+              <button class="kz-seg__opt" aria-pressed="{{pp.on}}" onClick="{{pp.pick}}">{{pp.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{calOpen}}" hint-placeholder-val="{{false}}">
+            <div class="kz-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 340px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{S.prev}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"></path></svg></button>
+                <b>{{S.monthName}}</b>
+                <button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{S.next}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"></path></svg></button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; color: var(--text-secondary);">
+                <sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="padding: 4px 0;">{{w}}</span></sc-for>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; text-align: center;">
+                <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+                  <span class="kz-num" style="height: 36px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: {{c.bg}}; color: {{c.fg}}; border-radius: {{c.r}}; font-weight: {{c.w}};">{{c.d}}</span>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{toggleCal}}">{{S.cancel}}</button>
+                <button class="kz-btn kz-btn--primary kz-btn--sm" onClick="{{toggleCal}}">{{S.apply}}</button>
+              </div>
+            </div>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+            <sc-for list="{{stats}}" as="st" hint-placeholder-count="3">
+              <div class="kz-group" style="padding: 16px; display: flex; flex-direction: column; gap: 4px;"><span class="kz-num" style="font-size: 28px; line-height: 34px;">{{st.v}}</span><span class="kz-muted" style="font-size: 12px; line-height: 16px;">{{st.k}}</span><span class="{{st.dCls}}" style="font-size: 12px; line-height: 16px;">{{st.d}}</span></div>
+            </sc-for>
+          </div>
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;"><h3 class="kz-card__title" style="font-size: 16px; margin: 0;">{{S.chart1}}</h3><span class="kz-muted kz-num" style="font-size: 12px;">{{S.total}}: {{total}}</span></div>
+            <div class="kz-bars" style="height: 140px;">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+                <div class="kz-bars__col" title="{{b.v}}"><span class="kz-num" style="font-size: 11px; text-align: center; color: var(--text-secondary); padding-bottom: 4px;">{{b.v}}</span><div class="kz-bars__seg c1" style="height: {{b.h}};"></div></div>
+              </sc-for>
+            </div>
+            <div class="kz-bars__x"><sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><span>{{b.x}}</span></sc-for></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+            <div class="kz-card" style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 class="kz-card__title" style="font-size: 16px; margin: 0;">{{S.chart2}}</h3>
+              <svg viewBox="0 0 300 120" style="width: 100%; height: 120px; overflow: visible;" aria-hidden="true">
+                <line x1="0" y1="{{thrY}}" x2="300" y2="{{thrY}}" stroke="var(--brand-red)" stroke-dasharray="4 4" stroke-width="1"></line>
+                <text x="300" y="{{thrLabelY}}" text-anchor="end" font-size="10" fill="var(--text-secondary)">{{S.thr}}</text>
+                <polyline points="{{warnPts}}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                <sc-for list="{{warnDots}}" as="wd" hint-placeholder-count="5"><circle cx="{{wd.x}}" cy="{{wd.y}}" r="3.5" fill="var(--surface-1)" stroke="var(--ink)" stroke-width="2"></circle><text x="{{wd.x}}" y="{{wd.ty}}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">{{wd.v}}</text></sc-for>
+              </svg>
+              <div class="kz-bars__x" style="gap: 0;"><sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><span>{{b.x}}</span></sc-for></div>
+            </div>
+            <div class="kz-card" style="display: flex; flex-direction: column; gap: 10px;">
+              <h3 class="kz-card__title" style="font-size: 16px; margin: 0;">{{S.chart3}}</h3>
+              <sc-for list="{{where}}" as="w" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                  <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px;"><span>{{w.name}}</span><span class="kz-num" style="color: var(--text-secondary);">{{w.n}}</span></div>
+                  <div style="height: 8px; border-radius: 4px; background: var(--surface-2);"><div style="height: 8px; border-radius: 4px; background: var(--chart-2); width: {{w.w}};"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{confirm}}" hint-placeholder-val="{{false}}">
+    <div class="kz-scrim" style="position: absolute; inset: 0; align-items: flex-start; padding-top: 200px;">
+      <div class="kz-modal" role="dialog" aria-labelledby="ul-title">
+        <div class="kz-modal__head">
+          <h2 class="kz-modal__title" id="ul-title">{{t.unlinkTitle}}</h2>
+          <button class="kz-iconbtn" aria-label="{{t.cancel}}" onClick="{{cancel}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+        </div>
+        <p style="margin: 0; color: var(--text-secondary); font-size: 16px; line-height: 22px;">{{t.unlinkText}}</p>
+        <div class="kz-modal__foot" style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="kz-btn kz-btn--primary kz-btn--block" onClick="{{doUnlink}}">{{t.unlink}}</button>
+          <button class="kz-btn kz-btn--secondary kz-btn--block" onClick="{{cancel}}">{{t.cancel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","uz","en"],"default":"ru"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: null, acc: 'linked', confirm: false, newLink: false, mode: 'both' };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lang || this.props.lang || 'ru';
+    var D = {
+      ru: { back: 'Назад к операторам', logout: 'Выход', edit: 'Редактировать', info: 'Информация', city: 'Регион', town: 'Город', role: 'Роль', added: 'Добавлен', status: 'Статус', cityV: 'г. Ташкент', townV: 'Ташкент · Юнусабад, Чиланзар, Сергели', roleV: 'Оператор', addedV: '12.09.2026', statusV: 'В маркете · Сеть Б · Юнусабад', access: 'Доступ', linked: 'Привязан к Telegram', waiting: 'Ожидает активации', unlinked: 'Отвязан', linkedMeta: '@dilnoza_yu · 2 ноя, 09:02', waitingMeta: 'Ссылка действует до 5 ноя', unlinkedMeta: 'Бот не отвечает, Mini App закрыт', sendInvite: 'Отправить приглашение', regen: 'Создать новую ссылку', unlink: 'Отвязать Telegram', linkCreated: 'Новая ссылка создана', linkCreatedText: 'Старая ссылка больше не работает. SMS с новой ссылкой отправлено на +998 90 123 45 67.', log: 'Журнал доступа', failed: 'Отказ', l1: 'Приглашение отправлено', l1m: '1 ноя, 18:30 · Малика Турсунова', l2: 'Попытка входа: номер не совпал', l2m: '2 ноя, 08:57 · +998 93 555 12 34', l3: 'Приглашение активировано', l3m: '2 ноя, 09:02 · @dilnoza_yu', l4: 'Telegram отвязан', stores: 'Маркеты за волну', assign: 'Назначить маркет', mode: 'Выбор маркетов', modeAssigned: 'Только назначенные', modeBoth: 'Назначенные и свободный выбор', stats: 'Статистика', visits: 'визитов за волну', avg: 'в среднем на визит', share: 'доля предупреждений', avgV: '1ч 48м', ip: 'В работе', rw: 'На доработке', ap: 'Утверждено', unlinkTitle: 'Отвязать Telegram?', unlinkText: 'Дилноза Ю. больше не сможет войти в бот и Mini App, текущий маркет освободится. Чтобы вернуть доступ, отправьте новое приглашение.', cancel: 'Отмена' },
+      uz: { back: 'Operatorlarga qaytish', logout: 'Chiqish', edit: 'Tahrirlash', info: 'Maʼlumot', city: 'Hudud', town: 'Shahar', role: 'Rol', added: 'Qoʻshilgan', status: 'Holat', cityV: 'Toshkent sh.', townV: 'Toshkent · Yunusobod, Chilonzor, Sergeli', roleV: 'Operator', addedV: '12.09.2026', statusV: 'Doʻkonda · Сеть Б · Юнусабад', access: 'Ruxsat', linked: 'Telegramga biriktirilgan', waiting: 'Faollashtirish kutilmoqda', unlinked: 'Ajratilgan', linkedMeta: '@dilnoza_yu · 2-noy, 09:02', waitingMeta: 'Havola 5-noyabrgacha amal qiladi', unlinkedMeta: 'Bot javob bermaydi, Mini App yopiq', sendInvite: 'Taklifnoma yuborish', regen: 'Yangi havola yaratish', unlink: 'Telegramni ajratish', linkCreated: 'Yangi havola yaratildi', linkCreatedText: 'Eski havola endi ishlamaydi. Yangi havola bilan SMS +998 90 123 45 67 raqamiga yuborildi.', log: 'Ruxsat jurnali', failed: 'Rad etildi', l1: 'Taklifnoma yuborildi', l1m: '1-noy, 18:30 · Малика Турсунова', l2: 'Kirishga urinish: raqam mos kelmadi', l2m: '2-noy, 08:57 · +998 93 555 12 34', l3: 'Taklifnoma faollashtirildi', l3m: '2-noy, 09:02 · @dilnoza_yu', l4: 'Telegram ajratildi', stores: 'Davrdagi doʻkonlar', assign: 'Doʻkon biriktirish', mode: 'Doʻkonlarni tanlash', modeAssigned: 'Faqat biriktirilganlar', modeBoth: 'Biriktirilganlar va erkin tanlov', stats: 'Statistika', visits: 'davrdagi tashriflar', avg: 'tashrifga oʻrtacha', share: 'ogohlantirishlar ulushi', avgV: '1s 48d', ip: 'Jarayonda', rw: 'Qayta ishlashda', ap: 'Tasdiqlandi', unlinkTitle: 'Telegramni ajratasizmi?', unlinkText: 'Dilnoza Yu. endi botga va Mini Appga kira olmaydi, joriy doʻkon boʻshatiladi. Ruxsatni qaytarish uchun yangi taklifnoma yuboring.', cancel: 'Bekor qilish' },
+      en: { back: 'Back to operators', logout: 'Sign out', edit: 'Edit', info: 'Information', city: 'Region', town: 'City', role: 'Role', added: 'Added', status: 'Status', cityV: 'Tashkent city', townV: 'Tashkent · Yunusabad, Chilanzar, Sergeli', roleV: 'Operator', addedV: '12.09.2026', statusV: 'In store · Сеть Б · Юнусабад', access: 'Access', linked: 'Linked to Telegram', waiting: 'Awaiting activation', unlinked: 'Unlinked', linkedMeta: '@dilnoza_yu · Nov 2, 09:02', waitingMeta: 'Link valid until Nov 5', unlinkedMeta: 'The bot does not reply, Mini App is closed', sendInvite: 'Send invitation', regen: 'Create new link', unlink: 'Unlink Telegram', linkCreated: 'New link created', linkCreatedText: 'The old link no longer works. An SMS with the new link was sent to +998 90 123 45 67.', log: 'Access log', failed: 'Denied', l1: 'Invitation sent', l1m: 'Nov 1, 18:30 · Малика Турсунова', l2: 'Sign-in attempt: number did not match', l2m: 'Nov 2, 08:57 · +998 93 555 12 34', l3: 'Invitation activated', l3m: 'Nov 2, 09:02 · @dilnoza_yu', l4: 'Telegram unlinked', stores: 'Stores this wave', assign: 'Assign store', mode: 'Store choice', modeAssigned: 'Assigned only', modeBoth: 'Assigned and free choice', stats: 'Statistics', visits: 'visits this wave', avg: 'average per visit', share: 'warning rate', avgV: '1h 48m', ip: 'In progress', rw: 'Needs rework', ap: 'Approved', unlinkTitle: 'Unlink Telegram?', unlinkText: 'Dilnoza Yu. will no longer be able to sign in to the bot and Mini App, and her current store will be released. Send a new invitation to restore access.', cancel: 'Cancel' }
+    };
+    var t = D[l];
+    var acc = this.state.acc;
+    var ACC = { linked: 'kz-tag kz-tag--checked', waiting: 'kz-tag kz-tag--in-progress', unlinked: 'kz-tag kz-tag--variant' };
+    var log = [{ text: t.l3, meta: t.l3m }, { text: t.l2, meta: t.l2m, bad: true }, { text: t.l1, meta: t.l1m }];
+    if (acc === 'unlinked') log.unshift({ text: t.l4, meta: (l === 'en' ? 'Nov 2' : l === 'uz' ? '2-noy' : '2 ноя') + ', 15:10 · Малика Турсунова' });
+    var stores = [
+      { name: 'Сеть Б · Юнусабад', meta: 'KVI', cls: 'kz-tag kz-tag--in-progress', tag: t.ip },
+      { name: 'Сеть В · Сергели', meta: 'SKVI', cls: 'kz-tag kz-tag--rework', tag: t.rw },
+      { name: 'Сеть А · Чиланзар', meta: 'First Price', cls: 'kz-tag kz-tag--approved', tag: t.ap }
+    ];
+    var per = this.state.period || 'month';
+    var SD = {
+      ru: { period: 'Период', visits: 'визитов', prev: 'Предыдущий месяц', next: 'Следующий месяц', monthName: 'Октябрь 2026', cancel: 'Отмена', apply: 'Применить', chart1: 'Проверено SKU', total: 'Всего', chart2: 'Доля предупреждений, %', thr: 'порог 5%', chart3: 'Где собирала', p: { wave: 'Волна 45', month: 'Месяц', quarter: '3 месяца', custom: 'Свой период' }, ranges: { wave: '2–8 ноя 2026', month: '1–31 окт 2026', quarter: 'авг – окт 2026', custom: '6–24 окт 2026' }, wd: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], days: ['Пн 2', 'Вт 3', 'Ср 4', 'Чт 5', 'Пт 6', 'Сб 7', 'Вс 8'], w: 'Волна ', months: ['Авг', 'Сен', 'Окт'], vs: 'к прошлому периоду' },
+      uz: { period: 'Davr', visits: 'ta tashrif', prev: 'Oldingi oy', next: 'Keyingi oy', monthName: 'Oktyabr 2026', cancel: 'Bekor qilish', apply: 'Qoʻllash', chart1: 'Tekshirilgan SKU', total: 'Jami', chart2: 'Ogohlantirishlar ulushi, %', thr: 'chegara 5%', chart3: 'Qayerda yigʻdi', p: { wave: '45-davr', month: 'Oy', quarter: '3 oy', custom: 'Oʻz davri' }, ranges: { wave: '2–8-noy 2026', month: '1–31-okt 2026', quarter: 'avg – okt 2026', custom: '6–24-okt 2026' }, wd: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], days: ['Du 2', 'Se 3', 'Ch 4', 'Pa 5', 'Ju 6', 'Sh 7', 'Ya 8'], w: '', months: ['Avg', 'Sen', 'Okt'], vs: 'oldingi davrga nisbatan' },
+      en: { period: 'Period', visits: 'visits', prev: 'Previous month', next: 'Next month', monthName: 'October 2026', cancel: 'Cancel', apply: 'Apply', chart1: 'SKUs checked', total: 'Total', chart2: 'Warning rate, %', thr: '5% threshold', chart3: 'Where she collected', p: { wave: 'Wave 45', month: 'Month', quarter: '3 months', custom: 'Custom' }, ranges: { wave: 'Nov 2–8, 2026', month: 'Oct 1–31, 2026', quarter: 'Aug – Oct 2026', custom: 'Oct 6–24, 2026' }, wd: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], days: ['Mo 2', 'Tu 3', 'We 4', 'Th 5', 'Fr 6', 'Sa 7', 'Su 8'], w: 'W', months: ['Aug', 'Sep', 'Oct'], vs: 'vs previous period' }
+    };
+    var S = SD[l];
+    var wl = function (n) { return l === 'uz' ? n + '-davr' : S.w + n; };
+    var PD = {
+      wave: { x: S.days, bars: [96, 0, 0, 0, 0, 0, 0], warn: [2], k: ['1', l === 'en' ? '1h 41m' : l === 'uz' ? '1s 41d' : '1ч 41м', '2%'], dd: ['', '', ''], st: [1, 0, 0, 0] },
+      month: { x: [wl(40), wl(41), wl(42), wl(43), wl(44)], bars: [410, 520, 480, 560, 300], warn: [4.1, 3.2, 2.8, 2.4, 3.0], k: ['27', l === 'en' ? '1h 52m' : l === 'uz' ? '1s 52d' : '1ч 52м', '3%'], dd: ['+4', '−6', '−1 п.п.'], st: [9, 8, 6, 4] },
+      quarter: { x: S.months, bars: [1250, 1900, 2270], warn: [5.2, 3.9, 3.0], k: ['71', l === 'en' ? '1h 58m' : l === 'uz' ? '1s 58d' : '1ч 58м', '4%'], dd: ['+18', '−9', '−2 п.п.'], st: [24, 21, 16, 10] },
+      custom: { x: [wl(41), wl(42), wl(43)], bars: [520, 480, 560], warn: [3.2, 2.8, 2.4], k: ['17', l === 'en' ? '1h 50m' : l === 'uz' ? '1s 50d' : '1ч 50м', '3%'], dd: ['', '', ''], st: [6, 5, 4, 2] }
+    };
+    var P = PD[per];
+    if (l !== 'ru') P.dd = P.dd.map(function (d) { return d.replace(' п.п.', l === 'en' ? ' pp' : ' f.p.'); });
+    P.dd = P.dd.map(function (d) { return d ? d + ' ' + S.vs : ''; });
+    var periods = ['wave', 'month', 'quarter', 'custom'].map(function (k) { return { label: S.p[k], on: per === k, pick: function () { self.setState({ period: k, cal: k === 'custom' }); } }; });
+    var mx = Math.max.apply(null, P.bars) || 1;
+    var bars = P.bars.map(function (v, i) { return { v: v || '', h: Math.round(v / mx * 100) + '%', x: P.x[i] }; });
+    var yOf = function (v) { return Math.round(110 - v / 6 * 100); };
+    var n = P.bars.length, step = 300 / n;
+    var warnDots = P.warn.map(function (v, i) { var x = Math.round(step * i + step / 2); return { x: x, y: yOf(v), ty: yOf(v) - 8, v: String(v).replace('.', l === 'en' ? '.' : ',') }; });
+    var warnPts = warnDots.map(function (d) { return d.x + ',' + d.y; }).join(' ');
+    var WS = ['Сеть Б · Юнусабад', 'Сеть А · Чиланзар', 'Базар Чорсу', 'Сеть В · Сергели'];
+    var smx = Math.max.apply(null, P.st) || 1;
+    var where = WS.map(function (nm, i) { return { name: nm, n: P.st[i], w: Math.round(P.st[i] / smx * 100) + '%' }; });
+    var cells = [];
+    for (var b = 0; b < 3; b++) cells.push({ d: '', bg: 'transparent', fg: 'inherit', r: '0', w: 400 });
+    var r0 = per === 'month' ? 1 : 6, r1 = per === 'month' ? 31 : 24;
+    for (var d = 1; d <= 31; d++) {
+      var inR = d >= r0 && d <= r1, edge = d === r0 || d === r1;
+      cells.push({ d: d, bg: edge ? 'var(--ink)' : inR ? 'var(--surface-2)' : 'transparent', fg: edge ? 'var(--on-ink)' : 'var(--ink)', r: edge ? '999px' : '0', w: edge ? 700 : 400 });
+    }
+    var modes = [['assigned', t.modeAssigned], ['both', t.modeBoth]].map(function (m) { return { label: m[1], on: self.state.mode === m[0], pick: function () { self.setState({ mode: m[0] }); } }; });
+    return {
+      t: t, l: l,
+      info: [{ k: t.city, v: t.cityV }, { k: t.town, v: t.townV }, { k: t.role, v: t.roleV }, { k: 'Telegram', v: '@dilnoza_yu' }, { k: t.added, v: t.addedV }, { k: t.status, v: t.statusV }],
+      accLabel: t[acc], accCls: ACC[acc], accMeta: t[acc + 'Meta'], linked: acc === 'linked', newLink: this.state.newLink,
+      log: log, stores: stores, modes: modes,
+      S: S, periods: periods, range: S.ranges[per], calOpen: !!this.state.cal, toggleCal: function () { self.setState({ cal: !self.state.cal, period: 'custom' }); },
+      wd: S.wd, cells: cells, total: P.bars.reduce(function (a, b) { return a + b; }, 0).toLocaleString('ru-RU').replace(/,/g, ' '),
+      stats: [{ v: P.k[0], k: S.visits, d: P.dd[0], dCls: 'kz-num' }, { v: P.k[1], k: t.avg, d: P.dd[1], dCls: 'kz-num' }, { v: P.k[2], k: t.share, d: P.dd[2], dCls: 'kz-num' }],
+      bars: bars, warnPts: warnPts, warnDots: warnDots, thrY: yOf(5), thrLabelY: yOf(5) - 4, where: where,
+      confirm: this.state.confirm,
+      sendInvite: function () { self.setState({ acc: 'waiting', newLink: false }); },
+      regen: function () { self.setState({ acc: 'waiting', newLink: true }); },
+      askUnlink: function () { self.setState({ confirm: true }); },
+      doUnlink: function () { self.setState({ acc: 'unlinked', confirm: false, newLink: false }); },
+      cancel: function () { self.setState({ confirm: false }); },
+      setLang: function (x) { self.setState({ lang: x }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

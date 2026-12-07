@@ -1,0 +1,96 @@
+import type { NextWavePreview, WaveBlocker } from "../types";
+import { MOCK_TODAY, type MockBasket } from "./baskets-state";
+import { activeVersion } from "./baskets-views";
+
+const DAY_MS = 86_400_000;
+const WEEK_DAYS = 7;
+const TASHKENT_OFFSET = "+05:00";
+const THURSDAY = 4;
+
+function isoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+/** ISO-день недели: 1 — понедельник … 7 — воскресенье. */
+function isoWeekday(date: Date): number {
+  return date.getUTCDay() === 0 ? WEEK_DAYS : date.getUTCDay();
+}
+
+/** ISO-номер недели даты (четверг определяет год). */
+export function isoWeek(date: Date): { year: number; week: number } {
+  const thursday = new Date(date.getTime() + (THURSDAY - isoWeekday(date)) * DAY_MS);
+  const yearStart = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+  const week = Math.floor((thursday.getTime() - yearStart) / DAY_MS / WEEK_DAYS) + 1;
+  return { year: thursday.getUTCFullYear(), week };
+}
+
+function nextWeekday(from: Date, weekday: number): Date {
+  const shift = (weekday - isoWeekday(from) + WEEK_DAYS) % WEEK_DAYS || WEEK_DAYS;
+  return new Date(from.getTime() + shift * DAY_MS);
+}
+
+function firstWeekdayOfMonth(year: number, month: number, weekday: number): Date {
+  const first = new Date(Date.UTC(year, month, 1));
+  return new Date(
+    first.getTime() + ((weekday - isoWeekday(first) + WEEK_DAYS) % WEEK_DAYS) * DAY_MS,
+  );
+}
+
+function blockersOf(row: MockBasket): WaveBlocker[] {
+  const blockers: WaveBlocker[] = [];
+  if (row.archivedAt) blockers.push("basket_archived");
+  if (!row.schedule) blockers.push("schedule_missing");
+  else if (!row.schedule.is_active) blockers.push("schedule_inactive");
+  if (!activeVersion(row)) blockers.push("no_active_version");
+  return blockers;
+}
+
+/** Предпросмотр следующей волны по правилам Q-39: старт 00:00 Ташкента, две недели — от последней волны, месяц — первый день старта. */
+export function previewNextWave(row: MockBasket): NextWavePreview {
+  const blockers = blockersOf(row);
+  const schedule = row.schedule;
+  const empty: NextWavePreview = {
+    basket_id: row.id,
+    frequency: schedule?.frequency ?? null,
+    blockers,
+    due_now: false,
+    iso_year: null,
+    number: null,
+    start_date: null,
+    starts_at: null,
+    ends_at: null,
+    collection_days: null,
+  };
+  if (!schedule) return empty;
+  const today = new Date(`${MOCK_TODAY}T00:00:00Z`);
+  let start = nextWeekday(today, schedule.start_weekday);
+  if (schedule.frequency === "month") {
+    const sameMonth = firstWeekdayOfMonth(
+      today.getUTCFullYear(),
+      today.getUTCMonth(),
+      schedule.start_weekday,
+    );
+    start =
+      sameMonth.getTime() > today.getTime()
+        ? sameMonth
+        : firstWeekdayOfMonth(
+            today.getUTCFullYear(),
+            today.getUTCMonth() + 1,
+            schedule.start_weekday,
+          );
+  } else if (schedule.frequency === "two_weeks") {
+    // В моке последняя волна корзины стартовала на прошлой неделе: следующий цикл — через неделю после ближайшего дня старта.
+    start = new Date(start.getTime() + WEEK_DAYS * DAY_MS);
+  }
+  const { year, week } = isoWeek(start);
+  const date = isoDate(start);
+  return {
+    ...empty,
+    iso_year: year,
+    number: week,
+    start_date: date,
+    starts_at: `${date}T00:00:00${TASHKENT_OFFSET}`,
+    ends_at: `${isoDate(new Date(start.getTime() + schedule.collection_days * DAY_MS))}T00:00:00${TASHKENT_OFFSET}`,
+    collection_days: schedule.collection_days,
+  };
+}

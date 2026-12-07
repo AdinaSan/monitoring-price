@@ -1,0 +1,276 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ink:#000000;--ink-hover:#111111;--on-ink:#ffffff;--text-secondary:#5e5f61;--text-tertiary:#c5c6c8;--bg-page:#f3f3f3;--surface-1:#ffffff;--surface-2:#f0f1f2;--surface-3:#e2e3e5;--border:#e3e3e3;--border-strong:#000000;--brand-red:#d32f37;--scrim:#00000066;--focus-ring:#000000;--status-not-started-bg:#eff1f3;--status-not-started-fg:#454749;--status-in-progress-bg:#fcf4a7;--status-in-progress-fg:#8e4e1d;--status-collected-bg:#c7e8fd;--status-collected-fg:#1e4c62;--status-rework-bg:#f9dcd4;--status-rework-fg:#7e2810;--status-approved-bg:#cffdd1;--status-approved-fg:#21512c;--sku-unchecked-bg:#eff1f3;--sku-unchecked-fg:#454749;--sku-checked-bg:#cffdd1;--sku-checked-fg:#21512c;--sku-warning-bg:#fcf4a7;--sku-warning-fg:#8e4e1d;--sku-error-bg:#fceeeb;--sku-error-fg:#af242a;--sku-promo-bg:#ecdcfc;--sku-promo-fg:#553580;--sku-variant-bg:#e4f3fe;--sku-variant-fg:#394952;--tag-office-edit-bg:#d4e5f1;--tag-office-edit-fg:#394952;--warning-surface:#fdf8c9;--error-surface:#fceeeb;--delta-up:#a13a1d;--delta-down:#2e6b3c;--chart-1:#2e6b3c;--chart-2:#79bc82;--chart-3:#9dadb9;--positive-10:#09200e;--positive-20:#15381c;--positive-30:#21512c;--positive-40:#2e6b3c;--positive-50:#458652;--positive-60:#5ea06a;--positive-70:#79bc82;--positive-80:#93d89b;--positive-90:#aef5b6;--positive-95:#cffdd1;--positive-99:#f7fff4;--negative-10:#370d03;--negative-20:#591a08;--negative-30:#7e2810;--negative-40:#a13a1d;--negative-50:#c25231;--negative-60:#e36b47;--negative-70:#f09173;--negative-80:#f4b7a5;--negative-90:#f9dcd4;--negative-95:#fceeea;--negative-99:#fefbff;--neutral-10:#1a1c1e;--neutral-20:#2f3133;--neutral-30:#454749;--neutral-40:#5d5f61;--neutral-50:#757779;--neutral-60:#8f9193;--neutral-70:#a9abad;--neutral-80:#c5c7c9;--neutral-90:#e1e2e4;--neutral-95:#eff1f3;--neutral-99:#fbfcfe;--neutral-variant-10:#0e1e26;--neutral-variant-20:#23323b;--neutral-variant-30:#394952;--neutral-variant-40:#51606b;--neutral-variant-50:#697984;--neutral-variant-60:#83939e;--neutral-variant-70:#9dadb9;--neutral-variant-80:#b8c9d5;--neutral-variant-90:#d4e5f1;--neutral-variant-95:#e4f3fe;--neutral-variant-99:#fafcff;--complaint-10:#3b0608;--complaint-20:#5f0f13;--complaint-30:#86191e;--complaint-40:#af242a;--complaint-50:#d93239;--complaint-60:#ec605c;--complaint-70:#ef8f89;--complaint-80:#f4b6b1;--complaint-90:#f9dbd8;--complaint-95:#fceeeb;--complaint-99:#fefbff;--suggestion-10:#081e29;--suggestion-20:#133444;--suggestion-30:#1e4c62;--suggestion-40:#2a6481;--suggestion-50:#387fa1;--suggestion-60:#469ac3;--suggestion-70:#64b5df;--suggestion-80:#84d1fb;--suggestion-90:#c7e8fd;--suggestion-95:#e4f3fe;--suggestion-99:#fafcff;--other-10:#27034f;--other-20:#3e1c67;--other-30:#553580;--other-40:#6d4e98;--other-50:#8767b3;--other-60:#a180cf;--other-70:#bd9beb;--other-80:#d6b9fa;--other-90:#ecdcfc;--other-95:#f7ecfe;--other-99:#fefbff;--gratitude-10:#122004;--gratitude-20:#21360a;--gratitude-30:#324f12;--gratitude-40:#446a1c;--gratitude-50:#588427;--gratitude-60:#719f3d;--gratitude-70:#8aba54;--gratitude-80:#a5d76c;--gratitude-90:#c0f484;--gratitude-95:#d9feae;--gratitude-99:#f9ffec;--question-10:#8e4e1d;--question-20:#e68537;--question-30:#edab46;--question-40:#f2c24f;--question-50:#f7d959;--question-60:#fcec60;--question-70:#fcef72;--question-80:#fdf288;--question-90:#fcf4a7;--question-95:#fdf8c9;--question-99:#fffde9;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--tap-min:44px;--radius-tag:6px;--radius-field:10px;--radius-card:12px;--radius-modal:16px;--radius-pill:9999px;--font-sans:"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;--text-page-title:700 64px/68px var(--font-sans);--text-profile-title:700 48px/52px var(--font-sans);--text-section-title:700 24px/30px var(--font-sans);--text-kpi:400 28px/34px var(--font-sans);--text-app-title:700 22px/28px var(--font-sans);--text-price-input:400 28px/34px var(--font-sans);--text-item:400 16px/22px var(--font-sans);--text-body:400 14px/20px var(--font-sans);--text-body-strong:700 14px/20px var(--font-sans);--text-button:700 15px/20px var(--font-sans);--text-label:400 12px/16px var(--font-sans);--text-th:700 12px/16px var(--font-sans);--text-tag:700 12px/16px var(--font-sans);--text-caption:400 11px/14px var(--font-sans);}}</style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Проверка</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/korzinka/tokens.css">
+<link rel="stylesheet" href="ds/korzinka/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.rv{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;padding:24px 32px 48px;box-sizing:border-box}
+.rv-side{flex:0 0 240px}
+.rv-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.rv-panel{flex:1 1 340px;max-width:380px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:900px){.rv{padding:16px}.rv-side{flex:1 1 100%}.rv-side .kz-side{width:auto}.rv-panel{max-width:none}}
+</style>
+</helmet>
+<div class="kz" style="position: relative; min-height: 1100px; background: var(--bg-page); font-family: var(--font-sans);">
+  <dc-import name="AdminHeader" active="review" lang="{{l}}" on-lang="{{setLang}}" role="{{hdrRole}}" hint-size="100%,64px"></dc-import>
+  <div class="rv">
+    <div class="rv-side">
+      <aside class="kz-side" style="border-radius: var(--radius-card);">
+        <sc-for list="{{side}}" as="s" hint-placeholder-count="4">
+          <a class="kz-side__item" href="#" aria-current="{{s.current}}">{{s.label}}<span class="kz-count">{{s.n}}</span></a>
+        </sc-for>
+        <h3 class="kz-side__title">{{t.inwork}}</h3>
+        <sc-for list="{{inwork}}" as="w" hint-placeholder-count="2">
+          <div class="kz-side__card"><div class="kz-side__card-top">{{w.store}}</div><span class="kz-muted">{{w.op}}</span><span class="kz-muted kz-num" style="white-space: normal;">{{w.meta}}</span></div>
+        </sc-for>
+      </aside>
+    </div>
+
+    <section class="rv-main">
+      <div class="kz-card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px;">
+        <span class="kz-tag kz-tag--collected">{{t.collected}}</span>
+        <h1 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; flex: 1 1 260px;">Сеть Б · Юнусабад • KVI</h1>
+        <span class="kz-timer" role="img" aria-label="{{t.sinceCollect}}">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="kz-timer__track" cx="22" cy="22" r="20.5"></circle><circle class="kz-timer__value" cx="22" cy="22" r="20.5" stroke-dasharray="85.9 128.8"></circle></svg>
+          <span class="kz-timer__label">{{t.h2}}</span>
+        </span>
+        <span style="display: inline-flex; align-items: center; gap: 8px;"><span class="kz-avatar kz-avatar--sm">ДЮ</span>Дилноза Юсупова</span>
+        <button class="kz-link" onClick="{{openReturn}}">{{t.returnRework}}</button>
+        <sc-if value="{{isReviewer}}" hint-placeholder-val="{{true}}">
+          <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}"><button class="kz-btn kz-btn--primary kz-btn--rect" onClick="{{sendApprove}}">{{A.send}}</button></sc-if>
+          <sc-if value="{{sentApprove}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--in-progress">{{A.waiting}}</span></sc-if>
+        </sc-if>
+        <sc-if value="{{isApprover}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{notApproved}}" hint-placeholder-val="{{true}}"><button class="kz-btn kz-btn--primary kz-btn--rect" onClick="{{doApprove}}">{{t.approve}}</button></sc-if>
+          <sc-if value="{{approvedNow}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--approved">{{t.approved}}</span></sc-if>
+        </sc-if>
+        <span class="kz-muted" style="flex: 1 1 100%; font-size: 12px; line-height: 16px;">{{approveNote}}</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <div class="kz-seg" role="group">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="2">
+            <button class="kz-seg__opt" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<span class="kz-seg__count">{{f.n}}</span></button>
+          </sc-for>
+        </div>
+        <span style="flex: 1;"></span>
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+          <button class="kz-btn kz-btn--secondary kz-btn--sm">{{acceptSel}}</button>
+        </sc-if>
+      </div>
+
+      <div class="kz-tablecard">
+        <table class="kz-table" style="min-width: 600px;">
+          <thead><tr>
+            <th style="width: 40px;"></th><th>{{t.name}}<span class="kz-sort"></span></th><th class="is-num" style="white-space: nowrap;">{{t.last}}</th><th class="is-num" style="white-space: nowrap;">{{t.shelf}}</th><th class="is-num">±%<span class="kz-sort"></span></th><th>{{t.photo}}</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+              <tr class="{{r.rowCls}}" onClick="{{r.select}}" style="cursor: pointer;">
+                <td><label class="kz-choice" style="min-height: 0; border: 0; padding: 0;"><input type="checkbox" checked="{{r.checked}}" onChange="{{r.toggle}}" aria-label="{{r.name}}"></label></td>
+                <td style="min-width: 220px;"><span style="display: block; font-weight: 700;">{{r.name}}</span><span class="kz-muted kz-num" style="display: block; font-size: 12px; line-height: 16px;">SAP {{r.sap}} · {{r.avail}}</span><span style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;"><span class="{{r.tagCls}}" style="white-space: nowrap;">{{r.tag}}</span><sc-if value="{{r.promo}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--promo">{{t.promo}}</span></sc-if></span></td>
+                <td class="is-num kz-muted">{{r.last}}</td>
+                <td class="is-num">
+                  <sc-if value="{{r.editable}}" hint-placeholder-val="{{false}}">
+                    <span class="kz-cell-edit" style="flex-direction: column; align-items: flex-end; gap: 4px; white-space: nowrap;"><input value="{{editVal}}" onChange="{{onEdit}}" aria-label="{{t.shelf}}"><span class="kz-tag kz-tag--office">{{t.edited}}</span></span>
+                  </sc-if>
+                  <sc-if value="{{r.plain}}" hint-placeholder-val="{{true}}">{{r.shelf}}</sc-if>
+                </td>
+                <td class="{{r.deltaCls}}">{{r.delta}}</td>
+                <td><div class="kz-thumbs"><sc-for list="{{r.thumbs}}" as="p" hint-placeholder-count="1"><span class="kz-thumb" role="img" aria-label="{{t.photo}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="10.5" rx="2"></rect><path d="M7 6l1.2-2h3.6L13 6"></path><circle cx="10" cy="11.25" r="2.75"></circle></svg></span></sc-for><sc-if value="{{r.noPhoto}}" hint-placeholder-val="{{false}}"><span class="kz-muted">—</span></sc-if></div></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="rv-panel">
+      <div class="kz-seg kz-seg--block" role="group">
+        <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="2">
+          <button class="kz-seg__opt" aria-pressed="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{tabSku}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <h3 class="kz-group__title" style="font-size: 20px;">{{sel.name}}</h3>
+            <div class="kz-group">
+              <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">SAP</span><span class="kz-num">{{sel.sap}}</span></span></div>
+              <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">{{t.last}}</span><span class="kz-num">{{sel.last}}</span></span><span class="kz-row__main"><span class="kz-row__meta">{{t.shelf}}</span><span class="kz-num">{{sel.shelf}}</span></span></div>
+              <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">{{t.regular}}</span><span class="kz-num">{{sel.reg}}</span></span><span class="kz-row__main"><span class="kz-row__meta">{{t.availability}}</span>{{sel.avail}}</span></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="kz-group__title" style="font-size: 20px;">{{t.ph_title}}</h3>
+            <div class="kz-card" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px;">
+              <sc-for list="{{promoHist}}" as="ph" hint-placeholder-count="4">
+                <div style="display: grid; grid-template-columns: 72px repeat(8, minmax(0, 1fr)); gap: 3px; align-items: center;">
+                  <span style="font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ph.chain}}</span>
+                  <sc-for list="{{ph.cells}}" as="pc" hint-placeholder-count="8">
+                    <span title="{{pc.tip}}" style="height: 18px; border-radius: 4px; background: {{pc.bg}};"></span>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <div style="display: grid; grid-template-columns: 72px 1fr 1fr; gap: 3px; font-size: 11px; line-height: 14px; color: var(--text-secondary);"><span></span><span>{{t.ph_8w}}</span><span style="text-align: right;">{{t.ph_now}}</span></div>
+              <span style="font-size: 13px; line-height: 18px;">{{t.ph_last}}</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="kz-group__title" style="font-size: 20px;">{{t.photo}}</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+              <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-card); background: var(--neutral-20); position: relative;" role="img" aria-label="{{t.photo}}">
+                <span style="position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; border-radius: 4px; background: var(--surface-1); font-size: 11px;">{{sel.name}}</span>
+              </div>
+              <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-card); background: var(--neutral-30); position: relative;" role="img" aria-label="{{t.photo}}">
+                <span style="position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; border-radius: 4px; background: var(--surface-1); font-size: 11px;">+2 SKU</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="kz-group__title" style="font-size: 20px;">{{t.history}}</h3>
+            <div class="kz-group kz-group--outline">
+              <sc-for list="{{history}}" as="h" hint-placeholder-count="2">
+                <div class="kz-row" style="min-height: 44px;"><span class="kz-row__main">{{h.text}}<span class="kz-row__meta">{{h.meta}}</span></span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <h3 class="kz-group__title" style="font-size: 20px;">{{t.comments}}</h3>
+            <div class="kz-thread">
+              <div class="kz-bubble"><span class="kz-avatar kz-avatar--sm">ДЮ</span><div class="kz-bubble__body"><span class="kz-bubble__who">Дилноза Юсупова</span>Ценник новый, цену подняли вчера.<span class="kz-bubble__time">14:05</span></div></div>
+              <div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--text-secondary);"><span class="kz-tag kz-tag--checked"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg>{{t.acceptedEv}}</span>Малика Т. · 14:21</div>
+              <div class="kz-bubble kz-bubble--own"><div class="kz-bubble__body">Спасибо, приняла.<span class="kz-bubble__time">{{t.delivered}} · 14:21</span></div></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;"><button class="kz-btn kz-btn--secondary kz-btn--sm">{{t.thanks}}</button></div>
+              <div class="kz-search"><label class="kz-field" style="background: var(--surface-1);"><input class="kz-field__input" placeholder="{{t.writeComment}}" aria-label="{{t.comments}}"></label><button class="kz-iconbtn" aria-label="{{t.send}}" style="background: var(--ink); color: var(--on-ink);"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4l14 6-14 6 2.5-6z"></path><path d="M5.5 10H11"></path></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{tabStore}}" hint-placeholder-val="{{false}}">
+        <div class="kz-group">
+          <sc-for list="{{storeInfo}}" as="si" hint-placeholder-count="5">
+            <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">{{si.k}}</span>{{si.v}}</span></div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </aside>
+  </div>
+
+  <sc-if value="{{modal}}" hint-placeholder-val="{{false}}">
+    <div class="kz-scrim" style="position: absolute; inset: 0; align-items: flex-start; padding-top: 140px;">
+      <div class="kz-modal" role="dialog" aria-labelledby="ret-title">
+        <div class="kz-modal__head">
+          <h2 class="kz-modal__title" id="ret-title">{{t.returnRework}}</h2>
+          <button class="kz-iconbtn" aria-label="{{t.close}}" onClick="{{closeReturn}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+        </div>
+        <div class="kz-modal__body">
+          <span class="kz-muted">Сеть Б · Юнусабад • KVI · {{t.rowsSel}}</span>
+          <div class="kz-choices" role="radiogroup" aria-label="{{t.reason}}">
+            <sc-for list="{{reasons}}" as="rs" hint-placeholder-count="4">
+              <label class="kz-choice"><input type="radio" name="reason" checked="{{rs.on}}" onChange="{{rs.pick}}"><span class="kz-choice__text">{{rs.label}}</span></label>
+            </sc-for>
+          </div>
+          <label class="kz-field"><span class="kz-field__label">{{t.comment}}</span><textarea class="kz-field__input" rows="3">Цена на фото 12 900, в строке 129 000. Уточните, пожалуйста.</textarea></label>
+        </div>
+        <div class="kz-modal__foot"><button class="kz-btn kz-btn--primary kz-btn--block" onClick="{{closeReturn}}">{{t.send}}</button></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","uz","en"],"default":"ru"},"modal":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["reviewer","approver"],"default":"reviewer"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: null, filter: 'warn', sel: '110372', checked: { '102917': true, '110372': true }, tab: 'sku', sent: false, appr: false, modal: null, reason: 'price', edit: 32900 };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lang || this.props.lang || 'ru';
+    var D = {
+      ru: { all: 'Все маркеты', ph_title: 'Промо у конкурентов', ph_8w: '8 нед. назад', ph_now: 'эта неделя', ph_last: 'Последнее промо: Хавас, 3–4 недели назад, −15%. Сеть Б — 6–7 недель назад, 1+1.', onReview: 'Собрано', rework: 'На доработке', approved: 'Утверждено', inwork: 'В работе', collected: 'Собрано', sinceCollect: 'С момента сбора 2 часа', h2: '2ч', returnRework: 'Вернуть на доработку', approve: 'Утвердить', onlyWarn: 'Только предупреждения', allRows: 'Все', acceptSel: 'Принять выбранные', name: 'Наименование', last: 'Прошлая цена', shelf: 'Цена на полке', regular: 'Регулярная цена', availability: 'Наличие', promo: 'Промо', photo: 'Фото', comment: 'Комментарий оператора', instock: 'Есть', oos: 'Нет в наличии', checked: 'Проверено', attention: 'Внимание', error: 'Ошибка ввода', edited: 'изменено офисом', skuTab: 'SKU', storeTab: 'Маркет', history: 'История изменений', comments: 'Комментарии', writeComment: 'Комментарий оператору — необязательно', acceptedEv: 'Строка принята', delivered: 'Доставлено оператору', thanks: 'Спасибо!', send: 'Отправить оператору', close: 'Закрыть', reason: 'Причина', rowsSel: 'строк: 2', r_photo: 'Переснять фото', r_price: 'Уточнить цену', r_analog: 'Уточнить аналог', r_other: 'Другое', address: 'Адрес', chain: 'Сеть', format: 'Формат', operator: 'Оператор', visit: 'Время визита', unit: 'сум', h1: 'Дилноза Ю. внесла 129 000', h2t: 'Малика Т. изменила на 32 900', addrV: 'Юнусабадский район, [адрес маркета]', formatV: 'Супермаркет', visitV: '2 ноя, 10:12–12:41' },
+      uz: { all: 'Barcha doʻkonlar', ph_title: 'Raqobatchilardagi aksiyalar', ph_8w: '8 hafta oldin', ph_now: 'shu hafta', ph_last: 'Oxirgi aksiya: Havas, 3–4 hafta oldin, −15%. Tarmoq B — 6–7 hafta oldin, 1+1.', onReview: 'Yigʻildi', rework: 'Qayta ishlashda', approved: 'Tasdiqlandi', inwork: 'Jarayonda', collected: 'Yigʻildi', sinceCollect: 'Yigʻilganiga 2 soat boʻldi', h2: '2s', returnRework: 'Qayta ishlashga qaytarish', approve: 'Tasdiqlash', onlyWarn: 'Faqat ogohlantirishlar', allRows: 'Barchasi', acceptSel: 'Tanlanganlarni qabul qilish', name: 'Nomi', last: 'Oldingi narx', shelf: 'Javondagi narx', regular: 'Odatiy narx', availability: 'Mavjudligi', promo: 'Aksiya', photo: 'Rasm', comment: 'Operator izohi', instock: 'Bor', oos: 'Mavjud emas', checked: 'Tekshirildi', attention: 'Diqqat', error: 'Kiritishda xato', edited: 'ofis tomonidan oʻzgartirildi', skuTab: 'SKU', storeTab: 'Doʻkon', history: 'Oʻzgarishlar tarixi', comments: 'Izohlar', writeComment: 'Operatorga izoh — ixtiyoriy', acceptedEv: 'Qator qabul qilindi', delivered: 'Operatorga yetkazildi', thanks: 'Rahmat!', send: 'Operatorga yuborish', close: 'Yopish', reason: 'Sabab', rowsSel: '2 ta qator', r_photo: 'Rasmni qayta olish', r_price: 'Narxni aniqlashtirish', r_analog: 'Analogni aniqlashtirish', r_other: 'Boshqa', address: 'Manzil', chain: 'Tarmoq', format: 'Format', operator: 'Operator', visit: 'Tashrif vaqti', unit: 'soʻm', h1: 'Dilnoza Yu. 129 000 kiritdi', h2t: 'Malika T. 32 900 ga oʻzgartirdi', addrV: 'Yunusobod tumani, [doʻkon manzili]', formatV: 'Supermarket', visitV: '2-noy, 10:12–12:41' },
+      en: { all: 'All stores', ph_title: 'Competitor promos', ph_8w: '8 wks ago', ph_now: 'this week', ph_last: 'Last promo: Havas, 3–4 weeks ago, −15%. Chain B — 6–7 weeks ago, 1+1.', onReview: 'Collected', rework: 'Needs rework', approved: 'Approved', inwork: 'In progress', collected: 'Collected', sinceCollect: 'Collected 2 hours ago', h2: '2h', returnRework: 'Return for rework', approve: 'Approve', onlyWarn: 'Warnings only', allRows: 'All', acceptSel: 'Accept selected', name: 'Name', last: 'Last price', shelf: 'Shelf price', regular: 'Regular price', availability: 'Availability', promo: 'Promo', photo: 'Photo', comment: 'Operator comment', instock: 'In stock', oos: 'Out of stock', checked: 'Checked', attention: 'Attention', error: 'Input error', edited: 'edited by office', skuTab: 'SKU', storeTab: 'Store', history: 'Change history', comments: 'Comments', writeComment: 'Comment to operator — optional', acceptedEv: 'Row accepted', delivered: 'Delivered to operator', thanks: 'Thank you!', send: 'Send to operator', close: 'Close', reason: 'Reason', rowsSel: '2 rows', r_photo: 'Retake photo', r_price: 'Clarify price', r_analog: 'Clarify substitute', r_other: 'Other', address: 'Address', chain: 'Chain', format: 'Format', operator: 'Operator', visit: 'Visit time', unit: 'UZS', h1: 'Dilnoza Yu. entered 129,000', h2t: 'Malika T. changed it to 32,900', addrV: 'Yunusabad district, [store address]', formatV: 'Supermarket', visitV: 'Nov 2, 10:12–12:41' }
+    };
+    var t = D[l];
+    function grp(n) { return n === null || n === '' ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === 'en' ? ',' : ' '); }
+    var data = [
+      { sap: '104233', name: 'Молоко 2,5% 1 л', last: 12900, shelf: 12900, reg: 12900, delta: 0, av: 'instock', promo: false, ph: 2, st: 'checked', comment: '—' },
+      { sap: '102917', name: 'Сахар-песок 1 кг', last: 13500, shelf: 17900, reg: 17900, delta: 33, av: 'instock', promo: false, ph: 1, st: 'attention', comment: 'Ценник новый', warn: true },
+      { sap: '108544', name: 'Масло подсолнечное 1 л', last: 22900, shelf: 19900, reg: 22900, delta: -13, av: 'instock', promo: true, ph: 1, st: 'checked', comment: 'Скидка 13%' },
+      { sap: '110372', name: 'Рис девзира 1 кг', last: 32000, shelf: 129000, reg: 32000, delta: 303, av: 'instock', promo: false, ph: 1, st: 'error', comment: '—', warn: true, editable: true },
+      { sap: '106615', name: 'Яйца С1, 10 шт', last: 16500, shelf: null, reg: null, delta: null, av: 'oos', promo: false, ph: 0, st: 'checked', comment: 'Полка пустая' },
+      { sap: '101548', name: 'Хлеб формовой 500 г', last: 4500, shelf: 4500, reg: 4500, delta: 0, av: 'instock', promo: false, ph: 0, st: 'checked', comment: '—' }
+    ];
+    var TAGC = { checked: 'kz-tag kz-tag--checked', attention: 'kz-tag kz-tag--warning', error: 'kz-tag kz-tag--error' };
+    var edit = this.state.edit;
+    var rows = data.filter(function (d) { return self.state.filter === 'all' || d.warn; }).map(function (d) {
+      var delta = d.editable ? Math.round((edit - d.last) / d.last * 100) : d.delta;
+      var thumbs = []; for (var i = 0; i < d.ph; i++) thumbs.push({});
+      return {
+        sap: d.sap, name: d.name, last: grp(d.last), shelf: grp(d.shelf), reg: grp(d.reg),
+        delta: delta === null ? '—' : (delta > 0 ? '+' : delta < 0 ? '−' : '') + Math.abs(delta) + '%',
+        deltaCls: 'is-num ' + (delta > 0 ? 'kz-delta-up' : delta < 0 ? 'kz-delta-down' : 'kz-muted'),
+        avail: t[d.av], promo: d.promo, noPromo: !d.promo, thumbs: thumbs, noPhoto: d.ph === 0, comment: d.comment,
+        tag: t[d.st], tagCls: TAGC[d.st], editable: !!d.editable, plain: !d.editable,
+        checked: !!self.state.checked[d.sap], rowCls: self.state.sel === d.sap ? 'is-selected' : '',
+        select: function () { self.setState({ sel: d.sap, tab: 'sku' }); },
+        toggle: function (e) { e.stopPropagation && e.stopPropagation(); var n = Object.assign({}, self.state.checked); n[d.sap] = !n[d.sap]; self.setState({ checked: n }); }
+      };
+    });
+    var s = data.filter(function (d) { return d.sap === self.state.sel; })[0] || data[0];
+    var nSel = Object.keys(this.state.checked).filter(function (k) { return self.state.checked[k]; }).length;
+    var filters = [['warn', t.onlyWarn, 2], ['all', t.allRows, 100]].map(function (f) { return { label: f[1], n: f[2], on: self.state.filter === f[0], pick: function () { self.setState({ filter: f[0] }); } }; });
+    var tabs = [['sku', t.skuTab], ['store', t.storeTab]].map(function (x) { return { label: x[1], on: self.state.tab === x[0], pick: function () { self.setState({ tab: x[0] }); } }; });
+    var reasons = [['photo', t.r_photo], ['price', t.r_price], ['analog', t.r_analog], ['other', t.r_other]].map(function (r) { return { label: r[1], on: self.state.reason === r[0], pick: function () { self.setState({ reason: r[0] }); } }; });
+    var side = [[t.all, 21, ''], [t.onReview, 6, 'page'], [t.rework, 3, ''], [t.approved, 9, '']].map(function (x) { return { label: x[0], n: x[1], current: x[2] || null }; });
+    var H = { ru: 'ч', uz: 's', en: 'h' }[l];
+    var inwork = [
+      { store: 'Сеть Б · Юнусабад', op: 'Дилноза Юсупова', meta: 'KVI • 2' + H + ' · ' + (l === 'uz' ? '100 tadan 62 tasi' : l === 'en' ? '62 of 100' : '62 из 100') },
+      { store: 'Базар Чорсу', op: 'Шахзод Рахимов', meta: 'First Price • 2' + H + '45 · ' + (l === 'uz' ? '96 tadan 18 tasi' : l === 'en' ? '18 of 96' : '18 из 96') }
+    ];
+    var PHD = [['Сеть А', []], ['Сеть Б', [6, 7]], [l === 'ru' ? 'Хавас' : 'Havas', [3, 4]], ['Макро', []]];
+    var promoHist = PHD.map(function (c) {
+      var cells = []; for (var w = 8; w >= 1; w--) { var on = c[1].indexOf(w) >= 0; cells.push({ bg: on ? 'var(--other-60)' : 'var(--surface-2)', tip: on ? 'Promo' : '' }); }
+      return { chain: c[0], cells: cells };
+    });
+    var modal = this.state.modal !== null ? this.state.modal : !!this.props.modal;
+    var role = this.props.role || 'reviewer';
+    var A = {
+      ru: { send: 'Передать на утверждение', waiting: 'Ждёт утверждения · Лола Н.', noteRev: 'Вы проверяли этот маркет, поэтому утверждает другой человек — Лола Н. (утверждающий).', noteAppr: 'Строки проверила Малика Т. Утверждение ставит маркету статус «Утверждено», и он попадает в экспорт.' },
+      uz: { send: 'Tasdiqlashga yuborish', waiting: 'Tasdiqlash kutilmoqda · Lola N.', noteRev: 'Bu doʻkonni siz tekshirdingiz, shuning uchun uni boshqa odam — Lola N. (tasdiqlovchi) tasdiqlaydi.', noteAppr: 'Qatorlarni Malika T. tekshirdi. Tasdiqlash doʻkonga «Tasdiqlandi» holatini beradi va u eksportga tushadi.' },
+      en: { send: 'Send for approval', waiting: 'Awaiting approval · Lola N.', noteRev: 'You reviewed this store, so someone else approves it — Lola N. (approver).', noteAppr: 'Rows were reviewed by Malika T. Approving sets the store to “Approved” and includes it in exports.' }
+    }[l];
+    return {
+      A: A, hdrRole: role, isReviewer: role === 'reviewer', isApprover: role === 'approver',
+      notSent: !this.state.sent, sentApprove: !!this.state.sent, notApproved: !this.state.appr, approvedNow: !!this.state.appr,
+      approveNote: role === 'reviewer' ? A.noteRev : A.noteAppr,
+      sendApprove: function () { self.setState({ sent: true }); }, doApprove: function () { self.setState({ appr: true }); },
+      promoHist: promoHist, t: t, l: l, rows: rows, filters: filters, tabs: tabs, reasons: reasons, side: side, inwork: inwork,
+      tabSku: this.state.tab === 'sku', tabStore: this.state.tab === 'store',
+      sel: { name: s.name, sap: s.sap, reg: grp(s.reg) + ' ' + t.unit, avail: t[s.av], last: grp(s.last) + ' ' + t.unit, shelf: (s.editable ? grp(edit) : grp(s.shelf)) + ' ' + t.unit },
+      history: s.editable ? [{ text: t.h2t, meta: '14:20' }, { text: t.h1, meta: '11:48' }] : [{ text: 'Дилноза Юсупова', meta: '11:40' }],
+      storeInfo: [{ k: t.chain, v: 'Сеть Б' }, { k: t.address, v: t.addrV }, { k: t.format, v: t.formatV }, { k: t.operator, v: 'Дилноза Юсупова' }, { k: t.visit, v: t.visitV }],
+      hasSel: nSel > 0, acceptSel: t.acceptSel + ' (' + nSel + ')',
+      editVal: grp(edit), onEdit: function (e) { var d = String(e.target.value).replace(/\D/g, ''); self.setState({ edit: d === '' ? 0 : parseInt(d, 10) }); },
+      modal: modal, openReturn: function () { self.setState({ modal: true }); }, closeReturn: function () { self.setState({ modal: false }); },
+      setLang: function (x) { self.setState({ lang: x }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

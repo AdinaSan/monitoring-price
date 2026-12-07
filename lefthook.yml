@@ -1,0 +1,58 @@
+# Pre-commit: проверяются только staged-файлы. Сборки и тесты здесь не запускаются.
+# Установка хуков — в скрипте `prepare` (bun install → lefthook install).
+# Пропуск в экстренном случае: LEFTHOOK=0 git commit ... (или git commit --no-verify).
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: eslint-admin
+      root: admin/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-web-app
+      root: web-app/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-backend
+      root: backend/
+      glob: "**/*.{ts,mjs,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-ui
+      root: shared/ui/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-design-system
+      root: shared/design-system/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-i18n
+      root: shared/i18n/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-api-client
+      root: shared/api-client/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: eslint-shared-config
+      root: shared/eslint-config/
+      glob: "**/*.{ts,tsx,js}"
+      run: bunx eslint {staged_files}
+
+    - name: prettier
+      glob: "**/*.{js,jsx,ts,tsx,json,css,yml,yaml}"
+      run: bunx prettier --check {staged_files}
+
+    - name: ruff-check
+      glob: "bot/**/*.py"
+      run: uv run --project bot ruff check {staged_files}
+
+    - name: ruff-format
+      glob: "bot/**/*.py"
+      run: uv run --project bot ruff format --check {staged_files}

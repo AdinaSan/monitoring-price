@@ -1,0 +1,53 @@
+{
+  "formula": "PI = SUMIF(оборот конкурента > 0; наш оборот) / SUMIF(оборот конкурента > 0), оборот = цена x объём продаж; цена конкурента 0/пусто = товар не найден",
+  "report_tolerance": 0.005,
+  "source_sheet": "Лист1",
+  "data_rows": [4, 104],
+  "sku_count": 101,
+  "overall": [
+    {
+      "competitor": "havas",
+      "pi_cell": "R3",
+      "excel_formula": "=SUMIF(Q4:Q104,\">0\",$L4:$L104)/SUMIF(Q4:Q104,\">0\",Q4:Q104)",
+      "excel_value": 0.989466764514,
+      "excel_error": null,
+      "excel_row_range": [4, 104],
+      "excel_numerator_column": "L",
+      "our_all_rows": {
+        "found": 60,
+        "total": 101,
+        "our_turnover_found": 20190582706.09,
+        "competitor_turnover": 20405518841.25,
+        "pi": 0.989466764514
+      },
+      "our_pi_all_rows": 0.989466764514,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.989466764514,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "baraka",
+      "pi_cell": "X3",
+      "excel_formula": "=SUMIF(W4:W104,\">0\",$L4:$L104)/SUMIF(W4:W104,\">0\",W4:W104)",
+      "excel_value": 0.950396476103,
+      "excel_error": null,
+      "excel_row_range": [4, 104],
+      "excel_numerator_column": "L",
+      "our_all_rows": {
+        "found": 76,
+        "total": 101,
+        "our_turnover_found": 26372514940,
+        "competitor_turnover": 27748961200,
+        "pi": 0.950396476103
+      },
+      "our_pi_all_rows": 0.950396476103,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.950396476103,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    }
+  ]
+}

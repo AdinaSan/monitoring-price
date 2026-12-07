@@ -1,0 +1,116 @@
+import { Banner, Button, toast } from "@pm/ui";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { describeError, type ImportRowFilter } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
+import { useApplyImport, useDiscardImport, useImportReport } from "../api/use-import";
+import { classifyImportError } from "../model/import-failure";
+import type { ImportKind, ImportView } from "../model/import-view";
+import { ImportActionBar } from "./ImportActionBar";
+import { ImportColumnsInfo } from "./ImportColumnsInfo";
+import { ImportComparison } from "./ImportComparison";
+import { ImportRowsSection } from "./ImportRowsSection";
+import { ImportSummary } from "./ImportSummary";
+
+type RestartCode = "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED";
+
+interface ImportReportStepProps {
+  kind: ImportKind;
+  importId: string;
+  onApplied: (view: ImportView) => void;
+  /** Начать заново: вернуться к выбору файла. */
+  onRestart: () => void;
+}
+
+/** Результат проверки: сводка, колонки, сравнение, построчный отчёт и действия «Применить» / «Отменить». */
+export function ImportReportStep({ kind, importId, onApplied, onRestart }: ImportReportStepProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const [filter, setFilter] = useState<ImportRowFilter>("all");
+  const [page, setPage] = useState(1);
+  const [restart, setRestart] = useState<RestartCode | null>(null);
+  const report = useImportReport(kind, importId, filter, page);
+  const apply = useApplyImport(kind);
+  const discard = useDiscardImport(kind);
+  const view = report.data;
+  useEffect(() => {
+    if (view?.status === "applied") onApplied(view);
+  }, [view, onApplied]);
+
+  const onApply = () =>
+    apply.mutate(importId, {
+      onSuccess: onApplied,
+      onError: (error) => {
+        const failure = classifyImportError(error);
+        if (failure.kind === "restart") setRestart(failure.code);
+        else if (failure.kind === "applied" || failure.kind === "has_errors") void report.refetch();
+        else toast.error(describeError(error, locale));
+      },
+    });
+  const leave = (message: string | null) =>
+    discard.mutate(importId, {
+      onSuccess: () => {
+        if (message) toast.success(message);
+        onRestart();
+      },
+      onError: (error) => toast.error(describeError(error, locale)),
+    });
+
+  if (restart) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Banner variant="error" role="alert">
+          {t(`xlsx_import.restart_${restart}`)}
+        </Banner>
+        <ActionRestart onRestart={onRestart} />
+      </div>
+    );
+  }
+  if (!view) {
+    return report.error ? (
+      <Banner variant="error">{describeError(report.error, locale)}</Banner>
+    ) : (
+      <p role="status" className="text-body text-text-secondary">
+        {t("common.loading")}
+      </p>
+    );
+  }
+  if (view.status === "applied") return null;
+  return (
+    <div className="flex flex-col gap-6">
+      <ImportSummary view={view} />
+      {view.basket ? <ImportComparison info={view.basket} /> : null}
+      <ImportColumnsInfo view={view} />
+      <ImportRowsSection
+        view={view}
+        filter={filter}
+        onFilter={(next) => {
+          setFilter(next);
+          setPage(1);
+        }}
+        onPage={setPage}
+        isFetching={report.isFetching}
+        error={report.error}
+        onRetry={() => void report.refetch()}
+      />
+      <ImportActionBar
+        canApply={view.canApply}
+        applyLabel={t(kind.type === "basket" ? "xlsx_import.apply_basket" : "xlsx_import.apply")}
+        applying={apply.isPending}
+        busy={apply.isPending || discard.isPending}
+        onApply={onApply}
+        onCancel={() => leave(t("xlsx_import.cancelled"))}
+        onReupload={() => leave(null)}
+      />
+    </div>
+  );
+}
+
+function ActionRestart({ onRestart }: { onRestart: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <Button className="self-start" onClick={onRestart}>
+      {t("xlsx_import.upload_again")}
+    </Button>
+  );
+}

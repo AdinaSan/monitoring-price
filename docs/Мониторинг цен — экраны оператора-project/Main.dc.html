@@ -1,0 +1,232 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ink:#000000;--ink-hover:#111111;--on-ink:#ffffff;--text-secondary:#5e5f61;--text-tertiary:#c5c6c8;--bg-page:#f3f3f3;--surface-1:#ffffff;--surface-2:#f0f1f2;--surface-3:#e2e3e5;--border:#e3e3e3;--border-strong:#000000;--brand-red:#d32f37;--scrim:#00000066;--focus-ring:#000000;--status-not-started-bg:#eff1f3;--status-not-started-fg:#454749;--status-in-progress-bg:#fcf4a7;--status-in-progress-fg:#8e4e1d;--status-collected-bg:#c7e8fd;--status-collected-fg:#1e4c62;--status-rework-bg:#f9dcd4;--status-rework-fg:#7e2810;--status-approved-bg:#cffdd1;--status-approved-fg:#21512c;--sku-unchecked-bg:#eff1f3;--sku-unchecked-fg:#454749;--sku-checked-bg:#cffdd1;--sku-checked-fg:#21512c;--sku-warning-bg:#fcf4a7;--sku-warning-fg:#8e4e1d;--sku-error-bg:#fceeeb;--sku-error-fg:#af242a;--sku-promo-bg:#ecdcfc;--sku-promo-fg:#553580;--sku-variant-bg:#e4f3fe;--sku-variant-fg:#394952;--tag-office-edit-bg:#d4e5f1;--tag-office-edit-fg:#394952;--warning-surface:#fdf8c9;--error-surface:#fceeeb;--delta-up:#a13a1d;--delta-down:#2e6b3c;--chart-1:#2e6b3c;--chart-2:#79bc82;--chart-3:#9dadb9;--positive-10:#09200e;--positive-20:#15381c;--positive-30:#21512c;--positive-40:#2e6b3c;--positive-50:#458652;--positive-60:#5ea06a;--positive-70:#79bc82;--positive-80:#93d89b;--positive-90:#aef5b6;--positive-95:#cffdd1;--positive-99:#f7fff4;--negative-10:#370d03;--negative-20:#591a08;--negative-30:#7e2810;--negative-40:#a13a1d;--negative-50:#c25231;--negative-60:#e36b47;--negative-70:#f09173;--negative-80:#f4b7a5;--negative-90:#f9dcd4;--negative-95:#fceeea;--negative-99:#fefbff;--neutral-10:#1a1c1e;--neutral-20:#2f3133;--neutral-30:#454749;--neutral-40:#5d5f61;--neutral-50:#757779;--neutral-60:#8f9193;--neutral-70:#a9abad;--neutral-80:#c5c7c9;--neutral-90:#e1e2e4;--neutral-95:#eff1f3;--neutral-99:#fbfcfe;--neutral-variant-10:#0e1e26;--neutral-variant-20:#23323b;--neutral-variant-30:#394952;--neutral-variant-40:#51606b;--neutral-variant-50:#697984;--neutral-variant-60:#83939e;--neutral-variant-70:#9dadb9;--neutral-variant-80:#b8c9d5;--neutral-variant-90:#d4e5f1;--neutral-variant-95:#e4f3fe;--neutral-variant-99:#fafcff;--complaint-10:#3b0608;--complaint-20:#5f0f13;--complaint-30:#86191e;--complaint-40:#af242a;--complaint-50:#d93239;--complaint-60:#ec605c;--complaint-70:#ef8f89;--complaint-80:#f4b6b1;--complaint-90:#f9dbd8;--complaint-95:#fceeeb;--complaint-99:#fefbff;--suggestion-10:#081e29;--suggestion-20:#133444;--suggestion-30:#1e4c62;--suggestion-40:#2a6481;--suggestion-50:#387fa1;--suggestion-60:#469ac3;--suggestion-70:#64b5df;--suggestion-80:#84d1fb;--suggestion-90:#c7e8fd;--suggestion-95:#e4f3fe;--suggestion-99:#fafcff;--other-10:#27034f;--other-20:#3e1c67;--other-30:#553580;--other-40:#6d4e98;--other-50:#8767b3;--other-60:#a180cf;--other-70:#bd9beb;--other-80:#d6b9fa;--other-90:#ecdcfc;--other-95:#f7ecfe;--other-99:#fefbff;--gratitude-10:#122004;--gratitude-20:#21360a;--gratitude-30:#324f12;--gratitude-40:#446a1c;--gratitude-50:#588427;--gratitude-60:#719f3d;--gratitude-70:#8aba54;--gratitude-80:#a5d76c;--gratitude-90:#c0f484;--gratitude-95:#d9feae;--gratitude-99:#f9ffec;--question-10:#8e4e1d;--question-20:#e68537;--question-30:#edab46;--question-40:#f2c24f;--question-50:#f7d959;--question-60:#fcec60;--question-70:#fcef72;--question-80:#fdf288;--question-90:#fcf4a7;--question-95:#fdf8c9;--question-99:#fffde9;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--tap-min:44px;--radius-tag:6px;--radius-field:10px;--radius-card:12px;--radius-modal:16px;--radius-pill:9999px;--font-sans:"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;--text-page-title:700 64px/68px var(--font-sans);--text-profile-title:700 48px/52px var(--font-sans);--text-section-title:700 24px/30px var(--font-sans);--text-kpi:400 28px/34px var(--font-sans);--text-app-title:700 22px/28px var(--font-sans);--text-price-input:400 28px/34px var(--font-sans);--text-item:400 16px/22px var(--font-sans);--text-body:400 14px/20px var(--font-sans);--text-body-strong:700 14px/20px var(--font-sans);--text-button:700 15px/20px var(--font-sans);--text-label:400 12px/16px var(--font-sans);--text-th:700 12px/16px var(--font-sans);--text-tag:700 12px/16px var(--font-sans);--text-caption:400 11px/14px var(--font-sans);}}</style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Список SKU</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/korzinka/tokens.css">
+<link rel="stylesheet" href="ds/korzinka/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="kz kz-app" style="font-family: var(--font-sans);">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 4px; min-height: 44px;">
+    <a class="kz-link" href="Tasks.dc.html" style="text-decoration: none; padding: 0 8px; gap: 2px;"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"></path></svg>{{t.tasks}}</a>
+    <div class="kz-lang" role="group" aria-label="Язык / Til / Language">
+      <sc-for list="{{langs}}" as="lg" hint-placeholder-count="3">
+        <button class="kz-lang__opt" aria-pressed="{{lg.on}}" onClick="{{lg.pick}}">{{lg.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div class="kz-app__head" style="padding-top: 0;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">KVI · {{t.wave}} 45 · {{t.city}}</div>
+      <div style="font-size: 22px; line-height: 28px; font-weight: 700;">Сеть Б · Юнусабад</div>
+    </div>
+    <span class="kz-timer" role="img" aria-label="{{t.lockLabel}}">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="kz-timer__track" cx="22" cy="22" r="20.5"></circle><circle class="kz-timer__value" cx="22" cy="22" r="20.5" stroke-dasharray="85 128.8"></circle></svg>
+      <span class="kz-timer__label">{{t.h2}}</span>
+    </span>
+    <a class="kz-iconbtn" href="ReleaseSheet.dc.html" aria-label="{{t.more}}" style="margin-right: -10px;">
+      <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="1.2" fill="currentColor"></circle><circle cx="10" cy="10" r="1.2" fill="currentColor"></circle><circle cx="10" cy="16" r="1.2" fill="currentColor"></circle></svg>
+    </a>
+  </div>
+  <div class="kz-app__body">
+    <sc-if value="{{offline}}" hint-placeholder-val="{{false}}">
+      <div class="kz-banner kz-banner--neutral" role="status">
+        <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.5a11 11 0 0115 0M5 10.5a7.5 7.5 0 0110 0M7.5 13.3a3.6 3.6 0 015 0"></path><circle cx="10" cy="16" r="1" fill="currentColor" stroke="none"></circle><path d="M3 3l14 14"></path></svg>
+        <span class="kz-banner__text"><span class="kz-banner__title">{{t.offline}}</span>{{t.pending}}</span>
+      </div>
+    </sc-if>
+    <div class="kz-progress">
+      <span class="kz-progress__text"><b>{{progress}}</b></span>
+      <div class="kz-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="kz-progress__bar" style="width: {{pw}};"></div></div>
+    </div>
+    <div class="kz-search">
+      <div class="kz-field" style="padding-right: 2px;">
+        <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M14 14l4 4"></path></svg>
+        <input class="kz-field__input" type="search" placeholder="{{t.searchPh}}" value="{{q}}" onChange="{{onQ}}" aria-label="{{t.search}}">
+        <a class="kz-iconbtn" href="Scanner.dc.html" aria-label="{{t.scan}}" style="flex: none; border-left: 1px solid var(--border); border-radius: 0 var(--radius-field) var(--radius-field) 0;">
+          <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V4h3M14 4h3v3M17 13v3h-3M6 16H3v-3M6 7v6M9 7v6M12 7v6M14 7v6"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div style="display: flex; flex: none; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none;" role="group" aria-label="{{t.cats}}">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button class="kz-btn kz-btn--sm {{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="flex: none;">{{c.label}}<span style="opacity: .6; margin-left: 4px;">{{c.n}}</span></button>
+      </sc-for>
+    </div>
+    <div class="kz-seg kz-seg--block kz-seg--2x2" role="group">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="4">
+        <button class="kz-seg__opt" aria-pressed="{{s.on}}" onClick="{{s.pick}}">{{s.label}}<span class="kz-seg__count">{{s.count}}</span></button>
+      </sc-for>
+    </div>
+    <div style="margin: 0 -16px;">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 16px 6px; background: var(--surface-2); border-bottom: 1px solid var(--border);">
+          <b style="font-size: 14px; line-height: 20px;">{{g.name}}</b><span class="kz-num" style="font-size: 12px; color: var(--text-secondary);">{{g.done}}</span>
+        </div>
+        <sc-for list="{{g.rows}}" as="item" hint-placeholder-count="3">
+          <div class="kz-sku" style="align-items: flex-start;">
+            <a class="kz-sku__main" href="{{item.href}}" style="text-decoration: none; color: inherit;">
+              <span class="kz-sku__name">{{item.name}}</span>
+              <span class="kz-sku__meta kz-num">{{item.meta}}</span>
+              <span class="kz-sku__tags">
+                <sc-for list="{{item.tags}}" as="tg" hint-placeholder-count="1">
+                  <span class="{{tg.cls}}">
+                    <sc-if value="{{tg.warn}}" hint-placeholder-val="{{false}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"></path><path d="M10 8v4M10 14.5v.01"></path></svg></sc-if>
+                    <sc-if value="{{tg.check}}" hint-placeholder-val="{{false}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg></sc-if>
+                    {{tg.label}}
+                  </span>
+                </sc-for>
+              </span>
+            </a>
+            <div class="kz-sku__side">
+              <span class="{{item.priceCls}}">{{item.price}}</span>
+              <sc-if value="{{item.canActual}}" hint-placeholder-val="{{false}}">
+                <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{item.markActual}}" style="white-space: nowrap;"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg>{{t.actualBtn}}</button>
+              </sc-if>
+              <sc-if value="{{item.hasPhotos}}" hint-placeholder-val="{{false}}">
+                <span class="kz-photos" aria-label="{{t.photo}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="10.5" rx="2"></rect><path d="M7 6l1.2-2h3.6L13 6"></path><circle cx="10" cy="11.25" r="2.75"></circle></svg>{{item.photos}}</span>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{g.hasBulk}}" hint-placeholder-val="{{false}}">
+          <div style="padding: 10px 16px 14px; border-bottom: 1px solid var(--border); background: var(--surface-1);">
+            <button class="kz-btn kz-btn--secondary kz-btn--block kz-btn--sm" onClick="{{g.bulk}}">{{g.bulkLabel}}</button>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 16px; text-align: center;">
+        <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 40px; height: 40px; color: var(--text-secondary);"><circle cx="9" cy="9" r="6"></circle><path d="M14 14l4 4"></path></svg>
+        <div style="font-size: 18px; line-height: 24px; font-weight: 700;">{{t.emptyTitle}}</div>
+        <div style="color: var(--text-secondary); max-width: 280px;">{{t.emptyText}}</div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px;">
+          <button class="kz-btn kz-btn--secondary" onClick="{{clearQ}}">{{t.clear}}</button>
+          <a class="kz-btn kz-btn--primary" href="Scanner.dc.html" style="text-decoration: none;">{{t.scan}}</a>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div class="kz-app__foot">
+    <a class="kz-btn kz-btn--secondary" href="PhotoCamera.dc.html" style="text-decoration: none;">
+      <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="10.5" rx="2"></rect><path d="M7 6l1.2-2h3.6L13 6"></path><circle cx="10" cy="11.25" r="2.75"></circle></svg>{{t.photo}}
+    </a>
+    <a class="kz-btn kz-btn--primary" href="FinishModal.dc.html" style="text-decoration: none;">{{t.finish}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","uz","en"],"default":"ru"},"variant":{"editor":"enum","options":["normal","offline","empty"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: null, seg: 'all', cat: 'all', marked: {}, q: null };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lang || this.props.lang || 'ru';
+    var variant = this.props.variant || 'normal';
+    var D = {
+      ru: { tasks: 'Задания', more: 'Действия с маркетом', wave: 'Волна', city: 'Ташкент', lockLabel: 'До автоосвобождения 2 часа', h2: '2ч', offline: 'Нет связи, изменения сохранятся на телефоне', pending: 'Не отправлено: 3', search: 'Поиск', searchPh: 'Поиск или скан штрихкода', scan: 'Сканировать', all: 'Все', unchecked: 'Не отмечено', attention: 'Внимание', rework: 'На доработке', last: 'Прошлая', checked: 'Проверено офисом', actual: 'Актуально', entered: 'Внесено', actualBtn: 'Актуально', bulk: 'Остальные {n} — актуальны', cats: 'Категории', c_dairy: 'Молочное', c_groc: 'Бакалея', c_eggs: 'Яйца', c_bread: 'Хлеб', oos: 'Нет в наличии', promo: 'Промо', photo: 'Фото', finish: 'Завершить', emptyTitle: 'Ничего не найдено', emptyText: 'Проверьте написание или отсканируйте штрихкод.', clear: 'Сбросить поиск' },
+      uz: { tasks: 'Topshiriqlar', more: 'Doʻkon bilan amallar', wave: 'Davr', city: 'Toshkent', lockLabel: 'Avtomatik boʻshatishgacha 2 soat', h2: '2s', offline: 'Aloqa yoʻq, oʻzgarishlar telefonda saqlanadi', pending: 'Yuborilmagan: 3 ta', search: 'Qidiruv', searchPh: 'Qidiruv yoki shtrix-kod skaneri', scan: 'Skanerlash', all: 'Barchasi', unchecked: 'Belgilanmagan', attention: 'Diqqat', rework: 'Qayta ishlashda', last: 'Oldingi', checked: 'Ofis tekshirdi', actual: 'Dolzarb', entered: 'Kiritildi', actualBtn: 'Dolzarb', bulk: 'Qolgan {n} tasi — dolzarb', cats: 'Toifalar', c_dairy: 'Sut mahsulotlari', c_groc: 'Oziq-ovqat', c_eggs: 'Tuxum', c_bread: 'Non', oos: 'Mavjud emas', promo: 'Aksiya', photo: 'Rasm', finish: 'Yakunlash', emptyTitle: 'Hech narsa topilmadi', emptyText: 'Yozilishini tekshiring yoki shtrix-kodni skanerlang.', clear: 'Qidiruvni tozalash' },
+      en: { tasks: 'Tasks', more: 'Store actions', wave: 'Wave', city: 'Tashkent', lockLabel: '2 hours until auto-release', h2: '2h', offline: 'No connection, changes will be saved on your phone', pending: 'Not sent: 3', search: 'Search', searchPh: 'Search or scan a barcode', scan: 'Scan', all: 'All', unchecked: 'Not marked', attention: 'Attention', rework: 'Needs rework', last: 'Last', checked: 'Checked by office', actual: 'Up to date', entered: 'Entered', actualBtn: 'Up to date', bulk: 'Mark other {n} as up to date', cats: 'Categories', c_dairy: 'Dairy', c_groc: 'Groceries', c_eggs: 'Eggs', c_bread: 'Bread', oos: 'Out of stock', promo: 'Promo', photo: 'Photo', finish: 'Finish', emptyTitle: 'Nothing found', emptyText: 'Check the spelling or scan the barcode.', clear: 'Clear search' }
+    };
+    var t = D[l];
+    function price(n) {
+      var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === 'en' ? ',' : ' ');
+      return l === 'en' ? s + ' UZS' : s + ' ' + (l === 'uz' ? 'soʻm' : 'сум');
+    }
+    var TG = {
+      checked: { cls: 'kz-tag kz-tag--checked', label: t.checked, check: true, warn: false },
+      actual: { cls: 'kz-tag kz-tag--collected', label: t.actual, check: true, warn: false },
+      entered: { cls: 'kz-tag kz-tag--collected', label: t.entered, check: false, warn: false },
+      unchecked: { cls: 'kz-tag kz-tag--unchecked', label: t.unchecked, check: false, warn: false },
+      warning: { cls: 'kz-tag kz-tag--warning', label: t.attention, check: false, warn: true },
+      rework: { cls: 'kz-tag kz-tag--rework', label: t.rework, check: false, warn: false },
+      oos: { cls: 'kz-tag kz-tag--variant', label: t.oos, check: false, warn: false },
+      promo: { cls: 'kz-tag kz-tag--promo', label: t.promo, check: false, warn: false }
+    };
+    var CAT = { dairy: t.c_dairy, groc: t.c_groc, eggs: t.c_eggs, bread: t.c_bread };
+    var data = [
+      { cat: 'dairy', name: 'Молоко 2,5% 1 л', sap: '104233', last: 12900, cur: 12900, st: 'checked', photos: 2, href: 'SkuCard.dc.html' },
+      { cat: 'dairy', name: 'Кефир 2,5% 0,9 л', sap: '112048', last: 11900, cur: null, st: 'unchecked', photos: 0, href: 'SkuCard.dc.html' },
+      { cat: 'dairy', name: 'Творог 5% 200 г', sap: '113570', last: 9900, cur: null, st: 'unchecked', photos: 0, href: 'SkuCard.dc.html' },
+      { cat: 'groc', name: 'Сахар-песок 1 кг', sap: '102917', last: 13500, cur: 17900, st: 'warning', photos: 1, href: 'CardWarning.dc.html' },
+      { cat: 'groc', name: 'Масло подсолнечное 1 л', sap: '108544', last: 22900, cur: 19900, st: 'entered', promo: true, photos: 1, href: 'CardPromo.dc.html' },
+      { cat: 'groc', name: 'Гречка 900 г', sap: '112311', last: 14900, cur: 14900, st: 'actual', photos: 0, href: 'SkuCard.dc.html' },
+      { cat: 'groc', name: 'Рис девзира 1 кг', sap: '110372', last: 32000, cur: 129000, st: 'rework', photos: 0, href: 'CardRework.dc.html' },
+      { cat: 'eggs', name: 'Яйца С1', spec: '30 шт · 1700 г', sap: '106615', last: 48500, cur: null, st: 'oos', photos: 0, href: 'CardOOS.dc.html' },
+      { cat: 'bread', name: 'Хлеб формовой 500 г', sap: '101548', last: 4500, cur: null, st: 'unchecked', photos: 0, href: 'SkuCard.dc.html' }
+    ];
+    var marked = this.state.marked || {};
+    data = data.map(function (d) { return marked[d.sap] && d.st === 'unchecked' ? Object.assign({}, d, { st: 'actual', cur: d.last }) : d; });
+    var nMarked = Object.keys(marked).length;
+    var seg = this.state.seg, cat = this.state.cat || 'all';
+    var q = this.state.q !== null ? this.state.q : (variant === 'empty' ? 'Кефир 1 л' : '');
+    var match = {
+      all: function () { return true; },
+      unchecked: function (d) { return d.st === 'unchecked'; },
+      attention: function (d) { return d.st === 'warning'; },
+      rework: function (d) { return d.st === 'rework'; }
+    };
+    function mark(saps) { var m = Object.assign({}, self.state.marked || {}); saps.forEach(function (x) { m[x] = true; }); self.setState({ marked: m }); }
+    var vis = data.filter(match[seg]).filter(function (d) { return cat === 'all' || d.cat === cat; }).filter(function (d) {
+      return !q || d.name.toLowerCase().indexOf(q.toLowerCase()) !== -1 || d.sap.indexOf(q) !== -1;
+    });
+    var groups = ['dairy', 'groc', 'eggs', 'bread'].map(function (k) {
+      var all = data.filter(function (d) { return d.cat === k; });
+      var rowsK = vis.filter(function (d) { return d.cat === k; });
+      var left = all.filter(function (d) { return d.st === 'unchecked'; });
+      var done = all.length - left.length;
+      return {
+        name: CAT[k], done: l === 'uz' ? all.length + ' tadan ' + done + ' tasi' : (l === 'en' ? done + ' of ' + all.length : done + ' из ' + all.length),
+        hasBulk: left.length > 1 && rowsK.length > 0,
+        bulkLabel: t.bulk.replace('{n}', left.length),
+        bulk: function () { mark(left.map(function (d) { return d.sap; })); },
+        rows: rowsK.map(function (d) {
+          var tags = [TG[d.st]];
+          if (d.promo) tags.push(TG.promo);
+          var unmarked = d.st === 'unchecked';
+          return {
+            name: d.name, href: d.href,
+            meta: (d.spec ? d.spec + ' · ' : '') + 'SAP ' + d.sap + ' · ' + t.last + ' ' + price(d.last),
+            price: d.cur ? price(d.cur) : (unmarked ? price(d.last) : '—'),
+            priceCls: d.cur ? 'kz-sku__price kz-num' : 'kz-sku__price kz-sku__price--empty kz-num',
+            canActual: unmarked, markActual: function () { mark([d.sap]); },
+            tags: tags, photos: d.photos, hasPhotos: d.photos > 0
+          };
+        })
+      };
+    }).filter(function (g) { return g.rows.length; });
+    var CN = [['all', t.all, 100], ['dairy', t.c_dairy, 18], ['groc', t.c_groc, 24], ['eggs', t.c_eggs, 4], ['bread', t.c_bread, 8]];
+    var cats = CN.map(function (c) { return { label: c[1], n: c[2], on: cat === c[0], cls: cat === c[0] ? 'kz-btn--primary' : 'kz-btn--secondary', pick: function () { self.setState({ cat: c[0] }); } }; });
+    var segs = [['all', t.all, 100], ['unchecked', t.unchecked, 62 - nMarked], ['attention', t.attention, 2], ['rework', t.rework, 1]].map(function (s) {
+      return { label: s[1], count: s[2], on: seg === s[0], pick: function () { self.setState({ seg: s[0] }); } };
+    });
+    var langs = [['ru', 'Ru'], ['uz', 'Uz'], ['en', 'En']].map(function (x) {
+      return { label: x[1], on: l === x[0], pick: function () { self.setState({ lang: x[0] }); } };
+    });
+    var pn = 38 + nMarked; var progress = l === 'uz' ? '100 tadan ' + pn + ' tasi' : (l === 'en' ? pn + ' of 100' : pn + ' из 100');
+    return {
+      t: t, langs: langs, segs: segs, cats: cats, groups: groups, q: q, progress: progress, pw: pn + '%',
+      offline: variant === 'offline', isEmpty: groups.length === 0,
+      onQ: function (e) { self.setState({ q: e.target.value }); },
+      clearQ: function () { self.setState({ q: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

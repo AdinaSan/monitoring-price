@@ -1,0 +1,67 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  adminApi,
+  type CreateStoreRequest,
+  type StoreDetail,
+  type StoresQuery,
+  type UpdateStoreRequest,
+} from "@/shared/api";
+import { locationKeys } from "./location-keys";
+
+/** Маркеты конкурентов с фильтрами (`GET /admin/stores`). */
+export function useStores(query: StoresQuery) {
+  return useQuery({
+    queryKey: locationKeys.stores(query),
+    queryFn: () => adminApi.listStores(query),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Карточка маркета: привязанные корзины и пара с нашим магазином. */
+export function useStore(id: string | null) {
+  return useQuery({
+    queryKey: locationKeys.store(id ?? ""),
+    queryFn: () => adminApi.getStore(id ?? ""),
+    enabled: id !== null,
+  });
+}
+
+function useInvalidate() {
+  const client = useQueryClient();
+  return () => client.invalidateQueries({ queryKey: locationKeys.all });
+}
+
+export function useCreateStore() {
+  const invalidate = useInvalidate();
+  return useMutation<StoreDetail, Error, CreateStoreRequest>({
+    mutationFn: (body) => adminApi.createStore(body),
+    onSuccess: invalidate,
+  });
+}
+
+export function useUpdateStore() {
+  const invalidate = useInvalidate();
+  return useMutation<StoreDetail, Error, { id: string; body: UpdateStoreRequest }>({
+    mutationFn: ({ id, body }) => adminApi.updateStore(id, body),
+    onSuccess: invalidate,
+  });
+}
+
+export function useSetStoreArchived() {
+  const invalidate = useInvalidate();
+  return useMutation<StoreDetail, Error, { id: string; archived: boolean }>({
+    mutationFn: ({ id, archived }) =>
+      archived ? adminApi.archiveStore(id) : adminApi.restoreStore(id),
+    onSuccess: invalidate,
+  });
+}
+
+/** Привязать нашего магазина к маркету (`ourStoreId`) или снять пару (`null`). */
+export function useSetStorePair() {
+  const invalidate = useInvalidate();
+  return useMutation<StoreDetail, Error, { id: string; ourStoreId: string | null }>({
+    mutationFn: ({ id, ourStoreId }) =>
+      ourStoreId === null ? adminApi.unpairStore(id) : adminApi.pairStore(id, ourStoreId),
+    onSuccess: invalidate,
+  });
+}

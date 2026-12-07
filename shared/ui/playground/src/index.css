@@ -1,0 +1,7 @@
+/* В приложениях: @import "@pm/ui/styles.css"; витрина живёт внутри пакета, поэтому путь относительный. */
+@import "tailwindcss";
+@import "@pm/design-system/theme.css";
+@import "../../src/styles.css";
+
+/* Классы самой витрины. */
+@source "./";

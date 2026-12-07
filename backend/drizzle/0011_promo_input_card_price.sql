@@ -1,0 +1,1 @@
+ALTER TYPE "public"."promo_input_field" ADD VALUE 'card_price';

@@ -1,0 +1,42 @@
+{
+  "name": "@pm/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Общие flat-конфиги ESLint для проектов монорепо: base (TypeScript strict), react, node, nest и typed.",
+  "packageManager": "bun@1.4.4",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./base": "./base.js",
+    "./typed": "./typed.js",
+    "./react": "./react.js",
+    "./tailwind": "./tailwind.js",
+    "./node": "./node.js",
+    "./nest": "./nest.js"
+  },
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-better-tailwindcss": "^4.11.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,794 @@
+[
+  {
+    "sap_code": "101010102-00005",
+    "name": "Hydrolife_Вода Eco без газа 1,5л [6]*",
+    "km": 1,
+    "group": null,
+    "purchase_price": 4172,
+    "excel_row": 3
+  },
+  {
+    "sap_code": "101010202-00017",
+    "name": "Вода с газом Hydrolife п/б 1,5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 4172,
+    "excel_row": 4
+  },
+  {
+    "sap_code": "101010102-00006",
+    "name": "Вода без газа Hydrolife Eco п/б 5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 6664,
+    "excel_row": 5
+  },
+  {
+    "sap_code": "101010102-00013",
+    "name": "Вода без газа Hydrolife Eco п/б 10л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 9996,
+    "excel_row": 6
+  },
+  {
+    "sap_code": "101010303-00068",
+    "name": "Вода минер.Chortoq п/б 1.5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 11666.6256,
+    "excel_row": 7
+  },
+  {
+    "sap_code": "101020102-00173",
+    "name": "Напиток Coca Cola п/б 1,5л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 13384,
+    "excel_row": 8
+  },
+  {
+    "sap_code": "101020102-00177",
+    "name": "Напиток Coca-Cola Shakarsiz п/б 1л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 10038.9296,
+    "excel_row": 9
+  },
+  {
+    "sap_code": "101020102-00003",
+    "name": "Напиток Fanta Orange п/б 1,5л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 13384,
+    "excel_row": 10
+  },
+  {
+    "sap_code": "101020102-00015",
+    "name": "Напиток Sprite п/б 1,5л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 13384,
+    "excel_row": 11
+  },
+  {
+    "sap_code": "101020102-00296",
+    "name": "Напиток Pepsi Zero п/б 1,5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 10170.0032,
+    "excel_row": 12
+  },
+  {
+    "sap_code": "101020102-00341",
+    "name": "Напиток газированный Pepsi ПЭТ, 1.75л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12497.3296,
+    "excel_row": 13
+  },
+  {
+    "sap_code": "101020102-00179",
+    "name": "Напиток Pepsi П/Б 1,5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 12497.3296,
+    "excel_row": 14
+  },
+  {
+    "sap_code": "101020702-00001",
+    "name": "Энергетик напиток Red Bull ж/б 250мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 17143,
+    "excel_row": 15
+  },
+  {
+    "sap_code": "101020702-00002",
+    "name": "Энерг.напиток Flash 450мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9166.9984,
+    "excel_row": 16
+  },
+  {
+    "sap_code": "101020702-00033",
+    "name": "Энергетич.напит. 18+ ж/б 450мл",
+    "km": 1,
+    "group": null,
+    "purchase_price": 9999.9984,
+    "excel_row": 17
+  },
+  {
+    "sap_code": "101030203-00115",
+    "name": "Сок TIP-TOP Яблоко 1л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 13499.6624,
+    "excel_row": 18
+  },
+  {
+    "sap_code": "101030203-00019",
+    "name": "Сок Сочная Долина Яблочный 1л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12499.9952,
+    "excel_row": 19
+  },
+  {
+    "sap_code": "101030203-00020",
+    "name": "Сок Сочная Долина Ягодный Микс 1л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12494.4736,
+    "excel_row": 20
+  },
+  {
+    "sap_code": "101030203-00032",
+    "name": "Сок Bliss Мультифрукт 1л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 11648,
+    "excel_row": 21
+  },
+  {
+    "sap_code": "101030203-00027",
+    "name": "Сок Bliss Яблоко зелёное 1л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 11648,
+    "excel_row": 22
+  },
+  {
+    "sap_code": "101030203-00015",
+    "name": "Сок Сочная Долина Мультифрут. 1л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12499.9952,
+    "excel_row": 23
+  },
+  {
+    "sap_code": "101020602-00092",
+    "name": "Чай холод.Fuse Tea Манго-Ромашка п/б1,5л",
+    "km": 1,
+    "group": null,
+    "purchase_price": 13384,
+    "excel_row": 24
+  },
+  {
+    "sap_code": "128090801-00156",
+    "name": "Чипсы карт. Lay's Краб 140г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 20849.9984,
+    "excel_row": 25
+  },
+  {
+    "sap_code": "128090801-00154",
+    "name": "Чипсы карт. Lay's Краб 70г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 12499.9952,
+    "excel_row": 26
+  },
+  {
+    "sap_code": "128090801-00138",
+    "name": "Чипсы карт. Lay's Сметана и Зелень 70г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 12499.9952,
+    "excel_row": 27
+  },
+  {
+    "sap_code": "128090801-00139",
+    "name": "Чипсы карт. Lay's Сметана и Лук 70г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 12499.9952,
+    "excel_row": 28
+  },
+  {
+    "sap_code": "128090801-00136",
+    "name": "Чипсы карт. Lay's Сыр 70г",
+    "km": 1,
+    "group": null,
+    "purchase_price": 12499.9952,
+    "excel_row": 29
+  },
+  {
+    "sap_code": "128090801-00003",
+    "name": "Чипсы Lays Max Сыр 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 20849.9984,
+    "excel_row": 30
+  },
+  {
+    "sap_code": "128090801-00004",
+    "name": "Чипсы Lays s сметана и зелень 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 20849.9984,
+    "excel_row": 31
+  },
+  {
+    "sap_code": "108070002-00032",
+    "name": "Мороженое Dairy Clas. Super Bricket 140г",
+    "km": 2,
+    "group": null,
+    "purchase_price": 13108.48,
+    "excel_row": 32
+  },
+  {
+    "sap_code": "108070002-00003",
+    "name": "Мороженое Dairy Classic Вега 102г",
+    "km": 2,
+    "group": null,
+    "purchase_price": 5633.6,
+    "excel_row": 33
+  },
+  {
+    "sap_code": "108020002-00003",
+    "name": "Мороженое рожок DC Choco Boom 70г",
+    "km": 2,
+    "group": null,
+    "purchase_price": 4556.16,
+    "excel_row": 34
+  },
+  {
+    "sap_code": "108020002-00031",
+    "name": "Мороженое рожок DC Super Twist 70г",
+    "km": 2,
+    "group": null,
+    "purchase_price": 4556.16,
+    "excel_row": 35
+  },
+  {
+    "sap_code": "115020102-00096",
+    "name": "ANDALUS_В/К_Докторская 500гр ± 20гр",
+    "km": 5,
+    "group": null,
+    "purchase_price": 44828,
+    "excel_row": 36
+  },
+  {
+    "sap_code": "115020102-00037",
+    "name": "ANDALUS_В/К_Докторская 700гр ± 20гр*",
+    "km": 5,
+    "group": null,
+    "purchase_price": 62776,
+    "excel_row": 37
+  },
+  {
+    "sap_code": "115020102-00038",
+    "name": "SHERIN_В/К_Экстра 700гр ± 20гр",
+    "km": 5,
+    "group": null,
+    "purchase_price": 67620,
+    "excel_row": 38
+  },
+  {
+    "sap_code": "115050201-00003",
+    "name": "SHERIN_Сосиски Егерские 700гр ± 20гр*",
+    "km": 5,
+    "group": null,
+    "purchase_price": 70700,
+    "excel_row": 39
+  },
+  {
+    "sap_code": "115050101-00010",
+    "name": "TIM_Сосиски говяжьи (Радуга) 700гр ± 20г",
+    "km": 5,
+    "group": null,
+    "purchase_price": 38836,
+    "excel_row": 40
+  },
+  {
+    "sap_code": "115020304-00124",
+    "name": "Колбаса П/К Asl Baraka Фаровон 500±20г",
+    "km": 5,
+    "group": null,
+    "purchase_price": 40796,
+    "excel_row": 41
+  },
+  {
+    "sap_code": "115020304-00125",
+    "name": "Колбаса П/К Тo'xtaniyoz Salyami 700±20г",
+    "km": 5,
+    "group": null,
+    "purchase_price": 37492,
+    "excel_row": 42
+  },
+  {
+    "sap_code": "115050101-00062",
+    "name": "Сосиски Тo'xtaniyoz Sharq 700±20г",
+    "km": 5,
+    "group": null,
+    "purchase_price": 33880,
+    "excel_row": 43
+  },
+  {
+    "sap_code": "115020304-00014",
+    "name": "ROZMETOV_П/К_Асл Фарход 200гр±20гр*",
+    "km": 5,
+    "group": null,
+    "purchase_price": 25564,
+    "excel_row": 44
+  },
+  {
+    "sap_code": "115020304-00001",
+    "name": "ROZMETOV_П/К_Асл Фарход 500гр±20гр*",
+    "km": 5,
+    "group": null,
+    "purchase_price": 56980,
+    "excel_row": 45
+  },
+  {
+    "sap_code": "115020304-00075",
+    "name": "ROZMETOV_П/К_Асл Фарход 600гр±20гр*",
+    "km": 5,
+    "group": null,
+    "purchase_price": 68292,
+    "excel_row": 46
+  },
+  {
+    "sap_code": "120040001-00096",
+    "name": "F. Kinder JOY 20г",
+    "km": 7,
+    "group": null,
+    "purchase_price": 12040,
+    "excel_row": 47
+  },
+  {
+    "sap_code": "121010201-00021",
+    "name": "F. Батончик Kinder Bueno 43г",
+    "km": 7,
+    "group": null,
+    "purchase_price": 9540.0032,
+    "excel_row": 48
+  },
+  {
+    "sap_code": "121010201-00099",
+    "name": "Шок.батончик KitKat Chunky 2pack 64г",
+    "km": 7,
+    "group": null,
+    "purchase_price": 11700.0016,
+    "excel_row": 49
+  },
+  {
+    "sap_code": "121010201-00004",
+    "name": "Шок.батончик SNICKERS 50г",
+    "km": 7,
+    "group": null,
+    "purchase_price": 6699.9968,
+    "excel_row": 50
+  },
+  {
+    "sap_code": "120040001-00095",
+    "name": "Шоколад Kinder СЮРПРИЗ, 20г",
+    "km": 7,
+    "group": null,
+    "purchase_price": 11399.9984,
+    "excel_row": 51
+  },
+  {
+    "sap_code": "128080502-00024",
+    "name": "Bonduelle_Зел.Горошек нежный 200г ж[6]",
+    "km": 11,
+    "group": null,
+    "purchase_price": 12849.9952,
+    "excel_row": 52
+  },
+  {
+    "sap_code": "128080502-00038",
+    "name": "Bonduelle_Молодая Кукуруза ж/б 340гр [12",
+    "km": 11,
+    "group": null,
+    "purchase_price": 20400.0048,
+    "excel_row": 53
+  },
+  {
+    "sap_code": "128080502-00004",
+    "name": "Bonduelle_Зел.Горошек ж/б 400г [12]*",
+    "km": 11,
+    "group": null,
+    "purchase_price": 19950,
+    "excel_row": 54
+  },
+  {
+    "sap_code": "128080502-00001",
+    "name": "Bonduelle_Кукуруза ж/б 340гр [12]*",
+    "km": 11,
+    "group": null,
+    "purchase_price": 19950,
+    "excel_row": 55
+  },
+  {
+    "sap_code": "119000002-00005",
+    "name": "Chococream ш/орх.300гр*",
+    "km": 11,
+    "group": null,
+    "purchase_price": 29171.1504,
+    "excel_row": 56
+  },
+  {
+    "sap_code": "128050403-00004",
+    "name": "Томатная паста Ideal 430мл*",
+    "km": 11,
+    "group": null,
+    "purchase_price": 15750,
+    "excel_row": 57
+  },
+  {
+    "sap_code": "135020002-00157",
+    "name": "Йогурт пит. Активиа клуб-зем-ка 270гр",
+    "km": 14,
+    "group": null,
+    "purchase_price": 13149.9984,
+    "excel_row": 58
+  },
+  {
+    "sap_code": "135010001-00211",
+    "name": "Йогурт ДДУ греческий 4,5% 330г",
+    "km": 14,
+    "group": null,
+    "purchase_price": 16999.9984,
+    "excel_row": 59
+  },
+  {
+    "sap_code": "135020002-00210",
+    "name": "Йогурт пит.Actimel Kids клуб.банан 2,5%*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 60
+  },
+  {
+    "sap_code": "135020002-00211",
+    "name": "Йогурт пит.Actimel Kids малин-мор 2,5%*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 61
+  },
+  {
+    "sap_code": "137030201-00026",
+    "name": "Молоко Lactel 6% тетра 1л [12]",
+    "km": 14,
+    "group": null,
+    "purchase_price": 17958.0016,
+    "excel_row": 62
+  },
+  {
+    "sap_code": "136050102-00002",
+    "name": "Каймак Доброе дерев.утро 35%200гр",
+    "km": 14,
+    "group": null,
+    "purchase_price": 17100.0032,
+    "excel_row": 63
+  },
+  {
+    "sap_code": "136050102-00014",
+    "name": "Каймак Pure milky 45% 180гр",
+    "km": 14,
+    "group": null,
+    "purchase_price": 15522.0016,
+    "excel_row": 64
+  },
+  {
+    "sap_code": "136010102-00008",
+    "name": "Катик Musaffo 3% 900г",
+    "km": 14,
+    "group": null,
+    "purchase_price": 16100,
+    "excel_row": 65
+  },
+  {
+    "sap_code": "136010102-00007",
+    "name": "Катык Kamilka 3% 900гр",
+    "km": 14,
+    "group": null,
+    "purchase_price": 16499.9968,
+    "excel_row": 66
+  },
+  {
+    "sap_code": "136020302-00022",
+    "name": "Кефир Musaffo 1% 900г",
+    "km": 14,
+    "group": null,
+    "purchase_price": 13750.0048,
+    "excel_row": 67
+  },
+  {
+    "sap_code": "136020302-00024",
+    "name": "Кефир Musaffo 2,5% 900г",
+    "km": 14,
+    "group": null,
+    "purchase_price": 14599.9952,
+    "excel_row": 68
+  },
+  {
+    "sap_code": "136020302-00061",
+    "name": "Кефир Био Musaffo 2,5% 900г",
+    "km": 14,
+    "group": null,
+    "purchase_price": 15000.0032,
+    "excel_row": 69
+  },
+  {
+    "sap_code": "137030201-00038",
+    "name": "Молоко Musaffo 2% 1л",
+    "km": 14,
+    "group": null,
+    "purchase_price": 14500.0016,
+    "excel_row": 70
+  },
+  {
+    "sap_code": "137030201-00029",
+    "name": "Молоко Musaffo 3,2% 1л",
+    "km": 14,
+    "group": null,
+    "purchase_price": 15200.0016,
+    "excel_row": 71
+  },
+  {
+    "sap_code": "138030003-00081",
+    "name": "Nescafe 3 в 1 крепкий",
+    "km": 15,
+    "group": null,
+    "purchase_price": 1658.0032,
+    "excel_row": 72
+  },
+  {
+    "sap_code": "138030003-00080",
+    "name": "Nescafe 3 в 1 сливочный",
+    "km": 15,
+    "group": null,
+    "purchase_price": 1658.0032,
+    "excel_row": 73
+  },
+  {
+    "sap_code": "138030003-00082",
+    "name": "Maccoffee 3в1 20гр",
+    "km": 15,
+    "group": null,
+    "purchase_price": 1649.9952,
+    "excel_row": 74
+  },
+  {
+    "sap_code": "138030003-00079",
+    "name": "Nescafe 3 в 1 классик",
+    "km": 15,
+    "group": null,
+    "purchase_price": 1658.0032,
+    "excel_row": 75
+  },
+  {
+    "sap_code": "140040201-00008",
+    "name": "FAIRY_д/мытья посуды \"лимон\" 450мл",
+    "km": 16,
+    "group": null,
+    "purchase_price": 22667.9488,
+    "excel_row": 76
+  },
+  {
+    "sap_code": "144010002-00066",
+    "name": "GF_Лосось филе-кусок с кож. Х/К, 300гр",
+    "km": 17,
+    "group": null,
+    "purchase_price": 105952,
+    "excel_row": 77
+  },
+  {
+    "sap_code": "150010101-00001",
+    "name": "Big Bon Лапша Сальса кур+соус 75г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 4519.9952,
+    "excel_row": 78
+  },
+  {
+    "sap_code": "150010101-00017",
+    "name": "Hot lanch_куриная лапша 90гр[48]",
+    "km": 19,
+    "group": null,
+    "purchase_price": 3517.36,
+    "excel_row": 79
+  },
+  {
+    "sap_code": "150030202-00011",
+    "name": "Макарон MAKFA Вермишель 400г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 10370.0016,
+    "excel_row": 80
+  },
+  {
+    "sap_code": "150030202-00017",
+    "name": "Макарон MAKFA ПЕРЬЯ ЛЮБИТЕЛЬСКИЕ 400г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 10370.0016,
+    "excel_row": 81
+  },
+  {
+    "sap_code": "150030202-00015",
+    "name": "MAKFA_СПИРАЛИ 400ГР*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 10370.0016,
+    "excel_row": 82
+  },
+  {
+    "sap_code": "150050202-00031",
+    "name": "Масло подсолнечное Milter 1л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 18900,
+    "excel_row": 83
+  },
+  {
+    "sap_code": "150040101-00001",
+    "name": "Мука \"Макфа\" в/сорт 1000г",
+    "km": 19,
+    "group": null,
+    "purchase_price": 12250,
+    "excel_row": 84
+  },
+  {
+    "sap_code": "150050202-00005",
+    "name": "МАСЛО ОЛЕЙНА ПОДСОЛНЕЧНОЕ 1Л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 25360.0032,
+    "excel_row": 85
+  },
+  {
+    "sap_code": "150040101-00015",
+    "name": "Мука Turon пшеничная в/сорт 2кг*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 21392,
+    "excel_row": 86
+  },
+  {
+    "sap_code": "129120203-00010",
+    "name": "Зуб.паста Сolgate Triple Action 50мл",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 7504.8512,
+    "excel_row": 87
+  },
+  {
+    "sap_code": "161000004-00031",
+    "name": "Alsafi_Сыр моцарелла 250г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 33000.0048,
+    "excel_row": 88
+  },
+  {
+    "sap_code": "160030101-00009",
+    "name": "Hochland_Творожный сливочный 220г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 33379.976,
+    "excel_row": 89
+  },
+  {
+    "sap_code": "158020201-00030",
+    "name": "Musaffo_Масло сливочное 82,5% 200г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 31250.016,
+    "excel_row": 90
+  },
+  {
+    "sap_code": "158020201-00028",
+    "name": "Lactel_Масло сливочное 82,5% 200г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 34167,
+    "excel_row": 91
+  },
+  {
+    "sap_code": "160030101-00013",
+    "name": "Pinar_Плавленый сыр Labne 200г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 22500.0048,
+    "excel_row": 92
+  },
+  {
+    "sap_code": "158020201-00007",
+    "name": "President_Масло сливочное 82% 125г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 27083.9968,
+    "excel_row": 93
+  },
+  {
+    "sap_code": "160030101-00045",
+    "name": "President_Сыр плав. Labne 200гр",
+    "km": 27,
+    "group": null,
+    "purchase_price": 22082.9952,
+    "excel_row": 94
+  },
+  {
+    "sap_code": "157020103-00017",
+    "name": "Маргарин Щедрое лето 200г",
+    "km": 27,
+    "group": null,
+    "purchase_price": 8897.7168,
+    "excel_row": 95
+  },
+  {
+    "sap_code": "160040101-00001",
+    "name": "Сваля_Cыр литовский 45% вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 129920,
+    "excel_row": 96
+  },
+  {
+    "sap_code": "160040101-00070",
+    "name": "Сыр Pure Milky гауда 45% вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 104412,
+    "excel_row": 97
+  },
+  {
+    "sap_code": "160040101-00068",
+    "name": "Сыр Pure Milky голландский 45% вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 104412,
+    "excel_row": 98
+  },
+  {
+    "sap_code": "160040101-00069",
+    "name": "Сыр Pure Milky костромской 45% вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 104412,
+    "excel_row": 99
+  },
+  {
+    "sap_code": "160040101-00187",
+    "name": "Сыр Беловежские полут.Голландский вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 84896.6608,
+    "excel_row": 100
+  },
+  {
+    "sap_code": "160040101-00051",
+    "name": "ЩП_Сыр Алиса со вкус.топ.молока 50%,вес",
+    "km": 27,
+    "group": null,
+    "purchase_price": 132944,
+    "excel_row": 101
+  }
+]

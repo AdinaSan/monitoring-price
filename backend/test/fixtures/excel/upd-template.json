@@ -1,0 +1,276 @@
+{
+  "source_file": "upd.xlsx",
+  "sheet": "Лист1",
+  "dimensions": "A1:Z104",
+  "merged_cells": ["M1:R1", "S1:X1"],
+  "header_rows": [1, 2],
+  "summary_row": 3,
+  "first_data_row": 4,
+  "last_data_row": 104,
+  "prefilled_sku_count": 101,
+  "korzinka_columns": "A-L: КМ, SAP, наименование, бренд, категория, спецификация, цена Korzinka, цена без промо, период промо, объём продаж (10 дней), закупка, оборот",
+  "competitor_block": {
+    "width": 6,
+    "starts": ["M", "S"],
+    "fields": [
+      "Розн цена",
+      "Цена без акции (*)",
+      "Комментарий (*)",
+      "Ссылка к фото (*)",
+      "Оборот конкурента",
+      "PI конкурента"
+    ],
+    "note": "(*) — при наличии данных; блок повторяется для каждого конкурента, заголовок «Конкурента X/Y» — заглушка с именем сети"
+  },
+  "summary_pi_formulas": {
+    "R": "=SUMIF(Q4:Q104,\">0\",$L4:$L104)/SUMIF(Q4:Q104,\">0\",Q4:Q104)",
+    "X": "=SUMIF(W4:W104,\">0\",$L4:$L104)/SUMIF(W4:W104,\">0\",W4:W104)"
+  },
+  "sentinels": {
+    "price_without_promo_H": [
+      "#N/A",
+      "12390",
+      "13390",
+      "134990",
+      "15390",
+      "15490",
+      "24890",
+      "25490",
+      "73890",
+      "8490"
+    ],
+    "promo_period_I": ["2026-11-05", "9999-12-31"]
+  },
+  "columns": [
+    {
+      "column": "A",
+      "header_top": "КМ",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": 1
+    },
+    {
+      "column": "B",
+      "header_top": "Сап код",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": "101010102-00005"
+    },
+    {
+      "column": "C",
+      "header_top": "Наименование SKU",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": "Hydrolife_Вода Eco без газа 1,5л [6]*"
+    },
+    {
+      "column": "D",
+      "header_top": "Бренд",
+      "header_sub": null,
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "E",
+      "header_top": "Категория товара (группа товаров)",
+      "header_sub": null,
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "F",
+      "header_top": "Спецификация",
+      "header_sub": null,
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "G",
+      "header_top": "Розн цена Korzinka",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": 4790
+    },
+    {
+      "column": "H",
+      "header_top": "Цена без промо Korzinka",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": "#N/A"
+    },
+    {
+      "column": "I",
+      "header_top": "Период действия промо (вкл-но)",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": "9999-12-31"
+    },
+    {
+      "column": "J",
+      "header_top": "Объём продаж (посл 10дн)",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": 70452
+    },
+    {
+      "column": "K",
+      "header_top": "Закупочная цена",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": 4172
+    },
+    {
+      "column": "L",
+      "header_top": "Оборот Korzinka",
+      "header_sub": null,
+      "filled_rows": 101,
+      "row_formula": "=G{row}*J{row}",
+      "row_formula_variants": 1,
+      "sample_value": null
+    },
+    {
+      "column": "M",
+      "header_top": "Конкурента X",
+      "header_sub": "Розн цена",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "N",
+      "header_top": null,
+      "header_sub": "Цена без акции (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "O",
+      "header_top": null,
+      "header_sub": "Комментария (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "P",
+      "header_top": null,
+      "header_sub": "Ссылка к фото (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "Q",
+      "header_top": null,
+      "header_sub": "Оборот Конкурента X",
+      "filled_rows": 101,
+      "row_formula": "=M{row}*J{row}",
+      "row_formula_variants": 1,
+      "sample_value": null
+    },
+    {
+      "column": "R",
+      "header_top": null,
+      "header_sub": "PI Конкурента X",
+      "filled_rows": 101,
+      "row_formula": "=L{row}/Q{row}",
+      "row_formula_variants": 1,
+      "sample_value": null
+    },
+    {
+      "column": "S",
+      "header_top": "Конкурента Y",
+      "header_sub": "Розн цена",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "T",
+      "header_top": null,
+      "header_sub": "Цена без акции (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "U",
+      "header_top": null,
+      "header_sub": "Комментария (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "V",
+      "header_top": null,
+      "header_sub": "Ссылка к фото (*)",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    },
+    {
+      "column": "W",
+      "header_top": null,
+      "header_sub": "Оборот Конкурента Y",
+      "filled_rows": 101,
+      "row_formula": "=S{row}*J{row}",
+      "row_formula_variants": 1,
+      "sample_value": null
+    },
+    {
+      "column": "X",
+      "header_top": null,
+      "header_sub": "PI Конкурента Y",
+      "filled_rows": 101,
+      "row_formula": "=L{row}/W{row}",
+      "row_formula_variants": 1,
+      "sample_value": null
+    },
+    {
+      "column": "Z",
+      "header_top": null,
+      "header_sub": "(*) - при наличии данных",
+      "filled_rows": 0,
+      "row_formula": null,
+      "row_formula_variants": 0,
+      "sample_value": null
+    }
+  ],
+  "notes": [
+    "H = #N/A и I = 9999-12-31 — маркеры «нет акции» в предзаполненных строках",
+    "PI строки в шаблоне считается без округления: наш оборот / оборот конкурента",
+    "Колонки конкурентов пусты: шаблон ждёт заполнения"
+  ]
+}

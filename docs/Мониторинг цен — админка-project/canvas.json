@@ -1,0 +1,331 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "1 · Дашборд",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Widgets.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "1.1 · Каталог виджетов",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Review.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "2 · Проверка — менеджер",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ReviewReturn.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "2.1 · Вернуть на доработку",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ReviewApprove.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "2.2 · Проверка — утверждающий (4 глаза)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Operators.dc.html",
+      "x": 0,
+      "y": 1820,
+      "w": 1440,
+      "h": 1000,
+      "title": "7 · Операторы",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "OperatorProfile.dc.html",
+      "x": 1520,
+      "y": 1820,
+      "w": 1440,
+      "h": 1200,
+      "title": "7.1 · Профиль оператора и доступ",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 3040,
+      "y": 1820,
+      "w": 1440,
+      "h": 1400,
+      "title": "6 · Настройки — корзины, расписание и конкуренты",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Roles.dc.html",
+      "x": 4560,
+      "y": 1820,
+      "w": 1440,
+      "h": 1200,
+      "title": "6.1 · Роли — сотрудники офиса",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RolesAssign.dc.html",
+      "x": 6080,
+      "y": 1820,
+      "w": 1440,
+      "h": 1200,
+      "title": "6.2 · Роли — назначить роль",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RolesMatrix.dc.html",
+      "x": 7600,
+      "y": 1820,
+      "w": 1440,
+      "h": 1200,
+      "title": "6.3 · Роли — что может каждая роль",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SettingsCatalog.dc.html",
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 1300,
+      "title": "6.4 · Настройки — справочник SKU",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SettingsUpload.dc.html",
+      "x": 1520,
+      "y": 3240,
+      "w": 1440,
+      "h": 1100,
+      "title": "6.5 · Корзины — загрузка xlsx с ошибками",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SettingsStores.dc.html",
+      "x": 3040,
+      "y": 3240,
+      "w": 1440,
+      "h": 1100,
+      "title": "6.6 · Настройки — маркеты и регионы",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SettingsParams.dc.html",
+      "x": 4560,
+      "y": 3240,
+      "w": 1440,
+      "h": 1200,
+      "title": "6.7 · Настройки — параметры",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SettingsBot.dc.html",
+      "x": 6080,
+      "y": 3240,
+      "w": 1440,
+      "h": 1100,
+      "title": "6.8 · Настройки — Телеграм-бот",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Photos.dc.html",
+      "x": 0,
+      "y": 5040,
+      "w": 1440,
+      "h": 1100,
+      "title": "3 · Фото",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "PhotosSku.dc.html",
+      "x": 4560,
+      "y": 5040,
+      "w": 1440,
+      "h": 1300,
+      "title": "3.1 · Фото — коллаж по SKU",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Export.dc.html",
+      "x": 1520,
+      "y": 5040,
+      "w": 1440,
+      "h": 1300,
+      "title": "4 · Экспорт",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Indexes.dc.html",
+      "x": 3040,
+      "y": 5040,
+      "w": 1440,
+      "h": 1500,
+      "title": "5 · Индексы (этап 3)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 6560,
+      "w": 1440,
+      "h": 900,
+      "title": "8 · Вход",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginError.dc.html",
+      "x": 1520,
+      "y": 6560,
+      "w": 1440,
+      "h": 900,
+      "title": "8.1 · Вход — неверный пароль",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginDenied.dc.html",
+      "x": 3040,
+      "y": 6560,
+      "w": 1440,
+      "h": 900,
+      "title": "8.2 · Вход — нет доступа",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "States.dc.html",
+      "x": 0,
+      "y": 7760,
+      "w": 1440,
+      "h": 1000,
+      "title": "9 · Пустые и системные состояния",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MyProfile.dc.html",
+      "x": 5040,
+      "y": 7760,
+      "w": 1440,
+      "h": 1000,
+      "title": "10 · Мой профиль",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AdminHeader.dc.html",
+      "x": 1520,
+      "y": 7760,
+      "w": 1440,
+      "h": 64,
+      "title": "Шапка админки (компонент)",
+      "is_interactive": true
+    },
+    {
+      "file": "MenuSuper.dc.html",
+      "x": 3520,
+      "y": 7760,
+      "w": 1440,
+      "h": 440,
+      "title": "Шапка — меню аккаунта (суперадмин)",
+      "is_interactive": true
+    },
+    {
+      "file": "MenuReviewer.dc.html",
+      "x": 3520,
+      "y": 8280,
+      "w": 1440,
+      "h": 440,
+      "title": "Шапка — меню аккаунта (менеджер)",
+      "is_interactive": true
+    },
+    {
+      "file": "RegionSelect.dc.html",
+      "x": 3040,
+      "y": 7760,
+      "w": 360,
+      "h": 480,
+      "title": "Выбор региона (компонент)",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "r1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Дашборд и проверка",
+      "kind": "title1"
+    },
+    {
+      "id": "r2",
+      "x": 0,
+      "y": 1520,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Операторы, доступ и настройки",
+      "kind": "title1"
+    },
+    {
+      "id": "r3",
+      "x": 0,
+      "y": 4740,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Фото, экспорт и индексы",
+      "kind": "title1"
+    },
+    {
+      "id": "r4",
+      "x": 0,
+      "y": 6260,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Вход и состояния",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * @pm/design-system — тема Tailwind CSS 4 дизайн-системы «Мониторинг цен · Korzinka».
+ * Подключать в CSS приложения сразу после `@import "tailwindcss";`:
+ *
+ *   @import "tailwindcss";
+ *   @import "@pm/design-system/theme.css";
+ *   @import "@pm/ui/styles.css";
+ */
+@import "./generated/tokens.css";
+@import "./fonts.css";
+@import "./generated/theme.css";
+@import "./base.css";

@@ -1,0 +1,78 @@
+import { useMemo, useState } from "react";
+import type { ArchiveFilter, ProductGroup, SkuSource, SkusQuery } from "@/shared/api";
+import { SEARCH_MAX_LENGTH } from "@/shared/api";
+import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
+
+export const SKU_PAGE_SIZE = 20;
+const SEARCH_DEBOUNCE_MS = 300;
+
+/** «Любой» в фильтрах-списках: `ResponsiveSelect` работает со строками. */
+export const ANY = "any";
+
+/** Порядок сортировки одним значением списка: «поле:направление». */
+export const SKU_SORTS = ["name:asc", "name:desc", "code:asc", "updated_at:desc"] as const;
+export type SkuSort = (typeof SKU_SORTS)[number];
+
+export interface SkuFilterValues {
+  q: string;
+  categoryId: string;
+  group: ProductGroup | typeof ANY;
+  source: SkuSource | typeof ANY;
+  noEan: boolean;
+  archive: ArchiveFilter;
+  sort: SkuSort;
+}
+
+const INITIAL: SkuFilterValues = {
+  q: "",
+  categoryId: ANY,
+  group: ANY,
+  source: ANY,
+  noEan: false,
+  archive: "active",
+  sort: "name:asc",
+};
+
+function parseSort(sort: SkuSort): Pick<SkusQuery, "sort" | "order"> {
+  const [field, order] = sort.split(":");
+  const known = field === "name" || field === "code" || field === "updated_at";
+  return {
+    sort: known ? field : "name",
+    order: order === "desc" ? "desc" : "asc",
+  };
+}
+
+/** Фильтры, сортировка и страница каталога SKU → параметры `GET /admin/skus`; смена фильтра сбрасывает страницу. */
+export function useSkuFilters() {
+  const [filters, setFilters] = useState<SkuFilterValues>(INITIAL);
+  const [page, setPage] = useState(1);
+  const debouncedQ = useDebouncedValue(filters.q.trim(), SEARCH_DEBOUNCE_MS);
+
+  const query = useMemo<SkusQuery>(
+    () => ({
+      page,
+      page_size: SKU_PAGE_SIZE,
+      archive: filters.archive,
+      ...parseSort(filters.sort),
+      ...(filters.categoryId === ANY ? {} : { category_id: filters.categoryId }),
+      ...(filters.group === ANY ? {} : { product_group: filters.group }),
+      ...(filters.source === ANY ? {} : { source: filters.source }),
+      ...(filters.noEan ? { has_ean: "false" } : {}),
+      ...(debouncedQ === "" ? {} : { q: debouncedQ.slice(0, SEARCH_MAX_LENGTH) }),
+    }),
+    [page, filters, debouncedQ],
+  );
+
+  const update = (patch: Partial<SkuFilterValues>) => {
+    setFilters((previous) => ({ ...previous, ...patch }));
+    setPage(1);
+  };
+  const reset = () => {
+    setFilters(INITIAL);
+    setPage(1);
+  };
+  const isFiltered =
+    JSON.stringify({ ...filters, sort: 0 }) !== JSON.stringify({ ...INITIAL, sort: 0 });
+
+  return { filters, query, update, reset, setPage, isFiltered };
+}

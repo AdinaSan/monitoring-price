@@ -1,0 +1,90 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  adminApi,
+  type PutStoreAssignmentRequest,
+  type StoreAssignmentChange,
+  type TaskAssignment,
+  type WaveTasksQuery,
+} from "@/shared/api";
+
+/** Сколько назначений и заданий берём одной страницей в листе оператора. */
+export const ASSIGNMENTS_PAGE_SIZE = 100;
+
+export const assignmentKeys = {
+  all: ["assignments"] as const,
+  byOperator: (operatorId: string) => ["assignments", "operator", operatorId] as const,
+  activeWaves: () => ["assignments", "active-waves"] as const,
+  waveTasks: (waveId: string, query: WaveTasksQuery) =>
+    ["assignments", "wave-tasks", waveId, query] as const,
+};
+
+/** Постоянные маркеты оператора (`GET /admin/assignments?operator_id=`). */
+export function useOperatorStoreAssignments(operatorId: string) {
+  return useQuery({
+    queryKey: assignmentKeys.byOperator(operatorId),
+    queryFn: () =>
+      adminApi.listStoreAssignments({ operator_id: operatorId, page_size: ASSIGNMENTS_PAGE_SIZE }),
+  });
+}
+
+/** Активные волны — для разовых назначений (`GET /admin/waves?status=active`). */
+export function useActiveWaves() {
+  return useQuery({
+    queryKey: assignmentKeys.activeWaves(),
+    queryFn: () => adminApi.listWaves({ status: "active", page_size: ASSIGNMENTS_PAGE_SIZE }),
+  });
+}
+
+/** Задания волны с фильтрами (`GET /admin/waves/{id}/tasks`). */
+export function useWaveTasks(waveId: string, query: WaveTasksQuery) {
+  return useQuery({
+    queryKey: assignmentKeys.waveTasks(waveId, query),
+    queryFn: () => adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
+  });
+}
+
+function useRefreshAssignments() {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries({ queryKey: assignmentKeys.all });
+}
+
+export function usePutStoreAssignment() {
+  const refresh = useRefreshAssignments();
+  return useMutation<
+    StoreAssignmentChange,
+    Error,
+    { storeId: string; body: PutStoreAssignmentRequest }
+  >({
+    mutationFn: ({ storeId, body }) => adminApi.putStoreAssignment(storeId, body),
+    onSuccess: refresh,
+  });
+}
+
+export function useDeleteStoreAssignment() {
+  const refresh = useRefreshAssignments();
+  return useMutation<
+    StoreAssignmentChange,
+    Error,
+    { storeId: string; applyToActiveWaves: boolean }
+  >({
+    mutationFn: ({ storeId, applyToActiveWaves }) =>
+      adminApi.deleteStoreAssignment(storeId, applyToActiveWaves),
+    onSuccess: refresh,
+  });
+}
+
+export function useAssignTask() {
+  const refresh = useRefreshAssignments();
+  return useMutation<TaskAssignment, Error, { taskId: string; operatorId: string }>({
+    mutationFn: ({ taskId, operatorId }) => adminApi.assignTask(taskId, operatorId),
+    onSuccess: refresh,
+  });
+}
+
+export function useUnassignTask() {
+  const refresh = useRefreshAssignments();
+  return useMutation<TaskAssignment, Error, string>({
+    mutationFn: (taskId) => adminApi.unassignTask(taskId),
+    onSuccess: refresh,
+  });
+}

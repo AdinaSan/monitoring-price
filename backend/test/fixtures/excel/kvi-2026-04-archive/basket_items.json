@@ -1,0 +1,1787 @@
+[
+  {
+    "sap_code": "101010303-00005",
+    "sales_qty": 31768,
+    "our_price": 11190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101010303-00010",
+    "sales_qty": 29279,
+    "our_price": 14890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101010303-00006",
+    "sales_qty": 15609,
+    "our_price": 16990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101010303-00008",
+    "sales_qty": 1934,
+    "our_price": 17390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101010303-00055",
+    "sales_qty": 2194,
+    "our_price": 19890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101010303-00054",
+    "sales_qty": 8301,
+    "our_price": 22990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00001",
+    "sales_qty": 22943,
+    "our_price": 6790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00002",
+    "sales_qty": 19961,
+    "our_price": 10890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00003",
+    "sales_qty": 39569,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00317",
+    "sales_qty": 10795,
+    "our_price": 18490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00014",
+    "sales_qty": 10509,
+    "our_price": 6890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00016",
+    "sales_qty": 7311,
+    "our_price": 10890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00015",
+    "sales_qty": 12660,
+    "our_price": 13990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00018",
+    "sales_qty": 2267,
+    "our_price": 11890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00019",
+    "sales_qty": 3600,
+    "our_price": 11890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00174",
+    "sales_qty": 81829,
+    "our_price": 6790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00176",
+    "sales_qty": 54904,
+    "our_price": 10890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00173",
+    "sales_qty": 148585,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00315",
+    "sales_qty": 48757,
+    "our_price": 18490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00181",
+    "sales_qty": 37712,
+    "our_price": 6790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00180",
+    "sales_qty": 30151,
+    "our_price": 9790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020102-00341",
+    "sales_qty": 85189,
+    "our_price": 12990,
+    "our_regular_price": 13890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "101020102-00339",
+    "sales_qty": 44853,
+    "our_price": 18290,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00063",
+    "sales_qty": 6727,
+    "our_price": 6890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00062",
+    "sales_qty": 5305,
+    "our_price": 6890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00064",
+    "sales_qty": 7071,
+    "our_price": 6790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00066",
+    "sales_qty": 23471,
+    "our_price": 6790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00067",
+    "sales_qty": 6793,
+    "our_price": 6890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00009",
+    "sales_qty": 3261,
+    "our_price": 10790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00010",
+    "sales_qty": 4833,
+    "our_price": 10790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00017",
+    "sales_qty": 4159,
+    "our_price": 10790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020602-00036",
+    "sales_qty": 18517,
+    "our_price": 10790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020702-00001",
+    "sales_qty": 16742,
+    "our_price": 16990,
+    "our_regular_price": 19890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "101020702-00002",
+    "sales_qty": 71419,
+    "our_price": 9990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101020702-00003",
+    "sales_qty": 6385,
+    "our_price": 9890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00200",
+    "sales_qty": 27552,
+    "our_price": 3590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00026",
+    "sales_qty": 45446,
+    "our_price": 3590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00049",
+    "sales_qty": 19469,
+    "our_price": 3590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00050",
+    "sales_qty": 11,
+    "our_price": 3590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00012",
+    "sales_qty": 10064,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00014",
+    "sales_qty": 2828,
+    "our_price": 13990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00015",
+    "sales_qty": 21055,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00017",
+    "sales_qty": 8157,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00018",
+    "sales_qty": 2564,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00019",
+    "sales_qty": 33295,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00020",
+    "sales_qty": 14706,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00051",
+    "sales_qty": 2816,
+    "our_price": 16890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00102",
+    "sales_qty": 2128,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00122",
+    "sales_qty": 3543,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00141",
+    "sales_qty": 5250,
+    "our_price": 17890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00148",
+    "sales_qty": 3810,
+    "our_price": 13690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030203-00165",
+    "sales_qty": 6200,
+    "our_price": 16890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030305-00009",
+    "sales_qty": 7772,
+    "our_price": 12490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "101030305-00010",
+    "sales_qty": 1327,
+    "our_price": 32490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128090801-00001",
+    "sales_qty": 4629,
+    "our_price": 20890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128090801-00002",
+    "sales_qty": 8859,
+    "our_price": 20890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128090801-00003",
+    "sales_qty": 7787,
+    "our_price": 20890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128090801-00004",
+    "sales_qty": 11109,
+    "our_price": 20890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00015",
+    "sales_qty": 4093,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00020",
+    "sales_qty": 3972,
+    "our_price": 6390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00014",
+    "sales_qty": 2864,
+    "our_price": 6390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00013",
+    "sales_qty": 2495,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00022",
+    "sales_qty": 5685,
+    "our_price": 4990,
+    "our_regular_price": 5890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "142030102-00021",
+    "sales_qty": 5958,
+    "our_price": 4990,
+    "our_regular_price": 5890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "142030102-00016",
+    "sales_qty": 2372,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00061",
+    "sales_qty": 3905,
+    "our_price": 4990,
+    "our_regular_price": 5890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "142030102-00065",
+    "sales_qty": 2862,
+    "our_price": 6190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00064",
+    "sales_qty": 2404,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00063",
+    "sales_qty": 1622,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "142030102-00062",
+    "sales_qty": 2220,
+    "our_price": 5890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128070102-00075",
+    "sales_qty": 1619,
+    "our_price": 30890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128070102-00076",
+    "sales_qty": 1545,
+    "our_price": 30690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128080302-00020",
+    "sales_qty": 1746,
+    "our_price": 41490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "128080302-00033",
+    "sales_qty": 807,
+    "our_price": 48490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00010",
+    "sales_qty": 53281,
+    "our_price": 66190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00141",
+    "sales_qty": 4934,
+    "our_price": 80690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00005",
+    "sales_qty": 5143,
+    "our_price": 74890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00007",
+    "sales_qty": 3247,
+    "our_price": 51890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00057",
+    "sales_qty": 942,
+    "our_price": 89890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00009",
+    "sales_qty": 2769,
+    "our_price": 41890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "138030003-00004",
+    "sales_qty": 1339,
+    "our_price": 43890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "139010103-00004",
+    "sales_qty": 1610,
+    "our_price": 17990,
+    "our_regular_price": 21690,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "139010103-00006",
+    "sales_qty": 880,
+    "our_price": 36690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "139010103-00097",
+    "sales_qty": 1520,
+    "our_price": 27890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "139040203-00199",
+    "sales_qty": 1677,
+    "our_price": 29990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "139040203-00002",
+    "sales_qty": 1866,
+    "our_price": 24990,
+    "our_regular_price": 32390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "139040203-00200",
+    "sales_qty": 1385,
+    "our_price": 26890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150040101-00015",
+    "sales_qty": 9606,
+    "our_price": 28890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150040101-00017",
+    "sales_qty": 2768,
+    "our_price": 66390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150030102-00043",
+    "sales_qty": 3524,
+    "our_price": 13490,
+    "our_regular_price": 16890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "150030102-00004",
+    "sales_qty": 3032,
+    "our_price": 13890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150030202-00015",
+    "sales_qty": 11403,
+    "our_price": 11890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150030202-00010",
+    "sales_qty": 6028,
+    "our_price": 12490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150030202-00009",
+    "sales_qty": 4482,
+    "our_price": 12490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150050202-00005",
+    "sales_qty": 14272,
+    "our_price": 28490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150050202-00001",
+    "sales_qty": 7222,
+    "our_price": 56590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150050202-00002",
+    "sales_qty": 2266,
+    "our_price": 84490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150050202-00003",
+    "sales_qty": 2356,
+    "our_price": 139990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "150050202-00031",
+    "sales_qty": 81652,
+    "our_price": 20890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "154010001-00002",
+    "sales_qty": 29680,
+    "our_price": 31490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "154010001-00008",
+    "sales_qty": 7760,
+    "our_price": 30690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "154010001-00001",
+    "sales_qty": 26578,
+    "our_price": 30490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "154010001-00039",
+    "sales_qty": 7605,
+    "our_price": 18890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "154060004-00031",
+    "sales_qty": 11063,
+    "our_price": 23990,
+    "our_regular_price": 44890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "154060004-00041",
+    "sales_qty": 2399,
+    "our_price": 23990,
+    "our_regular_price": 45390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "154060004-00161",
+    "sales_qty": 2043,
+    "our_price": 23990,
+    "our_regular_price": 40390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "121020303-00049",
+    "sales_qty": 1605,
+    "our_price": 19890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "121020303-00008",
+    "sales_qty": 14514,
+    "our_price": 15490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "121020303-00056",
+    "sales_qty": 1,
+    "our_price": 19890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "121020303-00203",
+    "sales_qty": 9031,
+    "our_price": 14990,
+    "our_regular_price": 15490,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "121020303-00009",
+    "sales_qty": 9288,
+    "our_price": 15490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "121020303-00005",
+    "sales_qty": 6063,
+    "our_price": 15490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "121020303-00204",
+    "sales_qty": 6481,
+    "our_price": 14990,
+    "our_regular_price": 15490,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "121020303-00169",
+    "sales_qty": 11983,
+    "our_price": 15490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "115020102-00019",
+    "sales_qty": 2332.697,
+    "our_price": 104990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "135010001-00067",
+    "sales_qty": 6459,
+    "our_price": 5490,
+    "our_regular_price": 6890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135010001-00068",
+    "sales_qty": 5703,
+    "our_price": 5490,
+    "our_regular_price": 6890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135010001-00066",
+    "sales_qty": 4798,
+    "our_price": 5490,
+    "our_regular_price": 6890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00207",
+    "sales_qty": 24843,
+    "our_price": 8490,
+    "our_regular_price": 8890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00205",
+    "sales_qty": 21983,
+    "our_price": 8490,
+    "our_regular_price": 8890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00206",
+    "sales_qty": 17204,
+    "our_price": 8490,
+    "our_regular_price": 8890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00210",
+    "sales_qty": 26579,
+    "our_price": 8490,
+    "our_regular_price": 8890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00209",
+    "sales_qty": 12242,
+    "our_price": 8490,
+    "our_regular_price": 9390,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00211",
+    "sales_qty": 20556,
+    "our_price": 8490,
+    "our_regular_price": 9390,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "135020002-00285",
+    "sales_qty": 8911,
+    "our_price": 9390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "135020002-00286",
+    "sales_qty": 9884,
+    "our_price": 9390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "135020002-00287",
+    "sales_qty": 9679,
+    "our_price": 9390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "160010202-00009",
+    "sales_qty": 1,
+    "our_price": 36990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "160030201-00001",
+    "sales_qty": 5011,
+    "our_price": 26890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "160030201-00031",
+    "sales_qty": 2179,
+    "our_price": 20990,
+    "our_regular_price": 25190,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "127040406-00001",
+    "sales_qty": 163,
+    "our_price": 110790,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00024",
+    "sales_qty": 162,
+    "our_price": 73990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00025",
+    "sales_qty": 180,
+    "our_price": 75390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00027",
+    "sales_qty": 104,
+    "our_price": 73990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00028",
+    "sales_qty": 208,
+    "our_price": 75390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00032",
+    "sales_qty": 75,
+    "our_price": 79990,
+    "our_regular_price": 102690,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "127040406-00037",
+    "sales_qty": 154,
+    "our_price": 79990,
+    "our_regular_price": 102690,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "127040406-00042",
+    "sales_qty": 101,
+    "our_price": 103490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00045",
+    "sales_qty": 489,
+    "our_price": 79990,
+    "our_regular_price": 102690,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "127030404-00118",
+    "sales_qty": 27,
+    "our_price": 149990,
+    "our_regular_price": 167390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "127030404-00191",
+    "sales_qty": 156,
+    "our_price": 54590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127030404-00261",
+    "sales_qty": 31,
+    "our_price": 199990,
+    "our_regular_price": 247190,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "127030404-00265",
+    "sales_qty": 129,
+    "our_price": 234990,
+    "our_regular_price": 261890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "127040406-00016",
+    "sales_qty": 20,
+    "our_price": 167390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "127040406-00019",
+    "sales_qty": 62,
+    "our_price": 112990,
+    "our_regular_price": 127190,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "127040406-00022",
+    "sales_qty": 201,
+    "our_price": 112990,
+    "our_regular_price": 127190,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "129110101-00008",
+    "sales_qty": 769,
+    "our_price": 18190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110101-00009",
+    "sales_qty": 741,
+    "our_price": 43690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110101-00010",
+    "sales_qty": 912,
+    "our_price": 18190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110101-00011",
+    "sales_qty": 1294,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110101-00006",
+    "sales_qty": 738,
+    "our_price": 18190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110101-00007",
+    "sales_qty": 604,
+    "our_price": 51490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110102-00015",
+    "sales_qty": 1007,
+    "our_price": 34190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110102-00049",
+    "sales_qty": 1087,
+    "our_price": 32990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129110102-00047",
+    "sales_qty": 1393,
+    "our_price": 32490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00002",
+    "sales_qty": 1249,
+    "our_price": 32690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00001",
+    "sales_qty": 1197,
+    "our_price": 32690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00190",
+    "sales_qty": 19,
+    "our_price": 32690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00025",
+    "sales_qty": 1762,
+    "our_price": 34390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00024",
+    "sales_qty": 1139,
+    "our_price": 34890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00192",
+    "sales_qty": 1049,
+    "our_price": 34890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00196",
+    "sales_qty": 1207,
+    "our_price": 47190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00205",
+    "sales_qty": 16,
+    "our_price": 49190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00055",
+    "sales_qty": 755,
+    "our_price": 49190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00194",
+    "sales_qty": 1863,
+    "our_price": 55290,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00191",
+    "sales_qty": 1311,
+    "our_price": 55290,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00193",
+    "sales_qty": 1375,
+    "our_price": 50190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00211",
+    "sales_qty": 2485,
+    "our_price": 35190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00210",
+    "sales_qty": 1130,
+    "our_price": 35190,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020204-00183",
+    "sales_qty": 2050,
+    "our_price": 32890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020103-00042",
+    "sales_qty": 2569,
+    "our_price": 33390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140020203-00098",
+    "sales_qty": 1009,
+    "our_price": 33890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00077",
+    "sales_qty": 1239,
+    "our_price": 89990,
+    "our_regular_price": 108890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060101-00078",
+    "sales_qty": 984,
+    "our_price": 89990,
+    "our_regular_price": 108890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060101-00112",
+    "sales_qty": 690,
+    "our_price": 89990,
+    "our_regular_price": 108890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060101-00079",
+    "sales_qty": 1831,
+    "our_price": 126890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00080",
+    "sales_qty": 1954,
+    "our_price": 126890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00113",
+    "sales_qty": 148,
+    "our_price": 126890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00018",
+    "sales_qty": 2785,
+    "our_price": 53890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00194",
+    "sales_qty": 2659,
+    "our_price": 53890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00196",
+    "sales_qty": 3182,
+    "our_price": 79990,
+    "our_regular_price": 92190,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060401-00195",
+    "sales_qty": 3722,
+    "our_price": 79990,
+    "our_regular_price": 92190,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060401-00198",
+    "sales_qty": 1243,
+    "our_price": 128690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00197",
+    "sales_qty": 380,
+    "our_price": 128690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00201",
+    "sales_qty": 135,
+    "our_price": 149990,
+    "our_regular_price": 165490,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060401-00200",
+    "sales_qty": 162,
+    "our_price": 149990,
+    "our_regular_price": 165490,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060401-00203",
+    "sales_qty": 287,
+    "our_price": 249990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00202",
+    "sales_qty": 267,
+    "our_price": 249990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060401-00205",
+    "sales_qty": 100,
+    "our_price": 259990,
+    "our_regular_price": 309990,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060401-00204",
+    "sales_qty": 175,
+    "our_price": 259990,
+    "our_regular_price": 309990,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060201-00069",
+    "sales_qty": 1085,
+    "our_price": 42690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060201-00070",
+    "sales_qty": 715,
+    "our_price": 42690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060201-00067",
+    "sales_qty": 1482,
+    "our_price": 42690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060201-00068",
+    "sales_qty": 784,
+    "our_price": 42690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00018",
+    "sales_qty": 696,
+    "our_price": 49990,
+    "our_regular_price": 52890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060101-00004",
+    "sales_qty": 1005,
+    "our_price": 49990,
+    "our_regular_price": 52890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060101-00005",
+    "sales_qty": 454,
+    "our_price": 49990,
+    "our_regular_price": 52890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060101-00055",
+    "sales_qty": 460,
+    "our_price": 49990,
+    "our_regular_price": 52890,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060101-00082",
+    "sales_qty": 1012,
+    "our_price": 120690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00001",
+    "sales_qty": 996,
+    "our_price": 120690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00002",
+    "sales_qty": 608,
+    "our_price": 120690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00056",
+    "sales_qty": 594,
+    "our_price": 120690,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "140060101-00084",
+    "sales_qty": 123,
+    "our_price": 139990,
+    "our_regular_price": 172790,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060101-00083",
+    "sales_qty": 142,
+    "our_price": 139990,
+    "our_regular_price": 172790,
+    "our_promo_until": "2026-05-05"
+  },
+  {
+    "sap_code": "140060201-00073",
+    "sales_qty": 933,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00076",
+    "sales_qty": 569,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00075",
+    "sales_qty": 571,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00071",
+    "sales_qty": 334,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00072",
+    "sales_qty": 275,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00074",
+    "sales_qty": 381,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "140060201-00077",
+    "sales_qty": 420,
+    "our_price": 59990,
+    "our_regular_price": 67490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "129120203-00010",
+    "sales_qty": 9009,
+    "our_price": 8890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129120203-00011",
+    "sales_qty": 4336,
+    "our_price": 15490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "129120203-00015",
+    "sales_qty": 3482,
+    "our_price": 18990,
+    "our_regular_price": 21690,
+    "our_promo_until": "2026-05-16"
+  },
+  {
+    "sap_code": "152040103-00048",
+    "sales_qty": 4251,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152040103-00050",
+    "sales_qty": 1871,
+    "our_price": 9990,
+    "our_regular_price": 14490,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152040103-00052",
+    "sales_qty": 2467,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152040103-00008",
+    "sales_qty": 3058,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152040103-00009",
+    "sales_qty": 1702,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152040103-00049",
+    "sales_qty": 3011,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152040103-00051",
+    "sales_qty": 2603,
+    "our_price": 14490,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00007",
+    "sales_qty": 1743,
+    "our_price": 40890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00013",
+    "sales_qty": 1665,
+    "our_price": 41890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00193",
+    "sales_qty": 1996,
+    "our_price": 43890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00020",
+    "sales_qty": 1461,
+    "our_price": 29990,
+    "our_regular_price": 40890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152080104-00045",
+    "sales_qty": 998,
+    "our_price": 31990,
+    "our_regular_price": 43890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152080104-00043",
+    "sales_qty": 1281,
+    "our_price": 44890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00014",
+    "sales_qty": 840,
+    "our_price": 41590,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00063",
+    "sales_qty": 814,
+    "our_price": 31990,
+    "our_regular_price": 43890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152080104-00012",
+    "sales_qty": 630,
+    "our_price": 41390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00052",
+    "sales_qty": 1184,
+    "our_price": 31990,
+    "our_regular_price": 43890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152080104-00006",
+    "sales_qty": 1102,
+    "our_price": 40890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152080104-00053",
+    "sales_qty": 572,
+    "our_price": 29990,
+    "our_regular_price": 40890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00232",
+    "sales_qty": 2498,
+    "our_price": 46390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00238",
+    "sales_qty": 1649,
+    "our_price": 46390,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00303",
+    "sales_qty": 751,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00299",
+    "sales_qty": 1097,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00231",
+    "sales_qty": 793,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00199",
+    "sales_qty": 923,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00298",
+    "sales_qty": 1429,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00338",
+    "sales_qty": 877,
+    "our_price": 45890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00037",
+    "sales_qty": 821,
+    "our_price": 34990,
+    "our_regular_price": 44890,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00170",
+    "sales_qty": 1012,
+    "our_price": 54990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00069",
+    "sales_qty": 1371,
+    "our_price": 53890,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00056",
+    "sales_qty": 1148,
+    "our_price": 54990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00042",
+    "sales_qty": 733,
+    "our_price": 52990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070104-00028",
+    "sales_qty": 67,
+    "our_price": 59990,
+    "our_regular_price": 77390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070104-00029",
+    "sales_qty": 199,
+    "our_price": 59990,
+    "our_regular_price": 77390,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00021",
+    "sales_qty": 536,
+    "our_price": 52990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00025",
+    "sales_qty": 770,
+    "our_price": 31990,
+    "our_regular_price": null,
+    "our_promo_until": null
+  },
+  {
+    "sap_code": "152070302-00026",
+    "sales_qty": 1789,
+    "our_price": 34990,
+    "our_regular_price": 44790,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00053",
+    "sales_qty": 488,
+    "our_price": 34990,
+    "our_regular_price": 44790,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00051",
+    "sales_qty": 386,
+    "our_price": 34990,
+    "our_regular_price": 44790,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00002",
+    "sales_qty": 727,
+    "our_price": 34990,
+    "our_regular_price": 44790,
+    "our_promo_until": "2026-04-22"
+  },
+  {
+    "sap_code": "152070302-00030",
+    "sales_qty": 595,
+    "our_price": 34990,
+    "our_regular_price": 44790,
+    "our_promo_until": "2026-04-22"
+  }
+]

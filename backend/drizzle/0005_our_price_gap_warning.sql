@@ -1,0 +1,1 @@
+ALTER TYPE "public"."row_warning" ADD VALUE 'our_price_gap';

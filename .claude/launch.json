@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-app-mock",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["VITE_API_MOCK=true", "VITE_API_MOCK_LATENCY_MS=100", "bun", "run", "--cwd", "web-app", "dev", "--port", "5174", "--strictPort"],
+      "port": 5174
+    }
+  ]
+}

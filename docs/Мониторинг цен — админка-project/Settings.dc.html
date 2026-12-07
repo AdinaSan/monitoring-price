@@ -1,0 +1,450 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ink:#000000;--ink-hover:#111111;--on-ink:#ffffff;--text-secondary:#5e5f61;--text-tertiary:#c5c6c8;--bg-page:#f3f3f3;--surface-1:#ffffff;--surface-2:#f0f1f2;--surface-3:#e2e3e5;--border:#e3e3e3;--border-strong:#000000;--brand-red:#d32f37;--scrim:#00000066;--focus-ring:#000000;--status-not-started-bg:#eff1f3;--status-not-started-fg:#454749;--status-in-progress-bg:#fcf4a7;--status-in-progress-fg:#8e4e1d;--status-collected-bg:#c7e8fd;--status-collected-fg:#1e4c62;--status-rework-bg:#f9dcd4;--status-rework-fg:#7e2810;--status-approved-bg:#cffdd1;--status-approved-fg:#21512c;--sku-unchecked-bg:#eff1f3;--sku-unchecked-fg:#454749;--sku-checked-bg:#cffdd1;--sku-checked-fg:#21512c;--sku-warning-bg:#fcf4a7;--sku-warning-fg:#8e4e1d;--sku-error-bg:#fceeeb;--sku-error-fg:#af242a;--sku-promo-bg:#ecdcfc;--sku-promo-fg:#553580;--sku-variant-bg:#e4f3fe;--sku-variant-fg:#394952;--tag-office-edit-bg:#d4e5f1;--tag-office-edit-fg:#394952;--warning-surface:#fdf8c9;--error-surface:#fceeeb;--delta-up:#a13a1d;--delta-down:#2e6b3c;--chart-1:#2e6b3c;--chart-2:#79bc82;--chart-3:#9dadb9;--positive-10:#09200e;--positive-20:#15381c;--positive-30:#21512c;--positive-40:#2e6b3c;--positive-50:#458652;--positive-60:#5ea06a;--positive-70:#79bc82;--positive-80:#93d89b;--positive-90:#aef5b6;--positive-95:#cffdd1;--positive-99:#f7fff4;--negative-10:#370d03;--negative-20:#591a08;--negative-30:#7e2810;--negative-40:#a13a1d;--negative-50:#c25231;--negative-60:#e36b47;--negative-70:#f09173;--negative-80:#f4b7a5;--negative-90:#f9dcd4;--negative-95:#fceeea;--negative-99:#fefbff;--neutral-10:#1a1c1e;--neutral-20:#2f3133;--neutral-30:#454749;--neutral-40:#5d5f61;--neutral-50:#757779;--neutral-60:#8f9193;--neutral-70:#a9abad;--neutral-80:#c5c7c9;--neutral-90:#e1e2e4;--neutral-95:#eff1f3;--neutral-99:#fbfcfe;--neutral-variant-10:#0e1e26;--neutral-variant-20:#23323b;--neutral-variant-30:#394952;--neutral-variant-40:#51606b;--neutral-variant-50:#697984;--neutral-variant-60:#83939e;--neutral-variant-70:#9dadb9;--neutral-variant-80:#b8c9d5;--neutral-variant-90:#d4e5f1;--neutral-variant-95:#e4f3fe;--neutral-variant-99:#fafcff;--complaint-10:#3b0608;--complaint-20:#5f0f13;--complaint-30:#86191e;--complaint-40:#af242a;--complaint-50:#d93239;--complaint-60:#ec605c;--complaint-70:#ef8f89;--complaint-80:#f4b6b1;--complaint-90:#f9dbd8;--complaint-95:#fceeeb;--complaint-99:#fefbff;--suggestion-10:#081e29;--suggestion-20:#133444;--suggestion-30:#1e4c62;--suggestion-40:#2a6481;--suggestion-50:#387fa1;--suggestion-60:#469ac3;--suggestion-70:#64b5df;--suggestion-80:#84d1fb;--suggestion-90:#c7e8fd;--suggestion-95:#e4f3fe;--suggestion-99:#fafcff;--other-10:#27034f;--other-20:#3e1c67;--other-30:#553580;--other-40:#6d4e98;--other-50:#8767b3;--other-60:#a180cf;--other-70:#bd9beb;--other-80:#d6b9fa;--other-90:#ecdcfc;--other-95:#f7ecfe;--other-99:#fefbff;--gratitude-10:#122004;--gratitude-20:#21360a;--gratitude-30:#324f12;--gratitude-40:#446a1c;--gratitude-50:#588427;--gratitude-60:#719f3d;--gratitude-70:#8aba54;--gratitude-80:#a5d76c;--gratitude-90:#c0f484;--gratitude-95:#d9feae;--gratitude-99:#f9ffec;--question-10:#8e4e1d;--question-20:#e68537;--question-30:#edab46;--question-40:#f2c24f;--question-50:#f7d959;--question-60:#fcec60;--question-70:#fcef72;--question-80:#fdf288;--question-90:#fcf4a7;--question-95:#fdf8c9;--question-99:#fffde9;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--tap-min:44px;--radius-tag:6px;--radius-field:10px;--radius-card:12px;--radius-modal:16px;--radius-pill:9999px;--font-sans:"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif;--text-page-title:700 64px/68px var(--font-sans);--text-profile-title:700 48px/52px var(--font-sans);--text-section-title:700 24px/30px var(--font-sans);--text-kpi:400 28px/34px var(--font-sans);--text-app-title:700 22px/28px var(--font-sans);--text-price-input:400 28px/34px var(--font-sans);--text-item:400 16px/22px var(--font-sans);--text-body:400 14px/20px var(--font-sans);--text-body-strong:700 14px/20px var(--font-sans);--text-button:700 15px/20px var(--font-sans);--text-label:400 12px/16px var(--font-sans);--text-th:700 12px/16px var(--font-sans);--text-tag:700 12px/16px var(--font-sans);--text-caption:400 11px/14px var(--font-sans);}}</style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Настройки</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/korzinka/tokens.css">
+<link rel="stylesheet" href="ds/korzinka/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.st{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px;padding:32px 48px 64px;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.st-menu{flex:0 0 280px}
+.st-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+@media (max-width:900px){.st{padding:16px}.st-menu{flex:1 1 100%}.st-menu .kz-side{width:auto}}
+</style>
+</helmet>
+<div class="kz" style="min-height: 1100px; background: var(--bg-page); font-family: var(--font-sans);">
+  <dc-import name="AdminHeader" active="none" lang="{{l}}" on-lang="{{setLang}}" hint-size="100%,64px"></dc-import>
+  <div class="st">
+    <div class="st-menu">
+      <h1 style="margin: 0 0 16px; font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.01em;">{{t.title}}</h1>
+      <nav class="kz-side" style="border-radius: var(--radius-card);" aria-label="{{t.title}}">
+        <sc-for list="{{menu}}" as="m" hint-placeholder-count="6">
+          <sc-if value="{{m.isLink}}" hint-placeholder-val="{{false}}"><a class="kz-side__item" href="{{m.href}}">{{m.label}}</a></sc-if>
+          <sc-if value="{{m.isBtn}}" hint-placeholder-val="{{true}}"><button class="kz-side__item" aria-current="{{m.current}}" onClick="{{m.pick}}" style="border: 0; background: none; font: inherit; text-align: left; width: 100%;">{{m.label}}</button></sc-if>
+        </sc-for>
+      </nav>
+    </div>
+
+    <section class="st-main">
+      <sc-if value="{{secBaskets}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <h2 style="margin: 0; flex: 1; font-size: 24px; line-height: 30px; font-weight: 700;">{{t.baskets}}</h2>
+          <dc-import name="RegionSelect" lang="{{l}}" value="{{region}}" on-change="{{setRegion}}" hint-size="260px,40px"></dc-import>
+          <button class="kz-btn kz-btn--primary kz-btn--rect" onClick="{{goDrop}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V4M6 8l4-4 4 4M4 16h12"></path></svg>{{t.uploadNew}}</button>
+        </div>
+
+        <sc-if value="{{stepNone}}" hint-placeholder-val="{{true}}">
+          <div class="kz-tablecard">
+            <table class="kz-table" style="min-width: 900px;">
+              <thead><tr><th>{{t.basket}}</th><th class="is-num">SKU</th><th>{{t.colFreq}}</th><th>{{t.colComp}}</th><th>{{t.colNext}}</th><th>{{t.owner}}</th><th>{{t.version}}</th><th>{{t.date}}</th><th></th></tr></thead>
+              <tbody>
+                <sc-for list="{{baskets}}" as="b" hint-placeholder-count="3">
+                  <tr><td style="font-weight: 700;">{{b.name}}</td><td class="is-num">{{b.n}}</td><td><button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{b.cycle}}" aria-label="{{t.colFreq}}: {{b.freq}}" style="gap: 6px;">{{b.freq}}<svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M5 8l5 5 5-5"></path></svg></button></td><td><span style="display: flex; flex-direction: column;"><b style="font-weight: 400;">{{b.compN}}</b><span class="kz-muted" style="font-size: 12px; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{b.compList}}</span></span></td><td class="kz-num">{{b.next}}</td><td>{{b.owner}}</td><td>{{b.ver}}</td><td>{{b.date}}</td>
+                    <td><span class="kz-row__actions" style="justify-content: flex-end;"><button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{t.edit}}" onClick="{{b.edit}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z"></path><path d="M11 6l3 3"></path></svg></button><button class="kz-iconbtn kz-iconbtn--sm kz-iconbtn--danger" aria-label="{{t.del}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"></path></svg></button></span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <sc-if value="{{bePanel}}" hint-placeholder-val="{{true}}">
+            <section class="kz-card" style="display: flex; flex-direction: column; gap: 18px; max-width: 900px;">
+              <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 4px;"><b style="font-size: 20px; line-height: 26px;">{{be.title}}</b><span class="kz-muted" style="font-size: 13px; line-height: 18px;">{{t.beLead}}</span></span>
+                <button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{t.beClose}}" onClick="{{beClose}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.colFreq}}</span><div class="kz-seg kz-seg--block" role="group"><sc-for list="{{be.freqs}}" as="fq" hint-placeholder-count="3"><button class="kz-seg__opt" aria-pressed="{{fq.on}}" onClick="{{fq.pick}}">{{fq.label}}</button></sc-for></div></div>
+                <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.beDay}}</span><div class="kz-seg kz-seg--block" role="group"><sc-for list="{{be.days}}" as="dy" hint-placeholder-count="5"><button class="kz-seg__opt" aria-pressed="{{dy.on}}" onClick="{{dy.pick}}">{{dy.label}}</button></sc-for></div></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.colComp}} · {{be.compN}}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <sc-for list="{{be.comps}}" as="cp" hint-placeholder-count="8"><button class="kz-btn kz-btn--sm {{cp.cls}}" aria-pressed="{{cp.on}}" onClick="{{cp.toggle}}" style="gap: 6px;">{{cp.mark}}{{cp.name}}<span class="kz-muted" style="font-size: 11px;">{{cp.kind}}</span></button></sc-for>
+                  <button class="kz-btn kz-btn--sm kz-btn--secondary" style="border-style: dashed;">+ {{t.beAddComp}}</button>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--surface-2);">
+                <span style="flex: 1 1 240px; display: flex; flex-direction: column;"><b>{{t.beSku}}: {{be.n}} SKU · {{be.ver}}</b><span class="kz-muted" style="font-size: 12px; line-height: 16px;">{{t.beSkuHint}}</span></span>
+                <button class="kz-btn kz-btn--secondary kz-btn--sm">+ {{t.beAddSku}}</button>
+                <button class="kz-btn kz-btn--secondary kz-btn--sm">{{t.beExclude}}</button>
+                <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{goDrop}}">{{t.uploadNew}}</button>
+              </div>
+              <div class="kz-banner kz-banner--neutral" role="status"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 9v5M10 6.5v.01"></path></svg><span class="kz-banner__text"><span class="kz-banner__title">{{be.nextLine}}</span>{{t.beRule}}</span></div>
+              <div style="display: flex; gap: 8px;"><button class="kz-btn kz-btn--primary kz-btn--rect" onClick="{{beClose}}">{{t.save}}</button><button class="kz-btn kz-btn--secondary kz-btn--rect" onClick="{{beClose}}">{{t.beCancel}}</button></div>
+            </section>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{stepAny}}" hint-placeholder-val="{{false}}">
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 20px;">
+            <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px;">
+              <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+                <li style="display: flex; align-items: center; gap: 8px; color: {{s.color}}; font-weight: {{s.weight}};"><span class="kz-count" style="background: {{s.dot}}; color: {{s.dotText}};">{{s.n}}</span>{{s.label}}</li>
+              </sc-for>
+            </ol>
+
+            <sc-if value="{{stepDrop}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{goCheck}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px; border: 2px dashed var(--text-secondary); border-radius: var(--radius-card); background: var(--surface-2); font: inherit; color: var(--ink); cursor: pointer;">
+                <svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 32px; height: 32px;"><path d="M10 14V4M6 8l4-4 4 4M4 16h12"></path></svg>
+                <b style="font-size: 16px;">{{t.dropTitle}}</b><span class="kz-muted">{{t.dropText}}</span>
+              </button>
+            </sc-if>
+
+            <sc-if value="{{stepCheck}}" hint-placeholder-val="{{false}}">
+              <div class="kz-banner kz-banner--error" role="alert"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"></path><path d="M10 8v4M10 14.5v.01"></path></svg><span class="kz-banner__text"><span class="kz-banner__title">{{t.errTitle}}</span>kvi_tashkent_v8.xlsx</span></div>
+              <div class="kz-group kz-group--outline">
+                <sc-for list="{{errors}}" as="e" hint-placeholder-count="3">
+                  <div class="kz-row"><span class="kz-tag kz-tag--error">{{e.where}}</span><span class="kz-row__main">{{e.text}}</span></div>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button class="kz-btn kz-btn--secondary kz-btn--rect" onClick="{{goDrop}}">{{t.reupload}}</button>
+                <button class="kz-link" onClick="{{goPreview}}">{{t.fixedDemo}}</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{stepPreview}}" hint-placeholder-val="{{false}}">
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+                <sc-for list="{{diff}}" as="d" hint-placeholder-count="3">
+                  <div class="kz-group" style="padding: 16px;"><span class="kz-num" style="font-size: 28px; line-height: 34px;">{{d.n}}</span><span class="{{d.cls}}" style="margin-left: 8px;">{{d.label}}</span></div>
+                </sc-for>
+              </div>
+              <div class="kz-group kz-group--outline">
+                <sc-for list="{{diffRows}}" as="r" hint-placeholder-count="4">
+                  <div class="kz-row"><span class="{{r.cls}}">{{r.tag}}</span><span class="kz-row__main">{{r.name}}<span class="kz-row__meta kz-num">{{r.meta}}</span></span></div>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                <button class="kz-btn kz-btn--primary" onClick="{{done}}">{{t.apply}}</button>
+                <button class="kz-link" onClick="{{done}}">{{t.cancel}}</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{secStores}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <h2 style="margin: 0; flex: 1; font-size: 24px; line-height: 30px; font-weight: 700;">{{t.stores}}</h2>
+          <button class="kz-link">{{t.uploadXlsx}}</button>
+          <button class="kz-btn kz-btn--primary kz-btn--rect"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>{{t.newStore}}</button>
+        </div>
+        <sc-for list="{{storeGroups}}" as="g" hint-placeholder-count="2">
+          <div>
+            <h3 class="kz-group__title" style="font-size: 18px; display: flex; align-items: baseline; gap: 10px;">{{g.city}}<span style="font-size: 13px; font-weight: 400; color: var(--text-secondary);">{{g.sub}}</span></h3>
+            <div class="kz-group kz-group--outline">
+              <sc-for list="{{g.items}}" as="s" hint-placeholder-count="3">
+                <div class="kz-row kz-row--link" tabindex="0">
+                  <span class="kz-row__main">{{s.name}}<span class="kz-row__meta">{{s.meta}}</span></span>
+                  <span class="kz-row__actions"><button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{t.edit}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z"></path><path d="M11 6l3 3"></path></svg></button><button class="kz-iconbtn kz-iconbtn--sm kz-iconbtn--danger" aria-label="{{t.del}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"></path></svg></button></span>
+                  <span class="kz-chevron"></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div class="kz-group kz-group--outline">
+          <div class="kz-row"><span class="kz-row__main" style="color: var(--text-secondary);">{{t.emptyRegions}}<span class="kz-row__meta">{{t.emptyRegionsV}}</span></span><button class="kz-btn kz-btn--secondary kz-btn--sm">{{t.addStore}}</button></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{secParams}}" hint-placeholder-val="{{false}}">
+        <h2 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700;">{{t.params}}</h2>
+        <div class="kz-card" style="display: flex; flex-direction: column; gap: 16px; max-width: 640px;">
+          <label class="kz-field"><span class="kz-field__label">{{t.p1}}</span><span class="kz-field__row"><input class="kz-field__input kz-num" value="30" inputmode="numeric"><span class="kz-field__unit">%</span></span></label>
+          <label class="kz-field"><span class="kz-field__label">{{t.p2}}</span><span class="kz-field__row"><input class="kz-field__input kz-num" value="3" inputmode="numeric"><span class="kz-field__unit">{{t.hours}}</span></span></label>
+          <label class="kz-field"><span class="kz-field__label">{{t.p3}}</span><span class="kz-field__row"><input class="kz-field__input kz-num" value="15" inputmode="numeric"><span class="kz-field__unit">{{t.min}}</span></span></label>
+          <label class="kz-field"><span class="kz-field__label">{{t.p4}}</span><span class="kz-field__row"><input class="kz-field__input kz-num" value="72" inputmode="numeric"><span class="kz-field__unit">{{t.hours}}</span></span></label>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-size: 12px; line-height: 16px; color: var(--text-secondary);">{{t.p5}}</span>
+            <div class="kz-seg" role="group" style="align-self: flex-start;"><sc-for list="{{freeModes}}" as="fm" hint-placeholder-count="2"><button class="kz-seg__opt" aria-pressed="{{fm.on}}" onClick="{{fm.pick}}">{{fm.label}}</button></sc-for></div>
+            <span class="kz-muted" style="font-size: 12px; line-height: 16px;">{{t.p5hint}}</span>
+          </div>
+          <button class="kz-btn kz-btn--primary kz-btn--rect" style="align-self: flex-start;">{{t.save}}</button>
+        </div>
+        <div class="kz-card" style="display: flex; flex-direction: column; gap: 14px; max-width: 900px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px;">
+            <span style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px;"><b style="font-size: 18px; line-height: 24px;">{{t.pmTitle}}</b><span class="kz-muted" style="font-size: 13px; line-height: 18px;">{{t.pmLead}}</span></span>
+            <button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{pmAdd}}">+ {{t.pmAdd}}</button>
+          </div>
+          <div class="kz-tablecard">
+            <table class="kz-table" style="min-width: 760px;">
+              <thead><tr><th>{{t.pmCol1}}</th><th>{{t.pmCol2}}</th><th>{{t.pmCol3}}</th><th>{{t.pmCol4}}</th><th></th></tr></thead>
+              <tbody>
+                <sc-for list="{{pmRows}}" as="pm" hint-placeholder-count="4">
+                  <tr>
+                    <td><span style="display: flex; flex-direction: column;"><b>{{pm.name}}</b><span class="kz-muted" style="font-size: 12px; line-height: 16px;">{{pm.tr}}</span></span></td>
+                    <td><button class="kz-btn kz-btn--secondary kz-btn--sm" onClick="{{pm.cycle}}" style="gap: 6px; white-space: nowrap;">{{pm.idx}}<svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M5 8l5 5 5-5"></path></svg></button></td>
+                    <td class="kz-muted" style="font-size: 13px; line-height: 18px;">{{pm.fields}}</td>
+                    <td><label class="kz-choice" style="margin: 0; min-height: 0;"><input type="checkbox" checked="{{pm.on}}" onChange="{{pm.toggle}}"><span class="kz-choice__text">{{pm.onLabel}}</span></label></td>
+                    <td><span class="kz-row__actions" style="justify-content: flex-end;"><button class="kz-iconbtn kz-iconbtn--sm" aria-label="{{t.edit}}"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z"></path><path d="M11 6l3 3"></path></svg></button></span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <span class="kz-muted" style="font-size: 12px; line-height: 16px;">{{t.pmFoot}}</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{secCatalog}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <h2 style="margin: 0; flex: 1; font-size: 24px; line-height: 30px; font-weight: 700;">{{c.title}}</h2>
+          <button class="kz-btn kz-btn--secondary kz-btn--rect">{{c.addManual}}</button>
+        </div>
+        <p class="kz-muted" style="margin: -8px 0 0; font-size: 14px; line-height: 20px; max-width: 760px;">{{c.lead}}</p>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <sc-for list="{{flow}}" as="f" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 8px;"><span class="kz-count">{{f.n}}</span><span style="display: flex; flex-direction: column;"><b style="font-size: 14px;">{{f.k}}</b><span class="kz-muted" style="font-size: 12px;">{{f.v}}</span></span><sc-if value="{{f.arrow}}" hint-placeholder-val="{{true}}"><span class="kz-muted" style="padding: 0 8px;">→</span></sc-if></li></sc-for>
+        </ol>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><b>{{c.sapTitle}}</b><span class="kz-tag kz-tag--checked">{{c.on}}</span></span>
+            <span class="kz-muted" style="font-size: 13px; line-height: 18px;">{{c.sapText}}</span>
+            <div class="kz-group" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 13px;"><span>{{c.sapLast}}</span><span class="kz-muted kz-num">{{c.sapDiff}}</span></div>
+            <button class="kz-btn kz-btn--secondary kz-btn--sm" style="align-self: flex-start;" onClick="{{syncNow}}">{{syncLabel}}</button>
+          </div>
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <b>{{c.xlsTitle}}</b>
+            <span class="kz-muted" style="font-size: 13px; line-height: 18px;">{{c.xlsText}}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;"><button class="kz-btn kz-btn--secondary kz-btn--sm">{{c.template}}</button><button class="kz-btn kz-btn--primary kz-btn--sm" onClick="{{goDrop}}">{{c.upload}}</button></div>
+          </div>
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <b>{{c.manTitle}}</b>
+            <span class="kz-muted" style="font-size: 13px; line-height: 18px;">{{c.manText}}</span>
+            <button class="kz-btn kz-btn--secondary kz-btn--sm" style="align-self: flex-start; margin-top: auto;">{{c.addManual}}</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <div class="kz-search" style="flex: 1 1 280px;"><label class="kz-field"><svg class="kz-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M14 14l4 4"></path></svg><input class="kz-field__input" type="search" placeholder="{{c.search}}" aria-label="{{c.search}}"></label></div>
+          <div class="kz-seg" role="group"><sc-for list="{{catFilters}}" as="cf" hint-placeholder-count="4"><button class="kz-seg__opt" aria-pressed="{{cf.on}}" onClick="{{cf.pick}}">{{cf.label}}<span class="kz-seg__count">{{cf.n}}</span></button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="{{c.colCat}}">
+          <sc-for list="{{catChips}}" as="cc" hint-placeholder-count="7">
+            <button class="kz-btn kz-btn--sm {{cc.cls}}" aria-pressed="{{cc.on}}" onClick="{{cc.pick}}" style="gap: 6px;">{{cc.label}}<span class="kz-num" style="opacity: .6;">{{cc.n}}</span></button>
+          </sc-for>
+        </div>
+        <div class="kz-tablecard">
+          <table class="kz-table" style="min-width: 960px;">
+            <thead><tr><th>SAP</th><th>{{c.colName}}</th><th>{{c.colCat}}</th><th>{{c.colBrand}}</th><th>{{c.colPack}}</th><th>{{c.colBar}}</th><th>{{c.colBaskets}}</th><th>{{c.colSrc}}</th></tr></thead>
+            <tbody>
+              <sc-for list="{{skus}}" as="k" hint-placeholder-count="8">
+                <tr>
+                  <td class="kz-num">{{k.sap}}</td>
+                  <td><span style="display: flex; flex-direction: column; gap: 2px; max-width: 260px;"><b>{{k.name}}</b><sc-if value="{{k.hasSpec}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; line-height: 16px;"><span class="kz-muted">{{c.specLbl}}:</span> {{k.spec}}</span></sc-if><sc-if value="{{k.noSpec}}" hint-placeholder-val="{{false}}"><button class="kz-link" style="align-self: flex-start; font-size: 12px; min-height: 20px;">+ {{c.addSpec}}</button></sc-if></span></td>
+                  <td>{{k.cat}}</td>
+                  <td style="white-space: nowrap;"><sc-if value="{{k.hasBrand}}" hint-placeholder-val="{{true}}">{{k.brand}}</sc-if><sc-if value="{{k.noBrand}}" hint-placeholder-val="{{false}}"><span class="kz-muted">{{c.noBrand}}</span></sc-if></td>
+                  <td class="kz-num">{{k.pack}}</td>
+                  <td><sc-if value="{{k.hasBar}}" hint-placeholder-val="{{true}}"><span class="kz-num">{{k.bar}}</span></sc-if><sc-if value="{{k.noBar}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--warning" style="white-space: nowrap;">{{c.noBar}}</span></sc-if></td>
+                  <td><span style="display: flex; flex-wrap: wrap; gap: 4px;"><sc-for list="{{k.baskets}}" as="bb" hint-placeholder-count="2"><span class="kz-tag kz-tag--unchecked">{{bb}}</span></sc-for></span></td>
+                  <td class="kz-muted">{{k.src}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <span class="kz-muted" style="font-size: 13px;">{{c.foot}}</span>
+      </sc-if>
+
+      <sc-if value="{{secBot}}" hint-placeholder-val="{{false}}">
+        <h2 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700;">{{t.bot}}</h2>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="kz-group">
+              <sc-for list="{{botRows}}" as="o" hint-placeholder-count="3">
+                <div class="kz-row"><span class="kz-row__main"><span class="kz-row__meta">{{o.k}}</span>{{o.v}}</span><sc-if value="{{o.ok}}" hint-placeholder-val="{{false}}"><span class="kz-tag kz-tag--checked">{{c.online}}</span></sc-if></div>
+              </sc-for>
+            </div>
+            <div>
+              <h3 class="kz-group__title" style="font-size: 16px;">{{c.notif}}</h3>
+              <div class="kz-choices kz-group" style="padding: 0 16px;">
+                <sc-for list="{{notifs}}" as="nf" hint-placeholder-count="5">
+                  <label class="kz-choice"><input type="checkbox" checked="{{nf.on}}" onChange="{{nf.toggle}}"><span class="kz-choice__text">{{nf.k}}<span class="kz-choice__meta">{{nf.v}}</span></span><button type="button" class="kz-link" style="font-size: 13px; min-height: 32px;" onClick="{{nf.show}}">{{c.previewBtn}}</button></label>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div class="kz-card" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><b>{{c.msgPreview}}</b>
+              <span class="kz-lang" role="group" aria-label="{{c.msgLang}}"><sc-for list="{{msgLangs}}" as="ml" hint-placeholder-count="3"><button class="kz-lang__opt" aria-pressed="{{ml.on}}" onClick="{{ml.pick}}">{{ml.label}}</button></sc-for></span>
+            </span>
+            <span class="kz-muted" style="font-size: 12px;">{{msg.name}}</span>
+            <div style="background: var(--surface-2); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <div class="kz-bubble" style="align-self: flex-start; max-width: 92%; white-space: pre-line;">{{msg.text}}</div>
+              <sc-if value="{{msg.btn}}" hint-placeholder-val="{{true}}"><span class="kz-btn kz-btn--secondary kz-btn--sm" style="align-self: flex-start;">{{msg.btn}}</span></sc-if>
+            </div>
+            <button class="kz-link" style="align-self: flex-start;">{{c.editText}}</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{secOther}}" hint-placeholder-val="{{false}}">
+        <h2 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700;">{{otherTitle}}</h2>
+        <div class="kz-group">
+          <sc-for list="{{otherRows}}" as="o" hint-placeholder-count="3">
+            <div class="kz-row"><span class="kz-row__main">{{o.k}}<span class="kz-row__meta">{{o.v}}</span></span><span class="kz-chevron"></span></div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","uz","en"],"default":"ru"},"section":{"editor":"enum","options":["catalog","baskets","stores","params","bot"],"default":"baskets"},"step":{"editor":"enum","options":["none","drop","check","preview"],"default":"none"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: null, sec: null, city: 'tash', region: 'all', synced: false, catF: 'all', off: {}, msgK: 'invite', msgL: null, step: null, free: 'both' };
+  }
+  renderVals() {
+    var self = this;
+    var l = this.state.lang || this.props.lang || 'ru';
+    var sec = this.state.sec || this.props.section || 'baskets';
+    var D = {
+      ru: { title: 'Настройки', colComp: 'Конкуренты', compsN: 'конкурентов', beTitle: 'Настройки корзины', beLead: 'Параметры сохраняются и повторяются каждую волну: новую волну с этим списком SKU и конкурентов система создаст сама.', beClose: 'Закрыть', beDay: 'Старт волны', beAddComp: 'Добавить конкурента', beSku: 'Состав', beSkuHint: 'Изменение состава создаёт новую версию корзины; старые волны остаются со своим составом.', beAddSku: 'Добавить SKU', beExclude: 'Исключить SKU', beRule: 'Изменения частоты, конкурентов и состава действуют со следующей волны. Текущая волна дособирается по старым параметрам. Исключённый конкурент пропадает из заданий, но его история цен и PI сохраняются.', beNext: 'Следующая волна', beCancel: 'Отмена', kStore: 'маркет', kBazaar: 'базар', kOnline: 'онлайн', days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'], pmTitle: 'Типы промо', pmLead: 'Список, из которого оператор выбирает механику, когда цена на полке ниже регулярной. Здесь же задаётся, как каждый тип учитывается в индексе цен.', pmAdd: 'Добавить тип', pmCol1: 'Тип', pmCol2: 'В индексе', pmCol3: 'Что вводит оператор', pmCol4: 'В Mini App', pmShow: 'Показывать', pmFoot: 'Порядок в таблице = порядок в Mini App. Отключённый тип пропадает у операторов, но остаётся в истории промо. Изменение действует со следующей волны.', ix_in: 'Учитывать', ix_sep: 'Отдельной ценой', ix_out: 'Не учитывать', f_disc: 'Цена на полке и регулярная', f_11: 'Схема (1+1, 2+1) и цена за 1 шт', f_card: 'Цена по карте и без карты', f_other: 'Комментарий обязателен', colFreq: 'Частота отправки', colNext: 'Следующая волна', f_week: 'Еженедельно', f_2w: 'Раз в 2 недели', f_month: 'Ежемесячно', baskets: 'Корзины', stores: 'Маркеты и регионы', operators: 'Операторы', roles: 'Роли и права доступа', params: 'Параметры', bot: 'Телеграм-бот', tash: 'г. Ташкент', sam: 'Самаркандская обл.', fer: 'Ферганская обл.', storesN: 'маркетов', citiesN: 'города', emptyRegions: '11 регионов пока без маркетов', emptyRegionsV: 'Ташкентская, Андижанская, Бухарская, Джизакская обл. и ещё 7 — добавьте маркет, и регион появится в фильтрах', addStore: 'Добавить маркет', uploadNew: 'Загрузить новую версию', basket: 'Корзина', owner: 'Ответственный', version: 'Версия', date: 'Дата', edit: 'Редактировать', del: 'Удалить', s1: 'Файл', s2: 'Проверка', s3: 'Предпросмотр', dropTitle: 'Перетащите xlsx сюда или выберите файл', dropText: 'Колонки: SAP, Корзина, Регион. Названия и штрихкоды подтянутся из справочника SKU. До 5 МБ.', errTitle: 'В файле 3 ошибки — исправьте и загрузите снова', e1: 'Нет обязательной колонки «SAP»', e1w: 'Лист 1', e2: 'Дубль SAP-кода 104233 (также в строке 12)', e2w: 'Строка 47', e3: 'SAP 119999 нет в справочнике SKU — добавьте товар в справочник', e3w: 'Строка 88', reupload: 'Загрузить исправленный файл', fixedDemo: 'Файл исправлен — показать предпросмотр', added: 'добавлено', removed: 'удалено', changed: 'изменено', apply: 'Применить со следующей волны', cancel: 'Отмена', newStore: 'Новый маркет', uploadXlsx: 'Загрузить xlsx', p1: 'Порог отклонения цены от прошлой', p2: 'Таймаут блокировки маркета', p3: 'Напоминание до автоосвобождения', p4: 'Срок действия приглашения', p5: 'Свободный выбор маркетов по умолчанию', p5hint: 'Можно переопределить в профиле оператора.', freeOff: 'Только назначенные', freeOn: 'Назначенные и свободный выбор', hours: 'ч', min: 'мин', save: 'Сохранить', roleAdmin: 'Администратор', roleAdminV: 'Все разделы, настройки, доступы', roleAnalyst: 'Аналитик', roleAnalystV: 'Дашборд, проверка, фото, экспорт', roleOp: 'Оператор', roleOpV: 'Только бот и Mini App', botName: 'Имя бота', botNameV: '@korzinka_price_bot', botLang: 'Язык по умолчанию', botLangV: 'Из настроек Telegram', botCmd: 'Команды', botCmdV: 'Нет — работа через кнопки и Mini App' },
+      uz: { title: 'Sozlamalar', colComp: 'Raqobatchilar', compsN: 'ta raqobatchi', beTitle: 'Savat sozlamalari', beLead: 'Parametrlar saqlanadi va har davrda takrorlanadi: yangi davrni shu SKU va raqobatchilar roʻyxati bilan tizim oʻzi yaratadi.', beClose: 'Yopish', beDay: 'Davr boshlanishi', beAddComp: 'Raqobatchi qoʻshish', beSku: 'Tarkib', beSkuHint: 'Tarkib oʻzgarsa savatning yangi versiyasi yaratiladi; eski davrlar oʻz tarkibi bilan qoladi.', beAddSku: 'SKU qoʻshish', beExclude: 'SKUni chiqarish', beRule: 'Chastota, raqobatchilar va tarkib oʻzgarishlari keyingi davrdan kuchga kiradi. Joriy davr eski parametrlar bilan yakunlanadi. Chiqarilgan raqobatchi topshiriqlardan yoʻqoladi, lekin narxlar tarixi va PI saqlanadi.', beNext: 'Keyingi davr', beCancel: 'Bekor qilish', kStore: 'doʻkon', kBazaar: 'bozor', kOnline: 'onlayn', days: ['Du', 'Se', 'Ch', 'Pa', 'Ju'], pmTitle: 'Aksiya turlari', pmLead: 'Javondagi narx odatiydan past boʻlganda operator mexanikani shu roʻyxatdan tanlaydi. Har bir tur narx indeksida qanday hisobga olinishi ham shu yerda belgilanadi.', pmAdd: 'Tur qoʻshish', pmCol1: 'Tur', pmCol2: 'Indeksda', pmCol3: 'Operator nima kiritadi', pmCol4: 'Mini Appda', pmShow: 'Koʻrsatish', pmFoot: 'Jadvaldagi tartib = Mini Appdagi tartib. Oʻchirilgan tur operatorlarda yoʻqoladi, lekin aksiyalar tarixida qoladi. Oʻzgarish keyingi davrdan kuchga kiradi.', ix_in: 'Hisobga olish', ix_sep: 'Alohida narx', ix_out: 'Hisobga olmaslik', f_disc: 'Javondagi va odatiy narx', f_11: 'Sxema (1+1, 2+1) va 1 dona narxi', f_card: 'Karta bilan va kartasiz narx', f_other: 'Izoh majburiy', colFreq: 'Yuborish chastotasi', colNext: 'Keyingi davr', f_week: 'Har hafta', f_2w: 'Har 2 haftada', f_month: 'Har oy', baskets: 'Savatlar', stores: 'Doʻkonlar va hududlar', operators: 'Operatorlar', roles: 'Rollar va ruxsatlar', params: 'Parametrlar', bot: 'Telegram-bot', tash: 'Toshkent sh.', sam: 'Samarqand v.', fer: 'Fargʻona v.', storesN: 'ta doʻkon', citiesN: 'ta shahar', emptyRegions: '11 ta hududda hozircha doʻkon yoʻq', emptyRegionsV: 'Toshkent, Andijon, Buxoro, Jizzax viloyatlari va yana 7 ta — doʻkon qoʻshing, hudud filtrlarda paydo boʻladi', addStore: 'Doʻkon qoʻshish', uploadNew: 'Yangi versiyani yuklash', basket: 'Savat', owner: 'Masʼul', version: 'Versiya', date: 'Sana', edit: 'Tahrirlash', del: 'Oʻchirish', s1: 'Fayl', s2: 'Tekshiruv', s3: 'Oldindan koʻrish', dropTitle: 'xlsx faylni shu yerga torting yoki tanlang', dropText: 'Ustunlar: SAP, Savat, Hudud. Nomlar va shtrix-kodlar SKU maʼlumotnomasidan olinadi. 5 MB gacha.', errTitle: 'Faylda 3 ta xato bor — tuzatib, qayta yuklang', e1: '«SAP» majburiy ustuni yoʻq', e1w: '1-varaq', e2: '104233 SAP-kodi takrorlangan (12-qatorda ham)', e2w: '47-qator', e3: 'SAP 119999 SKU maʼlumotnomasida yoʻq — mahsulotni maʼlumotnomaga qoʻshing', e3w: '88-qator', reupload: 'Tuzatilgan faylni yuklash', fixedDemo: 'Fayl tuzatildi — oldindan koʻrish', added: 'qoʻshildi', removed: 'oʻchirildi', changed: 'oʻzgartirildi', apply: 'Keyingi davrdan qoʻllash', cancel: 'Bekor qilish', newStore: 'Yangi doʻkon', uploadXlsx: 'xlsx yuklash', p1: 'Narxning oldingisidan ogʻish chegarasi', p2: 'Doʻkonni band qilish muddati', p3: 'Avtomatik boʻshatishdan oldin eslatma', p4: 'Taklifnomaning amal qilish muddati', p5: 'Standart boʻyicha erkin doʻkon tanlovi', p5hint: 'Operator profilida oʻzgartirish mumkin.', freeOff: 'Faqat biriktirilganlar', freeOn: 'Biriktirilganlar va erkin tanlov', hours: 'soat', min: 'daq', save: 'Saqlash', roleAdmin: 'Administrator', roleAdminV: 'Barcha boʻlimlar, sozlamalar, ruxsatlar', roleAnalyst: 'Tahlilchi', roleAnalystV: 'Panel, tekshiruv, rasmlar, eksport', roleOp: 'Operator', roleOpV: 'Faqat bot va Mini App', botName: 'Bot nomi', botNameV: '@korzinka_price_bot', botLang: 'Standart til', botLangV: 'Telegram sozlamalaridan', botCmd: 'Buyruqlar', botCmdV: 'Yoʻq — tugmalar va Mini App orqali ishlash' },
+      en: { title: 'Settings', colComp: 'Competitors', compsN: 'competitors', beTitle: 'Basket settings', beLead: 'Settings are saved and repeat every wave: the system creates each new wave with this list of SKUs and competitors.', beClose: 'Close', beDay: 'Wave starts on', beAddComp: 'Add competitor', beSku: 'Contents', beSkuHint: 'Changing the contents creates a new basket version; past waves keep their own contents.', beAddSku: 'Add SKU', beExclude: 'Exclude SKU', beRule: 'Changes to frequency, competitors and contents apply from the next wave. The current wave finishes with the old settings. A removed competitor disappears from tasks, but its price history and PI are kept.', beNext: 'Next wave', beCancel: 'Cancel', kStore: 'store', kBazaar: 'bazaar', kOnline: 'online', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], pmTitle: 'Promo types', pmLead: 'The list operators pick the mechanics from when the shelf price is below the regular one. This is also where you set how each type counts in the price index.', pmAdd: 'Add type', pmCol1: 'Type', pmCol2: 'In index', pmCol3: 'What the operator enters', pmCol4: 'In Mini App', pmShow: 'Show', pmFoot: 'Table order = order in the Mini App. A disabled type disappears for operators but stays in the promo history. Changes apply from the next wave.', ix_in: 'Count', ix_sep: 'As a separate price', ix_out: 'Exclude', f_disc: 'Shelf and regular price', f_11: 'Scheme (1+1, 2+1) and price per item', f_card: 'Card and non-card price', f_other: 'Comment required', colFreq: 'Send frequency', colNext: 'Next wave', f_week: 'Weekly', f_2w: 'Every 2 weeks', f_month: 'Monthly', baskets: 'Baskets', stores: 'Stores and regions', operators: 'Operators', roles: 'Roles and access rights', params: 'Parameters', bot: 'Telegram bot', tash: 'Tashkent city', sam: 'Samarkand region', fer: 'Fergana region', storesN: 'stores', citiesN: 'cities', emptyRegions: '11 regions have no stores yet', emptyRegionsV: 'Tashkent, Andijan, Bukhara, Jizzakh regions and 7 more — add a store and the region appears in filters', addStore: 'Add store', uploadNew: 'Upload new version', basket: 'Basket', owner: 'Owner', version: 'Version', date: 'Date', edit: 'Edit', del: 'Delete', s1: 'File', s2: 'Check', s3: 'Preview', dropTitle: 'Drop an xlsx here or choose a file', dropText: 'Columns: SAP, Basket, Region. Names and barcodes come from the SKU catalogue. Up to 5 MB.', errTitle: 'The file has 3 errors — fix them and upload again', e1: 'Required column “SAP” is missing', e1w: 'Sheet 1', e2: 'Duplicate SAP code 104233 (also in row 12)', e2w: 'Row 47', e3: 'SAP 119999 is not in the SKU catalogue — add the product there first', e3w: 'Row 88', reupload: 'Upload fixed file', fixedDemo: 'File fixed — show preview', added: 'added', removed: 'removed', changed: 'changed', apply: 'Apply from next wave', cancel: 'Cancel', newStore: 'New store', uploadXlsx: 'Upload xlsx', p1: 'Price deviation threshold vs last price', p2: 'Store lock timeout', p3: 'Reminder before auto-release', p4: 'Invitation validity', p5: 'Free store choice by default', p5hint: 'Can be overridden in the operator profile.', freeOff: 'Assigned only', freeOn: 'Assigned and free choice', hours: 'h', min: 'min', save: 'Save', roleAdmin: 'Administrator', roleAdminV: 'All sections, settings, access', roleAnalyst: 'Analyst', roleAnalystV: 'Dashboard, review, photos, export', roleOp: 'Operator', roleOpV: 'Bot and Mini App only', botName: 'Bot name', botNameV: '@korzinka_price_bot', botLang: 'Default language', botLangV: 'From Telegram settings', botCmd: 'Commands', botCmdV: 'None — buttons and Mini App only' }
+    };
+    var t = D[l];
+    var step = this.state.step || (this.props.step && this.props.step !== 'none' ? this.props.step : null);
+    var C = {
+      ru: { title: 'Справочник SKU', lead: 'Единый список товаров, из которого собираются корзины. Операторы видят только SKU из корзин, а сканер ищет товар по штрихкоду из этого справочника.', addManual: 'Добавить SKU вручную', f1: 'Справочник SKU', f1v: 'все товары', f2: 'Корзины', f2v: 'набор SAP-кодов', f3: 'Задания', f3v: 'маркет + корзина', sapTitle: 'Синхронизация с SAP', on: 'Подключено', sapText: 'Наши товары подтягиваются автоматически каждый день в 06:00: SAP-код, название, категория, фасовка, штрихкод.', sapLast: 'Сегодня, 06:02 · 4 812 SKU', sapDiff: '+12 новых · 3 изменено · 1 снят с продажи', syncNow: 'Синхронизировать сейчас', synced: 'Синхронизировано', xlsTitle: 'Загрузка xlsx', xlsText: 'Для пакетного добавления или правки. Колонки: SAP, Наименование, Категория, Бренд, Фасовка, Спецификация (необязательно), Штрихкод EAN.', template: 'Скачать шаблон', upload: 'Загрузить файл', manTitle: 'Вручную', manText: 'Для товаров без SAP-кода: базарный товар, товар только у конкурента. Получает внутренний код M-…', search: 'Поиск по названию, SAP или штрихкоду', all: 'Все', inBaskets: 'В корзинах', noBarF: 'Без штрихкода', manualF: 'Ручные', colName: 'Наименование', colCat: 'Категория', colPack: 'Фасовка', colBrand: 'Бренд', noBrand: 'Без бренда', allCats: 'Все категории', specLbl: 'Спецификация', addSpec: 'спецификация', colBar: 'Штрихкод', colBaskets: 'Корзины', colSrc: 'Источник', noBar: 'Нет штрихкода', foot: 'Показано 10 из 4 812. Спецификацию заполняет КМ для товаров без бренда (фрукты, яйца, крупы): на что оператору смотреть у конкурента. Оператор видит её в карточке SKU. Товар без штрихкода сканер не найдёт — оператор выберет его поиском по названию.', srcSap: 'SAP', srcXls: 'xlsx', srcMan: 'Вручную',
+        online: 'Работает', notif: 'Уведомления операторам', previewBtn: 'Пример', msgPreview: 'Как выглядит сообщение', msgLang: 'Язык сообщения', editText: 'Изменить текст', b1: 'Бот', b2: 'Язык', b2v: 'Из настроек Telegram, можно сменить в Mini App', b3: 'Вход', b3v: 'Только по личной ссылке-приглашению и номеру телефона',
+        n: { invite: ['Приглашение', 'SMS со ссылкой при добавлении оператора'], task: ['Новое задание', 'Когда офис назначил маркет и корзину'], rework: ['Возврат на доработку', 'Сразу, с комментарием офиса'], thanks: ['Сводка благодарностей', 'Раз в день в 19:00, если офис оставил «Спасибо»'], lock: ['Напоминание о блокировке', 'За 15 мин до автоосвобождения маркета'], summary: ['Итог сбора', 'Когда оператор завершил сбор и освободил маркет'] } },
+      uz: { title: 'SKU maʼlumotnomasi', lead: 'Savatlar yigʻiladigan yagona mahsulotlar roʻyxati. Operatorlar faqat savatlardagi SKUni koʻradi, skaner esa mahsulotni shu maʼlumotnomadagi shtrix-kod boʻyicha qidiradi.', addManual: 'SKUni qoʻlda qoʻshish', f1: 'SKU maʼlumotnomasi', f1v: 'barcha mahsulotlar', f2: 'Savatlar', f2v: 'SAP kodlar toʻplami', f3: 'Topshiriqlar', f3v: 'doʻkon + savat', sapTitle: 'SAP bilan sinxronlash', on: 'Ulangan', sapText: 'Bizning mahsulotlar har kuni 06:00 da avtomatik yuklanadi: SAP kod, nomi, toifa, qadoq, shtrix-kod.', sapLast: 'Bugun, 06:02 · 4 812 SKU', sapDiff: '+12 yangi · 3 oʻzgargan · 1 sotuvdan olingan', syncNow: 'Hozir sinxronlash', synced: 'Sinxronlandi', xlsTitle: 'xlsx yuklash', xlsText: 'Koʻplab qoʻshish yoki tahrirlash uchun. Ustunlar: SAP, Nomi, Toifa, Brend, Qadoq, Spetsifikatsiya (ixtiyoriy), EAN shtrix-kod.', template: 'Shablonni yuklab olish', upload: 'Faylni yuklash', manTitle: 'Qoʻlda', manText: 'SAP kodi yoʻq mahsulotlar uchun: bozor mahsuloti, faqat raqobatchida bor mahsulot. Ichki M-… kodi beriladi.', search: 'Nomi, SAP yoki shtrix-kod boʻyicha qidirish', all: 'Barchasi', inBaskets: 'Savatlarda', noBarF: 'Shtrix-kodsiz', manualF: 'Qoʻlda', colName: 'Nomi', colCat: 'Toifa', colPack: 'Qadoq', colBrand: 'Brend', noBrand: 'Brendsiz', allCats: 'Barcha toifalar', specLbl: 'Spetsifikatsiya', addSpec: 'spetsifikatsiya', colBar: 'Shtrix-kod', colBaskets: 'Savatlar', colSrc: 'Manba', noBar: 'Shtrix-kod yoʻq', foot: '4 812 tadan 10 tasi koʻrsatilgan. Spetsifikatsiyani brendsiz mahsulotlar (meva, tuxum, yorma) uchun KM toʻldiradi: operator raqobatchida nimaga qarashi kerak. Operator uni SKU kartasida koʻradi. Shtrix-kodsiz mahsulotni skaner topmaydi — operator uni nomi boʻyicha qidiradi.', srcSap: 'SAP', srcXls: 'xlsx', srcMan: 'Qoʻlda',
+        online: 'Ishlayapti', notif: 'Operatorlarga bildirishnomalar', previewBtn: 'Namuna', msgPreview: 'Xabar qanday koʻrinadi', msgLang: 'Xabar tili', editText: 'Matnni oʻzgartirish', b1: 'Bot', b2: 'Til', b2v: 'Telegram sozlamalaridan, Mini Appda oʻzgartirish mumkin', b3: 'Kirish', b3v: 'Faqat shaxsiy taklif havolasi va telefon raqami orqali',
+        n: { invite: ['Taklifnoma', 'Operator qoʻshilganda havolali SMS'], task: ['Yangi topshiriq', 'Ofis doʻkon va savatni biriktirganda'], rework: ['Qayta ishlashga qaytarish', 'Darhol, ofis izohi bilan'], thanks: ['Minnatdorchiliklar xulosasi', 'Kuniga bir marta 19:00 da, agar ofis «Rahmat» qoldirgan boʻlsa'], lock: ['Band qilish haqida eslatma', 'Doʻkon avtomatik boʻshashidan 15 daqiqa oldin'], summary: ['Yigʻish yakuni', 'Operator yigʻishni yakunlab, doʻkonni boʻshatganda'] } },
+      en: { title: 'SKU catalogue', lead: 'One list of products that baskets are built from. Operators only see SKUs in their baskets, and the scanner looks products up by the barcode in this catalogue.', addManual: 'Add SKU manually', f1: 'SKU catalogue', f1v: 'all products', f2: 'Baskets', f2v: 'a set of SAP codes', f3: 'Tasks', f3v: 'store + basket', sapTitle: 'SAP sync', on: 'Connected', sapText: 'Our products are pulled in automatically every day at 06:00: SAP code, name, category, pack size, barcode.', sapLast: 'Today, 06:02 · 4,812 SKUs', sapDiff: '+12 new · 3 changed · 1 delisted', syncNow: 'Sync now', synced: 'Synced', xlsTitle: 'xlsx upload', xlsText: 'For bulk adding or editing. Columns: SAP, Name, Category, Brand, Pack size, Specification (optional), EAN barcode.', template: 'Download template', upload: 'Upload file', manTitle: 'Manually', manText: 'For products without a SAP code: bazaar goods or items only competitors sell. Gets an internal M-… code.', search: 'Search by name, SAP or barcode', all: 'All', inBaskets: 'In baskets', noBarF: 'No barcode', manualF: 'Manual', colName: 'Name', colCat: 'Category', colPack: 'Pack size', colBrand: 'Brand', noBrand: 'No brand', allCats: 'All categories', specLbl: 'Specification', addSpec: 'specification', colBar: 'Barcode', colBaskets: 'Baskets', colSrc: 'Source', noBar: 'No barcode', foot: 'Showing 10 of 4,812. Category managers fill in the specification for no-brand items (fruit, eggs, groats): what the operator should look for at the competitor. Operators see it in the SKU card. The scanner cannot find a product without a barcode — the operator picks it by searching the name.', srcSap: 'SAP', srcXls: 'xlsx', srcMan: 'Manual',
+        online: 'Running', notif: 'Notifications to operators', previewBtn: 'Example', msgPreview: 'What the message looks like', msgLang: 'Message language', editText: 'Edit text', b1: 'Bot', b2: 'Language', b2v: 'From Telegram settings, can be changed in the Mini App', b3: 'Sign-in', b3v: 'Only with a personal invite link and phone number',
+        n: { invite: ['Invitation', 'SMS with a link when an operator is added'], task: ['New task', 'When the office assigns a store and basket'], rework: ['Returned for rework', 'Immediately, with the office comment'], thanks: ['Thank-you digest', 'Once a day at 19:00 if the office said “Thanks”'], lock: ['Lock reminder', '15 min before the store is auto-released'], summary: ['Collection summary', 'When the operator finishes and releases the store'] } }
+    };
+    var c = C[l];
+    var flow = [[1, c.f1, c.f1v], [2, c.f2, c.f2v], [3, c.f3, c.f3v]].map(function (f, i) { return { n: f[0], k: f[1], v: f[2], arrow: i < 2 }; });
+    var CATN = { ru: ['Молочное', 'Бакалея', 'Фрукты', 'Масла', 'Яйца', 'Овощи'], uz: ['Sut mahsulotlari', 'Oziq-ovqat', 'Mevalar', 'Yogʻlar', 'Tuxum', 'Sabzavotlar'], en: ['Dairy', 'Groceries', 'Fruit', 'Oils', 'Eggs', 'Vegetables'] }[l];
+    var SK = [
+      ['101203', 'Молоко 2,5% 1 л', 0, '1 л', '4780012345017', ['First Price', 'KVI'], 'sap', 'var(--suggestion-90)', 'Nestlé'],
+      ['112048', 'Кефир 2,5% 0,9 л', 0, '0,9 л', '4780012345178', ['SKVI'], 'sap', 'var(--suggestion-90)', 'Musaffo'],
+      ['103377', 'Сахар-песок 1 кг', 1, '1 кг', '4780098765432', ['First Price', 'SKVI', 'KVI'], 'sap', 'var(--neutral-90)', ''],
+      ['108544', 'Масло подсолнечное 1 л', 3, '1 л', '4780055501234', ['First Price', 'KVI'], 'sap', 'var(--question-80)', 'Oltin Don'],
+      ['149000003-00003', 'Бананы, вес', 2, 'весовые · 1 кг', '', ['KVI'], 'sap', 'var(--question-90)', '', 'Только эквадорские бананы'],
+      ['104871', 'Яблоко Golden', 2, 'весовое · 1 кг', '', ['KVI'], 'sap', 'var(--question-90)', '', 'Сорт Golden, сезонный; не фасованный'],
+      ['112311', 'Гречка ядрица', 1, '900 г', '4780044403311', ['SKVI'], 'xls', 'var(--other-90)', ''],
+      ['M-0042', 'Лук репчатый, развес', 5, 'весовой · 1 кг', '', ['First Price'], 'man', 'var(--gratitude-90)', '', 'Жёлтый репчатый, не красный и не в сетке'],
+      ['105590', 'Яйца С1', 4, '30 шт · 1700 г', '4780033302210', ['First Price', 'KVI'], 'sap', 'var(--neutral-95)', '', 'Категория С1, лоток 30 шт; самые дешёвые на полке'],
+      ['117020', 'Рис «365» девзира', 1, '1 кг', '4780033307711', ['First Price'], 'sap', 'var(--other-90)', '365']
+    ];
+    var catF = this.state.catF;
+    var catC = this.state.catC === undefined ? 'all' : this.state.catC;
+    var CATCNT = [612, 1184, 238, 96, 18, 205];
+    var catChips = [{ k: 'all', label: c.allCats, n: l === 'en' ? '4,812' : '4\u00a0812' }].concat(CATN.map(function (nm, i) { return { k: i, label: nm, n: CATCNT[i] }; })).map(function (x) {
+      return { label: x.label, n: x.n, on: catC === x.k, cls: catC === x.k ? 'kz-btn--primary' : 'kz-btn--secondary', pick: function () { self.setState({ catC: x.k }); } };
+    });
+    var SKf = SK.filter(function (k) { return catC === 'all' || k[2] === catC; }).filter(function (k) { return catF === 'all' || (catF === 'nobar' && !k[4]) || (catF === 'man' && k[6] === 'man'); });
+    var skus = SKf.map(function (k) { return { sap: k[0], name: k[1], cat: CATN[k[2]], pack: k[3], brand: k[8], hasBrand: !!k[8], noBrand: !k[8], spec: k[9] || '', hasSpec: !!k[9], noSpec: !k[9] && !k[8], bar: k[4], hasBar: !!k[4], noBar: !k[4], baskets: k[5], src: { sap: c.srcSap, xls: c.srcXls, man: c.srcMan }[k[6]], ph: k[7] }; });
+    var catFilters = [['all', c.all, l === 'en' ? '4,812' : '4\u00a0812'], ['nobar', c.noBarF, 37], ['man', c.manualF, 14]].map(function (f) { return { label: f[1], n: f[2], on: catF === f[0], pick: function () { self.setState({ catF: f[0] }); } }; });
+    var botRows = [{ k: c.b1, v: '@korzinka_price_bot', ok: true }, { k: c.b2, v: c.b2v }, { k: c.b3, v: c.b3v }];
+    var NK = ['invite', 'task', 'lock', 'summary', 'thanks', 'rework'];
+    var notifs = NK.map(function (k) { return { k: c.n[k][0], v: c.n[k][1], on: !self.state.off[k], toggle: function () { var o = Object.assign({}, self.state.off); o[k] = !o[k]; self.setState({ off: o }); }, show: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ msgK: k }); } }; });
+    var ML = this.state.msgL || l;
+    var MSG = {
+      ru: { invite: ['Korzinka: вас пригласили в мониторинг цен. Откройте ссылку в Telegram: t.me/korzinka_price_bot?start=•••• Ссылка действует 72 ч.', ''], task: ['Новое задание на волну 45:\nСеть Б · Юнусабад — KVI, 100 SKU', 'Открыть задания'], rework: ['Вернули на доработку 2 строки в «Сеть В · Сергели».\n«Рис девзира 1 кг»: проверьте цену, похоже на лишний ноль.', 'Открыть'], thanks: ['Сегодня офис принял 96 ваших строк и сказал спасибо 3 раза. Хорошего вечера!', ''], summary: ['Готово: 96 из 100, фото 14, предупреждений 2. Маркет освобождён.', ''], lock: ['Через 15 минут «Сеть Б · Юнусабад» освободится — не было активности почти 3 часа. Продолжите, чтобы оставить маркет за собой.', 'Продолжить сбор'] },
+      uz: { invite: ['Korzinka: sizni narxlar monitoringiga taklif qilishdi. Havolani Telegramda oching: t.me/korzinka_price_bot?start=•••• Havola 72 soat amal qiladi.', ''], task: ['45-davr uchun yangi topshiriq:\nСеть Б · Юнусабад — KVI, 100 SKU', 'Topshiriqlarni ochish'], rework: ['«Сеть В · Сергели»da 2 ta qator qayta ishlashga qaytarildi.\n«Рис девзира 1 кг»: narxni tekshiring, ortiqcha nolga oʻxshaydi.', 'Ochish'], thanks: ['Bugun ofis 96 ta qatoringizni qabul qildi va 3 marta rahmat aytdi. Xayrli kech!', ''], summary: ['Tayyor: 100 tadan 96 tasi, 14 ta rasm, 2 ta ogohlantirish. Doʻkon boʻshatildi.', ''], lock: ['15 daqiqadan keyin «Сеть Б · Юнусабад» boʻshaydi — deyarli 3 soat faollik boʻlmadi. Doʻkonni oʻzingizda qoldirish uchun davom eting.', 'Yigʻishni davom ettirish'] },
+      en: { invite: ['Korzinka: you have been invited to price monitoring. Open the link in Telegram: t.me/korzinka_price_bot?start=•••• The link is valid for 72 h.', ''], task: ['New task for wave 45:\nСеть Б · Юнусабад — KVI, 100 SKUs', 'Open tasks'], rework: ['2 rows in “Сеть В · Сергели” were returned for rework.\n“Рис девзира 1 кг”: check the price, it looks like an extra zero.', 'Open'], thanks: ['Today the office accepted 96 of your rows and said thanks 3 times. Have a good evening!', ''], summary: ['Done: 96 of 100, 14 photos, 2 warnings. Store released.', ''], lock: ['In 15 minutes “Сеть Б · Юнусабад” will be released — no activity for almost 3 hours. Continue to keep the store.', 'Continue collecting'] }
+    };
+    var mk = this.state.msgK;
+    var msg = { name: c.n[mk][0], text: MSG[ML][mk][0], btn: MSG[ML][mk][1] };
+    var msgLangs = [['ru', 'Ru'], ['uz', 'Uz'], ['en', 'En']].map(function (x) { return { label: x[1], on: ML === x[0], pick: function () { self.setState({ msgL: x[0] }); } }; });
+    var menu = [['catalog'], ['baskets'], ['stores'], ['operators', 'Operators.dc.html'], ['roles', 'Roles.dc.html'], ['params'], ['bot']].map(function (m) {
+      return { label: t[m[0]] || C[l].title, href: m[1], isLink: !!m[1], isBtn: !m[1], current: sec === m[0] ? 'page' : null, pick: function () { self.setState({ sec: m[0], step: null }); } };
+    });
+    var cities = [['tash', t.tash], ['sam', t.sam]].map(function (c) { return { label: c[1], on: self.state.city === c[0], pick: function () { self.setState({ city: c[0] }); } }; });
+    var DT = { ru: ['28 окт', '28 окт', '15 окт'], uz: ['28-okt', '28-okt', '15-okt'], en: ['Oct 28', 'Oct 28', 'Oct 15'] }[l];
+    var FQ = ['f_week', 'f_2w', 'f_month'];
+    var NX = { ru: { f_week: 'пн, 9 ноя', f_2w: 'пн, 16 ноя', f_month: '1 дек' }, uz: { f_week: 'du, 9-noy', f_2w: 'du, 16-noy', f_month: '1-dek' }, en: { f_week: 'Mon, Nov 9', f_2w: 'Mon, Nov 16', f_month: 'Dec 1' } }[l];
+    var freqS = this.state.freq || {};
+    var CMP = [['Makro', 's'], ['Havas', 's'], ['Baraka', 's'], ['Olma', 's'], ['Galmart', 's'], ['M Cosmetic', 's'], ['Assorti', 's'], ['BI1', 's'], ['Фархадский', 'b'], ['Чорсу', 'b'], ['Яндекс Лавка', 'o'], ['Uzum', 'o']];
+    var BC = { kvi: ['Makro', 'Havas', 'Baraka', 'Olma', 'Galmart', 'M Cosmetic', 'Assorti', 'Яндекс Лавка', 'Uzum'], skvi: ['Makro', 'Havas', 'Baraka', 'Olma', 'Galmart'], fp: ['Havas', 'Makro', 'Baraka', 'Olma', 'Galmart', 'BI1', 'Assorti', 'Фархадский', 'Чорсу'] };
+    var compS = this.state.comp || {};
+    function compsOf(k) { var o = compS[k] || {}; return CMP.map(function (c) { return c[0]; }).filter(function (n) { return o[n] !== undefined ? o[n] : BC[k].indexOf(n) >= 0; }); }
+    var baskets = [
+      { k: 'fp', name: 'First Price', n: 96, owner: 'Малика Турсунова', ver: 'v7', date: DT[0], f: 'f_2w' },
+      { k: 'skvi', name: 'SKVI', n: 104, owner: 'Малика Турсунова', ver: 'v5', date: DT[1], f: 'f_month' },
+      { k: 'kvi', name: 'KVI', n: 100, owner: 'Малика Турсунова', ver: 'v7', date: DT[2], f: 'f_week' }
+    ].map(function (b) {
+      var f = freqS[b.k] || b.f;
+      var cs = compsOf(b.k);
+      return Object.assign({}, b, { compN: cs.length + ' ' + t.compsN, compList: cs.join(', '), edit: function () { self.setState({ editB: b.k }); }, freq: t[f], next: NX[f], cycle: function () { var o = Object.assign({}, self.state.freq); o[b.k] = FQ[(FQ.indexOf(f) + 1) % 3]; self.setState({ freq: o }); } });
+    });
+    var editB = this.state.editB === undefined ? (this.props.section === 'baskets' || !this.props.section ? 'skvi' : null) : this.state.editB;
+    var be = null;
+    if (editB) {
+      var bb = baskets.filter(function (x) { return x.k === editB; })[0];
+      var curF = freqS[editB] || bb.f;
+      var on = compsOf(editB);
+      var dayS = (this.state.day || {})[editB] || 0;
+      be = { title: t.beTitle + ' · ' + bb.name, n: bb.n, ver: bb.ver, compN: on.length,
+        nextLine: t.beNext + ': ' + NX[curF],
+        freqs: FQ.map(function (fk) { return { label: t[fk], on: curF === fk, pick: function () { var o = Object.assign({}, self.state.freq); o[editB] = fk; self.setState({ freq: o }); } }; }),
+        days: t.days.map(function (d, i) { return { label: d, on: dayS === i, pick: function () { var o = Object.assign({}, self.state.day); o[editB] = i; self.setState({ day: o }); } }; }),
+        comps: CMP.map(function (c) { var isOn = on.indexOf(c[0]) >= 0; return { name: c[0], kind: { s: t.kStore, b: t.kBazaar, o: t.kOnline }[c[1]], on: isOn, mark: isOn ? '✓ ' : '', cls: isOn ? 'kz-btn--primary' : 'kz-btn--secondary', toggle: function () { var o = Object.assign({}, self.state.comp); o[editB] = Object.assign({}, o[editB]); o[editB][c[0]] = !isOn; self.setState({ comp: o }); } }; }) };
+    }
+    var order = { drop: 1, check: 2, preview: 3 };
+    var steps = [[1, t.s1], [2, t.s2], [3, t.s3]].map(function (s) {
+      var cur = order[step] === s[0], doneS = order[step] > s[0];
+      return { n: s[0], label: s[1], color: cur || doneS ? 'var(--ink)' : 'var(--text-secondary)', weight: cur ? 700 : 400, dot: cur ? 'var(--ink)' : 'var(--surface-3)', dotText: cur ? 'var(--on-ink)' : 'var(--ink)' };
+    });
+    var errors = [{ where: t.e1w, text: t.e1 }, { where: t.e2w, text: t.e2 }, { where: t.e3w, text: t.e3 }];
+    var diff = [{ n: 4, label: t.added, cls: 'kz-tag kz-tag--approved' }, { n: 2, label: t.removed, cls: 'kz-tag kz-tag--rework' }, { n: 7, label: t.changed, cls: 'kz-tag kz-tag--collected' }];
+    var diffRows = [
+      { cls: 'kz-tag kz-tag--approved', tag: t.added, name: 'Кефир 2,5% 0,9 л', meta: 'SAP 112048' },
+      { cls: 'kz-tag kz-tag--approved', tag: t.added, name: 'Гречка 900 г', meta: 'SAP 112311' },
+      { cls: 'kz-tag kz-tag--rework', tag: t.removed, name: 'Хлеб формовой 500 г', meta: 'SAP 101548' },
+      { cls: 'kz-tag kz-tag--collected', tag: t.changed, name: 'Масло подсолнечное 1 л → 0,9 л', meta: 'SAP 108544' }
+    ];
+    var storeGroups = [
+      { city: t.tash, sub: '1 · 5 ' + t.storesN, items: [{ name: 'Сеть А · Чиланзар', meta: 'First Price · SKVI · KVI' }, { name: 'Сеть Б · Юнусабад', meta: 'First Price · SKVI · KVI' }, { name: 'Сеть В · Сергели', meta: 'SKVI · KVI' }, { name: 'Сеть Г · Мирзо-Улугбек', meta: 'First Price · KVI' }, { name: 'Базар Чорсу', meta: 'First Price · KVI' }] },
+      { city: t.sam, sub: '2 ' + t.citiesN + ' · 4 ' + t.storesN, items: [{ name: 'Сеть А · Самарканд', meta: 'Самарканд · First Price · KVI' }, { name: 'Сеть Б · Самарканд', meta: 'Самарканд · First Price · SKVI · KVI' }, { name: 'Сиаб базар', meta: 'Самарканд · First Price' }, { name: 'Сеть А · Каттакурган', meta: 'Каттакурган · First Price' }] },
+      { city: t.fer, sub: '2 ' + t.citiesN + ' · 3 ' + t.storesN, items: [{ name: 'Сеть А · Фергана', meta: 'Фергана · First Price · KVI' }, { name: 'Базар Фергана', meta: 'Фергана · First Price' }, { name: 'Сеть В · Коканд', meta: 'Коканд · First Price · KVI' }] }
+    ];
+    var IX = ['ix_in', 'ix_sep', 'ix_out'];
+    var pmS = this.state.pm || {};
+    var PM = [
+      { k: 'disc', name: { ru: 'Скидка %', uz: 'Chegirma %', en: 'Discount %' }, ix: 'ix_in', f: 'f_disc' },
+      { k: '11', name: { ru: '1+1', uz: '1+1', en: '1+1' }, ix: 'ix_sep', f: 'f_11' },
+      { k: 'card', name: { ru: 'Цена по карте', uz: 'Karta boʻyicha narx', en: 'Card price' }, ix: 'ix_sep', f: 'f_card' },
+      { k: 'other', name: { ru: 'Другое', uz: 'Boshqa', en: 'Other' }, ix: 'ix_out', f: 'f_other' }
+    ];
+    if (this.state.pmNew) PM.push({ k: 'new', name: { ru: 'Скидка по чеку от суммы', uz: 'Summadan chek chegirmasi', en: 'Basket-total discount' }, ix: 'ix_out', f: 'f_other' });
+    var pmRows = PM.map(function (m) {
+      var st = pmS[m.k] || {}; var ix = st.ix || m.ix; var on = st.on === undefined ? true : st.on;
+      var tr = ['ru', 'uz', 'en'].filter(function (x) { return x !== l; }).map(function (x) { return m.name[x]; }).filter(function (x) { return x !== m.name[l]; }).join(' · ');
+      return { name: m.name[l], tr: tr, idx: t[ix], fields: t[m.f], on: on, onLabel: t.pmShow,
+        cycle: function () { var o = Object.assign({}, self.state.pm); o[m.k] = Object.assign({}, o[m.k], { ix: IX[(IX.indexOf(ix) + 1) % 3] }); self.setState({ pm: o }); },
+        toggle: function () { var o = Object.assign({}, self.state.pm); o[m.k] = Object.assign({}, o[m.k], { on: !on }); self.setState({ pm: o }); } };
+    });
+    var freeModes = [['assigned', t.freeOff], ['both', t.freeOn]].map(function (f) { return { label: f[1], on: self.state.free === f[0], pick: function () { self.setState({ free: f[0] }); } }; });
+    var other = sec === 'roles'
+      ? [{ k: t.roleAdmin, v: t.roleAdminV }, { k: t.roleAnalyst, v: t.roleAnalystV }, { k: t.roleOp, v: t.roleOpV }]
+      : [{ k: t.botName, v: t.botNameV }, { k: t.botLang, v: t.botLangV }, { k: t.botCmd, v: t.botCmdV }];
+    return {
+      t: t, l: l, menu: menu, cities: cities, region: this.state.region, setRegion: function (x) { self.setState({ region: x }); }, baskets: baskets, steps: steps, errors: errors, diff: diff, diffRows: diffRows, storeGroups: storeGroups, freeModes: freeModes,
+      secBaskets: sec === 'baskets', secStores: sec === 'stores', secParams: sec === 'params', bePanel: !!be, be: be || { freqs: [], days: [], comps: [] }, beClose: function () { self.setState({ editB: null }); }, pmRows: pmRows, pmAdd: function () { self.setState({ pmNew: true }); }, secOther: sec === 'roles', secCatalog: sec === 'catalog', secBot: sec === 'bot', c: c, flow: flow, skus: skus, catFilters: catFilters, catChips: catChips, botRows: botRows, notifs: notifs, msgLangs: msgLangs, msg: msg,
+      syncLabel: this.state.synced ? '✓ ' + c.synced : c.syncNow, syncNow: function () { self.setState({ synced: true }); },
+      otherTitle: t[sec] || '', otherRows: other,
+      stepNone: !step, stepAny: !!step, stepDrop: step === 'drop', stepCheck: step === 'check', stepPreview: step === 'preview',
+      goDrop: function () { self.setState({ step: 'drop' }); }, goCheck: function () { self.setState({ step: 'check' }); }, goPreview: function () { self.setState({ step: 'preview' }); }, done: function () { self.setState({ step: null }); },
+      setLang: function (x) { self.setState({ lang: x }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

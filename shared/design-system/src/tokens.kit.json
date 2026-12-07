@@ -1,0 +1,188 @@
+{
+  "$comment": "Дополнения UI-кита к tokens.json дизайн-системы: размеры компонентов, брейкпоинты и фокус. Значения сняты с components/bundle.css и макетов и выровнены по сетке 4px. tokens.json не редактируем — он копия из docs.",
+  "size": [
+    {
+      "name": "control-sm",
+      "value": "36px",
+      "usage": "Малая кнопка в таблицах (`kz-btn--sm`), сегмент внутри дорожки."
+    },
+    {
+      "name": "control-md",
+      "value": "44px",
+      "usage": "Обычная кнопка, поле, иконка-кнопка — равно `tap-min`."
+    },
+    {
+      "name": "control-lg",
+      "value": "52px",
+      "usage": "Кнопка на всю ширину (низ Mini App, шторки, модальные окна), строка выбора Choice."
+    },
+    {
+      "name": "field",
+      "value": "56px",
+      "usage": "Залитое поле с подписью внутри (TextField), строка GroupList."
+    },
+    {
+      "name": "sku-row",
+      "value": "72px",
+      "usage": "Строка SKU в Mini App."
+    },
+    {
+      "name": "icon-btn-sm",
+      "value": "32px",
+      "usage": "Иконка-кнопка в строке таблицы и группы (только на десктопе)."
+    },
+    {
+      "name": "icon",
+      "value": "20px",
+      "usage": "Иконка по умолчанию."
+    },
+    {
+      "name": "icon-sm",
+      "value": "16px",
+      "usage": "Иконка в мета-строке, миниатюре, счётчике фото."
+    },
+    {
+      "name": "icon-xs",
+      "value": "14px",
+      "usage": "Иконка внутри тега."
+    },
+    {
+      "name": "icon-lg",
+      "value": "28px",
+      "usage": "Иконка в круге пустого состояния."
+    },
+    {
+      "name": "choice-mark",
+      "value": "22px",
+      "usage": "Кружок радио и квадрат чекбокса."
+    },
+    {
+      "name": "tag-min",
+      "value": "24px",
+      "usage": "Минимальная высота тега и счётчика."
+    },
+    {
+      "name": "avatar-sm",
+      "value": "28px",
+      "usage": "Аватар в пузыре и «Сейчас в маркетах»."
+    },
+    {
+      "name": "avatar-md",
+      "value": "36px",
+      "usage": "Аватар в таблице."
+    },
+    {
+      "name": "avatar-lg",
+      "value": "88px",
+      "usage": "Аватар в профиле."
+    },
+    {
+      "name": "thumb",
+      "value": "32px",
+      "usage": "Миниатюра фото в таблице."
+    },
+    {
+      "name": "thumb-lg",
+      "value": "64px",
+      "usage": "Миниатюра фото в карточке SKU."
+    },
+    {
+      "name": "empty-icon",
+      "value": "64px",
+      "usage": "Круг с иконкой в пустом состоянии."
+    },
+    {
+      "name": "progress",
+      "value": "4px",
+      "usage": "Толщина полосы прогресса."
+    },
+    {
+      "name": "sheet-handle-w",
+      "value": "40px",
+      "usage": "Ширина ручки шторки."
+    },
+    {
+      "name": "sheet-handle-h",
+      "value": "4px",
+      "usage": "Высота ручки шторки."
+    },
+    {
+      "name": "mobile-frame",
+      "value": "390px",
+      "usage": "Ширина макета Mini App (предпросмотр, витрина кита)."
+    },
+    {
+      "name": "header",
+      "value": "64px",
+      "usage": "Высота шапки админки."
+    },
+    {
+      "name": "sidebar",
+      "value": "280px",
+      "usage": "Левая панель «Проверка»."
+    },
+    {
+      "name": "panel",
+      "value": "360px",
+      "usage": "Правая панель «Проверка»."
+    },
+    {
+      "name": "modal",
+      "value": "480px",
+      "usage": "Максимальная ширина модального окна."
+    },
+    {
+      "name": "modal-lg",
+      "value": "640px",
+      "usage": "Широкое модальное окно (формы справочников)."
+    },
+    {
+      "name": "popover",
+      "value": "280px",
+      "usage": "Минимальная ширина меню и поповера."
+    },
+    {
+      "name": "sheet-max",
+      "value": "90dvh",
+      "usage": "Максимальная высота шторки."
+    },
+    {
+      "name": "focus-ring-width",
+      "value": "2px",
+      "usage": "Толщина обводки фокуса."
+    },
+    {
+      "name": "focus-ring-offset",
+      "value": "2px",
+      "usage": "Отступ обводки фокуса."
+    }
+  ],
+  "breakpoint": [
+    {
+      "name": "sm",
+      "value": "640px",
+      "usage": "Крупный телефон в альбомной ориентации."
+    },
+    {
+      "name": "md",
+      "value": "768px",
+      "usage": "Граница мобильного и десктопного поведения: ниже — шторки снизу, выше — Dialog/Popover/DropdownMenu."
+    },
+    {
+      "name": "lg",
+      "value": "1024px",
+      "usage": "Планшет в альбомной ориентации, появляются боковые панели."
+    },
+    {
+      "name": "xl",
+      "value": "1280px",
+      "usage": "Узкий десктоп: зазор навигации в шапке сокращается до `space-4`."
+    },
+    {
+      "name": "2xl",
+      "value": "1440px",
+      "usage": "Макет админки."
+    }
+  ],
+  "mobileBreakpoint": "md"
+}

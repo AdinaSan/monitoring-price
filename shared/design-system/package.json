@@ -1,0 +1,37 @@
+{
+  "name": "@pm/design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Токены, шрифты, логотип и тема Tailwind CSS 4 дизайн-системы «Мониторинг цен · Korzinka».",
+  "packageManager": "bun@1.4.4",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./tokens.css": "./src/generated/tokens.css",
+    "./fonts.css": "./src/fonts.css",
+    "./tokens.json": "./src/tokens.json",
+    "./tokens.kit.json": "./src/tokens.kit.json",
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "tokens": "bun scripts/build-tokens.ts",
+    "tokens:sync": "bun scripts/build-tokens.ts --sync",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "build": "bun run tokens && bun run typecheck"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "devDependencies": {
+    "@pm/eslint-config": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3"
+  }
+}

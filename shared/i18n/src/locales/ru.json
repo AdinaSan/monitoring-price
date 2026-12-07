@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "monitoring": "Мониторинг цен",
+    "store": "Маркет",
+    "basket": "Корзина",
+    "wave": "Волна",
+    "dashboard": "Дашборд",
+    "review": "Проверка",
+    "photos": "Фото",
+    "warnings": "Предупреждения",
+    "refs": "Справочники",
+    "operators": "Операторы",
+    "indexes": "Индексы",
+    "sku_tab": "SKU",
+    "store_tab": "Маркет"
+  },
+  "common": {
+    "all": "Все",
+    "search": "Поиск",
+    "scan": "Сканировать",
+    "edit": "Редактировать",
+    "delete": "Удалить",
+    "export": "Экспорт",
+    "export_xlsx": "Экспорт в Excel",
+    "finish": "Завершить",
+    "accept": "Принять",
+    "return": "Вернуть",
+    "approve": "Утвердить",
+    "back_to_list": "Вернуться к списку",
+    "release": "Освободить маркет",
+    "open_list": "Открыть список",
+    "of": "из",
+    "error": "Ошибка ввода",
+    "login": "Логин",
+    "cities": "Ташкент",
+    "all_stores": "Все маркеты",
+    "add_widget": "Добавить виджет",
+    "add_photo": "Добавить фото",
+    "status": "Статус",
+    "operator": "Оператор",
+    "loading": "Загрузка",
+    "language": "Язык",
+    "page_not_found": "Страница не найдена",
+    "progress": "{{done}} из {{total}}"
+  },
+  "dashboard": {
+    "today": "Сегодня",
+    "by_days": "Дни",
+    "collect_by_day": "Сбор по дням волны"
+  },
+  "status": {
+    "available": "Свободен",
+    "busy": "Занят",
+    "yours": "Ваш",
+    "released_in": "Освободится через {{minutes}} мин",
+    "edited_office": "изменено офисом",
+    "stage3": "этап 3"
+  },
+  "row_status": {
+    "not_marked": "Не отмечено",
+    "actual": "Актуально",
+    "entered": "Внесено",
+    "attention": "Внимание",
+    "rework": "На доработке",
+    "office_checked": "Проверено офисом"
+  },
+  "market_status": {
+    "not_started": "Не начат",
+    "in_progress": "В работе",
+    "collected": "Собрано",
+    "rework": "На доработке",
+    "approved": "Утверждено",
+    "not_collected": "Не собрано"
+  },
+  "units": {
+    "hours_short": "{{count}}ч",
+    "minutes_short": "{{count}}м"
+  },
+  "sku": {
+    "sku_list": "Список SKU",
+    "shelf": "Цена на полке",
+    "regular": "Регулярная цена",
+    "promo": "Промо",
+    "availability": "Наличие",
+    "instock": "Есть",
+    "oos": "Нет в наличии",
+    "analog": "Аналог",
+    "pack": "Другая упаковка",
+    "comment": "Комментарий",
+    "photo": "Фото",
+    "next": "Следующий SKU",
+    "last_price": "Прошлая",
+    "name": "Наименование",
+    "brand": "Бренд",
+    "volume": "Объём/вес",
+    "description": "Описание",
+    "photos_count": "Фото: {{count}}"
+  },
+  "promo": {
+    "mech": "Механика промо",
+    "m_disc": "Скидка %",
+    "m_11": "1+1",
+    "m_card": "Цена по карте"
+  },
+  "review": {
+    "finish_q": "Завершить сбор?",
+    "unchecked_left_one": "Осталась неотмеченная строка: {{count}}. Завершить всё равно?",
+    "unchecked_left_few": "Остались неотмеченные строки: {{count}}. Завершить всё равно?",
+    "unchecked_left_many": "Осталось неотмеченных строк: {{count}}. Завершить всё равно?",
+    "unchecked_left_other": "Остались неотмеченные строки: {{count}}. Завершить всё равно?",
+    "warn_price": "Цена отличается от прошлой больше чем на {{threshold}}%. Проверьте лишний ноль и добавьте фото ценника.",
+    "only_warn": "Только предупреждения",
+    "return_rework": "Вернуть на доработку",
+    "send_operator": "Отправить оператору",
+    "reason_photo": "Переснять фото",
+    "reason_price": "Уточнить цену",
+    "reason_analog": "Уточнить аналог",
+    "reason_other": "Другое"
+  },
+  "offline": {
+    "offline": "Нет связи, изменения сохранятся на телефоне",
+    "autosaved": "Сохранено автоматически"
+  },
+  "errors": {
+    "network": "Нет связи с сервером. Проверьте интернет и повторите.",
+    "unexpected": "Сервер ответил неожиданной ошибкой. Повторите позже.",
+    "unknown": "Что-то пошло не так. Повторите попытку."
+  }
+}

@@ -1,0 +1,131 @@
+import type { AdminApi } from "../admin-api";
+import type { Wave } from "../types";
+import { basketArchivedError, basketNoActiveVersionError } from "./basket-errors";
+import { compareVersions } from "./basket-compare";
+import type { BasketsState, MockBasket } from "./baskets-state";
+import { activeVersion, canSeeCommercial, viewVersion, viewVersionItem } from "./baskets-views";
+import { matchesText, paginate, seedId } from "./common";
+import { requireSuper, requireUser, type MockContext } from "./context";
+import { notFoundError } from "./errors";
+import { isoWeek, previewNextWave } from "./next-wave";
+
+type VersionHandlers = Pick<
+  AdminApi,
+  | "listBasketVersions"
+  | "getBasketVersion"
+  | "compareBasketVersions"
+  | "getNextWave"
+  | "generateWave"
+  | "listWaves"
+>;
+
+const K_GENERATED_WAVE = 35;
+const FRESH_TASKS = 24;
+const GENERATED_DAYS = 3;
+
+/** Версии корзины, сравнение, предпросмотр следующей волны и ручное создание волны. */
+export function createVersionHandlers(ctx: MockContext, state: BasketsState): VersionHandlers {
+  const find = (id: string): MockBasket => {
+    const found = state.baskets.find((item) => item.id === id);
+    if (!found) throw notFoundError();
+    return found;
+  };
+  const findVersion = (row: MockBasket, versionId: string) => {
+    const found = row.versions.find((item) => item.version.id === versionId);
+    if (!found) throw notFoundError();
+    return found;
+  };
+
+  return {
+    listBasketVersions: async (id, page, pageSize) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const commercial = canSeeCommercial(ctx);
+      const sorted = [...find(id).versions].sort((a, b) => b.version.version - a.version.version);
+      return paginate(
+        sorted.map((item) => viewVersion(item, commercial)),
+        page,
+        pageSize,
+      );
+    },
+    getBasketVersion: async (id, versionId, query) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const commercial = canSeeCommercial(ctx);
+      const found = findVersion(find(id), versionId);
+      const items = found.items
+        .map((item, index) => viewVersionItem(item, index, commercial))
+        .filter((item) => matchesText(query.q, item.sku.code, item.sku.name));
+      const { items: page, meta } = paginate(items, query.page, query.page_size);
+      return { version: viewVersion(found, commercial), items: page, meta };
+    },
+    compareBasketVersions: async (id, fromId, toId) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const row = find(id);
+      return compareVersions(
+        findVersion(row, fromId),
+        findVersion(row, toId),
+        canSeeCommercial(ctx),
+      );
+    },
+    getNextWave: async (id) => {
+      await ctx.pause();
+      requireUser(ctx);
+      return previewNextWave(find(id));
+    },
+    generateWave: async (id) => {
+      await ctx.pause();
+      requireSuper(ctx);
+      const row = find(id);
+      if (row.archivedAt !== null) throw basketArchivedError();
+      const active = activeVersion(row);
+      if (!active) throw basketNoActiveVersionError();
+      const preview = previewNextWave(row);
+      const { year, week } = isoWeek(
+        new Date(
+          `${preview.start_date ?? new Date(ctx.now()).toISOString().slice(0, 10)}T00:00:00Z`,
+        ),
+      );
+      const existing = row.waves.find((item) => item.iso_year === year && item.number === week);
+      if (existing) {
+        return { created: false, wave: { ...existing, competitors: [] } };
+      }
+      const wave: Wave = {
+        id: seedId(K_GENERATED_WAVE, row.waves.length + 1),
+        basket: { id: row.id, code: row.code, name: row.name },
+        basket_version: { id: active.version.id, version: active.version.version },
+        iso_year: year,
+        number: week,
+        starts_at: preview.starts_at ?? new Date(ctx.now()).toISOString(),
+        ends_at: preview.ends_at ?? new Date(ctx.now() + GENERATED_DAYS * 86_400_000).toISOString(),
+        weights_frozen_at: new Date(ctx.now()).toISOString(),
+        status: "active",
+        close_reason: null,
+        closed_at: null,
+        closed_by: null,
+        counts: {
+          total: FRESH_TASKS,
+          not_started: FRESH_TASKS,
+          in_progress: 0,
+          collected: 0,
+          rework: 0,
+          approved: 0,
+          not_collected: 0,
+        },
+        unapproved: FRESH_TASKS,
+      };
+      row.waves.unshift(wave);
+      return { created: true, wave: { ...wave, competitors: [] } };
+    },
+    listWaves: async (query) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const found = state.baskets
+        .filter((item) => !query.basket_id || item.id === query.basket_id)
+        .flatMap((item) => item.waves)
+        .filter((item) => !query.status || item.status === query.status);
+      return paginate(found, query.page, query.page_size);
+    },
+  };
+}

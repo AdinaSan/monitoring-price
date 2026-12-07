@@ -1,0 +1,132 @@
+[
+  {
+    "id": "havas",
+    "name": "Хавас",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "R",
+      "regular_price": null,
+      "comment": "S",
+      "turnover": "T",
+      "pi": "U"
+    },
+    "name_en_helper_label": "Havas"
+  },
+  {
+    "id": "makro",
+    "name": "Макро",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "W",
+      "regular_price": null,
+      "comment": "X",
+      "turnover": "Y",
+      "pi": "Z"
+    },
+    "name_en_helper_label": "Makro"
+  },
+  {
+    "id": "baraka",
+    "name": "Барака",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AB",
+      "regular_price": null,
+      "comment": "AC",
+      "turnover": "AD",
+      "pi": "AE"
+    },
+    "name_en_helper_label": "Baraka"
+  },
+  {
+    "id": "olma",
+    "name": "Олма",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AG",
+      "regular_price": null,
+      "comment": "AH",
+      "turnover": "AI",
+      "pi": "AJ"
+    },
+    "name_en_helper_label": "Olma"
+  },
+  {
+    "id": "galmart",
+    "name": "Galmart",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AL",
+      "regular_price": null,
+      "comment": "AM",
+      "turnover": "AN",
+      "pi": "AO"
+    },
+    "name_en_helper_label": "Galmart"
+  },
+  {
+    "id": "bi1",
+    "name": "BI1",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AQ",
+      "regular_price": null,
+      "comment": "AR",
+      "turnover": "AS",
+      "pi": "AT"
+    },
+    "name_en_helper_label": "BI1"
+  },
+  {
+    "id": "assorti",
+    "name": "Ассорти",
+    "kind": "chain",
+    "excel_columns": {
+      "price": "AV",
+      "regular_price": null,
+      "comment": "AW",
+      "turnover": "AX",
+      "pi": "AY"
+    },
+    "name_en_helper_label": "Assorti"
+  },
+  {
+    "id": "farkhad",
+    "name": "Фархадский",
+    "kind": "bazaar",
+    "excel_columns": {
+      "price": "BA",
+      "regular_price": null,
+      "comment": "BB",
+      "turnover": "BC",
+      "pi": "BD"
+    },
+    "name_en_helper_label": "Farkhad"
+  },
+  {
+    "id": "universam",
+    "name": "Универсам",
+    "kind": "bazaar",
+    "excel_columns": {
+      "price": "BF",
+      "regular_price": null,
+      "comment": "BG",
+      "turnover": "BH",
+      "pi": "BI"
+    },
+    "name_en_helper_label": "Y.Abad"
+  },
+  {
+    "id": "chorsu",
+    "name": "Чорсу",
+    "kind": "bazaar",
+    "excel_columns": {
+      "price": "BK",
+      "regular_price": null,
+      "comment": "BL",
+      "turnover": "BM",
+      "pi": "BN"
+    },
+    "name_en_helper_label": "Chorsu"
+  }
+]

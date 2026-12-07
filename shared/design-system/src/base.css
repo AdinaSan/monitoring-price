@@ -1,0 +1,97 @@
+/* Базовые стили и утилиты дизайн-системы. Подключается из theme.css. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-1);
+    color: var(--ink);
+    font: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+
+  ::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--surface-3);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: var(--size-focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--size-focus-ring-offset);
+  }
+}
+
+/* Табличные цифры для цен, количеств, таймеров (аналог .kz-num). */
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
+}
+
+/* Обводка фокуса 2px с отступом 2px. Для элементов, которые рисуют фокус сами (focus-visible:focus-ring). */
+@utility focus-ring {
+  outline: var(--size-focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--size-focus-ring-offset);
+}
+
+/* Внутренняя обводка фокуса — для элементов у края контейнера с overflow: hidden. */
+@utility focus-ring-inset {
+  outline: var(--size-focus-ring-width) solid var(--focus-ring);
+  outline-offset: calc(var(--size-focus-ring-width) * -1);
+}
+
+/*
+ * Отступы safe area: системный вырез/home indicator (`env()`) и отступы Telegram Mini App
+ * (`--tg-viewport-*`, задаются `bindCssVars`; вне Telegram равны 0). Берём максимум из обоих.
+ */
+
+/* Нижний отступ шторки и нижней панели Mini App с учётом home indicator и шапки Telegram. */
+@utility pb-safe {
+  padding-bottom: max(
+    var(--space-5),
+    max(
+      env(safe-area-inset-bottom, 0px),
+      calc(
+        var(--tg-viewport-safe-area-inset-bottom, 0px) +
+          var(--tg-viewport-content-safe-area-inset-bottom, 0px)
+      )
+    )
+  );
+}
+
+/* Верхний отступ полноэкранных экранов Mini App: под вырезом и шапкой Telegram. */
+@utility pt-safe {
+  padding-top: max(
+    env(safe-area-inset-top, 0px),
+    calc(
+      var(--tg-viewport-safe-area-inset-top, 0px) +
+        var(--tg-viewport-content-safe-area-inset-top, 0px)
+    )
+  );
+}
+
+/* Нижний отступ для фиксированных элементов (тосты, плавающие панели). */
+@utility bottom-safe {
+  bottom: max(
+    var(--space-4),
+    max(
+      env(safe-area-inset-bottom, 0px),
+      calc(
+        var(--tg-viewport-safe-area-inset-bottom, 0px) +
+          var(--tg-viewport-content-safe-area-inset-bottom, 0px)
+      )
+    )
+  );
+}

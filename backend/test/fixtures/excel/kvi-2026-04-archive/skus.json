@@ -1,0 +1,2042 @@
+[
+  {
+    "sap_code": "101010303-00005",
+    "name": "Мин. Вода Chortoq 0,5л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 10000.2,
+    "excel_row": 3
+  },
+  {
+    "sap_code": "101010303-00010",
+    "name": "Мин. Вода Chortoq 0,75л [9]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12502,
+    "excel_row": 4
+  },
+  {
+    "sap_code": "101010303-00006",
+    "name": "Вода с газом Borjomi с/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 13333.3312,
+    "excel_row": 5
+  },
+  {
+    "sap_code": "101010303-00008",
+    "name": "Вода мин. Borjomi 0.75л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 13333.3312,
+    "excel_row": 6
+  },
+  {
+    "sap_code": "101010303-00055",
+    "name": "Borjomi_Мин. вода П/Б 1л [6]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 16666.6752,
+    "excel_row": 7
+  },
+  {
+    "sap_code": "101010303-00054",
+    "name": "Borjomi_Мин. вода П/Б 1,25л [6]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 18333.3248,
+    "excel_row": 8
+  },
+  {
+    "sap_code": "101020102-00001",
+    "name": "Напиток Fanta Orange п/б 500мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 9
+  },
+  {
+    "sap_code": "101020102-00002",
+    "name": "Напиток Fanta Orange п/б 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 10
+  },
+  {
+    "sap_code": "101020102-00003",
+    "name": "Напиток Fanta Orange п/б 1,5л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12497.3296,
+    "excel_row": 11
+  },
+  {
+    "sap_code": "101020102-00317",
+    "name": "Напиток Fanta Orange п/б 2,5л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 15838.6704,
+    "excel_row": 12
+  },
+  {
+    "sap_code": "101020102-00014",
+    "name": "Напиток Sprite п/б 500мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 13
+  },
+  {
+    "sap_code": "101020102-00016",
+    "name": "Напиток Sprite п/б 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 14
+  },
+  {
+    "sap_code": "101020102-00015",
+    "name": "Напиток Sprite п/б 1,5л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12497.3296,
+    "excel_row": 15
+  },
+  {
+    "sap_code": "101020102-00018",
+    "name": "Напиток 7up п/б 1,5л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 10213,
+    "excel_row": 16
+  },
+  {
+    "sap_code": "101020102-00019",
+    "name": "Напиток Mirinda п/б 1,5л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 10213,
+    "excel_row": 17
+  },
+  {
+    "sap_code": "101020102-00174",
+    "name": "Напиток Coca Cola П/Б 0,5л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 18
+  },
+  {
+    "sap_code": "101020102-00176",
+    "name": "Напиток Coca Cola П/Б 1л [6]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 19
+  },
+  {
+    "sap_code": "101020102-00173",
+    "name": "Напиток Coca Cola П/Б 1,5л [6]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12497.3296,
+    "excel_row": 20
+  },
+  {
+    "sap_code": "101020102-00315",
+    "name": "Напиток Coca-Cola п/б 2,5л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 15838.6704,
+    "excel_row": 21
+  },
+  {
+    "sap_code": "101020102-00181",
+    "name": "Напиток Pepsi П/Б 0,5л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 22
+  },
+  {
+    "sap_code": "101020102-00180",
+    "name": "Напиток Pepsi П/Б 1л [6]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 8550.0016,
+    "excel_row": 23
+  },
+  {
+    "sap_code": "101020102-00341",
+    "name": "Напиток газированный Pepsi ПЭТ, 1.75л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 12497.3296,
+    "excel_row": 24
+  },
+  {
+    "sap_code": "101020102-00339",
+    "name": "Напиток Pepsi п/б 2,25л",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 15838.6704,
+    "excel_row": 25
+  },
+  {
+    "sap_code": "101020602-00063",
+    "name": "Холод.чай Fuse Tea чёр.персик п/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 26
+  },
+  {
+    "sap_code": "101020602-00062",
+    "name": "Холод.чай Fuse Tea чёр.лимон п/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 27
+  },
+  {
+    "sap_code": "101020602-00064",
+    "name": "Хол.чай Fuse Tea чёр.манг.анан.п/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 28
+  },
+  {
+    "sap_code": "101020602-00066",
+    "name": "Хол.чай Fuse Tea зел.ман.ромаш.п/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 29
+  },
+  {
+    "sap_code": "101020602-00067",
+    "name": "Хол.чай Fuse Tea зел.мято-анан.п/б 500мл",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 5859,
+    "excel_row": 30
+  },
+  {
+    "sap_code": "101020602-00009",
+    "name": "Холод. чай Fuse чёр. лимон 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 31
+  },
+  {
+    "sap_code": "101020602-00010",
+    "name": "Холод. чай Fuse чёр. персик 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 32
+  },
+  {
+    "sap_code": "101020602-00017",
+    "name": "Чай FUSE Tea Чёр. Манго-Ананас 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 33
+  },
+  {
+    "sap_code": "101020602-00036",
+    "name": "Чай FUSE Tea_Зел. Манго-Ромашка 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9165.3296,
+    "excel_row": 34
+  },
+  {
+    "sap_code": "101020702-00001",
+    "name": "Энерг.напиток Red Bull 250мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 17143,
+    "excel_row": 35
+  },
+  {
+    "sap_code": "101020702-00002",
+    "name": "Энерг.напиток Flash 450мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 9166.9984,
+    "excel_row": 36
+  },
+  {
+    "sap_code": "101020702-00003",
+    "name": "Энерг.напиток Flash 330мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 8333.0016,
+    "excel_row": 37
+  },
+  {
+    "sap_code": "101030203-00200",
+    "name": "Сок Соч.Долина Банан-Клуб 200мл*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 2858.0048,
+    "excel_row": 38
+  },
+  {
+    "sap_code": "101030203-00026",
+    "name": "Сок Соч.Долина_Яблочный 200мл[24]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 2858.0048,
+    "excel_row": 39
+  },
+  {
+    "sap_code": "101030203-00049",
+    "name": "Сок Соч.Долина_Мультифрут.200мл[27]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 2858.0048,
+    "excel_row": 40
+  },
+  {
+    "sap_code": "101030203-00050",
+    "name": "Сок Соч.Долина_Персик.Яблоч.200мл[27]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 2858.0048,
+    "excel_row": 41
+  },
+  {
+    "sap_code": "101030203-00012",
+    "name": "Нектар Соч.Долина_Вишнёвый 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 42
+  },
+  {
+    "sap_code": "101030203-00014",
+    "name": "СОК СОЧНАЯ ДОЛИНА АЙВОВЫЙ НЕКТАР 1Л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 43
+  },
+  {
+    "sap_code": "101030203-00015",
+    "name": "Нектар Соч.Долина_Мультифрут. 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 44
+  },
+  {
+    "sap_code": "101030203-00017",
+    "name": "Нектар Соч.Долина_Персик.Яблоч.1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 45
+  },
+  {
+    "sap_code": "101030203-00018",
+    "name": "Нектар Соч.Долина_Абрикосовый 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 46
+  },
+  {
+    "sap_code": "101030203-00019",
+    "name": "Сок Соч.Долина_Яблочный 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 47
+  },
+  {
+    "sap_code": "101030203-00020",
+    "name": "Нектар Соч.Долина_Ягодный Микс 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 48
+  },
+  {
+    "sap_code": "101030203-00051",
+    "name": "Нектар Соч.Долина_Гранатовый 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 14170.0048,
+    "excel_row": 49
+  },
+  {
+    "sap_code": "101030203-00102",
+    "name": "Нектар Соч.Долина_Черносмород. 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 50
+  },
+  {
+    "sap_code": "101030203-00122",
+    "name": "Сок \"Сочная долина\" томат 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 51
+  },
+  {
+    "sap_code": "101030203-00141",
+    "name": "Нектар Соч.Долина_Апельсиновый 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 15000.0032,
+    "excel_row": 52
+  },
+  {
+    "sap_code": "101030203-00148",
+    "name": "Сок Соч.Долина_Лимон Лайм Мята 1л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 11669.9968,
+    "excel_row": 53
+  },
+  {
+    "sap_code": "101030203-00165",
+    "name": "Нектар Соч.Долина_Ананасовый 1л [12]*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 14170.0048,
+    "excel_row": 54
+  },
+  {
+    "sap_code": "101030305-00009",
+    "name": "НАПИТОК ALOE ORIGINAL 500МЛ*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 8848,
+    "excel_row": 55
+  },
+  {
+    "sap_code": "101030305-00010",
+    "name": "ALOE VERA original 1,5л*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 22064,
+    "excel_row": 56
+  },
+  {
+    "sap_code": "128090801-00001",
+    "name": "Чипсы Lays Max Зеленый лук 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 16667,
+    "excel_row": 57
+  },
+  {
+    "sap_code": "128090801-00002",
+    "name": "Чипсы Lays Max Сметана и лук 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 16667,
+    "excel_row": 58
+  },
+  {
+    "sap_code": "128090801-00003",
+    "name": "Чипсы Lays Max Сыр 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 16667,
+    "excel_row": 59
+  },
+  {
+    "sap_code": "128090801-00004",
+    "name": "Чипсы Lays s сметана и зелень 140гр*",
+    "km": 1,
+    "group": "dry",
+    "purchase_price": 16667,
+    "excel_row": 60
+  },
+  {
+    "sap_code": "142030102-00015",
+    "name": "Felix корм для кош. желе ягненок 75г*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 61
+  },
+  {
+    "sap_code": "142030102-00020",
+    "name": "Желе Felix д/котят с курицей 75г*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 62
+  },
+  {
+    "sap_code": "142030102-00014",
+    "name": "Желе Felix с кроликом 75г [26]*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 63
+  },
+  {
+    "sap_code": "142030102-00013",
+    "name": "Желе Felix с форелью 75г [26]*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 64
+  },
+  {
+    "sap_code": "142030102-00022",
+    "name": "Пауч Felix говядина томат-соус 75г*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 65
+  },
+  {
+    "sap_code": "142030102-00021",
+    "name": "Желе Felix лосось с треской 75г*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 66
+  },
+  {
+    "sap_code": "142030102-00016",
+    "name": "Felix корм для кош. желе кур.томат 75г*",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 67
+  },
+  {
+    "sap_code": "142030102-00061",
+    "name": "Желе Felix Sensatsion c кур.морков 75г",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 68
+  },
+  {
+    "sap_code": "142030102-00065",
+    "name": "Желе Felix аппетит.с говяд.в желе 75г",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 69
+  },
+  {
+    "sap_code": "142030102-00064",
+    "name": "Желе Felix аппетит.с индейкой в желе 75г",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 70
+  },
+  {
+    "sap_code": "142030102-00063",
+    "name": "Желе Felix аппетит.с курицей в желе 75г",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 71
+  },
+  {
+    "sap_code": "142030102-00062",
+    "name": "Желе Felix аппетит.с лососем в желе 75г",
+    "km": 29,
+    "group": "dry",
+    "purchase_price": 4471.824,
+    "excel_row": 72
+  },
+  {
+    "sap_code": "128070102-00075",
+    "name": "Готовый Завтрак шок NESQUIK 225г*",
+    "km": 10,
+    "group": "dry",
+    "purchase_price": 28600.0064,
+    "excel_row": 73
+  },
+  {
+    "sap_code": "128070102-00076",
+    "name": "Готовый Завтрак MIX NESQUIK 225г*",
+    "km": 10,
+    "group": "dry",
+    "purchase_price": 28600.0064,
+    "excel_row": 74
+  },
+  {
+    "sap_code": "128080302-00020",
+    "name": "Сгущенное молоко Алексеевское 8,5% 360г*",
+    "km": 11,
+    "group": "dry",
+    "purchase_price": 31220,
+    "excel_row": 75
+  },
+  {
+    "sap_code": "128080302-00033",
+    "name": "Молоко \"Алексеевское\" сг.вареное 360г*",
+    "km": 11,
+    "group": "dry",
+    "purchase_price": 36410.0016,
+    "excel_row": 76
+  },
+  {
+    "sap_code": "138030003-00010",
+    "name": "Nescafe Gold 95гр с/б суб.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 61658.0048,
+    "excel_row": 77
+  },
+  {
+    "sap_code": "138030003-00141",
+    "name": "Nescafe Gold 130гр м/у*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 70825.0032,
+    "excel_row": 78
+  },
+  {
+    "sap_code": "138030003-00005",
+    "name": "Jacobs Monarch 95гр с/б субл.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 65156.9968,
+    "excel_row": 79
+  },
+  {
+    "sap_code": "138030003-00007",
+    "name": "Jacobs Monarch 75гр м/у субл.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 46949,
+    "excel_row": 80
+  },
+  {
+    "sap_code": "138030003-00057",
+    "name": "Jacobs Monarch 130гр м/у*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 74741.0048,
+    "excel_row": 81
+  },
+  {
+    "sap_code": "138030003-00009",
+    "name": "Nescafe Gold 47.5гр с/б суб.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 34992.0032,
+    "excel_row": 82
+  },
+  {
+    "sap_code": "138030003-00004",
+    "name": "Jacobs Monarch 47.5гр с/б субл.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 37991.0048,
+    "excel_row": 83
+  },
+  {
+    "sap_code": "139010103-00004",
+    "name": "Чай Ahmad Зеленый 100гр*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 18000.0016,
+    "excel_row": 84
+  },
+  {
+    "sap_code": "139010103-00006",
+    "name": "Чай Ahmad Зеленый жасмин 100гр*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 28000,
+    "excel_row": 85
+  },
+  {
+    "sap_code": "139010103-00097",
+    "name": "Чай Ahmad Green 2*25пак.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 21500.0016,
+    "excel_row": 86
+  },
+  {
+    "sap_code": "139040203-00199",
+    "name": "Ahmad Earl Grey2*25пак.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 22000.0032,
+    "excel_row": 87
+  },
+  {
+    "sap_code": "139040203-00002",
+    "name": "Чай Ahmad Earl Grey 100г*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 28000,
+    "excel_row": 88
+  },
+  {
+    "sap_code": "139040203-00200",
+    "name": "Чай Ahmad English Breakfast 2*25пак.*",
+    "km": 15,
+    "group": "dry",
+    "purchase_price": 22000.0032,
+    "excel_row": 89
+  },
+  {
+    "sap_code": "150040101-00015",
+    "name": "Мука Turon пшеничная в/сорт 2кг*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 21392,
+    "excel_row": 90
+  },
+  {
+    "sap_code": "150040101-00017",
+    "name": "Мука Turon пшеничная в/сорт 5кг*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 53480,
+    "excel_row": 91
+  },
+  {
+    "sap_code": "150030102-00043",
+    "name": "Лапша Макфа Длинная 450г*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 12939.9984,
+    "excel_row": 92
+  },
+  {
+    "sap_code": "150030102-00004",
+    "name": "MAKFA_СОЛОМКА 400ГР*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 10370.0016,
+    "excel_row": 93
+  },
+  {
+    "sap_code": "150030202-00015",
+    "name": "MAKFA_СПИРАЛИ 400ГР*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 10370.0016,
+    "excel_row": 94
+  },
+  {
+    "sap_code": "150030202-00010",
+    "name": "MAKFA_ВИТКИ 400ГР*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 10370.0016,
+    "excel_row": 95
+  },
+  {
+    "sap_code": "150030202-00009",
+    "name": "MAKFA_УЛИТКИ 400 ГР*",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 10370.0016,
+    "excel_row": 96
+  },
+  {
+    "sap_code": "150050202-00005",
+    "name": "МАСЛО ОЛЕЙНА ПОДСОЛНЕЧНОЕ 1Л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 25360.0032,
+    "excel_row": 97
+  },
+  {
+    "sap_code": "150050202-00001",
+    "name": "МАСЛО Олейна ПОДСОЛНЕЧНОЕ 2Л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 50719.9952,
+    "excel_row": 98
+  },
+  {
+    "sap_code": "150050202-00002",
+    "name": "МАСЛО ОЛЕЙНА SUNFLOWER 3Л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 76069.9968,
+    "excel_row": 99
+  },
+  {
+    "sap_code": "150050202-00003",
+    "name": "МАСЛО ОЛЕЙНА 5Л",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 126780.0016,
+    "excel_row": 100
+  },
+  {
+    "sap_code": "150050202-00031",
+    "name": "Масло подсолнечное Milter 1л***",
+    "km": 19,
+    "group": "dry",
+    "purchase_price": 0,
+    "excel_row": 101
+  },
+  {
+    "sap_code": "154010001-00002",
+    "name": "Бисквит Барни шоколад 150гр*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 30023.9968,
+    "excel_row": 102
+  },
+  {
+    "sap_code": "154010001-00008",
+    "name": "Бисквит Барни банан-йогурт 150г*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 30023.9968,
+    "excel_row": 103
+  },
+  {
+    "sap_code": "154010001-00001",
+    "name": "Бисквит Барни молочный 150гр*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 30023.9968,
+    "excel_row": 104
+  },
+  {
+    "sap_code": "154010001-00039",
+    "name": "Бисквит Lotte Choco Pie Red 168г*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 15939,
+    "excel_row": 105
+  },
+  {
+    "sap_code": "154060004-00031",
+    "name": "Печенье OREO original 228г*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 36820,
+    "excel_row": 106
+  },
+  {
+    "sap_code": "154060004-00041",
+    "name": "Печенье OREO клубника 228г*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 36820,
+    "excel_row": 107
+  },
+  {
+    "sap_code": "154060004-00161",
+    "name": "Печенье OREO шоколадный вкус 228г*",
+    "km": 21,
+    "group": "dry",
+    "purchase_price": 36820,
+    "excel_row": 108
+  },
+  {
+    "sap_code": "121020303-00049",
+    "name": "Шок.плитка Алёнка мол с фундуком 90г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 12245,
+    "excel_row": 109
+  },
+  {
+    "sap_code": "121020303-00008",
+    "name": "Шок.плитка Alpen Gold дробленый фунд85г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 110
+  },
+  {
+    "sap_code": "121020303-00056",
+    "name": "Шок.плитка Алёнка мол с миндалем 90г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 0,
+    "excel_row": 111
+  },
+  {
+    "sap_code": "121020303-00203",
+    "name": "Шок.плитка Alpen Gold клубн йогурт 80г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 112
+  },
+  {
+    "sap_code": "121020303-00009",
+    "name": "Шок.плитка Alpen Gold фундук,изюм 80г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 113
+  },
+  {
+    "sap_code": "121020303-00005",
+    "name": "Шок.плитка Alpen Gold орах.кукур.хл 80г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 114
+  },
+  {
+    "sap_code": "121020303-00204",
+    "name": "Шок.плитка Alpen Gold80г черника йогурт*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 115
+  },
+  {
+    "sap_code": "121020303-00169",
+    "name": "Шок.плитка Alpen Gold молочный 80г*",
+    "km": 7,
+    "group": "dry",
+    "purchase_price": 10850,
+    "excel_row": 116
+  },
+  {
+    "sap_code": "115020102-00019",
+    "name": "ANDALUS_в/к Докторская, вес*",
+    "km": 5,
+    "group": "fresh",
+    "purchase_price": 79800,
+    "excel_row": 117
+  },
+  {
+    "sap_code": "135010001-00067",
+    "name": "Йогурт DANONINO банан 100гр*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 4850.0032,
+    "excel_row": 118
+  },
+  {
+    "sap_code": "135010001-00068",
+    "name": "Йогурт DANONINO клубника 100гр*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 4850.0032,
+    "excel_row": 119
+  },
+  {
+    "sap_code": "135010001-00066",
+    "name": "Йогурт DANONINO яблоко-груша 100г*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 4850.0032,
+    "excel_row": 120
+  },
+  {
+    "sap_code": "135020002-00207",
+    "name": "Йогурт пит. Actimel клубника 95гр*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 121
+  },
+  {
+    "sap_code": "135020002-00205",
+    "name": "Йогурт пит.Actimel гранат 95гр*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 122
+  },
+  {
+    "sap_code": "135020002-00206",
+    "name": "Йогурт пит. Actimel натуральный 95гр*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 123
+  },
+  {
+    "sap_code": "135020002-00210",
+    "name": "Йогурт пит.Actimel Kids клуб.банан 2,5%*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6450.0016,
+    "excel_row": 124
+  },
+  {
+    "sap_code": "135020002-00209",
+    "name": "Йогурт пит.Actimel смор-земл-шипов 95г*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 125
+  },
+  {
+    "sap_code": "135020002-00211",
+    "name": "Йогурт пит.Actimel Kids малин-мор 2,5%*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6930,
+    "excel_row": 126
+  },
+  {
+    "sap_code": "135020002-00285",
+    "name": "Йогурт пит.Actimel киви-клубника 95г*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6450.0016,
+    "excel_row": 127
+  },
+  {
+    "sap_code": "135020002-00286",
+    "name": "Йогурт пит.Actimel ягодный микс 95г*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6450.0016,
+    "excel_row": 128
+  },
+  {
+    "sap_code": "135020002-00287",
+    "name": "Йогурт пит.Actimel черника-ежевика 95г*",
+    "km": 14,
+    "group": "fresh",
+    "purchase_price": 6450.0016,
+    "excel_row": 129
+  },
+  {
+    "sap_code": "160010202-00009",
+    "name": "Царский_Сыр колбасный слив 40% 500г*",
+    "km": 27,
+    "group": "fresh",
+    "purchase_price": 29148,
+    "excel_row": 130
+  },
+  {
+    "sap_code": "160030201-00001",
+    "name": "Hochland_Нарезка чизбургер 150г*",
+    "km": 27,
+    "group": "fresh",
+    "purchase_price": 23219.9968,
+    "excel_row": 131
+  },
+  {
+    "sap_code": "160030201-00031",
+    "name": "Hochland_Шайба сливочный 140г*",
+    "km": 27,
+    "group": "fresh",
+    "purchase_price": 21490,
+    "excel_row": 132
+  },
+  {
+    "sap_code": "127040406-00001",
+    "name": "Трусики Huggies Elite Soft 6*16",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 86450,
+    "excel_row": 133
+  },
+  {
+    "sap_code": "127040406-00024",
+    "name": "Трусики Huggies Conv 4 *17 Girl",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 60519.9952,
+    "excel_row": 134
+  },
+  {
+    "sap_code": "127040406-00025",
+    "name": "Трусики Huggies Conv 5 * 15 Girl",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 60519.9952,
+    "excel_row": 135
+  },
+  {
+    "sap_code": "127040406-00027",
+    "name": "Трусики Huggies Conv 4 *17 Boy",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 60519.9952,
+    "excel_row": 136
+  },
+  {
+    "sap_code": "127040406-00028",
+    "name": "Трусики Huggies Conv 5 * 15 Boy",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 60519.9952,
+    "excel_row": 137
+  },
+  {
+    "sap_code": "127040406-00032",
+    "name": "Трусики Huggies Elite Soft 3*25",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 80749.9952,
+    "excel_row": 138
+  },
+  {
+    "sap_code": "127040406-00037",
+    "name": "Трусики Huggies Elite Soft 4*21",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 80749.9952,
+    "excel_row": 139
+  },
+  {
+    "sap_code": "127040406-00042",
+    "name": "Трусики Huggies Elite Soft 5*17",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 86450,
+    "excel_row": 140
+  },
+  {
+    "sap_code": "127040406-00045",
+    "name": "Трусики Huggies Elite Soft 5*19",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 80749.9952,
+    "excel_row": 141
+  },
+  {
+    "sap_code": "127030404-00118",
+    "name": "Подгузники Pampers Premium Care S2",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 166921.0032,
+    "excel_row": 142
+  },
+  {
+    "sap_code": "127030404-00191",
+    "name": "Подгузники Pampers Active Baby Dry 5*11",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 53273.0016,
+    "excel_row": 143
+  },
+  {
+    "sap_code": "127030404-00261",
+    "name": "Подгузники Pampers Active Baby Dry 4*46",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 192035.9952,
+    "excel_row": 144
+  },
+  {
+    "sap_code": "127030404-00265",
+    "name": "Подгузники Pampers ACTIVE BABY S5 3X60шт",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 260276.0048,
+    "excel_row": 145
+  },
+  {
+    "sap_code": "127040406-00016",
+    "name": "Трусики Pampers Pants 4*25",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 130392.0016,
+    "excel_row": 146
+  },
+  {
+    "sap_code": "127040406-00019",
+    "name": "Трусики Pampers Pants 5*22",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 126840,
+    "excel_row": 147
+  },
+  {
+    "sap_code": "127040406-00022",
+    "name": "Трусики Pampers Pants 6*19",
+    "km": 9,
+    "group": "non-food",
+    "purchase_price": 126840,
+    "excel_row": 148
+  },
+  {
+    "sap_code": "129110101-00008",
+    "name": "Ежед.Bella_Herbs tilia 20шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 14560,
+    "excel_row": 149
+  },
+  {
+    "sap_code": "129110101-00009",
+    "name": "Ежед.Bella_Herbs tilia 60шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 34944,
+    "excel_row": 150
+  },
+  {
+    "sap_code": "129110101-00010",
+    "name": "Ежед.Bella_Herbs verbena 20шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 14560,
+    "excel_row": 151
+  },
+  {
+    "sap_code": "129110101-00011",
+    "name": "Ежед.Bella_Herbs verbena 60шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 34944,
+    "excel_row": 152
+  },
+  {
+    "sap_code": "129110101-00006",
+    "name": "Ежед.Bella_Panty soft f* 20шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 14896,
+    "excel_row": 153
+  },
+  {
+    "sap_code": "129110101-00007",
+    "name": "Ежед.Bella_Panty soft f* 60шт 1к*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 39648,
+    "excel_row": 154
+  },
+  {
+    "sap_code": "129110102-00015",
+    "name": "Прок.Bella_Classic Maxi 10шт 5к DR*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 27580,
+    "excel_row": 155
+  },
+  {
+    "sap_code": "129110102-00049",
+    "name": "Прок.Bella_Perf. Blue 8шт 5к SF*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 26040,
+    "excel_row": 156
+  },
+  {
+    "sap_code": "129110102-00047",
+    "name": "Прок.Bella_Perf. Night 7шт 6к DR*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 26040,
+    "excel_row": 157
+  },
+  {
+    "sap_code": "140020204-00002",
+    "name": "Крем чистящий Cif ActiveFresh 500мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 26299.9968,
+    "excel_row": 158
+  },
+  {
+    "sap_code": "140020204-00001",
+    "name": "Крем чистящий Cif lemon 500мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 26299.9968,
+    "excel_row": 159
+  },
+  {
+    "sap_code": "140020204-00190",
+    "name": "Крем чистящие CIF розовый 500мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 26299.9968,
+    "excel_row": 160
+  },
+  {
+    "sap_code": "140020204-00025",
+    "name": "Domestos Ультра Белый 750мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 27400.0048,
+    "excel_row": 161
+  },
+  {
+    "sap_code": "140020204-00024",
+    "name": "Domestos Свежесть Атлантики 750мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 27400.0048,
+    "excel_row": 162
+  },
+  {
+    "sap_code": "140020204-00192",
+    "name": "Domestos Хвойная свежесть 750мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 27400.0048,
+    "excel_row": 163
+  },
+  {
+    "sap_code": "140020204-00196",
+    "name": "КРЕМ ЧИСТЯЩИЕ CIF LEMON 750МЛ",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 37600.0016,
+    "excel_row": 164
+  },
+  {
+    "sap_code": "140020204-00205",
+    "name": "Универ.ч.сред.CIF Крем Фрез.Ландыш 750мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 37600.0016,
+    "excel_row": 165
+  },
+  {
+    "sap_code": "140020204-00055",
+    "name": "CIF крем с Амиаком 750 мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 37600.0016,
+    "excel_row": 166
+  },
+  {
+    "sap_code": "140020204-00194",
+    "name": "Domestos Белоснежный 1250мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 43599.9984,
+    "excel_row": 167
+  },
+  {
+    "sap_code": "140020204-00191",
+    "name": "Domestos Хвойная свежесть 1250мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 43599.9984,
+    "excel_row": 168
+  },
+  {
+    "sap_code": "140020204-00193",
+    "name": "Domestos Свежесть алантики 1250мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 43599.9984,
+    "excel_row": 169
+  },
+  {
+    "sap_code": "140020204-00211",
+    "name": "Чистящее сред.Domestos д.туал.ванн 750мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 27400.0048,
+    "excel_row": 170
+  },
+  {
+    "sap_code": "140020204-00210",
+    "name": "Чистящее сред.Domestos лимон.свеж. 750мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 27400.0048,
+    "excel_row": 171
+  },
+  {
+    "sap_code": "140020204-00183",
+    "name": "СРЕДСТВО Д/ЧИСТКИ КАЗАНОВ AZELIT 600МЛ",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 24562.0032,
+    "excel_row": 172
+  },
+  {
+    "sap_code": "140020103-00042",
+    "name": "Grass_azelit сред.для кухни тр. 600мл.*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 24562.0032,
+    "excel_row": 173
+  },
+  {
+    "sap_code": "140020203-00098",
+    "name": "Чистящее средство для ванной комнаты \"Gloss\" (флакон 600 мл)",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 25403.9968,
+    "excel_row": 174
+  },
+  {
+    "sap_code": "140060101-00077",
+    "name": "Жид.порошок Persil Свежесть Vernel 1,69л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 46041.6,
+    "excel_row": 175
+  },
+  {
+    "sap_code": "140060101-00078",
+    "name": "Жид.порошок Persil Гель Колор 1.69л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 47537.28,
+    "excel_row": 176
+  },
+  {
+    "sap_code": "140060101-00112",
+    "name": "Гель Persil Rose для стирки 1,69л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 47027.2,
+    "excel_row": 177
+  },
+  {
+    "sap_code": "140060101-00079",
+    "name": "Жидкий Persil Свежесть Vernel 2.145л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 58572.8,
+    "excel_row": 178
+  },
+  {
+    "sap_code": "140060101-00080",
+    "name": "Жидкий Persil Гель Колор 2.145 л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 58572.8,
+    "excel_row": 179
+  },
+  {
+    "sap_code": "140060101-00113",
+    "name": "Гель Persil Rose для стирки 2,145л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 60301.92,
+    "excel_row": 180
+  },
+  {
+    "sap_code": "140060401-00018",
+    "name": "Порошок авт. Persil свеж.от vernel 1.5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 19712,
+    "excel_row": 181
+  },
+  {
+    "sap_code": "140060401-00194",
+    "name": "Порошок авт. Persil Сolor 1.5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 19712,
+    "excel_row": 182
+  },
+  {
+    "sap_code": "140060401-00196",
+    "name": "Порошок авт. Persil Color 3кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 37171.2,
+    "excel_row": 183
+  },
+  {
+    "sap_code": "140060401-00195",
+    "name": "Порошок авт. Persil свеж.от vernel 3кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 37171.2,
+    "excel_row": 184
+  },
+  {
+    "sap_code": "140060401-00198",
+    "name": "PERSIL авт.порошок Color 4кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 49702.4,
+    "excel_row": 185
+  },
+  {
+    "sap_code": "140060401-00197",
+    "name": "PERSIL авт.порошок свеж.от vernel 4кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 48716.8,
+    "excel_row": 186
+  },
+  {
+    "sap_code": "140060401-00201",
+    "name": "PERSIL авт.порошок Color 5,5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 69838.72,
+    "excel_row": 187
+  },
+  {
+    "sap_code": "140060401-00200",
+    "name": "PERSIL авт.порошок свеж.от vernel 5,5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 69838.72,
+    "excel_row": 188
+  },
+  {
+    "sap_code": "140060401-00203",
+    "name": "PERSIL авт.порошок Color 7,5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 92224,
+    "excel_row": 189
+  },
+  {
+    "sap_code": "140060401-00202",
+    "name": "PERSIL авт.порошок свеж.от vernel 7,5кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 96541.76,
+    "excel_row": 190
+  },
+  {
+    "sap_code": "140060401-00205",
+    "name": "PERSIL авт.порошок Color 10кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 125005.44,
+    "excel_row": 191
+  },
+  {
+    "sap_code": "140060401-00204",
+    "name": "PERSIL авт.порошок свеж.от vernel 10кг",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 125005.44,
+    "excel_row": 192
+  },
+  {
+    "sap_code": "140060201-00069",
+    "name": "Vernel Кондиц.Свеж.тюльпана 960 мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 20838.4,
+    "excel_row": 193
+  },
+  {
+    "sap_code": "140060201-00070",
+    "name": "Vernel Кондиц.Сенситив 960 мл*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 20838.4,
+    "excel_row": 194
+  },
+  {
+    "sap_code": "140060201-00067",
+    "name": "Кондиц. Vernel Свежесть лаванды 960 мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 20838.4,
+    "excel_row": 195
+  },
+  {
+    "sap_code": "140060201-00068",
+    "name": "Кондиц. Vernel Свежесть розы 960мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 20838.4,
+    "excel_row": 196
+  },
+  {
+    "sap_code": "140060101-00018",
+    "name": "Жидкий PERWOLL арома уход 900мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 26892.8,
+    "excel_row": 197
+  },
+  {
+    "sap_code": "140060101-00004",
+    "name": "PERWOLL_жид.порошок\"д/черного\" 1л [8]*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 28757.12,
+    "excel_row": 198
+  },
+  {
+    "sap_code": "140060101-00005",
+    "name": "PERWOLL_жид.порошок\"д/цветного\" 1л [8]*",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 26892.8,
+    "excel_row": 199
+  },
+  {
+    "sap_code": "140060101-00055",
+    "name": "Жид.порошок Perwoll д/Белого 1л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 28757.12,
+    "excel_row": 200
+  },
+  {
+    "sap_code": "140060101-00082",
+    "name": "Жидкий PERWOLL арома уход 1.8л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 51205.28,
+    "excel_row": 201
+  },
+  {
+    "sap_code": "140060101-00001",
+    "name": "PERWOLL_жид.порошок\"д/черного\" 2л [8]",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 51205.28,
+    "excel_row": 202
+  },
+  {
+    "sap_code": "140060101-00002",
+    "name": "PERWOLL_жид.порошок\"д/белого\" 2л [8]",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 51205.28,
+    "excel_row": 203
+  },
+  {
+    "sap_code": "140060101-00056",
+    "name": "Perwoll жид/порошок д/Цветного 2л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 49139.2,
+    "excel_row": 204
+  },
+  {
+    "sap_code": "140060101-00084",
+    "name": "Perwoll жид.порошок д.Цветного 2.97л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 67443.2,
+    "excel_row": 205
+  },
+  {
+    "sap_code": "140060101-00083",
+    "name": "Perwoll жид.порошок д/черного 2.97л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 67443.2,
+    "excel_row": 206
+  },
+  {
+    "sap_code": "140060201-00073",
+    "name": "Кондиц. Vernel Свежесть лаванды 1.44л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 30412.8,
+    "excel_row": 207
+  },
+  {
+    "sap_code": "140060201-00076",
+    "name": "Vernel Кондиц.Свеж.тюльпана 1,44 мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 30412.8,
+    "excel_row": 208
+  },
+  {
+    "sap_code": "140060201-00075",
+    "name": "Vernel Кондиц.Свежесть розы 1,44л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 31572.2,
+    "excel_row": 209
+  },
+  {
+    "sap_code": "140060201-00071",
+    "name": "Vernel Кондиц.пион и белый чай 1,44л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 31572.2,
+    "excel_row": 210
+  },
+  {
+    "sap_code": "140060201-00072",
+    "name": "Vernel Кондиц.кокос и минералы 1,44л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 32278.4,
+    "excel_row": 211
+  },
+  {
+    "sap_code": "140060201-00074",
+    "name": "Vernel Кондиц.Свежесть жасмина 1,44л",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 30412.8,
+    "excel_row": 212
+  },
+  {
+    "sap_code": "140060201-00077",
+    "name": "Vernel Кондиц.Сенситив 1,44 мл",
+    "km": 16,
+    "group": "non-food",
+    "purchase_price": 32278.4,
+    "excel_row": 213
+  },
+  {
+    "sap_code": "129120203-00010",
+    "name": "Зуб.паста Сolgate TripleAction 50ml[72]*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 7357.9968,
+    "excel_row": 214
+  },
+  {
+    "sap_code": "129120203-00011",
+    "name": "Зуб.паста Сolgate TripleAction100ml[48]*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 13338.0016,
+    "excel_row": 215
+  },
+  {
+    "sap_code": "129120203-00015",
+    "name": "Зуб.паста Сolgate TripleAction150ml[48]*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 17979.0016,
+    "excel_row": 216
+  },
+  {
+    "sap_code": "152040103-00048",
+    "name": "Мыло Palmolive интенсив увл. олива 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 217
+  },
+  {
+    "sap_code": "152040103-00050",
+    "name": "Мыло Palmolive увлаж. и свежесть 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 218
+  },
+  {
+    "sap_code": "152040103-00052",
+    "name": "Мыло Palmolive баланс и мягкость 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 219
+  },
+  {
+    "sap_code": "152040103-00008",
+    "name": "Мыло Palmolive Витамин B и гранат 150гр*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 220
+  },
+  {
+    "sap_code": "152040103-00009",
+    "name": "Мыло Palmolive Витамин С и апель. 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 221
+  },
+  {
+    "sap_code": "152040103-00049",
+    "name": "Мыло Palmolive бодрящая свеж. 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 222
+  },
+  {
+    "sap_code": "152040103-00051",
+    "name": "Мыло Palmolive ощущение нежности 150г*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 11438,
+    "excel_row": 223
+  },
+  {
+    "sap_code": "152080104-00007",
+    "name": "Nivea Дезод. спрей Жемчуж. красота150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 224
+  },
+  {
+    "sap_code": "152080104-00013",
+    "name": "Nivea дезод. спрейPower невид.защи150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 225
+  },
+  {
+    "sap_code": "152080104-00193",
+    "name": "Дез. Nivea M невид. fresh 150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 226
+  },
+  {
+    "sap_code": "152080104-00020",
+    "name": "Дез. Спрей NIVEA Эффект пудры 150 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 227
+  },
+  {
+    "sap_code": "152080104-00045",
+    "name": "Дез. спрей Nivea Men Arctic ocean 150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 228
+  },
+  {
+    "sap_code": "152080104-00043",
+    "name": "Дезод.Nivea Ultra M 150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 229
+  },
+  {
+    "sap_code": "152080104-00014",
+    "name": "Nivea Дезод. спрей Clear Невидим.защита*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 230
+  },
+  {
+    "sap_code": "152080104-00063",
+    "name": "Дез. Nivea спрей M Fresh Kick 150 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 231
+  },
+  {
+    "sap_code": "152080104-00012",
+    "name": "Nivea дезод. спрей Pure невид.защи150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 232
+  },
+  {
+    "sap_code": "152080104-00052",
+    "name": "Дез.спрей Nivea чер&бел нев.Extra M150м*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 37499.9968,
+    "excel_row": 233
+  },
+  {
+    "sap_code": "152080104-00006",
+    "name": "Nivea Дезод. спрей Освеж. энергия 150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 234
+  },
+  {
+    "sap_code": "152080104-00053",
+    "name": "Дез.спрей Nivea чер&бел Extra W150мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 35000,
+    "excel_row": 235
+  },
+  {
+    "sap_code": "152070302-00232",
+    "name": "Шампунь Clear Men Cool Sport 380 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 236
+  },
+  {
+    "sap_code": "152070302-00238",
+    "name": "Шампунь Clear Deep Cleanse 380 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 237
+  },
+  {
+    "sap_code": "152070302-00303",
+    "name": "Шампунь Clear Men Hairfall 380мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 238
+  },
+  {
+    "sap_code": "152070302-00299",
+    "name": "Шампунь Clear M Shower fresh 380мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 239
+  },
+  {
+    "sap_code": "152070302-00231",
+    "name": "Шампунь Clear Men Ice Fresh 380 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 240
+  },
+  {
+    "sap_code": "152070302-00199",
+    "name": "Шампунь Clear Women Hairfall 380 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 241
+  },
+  {
+    "sap_code": "152070302-00298",
+    "name": "Шампунь Clear Сакура&Кератин W 380мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 40999.9968,
+    "excel_row": 242
+  },
+  {
+    "sap_code": "152070302-00338",
+    "name": "Шампунь 'CLEAR 3IN1 CARE UNICA 380мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 43999.9952,
+    "excel_row": 243
+  },
+  {
+    "sap_code": "152070302-00037",
+    "name": "Шампунь Рост во всю силу 400ml*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 24363.9,
+    "excel_row": 244
+  },
+  {
+    "sap_code": "152070302-00170",
+    "name": "Шампунь Elseve Гиалурон 400 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 30024.2,
+    "excel_row": 245
+  },
+  {
+    "sap_code": "152070302-00069",
+    "name": "Шампунь Elseve ультра прочность 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 30024.2,
+    "excel_row": 246
+  },
+  {
+    "sap_code": "152070302-00056",
+    "name": "Шампунь ELSEVE длина мечты 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 30024.2,
+    "excel_row": 247
+  },
+  {
+    "sap_code": "152070302-00042",
+    "name": "Шампунь Elseve эксперт цвета 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 30024.2,
+    "excel_row": 248
+  },
+  {
+    "sap_code": "152070104-00028",
+    "name": "Бальзам-мас.рост во всю силу 10в1 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 39129.9,
+    "excel_row": 249
+  },
+  {
+    "sap_code": "152070104-00029",
+    "name": "Бальзам-мас. спасатель волос 10в1 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 39129.9,
+    "excel_row": 250
+  },
+  {
+    "sap_code": "152070302-00021",
+    "name": "Шампунь ELSEVE полное восстанов. 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 30024.2,
+    "excel_row": 251
+  },
+  {
+    "sap_code": "152070302-00025",
+    "name": "Шампунь FRUCTIS SOS Восс. волос 250 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 17103.95,
+    "excel_row": 252
+  },
+  {
+    "sap_code": "152070302-00026",
+    "name": "Шампунь FRUCTIS SOS Восст 400 мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 24363.9,
+    "excel_row": 253
+  },
+  {
+    "sap_code": "152070302-00053",
+    "name": "Шампунь Fructis огуречная свеж. 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 24363.9,
+    "excel_row": 254
+  },
+  {
+    "sap_code": "152070302-00051",
+    "name": "Шампунь Fructis кокосовый баланс 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 23010.35,
+    "excel_row": 255
+  },
+  {
+    "sap_code": "152070302-00002",
+    "name": "Шампунь FRUCTIS Стойкий цв. д\\окр.400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 24363.9,
+    "excel_row": 256
+  },
+  {
+    "sap_code": "152070302-00030",
+    "name": "Шампунь FRUCTIS д/норм волос 2в1 400мл*",
+    "km": 20,
+    "group": "non-food",
+    "purchase_price": 24363.9,
+    "excel_row": 257
+  }
+]

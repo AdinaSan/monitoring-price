@@ -1,0 +1,23 @@
+# Сборки и зависимости
+dist
+node_modules
+coverage
+
+# Сгенерированный код и схемы
+**/generated/**
+backend/drizzle
+backend/openapi.json
+
+# Lockfile и документация
+bun.lock
+docs
+Tasks
+*.dc.html
+
+# Фикстуры
+**/fixtures/**/*.json
+
+# Служебное и тексты (таблицы в Markdown пишем вручную)
+.claude
+**/*.md
+bot/.venv

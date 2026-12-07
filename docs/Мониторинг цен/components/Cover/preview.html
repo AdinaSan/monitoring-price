@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><style>
+  html,body{margin:0}
+  .cover{position:relative;width:960px;height:288px;background:var(--bg-page);overflow:hidden;font-family:var(--font-sans)}
+  .cover svg{position:absolute;inset:0}
+  .c1{fill:var(--chart-1)} .c2{fill:var(--chart-2)} .c3{fill:var(--chart-3)} .ink{fill:var(--ink)} .tag{fill:var(--status-in-progress-bg)}
+  .r{rx:var(--radius-tag)} .pill{rx:24px}
+  .txt{position:absolute;left:48px;bottom:48px;max-width:440px}
+  .name{margin:0;font-size:64px;line-height:.95;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
+  .tag-line{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+</style></head><body>
+<div class="cover">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!-- blocks: chart-1, chart-2, chart-3 as bars; ink pill (the primary button); status-in-progress-bg tint -->
+    <!-- arrangement: five triplets First Price / SKVI / KVI rising from the bottom edge, x 496–944; a black pill and a yellow tag plate float top-right -->
+    <!-- pattern: rounded-top grouped bars — the "Статистика" chart is the project's signature shape: prices collected per basket per wave day -->
+    <!-- scales: bar 24 (space-6), gap 4 (space-1), group gap 12 (space-3), corners radius-tag 6, pill radius-pill -->
+    <rect class="ink pill" x="760" y="32" width="184" height="48"/>
+    <rect class="tag r" x="664" y="44" width="80" height="24"/>
+    <rect class="c1 r" x="496" y="168" width="24" height="132"/>
+    <rect class="c2 r" x="524" y="204" width="24" height="96"/>
+    <rect class="c3 r" x="552" y="224" width="24" height="76"/>
+    <rect class="c1 r" x="592" y="138" width="24" height="162"/>
+    <rect class="c2 r" x="620" y="178" width="24" height="122"/>
+    <rect class="c3 r" x="648" y="216" width="24" height="84"/>
+    <rect class="c1 r" x="688" y="192" width="24" height="108"/>
+    <rect class="c2 r" x="716" y="156" width="24" height="144"/>
+    <rect class="c3 r" x="744" y="200" width="24" height="100"/>
+    <rect class="c1 r" x="784" y="120" width="24" height="180"/>
+    <rect class="c2 r" x="812" y="168" width="24" height="132"/>
+    <rect class="c3 r" x="840" y="228" width="24" height="72"/>
+    <rect class="c1 r" x="880" y="156" width="24" height="144"/>
+    <rect class="c2 r" x="908" y="192" width="24" height="108"/>
+    <rect class="c3 r" x="936" y="184" width="24" height="116"/>
+  </svg>
+  <div class="txt"><h1 class="name">Мониторинг<br>цен</h1><p class="tag-line">Корзинка · Telegram Mini App и веб-админка · Ru Uz En</p></div>
+</div>
+</body></html>

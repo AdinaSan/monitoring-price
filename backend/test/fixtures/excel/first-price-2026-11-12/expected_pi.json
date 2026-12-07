@@ -1,0 +1,229 @@
+{
+  "formula": "PI = SUMIF(оборот конкурента > 0; наш оборот) / SUMIF(оборот конкурента > 0), оборот = цена x объём продаж; цена конкурента 0/пусто = товар не найден",
+  "report_tolerance": 0.005,
+  "source_sheet": "First Price Ташкент",
+  "data_rows": [3, 112],
+  "sku_count": 110,
+  "overall": [
+    {
+      "competitor": "havas",
+      "pi_cell": "U2",
+      "excel_formula": "=SUMIF(T3:T112,\">0\",J3:J112)/SUMIF(T3:T112,\">0\",T3:T112)",
+      "excel_value": 0.939158530678,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 84,
+        "total": 110,
+        "our_turnover_found": 10577069883.28,
+        "competitor_turnover": 11262283776.1389,
+        "pi": 0.939158530678
+      },
+      "our_pi_all_rows": 0.939158530678,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.939158530678,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "makro",
+      "pi_cell": "Z2",
+      "excel_formula": "=SUMIF(Y3:Y112,\">0\",J3:J112)/SUMIF(Y3:Y112,\">0\",Y3:Y112)",
+      "excel_value": 0.845839516264,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 99,
+        "total": 110,
+        "our_turnover_found": 11308750230.61,
+        "competitor_turnover": 13369853279.6844,
+        "pi": 0.845839516264
+      },
+      "our_pi_all_rows": 0.845839516264,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.845839516264,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "baraka",
+      "pi_cell": "AE2",
+      "excel_formula": "=SUMIF(AD3:AD112,\">0\",J3:J112)/SUMIF(AD3:AD112,\">0\",AD3:AD112)",
+      "excel_value": 0.856769270706,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 95,
+        "total": 110,
+        "our_turnover_found": 11221705600.61,
+        "competitor_turnover": 13097698510.3197,
+        "pi": 0.856769270706
+      },
+      "our_pi_all_rows": 0.856769270706,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.856769270706,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "olma",
+      "pi_cell": "AJ2",
+      "excel_formula": "=SUMIF(AI3:AI112,\">0\",J3:J112)/SUMIF(AI3:AI112,\">0\",AI3:AI112)",
+      "excel_value": 0.886296527637,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 93,
+        "total": 110,
+        "our_turnover_found": 11050012323.28,
+        "competitor_turnover": 12467624523.7552,
+        "pi": 0.886296527637
+      },
+      "our_pi_all_rows": 0.886296527637,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.886296527637,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "galmart",
+      "pi_cell": "AO2",
+      "excel_formula": "=SUMIF(AN3:AN112,\">0\",J3:J112)/SUMIF(AN3:AN112,\">0\",AN3:AN112)",
+      "excel_value": 0.705239436017,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 90,
+        "total": 110,
+        "our_turnover_found": 10659686580.61,
+        "competitor_turnover": 15114989372.7143,
+        "pi": 0.705239436017
+      },
+      "our_pi_all_rows": 0.705239436017,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.705239436017,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "bi1",
+      "pi_cell": "AT2",
+      "excel_formula": "=SUMIF(AS3:AS112,\">0\",J3:J112)/SUMIF(AS3:AS112,\">0\",AS3:AS112)",
+      "excel_value": 0.807623587544,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 72,
+        "total": 110,
+        "our_turnover_found": 9779874915.5,
+        "competitor_turnover": 12109446859.0801,
+        "pi": 0.807623587544
+      },
+      "our_pi_all_rows": 0.807623587544,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.807623587544,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "assorti",
+      "pi_cell": "AY2",
+      "excel_formula": "=SUMIF(AX3:AX112,\">0\",J3:J112)/SUMIF(AX3:AX112,\">0\",AX3:AX112)",
+      "excel_value": 0.856028498712,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "J",
+      "our_all_rows": {
+        "found": 88,
+        "total": 110,
+        "our_turnover_found": 11006635893.33,
+        "competitor_turnover": 12857791428.5497,
+        "pi": 0.856028498712
+      },
+      "our_pi_all_rows": 0.856028498712,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.856028498712,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "farkhad",
+      "pi_cell": "BD2",
+      "excel_formula": "=SUMIF(BC3:BC112,\">0\",K3:K112)/SUMIF(BC3:BC112,\">0\",BC3:BC112)",
+      "excel_value": 0.892358121837,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "K",
+      "our_all_rows": {
+        "found": 105,
+        "total": 110,
+        "our_turnover_found": 11251962609.41,
+        "competitor_turnover": 12609245474.5,
+        "pi": 0.892358121837
+      },
+      "our_pi_all_rows": 0.892358121837,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.892358121837,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "universam",
+      "pi_cell": "BI2",
+      "excel_formula": "=SUMIF(BH3:BH112,\">0\",L3:L112)/SUMIF(BH3:BH112,\">0\",BH3:BH112)",
+      "excel_value": 0.91416810177,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "L",
+      "our_all_rows": {
+        "found": 104,
+        "total": 110,
+        "our_turnover_found": 11128485479.41,
+        "competitor_turnover": 12173346956.5,
+        "pi": 0.91416810177
+      },
+      "our_pi_all_rows": 0.91416810177,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.91416810177,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    },
+    {
+      "competitor": "chorsu",
+      "pi_cell": "BN2",
+      "excel_formula": "=SUMIF(BM3:BM112,\">0\",M3:M112)/SUMIF(BM3:BM112,\">0\",BM3:BM112)",
+      "excel_value": 0.913950350953,
+      "excel_error": null,
+      "excel_row_range": [3, 112],
+      "excel_numerator_column": "M",
+      "our_all_rows": {
+        "found": 99,
+        "total": 110,
+        "our_turnover_found": 10919023529.41,
+        "competitor_turnover": 11947064212,
+        "pi": 0.913950350953
+      },
+      "our_pi_all_rows": 0.913950350953,
+      "diff_all_rows": 0.0,
+      "match_all_rows": true,
+      "our_pi_excel_range": 0.913950350953,
+      "diff_excel_range": 0.0,
+      "match_excel_range": true
+    }
+  ]
+}

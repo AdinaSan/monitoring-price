@@ -1,0 +1,57 @@
+import { formatDate } from "@pm/i18n";
+import { Skeleton, StatusTag } from "@pm/ui";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
+import { useOperatorAccessEvents } from "@/entities/operator";
+import type { AccessEvent } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
+import { QueryErrorState } from "@/shared/ui";
+import { formatPhone } from "@/entities/operator";
+
+const JOURNAL_PAGE_SIZE = 20;
+/** События-отказы: помечаются тегом «Отказ» (макет OperatorProfile). */
+const FAILURE_EVENTS: readonly AccessEvent["event"][] = [
+  "phone_mismatch",
+  "invite_rejected",
+  "stranger_rejected",
+];
+
+function eventMeta(event: AccessEvent, t: TFunction): string {
+  const parts: string[] = [];
+  parts.push(event.actor ? event.actor.full_name : t("operators.actor_system"));
+  if (event.phone) parts.push(formatPhone(event.phone));
+  return parts.join(" · ");
+}
+
+/** Журнал доступа оператора (`/access-events`): приглашения, активация, «номер не совпал», отвязка; новые сверху. */
+export function AccessJournal({ operatorId }: { operatorId: string }) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { data, error, isPending, refetch } = useOperatorAccessEvents(operatorId, {
+    page: 1,
+    page_size: JOURNAL_PAGE_SIZE,
+  });
+
+  if (isPending) return <Skeleton className="h-24" />;
+  if (error) return <QueryErrorState error={error} onRetry={() => void refetch()} />;
+  if (data.items.length === 0) {
+    return <p className="text-body text-text-secondary">{t("operators.journal_empty")}</p>;
+  }
+  return (
+    <ol className="flex flex-col gap-3">
+      {data.items.map((event) => (
+        <li key={event.id} className="flex flex-col gap-0.5">
+          <span className="text-body-strong flex flex-wrap items-center gap-2">
+            {t(`operator_events.${event.event}`)}
+            {FAILURE_EVENTS.includes(event.event) ? (
+              <StatusTag status="error">{t("operators.failed")}</StatusTag>
+            ) : null}
+          </span>
+          <span className="text-label text-text-secondary">
+            {formatDate(event.created_at, locale, "dateTime")} · {eventMeta(event, t)}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}

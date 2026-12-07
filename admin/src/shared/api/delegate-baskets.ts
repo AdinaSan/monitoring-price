@@ -1,0 +1,52 @@
+import type { BasketsApi } from "./baskets-api";
+import type { ResolveApi } from "./delegate";
+import type { ImportsApi } from "./imports-api";
+
+/** Делегат корзин, версий, расписания, конкурентов и маркетов корзины. */
+export function delegateBaskets(resolve: ResolveApi): BasketsApi {
+  return {
+    listBaskets: async (query) => (await resolve()).listBaskets(query),
+    getBasket: async (id) => (await resolve()).getBasket(id),
+    createBasket: async (body) => (await resolve()).createBasket(body),
+    updateBasket: async (id, body) => (await resolve()).updateBasket(id, body),
+    archiveBasket: async (id) => (await resolve()).archiveBasket(id),
+    restoreBasket: async (id) => (await resolve()).restoreBasket(id),
+    putBasketSchedule: async (id, body) => (await resolve()).putBasketSchedule(id, body),
+    listBasketCompetitors: async (id) => (await resolve()).listBasketCompetitors(id),
+    addBasketCompetitor: async (id, chainId) => (await resolve()).addBasketCompetitor(id, chainId),
+    removeBasketCompetitor: async (id, chainId) =>
+      (await resolve()).removeBasketCompetitor(id, chainId),
+    listBasketStores: async (id, query) => (await resolve()).listBasketStores(id, query),
+    bindBasketStores: async (id, selection) => (await resolve()).bindBasketStores(id, selection),
+    unbindBasketStores: async (id, selection) =>
+      (await resolve()).unbindBasketStores(id, selection),
+    listBasketVersions: async (id, page, pageSize) =>
+      (await resolve()).listBasketVersions(id, page, pageSize),
+    getBasketVersion: async (id, versionId, query) =>
+      (await resolve()).getBasketVersion(id, versionId, query),
+    compareBasketVersions: async (id, fromId, toId) =>
+      (await resolve()).compareBasketVersions(id, fromId, toId),
+    getNextWave: async (id) => (await resolve()).getNextWave(id),
+    generateWave: async (id) => (await resolve()).generateWave(id),
+    listWaves: async (query) => (await resolve()).listWaves(query),
+  };
+}
+
+/** Делегат загрузок xlsx (справочник SKU и версии корзины). */
+export function delegateImports(resolve: ResolveApi): ImportsApi {
+  return {
+    downloadSkuImportTemplate: async () => (await resolve()).downloadSkuImportTemplate(),
+    uploadSkuImport: async (file) => (await resolve()).uploadSkuImport(file),
+    getSkuImport: async (importId, request) => (await resolve()).getSkuImport(importId, request),
+    applySkuImport: async (importId) => (await resolve()).applySkuImport(importId),
+    discardSkuImport: async (importId) => (await resolve()).discardSkuImport(importId),
+    uploadBasketImport: async (basketId, upload) =>
+      (await resolve()).uploadBasketImport(basketId, upload),
+    getBasketImport: async (basketId, importId, request) =>
+      (await resolve()).getBasketImport(basketId, importId, request),
+    applyBasketImport: async (basketId, importId) =>
+      (await resolve()).applyBasketImport(basketId, importId),
+    discardBasketImport: async (basketId, importId) =>
+      (await resolve()).discardBasketImport(basketId, importId),
+  };
+}

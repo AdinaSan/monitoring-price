@@ -1,0 +1,234 @@
+[
+  {
+    "type": "name_whitespace",
+    "description": "В названии лишние/неразрывные пробелы (нормализованы)",
+    "count": 2,
+    "examples": [
+      {
+        "cell": "C63",
+        "detail": "'Каймак  Доброе дерев.утро 35%200гр'"
+      },
+      {
+        "cell": "C99",
+        "detail": "'Сыр Pure Milky костромской  45% вес'"
+      }
+    ]
+  },
+  {
+    "type": "pack_comment_with_price",
+    "description": "В комментарии цена за другую фасовку; в ячейке цены стоит (возможно пересчитанное) значение",
+    "count": 9,
+    "examples": [
+      {
+        "cell": "Q97",
+        "detail": "havas: 'Цена за 240г 35900 сум', цена=149583.333333333"
+      },
+      {
+        "cell": "AA97",
+        "detail": "olma: 'Цена за 240г 35490 сум', цена=147875"
+      },
+      {
+        "cell": "Q98",
+        "detail": "havas: 'Цена за 240г 35900 сум', цена=149583.333333333"
+      },
+      {
+        "cell": "AA98",
+        "detail": "olma: 'Цена за 240г 35490 сум', цена=147875"
+      },
+      {
+        "cell": "AF98",
+        "detail": "galmart: 'Цена за 100г 12530 сум', цена=125300"
+      },
+      {
+        "cell": "AP98",
+        "detail": "assorti: 'Цена за 240г 36900 сум', цена=153750"
+      },
+      {
+        "cell": "AF99",
+        "detail": "galmart: 'Цена за 100г 12530 сум', цена=125300"
+      },
+      {
+        "cell": "AA100",
+        "detail": "olma: 'Цена за 200г 27900 сум', цена=139500"
+      },
+      {
+        "cell": "AF100",
+        "detail": "galmart: 'Цена за 100г 14550 сум', цена=145500"
+      }
+    ]
+  },
+  {
+    "type": "pack_comment_without_price",
+    "description": "В комментарии цена за другую фасовку, а ячейка цены пуста или 0: пересчёт не сделан, товар не учтён в PI",
+    "count": 7,
+    "examples": [
+      {
+        "cell": "AP36",
+        "detail": "assorti: 'Цена за кг 91500 сум', цена=None"
+      },
+      {
+        "cell": "AP37",
+        "detail": "assorti: 'Цена за кг 95600 сум', цена=None"
+      },
+      {
+        "cell": "AA38",
+        "detail": "olma: 'Цена за 500г 59490 сум', цена=None"
+      },
+      {
+        "cell": "AP38",
+        "detail": "assorti: 'Цена за кг 99500 сум', цена=None"
+      },
+      {
+        "cell": "AA39",
+        "detail": "olma: 'Цена за 500г 54490 сум', цена=None"
+      },
+      {
+        "cell": "AP39",
+        "detail": "assorti: 'Цена за кг 114200 сум', цена=None"
+      },
+      {
+        "cell": "AP40",
+        "detail": "assorti: 'Цена за кг 54800 сум', цена=None"
+      }
+    ]
+  },
+  {
+    "type": "price_formula",
+    "description": "Цена задана формулой (пересчёт фасовки и т.п.); берём вычисленное значение",
+    "count": 8,
+    "examples": [
+      {
+        "cell": "O97",
+        "detail": "havas: =35900/240*1000 -> 149583.333333333"
+      },
+      {
+        "cell": "Y97",
+        "detail": "olma: =35490/240*1000 -> 147875"
+      },
+      {
+        "cell": "O98",
+        "detail": "havas: =35900/240*1000 -> 149583.333333333"
+      },
+      {
+        "cell": "Y98",
+        "detail": "olma: =35490/240*1000 -> 147875"
+      },
+      {
+        "cell": "AD98",
+        "detail": "galmart: =12530/100*1000 -> 125300"
+      },
+      {
+        "cell": "AN98",
+        "detail": "assorti: =36900/240*1000 -> 153750"
+      },
+      {
+        "cell": "AD99",
+        "detail": "galmart: =12530/100*1000 -> 125300"
+      },
+      {
+        "cell": "AD100",
+        "detail": "galmart: =14550/100*1000 -> 145500"
+      }
+    ]
+  },
+  {
+    "type": "promo_comment_without_regular_price",
+    "description": "Промо отмечено только в комментарии, цена без акции не заполнена",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "Q14",
+        "detail": "havas: '1,5л, промо цена'"
+      }
+    ]
+  },
+  {
+    "type": "row_pi_formula_differs_between_competitors",
+    "description": "PI строк у разных конкурентов считается по-разному (MROUND до 0,01 / без округления / другое направление)",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "—",
+        "detail": "makro: {'=MROUND(c/c,0.01)': 99}; havas: {'=MROUND(c/c,0.01)': 99}; baraka: {'=MROUND(c/c,0.01)': 99}; olma: {'=c/c': 99}; galmart: {'=c/c': 99}; m_cosmetic: {'=c/c': 99}; assorti: {'=c/c': 99}"
+      }
+    ]
+  },
+  {
+    "type": "sales_period_header_stale",
+    "description": "Период объёма продаж в шапке не соотносится с датой файла",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "E1",
+        "detail": "период «Объём продаж 12.09 - 22.09», дата файла 2026-11-04: разрыв 43 дн. (в ТЗ — 10 дней перед волной)"
+      }
+    ]
+  },
+  {
+    "type": "zero_price",
+    "description": "Цена 0 (= товар не найден; отличается от пустой ячейки только видом)",
+    "count": 15,
+    "examples": [
+      {
+        "cell": "J13",
+        "detail": "makro"
+      },
+      {
+        "cell": "T13",
+        "detail": "baraka"
+      },
+      {
+        "cell": "Y13",
+        "detail": "olma"
+      },
+      {
+        "cell": "AD13",
+        "detail": "galmart"
+      },
+      {
+        "cell": "AN13",
+        "detail": "assorti"
+      },
+      {
+        "cell": "O15",
+        "detail": "havas"
+      },
+      {
+        "cell": "J33",
+        "detail": "makro"
+      },
+      {
+        "cell": "T41",
+        "detail": "baraka"
+      },
+      {
+        "cell": "Y47",
+        "detail": "olma"
+      },
+      {
+        "cell": "AD47",
+        "detail": "galmart"
+      },
+      {
+        "cell": "J54",
+        "detail": "makro"
+      },
+      {
+        "cell": "J55",
+        "detail": "makro"
+      },
+      {
+        "cell": "J58",
+        "detail": "makro"
+      },
+      {
+        "cell": "AN60",
+        "detail": "assorti"
+      },
+      {
+        "cell": "J88",
+        "detail": "makro"
+      }
+    ]
+  }
+]

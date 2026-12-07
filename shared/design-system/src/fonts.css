@@ -1,0 +1,26 @@
+/* Фирменный шрифт Korzinka: Regular 400, Italic 400, Bold 700. Medium/SemiBold/Light/Black нет —
+   не используем font-medium/semibold. Если файлы не загрузились, стек --font-sans подставит
+   Golos Text → Helvetica Neue → Arial. */
+@font-face {
+  font-family: "Korzinka";
+  src: url("../fonts/Korzinka-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Korzinka";
+  src: url("../fonts/Korzinka-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Korzinka";
+  src: url("../fonts/Korzinka-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

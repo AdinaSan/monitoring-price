@@ -1,0 +1,533 @@
+[
+  {
+    "type": "name_whitespace",
+    "description": "В названии лишние/неразрывные пробелы (нормализованы)",
+    "count": 7,
+    "examples": [
+      {
+        "cell": "D93",
+        "detail": "'MAKFA_СОЛОМКА  400ГР*'"
+      },
+      {
+        "cell": "D135",
+        "detail": "'Трусики Huggies Conv 5 * 15  Girl'"
+      },
+      {
+        "cell": "D137",
+        "detail": "'Трусики Huggies Conv 5 * 15  Boy'"
+      },
+      {
+        "cell": "D146",
+        "detail": "'Трусики Pampers Pants  4*25'"
+      },
+      {
+        "cell": "D147",
+        "detail": "'Трусики Pampers Pants  5*22'"
+      },
+      {
+        "cell": "D148",
+        "detail": "'Трусики Pampers Pants  6*19'"
+      },
+      {
+        "cell": "D227",
+        "detail": "'Дез. Спрей NIVEA  Эффект пудры 150 мл*'"
+      }
+    ]
+  },
+  {
+    "type": "not_found_comment",
+    "description": "Комментарий «Товар отсутствует» (цена пуста или 0 = не найден)",
+    "count": 628,
+    "examples": [
+      {
+        "cell": "AM3",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S4",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM4",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM5",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S6",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AC6",
+        "detail": "olma: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM6",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AR6",
+        "detail": "assorti: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AC7",
+        "detail": "olma: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM7",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AR7",
+        "detail": "assorti: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S8",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM8",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM9",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S10",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM10",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM11",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "N12",
+        "detail": "makro: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM12",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM13",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S14",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM14",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AM15",
+        "detail": "m_cosmetic: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "S16",
+        "detail": "havas: 'Товар отсутствует', цена=0"
+      },
+      {
+        "cell": "AC16",
+        "detail": "olma: 'Товар отсутствует', цена=0"
+      }
+    ]
+  },
+  {
+    "type": "pack_comment_with_price",
+    "description": "В комментарии цена за другую фасовку; в ячейке цены стоит (возможно пересчитанное) значение",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "N117",
+        "detail": "makro: 'Цена за кг 104990 сум', цена=104990"
+      }
+    ]
+  },
+  {
+    "type": "pack_comment_without_price",
+    "description": "В комментарии цена за другую фасовку, а ячейка цены пуста или 0: пересчёт не сделан, товар не учтён в PI",
+    "count": 2,
+    "examples": [
+      {
+        "cell": "X117",
+        "detail": "baraka: 'Цена за 500г 52900 сум', цена=0"
+      },
+      {
+        "cell": "AC117",
+        "detail": "olma: 'Цена за 700г 58800 сум', цена=0"
+      }
+    ]
+  },
+  {
+    "type": "promo_comment_without_regular_price",
+    "description": "Промо отмечено только в комментарии, цена без акции не заполнена",
+    "count": 23,
+    "examples": [
+      {
+        "cell": "AR31",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "AR32",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "AR33",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "AR34",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "AR84",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "S102",
+        "detail": "havas: 'Промо цена'"
+      },
+      {
+        "cell": "AM150",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM152",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM181",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM182",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM183",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM184",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM193",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM195",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM214",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "AM215",
+        "detail": "m_cosmetic: 'Промо цена'"
+      },
+      {
+        "cell": "N225",
+        "detail": "makro: 'Промо цена'"
+      },
+      {
+        "cell": "N226",
+        "detail": "makro: 'Промо цена'"
+      },
+      {
+        "cell": "N227",
+        "detail": "makro: 'Промо цена'"
+      },
+      {
+        "cell": "N228",
+        "detail": "makro: 'Промо цена'"
+      },
+      {
+        "cell": "N229",
+        "detail": "makro: 'Промо цена'"
+      },
+      {
+        "cell": "AR246",
+        "detail": "assorti: 'Промо цена'"
+      },
+      {
+        "cell": "AR247",
+        "detail": "assorti: 'Промо цена'"
+      }
+    ]
+  },
+  {
+    "type": "row_pi_formula_differs_between_competitors",
+    "description": "PI строк у разных конкурентов считается по-разному (MROUND до 0,01 / без округления / другое направление)",
+    "count": 1,
+    "examples": [
+      {
+        "cell": "—",
+        "detail": "makro: {'=MROUND(c/c,0.01)': 255}; havas: {'=MROUND(c/c,0.01)': 255}; baraka: {'=MROUND(c/c,0.01)': 255}; olma: {'=c/c': 255}; galmart: {'=c/c': 255}; m_cosmetic: {'=c/c': 255}; assorti: {'=c/c': 255}"
+      }
+    ]
+  },
+  {
+    "type": "stale_range",
+    "description": "Диапазон формулы в шапке не совпадает с реальными строками данных",
+    "count": 8,
+    "examples": [
+      {
+        "cell": "J2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(J3:J219)"
+      },
+      {
+        "cell": "L2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(L3:L219)"
+      },
+      {
+        "cell": "Q2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(Q3:Q219)"
+      },
+      {
+        "cell": "V2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(V3:V219)"
+      },
+      {
+        "cell": "AA2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(AA3:AA219)"
+      },
+      {
+        "cell": "AF2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(AF3:AF219)"
+      },
+      {
+        "cell": "AK2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(AK3:AK219)"
+      },
+      {
+        "cell": "AP2",
+        "detail": "диапазон 3:219, данные до строки 257: =SUM(AP3:AP219)"
+      }
+    ]
+  },
+  {
+    "type": "turnover_error_without_price",
+    "description": "Оборот конкурента — ошибка (#N/A) при нулевой/пустой цене; SUMIF их пропускает",
+    "count": 118,
+    "examples": [
+      {
+        "cell": "AK3",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK4",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK5",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK6",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK7",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK8",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK9",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK10",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK11",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK12",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK13",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK14",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK15",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK16",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK17",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK18",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK19",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK20",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK21",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK22",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK23",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK24",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK25",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK26",
+        "detail": "m_cosmetic: #N/A"
+      },
+      {
+        "cell": "AK27",
+        "detail": "m_cosmetic: #N/A"
+      }
+    ]
+  },
+  {
+    "type": "zero_price",
+    "description": "Цена 0 (= товар не найден; отличается от пустой ячейки только видом)",
+    "count": 687,
+    "examples": [
+      {
+        "cell": "AJ3",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "P4",
+        "detail": "havas"
+      },
+      {
+        "cell": "AJ4",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "AJ5",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "P6",
+        "detail": "havas"
+      },
+      {
+        "cell": "Z6",
+        "detail": "olma"
+      },
+      {
+        "cell": "AJ6",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "AO6",
+        "detail": "assorti"
+      },
+      {
+        "cell": "Z7",
+        "detail": "olma"
+      },
+      {
+        "cell": "AJ7",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "AO7",
+        "detail": "assorti"
+      },
+      {
+        "cell": "P8",
+        "detail": "havas"
+      },
+      {
+        "cell": "AJ8",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "AJ9",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "K10",
+        "detail": "makro"
+      },
+      {
+        "cell": "P10",
+        "detail": "havas"
+      },
+      {
+        "cell": "AJ10",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "K11",
+        "detail": "makro"
+      },
+      {
+        "cell": "AJ11",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "K12",
+        "detail": "makro"
+      },
+      {
+        "cell": "AJ12",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "K13",
+        "detail": "makro"
+      },
+      {
+        "cell": "P13",
+        "detail": "havas"
+      },
+      {
+        "cell": "AJ13",
+        "detail": "m_cosmetic"
+      },
+      {
+        "cell": "P14",
+        "detail": "havas"
+      }
+    ]
+  }
+]

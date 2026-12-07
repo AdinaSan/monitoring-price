@@ -1,0 +1,45 @@
+{
+  "source_file": "Таблица_PI_по_корзинке_ЯН KVI 04.11.2026.xlsb",
+  "sheet": "KVI Медиана",
+  "sheet_state": "hidden",
+  "sales_period_header": "Объём продаж 29.03 - 07.04",
+  "row_pi_formula_shapes": {
+    "makro": {
+      "=MROUND(c/c,0.01)": 255
+    },
+    "havas": {
+      "=MROUND(c/c,0.01)": 255
+    },
+    "baraka": {
+      "=MROUND(c/c,0.01)": 255
+    },
+    "olma": {
+      "=c/c": 255
+    },
+    "galmart": {
+      "=c/c": 255
+    },
+    "m_cosmetic": {
+      "=c/c": 255
+    },
+    "assorti": {
+      "=c/c": 255
+    }
+  },
+  "note": "Апрельская волна (объём 29.03-07.04), скрытый лист. Медианы в листе нет, только PI к сетям; разреза PI по группам в листе нет — группы посчитаны нами.",
+  "sku_count": 255,
+  "competitor_count": 7,
+  "competitor_price_records": 1785,
+  "found_prices": 1098,
+  "anomaly_counts": {
+    "name_whitespace": 7,
+    "not_found_comment": 628,
+    "pack_comment_with_price": 1,
+    "pack_comment_without_price": 2,
+    "promo_comment_without_regular_price": 23,
+    "row_pi_formula_differs_between_competitors": 1,
+    "stale_range": 8,
+    "turnover_error_without_price": 118,
+    "zero_price": 687
+  }
+}

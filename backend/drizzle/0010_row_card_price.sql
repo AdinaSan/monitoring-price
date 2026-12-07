@@ -1,0 +1,1 @@
+ALTER TABLE "task_rows" ADD COLUMN "card_price" integer;
