@@ -1,4 +1,8 @@
-import { ChainKind, RowAvailability } from '../../../common/enums';
+import {
+  ChainKind,
+  MetricFormat,
+  RowAvailability,
+} from '../../../common/enums';
 import { FormulaField } from '../../metrics/formula';
 import type { ActiveMetric } from '../../metrics/metrics.service';
 import {
@@ -9,11 +13,13 @@ import {
 import { PiSlice, piItems } from '../../pi/domain/pi-calculation';
 import type { PiSourceRow } from '../../pi/domain/pi-source-row';
 import { buildPiRows, type PiRow } from '../../pi/domain/pi-rows';
+import { detailsOf, type DetailNote } from './details';
 import {
   entryKey,
   type ExportCompetitor,
   type ExportData,
   type ExportEntry,
+  type ExportMetric,
   type ExportSku,
 } from './export-data';
 import { TEXTS } from './sheet-texts';
@@ -40,54 +46,127 @@ export interface AssembleInput {
     min: ActiveMetric;
     max: ActiveMetric;
   };
+  /** Метрики уровня «конкурент» для листа «Сводка». */
+  summaryMetrics: readonly ActiveMetric[];
+  /** Маркет, промо, аналог по строке сбора — для листа «Детали». */
+  detailNotes: ReadonlyMap<string, DetailNote>;
 }
 
-const competitorKey = (row: Pick<PiRow, 'chainId' | 'regionId'>) =>
+export const competitorKey = (row: { chainId: string; regionId: string }) =>
   `${row.chainId}|${row.regionId}`;
 
 /** Данные выгрузки из строк сбора тем же путём, что PI в API (BE-5.07): конкурент — сеть в регионе. */
 export function assembleExport(input: AssembleInput): ExportData {
   const sourceById = new Map(input.sources.map((row) => [row.rowId, row]));
+  const collected = buildPiRows(input.sources);
+  const competitors = competitorsOf(collected, input, sourceById);
   const rows = withMarketMedian(
-    buildPiRows(input.sources),
+    [...collected, ...missingRows(collected, competitors, input.skus)],
     input.metrics.median.formula,
   );
-  const competitors = competitorsOf(rows, input, sourceById);
   const entries = new Map<string, ExportEntry>();
   for (const row of rows) {
-    const source = sourceById.get(row.sourceRowId);
     entries.set(entryKey(competitorKey(row), row.skuId), {
       ourPrice: numberOf(row.values[FormulaField.OurPrice]),
       price: numberOf(row.values[FormulaField.CompetitorPrice]),
       regularPrice: numberOf(row.values[FormulaField.RegularPrice]),
-      comment: commentOf(row, source, input.notes),
+      comment: commentOf(row, sourceById.get(row.sourceRowId), input.notes),
       photoUrls: input.photoUrls.get(row.sourceRowId) ?? [],
     });
   }
-  const piValues = new Map(
-    piItems(rows, input.metrics.pi.formula)
-      .filter((item) => item.slice === PiSlice.ChainRegion)
-      .map((item) => [`${item.chainId ?? ''}|${item.regionId ?? ''}`, item.pi]),
-  );
+  const skus = input.skus.map(({ basketPrice, ...sku }) => ({
+    ...sku,
+    ourPrice: commonOurPrice(rows, sku.skuId) ?? basketPrice,
+  }));
+  const columnG = new Map(skus.map((sku) => [sku.skuId, sku.ourPrice]));
+  for (const competitor of competitors) {
+    competitor.matchesColumnG = skus.every((sku) => {
+      const entry = entries.get(entryKey(competitor.key, sku.skuId));
+      return entry?.price == null || entry.ourPrice === columnG.get(sku.skuId);
+    });
+  }
   return {
     title: input.title,
     isDraft: input.isDraft,
     includePurchase: input.includePurchase,
-    skus: input.skus.map(({ basketPrice, ...sku }) => ({
-      ...sku,
-      ourPrice: commonOurPrice(rows, sku.skuId) ?? basketPrice,
-    })),
+    skus,
     competitors,
     entries,
     skuStats: skuStats(rows, input.metrics),
-    pi: {
-      code: input.metrics.pi.metric.code,
-      name: input.metrics.pi.metric.name.ru,
-      formula: input.metrics.pi.formula,
-      decimals: input.metrics.pi.metric.decimals,
-      isPercent: false,
-    },
-    piValues,
+    pi: exportMetric(input.metrics.pi),
+    piValues: byCompetitor(input.metrics.pi, rows, true),
+    summary: input.summaryMetrics.map((metric) => ({
+      metric: exportMetric(metric),
+      values: byCompetitor(metric, rows, false),
+    })),
+    details: detailsOf(input, competitors),
+  };
+}
+
+function byCompetitor(
+  metric: ActiveMetric,
+  rows: readonly PiRow[],
+  viaPiItems: boolean,
+): Map<string, number | null> {
+  if (viaPiItems) {
+    return new Map(
+      piItems(rows, metric.formula)
+        .filter((item) => item.slice === PiSlice.ChainRegion)
+        .map((item) => [
+          `${item.chainId ?? ''}|${item.regionId ?? ''}`,
+          item.pi,
+        ]),
+    );
+  }
+  return new Map(
+    metricSlices(metric.formula, rows, [
+      [SliceDimension.Chain, SliceDimension.Region],
+    ]).map((slice) => [
+      `${slice.chainId ?? ''}|${slice.regionId ?? ''}`,
+      slice.value,
+    ]),
+  );
+}
+
+/**
+ * Товар корзины, по которому у конкурента нет строки, — «не найден»: покрытие «N из M» считается
+ * от всей корзины, как на листе, где у каждого товара своя строка.
+ */
+function missingRows(
+  rows: readonly PiRow[],
+  competitors: readonly ExportCompetitor[],
+  skus: readonly BasketSku[],
+): PiRow[] {
+  const present = new Set(
+    rows.map((row) => entryKey(competitorKey(row), row.skuId)),
+  );
+  return competitors.flatMap((competitor) =>
+    skus
+      .filter((sku) => !present.has(entryKey(competitor.key, sku.skuId)))
+      .map((sku) => ({
+        chainId: competitor.chainId,
+        regionId: competitor.regionId,
+        skuId: sku.skuId,
+        categoryId: null,
+        kmNumber: sku.km,
+        sourceRowId: '',
+        pendingCheck: false,
+        values: {
+          [FormulaField.SalesQty]: sku.salesQty,
+          [FormulaField.Found]: false,
+          [FormulaField.IsBazaar]: competitor.isBazaar,
+        },
+      })),
+  );
+}
+
+export function exportMetric(metric: ActiveMetric): ExportMetric {
+  return {
+    code: metric.metric.code,
+    name: metric.metric.name.ru,
+    formula: metric.formula,
+    decimals: metric.metric.decimals,
+    isPercent: metric.metric.format === MetricFormat.Percent,
   };
 }
 
@@ -109,6 +188,7 @@ function competitorsOf(
       regionId: row.regionId,
       title: regions.size > 1 ? `${chain} · ${region}` : chain,
       isBazaar: sources.get(row.sourceRowId)?.chainKind === ChainKind.Bazaar,
+      matchesColumnG: true,
     });
   }
   return [...byKey.values()].sort((a, b) =>
@@ -132,12 +212,8 @@ function commonOurPrice(rows: readonly PiRow[], skuId: string): number | null {
   const counts = new Map<number, number>();
   for (const row of rows) {
     const price = numberOf(row.values[FormulaField.OurPrice]);
-    if (
-      row.skuId !== skuId ||
-      price === null ||
-      row.values[FormulaField.IsBazaar] === true
-    )
-      continue;
+    if (row.skuId !== skuId || price === null) continue;
+    if (row.values[FormulaField.IsBazaar] === true) continue;
     counts.set(price, (counts.get(price) ?? 0) + 1);
   }
   let best: number | null = null;

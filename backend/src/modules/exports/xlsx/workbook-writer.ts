@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import writeXlsxFile, { type Cell, type Row } from 'write-excel-file/node';
 import { escapeFormula } from '../../../common/xlsx/formula-injection';
-import { markArrayFormulas } from './array-formulas';
+import { finishFormulas } from './array-formulas';
 import {
   columnLetter,
   type WorkbookCell,
@@ -36,7 +36,7 @@ function toCell(cell: WorkbookCell): Cell {
   }
 }
 
-/** Книга выгрузки в xlsx: `write-excel-file`, затем пометка формул массива. */
+/** Книга выгрузки в xlsx: `write-excel-file`, затем формулы приводятся к формату Excel. */
 @Injectable()
 export class WorkbookWriter {
   async write(sheets: readonly WorkbookSheet[]): Promise<Buffer> {
@@ -60,6 +60,6 @@ export class WorkbookWriter {
       };
     });
     const buffer = await writeXlsxFile(prepared).toBuffer();
-    return markArrayFormulas(new Uint8Array(buffer), arrays);
+    return finishFormulas(new Uint8Array(buffer), arrays);
   }
 }

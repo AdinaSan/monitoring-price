@@ -52,3 +52,41 @@ export const FORMATS = {
   percent: '0.0%',
   number: '#,##0.##',
 } as const;
+
+export const AVAILABILITY_LABELS = {
+  in: 'Есть',
+  oos: 'Нет в наличии',
+  analog: 'Аналог',
+  none: 'Не отмечено',
+} as const;
+
+export const ROW_STATUS_LABELS = {
+  not_marked: 'Не отмечено',
+  actual: 'Актуально',
+  entered: 'Внесено',
+  attention: 'Внимание',
+  rework: 'На доработке',
+  office_checked: 'Проверено офисом',
+} as const;
+
+export const DETAILS_HEADERS = [
+  'Конкурент',
+  'Маркет',
+  'Сап код',
+  'Наименование SKU',
+  'Наличие',
+  'Цена на полке',
+  'Цена без акции',
+  'Цена по карте',
+  'Механика промо',
+  'Акция до',
+  'Аналог',
+  'Цена на нашу фасовку',
+  'Базар: от–до',
+  'Наша цена сравнения',
+  'Отклонение от нашей цены',
+  'Комментарий оператора',
+  'Статус строки',
+] as const;
+
+export const SUMMARY_HEADER_COMPETITOR = 'Конкурент';

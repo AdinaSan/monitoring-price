@@ -71,11 +71,9 @@ export function buildMainSheet(data: ExportData): WorkbookSheet {
       { first: FIRST_DATA_ROW, last: lastRow },
       competitor,
     );
-    const sameOurPrice = data.skus.every((sku) => {
-      const entry = data.entries.get(entryKey(competitor.key, sku.skuId));
-      return entry?.price == null || entry.ourPrice === sku.ourPrice;
-    });
-    const live = sameOurPrice ? liveFormula(data.pi.formula, target) : null;
+    const live = competitor.matchesColumnG
+      ? liveFormula(data.pi.formula, target)
+      : null;
     piRow[blockStart(index) + BLOCK.pi] =
       live === null
         ? num(data.piValues.get(competitor.key) ?? null, FORMATS.pi)

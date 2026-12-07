@@ -25,6 +25,29 @@ export interface ExportCompetitor {
   regionId: string;
   title: string;
   isBazaar: boolean;
+  /** Наша цена сравнения во всех строках равна колонке G — PI и метрики можно писать живыми формулами. */
+  matchesColumnG: boolean;
+}
+
+/** Строка сбора для листа «Детали» (Q-24). */
+export interface ExportDetail {
+  competitor: string;
+  store: string;
+  skuCode: string;
+  skuName: string;
+  availability: string;
+  shelfPrice: number | null;
+  regularPrice: number | null;
+  cardPrice: number | null;
+  promo: string | null;
+  promoUntil: string | null;
+  analog: string | null;
+  pricePerOurPack: number | null;
+  bazaarRange: string | null;
+  ourPrice: number | null;
+  deviation: number | null;
+  comment: string | null;
+  status: string;
 }
 
 /** Цена конкурента по SKU. */
@@ -63,6 +86,12 @@ export interface ExportData {
   pi: ExportMetric;
   piValues: ReadonlyMap<string, number | null>;
   includePurchase: boolean;
+  /** Метрики уровня «конкурент» для листа «Сводка» и их значения от сервера по конкуренту. */
+  summary: readonly {
+    metric: ExportMetric;
+    values: ReadonlyMap<string, number | null>;
+  }[];
+  details: readonly ExportDetail[];
 }
 
 export function entryKey(competitorKey: string, skuId: string): string {
