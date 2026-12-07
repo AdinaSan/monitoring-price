@@ -10,26 +10,27 @@ import { RegionSelect } from "./RegionSelect";
 
 /**
  * Шапка админки (AdminHeader): логотип, разделы по правам, регион, язык, аккаунт.
- * С `lg` — полная полоса; уже — логотип и кнопка меню, всё остальное в шторке.
+ * С `xl` — полная полоса (на 1024–1279 px разделы, регион, язык и аккаунт в одну строку не помещаются);
+ * уже — логотип и кнопка меню, всё остальное в шторке.
  */
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-20 flex h-header items-center gap-4 border-b border-border bg-surface-1 px-4 md:px-6 lg:gap-8 lg:px-12">
+    <header className="sticky top-0 z-20 flex h-header items-center gap-4 border-b border-border bg-surface-1 px-4 md:px-6 lg:px-12 xl:gap-6 2xl:gap-8">
       <Link
         to={ROUTES.dashboard}
         aria-label="Korzinka"
-        className="flex items-center focus-visible:focus-ring"
+        className="flex shrink-0 items-center focus-visible:focus-ring"
       >
         <Logo alt="Korzinka" />
       </Link>
-      <div className="hidden self-stretch lg:flex">
+      <div className="hidden self-stretch xl:flex">
         <NavLinks layout="bar" />
       </div>
-      <div className="ml-auto flex items-center gap-2 lg:hidden">
+      <div className="ml-auto flex items-center gap-2 xl:hidden">
         <LiveIndicator />
         <MobileMenu />
       </div>
-      <div className="ml-auto hidden items-center gap-4 lg:flex">
+      <div className="ml-auto hidden shrink-0 items-center gap-4 xl:flex">
         <LiveIndicator />
         <RegionSelect />
         <LanguageSwitch />

@@ -29,7 +29,7 @@ export function ExportPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
+    <div className="flex flex-col gap-6 lg:gap-8">
       <PageTitle>{t("common.export")}</PageTitle>
       <CreateExportForm waves={waveList} wavesPending={waves.isPending} waveLabel={label} />
       <ExportHistory waveLabel={waveLabel} regionLabel={regionLabel} />

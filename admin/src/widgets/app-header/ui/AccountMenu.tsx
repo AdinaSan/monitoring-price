@@ -23,7 +23,7 @@ export function AccountMenu() {
           aria-label={t("header.account")}
         >
           <Avatar name={me.full_name} size="sm" />
-          <span className="hidden flex-col text-left xl:flex">
+          <span className="hidden flex-col text-left 2xl:flex">
             <span className="text-body-strong">{shortName(me.full_name)}</span>
             <span className="text-label text-text-secondary">{t(`roles.${me.role}`)}</span>
           </span>

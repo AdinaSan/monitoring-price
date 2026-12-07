@@ -69,7 +69,7 @@ export function SkuFilters({ values, onChange }: SkuFiltersProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_auto]">
         <SearchField
           value={values.q}
           onChange={(q) => onChange({ q })}

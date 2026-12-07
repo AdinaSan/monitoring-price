@@ -30,7 +30,7 @@ export function SettingsLayout() {
     );
   }
   return (
-    <div className="grid grid-cols-[16rem_minmax(0,1fr)] items-start gap-8">
+    <div className="grid grid-cols-[15rem_minmax(0,1fr)] items-start gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
       <aside className="sticky top-6">
         <SettingsMenu />
       </aside>

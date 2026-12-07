@@ -69,10 +69,8 @@ export function MetricsPanel() {
       aria-label={t("metrics.title")}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 basis-80">
-          <h2 className="text-section-title">{t("metrics.title")}</h2>
-          <p className="text-body text-text-secondary">{t("metrics.lead")}</p>
-        </div>
+        {/* Заголовок раздела — на странице (PageTitle); здесь только пояснение, без повтора. */}
+        <p className="min-w-0 flex-1 basis-80 text-body text-text-secondary">{t("metrics.lead")}</p>
         {addButton}
       </div>
       <Banner variant="info">{t("metrics.version_help")}</Banner>

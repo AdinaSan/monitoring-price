@@ -1,10 +1,11 @@
-import { EmptyState, ResponsiveDialog, ResponsiveSelect, Skeleton, useIsMobile } from "@pm/ui";
+import { cn, EmptyState, ResponsiveDialog, ResponsiveSelect, Skeleton, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReviewRows, useReviewStores, useReviewWaves } from "@/entities/review";
 import { hasPermission, useSession } from "@/entities/session";
 import { ReturnRowDialog } from "@/features/review-actions";
 import type { ReviewRow, ReviewRowFilter } from "@/shared/api";
+import { PageTitle } from "@/shared/ui";
 import { MarketHeader } from "@/widgets/review-market-header";
 import { ReviewMarketList } from "@/widgets/review-markets";
 import { RowPanel } from "@/widgets/review-row-panel";
@@ -40,9 +41,9 @@ export function ReviewPage() {
   ) : null;
 
   return (
-    <div className="flex flex-col gap-4 p-4 lg:p-6">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-page-title max-lg:text-section-title">{t("nav.review")}</h1>
+        <PageTitle>{t("nav.review")}</PageTitle>
         <ResponsiveSelect
           className="sm:w-72"
           title={t("review_screen.wave")}
@@ -62,7 +63,13 @@ export function ReviewPage() {
           }}
         />
       </div>
-      <div className="grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_22rem]">
+      <div
+        className={cn(
+          "grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]",
+          // Третья колонка — только когда открыта панель строки, иначе таблица сжимается впустую.
+          panel && !isMobile && "xl:grid-cols-[16rem_minmax(0,1fr)_22rem]",
+        )}
+      >
         {stores.isPending && currentWave !== null ? (
           <Skeleton className="h-64 w-full rounded-card" />
         ) : (

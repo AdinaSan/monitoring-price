@@ -40,7 +40,7 @@ describe("Метрики и формулы: список", () => {
 
   it("без права settings.manage нет добавления и меню действий", async () => {
     await renderSettingsScreen(<MetricsPanel />, READ_ONLY_LOGIN);
-    await screen.findByRole("heading", { name: t("metrics.title") });
+    await screen.findByText(t("metrics.lead"));
     expect(screen.queryByRole("button", { name: t("metrics.add") })).toBeNull();
     expect(
       screen.queryByRole("button", { name: new RegExp(t("settings_common.actions")) }),

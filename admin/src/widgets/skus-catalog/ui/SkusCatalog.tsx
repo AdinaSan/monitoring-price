@@ -57,22 +57,23 @@ export function SkusCatalog() {
           <Link to={ROUTES.settingsSkusImport}>{t("catalog.upload_xlsx")}</Link>
         </Button>
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        {isMobile ? null : (
+      {/* Колонка категорий — только на очень широком экране: рядом с меню настроек иначе сжимает таблицу. */}
+      <div className="grid items-start gap-4 2xl:grid-cols-[14rem_minmax(0,1fr)]">
+        <div className="hidden 2xl:block">
           <CategoryFilter
             variant="list"
             value={filters.categoryId}
             onChange={(categoryId) => update({ categoryId })}
           />
-        )}
+        </div>
         <div className="flex min-w-0 flex-col gap-4">
-          {isMobile ? (
+          <div className="2xl:hidden">
             <CategoryFilter
               variant="select"
               value={filters.categoryId}
               onChange={(categoryId) => update({ categoryId })}
             />
-          ) : null}
+          </div>
           <SkuFilters values={filters} onChange={update} />
           <ListState
             isPending={skus.isPending}
