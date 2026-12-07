@@ -176,11 +176,11 @@ async def test_missing_fields_go_to_dead_letter() -> None:
 
 async def test_unknown_type_goes_to_dead_letter() -> None:
     h = Harness()
-    await h.processor.process(await h.enqueue_and_read(type_="thanks.digest"))
+    await h.processor.process(await h.enqueue_and_read(type_="wave.unknown"))
 
     dead = await h.dead()
     assert dead[0]["reason"] == "unknown_type"
-    assert dead[0]["error"] == "thanks.digest"
+    assert dead[0]["error"] == "wave.unknown"
     h.bot.send_message.assert_not_awaited()
     assert await h.pending() == 0
 

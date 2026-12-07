@@ -16,6 +16,9 @@ class Unit(StrEnum):
     MINUTE = "minute"
     HOUR = "hour"
     ROW = "row"
+    # «принял 1 строку», «вернули 1 строку» — винительный падеж (в русском отличается у «1»).
+    ROW_ACCUSATIVE = "row_accusative"
+    TIMES = "times"
 
 
 _UNIT_MESSAGES: Final[dict[Unit, dict[PluralForm, Msg]]] = {
@@ -36,6 +39,18 @@ _UNIT_MESSAGES: Final[dict[Unit, dict[PluralForm, Msg]]] = {
         PluralForm.FEW: Msg.UNIT_ROW_FEW,
         PluralForm.MANY: Msg.UNIT_ROW_MANY,
         PluralForm.OTHER: Msg.UNIT_ROW_OTHER,
+    },
+    Unit.ROW_ACCUSATIVE: {
+        PluralForm.ONE: Msg.UNIT_ROW_ACC_ONE,
+        PluralForm.FEW: Msg.UNIT_ROW_ACC_FEW,
+        PluralForm.MANY: Msg.UNIT_ROW_ACC_MANY,
+        PluralForm.OTHER: Msg.UNIT_ROW_ACC_OTHER,
+    },
+    Unit.TIMES: {
+        PluralForm.ONE: Msg.UNIT_TIMES_ONE,
+        PluralForm.FEW: Msg.UNIT_TIMES_FEW,
+        PluralForm.MANY: Msg.UNIT_TIMES_MANY,
+        PluralForm.OTHER: Msg.UNIT_TIMES_OTHER,
     },
 }
 

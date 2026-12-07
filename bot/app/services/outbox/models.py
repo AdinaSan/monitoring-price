@@ -11,7 +11,7 @@ from app.config.constants import Language
 
 
 class OutboxType(StrEnum):
-    """Типы уведомлений контракта; обработчики есть не у всех (S4 добавит остальные)."""
+    """Типы уведомлений контракта (realtime-events.md); у каждого — обработчик в реестре."""
 
     TASK_ASSIGNED = "task.assigned"
     LOCK_REMINDER = "lock.reminder"

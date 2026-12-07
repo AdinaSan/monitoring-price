@@ -66,7 +66,7 @@ class RowsReturnedHandler(TemplateHandler[RowsReturnedPayload]):
     def values(self, payload: RowsReturnedPayload, t: Translator) -> TemplateValues:
         return {
             "store": payload.store_name,
-            "rows": count_phrase(t, Unit.ROW, payload.count),
+            "rows": count_phrase(t, Unit.ROW_ACCUSATIVE, payload.count),
             "details": self._details(payload.rows, t),
         }
 

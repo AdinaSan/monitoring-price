@@ -34,6 +34,11 @@ _BUILTIN: Final[dict[TemplateEvent, tuple[Msg, Msg | None, list[str]]]] = {
         Msg.TEMPLATE_ROW_RETURNED_BUTTON,
         ["store", "rows", "details"],
     ),
+    TemplateEvent.THANKS_DIGEST: (
+        Msg.TEMPLATE_THANKS_DIGEST_BODY,
+        None,
+        ["accepted", "thanks"],
+    ),
 }
 
 

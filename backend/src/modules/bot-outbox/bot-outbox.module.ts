@@ -3,6 +3,8 @@ import { BotBlockedController } from './bot-blocked.controller';
 import { BotOutboxEnqueuer } from './bot-outbox.enqueuer';
 import { BotOutboxPublisher } from './bot-outbox.publisher';
 import { BotOutboxRepository } from './bot-outbox.repository';
+import { ThanksDigestRepository } from './thanks-digest/thanks-digest.repository';
+import { ThanksDigestScheduler } from './thanks-digest/thanks-digest.scheduler';
 
 /**
  * Outbox уведомлений бота (BE-3.11): запись в БД по доменному событию → выгрузка в Redis
@@ -11,7 +13,13 @@ import { BotOutboxRepository } from './bot-outbox.repository';
  */
 @Module({
   controllers: [BotBlockedController],
-  providers: [BotOutboxRepository, BotOutboxEnqueuer, BotOutboxPublisher],
-  exports: [BotOutboxPublisher, BotOutboxEnqueuer],
+  providers: [
+    BotOutboxRepository,
+    BotOutboxEnqueuer,
+    BotOutboxPublisher,
+    ThanksDigestRepository,
+    ThanksDigestScheduler,
+  ],
+  exports: [BotOutboxPublisher, BotOutboxEnqueuer, ThanksDigestScheduler],
 })
 export class BotOutboxModule {}

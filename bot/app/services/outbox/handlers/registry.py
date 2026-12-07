@@ -10,12 +10,13 @@ from app.services.outbox.handlers.collection_summary import CollectionSummaryHan
 from app.services.outbox.handlers.lock_reminder import LockReminderHandler
 from app.services.outbox.handlers.rows_returned import RowsReturnedHandler
 from app.services.outbox.handlers.task_assigned import TaskAssignedHandler
+from app.services.outbox.handlers.thanks_digest import ThanksDigestHandler
 from app.services.outbox.models import OutboxType
 from app.services.templates import TemplateStore
 
 
 def build_registry(settings: Settings, templates: TemplateStore) -> Mapping[str, OutboxHandler]:
-    """Тип -> обработчик. Дальше: thanks.digest (BOT-4.04)."""
+    """Тип -> обработчик."""
     link = MiniAppLink(
         mini_app_url=str(settings.mini_app_url),
         direct_link=str(settings.mini_app_direct_link) if settings.mini_app_direct_link else None,
@@ -35,4 +36,5 @@ def build_registry(settings: Settings, templates: TemplateStore) -> Mapping[str,
         OutboxType.ROWS_RETURNED: RowsReturnedHandler(
             templates, link=link, max_listed=cfg.bot_outbox_max_listed_rows
         ),
+        OutboxType.THANKS_DIGEST: ThanksDigestHandler(templates),
     }

@@ -20,6 +20,7 @@ import {
   OfficeMailSender,
 } from '../office-mail/office-mail.sender';
 import { ExportProcessor } from '../exports/export.processor';
+import { ThanksDigestScheduler } from '../bot-outbox/thanks-digest/thanks-digest.scheduler';
 import { ReviewDigestScheduler } from '../office-mail/triggers/review-digest.scheduler';
 import {
   type PhotoRetentionResult,
@@ -34,6 +35,8 @@ export interface CollectionTickResult {
   idempotencyKeysPurged: number;
   /** Поставлено писем утренней сводки «ждут проверки». */
   reviewDigestQueued: number;
+  /** Поставлено сообщений «сводка благодарностей» (19:00). */
+  thanksDigestQueued: number;
   mail: EmailDrainResult;
   /** Собрано выгрузок xlsx из очереди (BE-5.10). */
   exports: number;
@@ -61,6 +64,7 @@ export class CollectionTicker
     private readonly photos: PhotoRetentionService,
     private readonly idempotency: IdempotencyService,
     private readonly reviewDigest: ReviewDigestScheduler,
+    private readonly thanksDigest: ThanksDigestScheduler,
     private readonly mail: OfficeMailSender,
     private readonly exports: ExportProcessor,
     private readonly config: AppConfigService,
@@ -93,6 +97,7 @@ export class CollectionTicker
     const photos = await this.photos.purge(now);
     const idempotencyKeysPurged = await this.idempotency.purgeExpired();
     const reviewDigestQueued = await this.reviewDigest.run(now);
+    const thanksDigestQueued = await this.thanksDigest.run(now);
     const mail = await this.mail.drain();
     const exports = await this.exports.drain();
     return {
@@ -101,6 +106,7 @@ export class CollectionTicker
       photos,
       idempotencyKeysPurged,
       reviewDigestQueued,
+      thanksDigestQueued,
       mail,
       exports,
     };

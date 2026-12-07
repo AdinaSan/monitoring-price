@@ -172,7 +172,7 @@ async def test_event_missing_in_response_uses_builtin() -> None:
     template = await store.get(TemplateEvent.COLLECTION_SUMMARY)
     assert template is not None
     assert template.body["en"].startswith("Done: {{done}}")
-    assert await store.get(TemplateEvent.THANKS_DIGEST) is None
+    assert await store.get(TemplateEvent.COLLECTION_AUTO_FINISHED) is None
 
 
 async def test_disabled_flag_is_passed_through() -> None:

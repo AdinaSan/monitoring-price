@@ -30,8 +30,6 @@ class Msg(StrEnum):
     FORMAT_MONTHS = "format.months"
     NOTIFY_REWORK = "notify.rework"
     NOTIFY_REWORK_BUTTON = "notify.rework_button"
-    NOTIFY_THANKS = "notify.thanks"
-    NOTIFY_THANKS_BUTTON = "notify.thanks_button"
 
     UNIT_MINUTE_ONE = "unit.minute_one"
     UNIT_MINUTE_FEW = "unit.minute_few"
@@ -45,6 +43,14 @@ class Msg(StrEnum):
     UNIT_ROW_FEW = "unit.row_few"
     UNIT_ROW_MANY = "unit.row_many"
     UNIT_ROW_OTHER = "unit.row_other"
+    UNIT_ROW_ACC_ONE = "unit.row_acc_one"
+    UNIT_ROW_ACC_FEW = "unit.row_acc_few"
+    UNIT_ROW_ACC_MANY = "unit.row_acc_many"
+    UNIT_ROW_ACC_OTHER = "unit.row_acc_other"
+    UNIT_TIMES_ONE = "unit.times_one"
+    UNIT_TIMES_FEW = "unit.times_few"
+    UNIT_TIMES_MANY = "unit.times_many"
+    UNIT_TIMES_OTHER = "unit.times_other"
     UNIT_ALMOST = "unit.almost"
     # Тексты по умолчанию для шаблонов уведомлений (зеркало backend telegram-defaults.ts):
     # используются, пока бэкенд не отдал шаблоны. Переменные — `{{name}}`.
@@ -55,6 +61,7 @@ class Msg(StrEnum):
     TEMPLATE_COLLECTION_SUMMARY_BODY = "template.collection_summary.body"
     TEMPLATE_ROW_RETURNED_BODY = "template.row_returned.body"
     TEMPLATE_ROW_RETURNED_BUTTON = "template.row_returned.button"
+    TEMPLATE_THANKS_DIGEST_BODY = "template.thanks_digest.body"
     RETURN_REASON_PHOTO = "return.reason_photo"
     RETURN_REASON_PRICE = "return.reason_price"
     RETURN_REASON_ANALOG = "return.reason_analog"
