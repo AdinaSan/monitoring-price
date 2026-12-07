@@ -5,6 +5,7 @@ import type { AppRow } from "@/shared/api/contracts/collection";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { priceDeltaPercent, priceRatio } from "../model/price-delta";
 import type { SaveStatus } from "../model/use-row-editor";
+import { OfficeNotices } from "./office-notices";
 
 const RATIO_FRACTION_DIGITS = 1;
 
@@ -40,27 +41,16 @@ function useWarningLines(row: AppRow): string[] {
 }
 
 /**
- * Плашки карточки: комментарий офиса («На доработке»), предупреждение о цене (×10, отклонение),
- * «Проверено офисом» (только чтение) и конфликт версий («строку изменили, данные обновлены»).
+ * Плашки карточки: сообщения офиса (возврат, «Проверено офисом», «Спасибо»), предупреждение о цене
+ * (×10, отклонение) и конфликт версий («строку изменили, данные обновлены»).
  */
 export function RowNotices({ row, status, onDismissConflict }: RowNoticesProps) {
   const { t } = useTranslation();
   const warningLines = useWarningLines(row);
-  const officeChecked = row.status === "office_checked";
 
   return (
     <>
-      {row.office_comment ? (
-        <div className="flex flex-col gap-1">
-          <span className="text-label text-text-secondary">{t("app.card.office_comment")}</span>
-          <p className="rounded-card bg-surface-2 p-3 text-body">{row.office_comment}</p>
-        </div>
-      ) : null}
-      {officeChecked ? (
-        <Banner variant="info" icon={appIcons.lock} title={t("row_status.office_checked")}>
-          {t("app.card.office_locked")}
-        </Banner>
-      ) : null}
+      <OfficeNotices row={row} />
       {row.warnings.length > 0 ? (
         <Banner variant="warning" title={t("app.card.warn_title")}>
           {warningLines.map((line) => (

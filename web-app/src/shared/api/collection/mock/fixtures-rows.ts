@@ -13,6 +13,7 @@ const SPEC_EVERY = 4;
 const ATTENTION_EVERY = 9;
 const OOS_INDEX = 11;
 const OFFICE_CHECKED_INDEX = 5;
+const OFFICE_CHECKED_PLAIN_INDEX = 7;
 const PROMO_INDEX = 3;
 const ATTENTION_MULTIPLIER = 10;
 const PROMO_DISCOUNT = 0.85;
@@ -33,7 +34,41 @@ const CATALOG: readonly { name: string; items: readonly string[] }[] = [
 ];
 const SIZES = ["0,5 кг", "1 кг", "2 кг"] as const;
 const SPEC_HINT = "Категория С1, лоток 30 шт; самые дешёвые на полке";
-const REWORK_COMMENT = "Цена на фото 12 900, в строке 129 000. Уточните, пожалуйста.";
+const REVIEWER = "Малика Турсунова";
+const REVIEW_AGE_MINUTES = 90;
+const THANKS_AFTER_MINUTES = 1;
+const MS_PER_MINUTE = 60_000;
+
+/** Что офис вернул на доработку: код причины и комментарий (макет CardRework). */
+const REWORK_FEEDBACK: readonly { reason: OfficeReason; comment: string }[] = [
+  { reason: "price", comment: "Цена на фото 12 900, в строке 129 000. Уточните, пожалуйста." },
+  { reason: "photo", comment: "Ценник на фото не читается, переснимите ближе." },
+];
+
+type OfficeReason = NonNullable<AppRow["office_return_reason"]>;
+type OfficeFields = Pick<
+  AppRow,
+  | "office_comment"
+  | "office_return_reason"
+  | "office_comment_author"
+  | "office_comment_at"
+  | "office_edited"
+  | "office_thanks"
+>;
+
+/** Строка без обратной связи офиса: её нет ни в одном статусе, кроме «На доработке» и «Проверено офисом». */
+export const NO_OFFICE_FIELDS: OfficeFields = {
+  office_comment: null,
+  office_return_reason: null,
+  office_comment_author: null,
+  office_comment_at: null,
+  office_edited: false,
+  office_thanks: null,
+};
+
+function minutesAgo(minutes: number): string {
+  return new Date(Date.now() - minutes * MS_PER_MINUTE).toISOString();
+}
 
 export const MOCK_CATEGORIES: readonly { id: string; name: string }[] = CATALOG.map(
   (category, index) => ({ id: `cat-${index + 1}`, name: category.name }),
@@ -81,7 +116,7 @@ export function buildRows(taskId: string, total: number, options: RowsFixtureOpt
       warnings: [],
       photo_requested: false,
       previous,
-      office_comment: null,
+      ...NO_OFFICE_FIELDS,
       editable: true,
       analog: null,
       price_per_our_pack: null,
@@ -95,12 +130,16 @@ export function buildRows(taskId: string, total: number, options: RowsFixtureOpt
 
 function applyCollected(row: AppRow, index: number, total: number, o: RowsFixtureOptions): AppRow {
   if (index >= total - o.rework) {
+    const feedback = REWORK_FEEDBACK[(index - (total - o.rework)) % REWORK_FEEDBACK.length];
     return {
       ...row,
       status: "rework",
       availability: "in",
       shelf_price: row.previous ? row.previous.shelf_price : null,
-      office_comment: REWORK_COMMENT,
+      office_comment: feedback?.comment ?? null,
+      office_return_reason: feedback?.reason ?? null,
+      office_comment_author: REVIEWER,
+      office_comment_at: minutesAgo(REVIEW_AGE_MINUTES),
     };
   }
   if (index >= o.collected) return row;
@@ -114,7 +153,9 @@ function applyCollected(row: AppRow, index: number, total: number, o: RowsFixtur
       ? roundPrice(base * PROMO_DISCOUNT)
       : base;
   const warnings = priceWarnings(shelf, row.previous);
-  const checked = o.withOfficeChecked && index === OFFICE_CHECKED_INDEX;
+  const checked =
+    o.withOfficeChecked && (index === OFFICE_CHECKED_INDEX || index === OFFICE_CHECKED_PLAIN_INDEX);
+  const thanked = o.withOfficeChecked && index === OFFICE_CHECKED_INDEX;
   return {
     ...row,
     status: checked
@@ -131,6 +172,14 @@ function applyCollected(row: AppRow, index: number, total: number, o: RowsFixtur
     warnings,
     photo_requested: warnings.length > 0,
     editable: !checked,
+    office_edited: thanked,
+    office_thanks: thanked
+      ? {
+          author: REVIEWER,
+          at: minutesAgo(REVIEW_AGE_MINUTES - THANKS_AFTER_MINUTES),
+          comment: null,
+        }
+      : null,
   };
 }
 

@@ -1,4 +1,5 @@
 import type { AppRow, PackUnit, PatchRowBody } from "../../contracts/collection";
+import { NO_OFFICE_FIELDS } from "./fixtures-rows";
 import { priceWarnings } from "./rules";
 
 interface FieldError {
@@ -66,6 +67,7 @@ export function applyPatch(row: AppRow, body: PatchRowBody): AppRow {
   const promo = priced && !range ? body.promo : undefined;
   return {
     ...row,
+    ...NO_OFFICE_FIELDS,
     version: row.version + 1,
     availability: body.availability,
     shelf_price: shelf,

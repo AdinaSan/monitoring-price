@@ -48,6 +48,9 @@ export function RowSummary({ row, hasInputError }: RowSummaryProps) {
         ) : (
           <StatusTag status={view.tag}>{t(view.labelKey)}</StatusTag>
         )}
+        {row.office_edited ? (
+          <StatusTag status="office-edit">{t("status.edited_office")}</StatusTag>
+        ) : null}
         {row.availability === "oos" ? <StatusTag status="variant">{t("sku.oos")}</StatusTag> : null}
         {row.is_promo ? <StatusTag status="promo">{t("sku.promo")}</StatusTag> : null}
       </span>
