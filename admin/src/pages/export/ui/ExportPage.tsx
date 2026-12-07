@@ -4,7 +4,7 @@ import { useReviewWaves } from "@/entities/review";
 import { CreateExportForm } from "@/features/create-export";
 import type { Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { PageTitle } from "@/shared/ui";
+import { PageTitle, QueryErrorState } from "@/shared/ui";
 import { ExportHistory } from "@/widgets/export-history";
 
 /**
@@ -31,6 +31,9 @@ export function ExportPage() {
   return (
     <div className="flex flex-col gap-6 lg:gap-8">
       <PageTitle>{t("common.export")}</PageTitle>
+      {waves.error ? (
+        <QueryErrorState error={waves.error} onRetry={() => void waves.refetch()} />
+      ) : null}
       <CreateExportForm waves={waveList} wavesPending={waves.isPending} waveLabel={label} />
       <ExportHistory waveLabel={waveLabel} regionLabel={regionLabel} />
     </div>

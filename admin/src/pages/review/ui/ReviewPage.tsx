@@ -1,11 +1,19 @@
-import { cn, EmptyState, ResponsiveDialog, ResponsiveSelect, Skeleton, useIsMobile } from "@pm/ui";
+import {
+  appIcons,
+  cn,
+  EmptyState,
+  ResponsiveDialog,
+  ResponsiveSelect,
+  Skeleton,
+  useIsMobile,
+} from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReviewRows, useReviewStores, useReviewWaves } from "@/entities/review";
 import { hasPermission, useSession } from "@/entities/session";
 import { ReturnRowDialog } from "@/features/review-actions";
 import type { ReviewRow, ReviewRowFilter } from "@/shared/api";
-import { PageTitle } from "@/shared/ui";
+import { PageTitle, QueryErrorState } from "@/shared/ui";
 import { MarketHeader } from "@/widgets/review-market-header";
 import { ReviewMarketList } from "@/widgets/review-markets";
 import { RowPanel } from "@/widgets/review-row-panel";
@@ -31,6 +39,7 @@ export function ReviewPage() {
   const store = stores.data?.find((item) => item.task_id === taskId) ?? null;
   const rows = useReviewRows(store?.task_id ?? null, filter);
   const selected = rows.data?.find((row) => row.id === selectedId) ?? null;
+  const noWaves = !waves.isPending && waves.error === null && waveList.length === 0;
   const editable =
     hasPermission(me, "review.edit") &&
     store !== null &&
@@ -63,57 +72,77 @@ export function ReviewPage() {
           }}
         />
       </div>
-      <div
-        className={cn(
-          "grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]",
-          // Третья колонка — только когда открыта панель строки, иначе таблица сжимается впустую.
-          panel && !isMobile && "xl:grid-cols-[16rem_minmax(0,1fr)_22rem]",
-        )}
-      >
-        {stores.isPending && currentWave !== null ? (
-          <Skeleton className="h-64 w-full rounded-card" />
-        ) : (
-          <ReviewMarketList
-            stores={stores.data ?? []}
-            selectedId={taskId}
-            onSelect={(id) => {
-              setTaskId(id);
-              setSelectedId(null);
-            }}
-          />
-        )}
-        <div className="flex min-w-0 flex-col gap-4">
-          {store === null ? (
-            <EmptyState
-              title={
-                stores.data?.length === 0
-                  ? t("review_screen.no_markets")
-                  : t("review_screen.pick_market")
-              }
+      {waves.error ? (
+        <QueryErrorState error={waves.error} onRetry={() => void waves.refetch()} />
+      ) : null}
+      {noWaves ? (
+        <EmptyState
+          icon={appIcons.time}
+          title={t("review_screen.no_waves")}
+          description={t("review_screen.no_waves_text")}
+        />
+      ) : (
+        <div
+          className={cn(
+            "grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]",
+            // Третья колонка — только когда открыта панель строки, иначе таблица сжимается впустую.
+            panel && !isMobile && "xl:grid-cols-[16rem_minmax(0,1fr)_22rem]",
+          )}
+        >
+          {stores.isPending && currentWave !== null ? (
+            <Skeleton className="h-64 w-full rounded-card" />
+          ) : stores.error ? (
+            <QueryErrorState
+              error={stores.error}
+              onRetry={() => void stores.refetch()}
+              variant="block"
             />
           ) : (
-            <>
-              <MarketHeader store={store} />
-              <ReviewRowsSection
-                key={store.task_id}
-                rows={rows.data ?? []}
-                loading={rows.isPending}
-                filter={filter}
-                onFilterChange={setFilter}
-                editable={editable}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
-                onReturn={setReturning}
-              />
-            </>
+            <ReviewMarketList
+              stores={stores.data ?? []}
+              selectedId={taskId}
+              onSelect={(id) => {
+                setTaskId(id);
+                setSelectedId(null);
+              }}
+            />
           )}
+          <div className="flex min-w-0 flex-col gap-4">
+            {store === null ? (
+              <EmptyState
+                title={
+                  stores.data?.length === 0
+                    ? t("review_screen.no_markets")
+                    : t("review_screen.pick_market")
+                }
+              />
+            ) : (
+              <>
+                <MarketHeader store={store} />
+                <ReviewRowsSection
+                  key={store.task_id}
+                  rows={rows.data ?? []}
+                  loading={rows.isPending}
+                  error={rows.error}
+                  onRetry={() => void rows.refetch()}
+                  canSend={store.send_block === null}
+                  filter={filter}
+                  onFilterChange={setFilter}
+                  editable={editable}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                  onReturn={setReturning}
+                />
+              </>
+            )}
+          </div>
+          {!isMobile && panel ? (
+            <aside className="rounded-card border border-border bg-surface-1 p-4 xl:col-start-3 max-xl:lg:col-span-2">
+              {panel}
+            </aside>
+          ) : null}
         </div>
-        {!isMobile && panel ? (
-          <aside className="rounded-card border border-border bg-surface-1 p-4 xl:col-start-3 max-xl:lg:col-span-2">
-            {panel}
-          </aside>
-        ) : null}
-      </div>
+      )}
       {isMobile ? (
         <ResponsiveDialog
           open={selected !== null}

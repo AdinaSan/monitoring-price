@@ -103,7 +103,13 @@
     "empty": "No active sessions"
   },
   "states": {
-    "load_error_title": "Could not load the data"
+    "load_error_title": "Could not load the data",
+    "offline_title": "No connection",
+    "offline_text": "Data on the screen may be out of date and changes won’t be saved. Once the connection is back, the data will refresh by itself.",
+    "crash_title": "Something went wrong",
+    "crash_text": "The page didn’t open. Reloading usually helps — for example, if the app was just updated.",
+    "reload": "Reload page",
+    "to_dashboard": "To dashboard"
   },
   "role_desc": {
     "manager": "Runs the wave and reviews rows: tasks, operators, accept, correct, return",
@@ -1450,7 +1456,15 @@
     "system": "System",
     "hotkeys": "Keys: ↑ ↓ — row, A — accept, R — return, Space — select",
     "details_title": "Row",
-    "block_rows_not_marked": "Not every SKU is marked — the store target isn’t met"
+    "block_rows_not_marked": "Not every SKU is marked — the store target isn’t met",
+    "show_all_rows": "Show all rows",
+    "empty_all_title": "This store has no rows",
+    "empty_warnings_title": "No warnings",
+    "empty_not_checked_title": "All rows are checked",
+    "empty_rework_title": "No rows in rework",
+    "empty_can_send": "You can send the store for approval.",
+    "load_waves_error": "Couldn’t load waves",
+    "no_waves_text": "Waves are created by the basket schedules. Once operators collect the stores of the first wave, they will appear here."
   },
   "export_screen": {
     "wave": "Wave",

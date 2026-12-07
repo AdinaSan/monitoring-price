@@ -5,12 +5,18 @@ import { isAcceptable, useAcceptRow, useAcceptRows } from "@/entities/review";
 import { reviewErrorText } from "@/features/review-actions";
 import { REVIEW_ROW_FILTERS, type ReviewRow, type ReviewRowFilter } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
+import { QueryErrorState } from "@/shared/ui";
 import { ReviewRowCards, ReviewRowsTable } from "@/widgets/review-rows";
 import { useReviewHotkeys } from "../model/use-review-hotkeys";
+import { ReviewRowsEmpty } from "./ReviewRowsEmpty";
 
 export interface ReviewRowsSectionProps {
   rows: readonly ReviewRow[];
   loading: boolean;
+  error: unknown;
+  onRetry: () => void;
+  /** Маркет можно передать на утверждение — подсказка в пустом состоянии. */
+  canSend: boolean;
   filter: ReviewRowFilter;
   onFilterChange: (filter: ReviewRowFilter) => void;
   editable: boolean;
@@ -23,6 +29,9 @@ export interface ReviewRowsSectionProps {
 export function ReviewRowsSection({
   rows: list,
   loading,
+  error,
+  onRetry,
+  canSend,
   filter,
   onFilterChange,
   editable,
@@ -103,6 +112,14 @@ export function ReviewRowsSection({
       </div>
       {loading ? (
         <Skeleton className="h-40 w-full rounded-card" />
+      ) : error ? (
+        <QueryErrorState error={error} onRetry={onRetry} variant="block" />
+      ) : list.length === 0 ? (
+        <ReviewRowsEmpty
+          filter={filter}
+          canSend={canSend}
+          onShowAll={() => onFilterChange("all")}
+        />
       ) : isMobile ? (
         <ReviewRowCards {...props} />
       ) : (

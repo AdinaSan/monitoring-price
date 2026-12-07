@@ -5,6 +5,7 @@ import { ROUTE_PERMISSION, type GuardedRoute } from "@/shared/config/access";
 import { ROUTES } from "@/shared/config/routes";
 import { RequireAuth, RequirePermission } from "./guards";
 import { lazyPage } from "./lazy-page";
+import { RouteErrorScreen } from "./RouteErrorScreen";
 import { RouteFallback } from "./RouteFallback";
 
 /** Страница раздела под охраной права из `ROUTE_PERMISSION`. */
@@ -18,6 +19,7 @@ function guarded(path: GuardedRoute, load: Parameters<typeof lazyPage>[1]): Rout
 export const router = createBrowserRouter([
   {
     hydrateFallbackElement: <RouteFallback />,
+    errorElement: <RouteErrorScreen />,
     children: [
       lazyPage(ROUTES.login, () => import("@/pages/login").then((m) => m.LoginPage)),
       {

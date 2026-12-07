@@ -103,7 +103,13 @@
     "empty": "Faol seanslar yöq"
   },
   "states": {
-    "load_error_title": "Maʼlumotlarni yuklab bölmadi"
+    "load_error_title": "Maʼlumotlarni yuklab bölmadi",
+    "offline_title": "Aloqa yöq",
+    "offline_text": "Ekrandagi maʼlumotlar eskirgan bölişi mumkin, özgarişlar saqlanmaydi. Aloqa tiklanganda maʼlumotlar özi yangilanadi.",
+    "crash_title": "Nimadir notöğri ketdi",
+    "crash_text": "Sahifa oçilmadi. Odatda uni yangilaş yordam beradi — masalan, ilova hozirgina yangilangan bölsa.",
+    "reload": "Sahifani yangilaş",
+    "to_dashboard": "Boşqaruv paneliga"
   },
   "role_desc": {
     "manager": "Davrni boşqaradi va qatorlarni tekşiradi: topşiriqlar, operatorlar, qabul qiliş, tuzatiş, qaytariş",
@@ -1450,7 +1456,15 @@
     "system": "Tizim",
     "hotkeys": "Tugmalar: ↑ ↓ — qator, A — qabul qiliş, R — qaytariş, böş joy — tanlaş",
     "details_title": "Qator",
-    "block_rows_not_marked": "Hamma SKU belgilanmagan — dökon maqsadi bajarilmagan"
+    "block_rows_not_marked": "Hamma SKU belgilanmagan — dökon maqsadi bajarilmagan",
+    "show_all_rows": "Barça qatorlarni körsatiş",
+    "empty_all_title": "Dökonda qatorlar yöq",
+    "empty_warnings_title": "Ogohlantirişlar yöq",
+    "empty_not_checked_title": "Barça qatorlar tekşirilgan",
+    "empty_rework_title": "Qayta işlaşdagi qatorlar yöq",
+    "empty_can_send": "Dökonni tasdiqlaşga yuboriş mumkin.",
+    "load_waves_error": "Davrlarni yuklab bölmadi",
+    "no_waves_text": "Davrlar savatlar jadvali böyiça yaratiladi. Operatorlar birinçi davr dökonlarini yiğişganda, ular şu yerda paydo böladi."
   },
   "export_screen": {
     "wave": "Davr",
