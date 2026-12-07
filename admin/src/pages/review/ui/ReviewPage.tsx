@@ -40,7 +40,7 @@ export function ReviewPage() {
   ) : null;
 
   return (
-    <main className="flex flex-col gap-4 p-4 lg:p-6">
+    <div className="flex flex-col gap-4 p-4 lg:p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-page-title max-lg:text-section-title">{t("nav.review")}</h1>
         <ResponsiveSelect
@@ -121,6 +121,6 @@ export function ReviewPage() {
         row={returning}
         onOpenChange={(open) => (open ? undefined : setReturning(null))}
       />
-    </main>
+    </div>
   );
 }

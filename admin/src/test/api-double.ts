@@ -4,6 +4,7 @@ import { delegateBaskets, delegateImports } from "@/shared/api/delegate-baskets"
 import { delegateAssignments } from "@/shared/api/delegate-assignments";
 import { delegateMetrics } from "@/shared/api/delegate-metrics";
 import { delegateReview } from "@/shared/api/delegate-review";
+import { delegateExports } from "@/shared/api/delegate-exports";
 import { delegateNotifications } from "@/shared/api/delegate-notifications";
 import { createMockAdminApi } from "@/shared/api/mock";
 
@@ -51,4 +52,5 @@ export const delegatingAdminApi: AdminApi = {
   ...delegateAssignments(() => Promise.resolve(current)),
   ...delegateNotifications(() => Promise.resolve(current)),
   ...delegateReview(() => Promise.resolve(current)),
+  ...delegateExports(() => Promise.resolve(current)),
 };

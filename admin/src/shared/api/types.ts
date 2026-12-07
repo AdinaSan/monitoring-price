@@ -5,6 +5,7 @@ export * from "./types-assignments";
 export * from "./types-notifications";
 export * from "./types-metrics";
 export * from "./types-review";
+export * from "./types-exports";
 
 type Schemas = components["schemas"];
 

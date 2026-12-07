@@ -1,5 +1,38 @@
-import { SectionPlaceholder } from "@/widgets/section-placeholder";
+import { useTranslation } from "react-i18next";
+import { regionName, useRegions } from "@/entities/region";
+import { useReviewWaves } from "@/entities/review";
+import { CreateExportForm } from "@/features/create-export";
+import type { Wave } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
+import { PageTitle } from "@/shared/ui";
+import { ExportHistory } from "@/widgets/export-history";
 
+/**
+ * «Экспорт» (AD-5.08, макет Export): форма выгрузки xlsx по волне и история выгрузок
+ * со скачиванием, повтором упавших и отзывом временных ссылок на фото.
+ */
 export function ExportPage() {
-  return <SectionPlaceholder titleKey="common.export" />;
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const waves = useReviewWaves();
+  const regions = useRegions();
+  const waveList = waves.data?.items ?? [];
+  const label = (wave: Wave) =>
+    t("export_screen.wave_option", { basket: wave.basket.code, number: wave.number });
+  const waveLabel = (waveId: string) => {
+    const wave = waveList.find((item) => item.id === waveId);
+    return wave ? label(wave) : "";
+  };
+  const regionLabel = (regionId: string) => {
+    const region = regions.data?.find((item) => item.id === regionId);
+    return region ? regionName(region, locale) : "";
+  };
+
+  return (
+    <div className="flex flex-col gap-6 p-4 lg:p-6">
+      <PageTitle>{t("common.export")}</PageTitle>
+      <CreateExportForm waves={waveList} wavesPending={waves.isPending} waveLabel={label} />
+      <ExportHistory waveLabel={waveLabel} regionLabel={regionLabel} />
+    </div>
+  );
 }

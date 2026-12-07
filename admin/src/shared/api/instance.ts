@@ -6,6 +6,7 @@ import { delegateBaskets, delegateImports } from "./delegate-baskets";
 import { delegateAssignments } from "./delegate-assignments";
 import { delegateMetrics } from "./delegate-metrics";
 import { delegateReview } from "./delegate-review";
+import { delegateExports } from "./delegate-exports";
 import { delegateNotifications } from "./delegate-notifications";
 import { createRealAdminApi } from "./real/real-admin-api";
 
@@ -51,4 +52,5 @@ export const adminApi: AdminApi = {
   ...delegateAssignments(() => implementation),
   ...delegateNotifications(() => implementation),
   ...delegateReview(() => implementation),
+  ...delegateExports(() => implementation),
 };

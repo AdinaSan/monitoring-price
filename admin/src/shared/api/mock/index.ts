@@ -17,6 +17,7 @@ import { createParameterHandlers } from "./parameters";
 import { createPromoTypeHandlers } from "./promo-types";
 import { createRegionStoreHandlers } from "./region-stores";
 import { createReviewHandlers } from "./review";
+import { createExportHandlers } from "./exports";
 import { createStoreHandlers } from "./stores";
 import { createOperatorHandlers } from "./operators";
 import { seedOperators } from "./operators-seed";
@@ -105,5 +106,6 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createAssignmentHandlers(ctx, baskets, locations),
     ...createNotificationHandlers(ctx),
     ...createReviewHandlers(ctx, baskets),
+    ...createExportHandlers(ctx, baskets),
   };
 }
