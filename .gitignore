@@ -20,6 +20,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!.env.*.example
 
 # Runtime data
 backend/storage/

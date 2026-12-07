@@ -1,7 +1,10 @@
 # Сборки и зависимости
 dist
+dist-e2e
 node_modules
 coverage
+playwright-report
+test-results
 
 # Сгенерированный код и схемы
 **/generated/**
