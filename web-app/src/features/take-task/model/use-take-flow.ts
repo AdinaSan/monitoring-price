@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { rowKeys } from "@/entities/sku";
 import { taskKeys } from "@/entities/task";
 import {
   collectionErrorMessage,
@@ -92,7 +93,12 @@ export function useTakeFlow({ onTaken }: UseTakeFlowOptions) {
       const taken = await mutation.mutateAsync({ task, releaseCurrent });
       setSheet(null);
       haptics.notify("success");
-      await refreshTasks();
+      // Строки маркета в кэше могли остаться от потерянной блокировки (`lock: null`): без обновления
+      // список сразу решил бы, что маркет не за оператором, и вернул на «Блокировка истекла».
+      await Promise.all([
+        refreshTasks(),
+        client.refetchQueries({ queryKey: rowKeys.task(taken.id) }),
+      ]);
       onTaken(taken);
     } catch (error) {
       handleFailure(error, task);

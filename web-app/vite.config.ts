@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
 
-/** Предупреждение о размере чанка отключено до оптимизации бандла (WA-6.02). */
+/** Предупреждение Vite о чанке (КБ, без сжатия); точный бюджет gzip проверяет `scripts/check-bundle-size.ts` (WA-6.02). */
 const CHUNK_LIMIT_KB = 1000;
 
 const DEFAULT_API_PROXY_TARGET = "http://localhost:3000";
