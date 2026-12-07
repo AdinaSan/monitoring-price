@@ -58,6 +58,8 @@ function call(
       return `(${parts.map((part) => `(${part}<>0)`).join('+')}>0)`;
     case FormulaFunction.Not:
       return `(${parts.join('')}=0)`;
+    case FormulaFunction.Na:
+      return 'NA()';
     default:
       return aggregate(fn, args, refs);
   }

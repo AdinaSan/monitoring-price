@@ -103,4 +103,6 @@ export const ERROR_MESSAGES_UZ: Record<ErrorCode, string> = {
   PHOTO_FILE_INVALID:
     'Fayl rasmga oʻxshamaydi. Narx yorligʻini qayta suratga oling.',
   PHOTO_LINK_INVALID: 'Rasm havolasi eskirgan. Ekranni yangilang.',
+  METRIC_FORMULA_INVALID: 'Formulada xato bor. Belgilangan joyni tuzating.',
+  METRIC_CODE_TAKEN: 'Bu kodli metrika allaqachon bor. Boshqa kod tanlang.',
 };

@@ -70,3 +70,21 @@ export enum SystemParameterType {
   /** Время суток `HH:MM` в часовом поясе APP_TZ. */
   TimeOfDay = 'time_of_day',
 }
+
+/** Формат показа метрики (BE-5.17): число, проценты (0,25 → 25 %), сумы. */
+export enum MetricFormat {
+  Number = 'number',
+  Percent = 'percent',
+  Sum = 'sum',
+}
+
+/** Уровень, на котором метрика считается: по каким строкам группируется расчёт (BE-5.17). */
+export enum MetricLevel {
+  Sku = 'sku',
+  Competitor = 'competitor',
+  Basket = 'basket',
+  Category = 'category',
+  Km = 'km',
+  Region = 'region',
+  Wave = 'wave',
+}

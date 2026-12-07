@@ -75,6 +75,8 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   // photos
   [ErrorCode.PHOTO_FILE_INVALID]: HttpStatus.UNPROCESSABLE_ENTITY,
   [ErrorCode.PHOTO_LINK_INVALID]: HttpStatus.FORBIDDEN,
+  [ErrorCode.METRIC_FORMULA_INVALID]: HttpStatus.UNPROCESSABLE_ENTITY,
+  [ErrorCode.METRIC_CODE_TAKEN]: HttpStatus.CONFLICT,
 };
 
 /** Тексты ошибок по языкам. */

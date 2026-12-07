@@ -21,6 +21,8 @@ export enum FormulaField {
   RegularPrice = 'regular_price',
   /** Объём продаж SKU по всей сети за 10 дней до волны, шт. */
   SalesQty = 'sales_qty',
+  /** Медиана рынка по SKU — значение метрики `market_median` для этого SKU, сум. */
+  MarketMedian = 'market_median',
   /** Закупочная цена SKU, сум (только для офиса). */
   PurchasePrice = 'purchase_price',
   /** Товар найден у конкурента и цена идёт в сравнение. */
@@ -42,6 +44,7 @@ export const FORMULA_FIELD_TYPES: Readonly<
   [FormulaField.PricePerOurPack]: FormulaFieldType.Number,
   [FormulaField.RegularPrice]: FormulaFieldType.Number,
   [FormulaField.SalesQty]: FormulaFieldType.Number,
+  [FormulaField.MarketMedian]: FormulaFieldType.Number,
   [FormulaField.PurchasePrice]: FormulaFieldType.Number,
   [FormulaField.Found]: FormulaFieldType.Boolean,
   [FormulaField.IsAnalog]: FormulaFieldType.Boolean,

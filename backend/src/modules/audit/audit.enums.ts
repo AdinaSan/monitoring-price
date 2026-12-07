@@ -30,6 +30,8 @@ export enum AuditEntity {
   // notifications
   /** Шаблоны уведомлений: тексты и включение (BE-4.09). */
   NotificationTemplates = 'notification_templates',
+  /** Справочник метрик и формул (BE-5.17). */
+  Metrics = 'metrics',
 }
 
 /** Код действия в журнале аудита. */

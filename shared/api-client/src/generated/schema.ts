@@ -2118,6 +2118,127 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Метрики и формулы
+         * @description Метрики для экрана «Настройки → Метрики и формулы» (суперадмин, право `settings.manage`).
+         *
+         *     - Сначала стандартные метрики из ТЗ в порядке экрана (PI, медиана рынка, PI к медиане, мин. и макс. цена, отклонение, покрытие, доли аналогов и промо, «дешевле / дороже / равно», средняя разница), затем свои — по дате создания.
+         *     - `is_customized` — стандартную метрику меняли; `default_formula` — её формула по умолчанию.
+         *     - Формулы действуют глобально: PI, дашборды, индексы, отчёты и выгрузка xlsx (BE-5.18).
+         */
+        get: operations["metricsList"];
+        put?: never;
+        /**
+         * Добавить метрику
+         * @description Добавляет свою метрику. Пишется в журнал аудита.
+         *
+         *     - Формула проверяется: ошибка — 422 `METRIC_FORMULA_INVALID`, `details`: `issue`, `position`, `token` (как в `/check`).
+         *     - Код уникален навсегда, включая стандартные и удалённые метрики: занят — 409 `METRIC_CODE_TAKEN`.
+         */
+        post: operations["metricsCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Поля и функции формул
+         * @description Поля строки «SKU × конкурент» и функции, доступные в формулах, с подсказками на 3 языках — для редактора формул.
+         */
+        get: operations["metricsCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Проверить формулу
+         * @description Проверяет формулу без сохранения — для подсветки ошибок по мере ввода.
+         *
+         *     - Ответ всегда 200: `valid`, причина `issue` с позицией символа, поля формулы и пример той же формулы в Excel.
+         */
+        post: operations["metricsCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Удалить свою метрику
+         * @description Удаляет свою метрику (в архив; код остаётся занятым). Стандартную удалить нельзя — 409 `CONFLICT` (`details.reason = standard_metric`). Пишется в журнал аудита.
+         */
+        delete: operations["metricsRemove"];
+        options?: never;
+        head?: never;
+        /**
+         * Изменить метрику
+         * @description Меняет название, формулу, формат или знаки; у своей метрики — и уровень. Пишется в журнал аудита.
+         *
+         *     - Смена формулы повышает `version`; уже посчитанные PI хранят версию, по которой посчитаны, пересчёт — по кнопке (Q-48).
+         *     - Формула с ошибкой — 422 `METRIC_FORMULA_INVALID`; уровень стандартной метрики — 422 `VALIDATION_FAILED` (`standard_level_fixed`).
+         *     - Значение, совпавшее со значением по умолчанию, хранится как «по умолчанию»: обновится вместе с ним.
+         */
+        patch: operations["metricsUpdate"];
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/{code}/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Вернуть стандартную метрику
+         * @description Возвращает стандартную метрику к значениям из ТЗ (если формула менялась — новая версия). Своя метрика — 409 `CONFLICT` (`details.reason = not_standard`). Пишется в журнал аудита.
+         */
+        post: operations["metricsReset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -3334,7 +3455,7 @@ export interface components {
              * @example VALIDATION_FAILED
              * @enum {string}
              */
-            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID";
+            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
             /**
              * @description Сообщение для пользователя на русском.
              * @example Данные не прошли проверку.
@@ -6356,6 +6477,255 @@ export interface components {
              */
             threshold_seconds: number;
         };
+        MetricList: {
+            /** @description Стандартные, затем свои метрики. */
+            items: components["schemas"]["Metric"][];
+        };
+        /** @description Метрика дашбордов, индексов и выгрузки. */
+        Metric: {
+            /**
+             * @description Код метрики, неизменяемый.
+             * @example pi
+             */
+            code: string;
+            name: components["schemas"]["MetricName"];
+            /**
+             * @description Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.
+             * @example number
+             * @enum {string}
+             */
+            format: "number" | "percent" | "sum";
+            /**
+             * @description Знаков после запятой при показе (PI — 2, ТЗ Q-41).
+             * @example 2
+             */
+            decimals: number;
+            /**
+             * @description По каким строкам считается: `sku` — по конкурентам одного SKU; `competitor` — по SKU одного конкурента; `basket`, `category`, `km`, `region`, `wave` — по всем строкам разреза.
+             * @example competitor
+             * @enum {string}
+             */
+            level: "sku" | "competitor" | "basket" | "category" | "km" | "region" | "wave";
+            /**
+             * @description Стандартная метрика из ТЗ: её можно изменить и сбросить, но не удалить.
+             * @example true
+             */
+            is_standard: boolean;
+            /**
+             * @description Стандартная метрика изменена офисом (не по умолчанию). У своих метрик — false.
+             * @example false
+             */
+            is_customized: boolean;
+            /**
+             * @description Формула по умолчанию у стандартной метрики; null — своя метрика.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            default_formula: string | null;
+            /**
+             * @description Поля строки, которые читает формула.
+             * @example [
+             *       "our_price",
+             *       "sales_qty",
+             *       "found"
+             *     ]
+             */
+            fields: ("our_price" | "competitor_price" | "shelf_price" | "price_per_our_pack" | "regular_price" | "sales_qty" | "market_median" | "purchase_price" | "found" | "is_analog" | "is_promo" | "is_bazaar")[];
+            /**
+             * @description Версия формулы: растёт при каждой её смене; посчитанный PI хранит версию (BE-5.18).
+             * @example 1
+             */
+            version: number;
+            /**
+             * Format: date-time
+             * @description Когда офис последний раз менял метрику; null — не менял.
+             * @example null
+             */
+            updated_at: string | null;
+        };
+        /** @description Название метрики на 3 языках. */
+        MetricName: {
+            /**
+             * @description Русский.
+             * @example Прайс-индекс (PI)
+             */
+            ru: string;
+            /**
+             * @description Узбекский (латиница).
+             * @example Narx indeksi (PI)
+             */
+            uz: string;
+            /**
+             * @description Английский.
+             * @example Price index (PI)
+             */
+            en: string;
+        };
+        /** @description Поля и функции для редактора формул. */
+        FormulaCatalog: {
+            fields: {
+                /**
+                 * @description Имя поля в формуле.
+                 * @example our_price
+                 * @enum {string}
+                 */
+                name: "our_price" | "competitor_price" | "shelf_price" | "price_per_our_pack" | "regular_price" | "sales_qty" | "market_median" | "purchase_price" | "found" | "is_analog" | "is_promo" | "is_bazaar";
+                /**
+                 * @description `number` — число (пусто — строка не входит в агрегат); `boolean` — да/нет (пусто — нет).
+                 * @example number
+                 * @enum {string}
+                 */
+                type: "number" | "boolean";
+                description: components["schemas"]["FormulaHint"];
+            }[];
+            functions: {
+                /**
+                 * @description Функция.
+                 * @example SUM
+                 * @enum {string}
+                 */
+                name: "SUM" | "AVERAGE" | "MEDIAN" | "MIN" | "MAX" | "COUNT" | "IF" | "ROUND" | "ABS" | "AND" | "OR" | "NOT" | "NA";
+                /**
+                 * @description `aggregate` — считает по строкам группы; `scalar` — над значениями.
+                 * @example aggregate
+                 * @enum {string}
+                 */
+                kind: "aggregate" | "scalar";
+                /**
+                 * @description Наименьшее число аргументов.
+                 * @example 1
+                 */
+                min_args: number;
+                /**
+                 * @description Наибольшее; null — без предела.
+                 * @example 2
+                 */
+                max_args: number | null;
+                description: components["schemas"]["FormulaHint"];
+            }[];
+        };
+        /** @description Подсказка на 3 языках. */
+        FormulaHint: {
+            /** @description Русский. */
+            ru: string;
+            /** @description Узбекский (латиница). */
+            uz: string;
+            /** @description Английский. */
+            en: string;
+        };
+        CheckFormulaRequest: {
+            /**
+             * @description Формула для проверки (не сохраняется).
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+        };
+        /** @description Итог проверки формулы. */
+        FormulaCheck: {
+            /**
+             * @description Формулу можно сохранить.
+             * @example true
+             */
+            valid: boolean;
+            /**
+             * @description Причина отказа; null — формула верна.
+             * @example null
+             */
+            issue: components["schemas"]["FormulaIssue"] | null;
+            /**
+             * @description Поля, которые читает верная формула; пусто — при ошибке.
+             * @example [
+             *       "our_price",
+             *       "sales_qty",
+             *       "found"
+             *     ]
+             */
+            fields: ("our_price" | "competitor_price" | "shelf_price" | "price_per_our_pack" | "regular_price" | "sales_qty" | "market_median" | "purchase_price" | "found" | "is_analog" | "is_promo" | "is_bazaar")[];
+            /**
+             * @description Пример той же формулы в Excel для строк 2–101 (поля по столбцам в порядке списка полей) — для подсказки офису; null — при ошибке.
+             * @example IFERROR(SUM(IF(…)),"")
+             */
+            excel: string | null;
+        };
+        /** @description Почему формула не принята. */
+        FormulaIssue: {
+            /**
+             * @description Причина: `empty` — пусто; `too_long` — длиннее предела; `unexpected_character` — недопустимый символ; `unexpected_token` — лишний элемент; `unexpected_end` — формула оборвалась (нет `)` или аргумента); `unknown_name` — нет такого поля; `unknown_function` — нет такой функции; `argument_count` — не то число аргументов; `field_outside_aggregate` — поле вне `SUM`/`AVERAGE`/…; `nested_aggregate` — агрегат внутри агрегата; `no_aggregate` — нет ни одного агрегата; `too_deep` — слишком глубокая вложенность.
+             * @example unknown_name
+             * @enum {string}
+             */
+            issue: "empty" | "too_long" | "unexpected_character" | "unexpected_token" | "unexpected_end" | "unknown_name" | "unknown_function" | "argument_count" | "field_outside_aggregate" | "nested_aggregate" | "no_aggregate" | "too_deep";
+            /**
+             * @description Позиция символа в формуле (с 0) — для подсветки в редакторе.
+             * @example 4
+             */
+            position: number;
+            /**
+             * @description Имя поля, функции или символ, на котором ошибка; null — нет.
+             * @example price
+             */
+            token: string | null;
+        };
+        CreateMetricRequest: {
+            /**
+             * @description Код: строчные латинские буквы, цифры и `_`, с буквы, 2–49 символов. Уникален, включая удалённые.
+             * @example pi_promo
+             */
+            code: string;
+            name: components["schemas"]["MetricName"];
+            /**
+             * @description Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.
+             * @example number
+             * @enum {string}
+             */
+            format: "number" | "percent" | "sum";
+            /**
+             * @description Знаков после запятой при показе (PI — 2, ТЗ Q-41).
+             * @example 2
+             */
+            decimals: number;
+            /**
+             * @description По каким строкам считается: `sku` — по конкурентам одного SKU; `competitor` — по SKU одного конкурента; `basket`, `category`, `km`, `region`, `wave` — по всем строкам разреза.
+             * @example competitor
+             * @enum {string}
+             */
+            level: "sku" | "competitor" | "basket" | "category" | "km" | "region" | "wave";
+        };
+        /** @description Передаются только меняемые поля. */
+        UpdateMetricRequest: {
+            name?: components["schemas"]["MetricName"];
+            /**
+             * @description Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula?: string;
+            /**
+             * @description Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.
+             * @example number
+             * @enum {string}
+             */
+            format?: "number" | "percent" | "sum";
+            /**
+             * @description Знаков после запятой при показе (PI — 2, ТЗ Q-41).
+             * @example 2
+             */
+            decimals?: number;
+            /**
+             * @description Уровень — только у своей метрики; у стандартной 422 `VALIDATION_FAILED` (`standard_level_fixed`).
+             * @example competitor
+             * @enum {string}
+             */
+            level?: "sku" | "competitor" | "basket" | "category" | "km" | "region" | "wave";
+        };
         /** @description Постраничный список. */
         BasketPage: {
             /** @description Элементы текущей страницы. */
@@ -8267,7 +8637,7 @@ export interface components {
              * @example BASKET_NOTHING_TO_COLLECT
              * @enum {string}
              */
-            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID";
+            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
         };
         /** @description Волна, закрытая по сроку. */
         SchedulerTickClosedWave: {
@@ -9447,7 +9817,7 @@ export interface operations {
                 /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
                 page_size?: number;
                 /** @description Сущность (имя таблицы): `users` — сотрудники, `sessions` — сеансы. */
-                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates";
+                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates" | "metrics";
                 /** @description Идентификатор конкретного объекта сущности. */
                 entity_id?: string;
                 /** @description Кто совершил действие (id сотрудника). */
@@ -19206,6 +19576,526 @@ export interface operations {
              *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
              */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Все метрики. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsCreate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMetricRequest"];
+            };
+        };
+        responses: {
+            /** @description Метрика. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Metric"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `METRIC_CODE_TAKEN` — Метрика с таким кодом уже есть. Выберите другой код. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Справочник для редактора. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormulaCatalog"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckFormulaRequest"];
+            };
+        };
+        responses: {
+            /** @description Итог проверки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormulaCheck"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Код метрики. */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Метрика удалена (в архив). */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Код метрики. */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMetricRequest"];
+            };
+        };
+        responses: {
+            /** @description Метрика. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Metric"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    metricsReset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Код метрики. */
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Метрика. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Metric"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -138,6 +138,8 @@ function call(
         ? values.every(Boolean)
         : values.some(Boolean);
     }
+    case FormulaFunction.Na:
+      return null;
     case FormulaFunction.Not: {
       const value = toBoolean(arg(0));
       return value === null ? null : !value;

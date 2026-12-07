@@ -12,6 +12,8 @@ export enum FormulaFunction {
   And = 'AND',
   Or = 'OR',
   Not = 'NOT',
+  /** Нет значения: результат пуст (в Excel — `NA()`, ячейка пуста через `IFERROR`). */
+  Na = 'NA',
 }
 
 export enum FunctionKind {
@@ -79,6 +81,7 @@ export const FUNCTION_SPECS: Readonly<Record<FormulaFunction, FunctionSpec>> = {
     maxArgs: null,
   },
   [FormulaFunction.Not]: { kind: FunctionKind.Scalar, minArgs: 1, maxArgs: 1 },
+  [FormulaFunction.Na]: { kind: FunctionKind.Scalar, minArgs: 0, maxArgs: 0 },
 };
 
 const FUNCTION_NAMES: ReadonlySet<string> = new Set(

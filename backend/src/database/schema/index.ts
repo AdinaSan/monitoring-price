@@ -39,3 +39,4 @@ export * from './settings';
 // locks
 export * from './bot-outbox';
 export * from './bot-status';
+export * from './metrics';

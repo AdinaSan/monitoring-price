@@ -90,4 +90,9 @@ export enum ErrorCode {
   PHOTO_FILE_INVALID = 'PHOTO_FILE_INVALID',
   /** 403: подпись ссылки на фото неверна или срок истёк. */
   PHOTO_LINK_INVALID = 'PHOTO_LINK_INVALID',
+  // metrics
+  /** 422: формула метрики не разобрана или не прошла проверку; `details`: `issue`, `position`, `token`. */
+  METRIC_FORMULA_INVALID = 'METRIC_FORMULA_INVALID',
+  /** 409: метрика с таким кодом уже есть (в том числе удалённая или стандартная). */
+  METRIC_CODE_TAKEN = 'METRIC_CODE_TAKEN',
 }

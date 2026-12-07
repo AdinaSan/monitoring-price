@@ -22,6 +22,7 @@ import { SkusModule } from './modules/skus/skus.module';
 import { SkuImportModule } from './modules/sku-import/sku-import.module';
 import { PromoTypesModule } from './modules/promo-types/promo-types.module';
 import { BotStatusModule } from './modules/bot-status/bot-status.module';
+import { MetricsModule } from './modules/metrics/metrics.module';
 import { NotificationTemplatesModule } from './modules/notification-templates/notification-templates.module';
 import { OfficeMailModule } from './modules/office-mail/office-mail.module';
 import { BotInternalModule } from './modules/bot-internal/bot-internal.module';
@@ -87,6 +88,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     PromoTypesModule,
     NotificationTemplatesModule,
     BotStatusModule,
+    MetricsModule,
     OfficeMailModule,
     // waves
     BasketsModule,

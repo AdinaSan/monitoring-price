@@ -461,7 +461,8 @@
                 "store_assignments",
                 "queue_jobs",
                 "task_locks",
-                "notification_templates"
+                "notification_templates",
+                "metrics"
               ]
             }
           },
@@ -22200,6 +22201,1293 @@
         ]
       }
     },
+    "/api/v1/admin/metrics": {
+      "get": {
+        "description": "Метрики для экрана «Настройки → Метрики и формулы» (суперадмин, право `settings.manage`).\n\n- Сначала стандартные метрики из ТЗ в порядке экрана (PI, медиана рынка, PI к медиане, мин. и макс. цена, отклонение, покрытие, доли аналогов и промо, «дешевле / дороже / равно», средняя разница), затем свои — по дате создания.\n- `is_customized` — стандартную метрику меняли; `default_formula` — её формула по умолчанию.\n- Формулы действуют глобально: PI, дашборды, индексы, отчёты и выгрузка xlsx (BE-5.18).",
+        "operationId": "metricsList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Все метрики.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Метрики и формулы",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      },
+      "post": {
+        "description": "Добавляет свою метрику. Пишется в журнал аудита.\n\n- Формула проверяется: ошибка — 422 `METRIC_FORMULA_INVALID`, `details`: `issue`, `position`, `token` (как в `/check`).\n- Код уникален навсегда, включая стандартные и удалённые метрики: занят — 409 `METRIC_CODE_TAKEN`.",
+        "operationId": "metricsCreate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMetricRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Метрика.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metric"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`METRIC_CODE_TAKEN` — Метрика с таким кодом уже есть. Выберите другой код.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "METRIC_CODE_TAKEN": {
+                    "summary": "METRIC_CODE_TAKEN",
+                    "value": {
+                      "code": "METRIC_CODE_TAKEN",
+                      "message_ru": "Метрика с таким кодом уже есть. Выберите другой код.",
+                      "message_uz": "Bu kodli metrika allaqachon bor. Boshqa kod tanlang.",
+                      "message_en": "A metric with this code already exists. Choose another code.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "METRIC_FORMULA_INVALID": {
+                    "summary": "METRIC_FORMULA_INVALID",
+                    "value": {
+                      "code": "METRIC_FORMULA_INVALID",
+                      "message_ru": "Формула с ошибкой. Исправьте выделенное место.",
+                      "message_uz": "Formulada xato bor. Belgilangan joyni tuzating.",
+                      "message_en": "The formula has an error. Fix the highlighted place.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Добавить метрику",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/metrics/catalog": {
+      "get": {
+        "description": "Поля строки «SKU × конкурент» и функции, доступные в формулах, с подсказками на 3 языках — для редактора формул.",
+        "operationId": "metricsCatalog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Справочник для редактора.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormulaCatalog"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Поля и функции формул",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/metrics/check": {
+      "post": {
+        "description": "Проверяет формулу без сохранения — для подсветки ошибок по мере ввода.\n\n- Ответ всегда 200: `valid`, причина `issue` с позицией символа, поля формулы и пример той же формулы в Excel.",
+        "operationId": "metricsCheck",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckFormulaRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Итог проверки.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormulaCheck"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Проверить формулу",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/metrics/{code}": {
+      "patch": {
+        "description": "Меняет название, формулу, формат или знаки; у своей метрики — и уровень. Пишется в журнал аудита.\n\n- Смена формулы повышает `version`; уже посчитанные PI хранят версию, по которой посчитаны, пересчёт — по кнопке (Q-48).\n- Формула с ошибкой — 422 `METRIC_FORMULA_INVALID`; уровень стандартной метрики — 422 `VALIDATION_FAILED` (`standard_level_fixed`).\n- Значение, совпавшее со значением по умолчанию, хранится как «по умолчанию»: обновится вместе с ним.",
+        "operationId": "metricsUpdate",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Код метрики.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,48}$",
+              "description": "Код метрики.",
+              "example": "pi"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMetricRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Метрика.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metric"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Soʻralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "METRIC_FORMULA_INVALID": {
+                    "summary": "METRIC_FORMULA_INVALID",
+                    "value": {
+                      "code": "METRIC_FORMULA_INVALID",
+                      "message_ru": "Формула с ошибкой. Исправьте выделенное место.",
+                      "message_uz": "Formulada xato bor. Belgilangan joyni tuzating.",
+                      "message_en": "The formula has an error. Fix the highlighted place.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Изменить метрику",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      },
+      "delete": {
+        "description": "Удаляет свою метрику (в архив; код остаётся занятым). Стандартную удалить нельзя — 409 `CONFLICT` (`details.reason = standard_metric`). Пишется в журнал аудита.",
+        "operationId": "metricsRemove",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Код метрики.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,48}$",
+              "description": "Код метрики.",
+              "example": "pi"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Метрика удалена (в архив)."
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Soʻralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`CONFLICT` — Конфликт данных. Обновите страницу и повторите.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "CONFLICT": {
+                    "summary": "CONFLICT",
+                    "value": {
+                      "code": "CONFLICT",
+                      "message_ru": "Конфликт данных. Обновите страницу и повторите.",
+                      "message_uz": "Maʼlumotlar ziddiyati. Sahifani yangilang va qayta urinib koʻring.",
+                      "message_en": "Data conflict. Refresh the page and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Удалить свою метрику",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/metrics/{code}/reset": {
+      "post": {
+        "description": "Возвращает стандартную метрику к значениям из ТЗ (если формула менялась — новая версия). Своя метрика — 409 `CONFLICT` (`details.reason = not_standard`). Пишется в журнал аудита.",
+        "operationId": "metricsReset",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Код метрики.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,48}$",
+              "description": "Код метрики.",
+              "example": "pi"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Метрика.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metric"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`CONFLICT` — Конфликт данных. Обновите страницу и повторите.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "CONFLICT": {
+                    "summary": "CONFLICT",
+                    "value": {
+                      "code": "CONFLICT",
+                      "message_ru": "Конфликт данных. Обновите страницу и повторите.",
+                      "message_uz": "Maʼlumotlar ziddiyati. Sahifani yangilang va qayta urinib koʻring.",
+                      "message_en": "Data conflict. Refresh the page and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Вернуть стандартную метрику",
+        "tags": [
+          "Admin · Settings · Metrics"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/baskets": {
       "get": {
         "description": "Постраничный список корзин с расписанием, активной версией и счётчиками конкурентов и маркетов.\n\n- Кто вызывает: все офисные роли (`dashboard.view`) — списки корзин нужны фильтрам волн, проверки и экспорта.\n- Сортировка по коду. По умолчанию только действующие (`archive=active`).",
@@ -35116,7 +36404,7 @@
   },
   "info": {
     "title": "Korzinka Price Monitoring API",
-    "description": "REST API системы мониторинга цен Korzinka: Mini App оператора (Telegram), админка офиса и внутренний API бота.\n\nМашиночитаемый документ: `/api/docs/openapi.json` — по нему фронтенды генерируют типы и клиента.\n\n## Адреса и версии\n- Все маршруты: `/api/v<версия>/...`, текущая версия — `v1`.\n- `/api/v1/app/...` — Mini App, `/api/v1/admin/...` — админка, `/api/v1/health` — служебные.\n\n## Авторизация\n- **adminSession** — cookie-сессия админки после входа по логину и паролю.\n- **miniAppSession** — Bearer-токен Mini App, выдаётся после проверки подписи Telegram `initData`.\n- **serviceToken** — сервисный токен Telegram-бота в заголовке `X-Internal-Token`.\n\nПрава проверяются на сервере по роли и региону пользователя: у каждого метода админки в `x-required-permissions` — нужные права из матрицы (`GET /api/v1/admin/roles/matrix`), объект в чужом регионе — 403 `FORBIDDEN` с `details.reason = region_not_allowed`.\n\n**Cookie-сессия админки.** `POST /api/v1/admin/auth/login` ставит HttpOnly cookie `pm_admin_session` (SameSite=Lax, Secure в production); фронтенд шлёт запросы с `credentials: \"include\"`. Сессия продлевается при активности; без «Запомнить меня» гаснет после 12 ч бездействия, с ним — через 30 дней (параметры системы).\n\n**CSRF.** Изменяющие запросы админки (POST/PUT/PATCH/DELETE, включая вход) принимаются, только если `Origin` (или `Referer`) — адрес из CORS_ORIGINS или сам API; иначе 403 `ORIGIN_NOT_ALLOWED`.\n\n**Закупочная цена и оборот** (`purchase_price*`, `turnover*`, `sales_volume*`) приходят только в ответах админки и только с правом `purchase_price.view`; в Mini App — никогда.\n\n## Формат данных\n- JSON, имена полей — `snake_case`.\n- Дата и время — ISO 8601 со смещением (`2026-12-05T10:15:00+05:00`); бизнес-даты (волны, сроки промо) считаются в часовом поясе Asia/Tashkent.\n- Идентификаторы — UUID.\n- Единицы измерения (сум, г/кг, шт.) указаны в описании каждого поля.\n- Необязательное поле может отсутствовать; `null` допускается только там, где это явно указано (nullable).\n\n## Пагинация\nСписки принимают `page` (с 1) и `page_size` (по умолчанию 20, максимум 100) и возвращают `{ items, meta: { page, page_size, total, total_pages } }`.\n\n## Идемпотентность\nНебезопасные операции Mini App (сохранение строки, «Актуально», загрузка фото) требуют заголовок `Idempotency-Key` (UUID). Повтор запроса с тем же ключом возвращает сохранённый результат — офлайн-очередь может безопасно переотправлять изменения.\n\n## Трассировка\nКаждый ответ содержит заголовок `X-Request-Id`. Клиент может передать свой (до 128 символов: буквы, цифры, `_ . : -`), иначе сервер сгенерирует UUID. Указывайте его при обращении в поддержку.\n\n## Ошибки\nВсе ошибки возвращаются в едином формате `ErrorResponse`:\n`{ code, message_ru, message_uz, message_en, details }`. Ветвитесь по `code`; тексты готовы для показа пользователю.\nОшибки проверки входных данных — 422 `VALIDATION_FAILED` с `details.fields` по каждому полю.\n\n| Код | HTTP | Сообщение (RU) |\n| --- | --- | --- |\n| `BAD_REQUEST` | 400 | Некорректный запрос. |\n| `IDEMPOTENCY_KEY_MISSING` | 400 | Не передан заголовок Idempotency-Key. |\n| `UNAUTHORIZED` | 401 | Требуется вход в систему. |\n| `SESSION_EXPIRED` | 401 | Сессия истекла. Войдите снова. |\n| `TELEGRAM_INIT_DATA_INVALID` | 401 | Не удалось подтвердить вход через Telegram. Откройте приложение из бота заново. |\n| `AUTH_INVALID_CREDENTIALS` | 401 | Неверный логин или пароль. |\n| `FORBIDDEN` | 403 | Недостаточно прав для этого действия. |\n| `AUTH_ACCESS_DENIED` | 403 | Нет доступа к админке. Обратитесь к суперадмину. |\n| `ORIGIN_NOT_ALLOWED` | 403 | Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите. |\n| `OPERATOR_NOT_REGISTERED` | 403 | Вы ещё не вошли по ссылке-приглашению. Откройте ссылку от офиса в боте. |\n| `OPERATOR_REVOKED` | 403 | Доступ отключён офисом. Обратитесь к менеджеру. |\n| `NOT_FOUND` | 404 | Запрошенный объект не найден. |\n| `CONFLICT` | 409 | Конфликт данных. Обновите страницу и повторите. |\n| `TASK_LOCKED` | 409 | Маркет уже взят другим оператором. |\n| `ROW_VERSION_CONFLICT` | 409 | Строку уже изменил другой пользователь. Обновите данные и повторите. |\n| `IDEMPOTENCY_REQUEST_IN_PROGRESS` | 409 | Запрос с этим ключом идемпотентности ещё обрабатывается. |\n| `USER_ALREADY_EXISTS` | 409 | Сотрудник с таким логином или почтой уже есть. |\n| `LAST_SUPERADMIN` | 409 | Нельзя отключить или понизить последнего суперадмина. Сначала назначьте другого. |\n| `OPERATOR_PHONE_TAKEN` | 409 | Этот номер телефона уже есть в системе. |\n| `INVITATION_ALREADY_ACTIVE` | 409 | На этот номер уже есть действующее приглашение. Обновите страницу и повторите. |\n| `OPERATOR_STATE_CONFLICT` | 409 | Действие недоступно в текущем статусе оператора. Обновите страницу. |\n| `REGION_CODE_TAKEN` | 409 | Регион с таким кодом уже есть. |\n| `LOCATION_NAME_TAKEN` | 409 | Запись с таким названием или кодом уже есть. Измените значение. |\n| `LOCATION_IN_USE` | 409 | Нельзя архивировать: есть действующие связанные записи. Сначала архивируйте или перенесите их. |\n| `CATEGORY_HAS_SKUS` | 409 | Категорию нельзя архивировать: в ней есть действующие SKU. Перенесите или архивируйте их. |\n| `CATALOG_CODE_TAKEN` | 409 | Такой код уже занят. Укажите другой. |\n| `CATALOG_ITEM_ARCHIVED` | 409 | Запись в архиве. Сначала восстановите её. |\n| `CATALOG_ITEM_PROTECTED` | 409 | Это системный элемент, его нельзя удалить или архивировать. Его можно скрыть. |\n| `BASKET_CODE_TAKEN` | 409 | Корзина с таким кодом уже есть. |\n| `BASKET_ARCHIVED` | 409 | Корзина в архиве. Сначала восстановите её. |\n| `BASKET_NO_ACTIVE_VERSION` | 409 | У корзины нет активной версии — волну создать нельзя. |\n| `BASKET_NOTHING_TO_COLLECT` | 409 | В корзине нет конкурентов или маркетов для сбора. |\n| `WAVE_CLOSED` | 409 | Волна уже закрыта. |\n| `TASK_ASSIGNMENT_CONFLICT` | 409 | Назначение изменить нельзя: маркет уже взят в работу или собран. |\n| `QUEUE_JOB_NOT_FAILED` | 409 | Повторить можно только задачу с ошибкой. |\n| `ASSIGNMENT_OPERATOR_NOT_ELIGIBLE` | 422 | Этого оператора нельзя назначить на маркет: он отключён или работает в другом регионе. |\n| `IMPORT_HAS_ERRORS` | 409 | В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется. |\n| `IMPORT_ALREADY_APPLIED` | 409 | Загрузка уже применена — отменить её нельзя. |\n| `IMPORT_OUTDATED` | 409 | Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова. |\n| `IMPORT_EXPIRED` | 410 | Проверка файла устарела. Загрузите файл снова. |\n| `IMPORT_DISCARDED` | 410 | Загрузка отменена. Загрузите файл снова. |\n| `IMPORT_FILE_INVALID` | 422 | Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки. |\n| `GONE` | 410 | Ресурс больше недоступен. |\n| `INVITE_EXPIRED` | 410 | Ссылка-приглашение устарела. Запросите новую. |\n| `PAYLOAD_TOO_LARGE` | 413 | Слишком большой объём данных в запросе. |\n| `VALIDATION_FAILED` | 422 | Данные не прошли проверку. |\n| `IDEMPOTENCY_KEY_REUSED` | 422 | Ключ идемпотентности уже использован с другими данными. |\n| `PASSWORD_POLICY_VIOLATION` | 422 | Пароль не соответствует требованиям. |\n| `LOCATION_ARCHIVED` | 422 | Выбранный регион, город, сеть или магазин в архиве. Выберите действующий. |\n| `STORE_PAIR_REGION_MISMATCH` | 422 | Пара «наш магазин — маркет» возможна только внутри одного региона. |\n| `PARAMETER_VALUE_INVALID` | 422 | Значение параметра не подходит: проверьте тип и допустимый диапазон. |\n| `TOO_MANY_REQUESTS` | 429 | Слишком много запросов. Повторите позже. |\n| `AUTH_LOCKED` | 429 | Вход временно заблокирован после нескольких неудачных попыток. Попробуйте позже. |\n| `INTERNAL_ERROR` | 500 | Внутренняя ошибка сервера. Мы уже разбираемся. |\n| `SERVICE_UNAVAILABLE` | 503 | Сервис временно недоступен. Повторите позже. |\n| `OPERATOR_HAS_ACTIVE_TASK` | 409 | У вас уже есть маркет в работе. Сначала освободите его. |\n| `TASK_NOT_LOCKED_BY_YOU` | 409 | Маркет больше не закреплён за вами: блокировка истекла или снята. Данные сохранены — возьмите маркет снова. |\n| `TASK_NOT_AVAILABLE` | 403 | Этот маркет вам недоступен. |\n| `ROW_LOCKED_BY_OFFICE` | 409 | Строка уже проверена офисом — изменить её нельзя. Если цена изменилась, офис вернёт строку на доработку. |\n| `PHOTO_FILE_INVALID` | 422 | Файл не похож на фото. Сфотографируйте ценник ещё раз. |\n| `PHOTO_LINK_INVALID` | 403 | Ссылка на фото устарела. Обновите экран. |\n",
+    "description": "REST API системы мониторинга цен Korzinka: Mini App оператора (Telegram), админка офиса и внутренний API бота.\n\nМашиночитаемый документ: `/api/docs/openapi.json` — по нему фронтенды генерируют типы и клиента.\n\n## Адреса и версии\n- Все маршруты: `/api/v<версия>/...`, текущая версия — `v1`.\n- `/api/v1/app/...` — Mini App, `/api/v1/admin/...` — админка, `/api/v1/health` — служебные.\n\n## Авторизация\n- **adminSession** — cookie-сессия админки после входа по логину и паролю.\n- **miniAppSession** — Bearer-токен Mini App, выдаётся после проверки подписи Telegram `initData`.\n- **serviceToken** — сервисный токен Telegram-бота в заголовке `X-Internal-Token`.\n\nПрава проверяются на сервере по роли и региону пользователя: у каждого метода админки в `x-required-permissions` — нужные права из матрицы (`GET /api/v1/admin/roles/matrix`), объект в чужом регионе — 403 `FORBIDDEN` с `details.reason = region_not_allowed`.\n\n**Cookie-сессия админки.** `POST /api/v1/admin/auth/login` ставит HttpOnly cookie `pm_admin_session` (SameSite=Lax, Secure в production); фронтенд шлёт запросы с `credentials: \"include\"`. Сессия продлевается при активности; без «Запомнить меня» гаснет после 12 ч бездействия, с ним — через 30 дней (параметры системы).\n\n**CSRF.** Изменяющие запросы админки (POST/PUT/PATCH/DELETE, включая вход) принимаются, только если `Origin` (или `Referer`) — адрес из CORS_ORIGINS или сам API; иначе 403 `ORIGIN_NOT_ALLOWED`.\n\n**Закупочная цена и оборот** (`purchase_price*`, `turnover*`, `sales_volume*`) приходят только в ответах админки и только с правом `purchase_price.view`; в Mini App — никогда.\n\n## Формат данных\n- JSON, имена полей — `snake_case`.\n- Дата и время — ISO 8601 со смещением (`2026-12-05T10:15:00+05:00`); бизнес-даты (волны, сроки промо) считаются в часовом поясе Asia/Tashkent.\n- Идентификаторы — UUID.\n- Единицы измерения (сум, г/кг, шт.) указаны в описании каждого поля.\n- Необязательное поле может отсутствовать; `null` допускается только там, где это явно указано (nullable).\n\n## Пагинация\nСписки принимают `page` (с 1) и `page_size` (по умолчанию 20, максимум 100) и возвращают `{ items, meta: { page, page_size, total, total_pages } }`.\n\n## Идемпотентность\nНебезопасные операции Mini App (сохранение строки, «Актуально», загрузка фото) требуют заголовок `Idempotency-Key` (UUID). Повтор запроса с тем же ключом возвращает сохранённый результат — офлайн-очередь может безопасно переотправлять изменения.\n\n## Трассировка\nКаждый ответ содержит заголовок `X-Request-Id`. Клиент может передать свой (до 128 символов: буквы, цифры, `_ . : -`), иначе сервер сгенерирует UUID. Указывайте его при обращении в поддержку.\n\n## Ошибки\nВсе ошибки возвращаются в едином формате `ErrorResponse`:\n`{ code, message_ru, message_uz, message_en, details }`. Ветвитесь по `code`; тексты готовы для показа пользователю.\nОшибки проверки входных данных — 422 `VALIDATION_FAILED` с `details.fields` по каждому полю.\n\n| Код | HTTP | Сообщение (RU) |\n| --- | --- | --- |\n| `BAD_REQUEST` | 400 | Некорректный запрос. |\n| `IDEMPOTENCY_KEY_MISSING` | 400 | Не передан заголовок Idempotency-Key. |\n| `UNAUTHORIZED` | 401 | Требуется вход в систему. |\n| `SESSION_EXPIRED` | 401 | Сессия истекла. Войдите снова. |\n| `TELEGRAM_INIT_DATA_INVALID` | 401 | Не удалось подтвердить вход через Telegram. Откройте приложение из бота заново. |\n| `AUTH_INVALID_CREDENTIALS` | 401 | Неверный логин или пароль. |\n| `FORBIDDEN` | 403 | Недостаточно прав для этого действия. |\n| `AUTH_ACCESS_DENIED` | 403 | Нет доступа к админке. Обратитесь к суперадмину. |\n| `ORIGIN_NOT_ALLOWED` | 403 | Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите. |\n| `OPERATOR_NOT_REGISTERED` | 403 | Вы ещё не вошли по ссылке-приглашению. Откройте ссылку от офиса в боте. |\n| `OPERATOR_REVOKED` | 403 | Доступ отключён офисом. Обратитесь к менеджеру. |\n| `NOT_FOUND` | 404 | Запрошенный объект не найден. |\n| `CONFLICT` | 409 | Конфликт данных. Обновите страницу и повторите. |\n| `TASK_LOCKED` | 409 | Маркет уже взят другим оператором. |\n| `ROW_VERSION_CONFLICT` | 409 | Строку уже изменил другой пользователь. Обновите данные и повторите. |\n| `IDEMPOTENCY_REQUEST_IN_PROGRESS` | 409 | Запрос с этим ключом идемпотентности ещё обрабатывается. |\n| `USER_ALREADY_EXISTS` | 409 | Сотрудник с таким логином или почтой уже есть. |\n| `LAST_SUPERADMIN` | 409 | Нельзя отключить или понизить последнего суперадмина. Сначала назначьте другого. |\n| `OPERATOR_PHONE_TAKEN` | 409 | Этот номер телефона уже есть в системе. |\n| `INVITATION_ALREADY_ACTIVE` | 409 | На этот номер уже есть действующее приглашение. Обновите страницу и повторите. |\n| `OPERATOR_STATE_CONFLICT` | 409 | Действие недоступно в текущем статусе оператора. Обновите страницу. |\n| `REGION_CODE_TAKEN` | 409 | Регион с таким кодом уже есть. |\n| `LOCATION_NAME_TAKEN` | 409 | Запись с таким названием или кодом уже есть. Измените значение. |\n| `LOCATION_IN_USE` | 409 | Нельзя архивировать: есть действующие связанные записи. Сначала архивируйте или перенесите их. |\n| `CATEGORY_HAS_SKUS` | 409 | Категорию нельзя архивировать: в ней есть действующие SKU. Перенесите или архивируйте их. |\n| `CATALOG_CODE_TAKEN` | 409 | Такой код уже занят. Укажите другой. |\n| `CATALOG_ITEM_ARCHIVED` | 409 | Запись в архиве. Сначала восстановите её. |\n| `CATALOG_ITEM_PROTECTED` | 409 | Это системный элемент, его нельзя удалить или архивировать. Его можно скрыть. |\n| `BASKET_CODE_TAKEN` | 409 | Корзина с таким кодом уже есть. |\n| `BASKET_ARCHIVED` | 409 | Корзина в архиве. Сначала восстановите её. |\n| `BASKET_NO_ACTIVE_VERSION` | 409 | У корзины нет активной версии — волну создать нельзя. |\n| `BASKET_NOTHING_TO_COLLECT` | 409 | В корзине нет конкурентов или маркетов для сбора. |\n| `WAVE_CLOSED` | 409 | Волна уже закрыта. |\n| `TASK_ASSIGNMENT_CONFLICT` | 409 | Назначение изменить нельзя: маркет уже взят в работу или собран. |\n| `QUEUE_JOB_NOT_FAILED` | 409 | Повторить можно только задачу с ошибкой. |\n| `ASSIGNMENT_OPERATOR_NOT_ELIGIBLE` | 422 | Этого оператора нельзя назначить на маркет: он отключён или работает в другом регионе. |\n| `IMPORT_HAS_ERRORS` | 409 | В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется. |\n| `IMPORT_ALREADY_APPLIED` | 409 | Загрузка уже применена — отменить её нельзя. |\n| `IMPORT_OUTDATED` | 409 | Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова. |\n| `IMPORT_EXPIRED` | 410 | Проверка файла устарела. Загрузите файл снова. |\n| `IMPORT_DISCARDED` | 410 | Загрузка отменена. Загрузите файл снова. |\n| `IMPORT_FILE_INVALID` | 422 | Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки. |\n| `GONE` | 410 | Ресурс больше недоступен. |\n| `INVITE_EXPIRED` | 410 | Ссылка-приглашение устарела. Запросите новую. |\n| `PAYLOAD_TOO_LARGE` | 413 | Слишком большой объём данных в запросе. |\n| `VALIDATION_FAILED` | 422 | Данные не прошли проверку. |\n| `IDEMPOTENCY_KEY_REUSED` | 422 | Ключ идемпотентности уже использован с другими данными. |\n| `PASSWORD_POLICY_VIOLATION` | 422 | Пароль не соответствует требованиям. |\n| `LOCATION_ARCHIVED` | 422 | Выбранный регион, город, сеть или магазин в архиве. Выберите действующий. |\n| `STORE_PAIR_REGION_MISMATCH` | 422 | Пара «наш магазин — маркет» возможна только внутри одного региона. |\n| `PARAMETER_VALUE_INVALID` | 422 | Значение параметра не подходит: проверьте тип и допустимый диапазон. |\n| `TOO_MANY_REQUESTS` | 429 | Слишком много запросов. Повторите позже. |\n| `AUTH_LOCKED` | 429 | Вход временно заблокирован после нескольких неудачных попыток. Попробуйте позже. |\n| `INTERNAL_ERROR` | 500 | Внутренняя ошибка сервера. Мы уже разбираемся. |\n| `SERVICE_UNAVAILABLE` | 503 | Сервис временно недоступен. Повторите позже. |\n| `OPERATOR_HAS_ACTIVE_TASK` | 409 | У вас уже есть маркет в работе. Сначала освободите его. |\n| `TASK_NOT_LOCKED_BY_YOU` | 409 | Маркет больше не закреплён за вами: блокировка истекла или снята. Данные сохранены — возьмите маркет снова. |\n| `TASK_NOT_AVAILABLE` | 403 | Этот маркет вам недоступен. |\n| `ROW_LOCKED_BY_OFFICE` | 409 | Строка уже проверена офисом — изменить её нельзя. Если цена изменилась, офис вернёт строку на доработку. |\n| `PHOTO_FILE_INVALID` | 422 | Файл не похож на фото. Сфотографируйте ценник ещё раз. |\n| `PHOTO_LINK_INVALID` | 403 | Ссылка на фото устарела. Обновите экран. |\n| `METRIC_FORMULA_INVALID` | 422 | Формула с ошибкой. Исправьте выделенное место. |\n| `METRIC_CODE_TAKEN` | 409 | Метрика с таким кодом уже есть. Выберите другой код. |\n",
     "version": "1.0.0",
     "contact": {}
   },
@@ -35172,6 +36460,10 @@
     {
       "name": "Admin · Settings · Bot",
       "description": "Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`)."
+    },
+    {
+      "name": "Admin · Settings · Metrics",
+      "description": "Справочник метрик и формул («Настройки → Метрики и формулы», Q-48): формулы в стиле Excel для PI, медианы, покрытия и других метрик дашбордов, индексов и выгрузки. Стандартные метрики из ТЗ меняются и сбрасываются, свои — добавляются. Только суперадмин (`settings.manage`)."
     },
     {
       "name": "Admin · Settings · Locations",
@@ -35323,7 +36615,9 @@
               "TASK_NOT_AVAILABLE",
               "ROW_LOCKED_BY_OFFICE",
               "PHOTO_FILE_INVALID",
-              "PHOTO_LINK_INVALID"
+              "PHOTO_LINK_INVALID",
+              "METRIC_FORMULA_INVALID",
+              "METRIC_CODE_TAKEN"
             ],
             "description": "Машиночитаемый код ошибки. Фронтенд ветвится по нему, а не по тексту и не только по HTTP-статусу.",
             "example": "VALIDATION_FAILED"
@@ -40828,6 +42122,551 @@
         ],
         "additionalProperties": false
       },
+      "MetricList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "description": "Стандартные, затем свои метрики."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "Metric": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Код метрики, неизменяемый.",
+            "example": "pi"
+          },
+          "name": {
+            "$ref": "#/components/schemas/MetricName"
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "sum"
+            ],
+            "description": "Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.",
+            "example": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "description": "Знаков после запятой при показе (PI — 2, ТЗ Q-41).",
+            "example": 2
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "sku",
+              "competitor",
+              "basket",
+              "category",
+              "km",
+              "region",
+              "wave"
+            ],
+            "description": "По каким строкам считается: `sku` — по конкурентам одного SKU; `competitor` — по SKU одного конкурента; `basket`, `category`, `km`, `region`, `wave` — по всем строкам разреза.",
+            "example": "competitor"
+          },
+          "is_standard": {
+            "type": "boolean",
+            "description": "Стандартная метрика из ТЗ: её можно изменить и сбросить, но не удалить.",
+            "example": true
+          },
+          "is_customized": {
+            "type": "boolean",
+            "description": "Стандартная метрика изменена офисом (не по умолчанию). У своих метрик — false.",
+            "example": false
+          },
+          "default_formula": {
+            "nullable": true,
+            "description": "Формула по умолчанию у стандартной метрики; null — своя метрика.",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)",
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "our_price",
+                "competitor_price",
+                "shelf_price",
+                "price_per_our_pack",
+                "regular_price",
+                "sales_qty",
+                "market_median",
+                "purchase_price",
+                "found",
+                "is_analog",
+                "is_promo",
+                "is_bazaar"
+              ]
+            },
+            "description": "Поля строки, которые читает формула.",
+            "example": [
+              "our_price",
+              "sales_qty",
+              "found"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Версия формулы: растёт при каждой её смене; посчитанный PI хранит версию (BE-5.18).",
+            "example": 1
+          },
+          "updated_at": {
+            "nullable": true,
+            "description": "Когда офис последний раз менял метрику; null — не менял.",
+            "example": null,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "formula",
+          "format",
+          "decimals",
+          "level",
+          "is_standard",
+          "is_customized",
+          "default_formula",
+          "fields",
+          "version",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "description": "Метрика дашбордов, индексов и выгрузки."
+      },
+      "MetricName": {
+        "type": "object",
+        "properties": {
+          "ru": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Русский.",
+            "example": "Прайс-индекс (PI)"
+          },
+          "uz": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Узбекский (латиница).",
+            "example": "Narx indeksi (PI)"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Английский.",
+            "example": "Price index (PI)"
+          }
+        },
+        "required": [
+          "ru",
+          "uz",
+          "en"
+        ],
+        "additionalProperties": false,
+        "description": "Название метрики на 3 языках."
+      },
+      "FormulaCatalog": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "our_price",
+                    "competitor_price",
+                    "shelf_price",
+                    "price_per_our_pack",
+                    "regular_price",
+                    "sales_qty",
+                    "market_median",
+                    "purchase_price",
+                    "found",
+                    "is_analog",
+                    "is_promo",
+                    "is_bazaar"
+                  ],
+                  "description": "Имя поля в формуле.",
+                  "example": "our_price"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "boolean"
+                  ],
+                  "description": "`number` — число (пусто — строка не входит в агрегат); `boolean` — да/нет (пусто — нет).",
+                  "example": "number"
+                },
+                "description": {
+                  "$ref": "#/components/schemas/FormulaHint"
+                }
+              },
+              "required": [
+                "name",
+                "type",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "SUM",
+                    "AVERAGE",
+                    "MEDIAN",
+                    "MIN",
+                    "MAX",
+                    "COUNT",
+                    "IF",
+                    "ROUND",
+                    "ABS",
+                    "AND",
+                    "OR",
+                    "NOT",
+                    "NA"
+                  ],
+                  "description": "Функция.",
+                  "example": "SUM"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "aggregate",
+                    "scalar"
+                  ],
+                  "description": "`aggregate` — считает по строкам группы; `scalar` — над значениями.",
+                  "example": "aggregate"
+                },
+                "min_args": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Наименьшее число аргументов.",
+                  "example": 1
+                },
+                "max_args": {
+                  "nullable": true,
+                  "description": "Наибольшее; null — без предела.",
+                  "example": 2,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "description": {
+                  "$ref": "#/components/schemas/FormulaHint"
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "min_args",
+                "max_args",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fields",
+          "functions"
+        ],
+        "additionalProperties": false,
+        "description": "Поля и функции для редактора формул."
+      },
+      "FormulaHint": {
+        "type": "object",
+        "properties": {
+          "ru": {
+            "type": "string",
+            "description": "Русский."
+          },
+          "uz": {
+            "type": "string",
+            "description": "Узбекский (латиница)."
+          },
+          "en": {
+            "type": "string",
+            "description": "Английский."
+          }
+        },
+        "required": [
+          "ru",
+          "uz",
+          "en"
+        ],
+        "additionalProperties": false,
+        "description": "Подсказка на 3 языках."
+      },
+      "CheckFormulaRequest": {
+        "type": "object",
+        "properties": {
+          "formula": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Формула для проверки (не сохраняется).",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)"
+          }
+        },
+        "required": [
+          "formula"
+        ]
+      },
+      "FormulaCheck": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "description": "Формулу можно сохранить.",
+            "example": true
+          },
+          "issue": {
+            "nullable": true,
+            "description": "Причина отказа; null — формула верна.",
+            "example": null,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FormulaIssue"
+              }
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "our_price",
+                "competitor_price",
+                "shelf_price",
+                "price_per_our_pack",
+                "regular_price",
+                "sales_qty",
+                "market_median",
+                "purchase_price",
+                "found",
+                "is_analog",
+                "is_promo",
+                "is_bazaar"
+              ]
+            },
+            "description": "Поля, которые читает верная формула; пусто — при ошибке.",
+            "example": [
+              "our_price",
+              "sales_qty",
+              "found"
+            ]
+          },
+          "excel": {
+            "nullable": true,
+            "description": "Пример той же формулы в Excel для строк 2–101 (поля по столбцам в порядке списка полей) — для подсказки офису; null — при ошибке.",
+            "example": "IFERROR(SUM(IF(…)),\"\")",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valid",
+          "issue",
+          "fields",
+          "excel"
+        ],
+        "additionalProperties": false,
+        "description": "Итог проверки формулы."
+      },
+      "FormulaIssue": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "enum": [
+              "empty",
+              "too_long",
+              "unexpected_character",
+              "unexpected_token",
+              "unexpected_end",
+              "unknown_name",
+              "unknown_function",
+              "argument_count",
+              "field_outside_aggregate",
+              "nested_aggregate",
+              "no_aggregate",
+              "too_deep"
+            ],
+            "description": "Причина: `empty` — пусто; `too_long` — длиннее предела; `unexpected_character` — недопустимый символ; `unexpected_token` — лишний элемент; `unexpected_end` — формула оборвалась (нет `)` или аргумента); `unknown_name` — нет такого поля; `unknown_function` — нет такой функции; `argument_count` — не то число аргументов; `field_outside_aggregate` — поле вне `SUM`/`AVERAGE`/…; `nested_aggregate` — агрегат внутри агрегата; `no_aggregate` — нет ни одного агрегата; `too_deep` — слишком глубокая вложенность.",
+            "example": "unknown_name"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Позиция символа в формуле (с 0) — для подсветки в редакторе.",
+            "example": 4
+          },
+          "token": {
+            "nullable": true,
+            "description": "Имя поля, функции или символ, на котором ошибка; null — нет.",
+            "example": "price",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "position",
+          "token"
+        ],
+        "additionalProperties": false,
+        "description": "Почему формула не принята."
+      },
+      "CreateMetricRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,48}$",
+            "description": "Код: строчные латинские буквы, цифры и `_`, с буквы, 2–49 символов. Уникален, включая удалённые.",
+            "example": "pi_promo"
+          },
+          "name": {
+            "$ref": "#/components/schemas/MetricName"
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "sum"
+            ],
+            "description": "Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.",
+            "example": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "description": "Знаков после запятой при показе (PI — 2, ТЗ Q-41).",
+            "example": 2
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "sku",
+              "competitor",
+              "basket",
+              "category",
+              "km",
+              "region",
+              "wave"
+            ],
+            "description": "По каким строкам считается: `sku` — по конкурентам одного SKU; `competitor` — по SKU одного конкурента; `basket`, `category`, `km`, `region`, `wave` — по всем строкам разреза.",
+            "example": "competitor"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "formula",
+          "format",
+          "decimals",
+          "level"
+        ]
+      },
+      "UpdateMetricRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MetricName"
+              }
+            ]
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Формула в стиле Excel по полям строки «SKU × конкурент», до 2000 символов. Агрегаты `SUM`, `AVERAGE`, `MEDIAN`, `MIN`, `MAX` — `(значение[, условие])`, `COUNT([условие])`; скалярные `IF`, `ROUND`, `ABS`, `AND`, `OR`, `NOT`, `NA`; операторы `+ - * /`, сравнения `= <> < <= > >=`; разделитель аргументов `,` или `;`. Поля — только внутри агрегата; строка с пустым числовым полем, которое читает агрегат, в него не входит. Список полей и функций — `GET /admin/metrics/catalog`.",
+            "example": "SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "sum"
+            ],
+            "description": "Формат показа: `number` — число; `percent` — доля (0,25 показывается как 25 %); `sum` — сумы.",
+            "example": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "description": "Знаков после запятой при показе (PI — 2, ТЗ Q-41).",
+            "example": 2
+          },
+          "level": {
+            "description": "Уровень — только у своей метрики; у стандартной 422 `VALIDATION_FAILED` (`standard_level_fixed`).",
+            "type": "string",
+            "enum": [
+              "sku",
+              "competitor",
+              "basket",
+              "category",
+              "km",
+              "region",
+              "wave"
+            ],
+            "example": "competitor"
+          }
+        },
+        "description": "Передаются только меняемые поля."
+      },
       "BasketPage": {
         "type": "object",
         "properties": {
@@ -44439,7 +46278,9 @@
               "TASK_NOT_AVAILABLE",
               "ROW_LOCKED_BY_OFFICE",
               "PHOTO_FILE_INVALID",
-              "PHOTO_LINK_INVALID"
+              "PHOTO_LINK_INVALID",
+              "METRIC_FORMULA_INVALID",
+              "METRIC_CODE_TAKEN"
             ],
             "description": "Почему волна не создана: `BASKET_NOTHING_TO_COLLECT` — нет конкурентов или маркетов; `BASKET_NO_ACTIVE_VERSION`, `BASKET_ARCHIVED` — состояние изменилось между планированием и генерацией.",
             "example": "BASKET_NOTHING_TO_COLLECT"

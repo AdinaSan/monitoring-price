@@ -100,4 +100,8 @@ export const ERROR_MESSAGES_EN: Record<ErrorCode, string> = {
   // photos
   PHOTO_FILE_INVALID: 'The file is not a photo. Take the picture again.',
   PHOTO_LINK_INVALID: 'The photo link has expired. Refresh the screen.',
+  METRIC_FORMULA_INVALID:
+    'The formula has an error. Fix the highlighted place.',
+  METRIC_CODE_TAKEN:
+    'A metric with this code already exists. Choose another code.',
 };

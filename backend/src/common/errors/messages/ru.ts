@@ -96,4 +96,6 @@ export const ERROR_MESSAGES_RU: Record<ErrorCode, string> = {
   // photos
   PHOTO_FILE_INVALID: 'Файл не похож на фото. Сфотографируйте ценник ещё раз.',
   PHOTO_LINK_INVALID: 'Ссылка на фото устарела. Обновите экран.',
+  METRIC_FORMULA_INVALID: 'Формула с ошибкой. Исправьте выделенное место.',
+  METRIC_CODE_TAKEN: 'Метрика с таким кодом уже есть. Выберите другой код.',
 };

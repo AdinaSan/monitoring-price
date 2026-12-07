@@ -20,6 +20,8 @@ import {
   PackUnit,
   PhotoLinkMode,
   PiMode,
+  MetricFormat,
+  MetricLevel,
   ProductGroup,
   PromoIndexRule,
   PromoInputField,
@@ -90,6 +92,8 @@ export const lockReleaseReasonEnum = pgEnum(
 export const exportStatusEnum = pgEnum('export_status', ExportStatus);
 export const photoLinkModeEnum = pgEnum('photo_link_mode', PhotoLinkMode);
 export const piModeEnum = pgEnum('pi_mode', PiMode);
+export const metricFormatEnum = pgEnum('metric_format', MetricFormat);
+export const metricLevelEnum = pgEnum('metric_level', MetricLevel);
 export const notificationChannelEnum = pgEnum(
   'notification_channel',
   NotificationChannel,

@@ -76,6 +76,15 @@ describe('evaluateFormula (BE-5.16)', () => {
     expect(run('SUM(competitor_price >= 200)')).toBe(3);
   });
 
+  it('NA() gives an empty result', () => {
+    expect(
+      run('IF(COUNT(found) >= 5, MEDIAN(competitor_price, found), NA())'),
+    ).toBeNull();
+    expect(
+      run('IF(COUNT(found) >= 3, MEDIAN(competitor_price, found), NA())'),
+    ).toBe(250);
+  });
+
   it('no rows at all', () => {
     expect(run('SUM(our_price) / SUM(competitor_price)', [])).toBeNull();
     expect(run('COUNT()', [])).toBe(0);
