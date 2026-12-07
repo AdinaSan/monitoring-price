@@ -1,3 +1,7 @@
+import {
+  RateLimit,
+  RateLimitTier,
+} from '../../common/rate-limit/rate-limit.decorator';
 import { Body, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { AppPublicController } from '../../common/decorators/app-controller.decorator';
@@ -24,6 +28,7 @@ export class AppAuthController {
   constructor(private readonly auth: AppAuthService) {}
 
   @Post('telegram')
+  @RateLimit(RateLimitTier.Auth)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Войти по Telegram initData',

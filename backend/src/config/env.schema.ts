@@ -112,6 +112,38 @@ const rawEnvSchema = z.object({
     .max(1)
     .default(ENV_DEFAULTS.HEALTH_DISK_THRESHOLD_PERCENT),
 
+  // security (BE-6.02)
+  /** false — без лимитов частоты (только для отладки и нагрузочных тестов). */
+  RATE_LIMIT_ENABLED: z.stringbool().default(ENV_DEFAULTS.RATE_LIMIT_ENABLED),
+  /** Окно подсчёта запросов, мс. */
+  RATE_LIMIT_WINDOW_MS: positiveIntSchema.default(
+    ENV_DEFAULTS.RATE_LIMIT_WINDOW_MS,
+  ),
+  /** Запросов за окно с одного IP — обычные эндпоинты. */
+  RATE_LIMIT_MAX: positiveIntSchema.default(ENV_DEFAULTS.RATE_LIMIT_MAX),
+  /** Запросов за окно с одного IP — вход в админку и в Mini App. */
+  RATE_LIMIT_AUTH_MAX: positiveIntSchema.default(
+    ENV_DEFAULTS.RATE_LIMIT_AUTH_MAX,
+  ),
+  /** Запросов за окно — внутренний API бота (`/internal/bot/*`). */
+  RATE_LIMIT_INTERNAL_MAX: positiveIntSchema.default(
+    ENV_DEFAULTS.RATE_LIMIT_INTERNAL_MAX,
+  ),
+  /** Сколько прокси перед API (Caddy — 1): иначе `req.ip` — адрес прокси. 0 — напрямую. */
+  TRUST_PROXY_HOPS: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .default(ENV_DEFAULTS.TRUST_PROXY_HOPS),
+  /** Предельный размер JSON-тела запроса, байт (файлы идут multipart со своими лимитами). */
+  HTTP_JSON_BODY_LIMIT_BYTES: positiveIntSchema.default(
+    ENV_DEFAULTS.HTTP_JSON_BODY_LIMIT_BYTES,
+  ),
+  /** Абсолютный срок сессии админки от входа, дней: продление при активности не выходит за него. */
+  ADMIN_SESSION_MAX_DAYS: positiveIntSchema.default(
+    ENV_DEFAULTS.ADMIN_SESSION_MAX_DAYS,
+  ),
+
   // waves: очередь фоновых задач BullMQ (BE-2.12)
   /** false — планировщик не запускается (тесты, openapi:export, отладка без Redis). */
   QUEUE_ENABLED: z.stringbool().default(ENV_DEFAULTS.QUEUE_ENABLED),

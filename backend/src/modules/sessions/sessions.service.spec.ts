@@ -9,6 +9,7 @@ import {
 import { ErrorCode } from '../../common/errors/error-code.enum';
 import { FakeClock } from '../../common/testing/fake-clock';
 import { Clock, MS_PER_DAY, MS_PER_HOUR } from '../../common/time/clock';
+import { AppConfigService } from '../../config/app-config.service';
 import { AuditService } from '../audit/audit.service';
 import { ParametersService } from '../parameters/parameters.service';
 import { hashSessionToken } from './session-token';
@@ -21,6 +22,7 @@ import { SessionsService } from './sessions.service';
 
 const TTL_HOURS = 12;
 const REMEMBER_DAYS = 30;
+const MAX_DAYS = 45;
 const META = { ip: '10.0.0.1', userAgent: 'jest', requestId: 'r-1' };
 
 type StoredUser = {
@@ -78,6 +80,13 @@ async function setup() {
       { provide: ParametersService, useValue: parameters },
       { provide: AuditService, useValue: { record: jest.fn() } },
       { provide: Clock, useValue: clock },
+      {
+        provide: AppConfigService,
+        useValue: {
+          get: (key: string) =>
+            key === 'ADMIN_SESSION_MAX_DAYS' ? MAX_DAYS : 0,
+        },
+      },
     ],
   }).compile();
   return {
@@ -159,6 +168,24 @@ describe('SessionsService', () => {
     user.role = UserRole.Operator;
     await expect(errorCode(service.authenticate(created.token))).resolves.toBe(
       ErrorCode.UNAUTHORIZED,
+    );
+  });
+
+  it('never slides past the absolute limit from sign-in (BE-6.02)', async () => {
+    const { service, clock } = await setup();
+    const signedInAt = clock.now().getTime();
+    const created = await service.create('u-1', true, META);
+    const limit = signedInAt + MAX_DAYS * MS_PER_DAY;
+
+    // Активен каждый день: срок скользит, но не дальше предела.
+    for (let day = 0; day < MAX_DAYS - 1; day += 1) {
+      clock.advance(MS_PER_DAY);
+      const session = await service.authenticate(created.token);
+      expect(session.renewedUntil?.getTime() ?? 0).toBeLessThanOrEqual(limit);
+    }
+    clock.advance(2 * MS_PER_DAY);
+    await expect(errorCode(service.authenticate(created.token))).resolves.toBe(
+      ErrorCode.SESSION_EXPIRED,
     );
   });
 });

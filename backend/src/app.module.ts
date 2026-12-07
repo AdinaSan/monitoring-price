@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { RateLimitGuard } from './common/rate-limit/rate-limit.guard';
+import { RateLimitModule } from './common/rate-limit/rate-limit.module';
 import { LoggerModule } from 'nestjs-pino';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { createLoggerParams } from './common/logging/logger.config';
@@ -62,6 +64,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
 
 @Module({
   imports: [
+    RateLimitModule,
     AppConfigModule,
     LoggerModule.forRootAsync({
       inject: [AppConfigService],
@@ -121,6 +124,8 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     { provide: APP_PIPE, useFactory: createValidationPipe },
     // Порядок guard'ов важен: CSRF (Origin) → сессия и principal → права по матрице.
     // Сессия Mini App — свой guard для `/app/**`; внутренний API бота — ServiceTokenGuard на контроллере.
+    // BE-6.02: лимит частоты по IP — первым, до разбора сессии.
+    { provide: APP_GUARD, useExisting: RateLimitGuard },
     { provide: APP_GUARD, useExisting: OriginGuard },
     { provide: APP_GUARD, useExisting: AdminSessionGuard },
     { provide: APP_GUARD, useExisting: AppSessionGuard },

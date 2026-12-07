@@ -98,12 +98,6 @@ export const SYSTEM_PARAMETER_DEFAULTS: readonly SystemParameterDefault[] = [
     valueType: Integer,
     value: 30,
   },
-  // ТЗ §6 «Покрытие», §11: ниже 70% PI показан серым и не используется в выводах.
-  {
-    key: SystemParameterKey.PiCoverageThresholdPercent,
-    valueType: Integer,
-    value: 70,
-  },
   // ТЗ §6 «Медиана рынка»: считается, если товар найден хотя бы у 3 конкурентов.
   {
     key: SystemParameterKey.MarketMedianMinCompetitors,

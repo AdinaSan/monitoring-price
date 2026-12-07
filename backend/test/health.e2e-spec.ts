@@ -3,7 +3,10 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { ErrorResponseSchema } from '../src/common/dto/error-response.dto';
 import { ErrorCode } from '../src/common/errors/error-code.enum';
-import { HealthCheckResponseSchema } from '../src/modules/health/dto/health-response.dto';
+import {
+  HealthCheckResponseSchema,
+  ReadinessFailureSchema,
+} from '../src/modules/health/dto/health-response.dto';
 import { createTestApp, type DependencyState } from './utils/create-test-app';
 
 const LIVENESS_PATH = '/api/v1/health';
@@ -58,11 +61,13 @@ describe('Health (e2e)', () => {
 
       const error = ErrorResponseSchema.parse(response.body);
       expect(error.code).toBe(ErrorCode.SERVICE_UNAVAILABLE);
-      const details = HealthCheckResponseSchema.parse(error.details);
-      expect(details.status).toBe('error');
-      expect(details.error?.database?.status).toBe('down');
-      expect(details.error?.database?.message).toContain('ECONNREFUSED');
-      expect(details.details.redis?.status).toBe('up');
+      const details = ReadinessFailureSchema.parse(error.details);
+      expect(details).toEqual({
+        status: 'error',
+        checks: { database: 'down', redis: 'up', disk: 'up' },
+      });
+      // Текст ошибки драйвера наружу не уходит (BE-6.02).
+      expect(JSON.stringify(response.body)).not.toContain('ECONNREFUSED');
     }));
 
   it('GET /api/v1/health/ready reports Redis outage', () =>
@@ -71,9 +76,9 @@ describe('Health (e2e)', () => {
         .get(READINESS_PATH)
         .expect(HttpStatus.SERVICE_UNAVAILABLE);
 
-      const details = HealthCheckResponseSchema.parse(
+      const details = ReadinessFailureSchema.parse(
         ErrorResponseSchema.parse(response.body).details,
       );
-      expect(details.error?.redis?.status).toBe('down');
+      expect(details.checks.redis).toBe('down');
     }));
 });

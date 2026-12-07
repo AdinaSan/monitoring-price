@@ -15,6 +15,8 @@ process.env.HEALTH_CHECK_TIMEOUT_MS = '1000';
 process.env.QUEUE_ENABLED = 'false';
 // locks: SSE без Redis pub/sub — события только в пределах процесса.
 process.env.REALTIME_PUBSUB_ENABLED = 'false';
+// Лимит частоты: наборы e2e шлют сотни запросов с одного адреса; проверяется в rate-limit.e2e-spec.ts.
+process.env.RATE_LIMIT_ENABLED = 'false';
 process.env.CORS_ORIGINS = 'https://admin.korzinka.test';
 // Telegram и внутренний API: фиктивные значения только для e2e (подпись initData считается в тестах).
 process.env.TELEGRAM_BOT_TOKEN =

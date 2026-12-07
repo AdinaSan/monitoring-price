@@ -61,3 +61,27 @@ export const HealthCheckResponseSchema = z
   });
 
 export type HealthCheckResponse = z.infer<typeof HealthCheckResponseSchema>;
+
+const dependencyState = (description: string) =>
+  z.enum(['up', 'down']).optional().meta({ description });
+
+/** `details` ответа 503 readiness (BE-6.02): только статусы, без текстов ошибок драйверов. */
+export const ReadinessFailureSchema = z
+  .object({
+    status: z
+      .literal('error')
+      .meta({ description: 'Сервис не готов принимать трафик.' }),
+    checks: z
+      .object({
+        database: dependencyState('PostgreSQL.'),
+        redis: dependencyState('Redis.'),
+        disk: dependencyState('Свободное место на диске.'),
+      })
+      .meta({
+        description:
+          'Состояние каждой зависимости; причина отказа — только в логе сервера.',
+      }),
+  })
+  .meta({ id: 'ReadinessFailure' });
+
+export type ReadinessFailure = z.infer<typeof ReadinessFailureSchema>;

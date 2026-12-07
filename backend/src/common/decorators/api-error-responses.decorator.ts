@@ -58,3 +58,15 @@ export function ApiErrorResponses(...codes: readonly ErrorCode[]) {
 export function ApiStandardErrors(...codes: readonly ErrorCode[]) {
   return ApiErrorResponses(...STANDARD_ERROR_CODES, ...codes);
 }
+
+/**
+ * 429 `TOO_MANY_REQUESTS` (BE-6.02): лимит частоты по IP за окно RATE_LIMIT_WINDOW_MS —
+ * RATE_LIMIT_MAX для обычных эндпоинтов, RATE_LIMIT_AUTH_MAX для входа, RATE_LIMIT_INTERNAL_MAX
+ * для внутреннего API бота. Заголовок `Retry-After` — через сколько секунд повторить.
+ */
+export function ApiRateLimitResponse() {
+  return ApiErrorResponse(ErrorCode.TOO_MANY_REQUESTS, {
+    description:
+      'Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.',
+  });
+}

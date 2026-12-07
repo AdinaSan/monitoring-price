@@ -6,6 +6,7 @@ import { ErrorCode } from '../../common/errors/error-code.enum';
 import type { ActorContext } from '../../common/http/actor-context';
 import type { RequestMeta } from '../../common/http/request-meta';
 import { addMs, Clock, MS_PER_DAY, MS_PER_HOUR } from '../../common/time/clock';
+import { AppConfigService } from '../../config/app-config.service';
 import type { DbExecutor } from '../../database/database.types';
 import { isOfficeRole, type OfficeRole } from '../access/permission.enum';
 import { AuditAction, AuditEntity } from '../audit/audit.enums';
@@ -36,7 +37,8 @@ export interface AuthenticatedSession {
 /**
  * Сессии админки (BE-1.03, BE-1.05): выдача, проверка со скользящим сроком, завершение.
  * Срок — параметры системы: без «Запомнить меня» — admin_session_ttl_hours бездействия,
- * с ним — admin_session_remember_ttl_days; любая активность продлевает срок заново.
+ * с ним — admin_session_remember_ttl_days; любая активность продлевает срок заново, но не дальше
+ * абсолютного предела ADMIN_SESSION_MAX_DAYS от входа (BE-6.02): потом — повторный вход.
  */
 @Injectable()
 export class SessionsService {
@@ -45,6 +47,7 @@ export class SessionsService {
     private readonly parameters: ParametersService,
     private readonly audit: AuditService,
     private readonly clock: Clock,
+    private readonly config: AppConfigService,
   ) {}
 
   async create(
@@ -178,9 +181,20 @@ export class SessionsService {
     ) {
       return null;
     }
-    const expiresAt = addMs(now, await this.ttlMs(session.rememberMe));
+    const sliding = addMs(now, await this.ttlMs(session.rememberMe));
+    const expiresAt = new Date(
+      Math.min(sliding.getTime(), this.absoluteLimit(session).getTime()),
+    );
     await this.repository.touch(session.id, now, expiresAt);
     return expiresAt;
+  }
+
+  /** Абсолютный предел: вход + ADMIN_SESSION_MAX_DAYS, продление его не сдвигает. */
+  private absoluteLimit(session: SessionRow): Date {
+    return addMs(
+      session.createdAt,
+      this.config.get('ADMIN_SESSION_MAX_DAYS') * MS_PER_DAY,
+    );
   }
 
   private async ttlMs(remember: boolean): Promise<number> {

@@ -3,17 +3,6 @@ import type { ParamDef } from "./parameters-defs";
 /** Параметры PI, сроков волн, уведомлений, хранения и контактов (копия `parameter-metadata.rest`). */
 export const REST_PARAMS: readonly ParamDef[] = [
   {
-    key: "pi_coverage_threshold_percent",
-    group: "index",
-    names: ["Порог покрытия PI", "PI qamrov çegarasi", "PI coverage threshold"],
-    description: "Ниже этого покрытия PI показывается серым и не используется в выводах.",
-    type: "integer",
-    value: 70,
-    unit: "percent",
-    min: 1,
-    max: 100,
-  },
-  {
     key: "market_median_min_competitors",
     group: "index",
     names: [

@@ -1,3 +1,5 @@
+import { SkipThrottle } from '@nestjs/throttler';
+import { readinessFailure } from './readiness-failure';
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
@@ -26,6 +28,8 @@ import { RedisHealthIndicator } from './indicators/redis.health';
 
 @ApiTags(ApiTag.System)
 @Controller(HEALTH_ROUTE)
+// Пробы оркестратора и мониторинга не должны упираться в лимит частоты.
+@SkipThrottle()
 export class HealthController {
   constructor(
     private readonly health: HealthCheckService,
@@ -69,7 +73,7 @@ export class HealthController {
       '- Проверяет PostgreSQL (`SELECT 1`), Redis (`PING`) и свободное место на диске.',
       '- Каждая проверка ограничена таймаутом HEALTH_CHECK_TIMEOUT_MS; проверки идут параллельно.',
       '- Порог диска — HEALTH_DISK_THRESHOLD_PERCENT занятого места на HEALTH_DISK_PATH.',
-      '- Любая проверка `down` → 503 `SERVICE_UNAVAILABLE`, результат проверок — в `details` ошибки.',
+      '- Любая проверка `down` → 503 `SERVICE_UNAVAILABLE`; в `details.checks` — только `up`/`down` по каждой зависимости, тексты ошибок — в логе (BE-6.02).',
       '- Ответ не кэшируется и не пишется в access-лог; отказ пишется в лог ошибок.',
     ].join('\n'),
   })
@@ -80,21 +84,25 @@ export class HealthController {
   })
   @ApiErrorResponse(ErrorCode.SERVICE_UNAVAILABLE, {
     description:
-      'Хотя бы одна зависимость недоступна; `details` — HealthCheckResponse со статусом `error`.',
+      'Хотя бы одна зависимость недоступна; `details` — `{status: "error", checks: {database|redis|disk: "up"|"down"}}`.',
     details: READINESS_FAILED_EXAMPLE,
   })
   @ApiErrorResponses(ErrorCode.INTERNAL_ERROR)
-  readiness(): Promise<HealthCheckResult> {
+  async readiness(): Promise<HealthCheckResult> {
     const timeoutMs = this.config.get('HEALTH_CHECK_TIMEOUT_MS');
-    return this.health.check([
-      this.database.check(HealthIndicatorKey.Database, timeoutMs),
-      this.redis.check(HealthIndicatorKey.Redis, timeoutMs),
-      this.disk
-        .checkStorage(HealthIndicatorKey.Disk, {
-          path: this.config.get('HEALTH_DISK_PATH'),
-          thresholdPercent: this.config.get('HEALTH_DISK_THRESHOLD_PERCENT'),
-        })
-        .withTimeout(timeoutMs),
-    ]);
+    return this.health
+      .check([
+        this.database.check(HealthIndicatorKey.Database, timeoutMs),
+        this.redis.check(HealthIndicatorKey.Redis, timeoutMs),
+        this.disk
+          .checkStorage(HealthIndicatorKey.Disk, {
+            path: this.config.get('HEALTH_DISK_PATH'),
+            thresholdPercent: this.config.get('HEALTH_DISK_THRESHOLD_PERCENT'),
+          })
+          .withTimeout(timeoutMs),
+      ])
+      .catch((error: unknown) => {
+        throw readinessFailure(error);
+      });
   }
 }

@@ -17,7 +17,6 @@ export enum SystemParameterKey {
   LoginLockoutMinutes = 'login_lockout_minutes',
   AdminSessionTtlHours = 'admin_session_ttl_hours',
   AdminSessionRememberTtlDays = 'admin_session_remember_ttl_days',
-  PiCoverageThresholdPercent = 'pi_coverage_threshold_percent',
   MarketMedianMinCompetitors = 'market_median_min_competitors',
   FirstPriceDiffFromCompetitor = 'first_price_diff_from_competitor',
   SalesWeightPeriodDays = 'sales_weight_period_days',

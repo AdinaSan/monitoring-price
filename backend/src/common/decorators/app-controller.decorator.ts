@@ -11,6 +11,7 @@ import {
 } from '../constants/api.constants';
 import { ErrorCode } from '../errors/error-code.enum';
 import { ServiceTokenGuard } from '../guards/service-token.guard';
+import { RateLimit, RateLimitTier } from '../rate-limit/rate-limit.decorator';
 import {
   ApiAudience,
   AUDIENCE_METADATA,
@@ -18,7 +19,10 @@ import {
 } from '../http/audience';
 import type { ApiTag } from '../swagger/api-tags';
 import { ApiMiniAppAuth, ApiServiceAuth } from './api-auth.decorator';
-import { ApiErrorResponse } from './api-error-responses.decorator';
+import {
+  ApiErrorResponse,
+  ApiRateLimitResponse,
+} from './api-error-responses.decorator';
 
 function prefixed(prefix: string, path: string): string {
   return path.length > 0 ? `${prefix}/${path}` : prefix;
@@ -36,6 +40,7 @@ export function AppController(path: string, tag: ApiTag) {
     ApiTags(tag),
     ApiMiniAppAuth(),
     ApiErrorResponse(ErrorCode.INTERNAL_ERROR),
+    ApiRateLimitResponse(),
   );
 }
 
@@ -47,6 +52,7 @@ export function AppPublicController(path: string, tag: ApiTag) {
     SetMetadata(PUBLIC_ROUTE_METADATA, true),
     ApiTags(tag),
     ApiErrorResponse(ErrorCode.INTERNAL_ERROR),
+    ApiRateLimitResponse(),
   );
 }
 
@@ -59,8 +65,10 @@ export function InternalBotController(path: string, tag: ApiTag) {
     Controller(prefixed(INTERNAL_BOT_ROUTE_PREFIX, path)),
     SetMetadata(AUDIENCE_METADATA, ApiAudience.Internal),
     UseGuards(ServiceTokenGuard),
+    RateLimit(RateLimitTier.Internal),
     ApiTags(tag),
     ApiServiceAuth(),
     ApiErrorResponse(ErrorCode.INTERNAL_ERROR),
+    ApiRateLimitResponse(),
   );
 }

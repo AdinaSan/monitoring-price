@@ -120,6 +120,13 @@
       "when": 1796668468437,
       "tag": "0016_operator_stats_index",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796669062533,
+      "tag": "0017_drop_pi_coverage_threshold",
+      "breakpoints": true
     }
   ]
 }

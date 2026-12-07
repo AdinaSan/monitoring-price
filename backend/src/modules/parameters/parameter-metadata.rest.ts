@@ -5,20 +5,10 @@ import { MAX_PHOTO_RETENTION_MONTHS, meta } from './parameter-metadata.helpers';
 import { ParameterFormat } from './parameter-metadata.types';
 
 const { Index, Waves, Notifications, Storage, Contacts } = ParameterGroup;
-const { Percent, Days, Months, Pixels, Count } = ParameterUnit;
+const { Days, Months, Pixels, Count } = ParameterUnit;
 
 /** Параметры PI, сроков волн, уведомлений, хранения и контактов. */
 export const REST_PARAMETER_METADATA = {
-  [SystemParameterKey.PiCoverageThresholdPercent]: meta(
-    Index,
-    {
-      ru: 'Порог покрытия PI',
-      uz: 'PI qamrov çegarasi',
-      en: 'PI coverage threshold',
-    },
-    'Ниже этого покрытия PI показывается серым и не используется в выводах (ТЗ §6: 70%).',
-    { unit: Percent, min: 1, max: 100 },
-  ),
   [SystemParameterKey.MarketMedianMinCompetitors]: meta(
     Index,
     {

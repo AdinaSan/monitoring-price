@@ -75,6 +75,15 @@ export const ENV_DEFAULTS = {
   // office mail: повторы отправки писем (BE-4.11)
   EMAIL_MAX_ATTEMPTS: 6,
   EMAIL_RETRY_BASE_MS: 60_000,
+  // security (BE-6.02): лимиты частоты, прокси, размер тела, предельный срок сессии
+  RATE_LIMIT_ENABLED: true,
+  RATE_LIMIT_WINDOW_MS: 60_000,
+  RATE_LIMIT_MAX: 300,
+  RATE_LIMIT_AUTH_MAX: 20,
+  RATE_LIMIT_INTERNAL_MAX: 1_200,
+  TRUST_PROXY_HOPS: 0,
+  HTTP_JSON_BODY_LIMIT_BYTES: 1_048_576,
+  ADMIN_SESSION_MAX_DAYS: 90,
 } as const;
 
 /** Переменные, которые в production обязаны быть заданы явно. */

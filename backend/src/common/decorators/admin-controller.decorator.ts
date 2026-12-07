@@ -9,7 +9,10 @@ import {
 import { ErrorCode } from '../errors/error-code.enum';
 import type { ApiTag } from '../swagger/api-tags';
 import { ApiAdminAuth, ApiAdminCsrf } from './api-auth.decorator';
-import { ApiErrorResponse } from './api-error-responses.decorator';
+import {
+  ApiErrorResponse,
+  ApiRateLimitResponse,
+} from './api-error-responses.decorator';
 
 /** Путь контроллера админки: `users` → `admin/users`. */
 function adminPath(path: string): string {
@@ -32,6 +35,7 @@ export function AdminController(path: string, tag: ApiTag) {
     ApiTags(tag),
     ApiAdminAuth(),
     ApiErrorResponse(ErrorCode.INTERNAL_ERROR),
+    ApiRateLimitResponse(),
   );
 }
 
@@ -47,5 +51,6 @@ export function AdminPublicController(path: string, tag: ApiTag) {
     ApiTags(tag),
     ApiAdminCsrf(),
     ApiErrorResponse(ErrorCode.INTERNAL_ERROR),
+    ApiRateLimitResponse(),
   );
 }

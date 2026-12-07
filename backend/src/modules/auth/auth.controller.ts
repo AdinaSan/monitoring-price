@@ -1,3 +1,7 @@
+import {
+  RateLimit,
+  RateLimitTier,
+} from '../../common/rate-limit/rate-limit.decorator';
 import { Body, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common';
 import {
   ApiNoContentResponse,
@@ -36,6 +40,7 @@ export class AuthController {
   ) {}
 
   @Post('login')
+  @RateLimit(RateLimitTier.Auth)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Войти в админку', description: LOGIN_DESCRIPTION })
   @ApiOkResponse({
