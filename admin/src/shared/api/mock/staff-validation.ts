@@ -25,7 +25,7 @@ export function validationError(fields: FieldIssue[]) {
     "VALIDATION_FAILED",
     {
       ru: "Данные не прошли проверку.",
-      uz: "Maʼlumotlar tekshiruvdan oʻtmadi.",
+      uz: "Maʼlumotlar tekşiruvdan ötmadi.",
       en: "The data failed validation.",
     },
     { fields },
@@ -38,7 +38,7 @@ export function userExistsError(field: "login" | "email") {
     "USER_ALREADY_EXISTS",
     {
       ru: "Сотрудник с таким логином или почтой уже есть.",
-      uz: "Bunday login yoki pochtali xodim allaqachon mavjud.",
+      uz: "Bunday login yoki poçtali xodim allaqaçon mavjud.",
       en: "A team member with this login or email already exists.",
     },
     { field },
@@ -48,7 +48,7 @@ export function userExistsError(field: "login" | "email") {
 export function lastSuperadminError() {
   return mockError(HTTP.conflict, "LAST_SUPERADMIN", {
     ru: "Нельзя отключить или понизить последнего суперадмина. Сначала назначьте другого.",
-    uz: "Oxirgi superadminni oʻchirib yoki rolini pasaytirib boʻlmaydi. Avval boshqasini tayinlang.",
+    uz: "Oxirgi superadminni öçirib yoki rolini pasaytirib bölmaydi. Avval boşqasini tayinlang.",
     en: "The last super admin cannot be disabled or demoted. Assign another super admin first.",
   });
 }

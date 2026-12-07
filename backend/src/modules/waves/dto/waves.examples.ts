@@ -62,7 +62,7 @@ export const WAVE_TASK_EXAMPLE = {
   region: {
     id: '0194a1b2-0000-7000-8000-000000000001',
     name_ru: 'г. Ташкент',
-    name_uz: 'Toshkent sh.',
+    name_uz: 'Toşkent ş.',
     name_en: 'Tashkent city',
   },
   operator: { id: WAVE_EXAMPLE.operatorId, full_name: 'Дилноза Юсупова' },

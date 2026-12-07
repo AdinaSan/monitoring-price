@@ -9,8 +9,14 @@ interface Dictionary {
 
 const PLACEHOLDER = /\{\{\s*([A-Za-z0-9_.]+)\s*\}\}/g;
 const PLURAL_SUFFIX = /_(one|few|many|other)$/;
-/** Узбекская латиница: oʻ/gʻ — U+02BB, тутуқ белгиси — U+02BC; ASCII-апостроф и типографские кавычки-апострофы — ошибка. */
-const WRONG_APOSTROPHE = /['`´‘’]/;
+/**
+ * Узбекская латиница по новому алфавиту (12.2026): Ö ö, Ğ ğ, Ş ş, Ç ç вместо Oʻ, Gʻ, Sh, Ch; тутуқ белгиси — ʼ
+ * (U+02BC). Старые буквы, ʻ (U+02BB), ASCII-апостроф, гравис и типографские кавычки — ошибка.
+ */
+const WRONG_APOSTROPHE = /[ʻ'`´‘’]/;
+/** Старые диграфы Sh/Ch (подстановки `{{…}}` из проверки убираются). */
+const OLD_DIGRAPH = /[sScC][hH]/;
+const PLACEHOLDERS = /\{\{[^}]*\}\}/g;
 const CYRILLIC = /[А-Яа-яЁё]/;
 
 function flatten(node: Dictionary, prefix = ""): Map<string, string> {
@@ -73,9 +79,12 @@ describe("Mini App messages in three languages (WA-4.09)", () => {
     }
   });
 
-  it("uz uses ʻ (U+02BB) and ʼ (U+02BC), not ASCII or typographic apostrophes", () => {
+  it("uz uses the new letters Ö Ğ Ş Ç and ʼ (U+02BC): no oʻ/gʻ, sh/ch or other apostrophes", () => {
     for (const [key, text] of flatten(uz)) {
-      expect({ key, bad: WRONG_APOSTROPHE.test(text) }).toEqual({ key, bad: false });
+      expect({
+        key,
+        bad: WRONG_APOSTROPHE.test(text) || OLD_DIGRAPH.test(text.replace(PLACEHOLDERS, "")),
+      }).toEqual({ key, bad: false });
     }
   });
 });

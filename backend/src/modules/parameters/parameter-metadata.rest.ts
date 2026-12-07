@@ -13,7 +13,7 @@ export const REST_PARAMETER_METADATA = {
     Index,
     {
       ru: 'Порог покрытия PI',
-      uz: 'PI qamrov chegarasi',
+      uz: 'PI qamrov çegarasi',
       en: 'PI coverage threshold',
     },
     'Ниже этого покрытия PI показывается серым и не используется в выводах (ТЗ §6: 70%).',
@@ -23,7 +23,7 @@ export const REST_PARAMETER_METADATA = {
     Index,
     {
       ru: 'Минимум конкурентов для медианы рынка',
-      uz: 'Bozor medianasi uchun minimal raqobatchilar',
+      uz: 'Bozor medianasi uçun minimal raqobatçilar',
       en: 'Minimum competitors for market median',
     },
     'Медиана рынка считается, если товар найден хотя бы у стольких конкурентов (ТЗ §6: 3).',
@@ -33,7 +33,7 @@ export const REST_PARAMETER_METADATA = {
     Index,
     {
       ru: 'Период продаж для веса SKU',
-      uz: 'SKU vazni uchun savdo davri',
+      uz: 'SKU vazni uçun savdo davri',
       en: 'Sales period for SKU weight',
     },
     'Объём продаж за сколько последних дней перед волной берётся как вес SKU (ТЗ §6: 10).',
@@ -43,7 +43,7 @@ export const REST_PARAMETER_METADATA = {
     Waves,
     {
       ru: 'Срок сбора, неделя',
-      uz: 'Yigʻish muddati, haftalik',
+      uz: 'Yiğiş muddati, haftalik',
       en: 'Collection days, weekly',
     },
     'Сколько дней на сбор в волне еженедельной корзины (Q-08: 3).',
@@ -53,7 +53,7 @@ export const REST_PARAMETER_METADATA = {
     Waves,
     {
       ru: 'Срок сбора, две недели',
-      uz: 'Yigʻish muddati, ikki haftalik',
+      uz: 'Yiğiş muddati, ikki haftalik',
       en: 'Collection days, bi-weekly',
     },
     'Сколько дней на сбор в волне корзины раз в 2 недели (Q-08: 5).',
@@ -63,7 +63,7 @@ export const REST_PARAMETER_METADATA = {
     Waves,
     {
       ru: 'Срок сбора, месяц',
-      uz: 'Yigʻish muddati, oylik',
+      uz: 'Yiğiş muddati, oylik',
       en: 'Collection days, monthly',
     },
     'Сколько дней на сбор в волне ежемесячной корзины (Q-08: 7).',
@@ -73,7 +73,7 @@ export const REST_PARAMETER_METADATA = {
     Notifications,
     {
       ru: 'Время сводки благодарностей',
-      uz: 'Minnatdorchilik xulosasi vaqti',
+      uz: 'Minnatdorçilik xulosasi vaqti',
       en: 'Thanks digest time',
     },
     'Во сколько (ЧЧ:ММ, часовой пояс сервера) бот шлёт сводку «Спасибо» операторам (ТЗ §4: 19:00).',
@@ -82,7 +82,7 @@ export const REST_PARAMETER_METADATA = {
     Notifications,
     {
       ru: 'Время письма «строки ждут проверки»',
-      uz: '«Satrlar tekshiruvni kutmoqda» xati vaqti',
+      uz: '«Satrlar tekşiruvni kutmoqda» xati vaqti',
       en: 'Review digest e-mail time',
     },
     'Во сколько (ЧЧ:ММ, часовой пояс сервера) офису уходит сводка строк на проверку (BE-4.11: 10:00).',
@@ -91,7 +91,7 @@ export const REST_PARAMETER_METADATA = {
     Storage,
     {
       ru: 'Срок временных ссылок на фото',
-      uz: 'Rasmlarga vaqtinchalik havolalar muddati',
+      uz: 'Rasmlarga vaqtinçalik havolalar muddati',
       en: 'Temporary photo link lifetime',
     },
     'Сколько дней действует временная ссылка на фото в выгрузке (ТЗ §5: 30).',
@@ -101,7 +101,7 @@ export const REST_PARAMETER_METADATA = {
     Storage,
     {
       ru: 'Срок хранения фото',
-      uz: 'Rasmlarni saqlash muddati',
+      uz: 'Rasmlarni saqlaş muddati',
       en: 'Photo retention',
     },
     'Сколько месяцев хранятся фото (ТЗ §12; Q-01: 12 — предложение, ждёт решения).',
@@ -111,7 +111,7 @@ export const REST_PARAMETER_METADATA = {
     Storage,
     {
       ru: 'Максимальный размер фото',
-      uz: 'Rasmning maksimal oʻlchami',
+      uz: 'Rasmning maksimal ölçami',
       en: 'Maximum photo dimension',
     },
     'Фото сжимается на телефоне до этого размера по большей стороне (ТЗ §12: ~1600).',
@@ -130,7 +130,7 @@ export const REST_PARAMETER_METADATA = {
     Contacts,
     {
       ru: 'Контакт суперадмина: почта',
-      uz: 'Superadmin kontakti: pochta',
+      uz: 'Superadmin kontakti: poçta',
       en: 'Superadmin contact: e-mail',
     },
     'Почта на экране «Нет доступа»; пусто — из учётной записи суперадмина.',

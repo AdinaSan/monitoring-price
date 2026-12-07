@@ -7,6 +7,6 @@ import type { Locale } from "@pm/i18n";
  */
 export const LANGUAGE_OPTIONS: readonly LangOption<Locale>[] = [
   { value: "ru", label: "Ru", ariaLabel: "Русский" },
-  { value: "uz", label: "Uz", ariaLabel: "Oʻzbekcha" },
+  { value: "uz", label: "Uz", ariaLabel: "Özbekça" },
   { value: "en", label: "En", ariaLabel: "English" },
 ];

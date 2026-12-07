@@ -149,9 +149,11 @@ describe("locale dictionaries", () => {
     expect(ruLogical).not.toContain("review.analyst_msg");
   });
 
-  test("uz has no ASCII apostrophe or backtick (use U+02BB / U+02BC)", () => {
+  test("uz follows the new alphabet: Ö Ğ Ş Ç, tutuq ʼ (U+02BC); no oʻ/gʻ, sh/ch or other apostrophes", () => {
     for (const [key, value] of flatUz) {
-      expect({ key, bad: /['`]/.test(value) }).toEqual({ key, bad: false });
+      const plain = value.replace(PLACEHOLDER, "");
+      const bad = /[ʻ'`‘’]/.test(value) || /[sScC][hH]/.test(plain);
+      expect({ key, bad }).toEqual({ key, bad: false });
     }
   });
 });

@@ -1,41 +1,41 @@
 {
   "nav": {
     "monitoring": "Narxlar monitoringi",
-    "store": "Doʻkon",
+    "store": "Dökon",
     "basket": "Savat",
     "wave": "Davr",
-    "dashboard": "Boshqaruv paneli",
-    "review": "Tekshiruv",
+    "dashboard": "Boşqaruv paneli",
+    "review": "Tekşiruv",
     "photos": "Rasmlar",
-    "warnings": "Ogohlantirishlar",
+    "warnings": "Ogohlantirişlar",
     "refs": "Maʼlumotnomalar",
     "operators": "Operatorlar",
     "indexes": "Indekslar",
     "sku_tab": "SKU",
-    "store_tab": "Doʻkon"
+    "store_tab": "Dökon"
   },
   "common": {
-    "all": "Barchasi",
+    "all": "Barçasi",
     "search": "Qidiruv",
-    "scan": "Skanerlash",
-    "edit": "Tahrirlash",
-    "delete": "Oʻchirish",
+    "scan": "Skanerlaş",
+    "edit": "Tahrirlaş",
+    "delete": "Öçiriş",
     "export": "Eksport",
     "export_xlsx": "Excelga eksport",
-    "finish": "Yakunlash",
-    "accept": "Qabul qilish",
-    "return": "Qaytarish",
-    "approve": "Tasdiqlash",
-    "back_to_list": "Roʻyxatga qaytish",
-    "release": "Doʻkonni boʻshatish",
-    "open_list": "Roʻyxatni ochish",
+    "finish": "Yakunlaş",
+    "accept": "Qabul qiliş",
+    "return": "Qaytariş",
+    "approve": "Tasdiqlaş",
+    "back_to_list": "Röyxatga qaytiş",
+    "release": "Dökonni böşatiş",
+    "open_list": "Röyxatni oçiş",
     "of": "dan",
-    "error": "Kiritishda xato",
+    "error": "Kiritişda xato",
     "login": "Login",
-    "cities": "Toshkent",
-    "all_stores": "Barcha doʻkonlar",
-    "add_widget": "Vidjet qoʻshish",
-    "add_photo": "Rasm qoʻshish",
+    "cities": "Toşkent",
+    "all_stores": "Barça dökonlar",
+    "add_widget": "Vidjet qöşiş",
+    "add_photo": "Rasm qöşiş",
     "status": "Holat",
     "operator": "Operator",
     "loading": "Yuklanmoqda",
@@ -46,38 +46,38 @@
   "dashboard": {
     "today": "Bugun",
     "by_days": "Kunlar",
-    "collect_by_day": "Davr kunlari boʻyicha yigʻish"
+    "collect_by_day": "Davr kunlari böyiça yiğiş"
   },
   "status": {
-    "available": "Boʻsh",
+    "available": "Böş",
     "busy": "Band",
     "yours": "Sizniki",
-    "released_in": "{{minutes}} daqiqadan keyin boʻshaydi",
-    "edited_office": "ofis tomonidan oʻzgartirildi",
-    "stage3": "3-bosqich"
+    "released_in": "{{minutes}} daqiqadan keyin böşaydi",
+    "edited_office": "ofis tomonidan özgartirildi",
+    "stage3": "3-bosqiç"
   },
   "row_status": {
     "not_marked": "Belgilanmagan",
     "actual": "Dolzarb",
     "entered": "Kiritildi",
     "attention": "Diqqat",
-    "rework": "Qayta ishlashda",
-    "office_checked": "Ofis tekshirdi"
+    "rework": "Qayta işlaşda",
+    "office_checked": "Ofis tekşirdi"
   },
   "market_status": {
-    "not_started": "Boshlanmagan",
+    "not_started": "Boşlanmagan",
     "in_progress": "Jarayonda",
-    "collected": "Yigʻildi",
-    "rework": "Qayta ishlashda",
+    "collected": "Yiğildi",
+    "rework": "Qayta işlaşda",
     "approved": "Tasdiqlandi",
-    "not_collected": "Yigʻilmadi"
+    "not_collected": "Yiğilmadi"
   },
   "units": {
     "hours_short": "{{count}}s",
     "minutes_short": "{{count}}d"
   },
   "sku": {
-    "sku_list": "SKU roʻyxati",
+    "sku_list": "SKU röyxati",
     "shelf": "Javondagi narx",
     "regular": "Odatiy narx",
     "promo": "Aksiya",
@@ -85,43 +85,43 @@
     "instock": "Bor",
     "oos": "Mavjud emas",
     "analog": "Analog",
-    "pack": "Boshqa qadoq",
+    "pack": "Boşqa qadoq",
     "comment": "Izoh",
     "photo": "Rasm",
     "next": "Keyingi SKU",
     "last_price": "Oldingi",
     "name": "Nomi",
     "brand": "Brend",
-    "volume": "Hajm/ogʻirlik",
+    "volume": "Hajm/oğirlik",
     "description": "Tavsif",
     "photos_count": "Rasmlar: {{count}}"
   },
   "promo": {
     "mech": "Aksiya mexanikasi",
-    "m_disc": "Chegirma %",
+    "m_disc": "Çegirma %",
     "m_11": "1+1",
-    "m_card": "Karta boʻyicha narx"
+    "m_card": "Karta böyiça narx"
   },
   "review": {
-    "finish_q": "Yigʻishni yakunlaysizmi?",
+    "finish_q": "Yiğişni yakunlaysizmi?",
     "unchecked_left_one": "Belgilanmagan qator qoldi: {{count}} ta. Baribir yakunlaysizmi?",
     "unchecked_left_other": "Belgilanmagan qatorlar qoldi: {{count}} ta. Baribir yakunlaysizmi?",
-    "warn_price": "Narx oldingisidan {{threshold}}% dan koʻproq farq qiladi. Ortiqcha nolni tekshiring va narx yorligʻi rasmini qoʻshing.",
-    "only_warn": "Faqat ogohlantirishlar",
-    "return_rework": "Qayta ishlashga qaytarish",
-    "send_operator": "Operatorga yuborish",
-    "reason_photo": "Rasmni qayta olish",
-    "reason_price": "Narxni aniqlashtirish",
-    "reason_analog": "Analogni aniqlashtirish",
-    "reason_other": "Boshqa"
+    "warn_price": "Narx oldingisidan {{threshold}}% dan köproq farq qiladi. Ortiqça nolni tekşiring va narx yorliği rasmini qöşing.",
+    "only_warn": "Faqat ogohlantirişlar",
+    "return_rework": "Qayta işlaşga qaytariş",
+    "send_operator": "Operatorga yuboriş",
+    "reason_photo": "Rasmni qayta oliş",
+    "reason_price": "Narxni aniqlaştiriş",
+    "reason_analog": "Analogni aniqlaştiriş",
+    "reason_other": "Boşqa"
   },
   "offline": {
-    "offline": "Aloqa yoʻq, oʻzgarishlar telefonda saqlanadi",
+    "offline": "Aloqa yöq, özgarişlar telefonda saqlanadi",
     "autosaved": "Avtomatik saqlandi"
   },
   "errors": {
-    "network": "Serverga ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
-    "unexpected": "Server kutilmagan xato qaytardi. Keyinroq qayta urinib koʻring.",
-    "unknown": "Nimadir xato ketdi. Qayta urinib koʻring."
+    "network": "Serverga ulanib bölmadi. Internetni tekşirib, qayta urinib köring.",
+    "unexpected": "Server kutilmagan xato qaytardi. Keyinroq qayta urinib köring.",
+    "unknown": "Nimadir xato ketdi. Qayta urinib köring."
   }
 }

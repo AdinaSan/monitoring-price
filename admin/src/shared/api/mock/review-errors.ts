@@ -10,7 +10,7 @@ export const CONFLICT_MESSAGES = {
 };
 export const VERSION_MESSAGES = {
   ru: "Строку уже изменили. Показана актуальная версия.",
-  uz: "Qator allaqachon oʻzgartirilgan. Joriy versiya koʻrsatildi.",
+  uz: "Qator allaqaçon özgartirilgan. Joriy versiya körsatildi.",
   en: "The row has already changed. The current version is shown.",
 };
 

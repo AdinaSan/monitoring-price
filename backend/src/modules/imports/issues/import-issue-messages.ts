@@ -47,41 +47,41 @@ const RU: Catalog = {
 };
 
 const UZ: Catalog = {
-  [C.ValueRequired]: '«{header}»ni toʻldiring',
+  [C.ValueRequired]: '«{header}»ni töldiring',
   [C.InvalidNumber]: '«{header}»: son emas ({value})',
   [C.InvalidInteger]: '«{header}»: butun son kerak ({value})',
   [C.InvalidDate]: '«{header}»: sana emas ({value}); format KK.OO.YYYY',
-  [C.MustBePositive]: '«{header}»: 0 dan katta boʻlishi kerak',
-  [C.MustBeNonNegative]: '«{header}»: 0 dan kichik boʻlishi mumkin emas',
-  [C.ValueTooLarge]: '«{header}»: {max} dan oshmasin',
-  [C.ValueTooLong]: '«{header}»: {max} belgidan oshmasin',
-  [C.InvalidValue]: '«{header}»: notoʻgʻri qiymat {value}; mumkin: {allowed}',
+  [C.MustBePositive]: '«{header}»: 0 dan katta bölişi kerak',
+  [C.MustBeNonNegative]: '«{header}»: 0 dan kiçik bölişi mumkin emas',
+  [C.ValueTooLarge]: '«{header}»: {max} dan oşmasin',
+  [C.ValueTooLong]: '«{header}»: {max} belgidan oşmasin',
+  [C.InvalidValue]: '«{header}»: notöğri qiymat {value}; mumkin: {allowed}',
   [C.InvalidCode]:
-    '«{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigacha',
+    '«{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigaça',
   [C.InvalidEan]:
-    '«{header}»: nazorat raqami toʻgʻri EAN-8 yoki EAN-13 shtrix-kodi',
-  [C.PackIncomplete]: 'Qadoq: miqdor va birlikni birga koʻrsating',
+    '«{header}»: nazorat raqami töğri EAN-8 yoki EAN-13 ştrix-kodi',
+  [C.PackIncomplete]: 'Qadoq: miqdor va birlikni birga körsating',
   [C.FormulaError]: '«{header}»: formula xatosi {value}',
   [C.DuplicateInFile]: '{code} kodi takrorlangan ({first_row}-qatorda ham)',
   [C.SkuNotFound]:
-    'SAP {code} SKU maʼlumotnomasida yoʻq — avval maʼlumotnomani yuklang',
+    'SAP {code} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang',
   [C.SkuArchived]: 'SKU {code} arxivda — maʼlumotnomada tiklang',
-  [C.ManualSku]: 'SKU {code} qoʻlda qoʻshilgan — yuklash orqali oʻzgarmaydi',
-  [C.CategoryNotFound]: '{code} toifasi maʼlumotnomada yoʻq',
+  [C.ManualSku]: 'SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi',
+  [C.CategoryNotFound]: '{code} toifasi maʼlumotnomada yöq',
   [C.CategoryArchived]: '{code} toifasi arxivda',
-  [C.PurchasePriceMissing]: 'Xarid narxi yoʻq — boʻsh saqlanadi',
+  [C.PurchasePriceMissing]: 'Xarid narxi yöq — böş saqlanadi',
   [C.SalesVolumeZero]: 'Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi',
   [C.PriceChangeOverThreshold]:
-    '«{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% chegarasidan oshdi',
+    '«{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi',
   [C.RegularPriceBelowPrice]:
-    'Aksiyasiz narx ({regular_price}) chakana narxdan ({price}) past',
+    'Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past',
   [C.PromoEnded]:
-    'Aksiya {date} da tugagan — versiya boshlanishidan ({valid_from}) oldin',
-  [C.ColumnMissing]: '«{header}» ustuni yoʻq — qiymatlar boʻsh boʻladi',
+    'Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin',
+  [C.ColumnMissing]: '«{header}» ustuni yöq — qiymatlar böş böladi',
   [C.SalesPeriodFromHeader]:
-    'Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekshiring',
+    'Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring',
   [C.SalesPeriodMissing]:
-    'Sotuv hajmi davri na shaklda, na ustun sarlavhasida koʻrsatilmagan',
+    'Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan',
 };
 
 const EN: Catalog = {

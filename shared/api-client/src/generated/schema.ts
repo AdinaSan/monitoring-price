@@ -3717,7 +3717,7 @@ export interface components {
             message_ru: string;
             /**
              * @description Сообщение для пользователя на узбекском (латиница).
-             * @example Maʼlumotlar tekshiruvdan oʻtmadi.
+             * @example Maʼlumotlar tekşiruvdan ötmadi.
              */
             message_uz: string;
             /**
@@ -3821,7 +3821,7 @@ export interface components {
         ParameterLabel: {
             /** @example Таймаут блокировки маркета */
             ru: string;
-            /** @example Doʻkon bandligi taymauti */
+            /** @example Dökon bandligi taymauti */
             uz: string;
             /** @example Store lock timeout */
             en: string;
@@ -4156,7 +4156,7 @@ export interface components {
             name_ru: string;
             /**
              * @description Название на узбекском (латиница).
-             * @example Toshkent sh.
+             * @example Toşkent ş.
              */
             name_uz: string;
             /**
@@ -4199,7 +4199,7 @@ export interface components {
             name_ru: string;
             /**
              * @description Название на узбекском (латиница).
-             * @example Toshkent sh.
+             * @example Toşkent ş.
              */
             name_uz: string;
             /**
@@ -4949,7 +4949,7 @@ export interface components {
              * @description Текст сообщения на 3 языках (действующий).
              * @example {
              *       "ru": "Вернули на доработку {{rows}} в «{{store}}».\n{{details}}",
-             *       "uz": "«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}",
+             *       "uz": "«{{store}}»da {{rows}} qayta işlaşga qaytarildi.\n{{details}}",
              *       "en": "{{rows}} in “{{store}}” returned for rework.\n{{details}}"
              *     }
              */
@@ -4958,7 +4958,7 @@ export interface components {
              * @description Подпись кнопки под сообщением; null — у события нет кнопки.
              * @example {
              *       "ru": "Открыть",
-             *       "uz": "Ochish",
+             *       "uz": "Oçiş",
              *       "en": "Open"
              *     }
              */
@@ -4988,7 +4988,7 @@ export interface components {
              * @description Новая тема письма, до 200 символов; только для канала `email`.
              * @example {
              *       "ru": "Ждут проверки: {{rows}}",
-             *       "uz": "Tekshiruv: {{rows}}",
+             *       "uz": "Tekşiruv: {{rows}}",
              *       "en": "Awaiting review: {{rows}}"
              *     }
              */
@@ -5001,7 +5001,7 @@ export interface components {
              * @description Новый текст на 3 языках, до 4096 символов; только переменные из `variables`.
              * @example {
              *       "ru": "Вернули на доработку {{rows}} в «{{store}}».\n{{details}}",
-             *       "uz": "«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}",
+             *       "uz": "«{{store}}»da {{rows}} qayta işlaşga qaytarildi.\n{{details}}",
              *       "en": "{{rows}} in “{{store}}” returned for rework.\n{{details}}"
              *     }
              */
@@ -5010,7 +5010,7 @@ export interface components {
              * @description Новая подпись кнопки, до 64 символов; только для событий с кнопкой.
              * @example {
              *       "ru": "Открыть",
-             *       "uz": "Ochish",
+             *       "uz": "Oçiş",
              *       "en": "Open"
              *     }
              */
@@ -5052,7 +5052,7 @@ export interface components {
                  * @description Текст сообщения на 3 языках (действующий).
                  * @example {
                  *       "ru": "Вернули на доработку {{rows}} в «{{store}}».\n{{details}}",
-                 *       "uz": "«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}",
+                 *       "uz": "«{{store}}»da {{rows}} qayta işlaşga qaytarildi.\n{{details}}",
                  *       "en": "{{rows}} in “{{store}}” returned for rework.\n{{details}}"
                  *     }
                  */
@@ -5061,7 +5061,7 @@ export interface components {
                  * @description Подпись кнопки под сообщением; null — у события нет кнопки.
                  * @example {
                  *       "ru": "Открыть",
-                 *       "uz": "Ochish",
+                 *       "uz": "Oçiş",
                  *       "en": "Open"
                  *     }
                  */
@@ -5157,7 +5157,7 @@ export interface components {
             name_ru: string;
             /**
              * @description Название на узбекском; `null` — перевода нет, показывайте `name_ru`.
-             * @example Toshkent
+             * @example Toşkent
              */
             name_uz: string | null;
             /**
@@ -5197,7 +5197,7 @@ export interface components {
             name_ru: string;
             /**
              * @description Название на узбекском (латиница); необязательно.
-             * @example Toshkent
+             * @example Toşkent
              */
             name_uz?: string | null;
             /**
@@ -5215,7 +5215,7 @@ export interface components {
             name_ru?: string;
             /**
              * @description Название на узбекском (латиница); необязательно.
-             * @example Toshkent
+             * @example Toşkent
              */
             name_uz?: string | null;
             /**
@@ -6386,33 +6386,33 @@ export interface components {
             severity: "error" | "warning";
             /**
              * @description Машиночитаемый код замечания. Текст админка берёт по коду на языке пользователя и подставляет `{header}` и `params`. Коды и шаблоны (RU / UZ / EN):
-             *     - `value_required` — Заполните «{header}» / «{header}»ni toʻldiring / Fill in “{header}”
+             *     - `value_required` — Заполните «{header}» / «{header}»ni töldiring / Fill in “{header}”
              *     - `invalid_number` — «{header}»: не число ({value}) / «{header}»: son emas ({value}) / “{header}”: not a number ({value})
              *     - `invalid_integer` — «{header}»: нужно целое число ({value}) / «{header}»: butun son kerak ({value}) / “{header}”: a whole number is required ({value})
              *     - `invalid_date` — «{header}»: не дата ({value}); формат ДД.ММ.ГГГГ / «{header}»: sana emas ({value}); format KK.OO.YYYY / “{header}”: not a date ({value}); use DD.MM.YYYY
-             *     - `must_be_positive` — «{header}»: должно быть больше 0 / «{header}»: 0 dan katta boʻlishi kerak / “{header}”: must be greater than 0
-             *     - `must_be_non_negative` — «{header}»: не может быть меньше 0 / «{header}»: 0 dan kichik boʻlishi mumkin emas / “{header}”: cannot be negative
-             *     - `value_too_large` — «{header}»: не больше {max} / «{header}»: {max} dan oshmasin / “{header}”: at most {max}
-             *     - `value_too_long` — «{header}»: не длиннее {max} символов / «{header}»: {max} belgidan oshmasin / “{header}”: at most {max} characters
-             *     - `invalid_value` — «{header}»: недопустимое значение {value}; можно: {allowed} / «{header}»: notoʻgʻri qiymat {value}; mumkin: {allowed} / “{header}”: invalid value {value}; allowed: {allowed}
-             *     - `invalid_code` — «{header}»: код SAP — латиница, цифры, . _ / - (не M-…), до {max} символов / «{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigacha / “{header}”: SAP code — Latin letters, digits, . _ / - (not M-…), up to {max} characters
-             *     - `invalid_ean` — «{header}»: штрихкод EAN-8 или EAN-13 с верной контрольной цифрой / «{header}»: nazorat raqami toʻgʻri EAN-8 yoki EAN-13 shtrix-kodi / “{header}”: EAN-8 or EAN-13 barcode with a valid check digit
-             *     - `pack_incomplete` — Фасовка: укажите и количество, и единицу / Qadoq: miqdor va birlikni birga koʻrsating / Pack size: give both the quantity and the unit
+             *     - `must_be_positive` — «{header}»: должно быть больше 0 / «{header}»: 0 dan katta bölişi kerak / “{header}”: must be greater than 0
+             *     - `must_be_non_negative` — «{header}»: не может быть меньше 0 / «{header}»: 0 dan kiçik bölişi mumkin emas / “{header}”: cannot be negative
+             *     - `value_too_large` — «{header}»: не больше {max} / «{header}»: {max} dan oşmasin / “{header}”: at most {max}
+             *     - `value_too_long` — «{header}»: не длиннее {max} символов / «{header}»: {max} belgidan oşmasin / “{header}”: at most {max} characters
+             *     - `invalid_value` — «{header}»: недопустимое значение {value}; можно: {allowed} / «{header}»: notöğri qiymat {value}; mumkin: {allowed} / “{header}”: invalid value {value}; allowed: {allowed}
+             *     - `invalid_code` — «{header}»: код SAP — латиница, цифры, . _ / - (не M-…), до {max} символов / «{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigaça / “{header}”: SAP code — Latin letters, digits, . _ / - (not M-…), up to {max} characters
+             *     - `invalid_ean` — «{header}»: штрихкод EAN-8 или EAN-13 с верной контрольной цифрой / «{header}»: nazorat raqami töğri EAN-8 yoki EAN-13 ştrix-kodi / “{header}”: EAN-8 or EAN-13 barcode with a valid check digit
+             *     - `pack_incomplete` — Фасовка: укажите и количество, и единицу / Qadoq: miqdor va birlikni birga körsating / Pack size: give both the quantity and the unit
              *     - `formula_error` — «{header}»: ошибка формулы {value} / «{header}»: formula xatosi {value} / “{header}”: formula error {value}
              *     - `duplicate_in_file` — Код {code} повторяется (также в строке {first_row}) / {code} kodi takrorlangan ({first_row}-qatorda ham) / Code {code} is repeated (also in row {first_row})
-             *     - `sku_not_found` — SAP {code} нет в справочнике SKU — сначала загрузите справочник / SAP {code} SKU maʼlumotnomasida yoʻq — avval maʼlumotnomani yuklang / SAP {code} is not in the SKU catalogue — upload the catalogue first
+             *     - `sku_not_found` — SAP {code} нет в справочнике SKU — сначала загрузите справочник / SAP {code} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang / SAP {code} is not in the SKU catalogue — upload the catalogue first
              *     - `sku_archived` — SKU {code} в архиве — восстановите его в справочнике / SKU {code} arxivda — maʼlumotnomada tiklang / SKU {code} is archived — restore it in the catalogue
-             *     - `manual_sku` — SKU {code} добавлен вручную — загрузкой не меняется / SKU {code} qoʻlda qoʻshilgan — yuklash orqali oʻzgarmaydi / SKU {code} was added manually — uploads do not change it
-             *     - `category_not_found` — Категории {code} нет в справочнике / {code} toifasi maʼlumotnomada yoʻq / Category {code} is not in the catalogue
+             *     - `manual_sku` — SKU {code} добавлен вручную — загрузкой не меняется / SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi / SKU {code} was added manually — uploads do not change it
+             *     - `category_not_found` — Категории {code} нет в справочнике / {code} toifasi maʼlumotnomada yöq / Category {code} is not in the catalogue
              *     - `category_archived` — Категория {code} в архиве / {code} toifasi arxivda / Category {code} is archived
-             *     - `purchase_price_missing` — Нет закупочной цены — сохранится пустой / Xarid narxi yoʻq — boʻsh saqlanadi / No purchase price — it will be stored empty
+             *     - `purchase_price_missing` — Нет закупочной цены — сохранится пустой / Xarid narxi yöq — böş saqlanadi / No purchase price — it will be stored empty
              *     - `sales_volume_zero` — Объём продаж 0 — SKU не повлияет на PI / Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi / Sales volume is 0 — the SKU will not affect PI
-             *     - `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% chegarasidan oshdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold
-             *     - `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) chakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})
-             *     - `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boshlanishidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}
-             *     - `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yoʻq — qiymatlar boʻsh boʻladi / Column “{header}” is missing — values will be empty
-             *     - `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekshiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current
-             *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na shaklda, na ustun sarlavhasida koʻrsatilmagan / The sales volume period is given neither in the form nor in the column header
+             *     - `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold
+             *     - `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})
+             *     - `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}
+             *     - `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty
+             *     - `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current
+             *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header
              * @example sku_not_found
              * @enum {string}
              */
@@ -10474,7 +10474,7 @@ export interface operations {
                      *           "group": "tasks",
                      *           "label": {
                      *             "ru": "Таймаут блокировки маркета",
-                     *             "uz": "Doʻkon bandligi taymauti",
+                     *             "uz": "Dökon bandligi taymauti",
                      *             "en": "Store lock timeout"
                      *           },
                      *           "description": "Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).",
@@ -10563,7 +10563,7 @@ export interface operations {
                      *       "group": "tasks",
                      *       "label": {
                      *         "ru": "Таймаут блокировки маркета",
-                     *         "uz": "Doʻkon bandligi taymauti",
+                     *         "uz": "Dökon bandligi taymauti",
                      *         "en": "Store lock timeout"
                      *       },
                      *       "description": "Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).",
@@ -11101,7 +11101,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -11234,7 +11234,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -11325,7 +11325,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -11417,7 +11417,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city",
                      *           "code": "UZ-TK",
                      *           "sort_order": 1,
@@ -11501,7 +11501,7 @@ export interface operations {
                      * @example {
                      *       "id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "name_ru": "г. Ташкент",
-                     *       "name_uz": "Toshkent sh.",
+                     *       "name_uz": "Toşkent ş.",
                      *       "name_en": "Tashkent city",
                      *       "code": "UZ-TK",
                      *       "sort_order": 1,
@@ -11591,7 +11591,7 @@ export interface operations {
                      * @example {
                      *       "id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "name_ru": "г. Ташкент",
-                     *       "name_uz": "Toshkent sh.",
+                     *       "name_uz": "Toşkent ş.",
                      *       "name_en": "Tashkent city",
                      *       "code": "UZ-TK",
                      *       "sort_order": 1,
@@ -11685,7 +11685,7 @@ export interface operations {
                      * @example {
                      *       "id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "name_ru": "г. Ташкент",
-                     *       "name_uz": "Toshkent sh.",
+                     *       "name_uz": "Toşkent ş.",
                      *       "name_en": "Tashkent city",
                      *       "code": "UZ-TK",
                      *       "sort_order": 1,
@@ -11784,7 +11784,7 @@ export interface operations {
                      * @example {
                      *       "id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "name_ru": "г. Ташкент",
-                     *       "name_uz": "Toshkent sh.",
+                     *       "name_uz": "Toşkent ş.",
                      *       "name_en": "Tashkent city",
                      *       "code": "UZ-TK",
                      *       "sort_order": 1,
@@ -11883,7 +11883,7 @@ export interface operations {
                      * @example {
                      *       "id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "name_ru": "г. Ташкент",
-                     *       "name_uz": "Toshkent sh.",
+                     *       "name_uz": "Toşkent ş.",
                      *       "name_en": "Tashkent city",
                      *       "code": "UZ-TK",
                      *       "sort_order": 1,
@@ -11981,7 +11981,7 @@ export interface operations {
                      *         "region": {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       }
@@ -12055,7 +12055,7 @@ export interface operations {
                      *       "region": {
                      *         "id": "0194a1b2-0000-7000-8000-000000000001",
                      *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toshkent sh.",
+                     *         "name_uz": "Toşkent ş.",
                      *         "name_en": "Tashkent city"
                      *       }
                      *     }
@@ -12202,7 +12202,7 @@ export interface operations {
                      *             {
                      *               "id": "0194a1b2-0000-7000-8000-000000000001",
                      *               "name_ru": "г. Ташкент",
-                     *               "name_uz": "Toshkent sh.",
+                     *               "name_uz": "Toşkent ş.",
                      *               "name_en": "Tashkent city"
                      *             }
                      *           ],
@@ -12307,7 +12307,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -12411,7 +12411,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -12515,7 +12515,7 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         }
                      *       ],
@@ -12979,7 +12979,7 @@ export interface operations {
                      *           "region": {
                      *             "id": "0194a1b2-0000-7000-8000-000000000001",
                      *             "name_ru": "г. Ташкент",
-                     *             "name_uz": "Toshkent sh.",
+                     *             "name_uz": "Toşkent ş.",
                      *             "name_en": "Tashkent city"
                      *           },
                      *           "language": "uz",
@@ -13083,7 +13083,7 @@ export interface operations {
                      *         "region": {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         },
                      *         "language": "uz",
@@ -13215,7 +13215,7 @@ export interface operations {
                      *       "region": {
                      *         "id": "0194a1b2-0000-7000-8000-000000000001",
                      *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toshkent sh.",
+                     *         "name_uz": "Toşkent ş.",
                      *         "name_en": "Tashkent city"
                      *       },
                      *       "language": "uz",
@@ -13424,7 +13424,7 @@ export interface operations {
                      *         "region": {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         },
                      *         "language": "uz",
@@ -13556,7 +13556,7 @@ export interface operations {
                      *       "region": {
                      *         "id": "0194a1b2-0000-7000-8000-000000000001",
                      *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toshkent sh.",
+                     *         "name_uz": "Toşkent ş.",
                      *         "name_en": "Tashkent city"
                      *       },
                      *       "language": "uz",
@@ -13659,7 +13659,7 @@ export interface operations {
                      *       "region": {
                      *         "id": "0194a1b2-0000-7000-8000-000000000001",
                      *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toshkent sh.",
+                     *         "name_uz": "Toşkent ş.",
                      *         "name_en": "Tashkent city"
                      *       },
                      *       "language": "uz",
@@ -13763,7 +13763,7 @@ export interface operations {
                      *         "region": {
                      *           "id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toshkent sh.",
+                     *           "name_uz": "Toşkent ş.",
                      *           "name_en": "Tashkent city"
                      *         },
                      *         "language": "uz",
@@ -14640,7 +14640,7 @@ export interface operations {
                      *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "region_name_ru": "г. Ташкент",
                      *           "name_ru": "Ташкент",
-                     *           "name_uz": "Toshkent",
+                     *           "name_uz": "Toşkent",
                      *           "name_en": "Tashkent",
                      *           "archived_at": null,
                      *           "stores_count": 24,
@@ -14729,7 +14729,7 @@ export interface operations {
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
                      *       "name_ru": "Ташкент",
-                     *       "name_uz": "Toshkent",
+                     *       "name_uz": "Toşkent",
                      *       "name_en": "Tashkent",
                      *       "archived_at": null,
                      *       "stores_count": 24,
@@ -14831,7 +14831,7 @@ export interface operations {
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
                      *       "name_ru": "Ташкент",
-                     *       "name_uz": "Toshkent",
+                     *       "name_uz": "Toşkent",
                      *       "name_en": "Tashkent",
                      *       "archived_at": null,
                      *       "stores_count": 24,
@@ -14924,7 +14924,7 @@ export interface operations {
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
                      *       "name_ru": "Ташкент",
-                     *       "name_uz": "Toshkent",
+                     *       "name_uz": "Toşkent",
                      *       "name_en": "Tashkent",
                      *       "archived_at": null,
                      *       "stores_count": 24,
@@ -15022,7 +15022,7 @@ export interface operations {
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
                      *       "name_ru": "Ташкент",
-                     *       "name_uz": "Toshkent",
+                     *       "name_uz": "Toşkent",
                      *       "name_en": "Tashkent",
                      *       "archived_at": "2026-12-07T10:00:00.000Z",
                      *       "stores_count": 24,
@@ -15120,7 +15120,7 @@ export interface operations {
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
                      *       "name_ru": "Ташкент",
-                     *       "name_uz": "Toshkent",
+                     *       "name_uz": "Toşkent",
                      *       "name_en": "Tashkent",
                      *       "archived_at": null,
                      *       "stores_count": 24,
@@ -23806,7 +23806,7 @@ export interface operations {
                      *           "region": {
                      *             "id": "0194a1b2-0000-7000-8000-000000000001",
                      *             "name_ru": "г. Ташкент",
-                     *             "name_uz": "Toshkent sh.",
+                     *             "name_uz": "Toşkent ş.",
                      *             "name_en": "Tashkent city"
                      *           },
                      *           "archived": false,
@@ -25743,7 +25743,7 @@ export interface operations {
                      *           "region": {
                      *             "id": "0194a1b2-0000-7000-8000-000000000001",
                      *             "name_ru": "г. Ташкент",
-                     *             "name_uz": "Toshkent sh.",
+                     *             "name_uz": "Toşkent ş.",
                      *             "name_en": "Tashkent city"
                      *           },
                      *           "operator": {

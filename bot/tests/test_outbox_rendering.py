@@ -77,9 +77,9 @@ def test_single_task_en_and_uz() -> None:
     assert en.text == "New task for wave 51:\nМаркет 0 — KVI\nCollect by January 14, 2027, 00:00"
     assert button(en.reply_markup).text == "Open tasks"
     uz = render(1, Language.UZ)
-    assert uz.text.startswith("51-davr uchun yangi topshiriq:\n")
-    assert uz.text.endswith(" gacha yigʻish kerak")
-    assert button(uz.reply_markup).text == "Topshiriqlarni ochish"
+    assert uz.text.startswith("51-davr uçun yangi topşiriq:\n")
+    assert uz.text.endswith(" gaça yiğiş kerak")
+    assert button(uz.reply_markup).text == "Topşiriqlarni oçiş"
 
 
 def test_multi_task_lists_all_when_short() -> None:
@@ -98,7 +98,7 @@ def test_multi_task_lists_all_when_short() -> None:
         (Language.RU, 21, "\nи ещё 21 маркет"),
         (Language.EN, 1, "\nand 1 more store"),
         (Language.EN, 7, "\nand 7 more stores"),
-        (Language.UZ, 4, "\nva yana 4 ta doʻkon"),
+        (Language.UZ, 4, "\nva yana 4 ta dökon"),
     ],
 )
 def test_long_list_is_truncated_with_plural(language: Language, extra: int, expected: str) -> None:

@@ -3,7 +3,7 @@ import { mockError } from "@/shared/api/mock/errors";
 import { i18n } from "@/shared/i18n";
 import { assignmentErrorText } from "./assignment-error";
 
-const MESSAGES = { ru: "Нельзя", uz: "Boʻlmaydi", en: "No" };
+const MESSAGES = { ru: "Нельзя", uz: "Bölmaydi", en: "No" };
 
 describe("assignmentErrorText", () => {
   it("names the reason of ASSIGNMENT_OPERATOR_NOT_ELIGIBLE", () => {

@@ -64,7 +64,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'min_price',
     name: {
       ru: 'Минимальная цена конкурентов',
-      uz: 'Raqobatchilarning eng past narxi',
+      uz: 'Raqobatçilarning eng past narxi',
       en: 'Lowest competitor price',
     },
     formula: 'MIN(competitor_price, found)',
@@ -76,7 +76,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'max_price',
     name: {
       ru: 'Максимальная цена конкурентов',
-      uz: 'Raqobatchilarning eng yuqori narxi',
+      uz: 'Raqobatçilarning eng yuqori narxi',
       en: 'Highest competitor price',
     },
     formula: 'MAX(competitor_price, found)',
@@ -88,7 +88,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'price_deviation',
     name: {
       ru: 'Отклонение от нашей цены',
-      uz: 'Bizning narxdan ogʻish',
+      uz: 'Bizning narxdan oğiş',
       en: 'Deviation from our price',
     },
     formula: 'AVERAGE(competitor_price / our_price - 1, found)',
@@ -108,7 +108,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'analog_share',
     name: {
       ru: 'Доля аналогов',
-      uz: 'Analoglar ulushi',
+      uz: 'Analoglar uluşi',
       en: 'Share of analogues',
     },
     formula: 'COUNT(AND(found, is_analog)) / COUNT(found)',
@@ -120,7 +120,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'promo_share',
     name: {
       ru: 'Доля промо',
-      uz: 'Aksiyalar ulushi',
+      uz: 'Aksiyalar uluşi',
       en: 'Share of promotions',
     },
     formula: 'COUNT(AND(found, is_promo)) / COUNT(found)',
@@ -156,7 +156,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'avg_diff',
     name: {
       ru: 'Средняя разница',
-      uz: 'Oʻrtacha farq',
+      uz: 'Örtaça farq',
       en: 'Average difference',
     },
     formula: diff('our_price <> competitor_price'),
@@ -168,7 +168,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'avg_diff_cheaper',
     name: {
       ru: 'Средняя разница, где мы дешевле',
-      uz: 'Oʻrtacha farq (biz arzonroq)',
+      uz: 'Örtaça farq (biz arzonroq)',
       en: 'Average difference where we are cheaper',
     },
     formula: diff('our_price < competitor_price'),
@@ -180,7 +180,7 @@ export const STANDARD_METRICS: readonly StandardMetric[] = [
     code: 'avg_diff_pricier',
     name: {
       ru: 'Средняя разница, где мы дороже',
-      uz: 'Oʻrtacha farq (biz qimmatroq)',
+      uz: 'Örtaça farq (biz qimmatroq)',
       en: 'Average difference where we are more expensive',
     },
     formula: diff('our_price > competitor_price'),

@@ -143,7 +143,7 @@ describe('Locations: archive rules and regions (e2e, PGlite)', () => {
     const body = {
       code: 'uz-fa',
       name_ru: 'Ферганская обл.',
-      name_uz: 'Fargʻona v.',
+      name_uz: 'Farğona v.',
       name_en: 'Fergana region',
     };
     const created = await call('post', '/regions', superadmin, body).expect(

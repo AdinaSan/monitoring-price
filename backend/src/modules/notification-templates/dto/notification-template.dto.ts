@@ -22,10 +22,10 @@ export const LocalizedTextSchema = z
 
 const BODY_EXAMPLE = {
   ru: 'Вернули на доработку {{rows}} в «{{store}}».\n{{details}}',
-  uz: '«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}',
+  uz: '«{{store}}»da {{rows}} qayta işlaşga qaytarildi.\n{{details}}',
   en: '{{rows}} in “{{store}}” returned for rework.\n{{details}}',
 };
-const BUTTON_EXAMPLE = { ru: 'Открыть', uz: 'Ochish', en: 'Open' };
+const BUTTON_EXAMPLE = { ru: 'Открыть', uz: 'Oçiş', en: 'Open' };
 
 export const NotificationTemplateSchema = z
   .object({
@@ -118,7 +118,7 @@ export const UpdateNotificationTemplateSchema = z
         description: `Новая тема письма, до ${String(EMAIL_SUBJECT_MAX_LENGTH)} символов; только для канала \`email\`.`,
         example: {
           ru: 'Ждут проверки: {{rows}}',
-          uz: 'Tekshiruv: {{rows}}',
+          uz: 'Tekşiruv: {{rows}}',
           en: 'Awaiting review: {{rows}}',
         },
       }),

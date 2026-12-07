@@ -26,7 +26,7 @@ function lockedError(ctx: MockContext, until: number) {
     "AUTH_LOCKED",
     {
       ru: "Слишком много попыток входа. Повторите позже.",
-      uz: "Kirishga urinishlar juda koʻp. Keyinroq qayta urinib koʻring.",
+      uz: "Kirişga urinişlar juda köp. Keyinroq qayta urinib köring.",
       en: "Too many sign-in attempts. Try again later.",
     },
     {
@@ -49,7 +49,7 @@ function registerFailure(ctx: MockContext, key: string) {
     "AUTH_INVALID_CREDENTIALS",
     {
       ru: "Неверный логин или пароль.",
-      uz: "Login yoki parol notoʻgʻri.",
+      uz: "Login yoki parol notöğri.",
       en: "Wrong login or password.",
     },
     { attempts_left: MOCK_MAX_ATTEMPTS - state.count },
@@ -62,7 +62,7 @@ function deniedError(reason: "disabled" | "no_role") {
     "AUTH_ACCESS_DENIED",
     {
       ru: "Нет доступа к админке.",
-      uz: "Admin panelga ruxsat yoʻq.",
+      uz: "Admin panelga ruxsat yöq.",
       en: "No access to the admin panel.",
     },
     { reason, contact: MOCK_SUPERADMIN_CONTACT },
@@ -75,7 +75,7 @@ function invalidBodyError(error: z.ZodError) {
     "VALIDATION_FAILED",
     {
       ru: "Данные не прошли проверку.",
-      uz: "Maʼlumotlar tekshiruvdan oʻtmadi.",
+      uz: "Maʼlumotlar tekşiruvdan ötmadi.",
       en: "The data failed validation.",
     },
     {

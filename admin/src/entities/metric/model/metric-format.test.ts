@@ -16,7 +16,7 @@ describe("formatMetricValue: значение по формату метрики
 
   it("sum: число в сумах с единицей", () => {
     expect(formatMetricValue(14800, "sum", 0, "ru", "сум")).toBe(`14${NBSP}800${NBSP}сум`);
-    expect(formatMetricValue(14800.5, "sum", 1, "uz", "soʻm")).toContain("14");
+    expect(formatMetricValue(14800.5, "sum", 1, "uz", "söm")).toContain("14");
   });
 
   it("null — прочерк (посчитать нельзя)", () => {

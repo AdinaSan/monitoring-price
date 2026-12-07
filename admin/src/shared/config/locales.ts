@@ -7,13 +7,13 @@ export const LOCALE_STORAGE_KEY = "pm-admin-locale";
 /** Языки в переключателе. Названия даны на самом языке (автонимы) и не переводятся. */
 export const LOCALE_OPTIONS: readonly LangOption<Locale>[] = [
   { value: "ru", label: "Ru", ariaLabel: "Русский" },
-  { value: "uz", label: "Uz", ariaLabel: "Oʻzbekcha" },
+  { value: "uz", label: "Uz", ariaLabel: "Özbekça" },
   { value: "en", label: "En", ariaLabel: "English" },
 ];
 
 /** Полные названия языков для настроек профиля (автонимы, не переводятся). */
 export const LOCALE_NAMES: readonly SegmentOption<Locale>[] = [
   { value: "ru", label: "Русский" },
-  { value: "uz", label: "Oʻzbekcha" },
+  { value: "uz", label: "Özbekça" },
   { value: "en", label: "English" },
 ];

@@ -37,7 +37,7 @@ export async function seedAdminFixtures(
       {
         code: 'UZ-TK',
         nameRu: 'г. Ташкент',
-        nameUz: 'Toshkent sh.',
+        nameUz: 'Toşkent ş.',
         nameEn: 'Tashkent city',
         sortOrder: 1,
       },

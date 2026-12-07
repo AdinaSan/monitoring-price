@@ -2,7 +2,8 @@ import { compileFormula } from '../formula';
 import { METRIC_CODE_PATTERN } from '../dto/metric.dto';
 import { STANDARD_METRICS } from './standard-metrics';
 
-const UZ_WRONG_APOSTROPHE = /['`‘’]/;
+/** Новый узбекский алфавит: без oʻ/gʻ (ʻ), Sh/Ch и других апострофов. */
+const UZ_WRONG_APOSTROPHE = /[ʻ'`‘’]|[sScC][hH]/;
 const CYRILLIC = /[А-Яа-яЁё]/;
 
 describe('standard metrics from the spec (BE-5.17)', () => {

@@ -11,7 +11,7 @@ export const CORE_PARAMETER_METADATA = {
     Tasks,
     {
       ru: 'Порог отклонения цены от прошлой',
-      uz: 'Narxning oldingisidan chetlanish chegarasi',
+      uz: 'Narxning oldingisidan çetlaniş çegarasi',
       en: 'Price deviation threshold',
     },
     'Если цена отличается от прошлой волны больше чем на этот процент, оператор видит «Внимание» (ТЗ §4, §5).',
@@ -21,7 +21,7 @@ export const CORE_PARAMETER_METADATA = {
     Tasks,
     {
       ru: 'Порог отличия цен для проверки',
-      uz: 'Tekshiruv uchun narxlar farqi chegarasi',
+      uz: 'Tekşiruv uçun narxlar farqi çegarasi',
       en: 'Price ratio review threshold',
     },
     'Строка, где цены отличаются больше чем в это число раз, ждёт проверки офиса (ТЗ §6).',
@@ -31,7 +31,7 @@ export const CORE_PARAMETER_METADATA = {
     Tasks,
     {
       ru: 'Таймаут блокировки маркета',
-      uz: 'Doʻkon bandligi taymauti',
+      uz: 'Dökon bandligi taymauti',
       en: 'Store lock timeout',
     },
     'Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).',
@@ -41,7 +41,7 @@ export const CORE_PARAMETER_METADATA = {
     Tasks,
     {
       ru: 'Напоминание до автоосвобождения',
-      uz: 'Avtomatik boʻshatishdan oldingi eslatma',
+      uz: 'Avtomatik böşatişdan oldingi eslatma',
       en: 'Lock expiry reminder',
     },
     'За сколько минут до автоосвобождения бот напоминает оператору; меньше таймаута блокировки (ТЗ §4).',
@@ -51,7 +51,7 @@ export const CORE_PARAMETER_METADATA = {
     Tasks,
     {
       ru: 'Свободный выбор маркетов',
-      uz: 'Doʻkonlarni erkin tanlash',
+      uz: 'Dökonlarni erkin tanlaş',
       en: 'Free store choice',
     },
     'Включено — оператор берёт и неназначенные маркеты; выключено — только назначенные. Q-33: по умолчанию выключено.',
@@ -60,7 +60,7 @@ export const CORE_PARAMETER_METADATA = {
     Access,
     {
       ru: 'Срок действия приглашения',
-      uz: 'Taklifnoma amal qilish muddati',
+      uz: 'Taklifnoma amal qiliş muddati',
       en: 'Invitation lifetime',
     },
     'Сколько часов действует ссылка-приглашение оператора (ТЗ §2: 72 ч).',
@@ -70,7 +70,7 @@ export const CORE_PARAMETER_METADATA = {
     Access,
     {
       ru: 'Гасить приглашение при чужом номере',
-      uz: 'Notoʻgʻri raqamda taklifnomani bekor qilish',
+      uz: 'Notöğri raqamda taklifnomani bekor qiliş',
       en: 'Revoke invitation on phone mismatch',
     },
     'Включено — после несовпадения номера ссылка гаснет и офис перевыпускает её (Q-29).',
@@ -99,7 +99,7 @@ export const CORE_PARAMETER_METADATA = {
     Access,
     {
       ru: 'Неудачных попыток входа до блокировки',
-      uz: 'Bloklashdan oldingi muvaffaqiyatsiz urinishlar',
+      uz: 'Bloklaşdan oldingi muvaffaqiyatsiz urinişlar',
       en: 'Failed sign-in attempts before lockout',
     },
     'После стольких неудачных попыток подряд вход в админку блокируется (ТЗ §8: 5).',
@@ -109,7 +109,7 @@ export const CORE_PARAMETER_METADATA = {
     Access,
     {
       ru: 'Длительность блокировки входа',
-      uz: 'Kirishni bloklash davomiyligi',
+      uz: 'Kirişni bloklaş davomiyligi',
       en: 'Sign-in lockout duration',
     },
     'На сколько минут блокируется вход после неудачных попыток (ТЗ §8: 15).',
@@ -129,7 +129,7 @@ export const CORE_PARAMETER_METADATA = {
     Access,
     {
       ru: 'Сессия админки с «Запомнить меня»',
-      uz: '«Eslab qolish» bilan admin sessiyasi',
+      uz: '«Eslab qoliş» bilan admin sessiyasi',
       en: 'Admin session lifetime with “Remember me”',
     },
     'Срок сессии админки, если сотрудник выбрал «Запомнить меня» (Q-19: 30 дней).',

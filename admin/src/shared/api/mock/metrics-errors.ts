@@ -8,7 +8,7 @@ export function metricCodeTakenError() {
     "METRIC_CODE_TAKEN",
     {
       ru: "Метрика с таким кодом уже есть. Выберите другой код.",
-      uz: "Bunday kodli metrika allaqachon mavjud. Boshqa kod tanlang.",
+      uz: "Bunday kodli metrika allaqaçon mavjud. Boşqa kod tanlang.",
       en: "A metric with this code already exists. Choose another code.",
     },
     { field: "code" },
@@ -43,7 +43,7 @@ export function metricConflictError(reason: "standard_metric" | "not_standard") 
         ? "Стандартную метрику удалить нельзя."
         : "Сбросить можно только стандартную метрику.",
       uz: standard
-        ? "Standart metrikani oʻchirib boʻlmaydi."
+        ? "Standart metrikani öçirib bölmaydi."
         : "Faqat standart metrikani tiklash mumkin.",
       en: standard
         ? "A standard metric cannot be deleted."

@@ -7,7 +7,7 @@ export const TEST_OPERATOR: AppOperator = {
   id: "op-1",
   full_name: "Дилноза Юсупова",
   language: "uz",
-  region: { id: "r-1", name_ru: "Ташкент", name_uz: "Toshkent", name_en: "Tashkent" },
+  region: { id: "r-1", name_ru: "Ташкент", name_uz: "Toşkent", name_en: "Tashkent" },
 };
 
 export function sessionFor(token: string, operator: AppOperator = TEST_OPERATOR): AppSession {

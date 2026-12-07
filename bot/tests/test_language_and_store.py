@@ -48,7 +48,7 @@ async def test_pick_language_saves_in_redis_and_backend(
     await pick_language(query, LanguageCallback(code=Language.UZ), fsm, store, backend)
     assert store.value == "uz"
     backend.save_language.assert_awaited_once_with(USER_ID, Language.UZ)
-    assert "Til oʻzgartirildi" in query.message.edit_text.await_args.args[0]
+    assert "Til özgartirildi" in query.message.edit_text.await_args.args[0]
     query.message.answer.assert_not_awaited()
 
 

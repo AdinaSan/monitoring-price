@@ -20,7 +20,7 @@ const ROWS: readonly Row[] = [
   [
     "card_price",
     "Цена по карте",
-    "Karta boʻyicha narx",
+    "Karta böyiça narx",
     "Card price",
     "exclude",
     null,

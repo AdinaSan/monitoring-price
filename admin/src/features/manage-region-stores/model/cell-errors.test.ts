@@ -9,7 +9,7 @@ function validation(paths: string[]): ApiError {
     body: {
       code: "VALIDATION_FAILED",
       message_ru: "Данные не прошли проверку.",
-      message_uz: "Maʼlumotlar tekshiruvdan oʻtmadi.",
+      message_uz: "Maʼlumotlar tekşiruvdan ötmadi.",
       message_en: "The data failed validation.",
       details: { fields: paths.map((path) => ({ path, code: "invalid", message: "bad" })) },
     },

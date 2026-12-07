@@ -80,7 +80,7 @@ export async function createWavesFixture(
       {
         code: 'UZ-TK',
         nameRu: 'г. Ташкент',
-        nameUz: 'Toshkent',
+        nameUz: 'Toşkent',
         nameEn: 'Tashkent',
       },
       {

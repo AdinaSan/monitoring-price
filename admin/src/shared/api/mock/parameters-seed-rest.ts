@@ -5,7 +5,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "pi_coverage_threshold_percent",
     group: "index",
-    names: ["Порог покрытия PI", "PI qamrov chegarasi", "PI coverage threshold"],
+    names: ["Порог покрытия PI", "PI qamrov çegarasi", "PI coverage threshold"],
     description: "Ниже этого покрытия PI показывается серым и не используется в выводах.",
     type: "integer",
     value: 70,
@@ -18,7 +18,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
     group: "index",
     names: [
       "Минимум конкурентов для медианы рынка",
-      "Bozor medianasi uchun minimal raqobatchilar",
+      "Bozor medianasi uçun minimal raqobatçilar",
       "Minimum competitors for market median",
     ],
     description: "Медиана рынка считается, если товар найден хотя бы у стольких конкурентов.",
@@ -33,7 +33,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
     group: "index",
     names: [
       "Период продаж для веса SKU",
-      "SKU vazni uchun savdo davri",
+      "SKU vazni uçun savdo davri",
       "Sales period for SKU weight",
     ],
     description: "Объём продаж за сколько последних дней перед волной берётся как вес SKU.",
@@ -46,7 +46,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "collection_days_week",
     group: "waves",
-    names: ["Срок сбора, неделя", "Yigʻish muddati, haftalik", "Collection days, weekly"],
+    names: ["Срок сбора, неделя", "Yiğiş muddati, haftalik", "Collection days, weekly"],
     description: "Сколько дней на сбор в волне еженедельной корзины.",
     type: "integer",
     value: 3,
@@ -57,11 +57,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "collection_days_two_weeks",
     group: "waves",
-    names: [
-      "Срок сбора, две недели",
-      "Yigʻish muddati, ikki haftalik",
-      "Collection days, bi-weekly",
-    ],
+    names: ["Срок сбора, две недели", "Yiğiş muddati, ikki haftalik", "Collection days, bi-weekly"],
     description: "Сколько дней на сбор в волне корзины раз в 2 недели.",
     type: "integer",
     value: 5,
@@ -72,7 +68,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "collection_days_month",
     group: "waves",
-    names: ["Срок сбора, месяц", "Yigʻish muddati, oylik", "Collection days, monthly"],
+    names: ["Срок сбора, месяц", "Yiğiş muddati, oylik", "Collection days, monthly"],
     description: "Сколько дней на сбор в волне ежемесячной корзины.",
     type: "integer",
     value: 7,
@@ -83,7 +79,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "thanks_digest_time",
     group: "notifications",
-    names: ["Время сводки благодарностей", "Minnatdorchilik xulosasi vaqti", "Thanks digest time"],
+    names: ["Время сводки благодарностей", "Minnatdorçilik xulosasi vaqti", "Thanks digest time"],
     description: "Во сколько (ЧЧ:ММ, часовой пояс сервера) бот шлёт сводку «Спасибо» операторам.",
     type: "time_of_day",
     value: "19:00",
@@ -93,7 +89,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
     group: "notifications",
     names: [
       "Время письма «строки ждут проверки»",
-      "«Satrlar tekshiruvni kutmoqda» xati vaqti",
+      "«Satrlar tekşiruvni kutmoqda» xati vaqti",
       "Review digest e-mail time",
     ],
     description: "Во сколько (ЧЧ:ММ, часовой пояс сервера) офису уходит сводка строк на проверку.",
@@ -105,7 +101,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
     group: "storage",
     names: [
       "Срок временных ссылок на фото",
-      "Rasmlarga vaqtinchalik havolalar muddati",
+      "Rasmlarga vaqtinçalik havolalar muddati",
       "Temporary photo link lifetime",
     ],
     description: "Сколько дней действует временная ссылка на фото в выгрузке.",
@@ -118,7 +114,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "photo_retention_months",
     group: "storage",
-    names: ["Срок хранения фото", "Rasmlarni saqlash muddati", "Photo retention"],
+    names: ["Срок хранения фото", "Rasmlarni saqlaş muddati", "Photo retention"],
     description: "Сколько месяцев хранятся фото.",
     type: "integer",
     value: 12,
@@ -129,7 +125,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
   {
     key: "photo_max_dimension_px",
     group: "storage",
-    names: ["Максимальный размер фото", "Rasmning maksimal oʻlchami", "Maximum photo dimension"],
+    names: ["Максимальный размер фото", "Rasmning maksimal ölçami", "Maximum photo dimension"],
     description: "Фото сжимается на телефоне до этого размера по большей стороне.",
     type: "integer",
     value: 1600,
@@ -150,7 +146,7 @@ export const REST_PARAMS: readonly ParamDef[] = [
     group: "contacts",
     names: [
       "Контакт суперадмина: почта",
-      "Superadmin kontakti: pochta",
+      "Superadmin kontakti: poçta",
       "Superadmin contact: e-mail",
     ],
     description: "Почта на экране «Нет доступа»; пусто — из учётной записи суперадмина.",

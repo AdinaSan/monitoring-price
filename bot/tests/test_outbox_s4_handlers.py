@@ -105,7 +105,7 @@ async def test_lock_reminder_direct_link_opens_the_market() -> None:
         (
             Language.UZ,
             15,
-            "15 daqiqadan keyin «Makro Чиланзар» boʻshaydi — deyarli 3 soat faollik boʻlmadi.",
+            "15 daqiqadan keyin «Makro Чиланзар» böşaydi — deyarli 3 soat faollik bölmadi.",
         ),
         (
             Language.RU,

@@ -12,7 +12,7 @@ import { STRINGS } from "./strings";
 
 const LANGS = [
   { value: "ru", label: "Ru", ariaLabel: "Русский" },
-  { value: "uz", label: "Uz", ariaLabel: "Oʻzbekcha" },
+  { value: "uz", label: "Uz", ariaLabel: "Özbekça" },
   { value: "en", label: "En", ariaLabel: "English" },
 ] as const satisfies readonly { value: AppLocale; label: string; ariaLabel: string }[];
 

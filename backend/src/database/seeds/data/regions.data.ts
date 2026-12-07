@@ -14,7 +14,7 @@ export const REGION_SEEDS: readonly RegionSeed[] = [
   {
     code: 'UZ-TK',
     nameRu: 'г. Ташкент',
-    nameUz: 'Toshkent shahri',
+    nameUz: 'Toşkent şahri',
     nameEn: 'Tashkent City',
   },
   {
@@ -38,13 +38,13 @@ export const REGION_SEEDS: readonly RegionSeed[] = [
   {
     code: 'UZ-QR',
     nameRu: 'Республика Каракалпакстан',
-    nameUz: 'Qoraqalpogʻiston Respublikasi',
+    nameUz: 'Qoraqalpoğiston Respublikasi',
     nameEn: 'Republic of Karakalpakstan',
   },
   {
     code: 'UZ-QA',
     nameRu: 'Кашкадарьинская область',
-    nameUz: 'Qashqadaryo viloyati',
+    nameUz: 'Qaşqadaryo viloyati',
     nameEn: 'Kashkadarya Region',
   },
   {
@@ -80,13 +80,13 @@ export const REGION_SEEDS: readonly RegionSeed[] = [
   {
     code: 'UZ-TO',
     nameRu: 'Ташкентская область',
-    nameUz: 'Toshkent viloyati',
+    nameUz: 'Toşkent viloyati',
     nameEn: 'Tashkent Region',
   },
   {
     code: 'UZ-FA',
     nameRu: 'Ферганская область',
-    nameUz: 'Fargʻona viloyati',
+    nameUz: 'Farğona viloyati',
     nameEn: 'Fergana Region',
   },
   {

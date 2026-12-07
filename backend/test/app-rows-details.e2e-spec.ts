@@ -60,7 +60,7 @@ describe('Mini App rows: analog, bazaar, promo (S4, e2e, PGlite)', () => {
         {
           code: 'hidden',
           nameRu: 'Скрытый',
-          nameUz: 'Yashirin',
+          nameUz: 'Yaşirin',
           nameEn: 'Hidden',
           indexRule: PromoIndexRule.Exclude,
           isVisible: false,

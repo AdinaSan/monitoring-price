@@ -18,7 +18,7 @@ export const CITY_EXAMPLE = {
   region_id: REGION_EXAMPLE.id,
   region_name_ru: REGION_EXAMPLE.name_ru,
   name_ru: 'Ташкент',
-  name_uz: 'Toshkent',
+  name_uz: 'Toşkent',
   name_en: 'Tashkent',
   archived_at: null,
   stores_count: 24,
@@ -49,7 +49,7 @@ export const CitySchema = z
     name_uz: z.string().nullable().meta({
       description:
         'Название на узбекском; `null` — перевода нет, показывайте `name_ru`.',
-      example: 'Toshkent',
+      example: 'Toşkent',
     }),
     name_en: z.string().nullable().meta({
       description: 'Название на английском; `null` — перевода нет.',
@@ -102,7 +102,7 @@ export const CreateCityRequestSchema = z
     ),
     name_uz: optionalTranslation(
       'Название на узбекском (латиница); необязательно.',
-      'Toshkent',
+      'Toşkent',
     ),
     name_en: optionalTranslation(
       'Название на английском; необязательно.',

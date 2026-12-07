@@ -16,14 +16,14 @@ function region(n: number, ru: string, uz: string, en: string): Region {
 
 /** Регионы Узбекистана (ISO 3166-2:UZ), как в макете RegionSelect. */
 export const MOCK_REGIONS: readonly Region[] = [
-  region(1, "г. Ташкент", "Toshkent sh.", "Tashkent city"),
+  region(1, "г. Ташкент", "Toşkent ş.", "Tashkent city"),
   region(2, "Самаркандская обл.", "Samarqand v.", "Samarkand region"),
-  region(3, "Ферганская обл.", "Fargʻona v.", "Fergana region"),
-  region(4, "Ташкентская обл.", "Toshkent v.", "Tashkent region"),
+  region(3, "Ферганская обл.", "Farğona v.", "Fergana region"),
+  region(4, "Ташкентская обл.", "Toşkent v.", "Tashkent region"),
   region(5, "Андижанская обл.", "Andijon v.", "Andijan region"),
   region(6, "Бухарская обл.", "Buxoro v.", "Bukhara region"),
   region(7, "Наманганская обл.", "Namangan v.", "Namangan region"),
-  region(8, "Республика Каракалпакстан", "Qoraqalpogʻiston Resp.", "Republic of Karakalpakstan"),
+  region(8, "Республика Каракалпакстан", "Qoraqalpoğiston Resp.", "Republic of Karakalpakstan"),
 ];
 
 const [TASHKENT, SAMARKAND, FERGANA, , , BUKHARA] = MOCK_REGIONS;

@@ -11,7 +11,7 @@ const CATEGORY_ROWS: readonly CategoryRow[] = [
   ["1010", "Молочные продукты", "Sut mahsulotlari", "Dairy", "fresh"],
   ["1020", "Бакалея", "Baqqollik", "Grocery", "dry"],
   ["1030", "Крупы и макароны", "Yorma va makaron", "Grains and pasta", "dry"],
-  ["1040", "Масло и жиры", "Yogʻ va moy", "Oils and fats", "dry"],
+  ["1040", "Масло и жиры", "Yoğ va moy", "Oils and fats", "dry"],
   ["1050", "Овощи и фрукты", "Sabzavot va mevalar", "Fruit and vegetables", "fresh"],
   ["1060", "Яйца", "Tuxum", "Eggs", "fresh"],
   ["1070", "Напитки", "Ichimliklar", "Beverages", "dry"],

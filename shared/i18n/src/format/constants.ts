@@ -11,7 +11,7 @@ export const DEFAULT_TIME_ZONE = "Asia/Tashkent";
 
 export const CURRENCY_LABEL: Record<Locale, string> = {
   ru: "сум",
-  uz: "soʻm",
+  uz: "söm",
   en: "UZS",
 };
 

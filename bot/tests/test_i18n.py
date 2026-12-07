@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from app.config.constants import SUPPORTED_LANGUAGES, Language
@@ -36,12 +38,14 @@ def test_translate_with_params() -> None:
     assert "Дилноза" in get_translator(Language.RU)(Msg.INVITE_WELCOME, name="Дилноза", wave=45)
 
 
-def test_uzbek_uses_modifier_letters_not_plain_apostrophe() -> None:
+def test_uzbek_uses_the_new_alphabet() -> None:
+    """Ö Ğ Ş Ç вместо Oʻ, Gʻ, Sh, Ch (12.2026); тутуқ белгиси — ʼ (U+02BC)."""
     for text in load_all_catalogs()[Language.UZ].values():
-        assert "'" not in text
-        assert "’" not in text
+        plain = re.sub(r"\{[a-z_]+\}|\{\{[a-z_]+\}\}", "", text)
+        assert not re.search(r"[ʻ'’‘`]", text), text
+        assert not re.search(r"[sScC][hH]", plain), text
     joined = " ".join(load_all_catalogs()[Language.UZ].values())
-    assert "ʻ" in joined  # ʻ: oʻ, gʻ
+    assert re.search(r"[ÖöĞğŞşÇç]", joined)
     assert "ʼ" in joined  # ʼ: maʼlumot
 
 

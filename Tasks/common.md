@@ -13,7 +13,7 @@
 | CMN-0.07 | Общий пакет `shared/design-system`: tokens.css/json, шрифты Korzinka, логотип; preset темы Tailwind 4 из токенов (цвета, тональные палитры, статусы, радиусы, отступы, типографика) | ✅ |
 | CMN-0.08 | Общий набор shadcn/ui-компонентов, стилизованных под макеты, и адаптивные обёртки: `ResponsiveDialog`, `ResponsiveMenu`, `ResponsiveSelect`, `ResponsiveDatePicker`, `ConfirmSheet` (Dialog/Popover на десктопе, bottom sheet vaul на мобильных) | ✅ |
 | CMN-0.09 | Иконки: линейные 20×20, штрих 1.75, скруглённые концы — lucide-react (Q-14) | ✅ |
-| CMN-0.10 | Общий словарь i18n RU/UZ/EN (ключи из README дизайн-системы) и форматтеры: цена `12 900 сум / soʻm / UZS`, дата, «38 из 100», неразрывный пробел, узбекские `ʻ` и `ʼ` | ✅ |
+| CMN-0.10 | Общий словарь i18n RU/UZ/EN (ключи из README дизайн-системы) и форматтеры: цена `12 900 сум / söm / UZS`, дата, «38 из 100», неразрывный пробел, узбекский по новому алфавиту (Ö Ğ Ş Ç, тутуқ `ʼ`; 12.2026) | ✅ |
 | CMN-0.11 | Генерация типизированного API-клиента из OpenAPI бэкенда для админки и Mini App (`bun run api:generate`) | ✅ |
 | CMN-0.12 | Единые конфиги: `@pm/eslint-config` (base, react, node, nest), Prettier в корне (`.prettierrc.json`, Markdown не форматируется), max-lines 250 warn / 400 error, pre-commit на lefthook (ESLint, Prettier, ruff по staged-файлам) | ✅ |
 | CMN-0.13 | CI: lint, typecheck, тесты и сборка всех 4 проектов на каждый push (платформа — Q-16) | ⬜ |

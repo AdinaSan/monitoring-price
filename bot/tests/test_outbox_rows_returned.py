@@ -85,14 +85,14 @@ async def test_long_list_is_cut_with_a_counted_tail() -> None:
     [
         (
             Language.UZ,
-            "«Makro Чиланзар»da 1 ta qator qayta ishlashga qaytarildi.\n• Non — boshqa: Narx yoʻq",
+            "«Makro Чиланзар»da 1 ta qator qayta işlaşga qaytarildi.\n• Non — boşqa: Narx yöq",
         ),
-        (Language.EN, "1 row in “Makro Чиланзар” returned for rework.\n• Non — other: Narx yoʻq"),
+        (Language.EN, "1 row in “Makro Чиланзар” returned for rework.\n• Non — other: Narx yöq"),
     ],
 )
 async def test_other_languages(language: Language, expected: str) -> None:
     msg = await handler().build(
-        event(payload([row("Non", "other", "Narx yoʻq")]), language), get_translator(language)
+        event(payload([row("Non", "other", "Narx yöq")]), language), get_translator(language)
     )
     assert msg is not None
     assert msg.text == expected

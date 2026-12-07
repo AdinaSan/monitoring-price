@@ -9,8 +9,14 @@ interface Dictionary {
 
 const PLACEHOLDER = /\{\{\s*([A-Za-z0-9_.]+)\s*\}\}/g;
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
-/** Узбекская латиница: oʻ/gʻ — U+02BB, тутуқ белгиси — U+02BC; ASCII-апостроф, гравис и типографские кавычки — ошибка. */
-const WRONG_APOSTROPHE = /['`´‘’]/;
+/**
+ * Узбекская латиница по новому алфавиту (12.2026): Ö ö, Ğ ğ, Ş ş, Ç ç вместо Oʻ, Gʻ, Sh, Ch; тутуқ белгиси — ʼ
+ * (U+02BC). Старые буквы, ʻ (U+02BB), ASCII-апостроф, гравис и типографские кавычки — ошибка.
+ */
+const WRONG_APOSTROPHE = /[ʻ'`´‘’]/;
+/** Старые диграфы Sh/Ch (подстановки `{{…}}` из проверки убираются). */
+const OLD_DIGRAPH = /[sScC][hH]/;
+const PLACEHOLDERS = /\{\{[^}]*\}\}/g;
 const CYRILLIC = /[А-Яа-яЁё]/;
 
 /**
@@ -110,9 +116,12 @@ describe("Строки админки на трёх языках (AD-6.02)", () 
     }
   });
 
-  it("uz использует ʻ (U+02BB) и ʼ (U+02BC), а не ASCII-апостроф и типографские кавычки", () => {
+  it("uz по новому алфавиту: Ö Ğ Ş Ç и ʼ (U+02BC), без oʻ/gʻ, sh/ch и других апострофов", () => {
     for (const [key, text] of flatUz) {
-      expect({ key, bad: WRONG_APOSTROPHE.test(text) }).toEqual({ key, bad: false });
+      expect({
+        key,
+        bad: WRONG_APOSTROPHE.test(text) || OLD_DIGRAPH.test(text.replace(PLACEHOLDERS, "")),
+      }).toEqual({ key, bad: false });
     }
   });
 });

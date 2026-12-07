@@ -26,7 +26,7 @@ function row(archivedAt: Date | null = null) {
     id: 'region-1',
     code: 'UZ-TK',
     nameRu: 'г. Ташкент',
-    nameUz: 'Toshkent sh.',
+    nameUz: 'Toşkent ş.',
     nameEn: 'Tashkent city',
     sortOrder: 1,
     archivedAt,

@@ -15,14 +15,14 @@ const D = "–";
 
 describe("formatPrice", () => {
   test("ru", () => expect(formatPrice(12900, "ru")).toBe(`12${N}900${N}сум`));
-  test("uz", () => expect(formatPrice(12900, "uz")).toBe(`12${N}900${N}soʻm`));
+  test("uz", () => expect(formatPrice(12900, "uz")).toBe(`12${N}900${N}söm`));
   test("en", () => expect(formatPrice(12900, "en")).toBe(`12,900${N}UZS`));
   test("rounds to whole sums and groups millions", () => {
     expect(formatPrice(1234567.6, "ru")).toBe(`1${N}234${N}568${N}сум`);
     expect(formatPrice(0, "en")).toBe(`0${N}UZS`);
   });
-  test("uses the uzbek modifier letter ʻ (U+02BB)", () => {
-    expect(formatPrice(1, "uz")).toContain("ʻ");
+  test("uses the new uzbek letter ö (söm, not soʻm)", () => {
+    expect(formatPrice(1, "uz")).toContain("ö");
   });
 });
 
@@ -99,7 +99,7 @@ describe("formatDelta", () => {
   test("units", () => {
     expect(formatDelta(3.5, "ru", { unit: "percent", fractionDigits: 1 })).toBe(`+3,5${N}%`);
     expect(formatDelta(-1200, "en", { unit: "price" })).toBe(`${M}1,200${N}UZS`);
-    expect(formatDelta(1200, "uz", { unit: "price" })).toBe(`+1${N}200${N}soʻm`);
+    expect(formatDelta(1200, "uz", { unit: "price" })).toBe(`+1${N}200${N}söm`);
   });
 });
 

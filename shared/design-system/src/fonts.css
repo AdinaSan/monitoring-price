@@ -1,6 +1,17 @@
-/* Фирменный шрифт Korzinka: Regular 400, Italic 400, Bold 700. Medium/SemiBold/Light/Black нет —
-   не используем font-medium/semibold. Если файлы не загрузились, стек --font-sans подставит
+/* Фирменные шрифты Korzinka (обновление 12.2026: добавлены буквы узбекского алфавита Ğğ Öö Şş Çç).
+   Korzinka: Light 300, Regular 400, Italic 400, Bold 700, Black 900 — интерфейс берёт 400 и 700
+   (font-medium/semibold не используем). Korzinka UZ — акцентные Display-начертания для заголовков
+   (BoldItalic 700, ExtraBoldItalic 800). Если файлы не загрузились, стек --font-sans подставит
    Golos Text → Helvetica Neue → Arial. */
+
+@font-face {
+  font-family: "Korzinka";
+  src: url("../fonts/Korzinka-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Korzinka";
   src: url("../fonts/Korzinka-Regular.otf") format("opentype");
@@ -22,5 +33,29 @@
   src: url("../fonts/Korzinka-Bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Korzinka";
+  src: url("../fonts/Korzinka-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Korzinka UZ";
+  src: url("../fonts/KorzinkaUZ-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Korzinka UZ";
+  src: url("../fonts/KorzinkaUZ-ExtraBoldItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
   font-display: swap;
 }

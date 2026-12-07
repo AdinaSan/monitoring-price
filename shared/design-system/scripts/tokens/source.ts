@@ -19,7 +19,7 @@ export interface TypeStyle {
 interface DesignTokensFile {
   readonly color: { readonly tokens: readonly Token[] };
   readonly type: {
-    readonly families: { readonly sans: string; readonly mono: string };
+    readonly families: { readonly sans: string; readonly mono: string; readonly display: string };
     readonly groups: readonly { readonly styles: readonly TypeStyle[] }[];
   };
   readonly spacing: { readonly tokens: readonly Token[] };
@@ -40,6 +40,8 @@ export interface TokenSource {
   readonly fontSans: string;
   /** Моноширинный — формулы метрик (AD-5.11). */
   readonly fontMono: string;
+  /** Акцентный Display — Korzinka UZ (заголовки, промо). */
+  readonly fontDisplay: string;
   readonly sizes: readonly Token[];
   readonly breakpoints: readonly Token[];
   readonly mobileBreakpoint: string;
@@ -63,6 +65,7 @@ export function loadTokens(designPath: string, kitPath: string): TokenSource {
     typeStyles: design.type.groups.flatMap((group) => group.styles),
     fontSans: design.type.families.sans,
     fontMono: design.type.families.mono,
+    fontDisplay: design.type.families.display,
     sizes: kit.size,
     breakpoints: kit.breakpoint,
     mobileBreakpoint: kit.mobileBreakpoint,

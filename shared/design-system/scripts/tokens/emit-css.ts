@@ -32,6 +32,7 @@ export function emitTokensCss(source: TokenSource): string {
     ...scalars,
     `  --font-sans: ${source.fontSans};`,
     `  --font-mono: ${source.fontMono};`,
+    `  --font-display: ${source.fontDisplay};`,
     ...type,
     ...sizes,
     "}",

@@ -220,6 +220,7 @@ export const typography = {
 
 export const fontSans = "\"Korzinka\", \"Golos Text\", \"Helvetica Neue\", Arial, sans-serif";
 export const fontMono = "ui-monospace, \"SFMono-Regular\", \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace";
+export const fontDisplay = "\"Korzinka UZ\", \"Korzinka\", \"Golos Text\", \"Helvetica Neue\", Arial, sans-serif";
 
 export const breakpointsPx = {
   "sm": 640,

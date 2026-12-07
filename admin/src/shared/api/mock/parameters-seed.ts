@@ -11,7 +11,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "tasks",
     names: [
       "Порог отклонения цены от прошлой",
-      "Narxning oldingisidan chetlanish chegarasi",
+      "Narxning oldingisidan çetlaniş çegarasi",
       "Price deviation threshold",
     ],
     description:
@@ -27,7 +27,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "tasks",
     names: [
       "Порог отличия цен для проверки",
-      "Tekshiruv uchun narxlar farqi chegarasi",
+      "Tekşiruv uçun narxlar farqi çegarasi",
       "Price ratio review threshold",
     ],
     description: "Строка, где цены отличаются больше чем в это число раз, ждёт проверки офиса.",
@@ -40,7 +40,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
   {
     key: "lock_timeout_minutes",
     group: "tasks",
-    names: ["Таймаут блокировки маркета", "Doʻkon bandligi taymauti", "Store lock timeout"],
+    names: ["Таймаут блокировки маркета", "Dökon bandligi taymauti", "Store lock timeout"],
     description: "Через сколько минут без активности маркет автоматически освобождается.",
     type: "integer",
     value: 180,
@@ -53,7 +53,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "tasks",
     names: [
       "Напоминание до автоосвобождения",
-      "Avtomatik boʻshatishdan oldingi eslatma",
+      "Avtomatik böşatişdan oldingi eslatma",
       "Lock expiry reminder",
     ],
     description:
@@ -67,7 +67,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
   {
     key: "free_store_choice_enabled",
     group: "tasks",
-    names: ["Свободный выбор маркетов", "Doʻkonlarni erkin tanlash", "Free store choice"],
+    names: ["Свободный выбор маркетов", "Dökonlarni erkin tanlaş", "Free store choice"],
     description:
       "Включено — оператор берёт и неназначенные маркеты; выключено — только назначенные.",
     type: "boolean",
@@ -76,7 +76,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
   {
     key: "invitation_ttl_hours",
     group: "access",
-    names: ["Срок действия приглашения", "Taklifnoma amal qilish muddati", "Invitation lifetime"],
+    names: ["Срок действия приглашения", "Taklifnoma amal qiliş muddati", "Invitation lifetime"],
     description: "Сколько часов действует ссылка-приглашение оператора.",
     type: "integer",
     value: 72,
@@ -89,7 +89,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "access",
     names: [
       "Гасить приглашение при чужом номере",
-      "Notoʻgʻri raqamda taklifnomani bekor qilish",
+      "Notöğri raqamda taklifnomani bekor qiliş",
       "Revoke invitation on phone mismatch",
     ],
     description: "Включено — после несовпадения номера ссылка гаснет и офис перевыпускает её.",
@@ -127,7 +127,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "access",
     names: [
       "Неудачных попыток входа до блокировки",
-      "Bloklashdan oldingi muvaffaqiyatsiz urinishlar",
+      "Bloklaşdan oldingi muvaffaqiyatsiz urinişlar",
       "Failed sign-in attempts before lockout",
     ],
     description: "После стольких неудачных попыток подряд вход в админку блокируется.",
@@ -142,7 +142,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "access",
     names: [
       "Длительность блокировки входа",
-      "Kirishni bloklash davomiyligi",
+      "Kirişni bloklaş davomiyligi",
       "Sign-in lockout duration",
     ],
     description: "На сколько минут блокируется вход после неудачных попыток.",
@@ -168,7 +168,7 @@ const CORE_PARAMS: readonly ParamDef[] = [
     group: "access",
     names: [
       "Сессия админки с «Запомнить меня»",
-      "«Eslab qolish» bilan admin sessiyasi",
+      "«Eslab qoliş» bilan admin sessiyasi",
       "Admin session lifetime with “Remember me”",
     ],
     description: "Срок сессии админки, если сотрудник выбрал «Запомнить меня».",

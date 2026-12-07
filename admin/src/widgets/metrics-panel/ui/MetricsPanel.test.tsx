@@ -175,7 +175,7 @@ describe("Метрики и формулы: сброс и удаление", () 
     const api = currentTestAdminApi();
     await api.createMetric({
       code: "temp_metric",
-      name: { ru: "Временная", uz: "Vaqtinchalik", en: "Temporary" },
+      name: { ru: "Временная", uz: "Vaqtinçalik", en: "Temporary" },
       formula: "COUNT(found)",
       format: "number",
       decimals: 0,

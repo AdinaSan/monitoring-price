@@ -40,7 +40,7 @@ export function mockError(
 export function unauthorizedError(): ApiError {
   return mockError(HTTP.unauthorized, "UNAUTHORIZED", {
     ru: "Требуется вход.",
-    uz: "Kirish talab qilinadi.",
+    uz: "Kiriş talab qilinadi.",
     en: "Sign-in required.",
   });
 }
@@ -51,7 +51,7 @@ export function forbiddenError(required: readonly string[] = ["users.manage"]): 
     "FORBIDDEN",
     {
       ru: "Недостаточно прав для этого действия.",
-      uz: "Bu amal uchun ruxsat yetarli emas.",
+      uz: "Bu amal uçun ruxsat yetarli emas.",
       en: "You do not have permission for this action.",
     },
     { required: [...required] },

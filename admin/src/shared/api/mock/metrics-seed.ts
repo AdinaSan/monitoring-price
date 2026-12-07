@@ -82,7 +82,7 @@ const STANDARD_ROWS: readonly StandardRow[] = [
   [
     "price_deviation",
     "Отклонение от нашей цены",
-    "Bizning narxdan ogʻish",
+    "Bizning narxdan oğiş",
     "Deviation from our price",
     "AVERAGE(competitor_price / our_price - 1, found)",
     "percent",
@@ -152,7 +152,7 @@ const STANDARD_ROWS: readonly StandardRow[] = [
   [
     "avg_diff",
     "Средняя разница",
-    "Oʻrtacha farq",
+    "Örtaça farq",
     "Average difference",
     diff("our_price <> competitor_price"),
     "percent",
@@ -162,7 +162,7 @@ const STANDARD_ROWS: readonly StandardRow[] = [
   [
     "avg_diff_cheaper",
     "Средняя разница, где мы дешевле",
-    "Oʻrtacha farq (biz arzonroq)",
+    "Örtaça farq (biz arzonroq)",
     "Average difference where we are cheaper",
     diff("our_price < competitor_price"),
     "percent",
@@ -172,7 +172,7 @@ const STANDARD_ROWS: readonly StandardRow[] = [
   [
     "avg_diff_pricier",
     "Средняя разница, где мы дороже",
-    "Oʻrtacha farq (biz qimmatroq)",
+    "Örtaça farq (biz qimmatroq)",
     "Average difference where we are more expensive",
     diff("our_price > competitor_price"),
     "percent",

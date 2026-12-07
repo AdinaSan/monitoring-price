@@ -66,14 +66,14 @@ CSS-переменные с именами дизайн-системы (`var(--i
 | --- | --- |
 | `@pm/design-system/theme.css` | Всё сразу: токены, шрифты, `@theme`, base-слой, утилиты |
 | `@pm/design-system/tokens.css` | Только CSS-переменные (без Tailwind) |
-| `@pm/design-system/fonts.css` | Только `@font-face` Korzinka (Regular, Italic, Bold) |
+| `@pm/design-system/fonts.css` | Только `@font-face`: Korzinka (Light, Regular, Italic, Bold, Black) и Korzinka UZ (BoldItalic, ExtraBoldItalic — акцентные заголовки, `--font-display`) |
 | `@pm/design-system/tokens.json`, `tokens.kit.json` | Исходные токены |
 | `@pm/design-system/assets/korzinka-logo.png` | Логотип (в React — компонент `Logo` из `@pm/ui`) |
 | `@pm/design-system/fonts/*` | Файлы шрифта |
 | `@pm/design-system` | Значения токенов в TS |
 
 Шрифт: стек `"Korzinka", "Golos Text", "Helvetica Neue", Arial, sans-serif` — запасные подставляются, только если файлы не загрузились.
-Узбекские oʻ/gʻ — символ U+02BB, ʼ — U+02BC.
+Узбекский — новый алфавит: Ö ö, Ğ ğ, Ş ş, Ç ç (буквы есть во всех начертаниях Korzinka 12.2026); тутуқ ʼ — U+02BC.
 
 ## Обновление токенов
 

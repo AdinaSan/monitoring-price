@@ -18,7 +18,7 @@ const healthBody = { status: "ok" };
 const errorBody = {
   code: "VALIDATION_FAILED",
   message_ru: "Данные не прошли проверку.",
-  message_uz: "Maʼlumotlar tekshiruvdan oʻtmadi.",
+  message_uz: "Maʼlumotlar tekşiruvdan ötmadi.",
   message_en: "Validation failed.",
   details: { fields: [{ path: "price", code: "too_small", message: "Too small" }] },
 };

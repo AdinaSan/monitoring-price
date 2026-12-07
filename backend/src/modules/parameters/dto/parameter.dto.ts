@@ -20,7 +20,7 @@ export const ParameterValueSchema = z
 const ParameterLabelSchema = z
   .object({
     ru: z.string().meta({ example: 'Таймаут блокировки маркета' }),
-    uz: z.string().meta({ example: 'Doʻkon bandligi taymauti' }),
+    uz: z.string().meta({ example: 'Dökon bandligi taymauti' }),
     en: z.string().meta({ example: 'Store lock timeout' }),
   })
   .meta({
@@ -141,7 +141,7 @@ export const PARAMETER_EXAMPLE: SystemParameter = {
   group: ParameterGroup.Tasks,
   label: {
     ru: 'Таймаут блокировки маркета',
-    uz: 'Doʻkon bandligi taymauti',
+    uz: 'Dökon bandligi taymauti',
     en: 'Store lock timeout',
   },
   description:

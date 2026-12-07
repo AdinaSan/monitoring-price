@@ -13,7 +13,7 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Korzinka: вас пригласили в мониторинг цен. Откройте ссылку в Telegram: {{link}} Ссылка действует {{valid_for}}.',
-      uz: 'Korzinka: sizni narxlar monitoringiga taklif qilishdi. Havolani Telegramda oching: {{link}} Havola {{valid_for}} amal qiladi.',
+      uz: 'Korzinka: sizni narxlar monitoringiga taklif qilişdi. Havolani Telegramda oçing: {{link}} Havola {{valid_for}} amal qiladi.',
       en: 'Korzinka: you have been invited to price monitoring. Open the link in Telegram: {{link}} The link is valid for {{valid_for}}.',
     },
     button: null,
@@ -26,12 +26,12 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Новое задание на волну {{wave}}:\n{{stores}}\nСобрать до {{deadline}}',
-      uz: '{{wave}}-davr uchun yangi topshiriq:\n{{stores}}\n{{deadline}} gacha yigʻish kerak',
+      uz: '{{wave}}-davr uçun yangi topşiriq:\n{{stores}}\n{{deadline}} gaça yiğiş kerak',
       en: 'New task for wave {{wave}}:\n{{stores}}\nCollect by {{deadline}}',
     },
     button: {
       ru: 'Открыть задания',
-      uz: 'Topshiriqlarni ochish',
+      uz: 'Topşiriqlarni oçiş',
       en: 'Open tasks',
     },
     canDisable: true,
@@ -42,12 +42,12 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Через {{time_left}} «{{store}}» освободится — не было активности {{idle}}. Продолжите, чтобы оставить маркет за собой.',
-      uz: '{{time_left}}dan keyin «{{store}}» boʻshaydi — {{idle}} faollik boʻlmadi. Doʻkonni oʻzingizda qoldirish uchun davom eting.',
+      uz: '{{time_left}}dan keyin «{{store}}» böşaydi — {{idle}} faollik bölmadi. Dökonni özingizda qoldiriş uçun davom eting.',
       en: 'In {{time_left}} “{{store}}” will be released — no activity for {{idle}}. Continue to keep the store.',
     },
     button: {
       ru: 'Продолжить сбор',
-      uz: 'Yigʻishni davom ettirish',
+      uz: 'Yiğişni davom ettiriş',
       en: 'Continue collecting',
     },
     canDisable: true,
@@ -58,7 +58,7 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Готово: {{done}} из {{total}}, фото {{photos}}, предупреждений {{warnings}}. Маркет освобождён.',
-      uz: 'Tayyor: {{total}} tadan {{done}} tasi, {{photos}} ta rasm, {{warnings}} ta ogohlantirish. Doʻkon boʻshatildi.',
+      uz: 'Tayyor: {{total}} tadan {{done}} tasi, {{photos}} ta rasm, {{warnings}} ta ogohlantiriş. Dökon böşatildi.',
       en: 'Done: {{done}} of {{total}}, {{photos}} photos, {{warnings}} warnings. Store released.',
     },
     button: null,
@@ -70,7 +70,7 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Срок волны закончился: сбор в «{{store}}» завершён автоматически, внесено {{done}} из {{total}}. Внесённое ушло на проверку.',
-      uz: 'Davr muddati tugadi: «{{store}}»da yigʻish avtomatik yakunlandi, {{total}} tadan {{done}} tasi kiritildi. Kiritilganlar tekshiruvga yuborildi.',
+      uz: 'Davr muddati tugadi: «{{store}}»da yiğiş avtomatik yakunlandi, {{total}} tadan {{done}} tasi kiritildi. Kiritilganlar tekşiruvga yuborildi.',
       en: 'The wave deadline has passed: collection in “{{store}}” finished automatically, {{done}} of {{total}} entered. The entries went to review.',
     },
     button: null,
@@ -82,7 +82,7 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Сегодня офис принял {{accepted}} и сказал спасибо {{thanks}}. Хорошего вечера!',
-      uz: 'Bugun ofis {{accepted}}ingizni qabul qildi va {{thanks}} rahmat aytdi. Xayrli kech!',
+      uz: 'Bugun ofis {{accepted}}ingizni qabul qildi va {{thanks}} rahmat aytdi. Xayrli keç!',
       en: 'Today the office accepted {{accepted}} of yours and said thanks {{thanks}}. Have a good evening!',
     },
     button: null,
@@ -94,10 +94,10 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     subject: null,
     body: {
       ru: 'Вернули на доработку {{rows}} в «{{store}}».\n{{details}}',
-      uz: '«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}',
+      uz: '«{{store}}»da {{rows}} qayta işlaşga qaytarildi.\n{{details}}',
       en: '{{rows}} in “{{store}}” returned for rework.\n{{details}}',
     },
-    button: { ru: 'Открыть', uz: 'Ochish', en: 'Open' },
+    button: { ru: 'Открыть', uz: 'Oçiş', en: 'Open' },
     canDisable: true,
   },
 ];

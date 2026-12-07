@@ -49,7 +49,7 @@ export function findOperator(ctx: MockContext, id: string): MockOperatorRecord {
       "FORBIDDEN",
       {
         ru: "Этот оператор из чужого региона.",
-        uz: "Bu operator boshqa hududdan.",
+        uz: "Bu operator boşqa hududdan.",
         en: "This operator belongs to another region.",
       },
       { reason: "region_not_allowed" },
@@ -72,7 +72,7 @@ export function phoneTakenError() {
     "OPERATOR_PHONE_TAKEN",
     {
       ru: "Этот номер уже есть у другого оператора или сотрудника.",
-      uz: "Bu raqam boshqa operator yoki xodimda allaqachon bor.",
+      uz: "Bu raqam boşqa operator yoki xodimda allaqaçon bor.",
       en: "This phone number already belongs to another operator or team member.",
     },
     { field: "phone" },
@@ -98,7 +98,7 @@ export function botUnavailableError() {
     "SERVICE_UNAVAILABLE",
     {
       ru: "Имя Telegram-бота не задано на сервере: ссылку не собрать.",
-      uz: "Serverda Telegram bot nomi belgilanmagan: havola yaratib boʻlmaydi.",
+      uz: "Serverda Telegram bot nomi belgilanmagan: havola yaratib bölmaydi.",
       en: "The Telegram bot name is not configured on the server: the link cannot be built.",
     },
     { reason: "telegram_bot_username_not_configured" },

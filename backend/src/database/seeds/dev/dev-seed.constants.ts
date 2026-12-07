@@ -53,7 +53,7 @@ export const PRODUCT_GROUP_BY_FIXTURE: Readonly<
 /** Регион и город пилота (ТЗ §13): все маркеты из фикстур — в Ташкенте. */
 export const DEV_REGION_CODE = 'UZ-TK';
 export const DEV_CITY_NAME_RU = 'Ташкент';
-export const DEV_CITY_NAME_UZ = 'Toshkent';
+export const DEV_CITY_NAME_UZ = 'Toşkent';
 export const DEV_CITY_NAME_EN = 'Tashkent';
 
 /** Длина SAP-префикса категории: `101010102` из `101010102-00005`. */

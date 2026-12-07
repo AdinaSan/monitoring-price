@@ -51,7 +51,7 @@ export const PROMO_TYPE_SEEDS: readonly PromoTypeSeed[] = [
   {
     code: DefaultPromoTypeCode.CardPrice,
     nameRu: 'Цена по карте',
-    nameUz: 'Karta boʻyicha narx',
+    nameUz: 'Karta böyiça narx',
     nameEn: 'Card price',
     // Q-44: по умолчанию в PI — цена без карты; `count` — по карте, `separate` — отдельный PI.
     indexRule: PromoIndexRule.Exclude,
@@ -62,7 +62,7 @@ export const PROMO_TYPE_SEEDS: readonly PromoTypeSeed[] = [
   {
     code: DefaultPromoTypeCode.DiscountPercent,
     nameRu: 'Скидка %',
-    nameUz: 'Chegirma %',
+    nameUz: 'Çegirma %',
     nameEn: 'Discount %',
     indexRule: PromoIndexRule.Count,
     paidQty: null,
@@ -76,7 +76,7 @@ export const PROMO_TYPE_SEEDS: readonly PromoTypeSeed[] = [
   {
     code: DefaultPromoTypeCode.Other,
     nameRu: 'Другое',
-    nameUz: 'Boshqa',
+    nameUz: 'Boşqa',
     nameEn: 'Other',
     indexRule: PromoIndexRule.Exclude,
     paidQty: null,

@@ -9,7 +9,7 @@ import {
 } from "./constants";
 import { formatNumber, localizeNumber, signSymbol, withPercent } from "./number";
 
-/** Price in sums, rounded to whole sums: `12 900 сум` · `12 900 soʻm` · `12,900 UZS`. */
+/** Price in sums, rounded to whole sums: `12 900 сум` · `12 900 söm` · `12,900 UZS`. */
 export function formatPrice(amount: number, locale: Locale): string {
   return `${formatNumber(amount, locale)}${NBSP}${CURRENCY_LABEL[locale]}`;
 }

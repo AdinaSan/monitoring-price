@@ -9,7 +9,7 @@ export function categoryHasSkusError(activeSkus: number) {
     "CATEGORY_HAS_SKUS",
     {
       ru: "В категории есть действующие SKU. Сначала переместите или заархивируйте их.",
-      uz: "Kategoriyada faol SKUlar bor. Avval ularni koʻchiring yoki arxivlang.",
+      uz: "Kategoriyada faol SKUlar bor. Avval ularni köçiring yoki arxivlang.",
       en: "The category still has active SKUs. Move or archive them first.",
     },
     { active_skus: activeSkus },
@@ -27,7 +27,7 @@ export function catalogItemArchivedError() {
 export function catalogItemProtectedError() {
   return mockError(HTTP.conflict, "CATALOG_ITEM_PROTECTED", {
     ru: "Встроенный тип нельзя удалить или изменить. Его можно только скрыть.",
-    uz: "Ichki turni oʻchirib yoki oʻzgartirib boʻlmaydi. Uni faqat yashirish mumkin.",
+    uz: "Içki turni öçirib yoki özgartirib bölmaydi. Uni faqat yaşiriş mumkin.",
     en: "A built-in type cannot be deleted or changed. You can only hide it.",
   });
 }
@@ -51,7 +51,7 @@ export function regionCodeTakenError() {
     "REGION_CODE_TAKEN",
     {
       ru: "Регион с таким кодом уже есть.",
-      uz: "Bunday kodli viloyat allaqachon mavjud.",
+      uz: "Bunday kodli viloyat allaqaçon mavjud.",
       en: "A region with this code already exists.",
     },
     { field: "code" },
@@ -77,7 +77,7 @@ export function locationInUseError(entity: string, counts: Record<string, number
     "LOCATION_IN_USE",
     {
       ru: "Нельзя архивировать: есть действующие маркеты или наши магазины.",
-      uz: "Arxivlab boʻlmaydi: faol doʻkonlar bor.",
+      uz: "Arxivlab bölmaydi: faol dökonlar bor.",
       en: "Cannot archive: there are active stores.",
     },
     { entity, ...counts },
@@ -98,7 +98,7 @@ export function pairRegionMismatchError(details: ErrorDetails) {
     "STORE_PAIR_REGION_MISMATCH",
     {
       ru: "Наш магазин должен быть в том же регионе, что и маркет.",
-      uz: "Bizning doʻkon bozor bilan bir viloyatda boʻlishi kerak.",
+      uz: "Bizning dökon bozor bilan bir viloyatda bölişi kerak.",
       en: "Our store must be in the same region as the competitor store.",
     },
     details,

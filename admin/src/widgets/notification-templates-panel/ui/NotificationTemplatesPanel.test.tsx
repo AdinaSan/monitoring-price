@@ -90,7 +90,7 @@ describe("Изменение текста", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: t("notif_templates.edit") }));
     const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("button", { name: "Oʻzbekcha" }));
+    await user.click(within(dialog).getByRole("button", { name: "Özbekça" }));
     const uz = within(dialog).getByLabelText(t("notif_templates.f_body", { language: "UZ" }));
     await user.clear(uz);
     await user.click(uz);
@@ -100,7 +100,7 @@ describe("Изменение текста", () => {
     expect(
       await within(dialog).findByText(t("notif_templates.err_unknown_variable")),
     ).toBeInTheDocument();
-    expect(within(dialog).getByRole("button", { name: /Oʻzbekcha/ })).toHaveAttribute(
+    expect(within(dialog).getByRole("button", { name: /Özbekça/ })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -155,7 +155,7 @@ describe("Возврат стандартного текста", () => {
     const api = currentTestAdminApi();
     await signIn(SUPER_LOGIN);
     await api.updateNotificationTemplate("telegram", "invite", {
-      body: { ru: "Свой текст", uz: "Oʻz matn", en: "Own text" },
+      body: { ru: "Свой текст", uz: "Öz matn", en: "Own text" },
     });
     const reset = vi.spyOn(api, "resetNotificationTemplate");
     await renderSettingsScreen(<NotificationTemplatesPanel channel="telegram" />);

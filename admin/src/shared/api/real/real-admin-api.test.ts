@@ -43,7 +43,7 @@ function setup(respond: (request: Request) => Response) {
 const UNAUTHORIZED_BODY = {
   code: "UNAUTHORIZED",
   message_ru: "Требуется вход.",
-  message_uz: "Kirish talab qilinadi.",
+  message_uz: "Kiriş talab qilinadi.",
   message_en: "Sign-in required.",
   details: null,
 };

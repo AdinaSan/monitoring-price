@@ -9,7 +9,7 @@ export function basketCodeTakenError() {
     "BASKET_CODE_TAKEN",
     {
       ru: "Корзина с таким кодом уже есть.",
-      uz: "Bunday kodli savat allaqachon mavjud.",
+      uz: "Bunday kodli savat allaqaçon mavjud.",
       en: "A basket with this code already exists.",
     },
     { field: "code" },
@@ -27,7 +27,7 @@ export function basketArchivedError() {
 export function basketNoActiveVersionError() {
   return mockError(HTTP.conflict, "BASKET_NO_ACTIVE_VERSION", {
     ru: "У корзины нет активной версии: загрузите состав.",
-    uz: "Savatning faol versiyasi yoʻq: tarkibni yuklang.",
+    uz: "Savatning faol versiyasi yöq: tarkibni yuklang.",
     en: "The basket has no active version: upload its contents.",
   });
 }
@@ -38,7 +38,7 @@ export function importOutdatedError(details: ErrorDetails) {
     "IMPORT_OUTDATED",
     {
       ru: "Данные изменились после проверки файла. Загрузите файл снова.",
-      uz: "Fayl tekshirilgandan keyin maʼlumotlar oʻzgargan. Faylni qayta yuklang.",
+      uz: "Fayl tekşirilgandan keyin maʼlumotlar özgargan. Faylni qayta yuklang.",
       en: "The data changed after the file was checked. Upload the file again.",
     },
     details,
@@ -60,12 +60,12 @@ export function importGoneError(code: "IMPORT_EXPIRED" | "IMPORT_DISCARDED") {
     code === "IMPORT_EXPIRED"
       ? {
           ru: "Проверка файла устарела. Загрузите файл снова.",
-          uz: "Fayl tekshiruvi eskirgan. Faylni qayta yuklang.",
+          uz: "Fayl tekşiruvi eskirgan. Faylni qayta yuklang.",
           en: "The file check has expired. Upload the file again.",
         }
       : {
           ru: "Загрузка отменена. Загрузите файл снова.",
-          uz: "Yuklash bekor qilingan. Faylni qayta yuklang.",
+          uz: "Yuklaş bekor qilingan. Faylni qayta yuklang.",
           en: "The upload was cancelled. Upload the file again.",
         },
   );
@@ -77,7 +77,7 @@ export function importFileInvalidError(reason: string) {
     "IMPORT_FILE_INVALID",
     {
       ru: "Файл не принят: проверьте формат и колонки.",
-      uz: "Fayl qabul qilinmadi: format va ustunlarni tekshiring.",
+      uz: "Fayl qabul qilinmadi: format va ustunlarni tekşiring.",
       en: "The file was not accepted: check the format and columns.",
     },
     { reason },

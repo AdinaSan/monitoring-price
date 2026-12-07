@@ -27,7 +27,7 @@ const BOT_PATH = '/api/v1/internal/bot/notification-templates';
 const REWORK = `${PATH}/telegram/${NotificationEvent.RowReturned}`;
 const NEW_BODY = {
   ru: 'Нужно поправить {{rows}} в «{{store}}».\n{{details}}',
-  uz: '«{{store}}»da {{rows}} tuzatish kerak.\n{{details}}',
+  uz: '«{{store}}»da {{rows}} tuzatiş kerak.\n{{details}}',
   en: 'Please fix {{rows}} in “{{store}}”.\n{{details}}',
 };
 

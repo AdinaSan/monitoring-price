@@ -40,10 +40,10 @@ describe('Locations: cities, chains, stores (e2e, PGlite)', () => {
       'patch',
       `/cities/${seed.tashkentCity}`,
       superadmin,
-      { name_uz: 'Toshkent' },
+      { name_uz: 'Toşkent' },
     ).expect(HttpStatus.OK);
     expect(patched.body).toMatchObject({
-      name_uz: 'Toshkent',
+      name_uz: 'Toşkent',
       stores_count: 1,
     });
     await call('patch', `/cities/${seed.tashkentCity}`, superadmin, {}).expect(

@@ -17,7 +17,7 @@ SUPPORTED_LANGUAGES: Final[tuple[Language, ...]] = tuple(Language)
 # Подписи кнопок выбора языка: названия языков не переводятся.
 LANGUAGE_LABELS: Final[dict[Language, str]] = {
     Language.RU: "Русский",
-    Language.UZ: "Oʻzbekcha",
+    Language.UZ: "Özbekça",
     Language.EN: "English",
 }
 

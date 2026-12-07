@@ -4,7 +4,7 @@ export interface LangOption<V extends string = string> {
   value: V;
   /** Короткая подпись: «Ru», «Uz», «En». */
   label: string;
-  /** Полное название для скринридера: «Русский», «Oʻzbekcha», «English». */
+  /** Полное название для скринридера: «Русский», «Özbekça», «English». */
   ariaLabel?: string;
 }
 

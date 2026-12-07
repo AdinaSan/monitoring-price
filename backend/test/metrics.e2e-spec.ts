@@ -24,7 +24,7 @@ const PI_FORMULA =
   'SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)';
 const PROMO_PI = {
   code: 'pi_promo',
-  name: { ru: 'PI по акциям', uz: 'Aksiyalar boʻyicha PI', en: 'Promo PI' },
+  name: { ru: 'PI по акциям', uz: 'Aksiyalar böyiça PI', en: 'Promo PI' },
   formula:
     'SUM(our_price * sales_qty, AND(found, is_promo)) / SUM(competitor_price * sales_qty, AND(found, is_promo))',
   format: 'number',

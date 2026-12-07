@@ -193,7 +193,7 @@ async def test_backend_client_fetches_templates() -> None:
         "items": [
             {
                 **template_json("row_returned"),
-                "button": {"ru": "Открыть", "uz": "Ochish", "en": "Open"},
+                "button": {"ru": "Открыть", "uz": "Oçiş", "en": "Open"},
             }
         ],
     }

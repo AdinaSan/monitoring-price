@@ -8,7 +8,7 @@ export const MOCK_OPERATOR: AppOperator = {
   region: {
     id: "0194a1b2-0000-7000-8000-000000000001",
     name_ru: "Ташкент",
-    name_uz: "Toshkent",
+    name_uz: "Toşkent",
     name_en: "Tashkent",
   },
 };

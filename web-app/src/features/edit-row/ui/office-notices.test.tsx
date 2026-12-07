@@ -52,7 +52,7 @@ describe("OfficeNotices", () => {
   });
 
   it.each([
-    ["uz", /Narxni aniqlashtiring/],
+    ["uz", /Narxni aniqlaştiring/],
     ["en", /Clarify the price/],
   ] as const)("localizes the return reason in %s", async (locale, text) => {
     await renderNotices(rework, locale);

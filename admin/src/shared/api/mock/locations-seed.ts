@@ -21,11 +21,11 @@ export const MOCK_BASKET_REFS: readonly BoundBasket[] = [
 ];
 
 const CITY_ROWS: readonly [string, string, string, string][] = [
-  [TASHKENT?.id ?? "", "Ташкент", "Toshkent", "Tashkent"],
+  [TASHKENT?.id ?? "", "Ташкент", "Toşkent", "Tashkent"],
   [SAMARKAND?.id ?? "", "Самарканд", "Samarqand", "Samarkand"],
-  [SAMARKAND?.id ?? "", "Каттакурган", "Kattaqoʻrgʻon", "Kattakurgan"],
-  [FERGANA?.id ?? "", "Фергана", "Fargʻona", "Fergana"],
-  [FERGANA?.id ?? "", "Коканд", "Qoʻqon", "Kokand"],
+  [SAMARKAND?.id ?? "", "Каттакурган", "Kattaqörğon", "Kattakurgan"],
+  [FERGANA?.id ?? "", "Фергана", "Farğona", "Fergana"],
+  [FERGANA?.id ?? "", "Коканд", "Qöqon", "Kokand"],
 ];
 
 const CHAIN_ROWS: readonly [string, ChainKind][] = [

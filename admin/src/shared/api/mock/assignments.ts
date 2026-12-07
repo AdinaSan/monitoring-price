@@ -65,7 +65,7 @@ export function createAssignmentHandlers(
       "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE",
       {
         ru: "Этого оператора нельзя назначить на маркет.",
-        uz: "Bu operatorni doʻkonga biriktirib boʻlmaydi.",
+        uz: "Bu operatorni dökonga biriktirib bölmaydi.",
         en: "This operator cannot be assigned to the market.",
       },
       { reason },
