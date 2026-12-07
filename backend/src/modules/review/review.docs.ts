@@ -35,7 +35,7 @@ export const REVIEW_DOCS = {
   send: [
     'Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.',
     '',
-    '- Нужно: маркет «Собрано», нет строк «На доработке» и «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).',
+    '- Нужно: маркет «Собрано» и цель выполнена полностью — все SKU отмечены, нет строк «На доработке» и непринятых «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).',
     '- `version` маркета устарела — 409 `CONFLICT` (`task_version`).',
   ].join('\n'),
   approve: [

@@ -71,13 +71,17 @@ export function statusAfterAccept(
     : status;
 }
 
-/** Передать на утверждение: маркет собран, нет строк на доработке и непринятых «Внимание» (Q-51). */
+/**
+ * Передать на утверждение (Q-51): маркет собран и цель выполнена полностью — все SKU отмечены,
+ * нет строк на доработке и непринятых «Внимание».
+ */
 export function sendBlock(
   market: ReviewMarket,
   counts: RowCounts,
 ): SendBlock | null {
   if (market.sentToApprovalAt !== null) return SendBlock.AlreadySent;
   if (market.status !== MarketStatus.Collected) return SendBlock.NotCollected;
+  if (counts[RowStatus.NotMarked] > 0) return SendBlock.RowsNotMarked;
   if (counts[RowStatus.Rework] > 0) return SendBlock.RowsInRework;
   if (counts[RowStatus.Attention] > 0) return SendBlock.RowsNeedAttention;
   return null;

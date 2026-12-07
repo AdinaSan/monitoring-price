@@ -2369,7 +2369,7 @@ export interface paths {
          * Передать на утверждение
          * @description Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.
          *
-         *     - Нужно: маркет «Собрано», нет строк «На доработке» и «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).
+         *     - Нужно: маркет «Собрано» и цель выполнена полностью — все SKU отмечены, нет строк «На доработке» и непринятых «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).
          *     - `version` маркета устарела — 409 `CONFLICT` (`task_version`).
          */
         post: operations["reviewStoresSend"];
@@ -7406,11 +7406,11 @@ export interface components {
                 office_checked: number;
             };
             /**
-             * @description Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).
+             * @description Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).
              * @example null
              * @enum {string|null}
              */
-            send_block: "not_collected" | "already_sent" | "rows_in_rework" | "rows_need_attention" | null;
+            send_block: "not_collected" | "already_sent" | "rows_in_rework" | "rows_need_attention" | "rows_not_marked" | null;
             /**
              * @description Почему этот сотрудник не может утвердить; null — может. `four_eyes` — сам проверял строки или передал маркет (подсказка о четырёх глазах).
              * @example not_sent

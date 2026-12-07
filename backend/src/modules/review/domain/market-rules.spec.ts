@@ -54,6 +54,12 @@ describe('review rules (BE-5.03, BE-5.05, BE-5.06)', () => {
     );
   });
 
+  it('send to approval needs every SKU marked (Q-51)', () => {
+    expect(
+      sendBlock(collected, { ...EMPTY_ROW_COUNTS, [RowStatus.NotMarked]: 1 }),
+    ).toBe(SendBlock.RowsNotMarked);
+  });
+
   it('send to approval needs a collected market without rework or open warnings', () => {
     expect(sendBlock(collected, EMPTY_ROW_COUNTS)).toBeNull();
     expect(

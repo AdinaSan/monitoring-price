@@ -36,6 +36,8 @@ export enum SendBlock {
   RowsInRework = 'rows_in_rework',
   /** Есть строки «Внимание», которые офис не принял и не вернул (Q-51). */
   RowsNeedAttention = 'rows_need_attention',
+  /** Цель маркета не выполнена: есть неотмеченные SKU (Q-51, решение 07.12.2026). */
+  RowsNotMarked = 'rows_not_marked',
 }
 
 /** Почему маркет нельзя утвердить. */

@@ -1449,7 +1449,8 @@
     "action_offline_conflict": "Конфликт офлайн-правки",
     "system": "Система",
     "hotkeys": "Клавиши: ↑ ↓ — строка, A — принять, R — вернуть, пробел — выбрать",
-    "details_title": "Строка"
+    "details_title": "Строка",
+    "block_rows_not_marked": "Не все SKU отмечены — цель маркета не выполнена"
   },
   "export_screen": {
     "wave": "Волна",

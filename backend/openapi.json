@@ -24499,7 +24499,7 @@
     },
     "/api/v1/admin/review/stores/{id}/send-to-approval": {
       "post": {
-        "description": "Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.\n\n- Нужно: маркет «Собрано», нет строк «На доработке» и «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).\n- `version` маркета устарела — 409 `CONFLICT` (`task_version`).",
+        "description": "Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.\n\n- Нужно: маркет «Собрано» и цель выполнена полностью — все SKU отмечены, нет строк «На доработке» и непринятых «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).\n- `version` маркета устарела — 409 `CONFLICT` (`task_version`).",
         "operationId": "reviewStoresSend",
         "parameters": [
           {
@@ -46992,14 +46992,15 @@
           },
           "send_block": {
             "nullable": true,
-            "description": "Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).",
+            "description": "Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).",
             "example": null,
             "type": "string",
             "enum": [
               "not_collected",
               "already_sent",
               "rows_in_rework",
-              "rows_need_attention"
+              "rows_need_attention",
+              "rows_not_marked"
             ]
           },
           "approve_block": {

@@ -1449,7 +1449,8 @@
     "action_offline_conflict": "Oflayn tahrir ziddiyati",
     "system": "Tizim",
     "hotkeys": "Tugmalar: ↑ ↓ — qator, A — qabul qiliş, R — qaytariş, böş joy — tanlaş",
-    "details_title": "Qator"
+    "details_title": "Qator",
+    "block_rows_not_marked": "Hamma SKU belgilanmagan — dökon maqsadi bajarilmagan"
   },
   "export_screen": {
     "wave": "Davr",

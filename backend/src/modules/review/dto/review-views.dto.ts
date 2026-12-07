@@ -83,7 +83,7 @@ export const ReviewStoreSchema = z
       .meta({ description: 'Строки по статусам.' }),
     send_block: z.enum(SendBlock).nullable().meta({
       description:
-        'Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).',
+        'Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).',
       example: null,
     }),
     approve_block: z.enum(ApproveBlock).nullable().meta({

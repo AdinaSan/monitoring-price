@@ -1449,7 +1449,8 @@
     "action_offline_conflict": "Offline edit conflict",
     "system": "System",
     "hotkeys": "Keys: ↑ ↓ — row, A — accept, R — return, Space — select",
-    "details_title": "Row"
+    "details_title": "Row",
+    "block_rows_not_marked": "Not every SKU is marked — the store target isn’t met"
   },
   "export_screen": {
     "wave": "Wave",

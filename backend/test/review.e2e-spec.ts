@@ -91,6 +91,27 @@ describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
     waveId = collected?.waveId ?? '';
   }, DB_TEST_TIMEOUT_MS);
 
+  /** Неотмеченные SKU маркета → «Актуально»: цель выполнена полностью (Q-51). */
+  const markRemainingActual = () =>
+    ctx.database.db
+      .update(taskRows)
+      .set({ status: RowStatus.Actual })
+      .where(
+        and(
+          eq(taskRows.taskId, taskId),
+          eq(taskRows.status, RowStatus.NotMarked),
+        ),
+      );
+
+  it('a market with unmarked SKU cannot be sent: the target is not met (Q-51)', async () => {
+    const item = await store();
+    expect(item.send_block).toBe('rows_not_marked');
+    await post(manager, `${REVIEW}/${taskId}/send-to-approval`, {
+      version: item.version,
+    }).expect(HttpStatus.CONFLICT);
+    await markRemainingActual();
+  });
+
   afterAll(async () => {
     await ctx.close();
   });

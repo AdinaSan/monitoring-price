@@ -11,6 +11,7 @@ const REASON_KEYS = {
   task_version: "review_screen.conflict_task",
   not_collected: "review_screen.block_not_collected",
   already_sent: "review_screen.block_already_sent",
+  rows_not_marked: "review_screen.block_rows_not_marked",
   rows_in_rework: "review_screen.block_rows_in_rework",
   rows_need_attention: "review_screen.block_rows_need_attention",
   four_eyes: "review_screen.approve_four_eyes",
