@@ -7,6 +7,7 @@ import {
 import type { AccessEvent } from '../../access-journal/dto/access-event.dto';
 import { REGION_EXAMPLE } from '../../regions/dto/region.dto';
 import { OperatorAccess } from '../operator-access.enum';
+import type { OperatorListItem } from './operator-activity.dto';
 import type { Operator, OperatorWithInvitation } from './operator.dto';
 
 const PAGE_META = { page: 1, page_size: 20, total: 1, total_pages: 1 };
@@ -32,8 +33,22 @@ export const OPERATOR_EXAMPLE: Operator = {
   updated_at: '2026-11-01T13:30:00.000Z',
 };
 
-export const OPERATOR_PAGE_EXAMPLE = {
-  items: [OPERATOR_EXAMPLE],
+export const OPERATOR_PAGE_EXAMPLE: {
+  items: OperatorListItem[];
+  meta: typeof PAGE_META;
+} = {
+  items: [
+    {
+      ...OPERATOR_EXAMPLE,
+      activity: {
+        current_market: null,
+        wave: { iso_year: 2026, number: 51 },
+        markets: 0,
+        rows_checked: 0,
+        warning_share_percent: null,
+      },
+    },
+  ],
   meta: PAGE_META,
 };
 

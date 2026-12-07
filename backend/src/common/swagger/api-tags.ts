@@ -42,6 +42,9 @@ export enum ApiTag {
   // rows
   AppRows = 'App · Rows',
   AdminReview = 'Admin · Review',
+  // dashboard, photos
+  AdminDashboard = 'Admin · Dashboard',
+  AdminPhotos = 'Admin · Photos',
 }
 
 export interface ApiTagInfo {
@@ -200,6 +203,16 @@ export const API_TAGS: readonly ApiTagInfo[] = [
       'Проверка и утверждение офисом (S5): маркеты волны и строки, принять (с правкой цены), вернуть на доработку с причиной, «Спасибо», «Принять выбранные», передать на утверждение, утвердить по принципу четырёх глаз; история строки (ТЗ §7, правило 7). Менеджер — свои регионы (`review.view`, `review.edit`), утверждающий — `review.approve`.',
   },
   {
+    name: ApiTag.AdminDashboard,
+    description:
+      'Дашборд офиса (ТЗ §5): ход волны по регионам, покрытие (метрика `coverage` из справочника), сбор по дням, матрица покрытия «маркет × корзина», «Требуют внимания», «Сейчас в маркетах». Волны группируются по ISO-неделе старта (Q-07). Все офисные роли (`dashboard.view`), только свои регионы.',
+  },
+  {
+    name: ApiTag.AdminPhotos,
+    description:
+      'Фото ценников и полок (ТЗ §5 «Фото»): лента с фильтрами (волна, регион, маркет, корзина, SKU, оператор) и коллаж по SKU — фото одного SKU по маркетам волны с мин., медианой и макс. ценой (формулы справочника метрик). Ссылки на файлы — подписанные и короткоживущие. Все офисные роли (`photos.view`), только свои регионы.',
+  },
+  {
     name: ApiTag.InternalBot,
     description:
       'Внутренний API для Telegram-бота (контракт `bot/docs/internal-api.md`): проверка ссылки-приглашения, активация по номеру телефона, статус пользователя по `telegram_id`, язык. Только сервер-сервер, заголовок `X-Internal-Token` (схема `serviceToken`), без cookie и CSRF. Бизнес-исходы (номер не совпал, ссылка устарела, доступ отключён) — `200` с полем `status`/`state`, не ошибки.',
@@ -260,6 +273,9 @@ export const API_TAG_GROUPS: readonly ApiTagGroup[] = [
       ApiTag.AdminEvents,
       // rows
       ApiTag.AdminReview,
+      // dashboard, photos
+      ApiTag.AdminDashboard,
+      ApiTag.AdminPhotos,
     ],
   },
   { name: 'Внутренний API (бот)', tags: [ApiTag.InternalBot] },

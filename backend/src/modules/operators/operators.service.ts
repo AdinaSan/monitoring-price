@@ -21,11 +21,13 @@ import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
 import { InvitationsService } from '../invitations/invitations.service';
 import { RegionsService } from '../regions/regions.service';
+import type { OperatorListItem } from './dto/operator-activity.dto';
 import type { Operator, OperatorWithInvitation } from './dto/operator.dto';
 import type {
   CreateOperatorRequest,
   ListOperatorsQuery,
 } from './dto/operator-requests.dto';
+import { OperatorActivityService } from './operator-activity.service';
 import { toIssuedInvitationView, toOperator } from './operators.mapper';
 import {
   type OperatorRecord,
@@ -48,13 +50,15 @@ export class OperatorsService {
     private readonly journal: AccessJournalService,
     private readonly regions: RegionsService,
     private readonly audit: AuditService,
+    private readonly activity: OperatorActivityService,
     private readonly clock: Clock,
   ) {}
 
+  /** Страница операторов с колонками «Статус», «Маркетов за волну», «Доля предупреждений» (BE-5.13). */
   async list(
     query: ListOperatorsQuery,
     scope: RegionScope,
-  ): Promise<Paginated<Operator>> {
+  ): Promise<Paginated<OperatorListItem>> {
     const { rows, total } = await this.repository.list({
       statuses: query.status,
       access: query.access,
@@ -65,8 +69,18 @@ export class OperatorsService {
       limit: query.page_size,
       offset: toPaginationOffset(query),
     });
+    const [operators, activity] = await Promise.all([
+      this.present(rows),
+      this.activity.forOperators(
+        rows.map((row) => row.user.id),
+        scope,
+      ),
+    ]);
     return {
-      items: await this.present(rows),
+      items: operators.flatMap((operator) => {
+        const own = activity.get(operator.id);
+        return own === undefined ? [] : [{ ...operator, activity: own }];
+      }),
       meta: toPaginationMeta(query, total),
     };
   }

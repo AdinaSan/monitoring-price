@@ -3,6 +3,12 @@ import { AccessJournalModule } from '../access-journal/access-journal.module';
 import { AppAuthModule } from '../app-auth/app-auth.module';
 import { InvitationsModule } from '../invitations/invitations.module';
 import { RegionsModule } from '../regions/regions.module';
+import { WaveWeeksModule } from '../wave-weeks/wave-weeks.module';
+import { OperatorActivityRepository } from './operator-activity.repository';
+import { OperatorActivityService } from './operator-activity.service';
+import { OperatorProfileController } from './operator-profile.controller';
+import { OperatorStatsRepository } from './operator-stats.repository';
+import { OperatorStatsService } from './operator-stats.service';
 import { OperatorAccessController } from './operator-access.controller';
 import { OperatorAccessService } from './operator-access.service';
 import { OperatorChanges } from './operator-changes';
@@ -12,15 +18,23 @@ import { OperatorsController } from './operators.controller';
 import { OperatorsRepository } from './operators.repository';
 import { OperatorsService } from './operators.service';
 
-/** Операторы в админке (BE-1.11, BE-1.13, BE-1.14): приглашения, отвязка, восстановление, журнал доступа. */
+/**
+ * Операторы в админке (BE-1.11, BE-1.13, BE-1.14, BE-5.13): приглашения, отвязка, восстановление,
+ * журнал доступа, работа в волне, статистика и календарь визитов.
+ */
 @Module({
   imports: [
     AccessJournalModule,
     AppAuthModule,
     InvitationsModule,
     RegionsModule,
+    WaveWeeksModule,
   ],
-  controllers: [OperatorsController, OperatorAccessController],
+  controllers: [
+    OperatorsController,
+    OperatorAccessController,
+    OperatorProfileController,
+  ],
   providers: [
     OperatorsRepository,
     OperatorsService,
@@ -28,6 +42,10 @@ import { OperatorsService } from './operators.service';
     OperatorUnlinkService,
     OperatorChanges,
     OperatorTaskLocksRepository,
+    OperatorActivityRepository,
+    OperatorActivityService,
+    OperatorStatsRepository,
+    OperatorStatsService,
   ],
 })
 export class OperatorsModule {}
