@@ -5,6 +5,12 @@ export {
   useOperatorList,
 } from "./api/use-operators";
 export {
+  profileKeys,
+  useOperatorCalendar,
+  useOperatorMarkets,
+  useOperatorStats,
+} from "./api/use-operator-profile";
+export {
   useCreateOperator,
   useReissueInvitation,
   useRestoreOperatorAccess,
@@ -28,4 +34,5 @@ export {
   toE164,
 } from "./model/phone";
 export { OperatorAccessTag } from "./ui/OperatorAccessTag";
+export { OperatorActivityStatus } from "./ui/OperatorActivityStatus";
 export { OperatorIdentity } from "./ui/OperatorIdentity";

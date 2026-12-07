@@ -15,7 +15,9 @@ import {
   stateConflictError,
   visibleOperators,
 } from "./operators-helpers";
-import { withActivity } from "./operator-activity";
+import { MOCK_LOCK_TIMEOUT_MINUTES } from "./dashboard-lists";
+import { operatorActivity } from "./operator-activity";
+import type { MonitoringWorld } from "./monitoring-types";
 import { MOCK_REGIONS } from "./seed";
 import { validationError } from "./staff-validation";
 
@@ -32,6 +34,7 @@ type OperatorHandlers = Pick<
 >;
 
 const DEFAULT_PAGE_SIZE = 20;
+const LOCK_TIMEOUT_MS = MOCK_LOCK_TIMEOUT_MINUTES * 60_000;
 
 function paginate<T>(items: readonly T[], page: number, pageSize: number) {
   return {
@@ -51,16 +54,19 @@ function paginate<T>(items: readonly T[], page: number, pageSize: number) {
  * и региональная зона менеджера — как на бэкенде; ошибки — `OPERATOR_PHONE_TAKEN`, `OPERATOR_STATE_CONFLICT`,
  * 503 (телефон на `0503`), 403 чужой регион.
  */
-export function createOperatorHandlers(ctx: MockContext): OperatorHandlers {
+export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld): OperatorHandlers {
   return {
     listOperators: async (query) => {
       await ctx.pause();
-      requireOperatorsPermission(ctx, "view");
+      const { user } = requireOperatorsPermission(ctx, "view");
       const found = visibleOperators(ctx)
         .map((item) => item.operator)
         .filter((operator) => matchesQuery(operator, query))
         .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"))
-        .map(withActivity);
+        .map((operator) => ({
+          ...operator,
+          activity: operatorActivity(world, user, operator, LOCK_TIMEOUT_MS),
+        }));
       return paginate(found, query.page ?? 1, query.page_size ?? DEFAULT_PAGE_SIZE);
     },
     getOperator: async (id) => {

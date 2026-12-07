@@ -1,27 +1,19 @@
 import { formatDate } from "@pm/i18n";
-import { Button, ResponsiveDialog, Skeleton } from "@pm/ui";
-import type { ReactNode } from "react";
+import { Button } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import {
   availableActions,
   OperatorAccessTag,
-  OperatorIdentity,
   useCanManageOperators,
-  useOperator,
   type OperatorAction,
 } from "@/entities/operator";
-import { regionName } from "@/entities/region";
 import type { Operator } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { QueryErrorState } from "@/shared/ui";
 import { AccessJournal } from "./AccessJournal";
 
-interface OperatorAccessSheetProps {
-  operatorId: string;
-  /** Дополнительные разделы профиля (маркеты оператора) — собираются на уровне виджета. */
-  extra?: (operator: Operator) => ReactNode;
-  onClose: () => void;
-  /** Действие закрывает лист и открывает подтверждение: два слоя друг над другом не складываем. */
+interface OperatorAccessPanelProps {
+  operator: Operator;
+  /** Действие открывает подтверждение на уровне страницы: панель само ничего не меняет. */
   onAction: (action: OperatorAction, operator: Operator) => void;
 }
 
@@ -45,25 +37,18 @@ function useAccessMeta(operator: Operator): string {
   }
 }
 
-function AccessBody({
-  operator,
-  onAction,
-  extra,
-}: {
-  operator: Operator;
-  onAction: OperatorAccessSheetProps["onAction"];
-  extra: OperatorAccessSheetProps["extra"];
-}) {
+/**
+ * Блок «Доступ» профиля оператора (OperatorProfile): тег доступа, срок ссылки, действия (перевыпуск, отзыв,
+ * отвязка, восстановление) и журнал. Без `operators.manage` действий нет — только просмотр.
+ */
+export function OperatorAccessPanel({ operator, onAction }: OperatorAccessPanelProps) {
   const { t } = useTranslation();
-  const { locale } = useLocale();
   const canManage = useCanManageOperators();
   const meta = useAccessMeta(operator);
   const actions = canManage ? availableActions(operator) : [];
 
   return (
     <div className="flex flex-col gap-6">
-      <OperatorIdentity operator={operator} />
-      <p className="text-body text-text-secondary">{regionName(operator.region, locale)}</p>
       <section aria-label={t("operators.access_section")} className="flex flex-col gap-3">
         <h3 className="text-body-strong">{t("operators.access_section")}</h3>
         <div className="flex flex-wrap items-center gap-2">
@@ -80,41 +65,10 @@ function AccessBody({
           </div>
         ) : null}
       </section>
-      {extra?.(operator)}
       <section aria-label={t("operators.journal")} className="flex flex-col gap-3">
         <h3 className="text-body-strong">{t("operators.journal")}</h3>
         <AccessJournal operatorId={operator.id} />
       </section>
     </div>
-  );
-}
-
-/**
- * Доступ оператора (часть OperatorProfile; полный профиль — AD-5.09): тег доступа, срок ссылки, действия
- * и журнал. Окно на десктопе, шторка на телефоне. Без `operators.manage` действий нет — только просмотр.
- */
-export function OperatorAccessSheet({
-  operatorId,
-  onClose,
-  onAction,
-  extra,
-}: OperatorAccessSheetProps) {
-  const { t } = useTranslation();
-  const { data, error, isPending, refetch } = useOperator(operatorId);
-  let body;
-  if (isPending) body = <Skeleton className="h-40" />;
-  else if (error) body = <QueryErrorState error={error} onRetry={() => void refetch()} />;
-  else body = <AccessBody operator={data} onAction={onAction} extra={extra} />;
-
-  return (
-    <ResponsiveDialog
-      open
-      onOpenChange={(next) => (next ? undefined : onClose())}
-      title={t("operators.sheet_title")}
-      closeLabel={t("header.close")}
-      size="lg"
-    >
-      {body}
-    </ResponsiveDialog>
   );
 }
