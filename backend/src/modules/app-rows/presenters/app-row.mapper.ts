@@ -1,5 +1,6 @@
 import { type PackUnit, RowStatus } from '../../../common/enums';
 import type { taskRows } from '../../../database/schema';
+import type { OfficeFeedback } from '../domain/office-feedback';
 import type { AppRow } from '../dto/app-row.dto';
 import type { AppRowPhoto } from '../dto/row-details-view.dto';
 import type { PreviousPrice } from '../queries/previous-prices.repository';
@@ -20,8 +21,8 @@ export interface RowSku {
 
 export interface RowContext {
   previous: PreviousPrice | null;
-  /** Причина возврата из истории (только для `rework`). */
-  officeComment: string | null;
+  /** Обратная связь офиса из истории (возврат, правка цены, благодарность). */
+  office: OfficeFeedback;
   /** Маркет взят этим оператором (активная блокировка). */
   lockIsMine: boolean;
   /** Фото строки с подписанными ссылками. */
@@ -69,8 +70,19 @@ export function toAppRow(
             regular_price: context.previous.regularPrice,
             collected_at: context.previous.collectedAt.toISOString(),
           },
-    office_comment:
-      row.status === RowStatus.Rework ? context.officeComment : null,
+    office_comment: context.office.comment,
+    office_return_reason: context.office.returnReason,
+    office_comment_author: context.office.commentAuthor,
+    office_comment_at: context.office.commentAt?.toISOString() ?? null,
+    office_edited: context.office.edited,
+    office_thanks:
+      context.office.thanks === null
+        ? null
+        : {
+            author: context.office.thanks.author,
+            at: context.office.thanks.at.toISOString(),
+            comment: context.office.thanks.comment,
+          },
     editable: isRowEditable(row.status, context.lockIsMine),
     ...rowDetailsView(row),
     photos: context.photos,

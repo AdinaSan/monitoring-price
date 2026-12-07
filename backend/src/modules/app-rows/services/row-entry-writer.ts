@@ -15,12 +15,14 @@ import type { DbExecutor } from '../../../database/database.types';
 import { RowHistoryService } from '../../row-history/row-history.service';
 import type { RowState } from '../../row-history/row-snapshot';
 import { rowChanged, taskChanged } from '../domain/collection-events';
+import { NO_OFFICE_FEEDBACK } from '../domain/office-feedback';
 import { entryFromRequest, ourPackOf } from '../domain/entry-from-request';
 import { enteredRowState } from '../domain/row-entry';
 import type { AppRow } from '../dto/app-row.dto';
 import type { UpdateRowRequest } from '../dto/update-row.dto';
 import { toAppRow } from '../presenters/app-row.mapper';
 import { RowPhotosView } from '../presenters/row-photos';
+import { OfficeFeedbackRepository } from '../queries/office-feedback.repository';
 import { OurPricesRepository } from '../queries/our-prices.repository';
 import {
   type PreviousPrice,
@@ -64,6 +66,7 @@ export class RowEntryWriter {
     private readonly history: RowHistoryService,
     private readonly events: DomainEventBus,
     private readonly photos: RowPhotosView,
+    private readonly office: OfficeFeedbackRepository,
   ) {}
 
   /** Новое состояние строки по запросу; 422 — неверные данные (базар не в базаре, скрытое промо). */
@@ -141,7 +144,7 @@ export class RowEntryWriter {
         { row, sku: locked.sku },
         {
           previous,
-          officeComment: null,
+          office: NO_OFFICE_FEEDBACK,
           lockIsMine: context.lockIsMine,
           photos: photos.get(row.id) ?? [],
         },
@@ -156,14 +159,14 @@ export class RowEntryWriter {
     locked: Pick<LockedRow, 'row' | 'sku'>,
     lockIsMine: boolean,
   ): Promise<AppRow> {
-    const [previous, comments, photos] = await Promise.all([
+    const [previous, office, photos] = await Promise.all([
       this.previous.forRows([locked.row.id], tx),
-      this.history.lastReturnComments([locked.row.id], tx),
+      this.office.forRows([locked.row], tx),
       this.photos.forRows([locked.row.id], tx),
     ]);
     return toAppRow(locked, {
       previous: previous.get(locked.row.id) ?? null,
-      officeComment: comments.get(locked.row.id) ?? null,
+      office: office.get(locked.row.id) ?? NO_OFFICE_FEEDBACK,
       lockIsMine,
       photos: photos.get(locked.row.id) ?? [],
     });

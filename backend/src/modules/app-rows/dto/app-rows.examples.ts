@@ -6,6 +6,7 @@ import {
   RowStatus,
   RowWarning,
 } from '../../../common/enums';
+import { ReturnReason } from '../../review/review.enums';
 
 export const APP_ROWS_IDS = {
   taskId: '0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30',
@@ -72,5 +73,22 @@ export const APP_ROW_EXAMPLE = {
     collected_at: '2026-12-07T06:00:00.000Z',
   },
   office_comment: null,
+  office_return_reason: null,
+  office_comment_author: null,
+  office_comment_at: null,
+  office_edited: false,
+  office_thanks: null,
   editable: true,
 };
+
+/** Примеры офисной обратной связи (для описаний полей `AppRow`; в самой строке она есть только при `rework`/`office_checked`). */
+export const OFFICE_FEEDBACK_EXAMPLE = {
+  return_reason: ReturnReason.Price,
+  author: 'Малика Турсунова',
+  at: '2026-12-14T09:20:00.000Z',
+  thanks: {
+    author: 'Малика Турсунова',
+    at: '2026-12-14T09:21:00.000Z',
+    comment: null,
+  },
+} as const;

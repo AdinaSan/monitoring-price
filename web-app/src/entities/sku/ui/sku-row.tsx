@@ -51,6 +51,9 @@ export function SkuRow({ row, to, onMarkActual }: SkuRowProps) {
         </span>
         <span className="flex flex-wrap gap-2">
           <StatusTag status={view.tag}>{t(view.labelKey)}</StatusTag>
+          {row.office_edited ? (
+            <StatusTag status="office-edit">{t("status.edited_office")}</StatusTag>
+          ) : null}
           {row.availability === "oos" ? (
             <StatusTag status="variant">{t("sku.oos")}</StatusTag>
           ) : null}

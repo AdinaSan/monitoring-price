@@ -2,9 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { Locale } from '../../../common/constants/locale.constants';
 import { DomainException } from '../../../common/errors/domain.exception';
 import { ErrorCode } from '../../../common/errors/error-code.enum';
-import { RowStatus } from '../../../common/enums';
 import { Clock } from '../../../common/time/clock';
-import { RowHistoryService } from '../../row-history/row-history.service';
+import { NO_OFFICE_FEEDBACK } from '../domain/office-feedback';
 import { canViewTask } from '../domain/task-access';
 import type {
   AppCategory,
@@ -14,6 +13,7 @@ import type {
 import { toAppRow } from '../presenters/app-row.mapper';
 import { lockIsMine, toAppTask } from '../presenters/app-task.mapper';
 import { RowPhotosView } from '../presenters/row-photos';
+import { OfficeFeedbackRepository } from '../queries/office-feedback.repository';
 import { PreviousPricesRepository } from '../queries/previous-prices.repository';
 import { TaskHeaderRepository } from '../queries/task-header.repository';
 import { TaskRowsQueryRepository } from '../queries/task-rows-query.repository';
@@ -38,7 +38,7 @@ function categoryName(
 
 /**
  * Строки задания для «Список SKU» (BE-3.04): шапка `AppTask`, категории со счётчиками,
- * строки по фильтрам с прошлой ценой (один LATERAL-запрос) и причиной возврата.
+ * строки по фильтрам с прошлой ценой (один LATERAL-запрос) и обратной связью офиса (возврат, правка, «Спасибо»).
  * Чтение блокировку не продлевает.
  */
 @Injectable()
@@ -47,7 +47,7 @@ export class TaskRowsService {
     private readonly headers: TaskHeaderRepository,
     private readonly rows: TaskRowsQueryRepository,
     private readonly previous: PreviousPricesRepository,
-    private readonly history: RowHistoryService,
+    private readonly office: OfficeFeedbackRepository,
     private readonly settings: CollectionSettingsService,
     private readonly clock: Clock,
     private readonly photos: RowPhotosView,
@@ -92,12 +92,9 @@ export class TaskRowsService {
       }),
     ]);
     const rowIds = rows.map(({ row }) => row.id);
-    const reworkIds = rows
-      .filter(({ row }) => row.status === RowStatus.Rework)
-      .map(({ row }) => row.id);
-    const [previous, officeComments, photos] = await Promise.all([
+    const [previous, office, photos] = await Promise.all([
       this.previous.forRows(rowIds),
-      this.history.lastReturnComments(reworkIds),
+      this.office.forRows(rows.map(({ row }) => row)),
       this.photos.forRows(rowIds),
     ]);
     return {
@@ -111,7 +108,7 @@ export class TaskRowsService {
       rows: rows.map((record) =>
         toAppRow(record, {
           previous: previous.get(record.row.id) ?? null,
-          officeComment: officeComments.get(record.row.id) ?? null,
+          office: office.get(record.row.id) ?? NO_OFFICE_FEEDBACK,
           lockIsMine: mine,
           photos: photos.get(record.row.id) ?? [],
         }),

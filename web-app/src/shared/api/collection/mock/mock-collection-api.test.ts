@@ -7,6 +7,7 @@ import { createMockCollectionApi } from "./mock-collection-api";
 import type { CollectionMockScenario } from "./scenarios";
 
 const FREE_TASK_ID = "task-free-fp";
+const REWORK_TASK_ID = "task-rework";
 const PRICE_TIMES = 10;
 
 const mock = (scenario: CollectionMockScenario = "normal") =>
@@ -85,5 +86,34 @@ describe("dev mock of the collection API follows the contract", () => {
     expect(task?.status).toBe("collected");
     expect(task?.lock).toBeNull();
     await expect(api.finishTask(ACTIVE_TASK_ID)).resolves.toEqual(summary);
+  });
+
+  it("rework rows carry the office feedback; saving one sends it back to the office", async () => {
+    const api = mock();
+    await api.takeTask(REWORK_TASK_ID, { release_current: true });
+    const { rows } = await api.getRows(REWORK_TASK_ID);
+    const reworked = rows.filter((row) => row.status === "rework");
+    expect(reworked).toHaveLength(2);
+    expect(reworked.map((row) => row.office_return_reason)).toEqual(["price", "photo"]);
+    const [row] = reworked;
+    if (!row) throw new Error("no rework row in the mock");
+    expect(row.office_comment_author).toBeTruthy();
+    expect(row.office_comment_at).toBeTruthy();
+    const saved = await api.patchRow(
+      row.id,
+      { version: row.version, availability: "in", shelf_price: row.shelf_price, comment: null },
+      "key-rework",
+    );
+    expect(saved.status).not.toBe("rework");
+    expect(saved.office_comment).toBeNull();
+    expect(saved.office_return_reason).toBeNull();
+  });
+
+  it("the active market has checked rows: one edited and thanked by the office, one plain", async () => {
+    const { rows } = await mock().getRows(ACTIVE_TASK_ID);
+    const checked = rows.filter((row) => row.status === "office_checked");
+    expect(checked.map((row) => row.editable)).toEqual([false, false]);
+    expect(checked.map((row) => row.office_edited)).toEqual([true, false]);
+    expect(checked.map((row) => row.office_thanks !== null)).toEqual([true, false]);
   });
 });

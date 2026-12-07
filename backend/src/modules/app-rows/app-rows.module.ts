@@ -8,6 +8,7 @@ import { AppSyncController } from './app-sync.controller';
 import { AppTaskRowsController } from './app-task-rows.controller';
 import { RowPhotosView } from './presenters/row-photos';
 import { AppPromoTypesRepository } from './queries/app-promo-types.repository';
+import { OfficeFeedbackRepository } from './queries/office-feedback.repository';
 import { OurPricesRepository } from './queries/our-prices.repository';
 import { PreviousPricesRepository } from './queries/previous-prices.repository';
 import { TaskHeaderRepository } from './queries/task-header.repository';
@@ -39,6 +40,7 @@ import { TaskLockRepository } from './writes/task-lock.repository';
     AppPromoTypesRepository,
     CollectionSettingsService,
     PreviousPricesRepository,
+    OfficeFeedbackRepository,
     OurPricesRepository,
     TaskHeaderRepository,
     TaskRowsQueryRepository,

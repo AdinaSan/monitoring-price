@@ -7784,6 +7784,47 @@ export interface components {
              */
             office_comment: string | null;
             /**
+             * @description Код причины последнего возврата офисом (только в статусе `rework`): `photo` — переснять фото, `price` — уточнить цену, `analog` — проверить аналог, `other` — другое (тогда смысл — в `office_comment`). Подпись по коду — на стороне клиента (RU/UZ/EN). `null` — не `rework` или у возврата нет кода.
+             * @example price
+             * @enum {string|null}
+             */
+            office_return_reason: "photo" | "price" | "analog" | "other" | null;
+            /**
+             * @description Кто из офиса вернул строку на доработку (ФИО сотрудника; только в статусе `rework`); `null` — не `rework` или сотрудник неизвестен.
+             * @example Малика Турсунова
+             */
+            office_comment_author: string | null;
+            /**
+             * Format: date-time
+             * @description Когда офис вернул строку на доработку (ISO 8601, только в статусе `rework`); `null` — не `rework`.
+             * @example 2026-12-14T09:20:00.000Z
+             */
+            office_comment_at: string | null;
+            /**
+             * @description `true` — при принятии офис изменил цену, внесённую оператором (только в статусе `office_checked`): в списке и карточке показывается метка «Изменено офисом». Внесённую оператором цену офис в API оператора не отдаёт — в `shelf_price`/`regular_price` уже цена после правки.
+             * @example false
+             */
+            office_edited: boolean;
+            /** @description Благодарность офиса за строку (кнопка «Спасибо», только в статусе `office_checked`); `null` — не благодарили. Оператор её не меняет. */
+            office_thanks: {
+                /**
+                 * @description Кто из офиса поблагодарил (ФИО); `null` — неизвестен.
+                 * @example Малика Турсунова
+                 */
+                author: string | null;
+                /**
+                 * Format: date-time
+                 * @description Когда офис поблагодарил (ISO 8601).
+                 * @example 2026-12-14T09:21:00.000Z
+                 */
+                at: string;
+                /**
+                 * @description Текст благодарности от офиса; `null` — без текста, клиент показывает «Спасибо!».
+                 * @example null
+                 */
+                comment: string | null;
+            } | null;
+            /**
              * @description `false` — строка «Проверено офисом» или маркет не взят мной (блокировки нет, истекла, у другого).
              * @example true
              */
@@ -21916,6 +21957,11 @@ export interface operations {
                      *             "collected_at": "2026-12-07T06:00:00.000Z"
                      *           },
                      *           "office_comment": null,
+                     *           "office_return_reason": null,
+                     *           "office_comment_author": null,
+                     *           "office_comment_at": null,
+                     *           "office_edited": false,
+                     *           "office_thanks": null,
                      *           "editable": true
                      *         }
                      *       ]
@@ -22152,6 +22198,11 @@ export interface operations {
                      *         "collected_at": "2026-12-07T06:00:00.000Z"
                      *       },
                      *       "office_comment": null,
+                     *       "office_return_reason": null,
+                     *       "office_comment_author": null,
+                     *       "office_comment_at": null,
+                     *       "office_edited": false,
+                     *       "office_thanks": null,
                      *       "editable": true
                      *     }
                      */
