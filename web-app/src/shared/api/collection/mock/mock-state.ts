@@ -128,6 +128,11 @@ export class MockState {
     };
   }
 
+  /** «Завершить сбор»: маркет «Собрано», блокировка снята. */
+  finish(record: MockTaskRecord): void {
+    record.task = { ...record.task, status: "collected", lock: null };
+  }
+
   categories(taskId: string) {
     return buildCategories(this.rows(taskId));
   }

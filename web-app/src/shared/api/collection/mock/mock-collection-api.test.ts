@@ -74,4 +74,16 @@ describe("dev mock of the collection API follows the contract", () => {
       .catch((e: unknown) => e);
     expect(hasCollectionCode(error, COLLECTION_ERROR.ROW_VERSION_CONFLICT)).toBe(true);
   });
+
+  it("finish marks the market collected, frees it and replays the same summary", async () => {
+    const api = mock();
+    const summary = await api.finishTask(ACTIVE_TASK_ID);
+    expect(summary.status).toBe("collected");
+    expect(summary.marked + summary.not_marked).toBe(summary.total);
+    const { assigned } = await api.getTasks();
+    const task = assigned.find((item) => item.id === ACTIVE_TASK_ID);
+    expect(task?.status).toBe("collected");
+    expect(task?.lock).toBeNull();
+    await expect(api.finishTask(ACTIVE_TASK_ID)).resolves.toEqual(summary);
+  });
 });

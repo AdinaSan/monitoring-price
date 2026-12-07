@@ -21,6 +21,7 @@ function apiWith(upload: CollectionApi["uploadPhoto"]): CollectionApi {
     getTasks: unused,
     takeTask: unused,
     releaseTask: unused,
+    finishTask: unused,
     getRows: unused,
     patchRow: unused,
     markActual: unused,

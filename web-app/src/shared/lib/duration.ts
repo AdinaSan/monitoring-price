@@ -13,3 +13,14 @@ export function toShortDuration(minutes: number): ShortDuration {
   }
   return { unit: "minutes", count: safe };
 }
+
+export interface HoursMinutes {
+  hours: number;
+  minutes: number;
+}
+
+/** Длительность для сводки: «1ч 52м» — часы и остаток минут. */
+export function toHoursMinutes(minutes: number): HoursMinutes {
+  const safe = Math.max(Math.round(minutes), 0);
+  return { hours: Math.floor(safe / MINUTES_IN_HOUR), minutes: safe % MINUTES_IN_HOUR };
+}

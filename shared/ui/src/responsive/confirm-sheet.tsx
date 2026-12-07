@@ -36,6 +36,8 @@ export interface ConfirmSheetProps extends OverlayOpenProps {
    * и останется открытым при ошибке (ошибку показывает экран).
    */
   onConfirm: () => void | Promise<void>;
+  /** Подтверждать пока нельзя (например, нет связи) — причину показывает `children`. */
+  confirmDisabled?: boolean;
   /**
    * destructive — необратимое действие (удаление, освобождение маркета): иконка `brand-red` у заголовка.
    * Кнопка остаётся чёрной: красная заливка кнопок в дизайн-системе запрещена.
@@ -58,6 +60,7 @@ export function ConfirmSheet({
   confirmLabel,
   cancelLabel,
   onConfirm,
+  confirmDisabled = false,
   variant = "default",
 }: ConfirmSheetProps) {
   const isMobile = useIsMobile();
@@ -90,7 +93,12 @@ export function ConfirmSheet({
   );
 
   const confirmButton = (
-    <Button variant="primary" loading={pending} onClick={() => void confirm()}>
+    <Button
+      variant="primary"
+      loading={pending}
+      disabled={confirmDisabled}
+      onClick={() => void confirm()}
+    >
       {confirmLabel}
     </Button>
   );

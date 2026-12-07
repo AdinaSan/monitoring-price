@@ -16,6 +16,7 @@ import {
 } from "@pm/ui";
 import { ROUTES, paths } from "@/app/routes";
 import { SKU_FILTERS, countByFilter, countDone, useTaskRows, type SkuFilter } from "@/entities/sku";
+import { FinishTaskSheet } from "@/features/finish-task";
 import { useActualActions } from "@/features/mark-actual";
 import { useLockGuard } from "@/features/lock-guard";
 import { ReleaseTaskSheet } from "@/features/release-task";
@@ -46,6 +47,7 @@ export function SkuListPage() {
   const actual = useActualActions(taskId);
   const guard = useLockGuard(rows.data?.task);
   const [releaseOpen, setReleaseOpen] = useState(false);
+  const [finishOpen, setFinishOpen] = useState(false);
 
   if (guard.lost) return <Navigate to={paths.lockLost(taskId)} replace />;
 
@@ -140,8 +142,17 @@ export function SkuListPage() {
           icon: appIcons.camera,
           onClick: () => void navigate(paths.photoNew(taskId)),
         }}
-        primary={{ label: t("common.finish"), onClick: () => void navigate(paths.summary(taskId)) }}
+        primary={{ label: t("common.finish"), onClick: () => setFinishOpen(true) }}
       />
+      {data ? (
+        <FinishTaskSheet
+          taskId={taskId}
+          rows={data.rows}
+          open={finishOpen}
+          onOpenChange={setFinishOpen}
+          onFinished={() => void navigate(paths.summary(taskId))}
+        />
+      ) : null}
       {data ? (
         <ReleaseTaskSheet
           task={data.task}

@@ -46,6 +46,15 @@ export function countUnsent(): Promise<number> {
   return offlineDb.photos.where("status").anyOf("pending", "uploading", "failed").count();
 }
 
+/** Фото маркета, которые ещё в пути (без `failed`: их отправка уже не ждёт). */
+export function countTaskSending(taskId: string): Promise<number> {
+  return offlineDb.photos
+    .where("taskId")
+    .equals(taskId)
+    .filter((photo) => photo.status === "pending" || photo.status === "uploading")
+    .count();
+}
+
 /** Удаляет с телефона отправленные фото старше `keepMs` (место в IndexedDB ограничено). */
 export async function purgeSentPhotos(keepMs: number): Promise<number> {
   const before = Date.now() - keepMs;

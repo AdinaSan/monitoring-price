@@ -79,6 +79,26 @@ export const uz: AppMessages = {
     collected: "Yigʻildi",
     continue: "Yigʻishni davom ettirish",
   },
+  finish: {
+    title: "Yigʻishni yakunlaysizmi?",
+    not_marked_warning:
+      "Belgilanmagan qatorlar: {{count}} ta. Shunday yakunlash mumkin — ofis qaysi qatorlar belgilanmaganini koʻradi. Ofis tekshiruvini kutish shart emas.",
+    confirm: "Yakunlash",
+    back: "Roʻyxatga qaytish",
+    marked: "Belgilandi",
+    photos: "Rasmlar",
+    warnings: "Ogohlantirishlar",
+    not_marked: "Belgilanmagan",
+    needs_network: "Aloqa yoʻq. Telefondagi oʻzgarishlar yuborilgach, yigʻishni yakunlash mumkin.",
+    sending: "Telefondagi oʻzgarishlar yuborilmoqda — shundan soʻng darhol yakunlash mumkin.",
+  },
+  summary: {
+    title: "Yigʻish yakunlandi",
+    wave: "Davr {{number}}",
+    time: "Doʻkonda boʻlgan vaqt",
+    released_title: "Doʻkon boʻshatildi",
+    released_text: "Hisobot bot chatiga yuborildi. Keyingi topshiriqni olishingiz mumkin.",
+  },
   lock_lost: {
     title: "Band qilish muddati tugadi",
     text: "Uzoq vaqt faollik boʻlmadi va doʻkon boʻshatildi. Kiritilgan maʼlumotlar saqlangan.",

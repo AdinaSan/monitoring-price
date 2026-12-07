@@ -21,6 +21,7 @@ export type MarkActualResponse = Schemas["MarkActualResult"];
 export type AppPromoType = Schemas["AppPromoType"];
 export type AppPhoto = Schemas["Photo"];
 export type SyncRowItem = Schemas["SyncRowItem"];
+export type FinishSummary = Schemas["FinishSummary"];
 export type SyncRowsResponse = Schemas["SyncRowsResponse"];
 export type SyncRowResult = SyncRowsResponse["results"][number];
 export type PromoInputField = AppPromoType["input_fields"][number];

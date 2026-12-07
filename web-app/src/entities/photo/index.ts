@@ -1,5 +1,6 @@
 export {
   addDraftPhoto,
+  countTaskSending,
   discardPhoto,
   getQueuedPhoto,
   purgeSentPhotos,

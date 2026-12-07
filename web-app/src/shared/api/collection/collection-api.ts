@@ -5,6 +5,7 @@ import type {
   AppPromoType,
   AppRow,
   AppTask,
+  FinishSummary,
   MarkActualBody,
   MarkActualResponse,
   PatchRowBody,
@@ -21,6 +22,8 @@ export interface CollectionApi {
   takeTask(taskId: string, body: TakeTaskBody): Promise<AppTask>;
   /** `POST /app/tasks/{id}/release`: освободить свой маркет (204, повтор безопасен). */
   releaseTask(taskId: string): Promise<void>;
+  /** `POST /app/tasks/{id}/finish`: завершить сбор — «Собрано», блокировка снята; повтор отдаёт ту же сводку. */
+  finishTask(taskId: string): Promise<FinishSummary>;
   /** `GET /app/tasks/{id}/rows`: все строки задания одним ответом. */
   getRows(taskId: string): Promise<RowsResponse>;
   /** `PATCH /app/rows/{id}` с `Idempotency-Key`: цена, наличие, комментарий. */

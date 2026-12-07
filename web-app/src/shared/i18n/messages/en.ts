@@ -78,6 +78,26 @@ export const en: AppMessages = {
     collected: "Collected",
     continue: "Continue collecting",
   },
+  finish: {
+    title: "Finish collection?",
+    not_marked_warning:
+      "Rows not marked: {{count}}. You can finish anyway — the office will see which rows are not marked. No need to wait for the office review.",
+    confirm: "Finish",
+    back: "Back to list",
+    marked: "Marked",
+    photos: "Photos",
+    warnings: "Warnings",
+    not_marked: "Not marked",
+    needs_network: "No connection. You can finish once the changes on your phone are sent.",
+    sending: "Sending the changes from your phone — you can finish right after that.",
+  },
+  summary: {
+    title: "Collection finished",
+    wave: "Wave {{number}}",
+    time: "Time in store",
+    released_title: "Store released",
+    released_text: "The summary was sent to the bot chat. You can take the next task.",
+  },
   lock_lost: {
     title: "Store lock expired",
     text: "There was no activity for a long time, so the store was released. Your data is saved.",

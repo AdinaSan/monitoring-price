@@ -1,5 +1,6 @@
 import type {
   AppRow,
+  FinishSummary,
   MarkActualBody,
   MarkActualResponse,
   PatchRowBody,
@@ -8,6 +9,7 @@ import type {
 import type { CollectionApi } from "../collection-api";
 import { MOCK_LOCK_MINUTES, MOCK_REMINDER_MINUTES, blockOf, isFree } from "./fixtures-tasks";
 import { MOCK_PROMO_TYPES } from "./fixtures-promo-types";
+import { summarizeFinish } from "./finish-summary";
 import { MockPhotoStore } from "./photo-store";
 import { syncFailure } from "./sync-result";
 import { applyPatch, patchErrors } from "./row-patch";
@@ -30,6 +32,7 @@ export function createMockCollectionApi(options: MockCollectionOptions): Collect
   const rowReplays = new Map<string, AppRow>();
   const actualReplays = new Map<string, MarkActualResponse>();
   const conflicted = new Set<string>();
+  const finished = new Map<string, FinishSummary>();
   const photos = new MockPhotoStore();
   let lockLostFired = false;
 
@@ -175,6 +178,21 @@ export function createMockCollectionApi(options: MockCollectionOptions): Collect
         throw fail(409, "TASK_NOT_LOCKED_BY_YOU", { task_id: taskId });
       }
       state.release(record);
+    },
+    async finishTask(taskId) {
+      await delay();
+      const replay = finished.get(taskId);
+      if (replay) return replay;
+      const record = requireMine(taskId);
+      const summary = summarizeFinish({
+        taskId,
+        rows: state.rows(taskId),
+        startedAt: record.task.lock?.locked_at ?? null,
+        finishedAt: Date.now(),
+      });
+      state.finish(record);
+      finished.set(taskId, summary);
+      return summary;
     },
     async syncRows(items) {
       const results: SyncRowResult[] = [];

@@ -32,6 +32,10 @@ export function createHttpCollectionApi(client: ApiClient): CollectionApi {
     releaseTask: async (taskId) => {
       await client.POST("/api/v1/app/tasks/{id}/release", { params: { path: { id: taskId } } });
     },
+    finishTask: async (taskId) =>
+      requireData(
+        await client.POST("/api/v1/app/tasks/{id}/finish", { params: { path: { id: taskId } } }),
+      ),
     getRows: async (taskId) =>
       requireData(
         await client.GET("/api/v1/app/tasks/{id}/rows", { params: { path: { id: taskId } } }),
