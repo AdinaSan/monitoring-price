@@ -65,6 +65,8 @@ export const ENV_DEFAULTS = {
   BOT_OUTBOX_GROUP: 'bot',
   BOT_OUTBOX_DEAD_STREAM: 'pm:bot:outbox:dead',
   BOT_OUTBOX_MAX_ATTEMPTS: 5,
+  // bot status: порог «онлайн» по heartbeat (BOT-4.06)
+  BOT_ONLINE_THRESHOLD_SECONDS: 180,
   // photos: хранилище и подписанные ссылки (BE-4.04, BE-4.05)
   STORAGE_DIR: 'storage',
   PHOTO_MAX_UPLOAD_BYTES: 10_485_760,

@@ -21943,6 +21943,263 @@
         ]
       }
     },
+    "/api/v1/internal/bot/heartbeat": {
+      "post": {
+        "description": "Пульс бота: «я жив». Бот вызывает его периодически (`BOT_HEARTBEAT_INTERVAL_SECONDS` на стороне бота, по умолчанию 60 с).\n\n- Кто вызывает: Telegram-бот (сервисный токен `X-Internal-Token`). Тела запроса нет.\n- Побочный эффект: обновляется единственная запись «последний раз на связи» (время сервера). Идемпотентен.\n- Ошибка heartbeat боту не критична: он пишет её в лог и повторяет в следующий интервал.",
+        "operationId": "botHeartbeatHeartbeat",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Пульс принят."
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "summary": "Пульс бота (heartbeat)",
+        "tags": [
+          "Internal · Bot"
+        ]
+      }
+    },
+    "/api/v1/admin/bot/status": {
+      "get": {
+        "description": "Статус бота для экрана «Настройки → Телеграм-бот»: онлайн или не в сети и время последнего пульса.\n\n- Кто вызывает: админка, суперадмин (право `settings.manage`).\n- `online` = с последнего heartbeat прошло не больше `threshold_seconds` (`BOT_ONLINE_THRESHOLD_SECONDS`, по умолчанию 180 с — три пропущенных пульса).\n- Бот ни разу не выходил на связь: `online=false`, `last_seen_at=null`.",
+        "operationId": "botStatusStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Статус бота и время последнего пульса.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kirish talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uchun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Soʻrov ruxsat etilmagan manzildan yuborilgan. Admin panelni oʻz manzilida oching va qayta urinib koʻring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekshiruvdan oʻtmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda ichki xatolik. Biz allaqachon tekshiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Статус бота: онлайн / не в сети",
+        "tags": [
+          "Admin · Settings · Bot"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/baskets": {
       "get": {
         "description": "Постраничный список корзин с расписанием, активной версией и счётчиками конкурентов и маркетов.\n\n- Кто вызывает: все офисные роли (`dashboard.view`) — списки корзин нужны фильтрам волн, проверки и экспорта.\n- Сортировка по коду. По умолчанию только действующие (`archive=active`).",
@@ -34913,6 +35170,10 @@
       "description": "Шаблоны уведомлений («Настройки → Телеграм-бот»): включение, тексты на 3 языках и кнопка; тексты по умолчанию — из макета, правки офиса хранятся отдельно и сбрасываются. Только суперадмин (`settings.manage`)."
     },
     {
+      "name": "Admin · Settings · Bot",
+      "description": "Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`)."
+    },
+    {
       "name": "Admin · Settings · Locations",
       "description": "Настройки «Маркеты и регионы»: регионы, города, сети конкурентов и базары, маркеты конкурентов с привязкой корзин и парой «наш магазин — маркет». Чтение — любая офисная роль в зоне своих регионов; изменение — только суперадмин (`settings.manage`). Удаления нет: записи архивируются, история цен и PI сохраняется."
     },
@@ -40534,6 +40795,38 @@
         ],
         "additionalProperties": false,
         "description": "Итог удаления типа промо."
+      },
+      "BotStatus": {
+        "type": "object",
+        "properties": {
+          "online": {
+            "type": "boolean",
+            "description": "Бот в сети: последний heartbeat был не раньше `threshold_seconds` секунд назад. Ни одного heartbeat — false.",
+            "example": true
+          },
+          "last_seen_at": {
+            "nullable": true,
+            "description": "Момент последнего heartbeat бота (ISO 8601, UTC); null — бот ещё ни разу не выходил на связь.",
+            "example": "2026-12-07T10:00:00.000Z",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "threshold_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "description": "Порог, секунд: сколько прошло с последнего heartbeat, чтобы считать бота не в сети (`BOT_ONLINE_THRESHOLD_SECONDS`).",
+            "example": 180
+          }
+        },
+        "required": [
+          "online",
+          "last_seen_at",
+          "threshold_seconds"
+        ],
+        "additionalProperties": false
       },
       "BasketPage": {
         "type": "object",

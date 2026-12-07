@@ -10,6 +10,7 @@ export function delegateNotifications(resolve: ResolveApi): NotificationsApi {
       (await resolve()).updateNotificationTemplate(channel, event, body),
     resetNotificationTemplate: async (channel, event) =>
       (await resolve()).resetNotificationTemplate(channel, event),
+    getBotStatus: async () => (await resolve()).getBotStatus(),
     listEmailSubscriptions: async () => (await resolve()).listEmailSubscriptions(),
     updateEmailSubscriptions: async (items) => (await resolve()).updateEmailSubscriptions(items),
   };

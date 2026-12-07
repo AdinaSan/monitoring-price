@@ -2070,6 +2070,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/internal/bot/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Пульс бота (heartbeat)
+         * @description Пульс бота: «я жив». Бот вызывает его периодически (`BOT_HEARTBEAT_INTERVAL_SECONDS` на стороне бота, по умолчанию 60 с).
+         *
+         *     - Кто вызывает: Telegram-бот (сервисный токен `X-Internal-Token`). Тела запроса нет.
+         *     - Побочный эффект: обновляется единственная запись «последний раз на связи» (время сервера). Идемпотентен.
+         *     - Ошибка heartbeat боту не критична: он пишет её в лог и повторяет в следующий интервал.
+         */
+        post: operations["botHeartbeatHeartbeat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/bot/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Статус бота: онлайн / не в сети
+         * @description Статус бота для экрана «Настройки → Телеграм-бот»: онлайн или не в сети и время последнего пульса.
+         *
+         *     - Кто вызывает: админка, суперадмин (право `settings.manage`).
+         *     - `online` = с последнего heartbeat прошло не больше `threshold_seconds` (`BOT_ONLINE_THRESHOLD_SECONDS`, по умолчанию 180 с — три пропущенных пульса).
+         *     - Бот ни разу не выходил на связь: `online=false`, `last_seen_at=null`.
+         */
+        get: operations["botStatusStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -6289,6 +6337,24 @@ export interface components {
              * @enum {string}
              */
             outcome: "deleted" | "archived";
+        };
+        BotStatus: {
+            /**
+             * @description Бот в сети: последний heartbeat был не раньше `threshold_seconds` секунд назад. Ни одного heartbeat — false.
+             * @example true
+             */
+            online: boolean;
+            /**
+             * Format: date-time
+             * @description Момент последнего heartbeat бота (ISO 8601, UTC); null — бот ещё ни разу не выходил на связь.
+             * @example 2026-12-07T10:00:00.000Z
+             */
+            last_seen_at: string | null;
+            /**
+             * @description Порог, секунд: сколько прошло с последнего heartbeat, чтобы считать бота не в сети (`BOT_ONLINE_THRESHOLD_SECONDS`).
+             * @example 180
+             */
+            threshold_seconds: number;
         };
         /** @description Постраничный список. */
         BasketPage: {
@@ -19031,6 +19097,115 @@ export interface operations {
             };
             /** @description `NOT_FOUND` — Запрошенный объект не найден. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    botHeartbeatHeartbeat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Пульс принят. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    botStatusStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Статус бота и время последнего пульса. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotStatus"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

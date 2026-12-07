@@ -57,6 +57,12 @@ class Settings(BaseSettings):
     backend_max_retries: int = Field(default=2, ge=0, le=10)
     backend_retry_backoff_seconds: float = Field(default=0.5, ge=0)
 
+    bot_heartbeat_interval_seconds: float = Field(
+        default=60.0,
+        gt=0,
+        description="Как часто бот шлёт heartbeat бэкенду (статус «онлайн» в админке, BOT-4.06)",
+    )
+
     redis_url: str = "redis://localhost:6379/0"
     mini_app_url: HttpUrl = Field(description="Адрес Mini App для кнопки меню")
     log_level: str = Field(default="INFO", pattern=r"^(DEBUG|INFO|WARNING|ERROR|CRITICAL)$")

@@ -169,6 +169,12 @@ const rawEnvSchema = z.object({
     ENV_DEFAULTS.BOT_OUTBOX_MAX_ATTEMPTS,
   ),
 
+  // bot status (BOT-4.06)
+  /** Сколько секунд без heartbeat бот ещё считается онлайн (3 пропущенных пульса по 60 с). */
+  BOT_ONLINE_THRESHOLD_SECONDS: positiveIntSchema.default(
+    ENV_DEFAULTS.BOT_ONLINE_THRESHOLD_SECONDS,
+  ),
+
   // photos: хранилище файлов и подписанные ссылки (BE-4.04, BE-4.05)
   /** Каталог локального хранилища фото (абстракция storage; позже — S3). */
   STORAGE_DIR: z.string().min(1).default(ENV_DEFAULTS.STORAGE_DIR),

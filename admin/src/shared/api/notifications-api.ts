@@ -1,4 +1,5 @@
 import type {
+  BotStatus,
   EmailSubscription,
   NotificationChannel,
   NotificationEvent,
@@ -27,6 +28,8 @@ export interface NotificationsApi {
     channel: NotificationChannel,
     event: NotificationEvent,
   ) => Promise<NotificationTemplate>;
+  /** `GET /admin/bot/status` (`settings.manage`): онлайн ли бот по последнему heartbeat и когда он был на связи. */
+  getBotStatus: () => Promise<BotStatus>;
   /** `GET /admin/me/email-subscriptions`: письма, доступные по роли, и включены ли они. */
   listEmailSubscriptions: () => Promise<EmailSubscription[]>;
   /** `PUT /admin/me/email-subscriptions`: изменить часть подписок; остальные не меняются. */

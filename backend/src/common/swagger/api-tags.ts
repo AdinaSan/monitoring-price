@@ -24,6 +24,7 @@ export enum ApiTag {
   AdminParameters = 'Admin · Settings · Parameters',
   AdminPromoTypes = 'Admin · Settings · Promo types',
   AdminNotifications = 'Admin · Settings · Notifications',
+  AdminBot = 'Admin · Settings · Bot',
   // waves
   AdminBaskets = 'Admin · Settings · Baskets',
   AdminBasketVersions = 'Admin · Settings · Basket versions',
@@ -106,6 +107,11 @@ export const API_TAGS: readonly ApiTagInfo[] = [
     name: ApiTag.AdminNotifications,
     description:
       'Шаблоны уведомлений («Настройки → Телеграм-бот»): включение, тексты на 3 языках и кнопка; тексты по умолчанию — из макета, правки офиса хранятся отдельно и сбрасываются. Только суперадмин (`settings.manage`).',
+  },
+  {
+    name: ApiTag.AdminBot,
+    description:
+      'Статус Telegram-бота («Настройки → Телеграм-бот»): онлайн или не в сети по последнему пульсу (heartbeat). Только суперадмин (`settings.manage`).',
   },
   {
     name: ApiTag.AdminLocations,

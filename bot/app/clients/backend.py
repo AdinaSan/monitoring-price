@@ -98,6 +98,10 @@ class BackendClient:
             await self._request("GET", "/notification-templates")
         )
 
+    async def send_heartbeat(self) -> None:
+        """Пульс бота: бэкенд запоминает время, админка показывает «онлайн» (BOT-4.06)."""
+        await self._request("POST", "/heartbeat")
+
     async def _request(
         self, method: str, path: str, *, json: BaseModel | None = None
     ) -> Mapping[str, Any]:

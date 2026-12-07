@@ -18,6 +18,7 @@ type NotificationHandlers = Pick<
   | "listNotificationTemplates"
   | "updateNotificationTemplate"
   | "resetNotificationTemplate"
+  | "getBotStatus"
   | "listEmailSubscriptions"
   | "updateEmailSubscriptions"
 >;
@@ -28,6 +29,10 @@ const EMAILS_BY_ROLE: Record<AdminRole, readonly EmailEvent[]> = {
   approver: ["rows_pending_review", "export_ready"],
   super: ["rows_pending_review", "wave_collected", "export_ready", "operator_login_denied"],
 };
+
+/** Мок: бот «на связи» 20 секунд назад, порог как на бэкенде по умолчанию. */
+const MOCK_BOT_LAST_SEEN_AGO_MS = 20_000;
+const MOCK_BOT_ONLINE_THRESHOLD_SECONDS = 180;
 
 const PLACEHOLDER = /\{\{[^{}]*\}\}/g;
 const STRICT_PLACEHOLDER = /^\{\{([a-z_]+)\}\}$/;
@@ -159,6 +164,15 @@ export function createNotificationHandlers(ctx: MockContext): NotificationHandle
       state.isCustomized = false;
       state.updatedAt = null;
       return view(state);
+    },
+    getBotStatus: async () => {
+      await ctx.pause();
+      requireSuper(ctx);
+      return {
+        online: true,
+        last_seen_at: new Date(ctx.now() - MOCK_BOT_LAST_SEEN_AGO_MS).toISOString(),
+        threshold_seconds: MOCK_BOT_ONLINE_THRESHOLD_SECONDS,
+      };
     },
     listEmailSubscriptions: async () => {
       await ctx.pause();
