@@ -17,6 +17,12 @@ export {
   useUnbindStores,
 } from "./api/use-basket-links";
 export {
+  useBasketRegionStores,
+  useImportRegionPrices,
+  useRemoveRegionStore,
+  useSetRegionStore,
+} from "./api/use-region-stores";
+export {
   useBasketVersions,
   useBasketWaves,
   useCompareVersions,

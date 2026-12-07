@@ -20,6 +20,11 @@ export function delegateBaskets(resolve: ResolveApi): BasketsApi {
     bindBasketStores: async (id, selection) => (await resolve()).bindBasketStores(id, selection),
     unbindBasketStores: async (id, selection) =>
       (await resolve()).unbindBasketStores(id, selection),
+    listBasketRegionStores: async (id) => (await resolve()).listBasketRegionStores(id),
+    setBasketRegionStore: async (id, regionId, ourStoreId) =>
+      (await resolve()).setBasketRegionStore(id, regionId, ourStoreId),
+    removeBasketRegionStore: async (id, regionId) =>
+      (await resolve()).removeBasketRegionStore(id, regionId),
     listBasketVersions: async (id, page, pageSize) =>
       (await resolve()).listBasketVersions(id, page, pageSize),
     getBasketVersion: async (id, versionId, query) =>
@@ -48,5 +53,7 @@ export function delegateImports(resolve: ResolveApi): ImportsApi {
       (await resolve()).applyBasketImport(basketId, importId),
     discardBasketImport: async (basketId, importId) =>
       (await resolve()).discardBasketImport(basketId, importId),
+    importRegionPrices: async (basketId, versionId, file, ourStoreId) =>
+      (await resolve()).importRegionPrices(basketId, versionId, file, ourStoreId),
   };
 }

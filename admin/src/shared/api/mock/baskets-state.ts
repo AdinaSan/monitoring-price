@@ -78,9 +78,17 @@ export interface MockImport {
   supersededVersionId: string | null;
 }
 
+/** Опорный магазин Korzinka корзины в регионе. */
+export interface MockRegionStore {
+  basketId: string;
+  regionId: string;
+  ourStoreId: string;
+}
+
 export interface BasketsState {
   baskets: MockBasket[];
   imports: MockImport[];
+  regionStores: MockRegionStore[];
 }
 
 export const MOCK_TODAY = "2026-12-06";

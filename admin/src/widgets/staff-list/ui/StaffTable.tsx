@@ -26,7 +26,7 @@ export function StaffTable({ users, onAction }: StaffTableProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   return (
-    <TableCard>
+    <TableCard className="relative">
       <Table>
         <TableHeader>
           <TableRow>

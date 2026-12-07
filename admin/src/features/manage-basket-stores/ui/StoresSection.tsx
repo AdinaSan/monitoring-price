@@ -15,7 +15,7 @@ import { useBasketStores, useUnbindStores } from "@/entities/basket";
 import { regionName } from "@/entities/region";
 import type { Basket, BasketStore, BasketStoresQuery } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { ArchivedTag, ConfirmAction, ListPagination, ListState } from "@/shared/ui";
+import { ArchivedTag, ConfirmAction, ListPagination, ListState, MetaParts } from "@/shared/ui";
 import { BindStoresDialog } from "./BindStoresDialog";
 import { ANY, ChainRegionSelects } from "./ChainRegionSelects";
 
@@ -103,7 +103,13 @@ export function StoresSection({ basket, canEdit }: StoresSectionProps) {
                   <div className="flex min-w-0 flex-col gap-1">
                     <span className="text-body-strong break-words">{store.name}</span>
                     <span className="flex flex-wrap items-center gap-2 text-label text-text-secondary">
-                      {store.chain.name} · {store.city_name} · {regionName(store.region, locale)}
+                      <MetaParts
+                        parts={[
+                          store.chain.name,
+                          store.city_name,
+                          regionName(store.region, locale),
+                        ]}
+                      />
                       {store.archived ? <ArchivedTag /> : null}
                       {store.chain.is_competitor ? null : (
                         <StatusTag status="warning">{t("baskets.not_competitor")}</StatusTag>

@@ -28,6 +28,11 @@ export const BASKET_CODE_MAX = 32;
 export const BASKET_NAME_MAX = 120;
 export const BASKET_DESCRIPTION_MAX = 1000;
 
+// ── Опорные магазины Korzinka по регионам и цены региона ──
+export type BasketRegionStore = Schemas["BasketRegionStore"];
+export type RegionPricesResult = Schemas["RegionPricesResult"];
+export type RegionPriceSkipped = RegionPricesResult["skipped"][number];
+
 // ── Версии корзины ──
 export type BasketVersion = Schemas["BasketVersion"];
 export type BasketVersionPage = Schemas["BasketVersionPage"];

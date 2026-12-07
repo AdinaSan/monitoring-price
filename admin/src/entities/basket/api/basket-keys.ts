@@ -6,6 +6,7 @@ export const basketKeys = {
   nextWave: (id: string) => ["baskets", "next-wave", id] as const,
   competitors: (id: string) => ["baskets", "competitors", id] as const,
   stores: (id: string, query: object) => ["baskets", "stores", id, query] as const,
+  regionStores: (id: string) => ["baskets", "region-stores", id] as const,
   versions: (id: string, page: number) => ["baskets", "versions", id, page] as const,
   version: (id: string, versionId: string, query: object) =>
     ["baskets", "version", id, versionId, query] as const,

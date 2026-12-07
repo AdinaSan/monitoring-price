@@ -70,6 +70,14 @@ export function createRealImportsApi(api: ApiClient): ImportsApi {
           params: { path: { id: basketId, importId } },
         }),
       ),
+    importRegionPrices: async (basketId, versionId, file, ourStoreId) =>
+      requireData(
+        await api.POST("/api/v1/admin/baskets/{id}/versions/{versionId}/store-prices/import", {
+          params: { path: { id: basketId, versionId } },
+          body: { file: file.name, our_store_id: ourStoreId },
+          bodySerializer: formDataSerializer(buildFormData(file, { our_store_id: ourStoreId })),
+        }),
+      ),
     discardBasketImport: async (basketId, importId) => {
       await api.DELETE("/api/v1/admin/baskets/{id}/versions/imports/{importId}", {
         params: { path: { id: basketId, importId } },

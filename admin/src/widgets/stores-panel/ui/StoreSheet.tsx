@@ -2,7 +2,8 @@ import { ResponsiveDialog, Skeleton, StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/entities/location";
 import { useCanManageSettings } from "@/entities/session";
-import { QueryErrorState } from "@/shared/ui";
+import { MetaParts, QueryErrorState } from "@/shared/ui";
+import { StoreRoleSection } from "@/features/edit-store-role";
 import { StorePairSection } from "./StorePairSection";
 
 interface StoreSheetProps {
@@ -24,8 +25,7 @@ export function StoreSheet({ storeId, onClose }: StoreSheetProps) {
     body = (
       <div className="flex flex-col gap-6">
         <p className="text-body text-text-secondary">
-          {detail.region_name_ru} · {detail.city_name_ru}
-          {detail.address === "" ? "" : ` · ${detail.address}`}
+          <MetaParts parts={[detail.region_name_ru, detail.city_name_ru, detail.address]} />
         </p>
         <section aria-label={t("locations.baskets_title")} className="flex flex-col gap-2">
           <h3 className="text-body-strong">{t("locations.baskets_title")}</h3>
@@ -43,6 +43,11 @@ export function StoreSheet({ storeId, onClose }: StoreSheetProps) {
         </section>
         <StorePairSection
           key={`${detail.id}-${detail.our_store?.id ?? "none"}`}
+          store={detail}
+          canManage={canManage}
+        />
+        <StoreRoleSection
+          key={`${detail.id}-${detail.role}-${detail.reserve_mode ?? "none"}`}
           store={detail}
           canManage={canManage}
         />

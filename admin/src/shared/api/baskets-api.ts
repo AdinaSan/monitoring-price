@@ -2,6 +2,7 @@ import type {
   Basket,
   BasketCompetitor,
   BasketPage,
+  BasketRegionStore,
   BasketStorePage,
   BasketStoresChange,
   BasketStoresQuery,
@@ -53,6 +54,16 @@ export interface BasketsApi {
   bindBasketStores: (id: string, selection: BasketStoreSelection) => Promise<BasketStoresChange>;
   /** `POST /admin/baskets/{id}/stores/unbind`. */
   unbindBasketStores: (id: string, selection: BasketStoreSelection) => Promise<BasketStoresChange>;
+  /** `GET /admin/baskets/{id}/region-stores`: опорные магазины Korzinka по регионам (где задан). */
+  listBasketRegionStores: (id: string) => Promise<BasketRegionStore[]>;
+  /** `PUT /admin/baskets/{id}/region-stores/{regionId}`: 422 `STORE_PAIR_REGION_MISMATCH`; возвращает весь список. */
+  setBasketRegionStore: (
+    id: string,
+    regionId: string,
+    ourStoreId: string,
+  ) => Promise<BasketRegionStore[]>;
+  /** `DELETE /admin/baskets/{id}/region-stores/{regionId}`: регион снова сравнивается с РЦ из версии. */
+  removeBasketRegionStore: (id: string, regionId: string) => Promise<BasketRegionStore[]>;
   /** `GET /admin/baskets/{id}/versions`: от новых к старым. */
   listBasketVersions: (id: string, page: number, pageSize: number) => Promise<BasketVersionPage>;
   /** `GET /admin/baskets/{id}/versions/{versionId}`: версия и страница состава с поиском `q`. */

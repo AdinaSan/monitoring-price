@@ -9,3 +9,4 @@ export { ArchivedTag } from "./ArchivedTag";
 export { ListState } from "./ListState";
 export { FormDialog } from "./FormDialog";
 export { EntityMenu } from "./EntityMenu";
+export { MetaParts } from "./MetaParts";

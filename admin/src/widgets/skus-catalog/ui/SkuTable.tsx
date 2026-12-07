@@ -18,7 +18,7 @@ import type { SkuListProps } from "./sku-list-props";
 export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
   const { t } = useTranslation();
   return (
-    <TableCard>
+    <TableCard className="relative">
       <Table>
         <TableHeader>
           <TableRow>

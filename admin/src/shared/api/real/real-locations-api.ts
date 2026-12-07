@@ -76,6 +76,10 @@ export function createRealLocationsApi(api: ApiClient): LocationsApi {
       requireData(
         await api.DELETE("/api/v1/admin/stores/{id}/our-store", { params: { path: { id } } }),
       ),
+    setStoreRole: async (id, body) =>
+      requireData(
+        await api.PUT("/api/v1/admin/stores/{id}/role", { params: { path: { id } }, body }),
+      ),
     ...createRealOurStoresApi(api),
   };
 }

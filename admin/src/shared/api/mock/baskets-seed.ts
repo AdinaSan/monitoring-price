@@ -1,6 +1,7 @@
 import type { BasketSchedule, BasketVersion, Wave } from "../types";
 import { seedCategories, seedSkus } from "./catalog-seed";
 import { MOCK_NOW_ISO, seedId } from "./common";
+import { MOCK_REGIONS } from "./seed";
 import { MOCK_BASKET_REFS } from "./locations-seed";
 import type { BasketsState, MockBasket, MockVersion, MockVersionItem } from "./baskets-state";
 
@@ -151,6 +152,9 @@ export function seedBaskets(): BasketsState {
   const stores = [1, 2, 3, 4, 6, 7].map((n) => seedId(23, n));
   return {
     imports: [],
+    regionStores: [
+      { basketId: seedId(31, 1), regionId: MOCK_REGIONS[1]?.id ?? "", ourStoreId: seedId(24, 3) },
+    ],
     baskets: [
       basket(1, "KVI", "KVI — ключевые товары", {
         description: "Ключевые товары для индекса цен по Ташкенту и областям.",

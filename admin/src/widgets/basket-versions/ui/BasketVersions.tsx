@@ -16,7 +16,7 @@ import type { Basket, BasketVersion } from "@/shared/api";
 import { basketImportPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
 import { dateTime, EMPTY_VALUE, shortDate } from "@/shared/lib/format-values";
-import { ListPagination, ListState } from "@/shared/ui";
+import { ListPagination, ListState, MetaParts } from "@/shared/ui";
 import { CompareDialog } from "./CompareDialog";
 import { VersionItemsDialog } from "./VersionItemsDialog";
 
@@ -45,18 +45,25 @@ function VersionRow({ version, onOpen }: { version: BasketVersion; onOpen: () =>
         </Button>
       </div>
       <p className="text-label text-text-secondary">
-        {version.valid_from
-          ? t("baskets.valid_from", { date: shortDate(version.valid_from, locale) })
-          : EMPTY_VALUE}
-        {" · "}
-        {period}
+        <MetaParts
+          parts={[
+            version.valid_from
+              ? t("baskets.valid_from", { date: shortDate(version.valid_from, locale) })
+              : EMPTY_VALUE,
+            period,
+          ]}
+        />
       </p>
       <p className="text-label text-text-secondary">
-        {t("baskets.created_by", {
-          who: version.created_by?.full_name ?? EMPTY_VALUE,
-          when: dateTime(version.created_at, locale),
-        })}
-        {version.source_file_name ? ` · ${version.source_file_name}` : ""}
+        <MetaParts
+          parts={[
+            t("baskets.created_by", {
+              who: version.created_by?.full_name ?? EMPTY_VALUE,
+              when: dateTime(version.created_at, locale),
+            }),
+            version.source_file_name,
+          ]}
+        />
       </p>
     </li>
   );

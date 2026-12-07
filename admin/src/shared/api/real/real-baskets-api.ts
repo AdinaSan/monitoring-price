@@ -60,6 +60,23 @@ export function createRealBasketsApi(api: ApiClient): BasketsApi {
           body: selection,
         }),
       ),
+    listBasketRegionStores: async (id) =>
+      requireData(
+        await api.GET("/api/v1/admin/baskets/{id}/region-stores", { params: { path: { id } } }),
+      ).items,
+    setBasketRegionStore: async (id, regionId, ourStoreId) =>
+      requireData(
+        await api.PUT("/api/v1/admin/baskets/{id}/region-stores/{regionId}", {
+          params: { path: { id, regionId } },
+          body: { our_store_id: ourStoreId },
+        }),
+      ).items,
+    removeBasketRegionStore: async (id, regionId) =>
+      requireData(
+        await api.DELETE("/api/v1/admin/baskets/{id}/region-stores/{regionId}", {
+          params: { path: { id, regionId } },
+        }),
+      ).items,
     listBasketVersions: async (id, page, pageSize) =>
       requireData(
         await api.GET("/api/v1/admin/baskets/{id}/versions", {

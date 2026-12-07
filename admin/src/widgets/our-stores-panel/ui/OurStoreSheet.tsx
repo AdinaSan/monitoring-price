@@ -2,7 +2,7 @@ import { ResponsiveDialog, Skeleton } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { useOurStore } from "@/entities/location";
 import { useCanManageSettings } from "@/entities/session";
-import { QueryErrorState } from "@/shared/ui";
+import { MetaParts, QueryErrorState } from "@/shared/ui";
 import { OurStorePrices } from "./OurStorePrices";
 
 interface OurStoreSheetProps {
@@ -24,8 +24,7 @@ export function OurStoreSheet({ ourStoreId, onClose }: OurStoreSheetProps) {
     body = (
       <div className="flex flex-col gap-6">
         <p className="text-body text-text-secondary">
-          {detail.region_name_ru} · {detail.city_name_ru}
-          {detail.address === "" ? "" : ` · ${detail.address}`}
+          <MetaParts parts={[detail.region_name_ru, detail.city_name_ru, detail.address]} />
         </p>
         <section aria-label={t("locations.paired_title")} className="flex flex-col gap-2">
           <h3 className="text-body-strong">{t("locations.paired_title")}</h3>

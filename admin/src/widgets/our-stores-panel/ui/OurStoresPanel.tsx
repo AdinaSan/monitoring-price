@@ -34,6 +34,7 @@ import {
   EntityMenu,
   ListPagination,
   ListState,
+  MetaParts,
   SearchField,
 } from "@/shared/ui";
 import { OurStoreSheet } from "./OurStoreSheet";
@@ -177,7 +178,7 @@ export function OurStoresPanel() {
                         {menu(store)}
                       </div>
                       <p className="text-body text-text-secondary">
-                        {store.region_name_ru} · {store.city_name_ru}
+                        <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <StatusTag status="unchecked" icon={false}>
@@ -190,7 +191,7 @@ export function OurStoresPanel() {
                 ))}
               </ul>
             ) : (
-              <TableCard>
+              <TableCard className="relative">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -210,7 +211,7 @@ export function OurStoresPanel() {
                           {open(store)} {store.archived_at ? <ArchivedTag /> : null}
                         </TableCell>
                         <TableCell>
-                          {store.region_name_ru} · {store.city_name_ru}
+                          <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
                         </TableCell>
                         <TableCell numeric>{store.paired_stores_count}</TableCell>
                         <TableCell numeric>{store.prices_count}</TableCell>

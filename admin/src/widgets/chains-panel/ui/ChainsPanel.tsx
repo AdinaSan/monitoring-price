@@ -177,7 +177,7 @@ export function ChainsPanel() {
                 ))}
               </ul>
             ) : (
-              <TableCard>
+              <TableCard className="relative">
                 <Table>
                   <TableHeader>
                     <TableRow>
