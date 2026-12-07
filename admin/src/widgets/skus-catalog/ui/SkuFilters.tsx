@@ -83,7 +83,7 @@ export function SkuFilters({ values, onChange }: SkuFiltersProps) {
           onValueChange={(next) => isQuickView(next) && pickView(next)}
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
         <ResponsiveSelect
           title={t("catalog.filter_source")}
           placeholder={t("catalog.source_any")}

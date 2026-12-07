@@ -54,6 +54,8 @@ const STORE_ROWS: readonly [number, number, string, string, string | null][] = [
   [3, 5, "Сеть В · Коканд", "ул. Туркистон, 9", null],
 ];
 
+const RESERVE_STORE_NAME = "Сеть А · Каттакурган";
+
 const OUR_ROWS: readonly [string, string, number, string][] = [
   ["K097", "Korzinka Чиланзар", 1, "ул. Бунёдкор, 20"],
   ["K112", "Korzinka Юнусабад", 1, "пр. Амира Темура, 100"],
@@ -125,8 +127,13 @@ export function seedLocations(): LocationState {
     name,
     address,
     ourStoreId: ourStores.find((item) => item.code === pair)?.id ?? null,
+    role: "primary",
+    reserveMode: null,
     archivedAt: null,
   }));
+  // «Сеть А · Каттакурган» — второй маркет сети А в Самаркандской области: резервный, добирает недостающие SKU.
+  const reserve = stores.find((item) => item.name === RESERVE_STORE_NAME);
+  if (reserve) Object.assign(reserve, { role: "reserve", reserveMode: "missing_only" });
   const regions: RegionAdmin[] = MOCK_REGIONS.map((region, index) => ({
     id: region.id,
     code: REGION_CODES[index] ?? `UZ-${index}`,

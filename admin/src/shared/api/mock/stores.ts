@@ -11,6 +11,7 @@ import {
   type StoreRow,
 } from "./locations-state";
 import { locationArchivedError, pairRegionMismatchError } from "./settings-errors";
+import { applyStoreRole, initialRole } from "./store-role";
 import { validationError } from "./staff-validation";
 
 type StoreHandlers = Pick<
@@ -23,6 +24,7 @@ type StoreHandlers = Pick<
   | "restoreStore"
   | "pairStore"
   | "unpairStore"
+  | "setStoreRole"
 >;
 
 const ARCHIVED_AT = "2026-12-06T09:00:00.000Z";
@@ -108,8 +110,11 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
         name: body.name,
         address: body.address ?? "",
         ourStoreId: null,
+        role: "primary",
+        reserveMode: null,
         archivedAt: null,
       };
+      Object.assign(row, initialRole(state, row));
       if (body.our_store_id) assertPair(row, body.our_store_id);
       row.ourStoreId = body.our_store_id ?? null;
       state.stores.push(row);
@@ -153,6 +158,19 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
       if (row.archivedAt !== null) throw locationArchivedError();
       assertPair(row, ourStoreId);
       row.ourStoreId = ourStoreId;
+      return viewStore(state, row);
+    },
+    setStoreRole: async (id, body) => {
+      await ctx.pause();
+      requireSuper(ctx);
+      const row = find(id);
+      if (row.archivedAt !== null) throw locationArchivedError();
+      if (body.role === "primary" && body.reserve_mode !== undefined) {
+        throw validationError([
+          { path: "reserve_mode", code: "invalid", message: "Only for a reserve store" },
+        ]);
+      }
+      applyStoreRole(state, row, body);
       return viewStore(state, row);
     },
     unpairStore: async (id) => {

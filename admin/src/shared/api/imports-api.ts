@@ -3,6 +3,7 @@ import type {
   BasketImportUpload,
   DownloadedFile,
   ImportRowFilter,
+  RegionPricesResult,
   SkuImportSession,
 } from "./types-baskets";
 
@@ -45,4 +46,15 @@ export interface ImportsApi {
   applyBasketImport: (basketId: string, importId: string) => Promise<BasketImportSession>;
   /** `DELETE …/imports/{importId}`. */
   discardBasketImport: (basketId: string, importId: string) => Promise<void>;
+  /**
+   * `POST /admin/baskets/{id}/versions/{versionId}/store-prices/import` (multipart `file` + `our_store_id`):
+   * цены магазина Korzinka (регион) в версию корзины сразу, без предпросмотра. SKU вне версии — в `skipped`;
+   * ошибка в ячейке — 422 `VALIDATION_FAILED` с путями `rows.<строка>.<колонка>`, файл не применяется.
+   */
+  importRegionPrices: (
+    basketId: string,
+    versionId: string,
+    file: File,
+    ourStoreId: string,
+  ) => Promise<RegionPricesResult>;
 }

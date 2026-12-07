@@ -127,6 +127,14 @@ export type OurStorePricesQuery = NonNullable<
 >;
 export type OurStorePriceInput = Schemas["UpsertOurStorePricesRequest"]["items"][number];
 export type LocationStatus = NonNullable<StoresQuery["status"]>;
+export type StoreRole = Store["role"];
+export type ReserveMode = NonNullable<Store["reserve_mode"]>;
+export type SetStoreRoleRequest = Schemas["SetStoreRoleRequest"];
+
+/** Роли маркета в сети и регионе: основной (его цены идут в PI) и резервный. */
+export const STORE_ROLES = ["primary", "reserve"] as const satisfies readonly StoreRole[];
+/** Режимы резервного: вся корзина каждую волну или только SKU, которых нет у основного. */
+export const RESERVE_MODES = ["full", "missing_only"] as const satisfies readonly ReserveMode[];
 
 export const CHAIN_KINDS = ["chain", "bazaar"] as const satisfies readonly ChainKind[];
 

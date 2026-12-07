@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import {
   adminApi,
   type CreateStoreRequest,
+  type SetStoreRoleRequest,
   type StoreDetail,
   type StoresQuery,
   type UpdateStoreRequest,
@@ -62,6 +63,15 @@ export function useSetStorePair() {
   return useMutation<StoreDetail, Error, { id: string; ourStoreId: string | null }>({
     mutationFn: ({ id, ourStoreId }) =>
       ourStoreId === null ? adminApi.unpairStore(id) : adminApi.pairStore(id, ourStoreId),
+    onSuccess: invalidate,
+  });
+}
+
+/** Роль маркета в сети и регионе; новый основной вытесняет прежнего, поэтому обновляются все списки маркетов. */
+export function useSetStoreRole() {
+  const invalidate = useInvalidate();
+  return useMutation<StoreDetail, Error, { id: string; body: SetStoreRoleRequest }>({
+    mutationFn: ({ id, body }) => adminApi.setStoreRole(id, body),
     onSuccess: invalidate,
   });
 }

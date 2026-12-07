@@ -8,7 +8,7 @@ import { PermissionMark } from "./PermissionMark";
 export function MatrixTable({ matrix }: { matrix: RolesMatrix }) {
   const { t } = useTranslation();
   return (
-    <TableCard>
+    <TableCard className="relative">
       <Table>
         <TableHeader>
           <TableRow>

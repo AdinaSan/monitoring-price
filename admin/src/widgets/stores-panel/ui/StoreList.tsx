@@ -11,8 +11,9 @@ import {
   useIsMobile,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { StoreRoleTag } from "@/entities/location";
 import type { Store } from "@/shared/api";
-import { ArchivedTag, EntityMenu } from "@/shared/ui";
+import { ArchivedTag, EntityMenu, MetaParts } from "@/shared/ui";
 
 interface StoreListProps {
   stores: readonly Store[];
@@ -39,6 +40,7 @@ function Tags({ store }: { store: Store }) {
           {t("locations.no_pair")}
         </StatusTag>
       )}
+      <StoreRoleTag role={store.role} reserveMode={store.reserve_mode} />
       {store.archived_at ? <ArchivedTag /> : null}
     </div>
   );
@@ -86,7 +88,7 @@ export function StoreList({
                 {menu(store)}
               </div>
               <p className="text-body text-text-secondary">
-                {store.region_name_ru} · {store.city_name_ru}
+                <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
               </p>
               <Tags store={store} />
             </Card>
@@ -96,7 +98,7 @@ export function StoreList({
     );
   }
   return (
-    <TableCard>
+    <TableCard className="relative">
       <Table>
         <TableHeader>
           <TableRow>
@@ -117,7 +119,7 @@ export function StoreList({
                 <p className="text-label text-text-secondary">{store.address}</p>
               </TableCell>
               <TableCell>
-                {store.region_name_ru} · {store.city_name_ru}
+                <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
               </TableCell>
               <TableCell>
                 <Tags store={store} />

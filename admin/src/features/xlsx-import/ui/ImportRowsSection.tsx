@@ -108,7 +108,7 @@ export function ImportRowsSection({
           ))}
         </ul>
       ) : (
-        <TableCard aria-busy={isFetching}>
+        <TableCard className="relative" aria-busy={isFetching}>
           <Table>
             <TableHeader>
               <TableRow>

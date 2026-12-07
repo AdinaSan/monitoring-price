@@ -117,7 +117,7 @@ export function VersionItemsDialog({
                   ))}
                 </ul>
               ) : (
-                <TableCard>
+                <TableCard className="relative">
                   <Table>
                     <TableHeader>
                       <TableRow>

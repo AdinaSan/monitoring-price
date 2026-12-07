@@ -18,6 +18,7 @@ import type {
   OurStorePricesQuery,
   OurStoresQuery,
   RegionAdmin,
+  SetStoreRoleRequest,
   StoreDetail,
   StorePage,
   StoresQuery,
@@ -68,6 +69,12 @@ export interface LocationsApi {
   pairStore: (id: string, ourStoreId: string) => Promise<StoreDetail>;
   /** `DELETE /admin/stores/{id}/our-store`. */
   unpairStore: (id: string) => Promise<StoreDetail>;
+  /**
+   * `PUT /admin/stores/{id}/role` (`settings.manage`): основной или резервный маркет сети в регионе.
+   * Новый основной вытесняет прежнего основного той же сети и региона в резервные (`missing_only`);
+   * `reserve_mode` — только для `reserve`. Действует со следующих волн и заданий. 422 `LOCATION_ARCHIVED`.
+   */
+  setStoreRole: (id: string, body: SetStoreRoleRequest) => Promise<StoreDetail>;
 
   listOurStores: (query: OurStoresQuery) => Promise<OurStorePage>;
   getOurStore: (id: string) => Promise<OurStoreDetail>;

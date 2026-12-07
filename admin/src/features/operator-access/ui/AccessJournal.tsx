@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useOperatorAccessEvents } from "@/entities/operator";
 import type { AccessEvent } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { QueryErrorState } from "@/shared/ui";
+import { MetaParts, QueryErrorState } from "@/shared/ui";
 import { formatPhone } from "@/entities/operator";
 
 const JOURNAL_PAGE_SIZE = 20;
@@ -16,11 +16,10 @@ const FAILURE_EVENTS: readonly AccessEvent["event"][] = [
   "stranger_rejected",
 ];
 
-function eventMeta(event: AccessEvent, t: TFunction): string {
-  const parts: string[] = [];
-  parts.push(event.actor ? event.actor.full_name : t("operators.actor_system"));
+function eventMeta(event: AccessEvent, t: TFunction): string[] {
+  const parts: string[] = [event.actor ? event.actor.full_name : t("operators.actor_system")];
   if (event.phone) parts.push(formatPhone(event.phone));
-  return parts.join(" · ");
+  return parts;
 }
 
 /** Журнал доступа оператора (`/access-events`): приглашения, активация, «номер не совпал», отвязка; новые сверху. */
@@ -48,7 +47,9 @@ export function AccessJournal({ operatorId }: { operatorId: string }) {
             ) : null}
           </span>
           <span className="text-label text-text-secondary">
-            {formatDate(event.created_at, locale, "dateTime")} · {eventMeta(event, t)}
+            <MetaParts
+              parts={[formatDate(event.created_at, locale, "dateTime"), ...eventMeta(event, t)]}
+            />
           </span>
         </li>
       ))}

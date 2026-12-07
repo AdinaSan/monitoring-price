@@ -7,8 +7,10 @@ import type {
   OurStoreDetail,
   OurStorePrice,
   RegionAdmin,
+  ReserveMode,
   Store,
   StoreDetail,
+  StoreRole,
 } from "../types";
 import { MOCK_BASKET_REFS } from "./locations-seed";
 
@@ -34,6 +36,8 @@ export interface StoreRow {
   name: string;
   address: string;
   ourStoreId: string | null;
+  role: StoreRole;
+  reserveMode: ReserveMode | null;
   archivedAt: string | null;
 }
 export interface OurStoreRow {
@@ -121,8 +125,8 @@ export function viewStoreItem(state: LocationState, row: StoreRow): Store {
     name: row.name,
     address: row.address,
     our_store: our ? { id: our.id, code: our.code, name: our.name } : null,
-    role: "primary",
-    reserve_mode: null,
+    role: row.role,
+    reserve_mode: row.reserveMode,
     archived_at: row.archivedAt,
     baskets_count: boundBaskets(row).length,
   };

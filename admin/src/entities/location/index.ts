@@ -14,6 +14,7 @@ export {
   useCreateStore,
   useSetStoreArchived,
   useSetStorePair,
+  useSetStoreRole,
   useStore,
   useStores,
   useUpdateStore,
@@ -30,3 +31,4 @@ export {
 } from "./api/use-our-stores";
 export { cityName } from "./lib/city-name";
 export { NONE, RegionCitySelect } from "./ui/RegionCitySelect";
+export { StoreRoleTag } from "./ui/StoreRoleTag";

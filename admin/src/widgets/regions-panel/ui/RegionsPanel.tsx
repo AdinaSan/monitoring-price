@@ -138,7 +138,7 @@ export function RegionsPanel() {
               ))}
             </ul>
           ) : (
-            <TableCard>
+            <TableCard className="relative">
               <Table>
                 <TableHeader>
                   <TableRow>

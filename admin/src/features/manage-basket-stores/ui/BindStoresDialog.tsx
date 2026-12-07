@@ -6,7 +6,7 @@ import { useStores } from "@/entities/location";
 import { describeError, type BasketStoreSelection } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
-import { ListPagination, QueryErrorState, RowsSkeleton, SearchField } from "@/shared/ui";
+import { ListPagination, MetaParts, QueryErrorState, RowsSkeleton, SearchField } from "@/shared/ui";
 import { ANY, ChainRegionSelects } from "./ChainRegionSelects";
 
 type Mode = "pick" | "group";
@@ -132,7 +132,7 @@ export function BindStoresDialog({ basketId, open, onOpenChange }: BindStoresDia
                     <span className="flex min-w-0 flex-col">
                       <span className="text-body-strong break-words">{store.name}</span>
                       <span className="text-label text-text-secondary">
-                        {store.chain_name} · {store.city_name_ru}
+                        <MetaParts parts={[store.chain_name, store.city_name_ru]} />
                       </span>
                     </span>
                   </label>

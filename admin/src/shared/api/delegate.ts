@@ -48,6 +48,7 @@ export function delegateLocations(resolve: ResolveApi): LocationsApi {
     restoreStore: async (id) => (await resolve()).restoreStore(id),
     pairStore: async (id, ourStoreId) => (await resolve()).pairStore(id, ourStoreId),
     unpairStore: async (id) => (await resolve()).unpairStore(id),
+    setStoreRole: async (id, body) => (await resolve()).setStoreRole(id, body),
     listOurStores: async (query) => (await resolve()).listOurStores(query),
     getOurStore: async (id) => (await resolve()).getOurStore(id),
     createOurStore: async (body) => (await resolve()).createOurStore(body),
