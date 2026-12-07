@@ -152,6 +152,7 @@ Mini App и расчёта PI. Переключатель — `NODE_ENV`: при
 |            | `export_jobs`                                   | выгрузки xlsx: параметры, статус, файл                                                           |
 |            | `export_photo_links`, `export_photo_link_opens` | временные ссылки на фото и журнал открытий                                                       |
 | Настройки  | `notification_templates`                        | тексты и включение уведомлений (Telegram, почта)                                                 |
+| Настройки  | `bot_status`                                    | одна строка: когда бот последний раз выходил на связь (heartbeat), для «онлайн» в админке       |
 |            | `user_notification_subscriptions`               | подписки сотрудника на письма                                                                    |
 |            | `system_parameters`                             | параметры системы: ключ → типизированное значение                                                |
 
