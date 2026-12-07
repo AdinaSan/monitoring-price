@@ -42,5 +42,14 @@
   "template.new_task.button": "Открыть задания",
   "template.lock_expiry_reminder.body": "Через {{time_left}} «{{store}}» освободится — не было активности {{idle}}. Продолжите, чтобы оставить маркет за собой.",
   "template.lock_expiry_reminder.button": "Продолжить сбор",
-  "template.collection_summary.body": "Готово: {{done}} из {{total}}, фото {{photos}}, предупреждений {{warnings}}. Маркет освобождён."
+  "template.collection_summary.body": "Готово: {{done}} из {{total}}, фото {{photos}}, предупреждений {{warnings}}. Маркет освобождён.",
+  "template.row_returned.body": "Вернули на доработку {{rows}} в «{{store}}».\n{{details}}",
+  "template.row_returned.button": "Открыть",
+  "return.reason_photo": "переснять фото",
+  "return.reason_price": "уточнить цену",
+  "return.reason_analog": "уточнить аналог",
+  "return.reason_other": "другое",
+  "return.line": "• {sku} — {reason}",
+  "return.line_comment": "• {sku} — {reason}: {comment}",
+  "return.more": "…и ещё {rows}"
 }

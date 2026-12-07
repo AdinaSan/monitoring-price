@@ -42,5 +42,14 @@
   "template.new_task.button": "Open tasks",
   "template.lock_expiry_reminder.body": "In {{time_left}} “{{store}}” will be released — no activity for {{idle}}. Continue to keep the store.",
   "template.lock_expiry_reminder.button": "Continue collecting",
-  "template.collection_summary.body": "Done: {{done}} of {{total}}, {{photos}} photos, {{warnings}} warnings. Store released."
+  "template.collection_summary.body": "Done: {{done}} of {{total}}, {{photos}} photos, {{warnings}} warnings. Store released.",
+  "template.row_returned.body": "{{rows}} in “{{store}}” returned for rework.\n{{details}}",
+  "template.row_returned.button": "Open",
+  "return.reason_photo": "retake the photo",
+  "return.reason_price": "check the price",
+  "return.reason_analog": "check the analogue",
+  "return.reason_other": "other",
+  "return.line": "• {sku} — {reason}",
+  "return.line_comment": "• {sku} — {reason}: {comment}",
+  "return.more": "…and {rows} more"
 }

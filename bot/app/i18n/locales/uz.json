@@ -42,5 +42,14 @@
   "template.new_task.button": "Topshiriqlarni ochish",
   "template.lock_expiry_reminder.body": "{{time_left}}dan keyin «{{store}}» boʻshaydi — {{idle}} faollik boʻlmadi. Doʻkonni oʻzingizda qoldirish uchun davom eting.",
   "template.lock_expiry_reminder.button": "Yigʻishni davom ettirish",
-  "template.collection_summary.body": "Tayyor: {{total}} tadan {{done}} tasi, {{photos}} ta rasm, {{warnings}} ta ogohlantirish. Doʻkon boʻshatildi."
+  "template.collection_summary.body": "Tayyor: {{total}} tadan {{done}} tasi, {{photos}} ta rasm, {{warnings}} ta ogohlantirish. Doʻkon boʻshatildi.",
+  "template.row_returned.body": "«{{store}}»da {{rows}} qayta ishlashga qaytarildi.\n{{details}}",
+  "template.row_returned.button": "Ochish",
+  "return.reason_photo": "rasmni qayta oling",
+  "return.reason_price": "narxni aniqlang",
+  "return.reason_analog": "analogni aniqlang",
+  "return.reason_other": "boshqa",
+  "return.line": "• {sku} — {reason}",
+  "return.line_comment": "• {sku} — {reason}: {comment}",
+  "return.more": "…va yana {rows}"
 }

@@ -45,6 +45,9 @@ class OutboxSettings(BaseSettings):
     bot_outbox_max_listed_stores: int = Field(
         default=10, ge=1, description="Сколько маркетов перечислять в «Новом задании»"
     )
+    bot_outbox_max_listed_rows: int = Field(
+        default=10, ge=1, description="Сколько строк перечислять в «Вернули на доработку»"
+    )
     bot_templates_cache_ttl_seconds: float = Field(
         default=300.0, gt=0, description="Как часто обновлять тексты уведомлений с бэкенда"
     )
