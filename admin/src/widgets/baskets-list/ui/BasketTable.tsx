@@ -9,7 +9,7 @@ import { BasketStatus, FrequencyCell, NextWaveCell, VersionCell } from "./Basket
 export function BasketTable({ baskets }: { baskets: readonly Basket[] }) {
   const { t } = useTranslation();
   return (
-    <TableCard className="relative">
+    <TableCard>
       <Table>
         <TableHeader>
           <TableRow>

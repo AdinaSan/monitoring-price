@@ -18,7 +18,7 @@ export function OperatorTable({ operators, onAction }: OperatorTableProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   return (
-    <TableCard className="relative">
+    <TableCard>
       <Table>
         <TableHeader>
           <TableRow>

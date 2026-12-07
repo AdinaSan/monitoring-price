@@ -191,7 +191,7 @@ export function OurStoresPanel() {
                 ))}
               </ul>
             ) : (
-              <TableCard className="relative">
+              <TableCard>
                 <Table>
                   <TableHeader>
                     <TableRow>

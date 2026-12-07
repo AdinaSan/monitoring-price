@@ -6,7 +6,10 @@ export function TableCard({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="table-card"
-      className={cn("overflow-x-auto rounded-card border border-border bg-surface-1", className)}
+      className={cn(
+        "relative overflow-x-auto rounded-card border border-border bg-surface-1",
+        className,
+      )}
       {...props}
     />
   );

@@ -98,7 +98,7 @@ export function StoreList({
     );
   }
   return (
-    <TableCard className="relative">
+    <TableCard>
       <Table>
         <TableHeader>
           <TableRow>
