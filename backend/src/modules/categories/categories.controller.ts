@@ -51,7 +51,6 @@ const CodeTaken = () =>
   });
 
 @AdminController('categories', ApiTag.AdminCatalog)
-@RequirePermissions(Permission.SettingsManage)
 export class CategoriesController {
   constructor(private readonly categories: CategoriesService) {}
 
@@ -90,6 +89,7 @@ export class CategoriesController {
   }
 
   @Post()
+  @RequirePermissions(Permission.SettingsManage)
   @ApiOperation({
     summary: 'Создать категорию',
     description: CATEGORIES_DOCS.create,
@@ -109,6 +109,7 @@ export class CategoriesController {
   }
 
   @Patch(':id')
+  @RequirePermissions(Permission.SettingsManage)
   @ApiOperation({
     summary: 'Изменить категорию',
     description: CATEGORIES_DOCS.update,
@@ -132,6 +133,7 @@ export class CategoriesController {
   }
 
   @Post(':id/archive')
+  @RequirePermissions(Permission.SettingsManage)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Архивировать категорию',
@@ -155,6 +157,7 @@ export class CategoriesController {
   }
 
   @Post(':id/restore')
+  @RequirePermissions(Permission.SettingsManage)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Восстановить категорию',

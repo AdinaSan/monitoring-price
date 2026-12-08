@@ -64,7 +64,8 @@ export class ChainsService {
     query: ListChainsQuery,
     admin: AdminPrincipal,
   ): Promise<Paginated<Chain>> {
-    assertCanSeeArchived(query.status, admin);
+    // Поиск по `ids` — подстановка названий (индексы, отчёты): архивная сеть в истории видна всем.
+    if (query.ids === undefined) assertCanSeeArchived(query.status, admin);
     const { rows, total } = await this.repository.list({
       kind: query.kind,
       search: query.q,

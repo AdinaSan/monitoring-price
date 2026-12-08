@@ -67,6 +67,18 @@ describe('Locations: cities, chains, stores (e2e, PGlite)', () => {
     expect(idsOf(found.body)).toEqual([seed.makro]);
   });
 
+  it('lets any office role look up chains by ids, archived included', async () => {
+    await call('get', '/chains?status=all', manager).expect(
+      HttpStatus.FORBIDDEN,
+    );
+    const byIds = await call(
+      'get',
+      `/chains?status=all&ids=${seed.makro}`,
+      manager,
+    ).expect(HttpStatus.OK);
+    expect(idsOf(byIds.body)).toEqual([seed.makro]);
+  });
+
   it('lists stores with filters and pagination, shows bound baskets', async () => {
     for (const name of ['Makro Сергели', 'Makro Чиланзар']) {
       await call('post', '/stores', superadmin, {

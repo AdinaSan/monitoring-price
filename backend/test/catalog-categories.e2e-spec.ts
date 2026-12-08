@@ -51,8 +51,8 @@ describe('Admin categories (e2e, PGlite)', () => {
     await ctx.close();
   });
 
-  it('forbids settings for a manager', async () => {
-    await get(PATH, manager).expect(HttpStatus.FORBIDDEN);
+  it('lets a manager read categories but not change them', async () => {
+    await get(PATH, manager).expect(HttpStatus.OK);
     await send('post', PATH, { name_ru: 'Х' }, manager).expect(
       HttpStatus.FORBIDDEN,
     );
