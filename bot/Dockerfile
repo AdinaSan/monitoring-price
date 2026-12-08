@@ -20,8 +20,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
 COPY app ./app
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-editable
+# Сам пакет бота ставим без кеша uv: кеш собранного колеса проверяет только pyproject.toml,
+# и при изменении одного кода в app/ в образ молча попадала бы старая сборка.
+# Зависимости уже стоят в /opt/venv с предыдущего шага, поэтому повторно не скачиваются.
+RUN uv sync --frozen --no-dev --no-editable --no-cache
 
 # --- Итоговый образ: только venv, без uv и исходников сборки ---
 FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime
