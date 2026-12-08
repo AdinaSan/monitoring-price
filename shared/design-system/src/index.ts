@@ -12,4 +12,4 @@ export {
 } from "./generated/tokens";
 
 /** Медиазапрос мобильного поведения (ширина меньше брейкпоинта `md`). */
-export { MOBILE_MEDIA_QUERY } from "./media";
+export { COMPACT_MEDIA_QUERY, MOBILE_MEDIA_QUERY, SIDEBAR_BREAKPOINT_PX } from "./media";

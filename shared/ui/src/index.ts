@@ -20,6 +20,7 @@ export {
 export { ResponsiveModeProvider, type ResponsiveModeProviderProps } from "./hooks/responsive-mode";
 export { useResponsiveMode, type ResponsiveMode } from "./hooks/responsive-mode-context";
 export { useControllableState } from "./hooks/use-controllable-state";
+export { useIsCompact } from "./hooks/use-is-compact";
 export { useIsMobile } from "./hooks/use-is-mobile";
 export { useMediaQuery } from "./hooks/use-media-query";
 export { UiProvider, type UiProviderProps } from "./components/ui-provider";

@@ -1,4 +1,4 @@
-import { useIsMobile } from "@pm/ui";
+import { useIsCompact } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Outlet, useMatch } from "react-router";
 import { ROUTES } from "@/shared/config/routes";
@@ -9,17 +9,17 @@ import { SettingsMenu } from "@/widgets/settings-nav";
 const SETTINGS_SECTION = `${ROUTES.settings}/:section`;
 
 /**
- * Каркас `/settings/*` (Settings): на десктопе слева меню разделов, справа страница раздела;
- * на телефоне `/settings` — список разделов, а в разделе вверху кнопка «Настройки» назад к списку.
+ * Каркас `/settings/*` (Settings): от 1024px слева меню разделов, справа страница раздела;
+ * на телефоне и планшете `/settings` — список разделов, а в разделе вверху кнопка «Настройки» назад к списку.
  * На вложенных экранах (корзина, загрузка xlsx) у страницы своя кнопка «назад», вторую не показываем.
  * Колонка страницы — контейнер для container queries: заголовок подбирает кегль по её ширине.
  */
 export function SettingsLayout() {
   const { t } = useTranslation();
-  const isMobile = useIsMobile();
+  const isCompact = useIsCompact();
   const atSection = useMatch({ path: SETTINGS_SECTION, end: true }) !== null;
 
-  if (isMobile) {
+  if (isCompact) {
     return (
       <div className="flex flex-col gap-4">
         {atSection ? <BackLink to={ROUTES.settings}>{t("sections.settings")}</BackLink> : null}

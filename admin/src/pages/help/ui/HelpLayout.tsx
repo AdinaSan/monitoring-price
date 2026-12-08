@@ -1,4 +1,4 @@
-import { useIsMobile } from "@pm/ui";
+import { useIsCompact } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Navigate, Outlet, useMatch } from "react-router";
 import { helpPath, ROUTES } from "@/shared/config/routes";
@@ -7,15 +7,15 @@ import { DEFAULT_HELP_SLUG } from "../model/articles";
 import { HelpMenu } from "./HelpMenu";
 
 /**
- * «Обучение»: на десктопе слева список статей, справа статья; на телефоне `/help` — список,
+ * «Обучение»: от 1024px слева список статей, справа статья; на телефоне и планшете `/help` — список,
  * в статье вверху кнопка назад. Меню и кнопки не попадают в печать (PDF собирается со статьи).
  */
 export function HelpLayout() {
   const { t } = useTranslation();
-  const isMobile = useIsMobile();
+  const isCompact = useIsCompact();
   const atIndex = useMatch({ path: ROUTES.help, end: true }) !== null;
 
-  if (isMobile) {
+  if (isCompact) {
     if (atIndex) return <HelpMenu />;
     return (
       <div className="flex flex-col gap-4">
