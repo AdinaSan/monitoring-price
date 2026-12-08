@@ -12,6 +12,7 @@ import {
 } from "@/shared/api/delegate-dashboard";
 import { delegateNotifications } from "@/shared/api/delegate-notifications";
 import { delegateIndexes } from "@/shared/api/delegate-indexes";
+import { delegateWidgets } from "@/shared/api/delegate-widgets";
 import { createMockAdminApi } from "@/shared/api/mock";
 
 let current: AdminApi = createMockAdminApi({ delayMs: 0, storage: null });
@@ -63,4 +64,5 @@ export const delegatingAdminApi: AdminApi = {
   ...delegatePhotos(() => Promise.resolve(current)),
   ...delegateOperatorProfile(() => Promise.resolve(current)),
   ...delegateIndexes(() => Promise.resolve(current)),
+  ...delegateWidgets(() => Promise.resolve(current)),
 };

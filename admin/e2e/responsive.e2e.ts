@@ -14,6 +14,7 @@ const SHEET_MAX_WIDTH = 767;
 const TOLERANCE_PX = 1;
 const PAGES = [
   "/",
+  "/widgets",
   "/review",
   "/export",
   "/photos",

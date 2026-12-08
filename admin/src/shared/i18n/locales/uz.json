@@ -1851,5 +1851,193 @@
     "read_lt": "Korzinka arzon: 0,91 — bizning savat raqobatçi savatining 91% iga teng",
     "read_eq": "narxlar teng",
     "read_gt": "Korzinka raqobatçidan qimmat"
+  },
+  "widgets": {
+    "section_title": "Mening vidjetlarim",
+    "section_default": "Rolingiz uçun standart töplam",
+    "customize": "Sozlaş",
+    "done": "Tayyor",
+    "reset": "Tiklaş",
+    "reset_title": "Standart vidjetlarni qaytarasizmi?",
+    "reset_text": "Vidjetlaringiz va ularning sozlamalari rolingiz uçun standart töplam bilan almaştiriladi.",
+    "reset_done": "Vidjetlar tiklandi",
+    "empty_title": "Hozirça vidjetlar yöq",
+    "empty_text": "Katalogdan grafik va reytinglar qöşing: SKU narxlari, savatlar, hududlar, operatorlar.",
+    "toolbar": "«{{title}}» vidjeti bilan amallar",
+    "move_up": "Yuqoriga",
+    "move_down": "Pastga",
+    "size_menu": "Ölçam",
+    "settings": "Sozlamalar",
+    "remove": "Olib taşlaş",
+    "removed": "Vidjet olib taşlandi",
+    "undo": "Qaytariş",
+    "saved": "Vidjet sozlamalari saqlandi",
+    "limit_reached": "Panelda allaqaçon {{max}} ta vidjet bor — yangisini qöşiş uçun ortiqçasini olib taşlang.",
+    "catalog_title": "Vidjet qöşiş",
+    "catalog_sub": "Boşqaruv panelida nimani körsatişni tanlang. Har bir vidjet sozlanadi: SKU, toifa, tarmoqlar, hudud, davr.",
+    "back": "Boşqaruv paneli",
+    "categories_label": "Katalog bölimlari",
+    "on_dashboard": "Panelda",
+    "preview": "Oldindan köriş",
+    "settings_title": "Vidjet sozlamalari",
+    "size_label": "Paneldagi ölçami",
+    "add_to_dashboard": "Panelga qöşiş",
+    "added": "«{{title}}» vidjeti panelga qöşildi",
+    "pick_widget": "Oldindan köriş va sozlamalar uçun çapdan vidjetni tanlang.",
+    "category": {
+      "all": "Barçasi",
+      "prices": "Narxlar va SKU",
+      "categories": "Toifalar va savatlar",
+      "geo": "Dökonlar va hududlar",
+      "collection": "Yiğiş va tekşiruv",
+      "operators": "Operatorlar"
+    },
+    "size": {
+      "narrow": "Tor",
+      "half": "Yarim",
+      "full": "Töliq kenglik"
+    },
+    "filter": {
+      "region_id": "Hudud",
+      "basket_id": "Savat",
+      "sku_id": "SKU",
+      "chain_id": "Tarmoq",
+      "category_id": "Toifa",
+      "wave": "Davr",
+      "weeks": "Muddat",
+      "compare": "Nima bilan soliştiriş",
+      "limit": "Neçtasini körsatiş",
+      "sort": "Körsatkiç"
+    },
+    "option": {
+      "region_header": "Sarlavhadagidek",
+      "all_baskets": "Barça savatlar",
+      "all_chains": "Barça raqobatçilar",
+      "all_categories": "Barça toifalar",
+      "latest_wave": "Soʼnggi davr",
+      "weeks": "Soʼnggi {{count}} hafta",
+      "limit": "Top-{{count}}"
+    },
+    "compare": {
+      "previous_wave": "Oldingi davr",
+      "month": "Bir oy oldin"
+    },
+    "sort": {
+      "rows": "Tekşirilgan SKU",
+      "stores": "Dökonlar",
+      "speed": "Tezroq",
+      "quality": "Kamroq xato"
+    },
+    "sku": {
+      "pick": "SKU tanlaş",
+      "change": "SKUni almaştiriş",
+      "title": "SKU tanlaş",
+      "search": "Nomi yoki SAP kodi",
+      "basket": "Savat",
+      "none": "Heç narsa topilmadi",
+      "no_baskets": "Amaldagi versiyali savatlar yöq — SKU savat tarkibidan tanlanadi.",
+      "chosen": "SKU tanlandi",
+      "required": "SKU tanlang — usiz vidjetni körsatib bölmaydi"
+    },
+    "state": {
+      "wave_empty": "Davr hali boşlanmadi",
+      "no_data": "Tanlangan davr uçun maʼlumot yöq",
+      "needs_sku": "Vidjet sozlamalarida SKU tanlang"
+    },
+    "view": {
+      "chart_price": "«{{sku}}» narxi haftalar va tarmoqlar böyiça",
+      "chart_basket": "Savatlar qiymati haftalar böyiça",
+      "median": "Mediana: {{price}}",
+      "stores": "Dökonlar: {{count}}",
+      "promo_stores": "Aksiyada: {{count}}",
+      "range": "{{min}} – {{max}}",
+      "no_category": "Toifasiz",
+      "rising_falling": "Qimmatlagan: {{rising}} · arzonlagan: {{falling}}",
+      "promo_total": "{{rows}} qatordan {{promo}} tasi aksiyada",
+      "common_skus": "Umumiy SKU: {{count}}",
+      "skus_found": "Topilgan SKU: {{count}}",
+      "collected": "Yiğildi",
+      "approved": "Tasdiqlandi",
+      "col_operator": "Operator",
+      "col_rows": "SKU",
+      "col_time": "Vaqt / taşrif",
+      "col_warn": "Ogohl.",
+      "col_errors": "Xatolar",
+      "visits_total": "Taşriflar: {{count}}",
+      "visit_line": "Operatorlar: {{operators}} · {{time}}",
+      "with_warnings": "Ogohlantiriş bilan",
+      "returned": "Qaytarilgan",
+      "corrected": "Ofis tuzatgan",
+      "errors": "Xatolar",
+      "kpi_promotions": "{{weeks}} haftada aksiyalar",
+      "kpi_interval": "Örtaça har",
+      "kpi_interval_value": "{{count}} haftada",
+      "kpi_discount": "Örtaça çegirma",
+      "promo_frequency": "{{observed}} haftadan {{promo}} tasida aksiya",
+      "col_where": "Tarmoq va davr",
+      "col_price": "Aksiya / odatiy",
+      "col_mechanic": "Mexanika",
+      "ongoing": "davom etmoqda",
+      "until": "{{date}} gaça",
+      "cell_promo": "aksiya",
+      "cell_regular": "aksiyasiz",
+      "cell_none": "yiğilmagan",
+      "cell_aria": "{{chain}}, {{week}}-hafta: {{state}}",
+      "episodes_more": "{{total}} tadan {{shown}} tasi körsatilgan"
+    },
+    "promo_history": {
+      "title": "Raqobatçilar aksiyalari",
+      "summary": "{{weeks}} haftada: aksiyalar {{promotions}}, örtaça çegirma {{discount}}",
+      "empty": "Raqobatçilar {{weeks}} hafta içida bu mahsulotga aksiya qöymagan.",
+      "more": "Yana"
+    },
+    "sku_price_history": {
+      "title": "SKU narxi tarixi",
+      "description": "Bitta mahsulot narxi haftalar va tarmoqlar böyiça qanday özgargan"
+    },
+    "sku_chain_prices": {
+      "title": "Tarmoqlar böyiça SKU narxi",
+      "description": "Bitta pozitsiya — tarmoqlar va bozorlardagi joriy narxlar"
+    },
+    "top_risers": {
+      "title": "Eng köp qimmatlaganlar",
+      "description": "Oldingi davr yoki oyga nisbatan narxi oşgan top SKU"
+    },
+    "basket_cost": {
+      "title": "Savat qiymati",
+      "description": "KVI / SKVI / First Price savati summasi davrlar böyiça"
+    },
+    "category_prices": {
+      "title": "Toifalar böyiça narxlar",
+      "description": "Örtaça narx ösişi: mevalar, sut mahsulotlari, baqqollik…"
+    },
+    "promo_share": {
+      "title": "Aksiya uluşi",
+      "description": "Tarmoqlar böyiça neçta pozitsiya aksiyada bölgan"
+    },
+    "competitor_promos": {
+      "title": "SKU böyiça raqobatçilar aksiyalari",
+      "description": "Mahsulot har bir tarmoqda qaçon aksiyada bölgani, haftalar böyiça — masalan, KVIdagi Coca-Cola Havasda"
+    },
+    "region_comparison": {
+      "title": "Hududlarni soliştiriş",
+      "description": "Toşkent, Samarqand, Farğonada savat qiymati"
+    },
+    "wave_coverage": {
+      "title": "Davr qamrovi",
+      "description": "Neçta dökon yiğilgan va tasdiqlangan"
+    },
+    "operator_rating": {
+      "title": "Operatorlar reytingi",
+      "description": "Kim qança yiğdi, qançalik tez va qanday sifatda"
+    },
+    "operator_visits": {
+      "title": "Qayerda yiğişdi",
+      "description": "Operatorlar taşriflari dökonlar va hududlar böyiça"
+    },
+    "input_quality": {
+      "title": "Kiritiş sifati",
+      "description": "Operatorlar böyiça qayta işlaşga qaytarişlar va xatolar"
+    }
   }
 }

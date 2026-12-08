@@ -5,6 +5,7 @@ import { ACCOUNTS, signIn } from "./support/session";
 /** Разделы админки для проверки доступности (AD-6.03): WCAG 2.2 A/AA через axe-core. */
 const PAGES = [
   "/",
+  "/widgets",
   "/review",
   "/export",
   "/photos",

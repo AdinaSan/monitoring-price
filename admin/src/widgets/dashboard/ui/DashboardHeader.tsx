@@ -17,7 +17,10 @@ interface DashboardHeaderProps {
   onSelectWeek: (value: string) => void;
 }
 
-/** Заголовок дашборда: «Волна N · период», выбор недели и ссылка «Экспорт в Excel» (право `export.create`). */
+/**
+ * Заголовок дашборда: «Волна N · период», выбор недели, «Экспорт в Excel» (право `export.create`)
+ * и «Добавить виджет» — каталог виджетов (макет Main).
+ */
 export function DashboardHeader({ wave, weeks, selected, onSelectWeek }: DashboardHeaderProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -54,14 +57,22 @@ export function DashboardHeader({ wave, weeks, selected, onSelectWeek }: Dashboa
           ) : null}
         </div>
       </div>
-      {canExport ? (
-        <Button asChild variant="secondary">
-          <Link to={ROUTES.export}>
-            <Icon icon={appIcons.export} />
-            {t("common.export_xlsx")}
+      <div className="flex flex-wrap items-center gap-3">
+        {canExport ? (
+          <Button asChild variant="secondary">
+            <Link to={ROUTES.export}>
+              <Icon icon={appIcons.export} />
+              {t("common.export_xlsx")}
+            </Link>
+          </Button>
+        ) : null}
+        <Button asChild>
+          <Link to={ROUTES.widgets}>
+            <Icon icon={appIcons.add} />
+            {t("common.add_widget")}
           </Link>
         </Button>
-      ) : null}
+      </div>
     </div>
   );
 }

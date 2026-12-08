@@ -8,6 +8,7 @@ export * from "./types-review";
 export * from "./types-exports";
 export * from "./types-dashboard";
 export * from "./types-photos";
+export * from "./types-widgets";
 export * from "./types-operator-profile";
 export * from "./types-indexes";
 

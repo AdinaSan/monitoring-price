@@ -31,6 +31,7 @@ import type { PhotosApi } from "./photos-api";
 import type { NotificationsApi } from "./notifications-api";
 import type { SettingsApi } from "./settings-api";
 import type { IndexesApi } from "./indexes-api";
+import type { WidgetsApi } from "./widgets-api";
 
 /**
  * Все вызовы админки к API. UI зависит только от этого интерфейса; реализаций две:
@@ -52,7 +53,8 @@ export interface AdminApi
     DashboardApi,
     PhotosApi,
     OperatorProfileApi,
-    IndexesApi {
+    IndexesApi,
+    WidgetsApi {
   /** `POST /admin/auth/login`: 200 → `Me`; 401/403/422/429 — `ApiError`. */
   login: (request: LoginRequest) => Promise<Me>;
   /** `POST /admin/auth/logout`: всегда успешен, даже без сессии. */
