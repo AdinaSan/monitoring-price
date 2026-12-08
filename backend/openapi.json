@@ -54784,6 +54784,472 @@
           "Admin · Events"
         ]
       }
+    },
+    "/api/v1/app/tasks/{task_id}/scan/{ean}": {
+      "get": {
+        "description": "Что за штрихкод в этом задании (экран «Сканер»: камера или ручной ввод). Неизвестный штрихкод — не 404, а `result = not_found`.\n\n- Кто вызывает: оператор в Mini App (Bearer-сессия) после скана камерой или ручного ввода штрихкода.\n- Доступ к заданию — как у `GET /app/tasks/{id}/rows` (моё, назначено мне, свободный маркет моего региона). Задания нет или оно мне недоступно (в т.ч. другой регион) — 404 `NOT_FOUND`.\n- Штрихкод `{ean}` — только цифры, 8 или 13 знаков, верная контрольная цифра GS1; иначе 422 `VALIDATION_FAILED`, `details.fields[]` = `{path: \"ean\", code: \"ean_invalid\"}`. UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам (`0` + 12 цифр). Сравнение с `sku.ean` каталога идёт в той же форме: нецифры убираются, UPC-A из импорта получает ведущий ноль.\n- Порядок поиска: 1) `in_basket` — штрихкод совпал с `sku.ean` одной из строк задания, `row_id` — эта строка; 2) `analog` — есть привязка (штрихкод, сеть и регион маркета) к SKU, и этот SKU есть среди строк задания, `row_id` — строка этого SKU; привязка к SKU другой корзины пропускается; 3) `not_found` — `row_id = null`.\n- `analog` (только при `result = analog`): бренд, описание и фасовка из строки, где штрихкод привязали (`source_row_id`), если она сохранена с наличием «Аналог»; иначе `null`. Цену оператор вводит сам.\n- Только чтение: блокировку маркета не продлевает (как `GET …/rows`). Закупочная цена и оборот в ответ не попадают.",
+        "operationId": "scanScan",
+        "parameters": [
+          {
+            "name": "task_id",
+            "required": true,
+            "in": "path",
+            "description": "Id задания (маркет в волне).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id задания (маркет в волне).",
+              "example": "0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30"
+            }
+          },
+          {
+            "name": "ean",
+            "required": true,
+            "in": "path",
+            "description": "Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам.",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам.",
+              "example": "4780098765437"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Итог поиска. Примеры: `analog` — код ранее привязан; `in_basket` и `not_found`: `{ \"result\": \"in_basket\", \"ean\": \"4780000000403\", \"row_id\": \"…\", \"analog\": null }`, `{ \"result\": \"not_found\", \"ean\": \"4780012345677\", \"row_id\": null, \"analog\": null }`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanResult"
+                },
+                "example": {
+                  "result": "analog",
+                  "ean": "4780098765437",
+                  "row_id": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11",
+                  "analog": {
+                    "brand": "Devzira Gold",
+                    "description": null,
+                    "pack_qty": 900,
+                    "pack_unit": "g"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.\n\n`SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён».",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "OPERATOR_REVOKED": {
+                    "summary": "OPERATOR_REVOKED",
+                    "value": {
+                      "code": "OPERATOR_REVOKED",
+                      "message_ru": "Доступ отключён офисом. Обратитесь к менеджеру.",
+                      "message_uz": "Ruxsat ofis tomonidan öçirilgan. Menejerga murojaat qiling.",
+                      "message_en": "Access has been disabled by the office. Contact your manager.",
+                      "details": {
+                        "contact": {
+                          "name": "Малика Турсунова",
+                          "phone": "+998901234567"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Неверный штрихкод: не 8/13 цифр или неверная контрольная цифра (`ean_invalid`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "ean",
+                            "code": "ean_invalid",
+                            "message": "ean_invalid"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "miniAppSession": []
+          }
+        ],
+        "summary": "Найти штрихкод в задании",
+        "tags": [
+          "App · Scan"
+        ]
+      }
+    },
+    "/api/v1/app/tasks/{task_id}/scan/{ean}/analog": {
+      "post": {
+        "description": "«Привязать как аналог» (экран «Не найден»): запоминает штрихкод как аналог SKU выбранной строки задания.\n\n- Кто вызывает: оператор в Mini App (Bearer-сессия) после скана камерой или ручного ввода штрихкода.\n- Доступ к заданию — как у `GET /app/tasks/{id}/rows` (моё, назначено мне, свободный маркет моего региона). Задания нет или оно мне недоступно (в т.ч. другой регион) — 404 `NOT_FOUND`.\n- Штрихкод `{ean}` — только цифры, 8 или 13 знаков, верная контрольная цифра GS1; иначе 422 `VALIDATION_FAILED`, `details.fields[]` = `{path: \"ean\", code: \"ean_invalid\"}`. UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам (`0` + 12 цифр). Сравнение с `sku.ean` каталога идёт в той же форме: нецифры убираются, UPC-A из импорта получает ведущий ноль.\n- Привязка хранится по ключу (штрихкод, сеть конкурента, регион маркета) → SKU корзины, с указанием строки-источника, кто и когда привязал. Новая привязка того же ключа заменяет прежнюю (последняя побеждает). Она относится к SKU, а не к строке: в следующей волне тот же штрихкод в любом маркете этой сети и региона найдётся как `analog` этого SKU (`GET …/scan/{ean}`).\n- Нужна активная блокировка маркета за оператором, иначе 409 `TASK_NOT_LOCKED_BY_YOU` (`details.task_id`). Привязка — запись: блокировка продлевается (`expires_at = now + lock_timeout_minutes`), как при любой правке.\n- 422 `VALIDATION_FAILED` по полям: `row_id` / `row_not_in_task` — строки нет в этом задании; `ean` / `ean_in_basket` — штрихкод является `sku.ean` одной из строк задания, аналогом его не привязать. При ошибке ничего не сохраняется и блокировка не продлевается.\n- Повтор безопасен (upsert по ключу привязки), `Idempotency-Key` не нужен.\n- Саму строку сервер не меняет: клиент открывает карточку в режиме «Аналог» и сохраняет её обычным `PATCH /app/rows/{id}` (`availability = analog`, `analog`, `shelf_price`).",
+        "operationId": "scanLinkAnalog",
+        "parameters": [
+          {
+            "name": "task_id",
+            "required": true,
+            "in": "path",
+            "description": "Id задания (маркет в волне).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id задания (маркет в волне).",
+              "example": "0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30"
+            }
+          },
+          {
+            "name": "ean",
+            "required": true,
+            "in": "path",
+            "description": "Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам.",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам.",
+              "example": "4780098765437"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkAnalogRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Штрихкод привязан к SKU выбранной строки.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkAnalogResponse"
+                },
+                "example": {
+                  "row_id": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.\n\n`SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён».",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "OPERATOR_REVOKED": {
+                    "summary": "OPERATOR_REVOKED",
+                    "value": {
+                      "code": "OPERATOR_REVOKED",
+                      "message_ru": "Доступ отключён офисом. Обратитесь к менеджеру.",
+                      "message_uz": "Ruxsat ofis tomonidan öçirilgan. Menejerga murojaat qiling.",
+                      "message_en": "Access has been disabled by the office. Contact your manager.",
+                      "details": {
+                        "contact": {
+                          "name": "Малика Турсунова",
+                          "phone": "+998901234567"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App ведёт на экран «Блокировка истекла».",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TASK_NOT_LOCKED_BY_YOU": {
+                    "summary": "TASK_NOT_LOCKED_BY_YOU",
+                    "value": {
+                      "code": "TASK_NOT_LOCKED_BY_YOU",
+                      "message_ru": "Маркет больше не закреплён за вами: блокировка истекла или снята. Данные сохранены — возьмите маркет снова.",
+                      "message_uz": "Market endi sizga biriktirilmagan: blokirovka muddati tugagan yoki olib taşlangan. Maʼlumotlar saqlangan — marketni qayta oling.",
+                      "message_en": "The store is no longer locked by you: the lock expired or was removed. Your data is saved — take the store again.",
+                      "details": {
+                        "task_id": "0194c2a0-5b1e-7d4a-9a0e-3f5b2c8d1e30"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Поля: `ean` / `ean_invalid` — неверный штрихкод; `row_id` / `row_not_in_task` — строки нет в этом задании; `ean` / `ean_in_basket` — штрихкод принадлежит SKU корзины.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "row_id",
+                            "code": "row_not_in_task",
+                            "message": "row_not_in_task"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "miniAppSession": []
+          }
+        ],
+        "summary": "Привязать штрихкод как аналог",
+        "tags": [
+          "App · Scan"
+        ]
+      }
     }
   },
   "info": {
@@ -54904,6 +55370,10 @@
     {
       "name": "App · Rows",
       "description": "Сбор цен оператором (S3): строки задания с фильтрами и прошлой ценой, сохранение строки (наличие, цены, комментарий), «✓ Актуально» и «Остальные N — актуальны». Запись — только при активной блокировке маркета за оператором (409 `TASK_NOT_LOCKED_BY_YOU`) и с заголовком `Idempotency-Key` (офлайн-повторы). Предупреждения «отличие от прошлой цены» и «лишний ноль» ставят статус «Внимание» и просят фото ценника. Закупочная цена, объём продаж и оборот сюда не попадают никогда. Контракт — `backend/docs/contracts/app-collection.md`."
+    },
+    {
+      "name": "App · Scan",
+      "description": "Сканер штрихкода оператора (этап 2, BE-7.02): что за штрихкод в задании — SKU корзины (`in_basket`), ранее привязанный аналог (`analog`) или неизвестный (`not_found`), и привязка неизвестного кода как аналога SKU корзины. Привязка хранится по ключу (штрихкод, сеть конкурента, регион) и действует в следующих волнах. Чтение блокировку маркета не продлевает, привязка — продлевает и требует блокировки за оператором (409 `TASK_NOT_LOCKED_BY_YOU`). Закупочная цена и оборот не отдаются. Контракт — `web-app/docs/scan-contract.md`."
     },
     {
       "name": "Admin · Review",
@@ -74911,6 +75381,129 @@
         ],
         "additionalProperties": false,
         "description": "Сводка «Завершить сбор» (макет Summary): маркет «Собрано», блокировка снята, итог уходит в бот."
+      },
+      "ScanResult": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "enum": [
+              "in_basket",
+              "analog",
+              "not_found"
+            ],
+            "description": "Итог поиска: `in_basket` — штрихкод SKU корзины; `analog` — код ранее привязан как аналог SKU корзины; `not_found` — неизвестен (не 404).",
+            "example": "analog"
+          },
+          "ean": {
+            "type": "string",
+            "description": "Штрихкод в канонической форме (эхо пути).",
+            "example": "4780098765437"
+          },
+          "row_id": {
+            "nullable": true,
+            "description": "Строка задания, которую открыть. `null` только при `result = not_found`.",
+            "example": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "analog": {
+            "nullable": true,
+            "description": "Только при `result = analog`, иначе всегда `null`. Может быть `null` и при `analog`, если о товаре ещё ничего не известно.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScanAnalog"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result",
+          "ean",
+          "row_id",
+          "analog"
+        ],
+        "additionalProperties": false,
+        "description": "Результат поиска штрихкода в задании. Закупочная цена и оборот в ответ не попадают."
+      },
+      "ScanAnalog": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "nullable": true,
+            "description": "Бренд аналога; `null` — не указан.",
+            "example": "Devzira Gold",
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "description": "Описание аналога; `null` — не указано.",
+            "example": null,
+            "type": "string"
+          },
+          "pack_qty": {
+            "nullable": true,
+            "description": "Фасовка аналога в единицах `pack_unit`, > 0; `null` — не указана.",
+            "example": 900,
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "pack_unit": {
+            "nullable": true,
+            "description": "Единица фасовки: `g` (г), `kg` (кг), `ml` (мл), `l` (л), `pcs` (шт); `null` — не указана.",
+            "example": "g",
+            "type": "string",
+            "enum": [
+              "g",
+              "kg",
+              "ml",
+              "l",
+              "pcs"
+            ]
+          }
+        },
+        "required": [
+          "brand",
+          "description",
+          "pack_qty",
+          "pack_unit"
+        ],
+        "additionalProperties": false,
+        "description": "Что известно об аналоге с этим штрихкодом: поля строки-источника привязки, если она сохранена с наличием «Аналог». Цену оператор вводит сам."
+      },
+      "LinkAnalogRequest": {
+        "type": "object",
+        "properties": {
+          "row_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Строка этого задания, SKU которой штрихкод привязывается как аналог.",
+            "example": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11"
+          }
+        },
+        "required": [
+          "row_id"
+        ],
+        "description": "Привязать штрихкод как аналог SKU выбранной строки."
+      },
+      "LinkAnalogResponse": {
+        "type": "object",
+        "properties": {
+          "row_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Строка, к SKU которой привязан штрихкод (эхо запроса).",
+            "example": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11"
+          }
+        },
+        "required": [
+          "row_id"
+        ],
+        "additionalProperties": false
       }
     }
   },
@@ -74921,7 +75514,8 @@
         "App · Auth",
         "App · Tasks",
         "App · Events",
-        "App · Rows"
+        "App · Rows",
+        "App · Scan"
       ]
     },
     {

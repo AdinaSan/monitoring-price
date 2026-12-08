@@ -4821,6 +4821,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/app/tasks/{task_id}/scan/{ean}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Найти штрихкод в задании
+         * @description Что за штрихкод в этом задании (экран «Сканер»: камера или ручной ввод). Неизвестный штрихкод — не 404, а `result = not_found`.
+         *
+         *     - Кто вызывает: оператор в Mini App (Bearer-сессия) после скана камерой или ручного ввода штрихкода.
+         *     - Доступ к заданию — как у `GET /app/tasks/{id}/rows` (моё, назначено мне, свободный маркет моего региона). Задания нет или оно мне недоступно (в т.ч. другой регион) — 404 `NOT_FOUND`.
+         *     - Штрихкод `{ean}` — только цифры, 8 или 13 знаков, верная контрольная цифра GS1; иначе 422 `VALIDATION_FAILED`, `details.fields[]` = `{path: "ean", code: "ean_invalid"}`. UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам (`0` + 12 цифр). Сравнение с `sku.ean` каталога идёт в той же форме: нецифры убираются, UPC-A из импорта получает ведущий ноль.
+         *     - Порядок поиска: 1) `in_basket` — штрихкод совпал с `sku.ean` одной из строк задания, `row_id` — эта строка; 2) `analog` — есть привязка (штрихкод, сеть и регион маркета) к SKU, и этот SKU есть среди строк задания, `row_id` — строка этого SKU; привязка к SKU другой корзины пропускается; 3) `not_found` — `row_id = null`.
+         *     - `analog` (только при `result = analog`): бренд, описание и фасовка из строки, где штрихкод привязали (`source_row_id`), если она сохранена с наличием «Аналог»; иначе `null`. Цену оператор вводит сам.
+         *     - Только чтение: блокировку маркета не продлевает (как `GET …/rows`). Закупочная цена и оборот в ответ не попадают.
+         */
+        get: operations["scanScan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/tasks/{task_id}/scan/{ean}/analog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Привязать штрихкод как аналог
+         * @description «Привязать как аналог» (экран «Не найден»): запоминает штрихкод как аналог SKU выбранной строки задания.
+         *
+         *     - Кто вызывает: оператор в Mini App (Bearer-сессия) после скана камерой или ручного ввода штрихкода.
+         *     - Доступ к заданию — как у `GET /app/tasks/{id}/rows` (моё, назначено мне, свободный маркет моего региона). Задания нет или оно мне недоступно (в т.ч. другой регион) — 404 `NOT_FOUND`.
+         *     - Штрихкод `{ean}` — только цифры, 8 или 13 знаков, верная контрольная цифра GS1; иначе 422 `VALIDATION_FAILED`, `details.fields[]` = `{path: "ean", code: "ean_invalid"}`. UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам (`0` + 12 цифр). Сравнение с `sku.ean` каталога идёт в той же форме: нецифры убираются, UPC-A из импорта получает ведущий ноль.
+         *     - Привязка хранится по ключу (штрихкод, сеть конкурента, регион маркета) → SKU корзины, с указанием строки-источника, кто и когда привязал. Новая привязка того же ключа заменяет прежнюю (последняя побеждает). Она относится к SKU, а не к строке: в следующей волне тот же штрихкод в любом маркете этой сети и региона найдётся как `analog` этого SKU (`GET …/scan/{ean}`).
+         *     - Нужна активная блокировка маркета за оператором, иначе 409 `TASK_NOT_LOCKED_BY_YOU` (`details.task_id`). Привязка — запись: блокировка продлевается (`expires_at = now + lock_timeout_minutes`), как при любой правке.
+         *     - 422 `VALIDATION_FAILED` по полям: `row_id` / `row_not_in_task` — строки нет в этом задании; `ean` / `ean_in_basket` — штрихкод является `sku.ean` одной из строк задания, аналогом его не привязать. При ошибке ничего не сохраняется и блокировка не продлевается.
+         *     - Повтор безопасен (upsert по ключу привязки), `Idempotency-Key` не нужен.
+         *     - Саму строку сервер не меняет: клиент открывает карточку в режиме «Аналог» и сохраняет её обычным `PATCH /app/rows/{id}` (`availability = analog`, `analog`, `shelf_price`).
+         */
+        post: operations["scanLinkAnalog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -15614,6 +15670,69 @@ export interface components {
              * @example 87
              */
             duration_minutes: number | null;
+        };
+        /** @description Результат поиска штрихкода в задании. Закупочная цена и оборот в ответ не попадают. */
+        ScanResult: {
+            /**
+             * @description Итог поиска: `in_basket` — штрихкод SKU корзины; `analog` — код ранее привязан как аналог SKU корзины; `not_found` — неизвестен (не 404).
+             * @example analog
+             * @enum {string}
+             */
+            result: "in_basket" | "analog" | "not_found";
+            /**
+             * @description Штрихкод в канонической форме (эхо пути).
+             * @example 4780098765437
+             */
+            ean: string;
+            /**
+             * Format: uuid
+             * @description Строка задания, которую открыть. `null` только при `result = not_found`.
+             * @example 4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11
+             */
+            row_id: string | null;
+            /** @description Только при `result = analog`, иначе всегда `null`. Может быть `null` и при `analog`, если о товаре ещё ничего не известно. */
+            analog: components["schemas"]["ScanAnalog"] | null;
+        };
+        /** @description Что известно об аналоге с этим штрихкодом: поля строки-источника привязки, если она сохранена с наличием «Аналог». Цену оператор вводит сам. */
+        ScanAnalog: {
+            /**
+             * @description Бренд аналога; `null` — не указан.
+             * @example Devzira Gold
+             */
+            brand: string | null;
+            /**
+             * @description Описание аналога; `null` — не указано.
+             * @example null
+             */
+            description: string | null;
+            /**
+             * @description Фасовка аналога в единицах `pack_unit`, > 0; `null` — не указана.
+             * @example 900
+             */
+            pack_qty: number | null;
+            /**
+             * @description Единица фасовки: `g` (г), `kg` (кг), `ml` (мл), `l` (л), `pcs` (шт); `null` — не указана.
+             * @example g
+             * @enum {string|null}
+             */
+            pack_unit: "g" | "kg" | "ml" | "l" | "pcs" | null;
+        };
+        /** @description Привязать штрихкод как аналог SKU выбранной строки. */
+        LinkAnalogRequest: {
+            /**
+             * Format: uuid
+             * @description Строка этого задания, SKU которой штрихкод привязывается как аналог.
+             * @example 4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11
+             */
+            row_id: string;
+        };
+        LinkAnalogResponse: {
+            /**
+             * Format: uuid
+             * @description Строка, к SKU которой привязан штрихкод (эхо запроса).
+             * @example 4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11
+             */
+            row_id: string;
         };
     };
     responses: never;
@@ -38962,6 +39081,203 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    scanScan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id задания (маркет в волне). */
+                task_id: string;
+                /** @description Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам. */
+                ean: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Итог поиска. Примеры: `analog` — код ранее привязан; `in_basket` и `not_found`: `{ "result": "in_basket", "ean": "4780000000403", "row_id": "…", "analog": null }`, `{ "result": "not_found", "ean": "4780012345677", "row_id": null, "analog": null }`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "result": "analog",
+                     *       "ean": "4780098765437",
+                     *       "row_id": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11",
+                     *       "analog": {
+                     *         "brand": "Devzira Gold",
+                     *         "description": null,
+                     *         "pack_qty": 900,
+                     *         "pack_unit": "g"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ScanResult"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Неверный штрихкод: не 8/13 цифр или неверная контрольная цифра (`ean_invalid`). */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    scanLinkAnalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id задания (маркет в волне). */
+                task_id: string;
+                /** @description Штрихкод в канонической форме: только цифры, 8 (EAN-8) или 13 (EAN-13, в т.ч. UPC-A с ведущим нулём) знаков, верная контрольная цифра GS1 (веса 3/1 справа налево). UPC-A (12 цифр) и UPC-E клиент приводит к EAN-13 сам. */
+                ean: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkAnalogRequest"];
+            };
+        };
+        responses: {
+            /** @description Штрихкод привязан к SKU выбранной строки. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "row_id": "4b3c7a8e-5f0e-4c1b-9a51-2f3b8f0c9d11"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["LinkAnalogResponse"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет заголовка `Authorization: Bearer <token>`, токен неизвестен или сессия завершена — тихий повторный вход с текущим initData.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла (`app_session_ttl_hours`) — тихий повторный вход с текущим initData.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_REVOKED` — Офис отключил доступ оператора: все его сессии погашены сразу. `details.contact` — менеджер региона или суперадмин. Экран «Доступ отключён». */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TASK_NOT_LOCKED_BY_YOU` — Маркет не взят мной: не брал, освободил, блокировка истекла или у другого оператора. Mini App ведёт на экран «Блокировка истекла». */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Поля: `ean` / `ean_invalid` — неверный штрихкод; `row_id` / `row_not_in_task` — строки нет в этом задании; `ean` / `ean_in_basket` — штрихкод принадлежит SKU корзины. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
