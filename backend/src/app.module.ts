@@ -32,6 +32,8 @@ import { ReviewModule } from './modules/review/review.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { PhotoFeedModule } from './modules/photo-feed/photo-feed.module';
+import { PromoHistoryModule } from './modules/promo-history/promo-history.module';
+import { WidgetsModule } from './modules/widgets/widgets.module';
 import { NotificationTemplatesModule } from './modules/notification-templates/notification-templates.module';
 import { OfficeMailModule } from './modules/office-mail/office-mail.module';
 import { BotInternalModule } from './modules/bot-internal/bot-internal.module';
@@ -106,6 +108,9 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     ExportsModule,
     DashboardModule,
     PhotoFeedModule,
+    // widgets, promo history (BE-7.03, BE-7.04)
+    PromoHistoryModule,
+    WidgetsModule,
     OfficeMailModule,
     // waves
     BasketsModule,

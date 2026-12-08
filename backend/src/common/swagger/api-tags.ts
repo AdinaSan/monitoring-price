@@ -45,6 +45,8 @@ export enum ApiTag {
   // dashboard, photos
   AdminDashboard = 'Admin · Dashboard',
   AdminPhotos = 'Admin · Photos',
+  // widgets, promo history
+  AdminWidgets = 'Admin · Widgets',
 }
 
 export interface ApiTagInfo {
@@ -213,6 +215,11 @@ export const API_TAGS: readonly ApiTagInfo[] = [
       'Фото ценников и полок (ТЗ §5 «Фото»): лента с фильтрами (волна, регион, маркет, корзина, SKU, оператор) и коллаж по SKU — фото одного SKU по маркетам волны с мин., медианой и макс. ценой (формулы справочника метрик). Ссылки на файлы — подписанные и короткоживущие. Все офисные роли (`photos.view`), только свои регионы.',
   },
   {
+    name: ApiTag.AdminWidgets,
+    description:
+      'Виджеты дашборда (BE-7.04) и история промо конкурентов (BE-7.03): каталог виджетов, данные каждого виджета (`GET /admin/widgets/{type}`, у каждого типа свои фильтры и форма ответа с полем-дискриминатором `type`), эпизоды акций по SKU. Цены — наблюдённые в маркетах конкурентов (без правил PI). Раскладка дашборда — `GET/PUT /admin/dashboard/layout` (тег «Admin · Dashboard»). Все офисные роли (`dashboard.view`), только свои регионы. Закупочная цена и оборот не отдаются.',
+  },
+  {
     name: ApiTag.InternalBot,
     description:
       'Внутренний API для Telegram-бота (контракт `bot/docs/internal-api.md`): проверка ссылки-приглашения, активация по номеру телефона, статус пользователя по `telegram_id`, язык. Только сервер-сервер, заголовок `X-Internal-Token` (схема `serviceToken`), без cookie и CSRF. Бизнес-исходы (номер не совпал, ссылка устарела, доступ отключён) — `200` с полем `status`/`state`, не ошибки.',
@@ -276,6 +283,8 @@ export const API_TAG_GROUPS: readonly ApiTagGroup[] = [
       // dashboard, photos
       ApiTag.AdminDashboard,
       ApiTag.AdminPhotos,
+      // widgets, promo history
+      ApiTag.AdminWidgets,
     ],
   },
   { name: 'Внутренний API (бот)', tags: [ApiTag.InternalBot] },

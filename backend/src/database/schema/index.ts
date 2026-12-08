@@ -41,3 +41,4 @@ export * from './settings';
 export * from './bot-outbox';
 export * from './bot-status';
 export * from './metrics';
+export * from './dashboard';
