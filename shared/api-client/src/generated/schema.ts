@@ -3395,6 +3395,402 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/promo-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * История промо конкурентов по SKU
+         * @description История цен и промо конкурентов по SKU (ТЗ §1, §5 «Каталог виджетов»): эпизоды акций по маркетам (сеть, маркет, период, акционная и регулярная цена, % скидки, механика) и сводка частоты по сетям.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — экран истории промо, панель SKU в проверке, виджет «Промо конкурентов по SKU». Только маркеты своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Период — последние `weeks` недель от старта самой поздней видимой волны. Нет такого SKU — 404.
+         *     - Пагинация — по эпизодам (`page`, `page_size`); `summary` — по всем эпизодам периода, без учёта `promo_type_id`.
+         *     - Наблюдение — строка сбора SKU в маркете конкурента с ценой: статусы «Актуально», «Внесено», «Проверено офисом» и наличие «есть» или «аналог». «Внимание» (подозрительная цена до проверки), «На доработке», «Нет в наличии» не берутся.
+         *     - Эпизод — подряд идущие наблюдения маркета с акцией (`is_promo`) и одной механикой (типом промо). Смена механики — новый эпизод, наблюдение без акции завершает эпизод; волна, где маркет не собрали или товара не было, эпизод не прерывает. SKU в нескольких корзинах одной недели — одно наблюдение (с акцией в приоритете).
+         *     - Период эпизода — с первой по последнюю волну, где увидели акцию; если на ценнике «Акция до …» — `promo_until` (конец периода в интерфейсе). `ongoing` — «идёт».
+         *     - Цены — по последней волне эпизода: акционная (для 1+1 и 2+1 — за 1 шт, для цены по карте — по карте) и регулярная; скидка — введённая оператором или от регулярной цены.
+         *     - Частота: неделя сети «с акцией», если акцию видели хоть в одном её маркете; «M из N» — `weeks_with_promo` из `weeks_observed`; подряд идущие недели с акцией — одна акция (`promotions`); «в среднем раз в N недель» — среднее между стартами соседних акций сети.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["promoHistoryList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Каталог виджетов
+         * @description Каталог виджетов для экрана «Добавить виджет» (ТЗ §5, макет Widgets.dc.html): тип, раздел, ключи i18n названия и описания, допустимые размеры, размер по умолчанию, фильтры (обязательные — спросить при добавлении) и путь данных.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Список статичен — его можно кешировать на сессию.
+         */
+        get: operations["widgetsCatalogCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/sku_price_history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «История цены SKU»
+         * @description «История цены SKU»: как менялась цена одного товара по неделям и сетям — средняя по маркетам сети на каждой неделе периода, первая и последняя цена и изменение.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Период: последние `weeks` недель от старта самой поздней видимой волны (с учётом региона и корзины); видимых волн нет — пустая ось `weeks`.
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Нет такого SKU — 404 `NOT_FOUND`.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsPricesSkuPriceHistoryData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/sku_chain_prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Цена SKU по сетям»
+         * @description «Цена SKU по сетям»: одна позиция — средняя, мин. и макс. цена в каждой сети и на базарах за волну, сколько маркетов и сколько по акции; медиана средних цен сетей (от 3 сетей).
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Нет такого SKU — 404 `NOT_FOUND`.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsPricesSkuChainPricesData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/top_risers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Самые подорожавшие»
+         * @description «Самые подорожавшие»: топ SKU по росту цены к прошлой волне или месяцу.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Сравнение: каждая волна недели сравнивается с волной той же корзины (`compare = previous_wave` — прошлой, `month` — не позже чем за 4 недели); берутся пары «тот же SKU в том же маркете» с ценой в обеих волнах. Изменение SKU — среднее по маркетам (сейчас / тогда − 1).
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsPricesTopRisersData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/competitor_promos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Промо конкурентов по SKU»
+         * @description «Промо конкурентов по SKU»: сетка «сеть × неделя», частота акций («M из N», «в среднем раз в N недель», средняя скидка) и последние эпизоды. Полный список эпизодов с пагинацией — `GET /admin/promo-history`.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Период: последние `weeks` недель от старта самой поздней видимой волны (с учётом региона и корзины); видимых волн нет — пустая ось `weeks`.
+         *     - Наблюдение — строка сбора SKU в маркете конкурента с ценой: статусы «Актуально», «Внесено», «Проверено офисом» и наличие «есть» или «аналог». «Внимание» (подозрительная цена до проверки), «На доработке», «Нет в наличии» не берутся.
+         *     - Эпизод — подряд идущие наблюдения маркета с акцией (`is_promo`) и одной механикой (типом промо). Смена механики — новый эпизод, наблюдение без акции завершает эпизод; волна, где маркет не собрали или товара не было, эпизод не прерывает. SKU в нескольких корзинах одной недели — одно наблюдение (с акцией в приоритете).
+         *     - Период эпизода — с первой по последнюю волну, где увидели акцию; если на ценнике «Акция до …» — `promo_until` (конец периода в интерфейсе). `ongoing` — «идёт».
+         *     - Цены — по последней волне эпизода: акционная (для 1+1 и 2+1 — за 1 шт, для цены по карте — по карте) и регулярная; скидка — введённая оператором или от регулярной цены.
+         *     - Частота: неделя сети «с акцией», если акцию видели хоть в одном её маркете; «M из N» — `weeks_with_promo` из `weeks_observed`; подряд идущие недели с акцией — одна акция (`promotions`); «в среднем раз в N недель» — среднее между стартами соседних акций сети.
+         *     - Нет такого SKU — 404 `NOT_FOUND`.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsPricesCompetitorPromosData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/basket_cost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Стоимость корзины»
+         * @description «Стоимость корзины»: сумма корзины KVI / SKVI / First Price по волнам — сумма медианных цен конкурентов по найденным SKU (медиана по маркетам своих регионов), рядом «найдено N из M SKU».
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Период: последние `weeks` недель от старта самой поздней видимой волны (с учётом региона и корзины); видимых волн нет — пустая ось `weeks`.
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsBasketsBasketCostData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/category_prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Цены по категориям»
+         * @description «Цены по категориям»: средний рост цен SKU по категориям (фрукты, молочное, бакалея…), сколько SKU подорожало и подешевело.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Сравнение: каждая волна недели сравнивается с волной той же корзины (`compare = previous_wave` — прошлой, `month` — не позже чем за 4 недели); берутся пары «тот же SKU в том же маркете» с ценой в обеих волнах. Изменение SKU — среднее по маркетам (сейчас / тогда − 1).
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsBasketsCategoryPricesData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/promo_share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Доля промо»
+         * @description «Доля промо»: сколько позиций (SKU в маркете) с ценой было по акции — всего и по сетям.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsBasketsPromoShareData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/region_comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Сравнение регионов»
+         * @description «Сравнение регионов»: стоимость корзины по регионам за волну. Сравнимая стоимость — по SKU, найденным во всех регионах блока; рядом — по всем найденным в регионе.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов: каждый регион зоны видимости — отдельной строкой.
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Цена — наблюдённая в маркете за нашу фасовку (базар — средняя из диапазона, аналог — пересчёт на нашу фасовку), без правил PI для промо. Берутся строки «Актуально», «Внесено», «Проверено офисом» с наличием «есть» или «аналог»; «Внимание» до проверки офиса не берётся.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsBasketsRegionComparisonData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/wave_coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Покрытие волны»
+         * @description «Покрытие волны»: задания (маркет × корзина) по статусам маркета, доля собранных и утверждённых — всего и по корзинам, разных маркетов.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsBasketsWaveCoverageData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/operator_rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Рейтинг операторов»
+         * @description «Рейтинг операторов»: кто сколько собрал (строки, маркеты), как быстро (минут на визит) и с каким качеством (доля предупреждений и ошибок) в заданиях волны.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Строки — отмеченные оператором (`entered_by`); ошибки — строки, возвращённые на доработку или поправленные офисом; визиты — взятия маркета (блокировки) в задания волны.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsOperatorsOperatorRatingData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/operator_visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Где собирали»
+         * @description «Где собирали»: визиты операторов (взятия маркета) по маркетам и регионам в заданиях волны, время в маркете.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsOperatorsOperatorVisitsData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/widgets/input_quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Виджет «Качество ввода»
+         * @description «Качество ввода»: по операторам — отмеченные строки, предупреждения, возвраты на доработку, правки цены офисом и доля ошибок; итог по волне.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`) — дашборд и предпросмотр в «Каталоге виджетов». Только задания своих регионов; `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Волна (Q-07): по умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна (несуществующая — 404, без заданий в своих регионах — 403); с `basket_id` без выбора — последняя волна этой корзины. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - Закупочная цена и оборот не отдаются.
+         */
+        get: operations["widgetsOperatorsInputQualityData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/dashboard/layout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Раскладка дашборда
+         * @description Раскладка дашборда текущего пользователя: виджеты по порядку — тип, размер, фильтры. Данные каждого виджета — `GET /admin/widgets/{type}` с его `filters` как query-параметрами.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`); раскладка у каждого пользователя своя.
+         *     - Не сохраняли — раскладка по умолчанию для роли (`is_default = true`): менеджер — покрытие волны, качество ввода, рейтинг операторов, где собирали, самые подорожавшие; утверждающий — покрытие, самые подорожавшие, цены по категориям, доля промо, стоимость корзины; суперадмин — покрытие, сравнение регионов, стоимость корзины, самые подорожавшие, доля промо, рейтинг операторов.
+         *     - Сохранённый виджет, который больше не проходит проверку каталога (тип снят, размер запрещён), не возвращается.
+         */
+        get: operations["dashboardLayoutGet"];
+        /**
+         * Сохранить раскладку дашборда
+         * @description Сохранить раскладку дашборда текущего пользователя целиком (добавить, убрать, переставить виджет, сменить размер или фильтры). Повтор того же тела даёт тот же результат.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`); раскладка у каждого пользователя своя.
+         *     - Проверки (422 `VALIDATION_FAILED` с путём поля): тип из каталога, размер из `sizes` типа, фильтры — только из `filters` типа, обязательные заданы, `iso_year` + `number` парой и не вместе с `wave_id`, id виджетов уникальны, не больше 24 виджетов.
+         *     - `filters.region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Существование SKU, сети, корзины не проверяется: виджет с удалённым объектом вернёт 404 при загрузке данных.
+         */
+        put: operations["dashboardLayoutSave"];
+        post?: never;
+        /**
+         * Вернуть раскладку по умолчанию
+         * @description Удалить свою раскладку и вернуть раскладку по умолчанию для роли («Сбросить дашборд»). Ответ — раскладка по умолчанию.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`); раскладка у каждого пользователя своя.
+         */
+        delete: operations["dashboardLayoutReset"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -12136,6 +12532,1025 @@ export interface components {
              * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f6a01
              */
             id: string;
+        };
+        /** @description История промо конкурентов по SKU (BE-7.03): эпизоды акций по маркетам и сводка частоты. */
+        PromoHistory: {
+            sku: components["schemas"]["AnalyticsSku"];
+            period: components["schemas"]["PromoPeriod"];
+            summary: components["schemas"]["PromoSummary"];
+            /** @description Эпизоды акций текущей страницы: сначала свежие (по последней волне), затем по сети и маркету. */
+            items: components["schemas"]["PromoEpisode"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description SKU (кратко). */
+        AnalyticsSku: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e40
+             */
+            id: string;
+            /**
+             * @description Код SAP или ручной код `M-NNNNNN`.
+             * @example 101020101-00012
+             */
+            code: string;
+            /**
+             * @description Название SKU.
+             * @example Coca-Cola 1,5 л
+             */
+            name: string;
+        };
+        /** @description Период выборки. */
+        PromoPeriod: {
+            /** @description Недели (волны) периода по возрастанию — ось сетки; пусто — видимых волн нет. */
+            weeks: components["schemas"]["AnalyticsWeek"][];
+        };
+        /** @description Неделя (волна) на оси графика или в периоде акции. */
+        AnalyticsWeek: {
+            /**
+             * @description ISO-год недели старта волны.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны = ISO-неделя старта (Q-07).
+             * @example 51
+             */
+            number: number;
+            /**
+             * Format: date-time
+             * @description Самый ранний старт волн этой недели.
+             * @example 2026-12-13T19:00:00.000Z
+             */
+            starts_at: string;
+        };
+        /** @description Сводка акций SKU за период по всем отобранным конкурентам (без учёта фильтра механики). */
+        PromoSummary: {
+            /**
+             * @description Недель (волн) периода, где SKU видели хотя бы у одного конкурента.
+             * @example 12
+             */
+            weeks_observed: number;
+            /**
+             * @description Из них недель, где хотя бы у одного конкурента была акция.
+             * @example 6
+             */
+            weeks_with_promo: number;
+            /**
+             * @description «Акций за N нед.»: сумма акций по сетям (подряд идущие недели с акцией в сети — одна акция).
+             * @example 4
+             */
+            promotions: number;
+            /**
+             * @description «В среднем раз в N недель»: среднее число недель между стартами соседних акций сети (до 0,1); меньше двух акций — `null`.
+             * @example 3
+             */
+            average_interval_weeks: number | null;
+            /**
+             * @description «Средняя скидка», %: среднее по эпизодам, где скидка известна (до 0,1); `null` — нет таких.
+             * @example 23
+             */
+            average_discount_percent: number | null;
+            /** @description Частота по сетям (по названию), в том числе сети без акций. */
+            chains: components["schemas"]["ChainPromoFrequency"][];
+        };
+        /** @description Частота акций SKU в одной сети за период. */
+        ChainPromoFrequency: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * @description Недель (волн), где SKU видели в маркетах сети с ценой — N в «M из N».
+             * @example 12
+             */
+            weeks_observed: number;
+            /**
+             * @description Из них недель с акцией хотя бы в одном маркете сети — M в «M из N».
+             * @example 4
+             */
+            weeks_with_promo: number;
+            /**
+             * @description Акций сети: подряд идущие недели с акцией считаются одной.
+             * @example 2
+             */
+            promotions: number;
+            /**
+             * @description «В среднем раз в N недель»: среднее число недель между стартами соседних акций сети (до 0,1); меньше двух акций — `null`.
+             * @example 3
+             */
+            average_interval_weeks: number | null;
+        };
+        /** @description Сеть конкурента или базар. */
+        AnalyticsChain: {
+            /**
+             * Format: uuid
+             * @description Id сети.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e50
+             */
+            id: string;
+            /**
+             * @description Сеть или базар.
+             * @example Havas
+             */
+            name: string;
+            /**
+             * @description `chain` — сеть, `bazaar` — базар.
+             * @example chain
+             * @enum {string}
+             */
+            kind: "chain" | "bazaar";
+        };
+        /** @description Эпизод акции конкурента: SKU по акции в одном маркете несколько волн подряд с одной механикой. Смена механики — новый эпизод; волна без акции его завершает; волна, где маркет не собрали или товара не было, не прерывает. */
+        PromoEpisode: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /** @description Маркет конкурента. */
+            store: components["schemas"]["AnalyticsNamedRef"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id: string;
+            /** @description Механика; `null` — акция определена по цене (на полке ниже регулярной) без выбранного типа. */
+            mechanic: components["schemas"]["PromoMechanic"] | null;
+            /**
+             * @description Описание механики для типа «Другое» (подарок, скидка от суммы чека).
+             * @example null
+             */
+            note: string | null;
+            /** @description Первая волна, где увидели акцию. */
+            first_week: components["schemas"]["AnalyticsWeek"];
+            /** @description Последняя волна, где увидели акцию. */
+            last_week: components["schemas"]["AnalyticsWeek"];
+            /**
+             * @description Сколько волн подряд в этом маркете видели акцию.
+             * @example 2
+             */
+            waves_count: number;
+            /**
+             * Format: date
+             * @description «Акция до» с ценника (самая поздняя в эпизоде), `YYYY-MM-DD`; `null` — на ценнике не было. Конец периода в интерфейсе: эта дата, иначе старт `last_week`.
+             * @example 2026-12-22
+             */
+            promo_until: string | null;
+            /**
+             * @description `true` — «идёт»: акция видна в последнем наблюдении маркета и дата «Акция до» не прошла.
+             * @example false
+             */
+            ongoing: boolean;
+            /**
+             * @description Акционная цена, сум (до 2 знаков): для 1+1 и 2+1 — за 1 шт, для цены по карте — по карте. По последней волне эпизода; `null` — цены на полке нет.
+             * @example 12690
+             */
+            promo_price: number | null;
+            /**
+             * @description Регулярная цена, сум: с ценника; для N+M и цены по карте без регулярной — цена на полке; `null` — неизвестна.
+             * @example 14900
+             */
+            regular_price: number | null;
+            /**
+             * @description Скидка от регулярной цены, % (до 0,1): введённая оператором или (1 − акционная / регулярная) × 100; `null` — регулярная неизвестна.
+             * @example 14.8
+             */
+            discount_percent: number | null;
+        };
+        /** @description Объект: id и название. */
+        AnalyticsNamedRef: {
+            /**
+             * Format: uuid
+             * @description Id объекта.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c20
+             */
+            id: string;
+            /**
+             * @description Название.
+             * @example Havas Юнусабад
+             */
+            name: string;
+        };
+        /** @description Механика акции — тип из «Параметры → Типы промо». */
+        PromoMechanic: {
+            /**
+             * Format: uuid
+             * @description Id типа промо.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a91
+             */
+            id: string;
+            /**
+             * @description Код типа: `one_plus_one`, `two_plus_one`, `card_price`, `discount_percent`, `other` или свой.
+             * @example discount_percent
+             */
+            code: string;
+            /**
+             * @description Название на русском.
+             * @example Скидка %
+             */
+            name_ru: string;
+            /**
+             * @description Название на узбекском.
+             * @example Chegirma %
+             */
+            name_uz: string;
+            /**
+             * @description Название на английском.
+             * @example Discount %
+             */
+            name_en: string;
+        };
+        /** @description Каталог виджетов дашборда. */
+        WidgetCatalog: {
+            /** @description Все виджеты в порядке показа в каталоге. */
+            items: components["schemas"]["WidgetCatalogItem"][];
+        };
+        /** @description Виджет каталога. */
+        WidgetCatalogItem: {
+            type: components["schemas"]["WidgetType"];
+            /**
+             * @description Раздел каталога: `prices` — цены и SKU, `categories` — категории и корзины, `geo` — маркеты и регионы, `collection` — сбор и проверка, `operators` — операторы.
+             * @example prices
+             * @enum {string}
+             */
+            category: "prices" | "categories" | "geo" | "collection" | "operators";
+            /**
+             * @description Ключ i18n названия в админке.
+             * @example widgets.top_risers.title
+             */
+            title_key: string;
+            /**
+             * @description Ключ i18n описания в админке.
+             * @example widgets.top_risers.description
+             */
+            description_key: string;
+            /** @description Допустимые размеры; другой размер в раскладке — 422. */
+            sizes: components["schemas"]["WidgetSize"][];
+            default_size: components["schemas"]["WidgetSize"];
+            /** @description Фильтры, которые понимает виджет (настройки виджета). */
+            filters: components["schemas"]["WidgetFilterSpec"][];
+            /**
+             * @description Путь данных виджета.
+             * @example /api/v1/admin/widgets/top_risers
+             */
+            endpoint: string;
+        };
+        /**
+         * @description Тип виджета: `sku_price_history` — история цены SKU, `sku_chain_prices` — цена SKU по сетям, `top_risers` — самые подорожавшие, `basket_cost` — стоимость корзины, `category_prices` — цены по категориям, `promo_share` — доля промо, `competitor_promos` — промо конкурентов по SKU, `region_comparison` — сравнение регионов, `wave_coverage` — покрытие волны, `operator_rating` — рейтинг операторов, `operator_visits` — где собирали, `input_quality` — качество ввода.
+         * @example top_risers
+         * @enum {string}
+         */
+        WidgetType: "sku_price_history" | "sku_chain_prices" | "top_risers" | "basket_cost" | "category_prices" | "promo_share" | "competitor_promos" | "region_comparison" | "wave_coverage" | "operator_rating" | "operator_visits" | "input_quality";
+        /**
+         * @description Размер на дашборде: `narrow` — узкий (треть), `half` — половина, `full` — во всю ширину. На мобильных все виджеты во всю ширину.
+         * @example half
+         * @enum {string}
+         */
+        WidgetSize: "narrow" | "half" | "full";
+        /** @description Фильтр виджета. */
+        WidgetFilterSpec: {
+            /**
+             * @description Фильтр — имя query-параметра эндпоинта виджета и ключ в `filters` раскладки: `region_id`, `basket_id`, `sku_id`, `chain_id`, `category_id`, `wave` (`wave_id` или `iso_year` + `number`), `weeks`, `compare`, `limit`, `sort`.
+             * @example region_id
+             * @enum {string}
+             */
+            key: "region_id" | "basket_id" | "sku_id" | "chain_id" | "category_id" | "wave" | "weeks" | "compare" | "limit" | "sort";
+            /**
+             * @description `true` — без него виджет не показать (например, SKU у истории цены): спросите при добавлении.
+             * @example false
+             */
+            required: boolean;
+        };
+        /** @description «История цены SKU»: как менялась цена одного товара по неделям и сетям. */
+        SkuPriceHistoryWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example sku_price_history
+             * @enum {string}
+             */
+            type: "sku_price_history";
+            sku: components["schemas"]["AnalyticsSku"];
+            /** @description Ось X — недели (волны) периода по возрастанию. */
+            weeks: components["schemas"]["AnalyticsWeek"][];
+            /** @description Ряды по сетям (по названию). */
+            series: components["schemas"]["SkuPriceSeries"][];
+        };
+        /** @description Ряд цены SKU в одной сети. */
+        SkuPriceSeries: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * @description Средняя наблюдённая цена по маркетам сети на каждой неделе оси `weeks`, сум (до 2 знаков); `null` — в эту неделю не видели.
+             * @example [
+             *       18500,
+             *       null,
+             *       18900
+             *     ]
+             */
+            prices: (number | null)[];
+            /**
+             * @description По оси `weeks`: `true` — хотя бы в одном маркете сети была акция (точку можно выделить).
+             * @example [
+             *       false,
+             *       false,
+             *       true
+             *     ]
+             */
+            promo: boolean[];
+            /**
+             * @description Первая известная цена периода, сум.
+             * @example 18500
+             */
+            first_price: number | null;
+            /**
+             * @description Последняя известная цена периода, сум.
+             * @example 18900
+             */
+            last_price: number | null;
+            /**
+             * @description Изменение последней цены к первой, % (до 0,1).
+             * @example 2.2
+             */
+            change_percent: number | null;
+        };
+        /** @description «Цена SKU по сетям»: одна позиция — текущие цены в сетях и на базарах за выбранную волну. */
+        SkuChainPricesWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example sku_chain_prices
+             * @enum {string}
+             */
+            type: "sku_chain_prices";
+            sku: components["schemas"]["AnalyticsSku"];
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /** @description Сети и базары — от самой высокой цены к самой низкой. */
+            chains: components["schemas"]["SkuChainPrice"][];
+            /**
+             * @description Медиана средних цен сетей, сум; `null` — меньше 3 сетей (как медиана рынка в ТЗ §6).
+             * @example 18700
+             */
+            median_price: number | null;
+        };
+        /** @description Цена SKU в одной сети. */
+        SkuChainPrice: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * @description Средняя наблюдённая цена по маркетам сети, сум (до 2 знаков).
+             * @example 18900
+             */
+            price: number | null;
+            /**
+             * @description Минимальная цена среди маркетов сети, сум.
+             * @example 18500
+             */
+            min_price: number | null;
+            /**
+             * @description Максимальная цена среди маркетов сети, сум.
+             * @example 19300
+             */
+            max_price: number | null;
+            /**
+             * @description Маркетов сети, где SKU видели с ценой.
+             * @example 2
+             */
+            stores: number;
+            /**
+             * @description Из них — по акции.
+             * @example 1
+             */
+            promo_stores: number;
+        };
+        /** @description «Самые подорожавшие»: топ SKU по росту цены к прошлой волне или месяцу. */
+        TopRisersWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example top_risers
+             * @enum {string}
+             */
+            type: "top_risers";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /**
+             * @description С чем сравнивали (как в запросе).
+             * @example previous_wave
+             * @enum {string}
+             */
+            compare: "previous_wave" | "month";
+            /** @description Только подорожавшие SKU, по убыванию роста (до `limit`). Пусто — нет волны сравнения или роста. */
+            items: components["schemas"]["TopRiser"][];
+        };
+        /** @description Подорожавший SKU. */
+        TopRiser: {
+            sku: components["schemas"]["AnalyticsSku"];
+            /** @description Категория SKU; `null` — без категории. */
+            category: components["schemas"]["WidgetCategoryRef"] | null;
+            /**
+             * @description Средняя цена в волне сравнения по тем же маркетам, сум.
+             * @example 11200
+             */
+            previous_price: number | null;
+            /**
+             * @description Средняя цена в выбранной волне по тем же маркетам, сум.
+             * @example 12544
+             */
+            current_price: number | null;
+            /**
+             * @description Рост цены, % (до 0,1): среднее по маркетам (сейчас / тогда − 1) × 100.
+             * @example 12
+             */
+            change_percent: number | null;
+            /**
+             * @description Сколько маркетов сравнили (SKU с ценой в обеих волнах).
+             * @example 8
+             */
+            stores: number;
+        };
+        /** @description Категория SKU. */
+        WidgetCategoryRef: {
+            /**
+             * Format: uuid
+             * @description Id категории.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e60
+             */
+            id: string;
+            /**
+             * @description Название на русском.
+             * @example Молочное
+             */
+            name_ru: string;
+            /**
+             * @description Название на узбекском; `null` — не заполнено.
+             * @example Sut mahsulotlari
+             */
+            name_uz: string | null;
+            /**
+             * @description Название на английском; `null` — не заполнено.
+             * @example Dairy
+             */
+            name_en: string | null;
+        };
+        /** @description «Промо конкурентов по SKU»: когда товар был по акции в каждой сети (сеть, период, акционная и регулярная цена, % скидки, механика, частота). */
+        CompetitorPromosWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example competitor_promos
+             * @enum {string}
+             */
+            type: "competitor_promos";
+            sku: components["schemas"]["AnalyticsSku"];
+            /** @description Ось сетки — недели (волны) периода по возрастанию. */
+            weeks: components["schemas"]["AnalyticsWeek"][];
+            /** @description Сетка «сеть × неделя» (сети по названию). */
+            grid: components["schemas"]["PromoGridRow"][];
+            summary: components["schemas"]["PromoSummary"];
+            /** @description Последние эпизоды акций (до `limit`), сначала свежие. Полный список — `GET /admin/promo-history`. */
+            episodes: components["schemas"]["PromoEpisode"][];
+            /**
+             * @description Всего эпизодов за период.
+             * @example 4
+             */
+            episodes_total: number;
+        };
+        /** @description Строка сетки «сеть × неделя». */
+        PromoGridRow: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * @description По оси `weeks`: `promo` — акция хотя бы в одном маркете сети, `regular` — видели без акции, `none` — не видели (маркет не собран или товара нет).
+             * @example [
+             *       "regular",
+             *       "promo",
+             *       "none"
+             *     ]
+             */
+            cells: ("promo" | "regular" | "none")[];
+        };
+        /** @description «Стоимость корзины»: сумма корзины KVI / SKVI / First Price по волнам — медианы цен конкурентов в своих регионах. */
+        BasketCostWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example basket_cost
+             * @enum {string}
+             */
+            type: "basket_cost";
+            /** @description Ось X — недели (волны) периода по возрастанию. */
+            weeks: components["schemas"]["AnalyticsWeek"][];
+            /** @description Ряды по корзинам (по коду). */
+            baskets: components["schemas"]["BasketCostSeries"][];
+        };
+        /** @description Ряд стоимости одной корзины. */
+        BasketCostSeries: {
+            basket: components["schemas"]["DashboardBasketRef"];
+            /** @description По оси `weeks`: стоимость в волне этой недели; `null` — у корзины нет волны в эту неделю (частота 2 недели или месяц). */
+            points: (components["schemas"]["BasketCostPoint"] | null)[];
+        };
+        /** @description Стоимость корзины в одной волне. */
+        BasketCostPoint: {
+            /**
+             * @description Стоимость корзины, сум: сумма медианных цен конкурентов по найденным SKU (до 2 знаков); `null` — ничего не нашли.
+             * @example 1284000
+             */
+            cost: number | null;
+            /**
+             * @description Найдено SKU — «найдено N из M».
+             * @example 118
+             */
+            skus_found: number;
+            /**
+             * @description SKU в составе корзины волны — M в «N из M».
+             * @example 120
+             */
+            skus_total: number;
+        };
+        /** @description «Цены по категориям»: средний рост цен по категориям к прошлой волне или месяцу. */
+        CategoryPricesWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example category_prices
+             * @enum {string}
+             */
+            type: "category_prices";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /**
+             * @description С чем сравнивали (как в запросе).
+             * @example previous_wave
+             * @enum {string}
+             */
+            compare: "previous_wave" | "month";
+            /** @description Категории по убыванию роста цен. */
+            categories: components["schemas"]["CategoryPriceChange"][];
+        };
+        /** @description Изменение цен в одной категории. */
+        CategoryPriceChange: {
+            /** @description Категория; `null` — SKU без категории. */
+            category: components["schemas"]["WidgetCategoryRef"] | null;
+            /**
+             * @description SKU категории, которые удалось сравнить.
+             * @example 14
+             */
+            skus: number;
+            /**
+             * @description Средний рост цены SKU категории, % (простое среднее по SKU, до 0,1).
+             * @example 8
+             */
+            change_percent: number | null;
+            /**
+             * @description Сколько SKU подорожало.
+             * @example 9
+             */
+            rising: number;
+            /**
+             * @description Сколько SKU подешевело.
+             * @example 2
+             */
+            falling: number;
+        };
+        /** @description «Доля промо»: сколько позиций было по акции, по сетям. */
+        PromoShareWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example promo_share
+             * @enum {string}
+             */
+            type: "promo_share";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            total: components["schemas"]["PromoShareTotal"];
+            /** @description Сети — по убыванию доли промо. */
+            chains: components["schemas"]["ChainPromoShare"][];
+        };
+        /** @description Доля промо по всем сетям. */
+        PromoShareTotal: {
+            /**
+             * @description Позиций (SKU в маркете) с ценой.
+             * @example 240
+             */
+            rows: number;
+            /**
+             * @description Из них по акции.
+             * @example 34
+             */
+            promo_rows: number;
+            /**
+             * @description Доля промо, % (до 0,1); `null` — позиций нет.
+             * @example 14.2
+             */
+            share_percent: number | null;
+        };
+        /** @description Доля промо в одной сети. */
+        ChainPromoShare: {
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * @description Позиций (SKU в маркете) с ценой.
+             * @example 240
+             */
+            rows: number;
+            /**
+             * @description Из них по акции.
+             * @example 34
+             */
+            promo_rows: number;
+            /**
+             * @description Доля промо, % (до 0,1); `null` — позиций нет.
+             * @example 14.2
+             */
+            share_percent: number | null;
+        };
+        /** @description «Сравнение регионов»: стоимость корзины в Ташкенте, Самарканде, Фергане… за выбранную волну, только свои регионы. */
+        RegionComparisonWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example region_comparison
+             * @enum {string}
+             */
+            type: "region_comparison";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /** @description Блоки по корзинам недели (по коду корзины). */
+            baskets: components["schemas"]["BasketRegions"][];
+        };
+        /** @description Сравнение регионов по одной корзине. */
+        BasketRegions: {
+            basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * @description SKU, найденных во всех регионах блока.
+             * @example 112
+             */
+            common_skus: number;
+            /** @description Регионы — от самой дорогой корзины к самой дешёвой. */
+            regions: components["schemas"]["RegionBasketCost"][];
+        };
+        /** @description Стоимость корзины в одном регионе. */
+        RegionBasketCost: {
+            region: components["schemas"]["Region"];
+            /**
+             * @description Сравнимая стоимость корзины, сум: сумма медиан цен конкурентов региона по SKU, найденным во всех регионах блока (`common_skus`); `null` — общих SKU нет.
+             * @example 1284000
+             */
+            cost: number | null;
+            /**
+             * @description Стоимость по всем SKU, найденным в регионе (несравнима между регионами, для подсказки), сум.
+             * @example 1301500
+             */
+            cost_all_found: number | null;
+            /**
+             * @description SKU, найденных в регионе.
+             * @example 118
+             */
+            skus_found: number;
+        };
+        /** @description «Покрытие волны»: сколько маркетов собрано и утверждено, по статусам и корзинам. */
+        WaveCoverageWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example wave_coverage
+             * @enum {string}
+             */
+            type: "wave_coverage";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            tasks: components["schemas"]["WaveStatusCounts"];
+            /**
+             * @description Собрано, %: маркеты «Собрано», «На доработке» и «Утверждено» от всех (до 0,1); `null` — заданий нет.
+             * @example 66.7
+             */
+            collected_percent: number | null;
+            /**
+             * @description Утверждено, % от всех заданий (до 0,1); `null` — заданий нет.
+             * @example 42.9
+             */
+            approved_percent: number | null;
+            /**
+             * @description Разных маркетов в заданиях («из 21 маркета»): маркет в нескольких корзинах — один раз.
+             * @example 21
+             */
+            stores: number;
+            /** @description По корзинам недели (по коду корзины). */
+            baskets: components["schemas"]["BasketCoverage"][];
+        };
+        /** @description Покрытие волны одной корзины. */
+        BasketCoverage: {
+            basket: components["schemas"]["DashboardBasketRef"];
+            tasks: components["schemas"]["WaveStatusCounts"];
+            /**
+             * @description Собрано, %: маркеты «Собрано», «На доработке» и «Утверждено» от всех (до 0,1); `null` — заданий нет.
+             * @example 66.7
+             */
+            collected_percent: number | null;
+            /**
+             * @description Утверждено, % от всех заданий (до 0,1); `null` — заданий нет.
+             * @example 42.9
+             */
+            approved_percent: number | null;
+        };
+        /** @description «Рейтинг операторов»: кто сколько собрал, как быстро и с каким качеством — задания волны в своих регионах. */
+        OperatorRatingWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example operator_rating
+             * @enum {string}
+             */
+            type: "operator_rating";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /**
+             * @description Показатель, по которому отсортирован рейтинг.
+             * @example rows
+             * @enum {string}
+             */
+            sort: "rows" | "stores" | "speed" | "quality";
+            /** @description Операторы по показателю `sort` (до `limit`). */
+            operators: components["schemas"]["OperatorScore"][];
+        };
+        /** @description Оператор в рейтинге. */
+        OperatorScore: {
+            operator: components["schemas"]["DashboardPersonRef"];
+            /**
+             * @description Отмечено строк (SKU) в маркетах волны.
+             * @example 560
+             */
+            rows: number;
+            /**
+             * @description Маркетов (заданий), где оператор отмечал строки.
+             * @example 6
+             */
+            stores: number;
+            /**
+             * @description Визитов (взятий маркета) в задания волны.
+             * @example 7
+             */
+            visits: number;
+            /**
+             * @description Среднее время визита, мин: от взятия маркета до последней активности; `null` — визитов нет.
+             * @example 108
+             */
+            average_visit_minutes: number | null;
+            /**
+             * @description Доля строк с предупреждением («Внимание»), % (до 0,1).
+             * @example 2
+             */
+            warning_percent: number | null;
+            /**
+             * @description Доля строк, возвращённых на доработку или поправленных офисом, % (до 0,1).
+             * @example 1.4
+             */
+            error_percent: number | null;
+        };
+        /** @description «Где собирали»: визиты операторов по маркетам и регионам за волну. */
+        OperatorVisitsWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example operator_visits
+             * @enum {string}
+             */
+            type: "operator_visits";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            /**
+             * @description Всего визитов в задания волны.
+             * @example 27
+             */
+            total_visits: number;
+            /** @description Регионы — по убыванию визитов. */
+            regions: components["schemas"]["RegionVisits"][];
+            /** @description Маркеты с наибольшим числом визитов (до `limit`). */
+            stores: components["schemas"]["StoreVisits"][];
+        };
+        /** @description Визиты по региону. */
+        RegionVisits: {
+            region: components["schemas"]["Region"];
+            /**
+             * @description Маркетов с визитами.
+             * @example 7
+             */
+            stores: number;
+            /**
+             * @description Визитов (взятий маркета оператором).
+             * @example 9
+             */
+            visits: number;
+            /**
+             * @description Минут в маркете всего: от взятия до последней активности.
+             * @example 812
+             */
+            minutes: number;
+        };
+        /** @description Визиты в один маркет. */
+        StoreVisits: {
+            /** @description Маркет конкурента. */
+            store: components["schemas"]["AnalyticsNamedRef"];
+            chain: components["schemas"]["AnalyticsChain"];
+            /**
+             * Format: uuid
+             * @description Регион маркета.
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id: string;
+            /**
+             * @description Разных операторов.
+             * @example 2
+             */
+            operators: number;
+            /**
+             * @description Визитов (взятий маркета оператором).
+             * @example 9
+             */
+            visits: number;
+            /**
+             * @description Минут в маркете всего: от взятия до последней активности.
+             * @example 812
+             */
+            minutes: number;
+        };
+        /** @description «Качество ввода»: возвраты на доработку, правки офиса и предупреждения по операторам за волну. */
+        InputQualityWidget: {
+            /**
+             * @description Тип виджета — дискриминатор ответа.
+             * @example input_quality
+             * @enum {string}
+             */
+            type: "input_quality";
+            /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
+            wave: components["schemas"]["WaveWeek"] | null;
+            total: components["schemas"]["InputQualityTotal"];
+            /** @description Операторы с отмеченными строками: больше доля ошибок — выше, затем доля предупреждений (до `limit`). */
+            operators: components["schemas"]["OperatorQuality"][];
+        };
+        /** @description Качество ввода по всем операторам волны. */
+        InputQualityTotal: {
+            /**
+             * @description Отмечено строк.
+             * @example 560
+             */
+            rows: number;
+            /**
+             * @description Строк с предупреждением (отличие от прошлой цены, лишний ноль, 2× от нашей цены).
+             * @example 11
+             */
+            with_warnings: number;
+            /**
+             * @description Строк, возвращённых на доработку.
+             * @example 4
+             */
+            returned: number;
+            /**
+             * @description Строк, где офис поправил цену при проверке.
+             * @example 3
+             */
+            corrected: number;
+            /**
+             * @description Строк с возвратом или правкой (без двойного счёта).
+             * @example 6
+             */
+            errors: number;
+            /**
+             * @description Доля строк с предупреждением, % (до 0,1).
+             * @example 2
+             */
+            warning_percent: number | null;
+            /**
+             * @description Доля ошибок: строки с возвратом или правкой от отмеченных, % (до 0,1).
+             * @example 1.1
+             */
+            error_percent: number | null;
+        };
+        /** @description Качество ввода оператора. */
+        OperatorQuality: {
+            operator: components["schemas"]["DashboardPersonRef"];
+            /**
+             * @description Отмечено строк.
+             * @example 560
+             */
+            rows: number;
+            /**
+             * @description Строк с предупреждением (отличие от прошлой цены, лишний ноль, 2× от нашей цены).
+             * @example 11
+             */
+            with_warnings: number;
+            /**
+             * @description Строк, возвращённых на доработку.
+             * @example 4
+             */
+            returned: number;
+            /**
+             * @description Строк, где офис поправил цену при проверке.
+             * @example 3
+             */
+            corrected: number;
+            /**
+             * @description Строк с возвратом или правкой (без двойного счёта).
+             * @example 6
+             */
+            errors: number;
+            /**
+             * @description Доля строк с предупреждением, % (до 0,1).
+             * @example 2
+             */
+            warning_percent: number | null;
+            /**
+             * @description Доля ошибок: строки с возвратом или правкой от отмеченных, % (до 0,1).
+             * @example 1.1
+             */
+            error_percent: number | null;
+        };
+        /** @description Раскладка дашборда текущего пользователя (BE-7.04). */
+        DashboardLayout: {
+            /** @description Виджеты по порядку показа. */
+            widgets: components["schemas"]["LayoutWidget"][];
+            /**
+             * @description `true` — пользователь раскладку не сохранял, показана раскладка по умолчанию для его роли.
+             * @example false
+             */
+            is_default: boolean;
+            /**
+             * Format: date-time
+             * @description Когда раскладку сохранили; `null` — раскладка по умолчанию.
+             * @example 2026-12-15T07:00:00.000Z
+             */
+            updated_at: string | null;
+        };
+        /** @description Виджет на дашборде: тип, размер (из `sizes` каталога) и фильтры (из `filters` каталога). Порядок — порядок в массиве `widgets`. */
+        LayoutWidget: {
+            /**
+             * @description Id виджета в раскладке (задаёт админка, уникален в раскладке, до 64 символов): ключ для перетаскивания и правки.
+             * @example w-top-risers
+             */
+            id: string;
+            type: components["schemas"]["WidgetType"];
+            size: components["schemas"]["WidgetSize"];
+            filters: components["schemas"]["WidgetFilters"];
+        };
+        /** @description Фильтры виджета: только те, что перечислены у типа в каталоге (`GET /admin/widgets` → `filters`); лишний ключ, отсутствующий обязательный (`required = true`) или неполная неделя — 422. Пустой объект — все по умолчанию. */
+        WidgetFilters: {
+            /**
+             * Format: uuid
+             * @description Регион (`region_id`).
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id?: string;
+            /**
+             * Format: uuid
+             * @description Корзина (`basket_id`).
+             * @example 019a8d2e-4c10-7f00-8000-0000000000b1
+             */
+            basket_id?: string;
+            /**
+             * Format: uuid
+             * @description SKU (`sku_id`).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e40
+             */
+            sku_id?: string;
+            /**
+             * Format: uuid
+             * @description Сеть (`chain_id`).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e50
+             */
+            chain_id?: string;
+            /**
+             * Format: uuid
+             * @description Категория (`category_id`).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5e60
+             */
+            category_id?: string;
+            /**
+             * Format: uuid
+             * @description Одна волна (`wave_id`); не задана вместе с неделей — последняя волна.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id?: string;
+            /**
+             * @description ISO-год недели (`iso_year`), только вместе с `number`.
+             * @example 2026
+             */
+            iso_year?: number;
+            /**
+             * @description Номер волны (`number`), только вместе с `iso_year`.
+             * @example 51
+             */
+            number?: number;
+            /**
+             * @description Последние N недель (`weeks`).
+             * @example 12
+             */
+            weeks?: number;
+            /**
+             * @description С чем сравнивать цену (`compare`).
+             * @example previous_wave
+             * @enum {string}
+             */
+            compare?: "previous_wave" | "month";
+            /**
+             * @description Сколько позиций показать (`limit`).
+             * @example 10
+             */
+            limit?: number;
+            /**
+             * @description Сортировка рейтинга (`sort`).
+             * @example rows
+             * @enum {string}
+             */
+            sort?: "rows" | "stores" | "speed" | "quality";
+        };
+        /** @description Новая раскладка дашборда текущего пользователя (заменяет прежнюю целиком). */
+        SaveDashboardLayout: {
+            /** @description Виджеты по порядку показа (сверху вниз, слева направо), до 24. Пустой массив — пустой дашборд. */
+            widgets: components["schemas"]["LayoutWidget"][];
         };
         /** @description Постраничный список. */
         BasketPage: {
@@ -30580,6 +31995,1509 @@ export interface operations {
             };
             /** @description `NOT_FOUND` — Запрошенный объект не найден. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    promoHistoryList: {
+        parameters: {
+            query: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description SKU, по которому смотрим акции конкурентов. Нет такого SKU — 404. */
+                sku_id: string;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только эта сеть (или базар). Не задана — все конкуренты. */
+                chain_id?: string;
+                /** @description Период — последние N недель (1–104, по умолчанию 12), считая от старта самой поздней видимой волны (с учётом региона и корзины): волны со стартом в (последний старт − N × 7 дней, последний старт]. Относительный период: сохранённый виджет «едет» вместе с новыми волнами. */
+                weeks?: number;
+                /** @description Только эпизоды с этой механикой (тип промо). На сводку частоты не влияет. */
+                promo_type_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Эпизоды акций и сводка частоты. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoHistory"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsCatalogCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Виджеты. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetCatalog"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsPricesSkuPriceHistoryData: {
+        parameters: {
+            query: {
+                /** @description SKU виджета (обязателен). Нет такого SKU — 404. */
+                sku_id: string;
+                /** @description Только эта сеть (или базар). Не задана — все конкуренты. */
+                chain_id?: string;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Период — последние N недель (1–104, по умолчанию 12), считая от старта самой поздней видимой волны (с учётом региона и корзины): волны со стартом в (последний старт − N × 7 дней, последний старт]. Относительный период: сохранённый виджет «едет» вместе с новыми волнами. */
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkuPriceHistoryWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsPricesSkuChainPricesData: {
+        parameters: {
+            query: {
+                /** @description SKU виджета (обязателен). Нет такого SKU — 404. */
+                sku_id: string;
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkuChainPricesWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsPricesTopRisersData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Только SKU этой категории. */
+                category_id?: string;
+                /** @description С чем сравнивать: `previous_wave` — прошлая волна той же корзины (по умолчанию), `month` — волна той же корзины не позже чем за 4 недели до текущей. Сравниваются цены одного SKU в одном маркете в обеих волнах. */
+                compare?: "previous_wave" | "month";
+                /** @description Сколько позиций показать: 1–50, по умолчанию 10. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopRisersWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsPricesCompetitorPromosData: {
+        parameters: {
+            query: {
+                /** @description SKU, по которому смотрим акции конкурентов. Нет такого SKU — 404. */
+                sku_id: string;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только эта сеть (или базар). Не задана — все конкуренты. */
+                chain_id?: string;
+                /** @description Период — последние N недель (1–104, по умолчанию 12), считая от старта самой поздней видимой волны (с учётом региона и корзины): волны со стартом в (последний старт − N × 7 дней, последний старт]. Относительный период: сохранённый виджет «едет» вместе с новыми волнами. */
+                weeks?: number;
+                /** @description Сколько позиций показать: 1–50, по умолчанию 10. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompetitorPromosWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsBasketsBasketCostData: {
+        parameters: {
+            query?: {
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Период — последние N недель (1–104, по умолчанию 12), считая от старта самой поздней видимой волны (с учётом региона и корзины): волны со стартом в (последний старт − N × 7 дней, последний старт]. Относительный период: сохранённый виджет «едет» вместе с новыми волнами. */
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BasketCostWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsBasketsCategoryPricesData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description С чем сравнивать: `previous_wave` — прошлая волна той же корзины (по умолчанию), `month` — волна той же корзины не позже чем за 4 недели до текущей. Сравниваются цены одного SKU в одном маркете в обеих волнах. */
+                compare?: "previous_wave" | "month";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryPricesWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsBasketsPromoShareData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoShareWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsBasketsRegionComparisonData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegionComparisonWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsBasketsWaveCoverageData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WaveCoverageWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsOperatorsOperatorRatingData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Сколько позиций показать: 1–50, по умолчанию 10. */
+                limit?: number;
+                /** @description Показатель рейтинга: `rows` — больше проверено SKU (по умолчанию), `stores` — больше маркетов, `speed` — меньше минут на визит, `quality` — меньше доля ошибок. При равенстве — по ФИО. */
+                sort?: "rows" | "stores" | "speed" | "quality";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorRatingWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsOperatorsOperatorVisitsData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Сколько позиций показать: 1–50, по умолчанию 10. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorVisitsWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    widgetsOperatorsInputQualityData: {
+        parameters: {
+            query?: {
+                /** @description Одна волна (одна корзина). Нельзя вместе с `iso_year`/`number`. Нет такой волны — 404; у волны нет заданий в своих регионах — 403. */
+                wave_id?: string;
+                /** @description ISO-год недели старта. Передаётся вместе с `number`; оба не заданы — последняя волна. */
+                iso_year?: number;
+                /** @description Номер волны = ISO-неделя старта (Q-07): волны всех корзин этой недели. Передаётся вместе с `iso_year`. */
+                number?: number;
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+                /** @description Только волны этой корзины. Не задана — все корзины. */
+                basket_id?: string;
+                /** @description Сколько позиций показать: 1–50, по умолчанию 10. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Данные виджета. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputQualityWidget"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardLayoutGet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Раскладка дашборда. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardLayout"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardLayoutSave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveDashboardLayout"];
+            };
+        };
+        responses: {
+            /** @description Раскладка дашборда. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardLayout"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dashboardLayoutReset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Раскладка дашборда. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardLayout"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
