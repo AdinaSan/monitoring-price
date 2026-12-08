@@ -46,6 +46,7 @@ export function useApplyImport(kind: ImportKind) {
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: ["baskets"] });
       void client.invalidateQueries({ queryKey: ["catalog"] });
+      void client.invalidateQueries({ queryKey: ["indexes"] });
     },
   });
 }

@@ -19,6 +19,16 @@ export function ImportRowValues({ row }: { row: ImportRowView }) {
       </span>
     );
   }
+  if (row.history) {
+    const { our_price: price, prices } = row.history;
+    const found = prices.filter((item) => item.price !== null).length;
+    return (
+      <span className="text-label text-text-secondary tnum">
+        {t("baskets.col_price")}: {money(price, locale)} ·{" "}
+        {t("xlsx_import.history_prices", { found, total: prices.length })}
+      </span>
+    );
+  }
   if (row.sku) {
     return (
       <span className="text-label text-text-secondary tnum">

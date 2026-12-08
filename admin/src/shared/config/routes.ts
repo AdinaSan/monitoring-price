@@ -5,6 +5,7 @@ export const ROUTES = {
   photos: "/photos",
   export: "/export",
   indexes: "/indexes",
+  indexesHistoryImport: "/indexes/history/import",
   operators: "/operators",
   operator: "/operators/:id",
   settings: "/settings",
@@ -34,6 +35,9 @@ export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 /** Адрес корзины и экрана загрузки её версии. */
 export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;
 export const basketImportPath = (id: string): string => `${basketPath(id)}/import`;
+
+/** «Индексы» на вкладке прошлых волн. */
+export const indexesHistoryPath = `${ROUTES.indexes}?tab=history`;
 
 /** Статья раздела «Обучение». */
 export const helpPath = (slug: string): string => `${ROUTES.help}/${slug}`;

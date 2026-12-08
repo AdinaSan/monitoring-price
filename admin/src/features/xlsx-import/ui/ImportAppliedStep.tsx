@@ -1,7 +1,8 @@
 import { appIcons, Button, EmptyState } from "@pm/ui";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { basketPath, ROUTES } from "@/shared/config/routes";
+import { basketPath, indexesHistoryPath, ROUTES } from "@/shared/config/routes";
 import type { ImportKind, ImportView } from "../model/import-view";
 
 interface ImportAppliedStepProps {
@@ -10,41 +11,63 @@ interface ImportAppliedStepProps {
   onAgain: () => void;
 }
 
-/** После применения: что изменилось (новая и заменённая версия или счётчики справочника) и переходы дальше. */
-export function ImportAppliedStep({ kind, view, onAgain }: ImportAppliedStepProps) {
-  const { t } = useTranslation();
+/** Что изменилось: новая версия корзины, счётчики справочника или загруженная прошлая волна. */
+function describe(t: TFunction, view: ImportView): string {
+  const history = view.history?.result;
+  if (history) {
+    return t("xlsx_import.applied_history", {
+      number: view.history?.number ?? 0,
+      skus: history.skus,
+      found: history.prices_found,
+      total: history.prices_total,
+    });
+  }
   const result = view.basket?.result;
-  const description = result
-    ? t("xlsx_import.applied_basket", {
-        version: result.version.version,
-        count: result.items_count,
-        replaced: result.superseded_version
-          ? t("xlsx_import.applied_replaced", { version: result.superseded_version.version })
-          : "",
-      })
-    : t("xlsx_import.applied_sku", {
-        created: view.skuResult?.created ?? 0,
-        updated: view.skuResult?.updated ?? 0,
-        unchanged: view.skuResult?.unchanged ?? 0,
-      });
+  if (result) {
+    return t("xlsx_import.applied_basket", {
+      version: result.version.version,
+      count: result.items_count,
+      replaced: result.superseded_version
+        ? t("xlsx_import.applied_replaced", { version: result.superseded_version.version })
+        : "",
+    });
+  }
+  const sku = t("xlsx_import.applied_sku", {
+    created: view.skuResult?.created ?? 0,
+    updated: view.skuResult?.updated ?? 0,
+    unchanged: view.skuResult?.unchanged ?? 0,
+  });
   // Новые категории (созданные по названию из файла) — отдельной фразой.
   const newCategories = view.skuResult?.categories_created ?? 0;
-  const categoriesNote =
-    newCategories > 0
-      ? ` ${t("xlsx_import.applied_sku_categories", { count: newCategories })}`
-      : "";
+  return newCategories > 0
+    ? `${sku} ${t("xlsx_import.applied_sku_categories", { count: newCategories })}`
+    : sku;
+}
+
+const OPEN_LABEL = {
+  sku: "xlsx_import.open_catalog",
+  basket: "xlsx_import.open_basket",
+  history: "xlsx_import.open_indexes",
+} as const satisfies Record<ImportKind["type"], string>;
+
+function openPath(kind: ImportKind): string {
+  if (kind.type === "basket") return basketPath(kind.basketId);
+  return kind.type === "history" ? indexesHistoryPath : ROUTES.settingsSkus;
+}
+
+/** После применения: итог и переходы дальше. */
+export function ImportAppliedStep({ kind, view, onAgain }: ImportAppliedStepProps) {
+  const { t } = useTranslation();
   return (
     <EmptyState
       tone="success"
       icon={appIcons.success}
       title={t("xlsx_import.applied_title")}
-      description={`${description}${categoriesNote}`}
+      description={describe(t, view)}
       actions={
         <>
           <Button asChild>
-            <Link to={kind.type === "basket" ? basketPath(kind.basketId) : ROUTES.settingsSkus}>
-              {t(kind.type === "basket" ? "xlsx_import.open_basket" : "xlsx_import.open_catalog")}
-            </Link>
+            <Link to={openPath(kind)}>{t(OPEN_LABEL[kind.type])}</Link>
           </Button>
           <Button variant="secondary" onClick={onAgain}>
             {t("xlsx_import.upload_next")}
