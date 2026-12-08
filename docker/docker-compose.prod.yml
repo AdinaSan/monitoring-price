@@ -66,6 +66,16 @@ services:
   postgres:
     image: postgres:${POSTGRES_VERSION:-19}
     restart: unless-stopped
+    # Планировщик под SSD и память контейнера (BE-6.03, docs/testing/performance.md): без этого
+    # запрос прошлой цены в списке SKU растёт линейно с историей заданий.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-256MB}
+      - -c
+      - effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-768MB}
+      - -c
+      - random_page_cost=${POSTGRES_RANDOM_PAGE_COST:-1.1}
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-price_monitoring}
       POSTGRES_USER: ${POSTGRES_USER:-pm}
