@@ -26,6 +26,7 @@ import {
   stores,
 } from '../../../database/schema';
 import type { RegionScope } from '../../access/region-scope';
+import { LOCALIZED_PLACE_COLUMNS } from '../shared/localized-names';
 import { likePattern } from '../shared/location-errors';
 import { type RecordStatus, statusCondition } from '../shared/record-status';
 
@@ -38,6 +39,7 @@ const STORE_COLUMNS = {
   cityNameRu: cities.nameRu,
   regionId: cities.regionId,
   regionNameRu: regions.nameRu,
+  ...LOCALIZED_PLACE_COLUMNS,
   name: stores.name,
   address: stores.address,
   ourStoreId: stores.ourStoreId,
@@ -118,16 +120,6 @@ export class StoresRepository {
   async find(id: string, executor: DbExecutor = this.db) {
     const [row] = await this.select(eq(stores.id, id), executor);
     return row;
-  }
-
-  /** Действующие корзины, привязанные к маркету (только чтение `basket_stores`). */
-  boundBaskets(storeId: string) {
-    return this.db
-      .select({ id: baskets.id, code: baskets.code, name: baskets.name })
-      .from(basketStores)
-      .innerJoin(baskets, eq(baskets.id, basketStores.basketId))
-      .where(and(eq(basketStores.storeId, storeId), isNull(baskets.archivedAt)))
-      .orderBy(asc(baskets.code));
   }
 
   async findChain(id: string) {

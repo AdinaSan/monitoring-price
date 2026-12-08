@@ -15,6 +15,8 @@ export const HttpHeader = {
   Origin: 'Origin',
   /** Резервный источник, если браузер не прислал Origin. */
   Referer: 'Referer',
+  /** Имя файла выгрузки/шаблона; нужен браузеру на другом домене (CORS `exposedHeaders`). */
+  ContentDisposition: 'Content-Disposition',
   Host: 'Host',
   UserAgent: 'User-Agent',
 } as const;

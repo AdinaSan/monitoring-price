@@ -26,6 +26,8 @@ export class RegionStoresService {
     return (await this.repository.list(basketId)).map((row) => ({
       region_id: row.regionId,
       region_name_ru: row.regionNameRu,
+      region_name_uz: row.regionNameUz,
+      region_name_en: row.regionNameEn,
       our_store: {
         id: row.ourStoreId,
         code: row.ourStoreCode,

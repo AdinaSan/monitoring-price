@@ -30,7 +30,7 @@ export function configureApp(
   app.enableCors({
     origin: config.get('CORS_ORIGINS'),
     credentials: true,
-    exposedHeaders: [HttpHeader.RequestId],
+    exposedHeaders: [HttpHeader.RequestId, HttpHeader.ContentDisposition],
   });
   app.disable(EXPRESS_POWERED_BY_SETTING);
   // BE-6.02: за прокси (Caddy) `req.ip` — адрес клиента из X-Forwarded-For (лимиты, журнал входов).

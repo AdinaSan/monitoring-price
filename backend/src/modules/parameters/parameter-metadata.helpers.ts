@@ -16,7 +16,7 @@ export interface Options {
 export function meta(
   group: ParameterGroup,
   label: ParameterLabel,
-  description: string,
+  description: ParameterLabel,
   options: Options = {},
 ): ParameterMetadata {
   return {

@@ -14,6 +14,7 @@ import { diffFields } from '../audit/audit-diff';
 import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
 import { ParametersService } from '../parameters/parameters.service';
+import type { BasketOwnerCandidateList } from './dto/basket-owners.dto';
 import type { Basket } from './dto/basket.dto';
 import type {
   CreateBasketRequest,
@@ -64,6 +65,18 @@ export class BasketsService {
     return {
       items: await Promise.all(rows.map((row) => this.present(row))),
       meta: toPaginationMeta(query, total),
+    };
+  }
+
+  /** Сотрудники офиса, которых можно назначить ответственными (те же, что принимает `assertOwner`). */
+  async ownerCandidates(): Promise<BasketOwnerCandidateList> {
+    const rows = await this.repository.listOwnerCandidates();
+    return {
+      items: rows.map((row) => ({
+        id: row.id,
+        full_name: row.fullName,
+        role: row.role,
+      })),
     };
   }
 

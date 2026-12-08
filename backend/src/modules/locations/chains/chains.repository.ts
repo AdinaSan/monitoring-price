@@ -1,5 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, count, eq, ilike, isNull, type SQL, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  count,
+  eq,
+  ilike,
+  inArray,
+  isNull,
+  type SQL,
+  sql,
+} from 'drizzle-orm';
 import type { ChainKind } from '../../../common/enums';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database, DbExecutor } from '../../../database/database.types';
@@ -23,6 +33,7 @@ export type ChainRow = NonNullable<
 export interface ChainListFilter {
   kind?: ChainKind;
   search?: string;
+  ids?: readonly string[];
   status: RecordStatus;
   limit: number;
   offset: number;
@@ -45,6 +56,9 @@ export class ChainsRepository {
       filter.search === undefined
         ? undefined
         : ilike(chains.name, likePattern(filter.search)),
+      filter.ids === undefined
+        ? undefined
+        : inArray(chains.id, [...filter.ids]),
     );
     const [rows, [total]] = await Promise.all([
       this.select(where).limit(filter.limit).offset(filter.offset),

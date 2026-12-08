@@ -27,6 +27,13 @@ import { OFFICE_ROLES } from '../access/permission.enum';
 import { BasketArchiveFilter } from './baskets.constants';
 import { containsPattern } from './search-pattern';
 
+/** Действующий сотрудник офиса: роль офисная, учётная запись активна и не в архиве. */
+const ACTIVE_OFFICE_USER = and(
+  inArray(users.role, [...OFFICE_ROLES]),
+  eq(users.status, UserStatus.Active),
+  isNull(users.archivedAt),
+);
+
 export type BasketRow = typeof baskets.$inferSelect;
 export type ScheduleRow = typeof basketSchedules.$inferSelect;
 export type BasketInsert = Pick<
@@ -141,15 +148,17 @@ export class BasketsRepository {
     const [row] = await this.db
       .select({ id: users.id })
       .from(users)
-      .where(
-        and(
-          eq(users.id, id),
-          inArray(users.role, [...OFFICE_ROLES]),
-          eq(users.status, UserStatus.Active),
-          isNull(users.archivedAt),
-        ),
-      );
+      .where(and(eq(users.id, id), ACTIVE_OFFICE_USER));
     return row !== undefined;
+  }
+
+  /** Все действующие сотрудники офиса по алфавиту — список выбора «Ответственный». */
+  listOwnerCandidates() {
+    return this.db
+      .select({ id: users.id, fullName: users.fullName, role: users.role })
+      .from(users)
+      .where(ACTIVE_OFFICE_USER)
+      .orderBy(asc(users.fullName), asc(users.id));
   }
 
   private query(executor: DbExecutor) {

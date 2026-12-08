@@ -9,6 +9,7 @@ import { StorePairValidator } from './stores/store-pair.validator';
 import { StorePairingService } from './stores/store-pairing.service';
 import { StoreRoleService } from './stores/store-role.service';
 import { StoresController } from './stores/stores.controller';
+import { StoresBoundBasketsRepository } from './stores/stores-bound-baskets.repository';
 import { StoresRepository } from './stores/stores.repository';
 import { StoresService } from './stores/stores.service';
 
@@ -21,6 +22,7 @@ import { StoresService } from './stores/stores.service';
     ChainsRepository,
     ChainsService,
     StoresRepository,
+    StoresBoundBasketsRepository,
     StorePairValidator,
     StoresService,
     StorePairingService,

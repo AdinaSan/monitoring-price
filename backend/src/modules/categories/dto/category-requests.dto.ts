@@ -1,3 +1,4 @@
+import { IdsQuerySchema } from '../../../common/dto/id-list.dto';
 import { z } from 'zod';
 import { ArchiveFilterSchema } from '../../../common/dto/archive-filter.dto';
 import { PaginationQuerySchema } from '../../../common/dto/pagination.dto';
@@ -30,6 +31,7 @@ export const ListCategoriesQuerySchema = PaginationQuerySchema.extend({
     description: 'Фильтр по группе PI.',
   }),
   archive: ArchiveFilterSchema,
+  ids: IdsQuerySchema,
 });
 
 export type ListCategoriesQuery = z.infer<typeof ListCategoriesQuerySchema>;

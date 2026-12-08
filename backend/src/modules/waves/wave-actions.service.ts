@@ -18,10 +18,33 @@ import {
   GenerationTrigger,
   WaveGenerator,
 } from './generation/wave-generator.service';
-import { WavePlanner } from './planning/wave-planner.service';
+import {
+  type BasketPreview,
+  WavePlanner,
+} from './planning/wave-planner.service';
 import { WavesService } from './queries/waves.service';
 import { formatLocalDate } from './schedule/local-date';
 import { manualWindow } from './schedule/wave-window';
+
+function toNextWavePreview({
+  row,
+  blockers,
+  preview,
+}: BasketPreview): NextWavePreview {
+  const window = preview?.window ?? null;
+  return {
+    basket_id: row.basketId,
+    frequency: row.schedule?.frequency ?? null,
+    blockers,
+    due_now: preview?.dueNow ?? false,
+    iso_year: window?.isoYear ?? null,
+    number: window?.week ?? null,
+    start_date: window === null ? null : formatLocalDate(window.startDate),
+    starts_at: window?.startsAt.toISOString() ?? null,
+    ends_at: window?.endsAt.toISOString() ?? null,
+    collection_days: row.schedule?.collectionDays ?? null,
+  };
+}
 
 /**
  * Действия с волнами из админки: превью следующей волны корзины (BE-2.06), ручное
@@ -44,20 +67,13 @@ export class WaveActionsService {
     if (found === undefined) {
       throw new DomainException(ErrorCode.NOT_FOUND);
     }
-    const { row, blockers, preview } = found;
-    const window = preview?.window ?? null;
-    return {
-      basket_id: basketId,
-      frequency: row.schedule?.frequency ?? null,
-      blockers,
-      due_now: preview?.dueNow ?? false,
-      iso_year: window?.isoYear ?? null,
-      number: window?.week ?? null,
-      start_date: window === null ? null : formatLocalDate(window.startDate),
-      starts_at: window?.startsAt.toISOString() ?? null,
-      ends_at: window?.endsAt.toISOString() ?? null,
-      collection_days: row.schedule?.collectionDays ?? null,
-    };
+    return toNextWavePreview(found);
+  }
+
+  /** Превью следующих волн нескольких корзин (все, если список не задан) — для списка корзин одним запросом. */
+  async nextWaves(basketIds?: readonly string[]): Promise<NextWavePreview[]> {
+    const found = await this.planner.previewMany(this.clock.now(), basketIds);
+    return found.map(toNextWavePreview);
   }
 
   /**

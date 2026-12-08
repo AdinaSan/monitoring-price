@@ -73,6 +73,7 @@ const NAME_KEY = sql<string>`lower(regexp_replace(btrim(${categories.nameRu}), '
 export interface CategoryListFilter {
   search?: string;
   productGroup?: ProductGroup;
+  ids?: readonly string[];
   archive: ArchiveFilter;
   limit: number;
   offset: number;
@@ -213,6 +214,9 @@ export class CategoriesRepository {
         : filter.archive === ArchiveFilter.Archived
           ? isNotNull(categories.archivedAt)
           : undefined,
+      filter.ids === undefined
+        ? undefined
+        : inArray(categories.id, [...filter.ids]),
       filter.productGroup === undefined
         ? undefined
         : eq(categories.productGroup, filter.productGroup),

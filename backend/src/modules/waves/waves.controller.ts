@@ -22,6 +22,10 @@ import {
 import {
   type CloseWaveResult,
   CloseWaveResultSchema,
+  type NextWavesQuery,
+  NextWavesQuerySchema,
+  type NextWavesResponse,
+  NextWavesResponseSchema,
 } from './dto/wave-actions.dto';
 import {
   type ListWaveTasksQuery,
@@ -33,6 +37,7 @@ import {
   WaveTaskPageSchema,
 } from './dto/wave-task.dto';
 import {
+  NEXT_WAVE_EXAMPLE,
   WAVE_DETAIL_EXAMPLE,
   WAVE_RESPONSE_EXAMPLE,
   WAVE_TASK_EXAMPLE,
@@ -64,6 +69,27 @@ export class WavesController {
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<Paginated<Wave>> {
     return this.waves.list(query, admin.regionScope);
+  }
+
+  /** Объявлен раньше `:id`, иначе `next` разбирался бы как id волны. */
+  @Get('next')
+  @RequirePermissions(Permission.DashboardView)
+  @ApiOperation({
+    summary: 'Следующие волны корзин',
+    description: WAVES_DOCS.nextWaves,
+  })
+  @ApiOkResponse({
+    description: 'Превью следующих волн по корзинам.',
+    standardSchema: NextWavesResponseSchema,
+    example: { items: [NEXT_WAVE_EXAMPLE] },
+  })
+  @ApiStandardErrors()
+  nextWaves(
+    @Query({ schema: NextWavesQuerySchema }) query: NextWavesQuery,
+  ): Promise<NextWavesResponse> {
+    return this.actions
+      .nextWaves(query.basket_ids)
+      .then((items) => ({ items }));
   }
 
   @Get(':id')

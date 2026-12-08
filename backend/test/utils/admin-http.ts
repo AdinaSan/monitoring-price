@@ -30,3 +30,7 @@ const ItemsSchema = z.object({ items: z.array(IdSchema) });
 export const idOf = (body: unknown): string => IdSchema.parse(body).id;
 export const idsOf = (body: unknown): string[] =>
   ItemsSchema.parse(body).items.map((item) => item.id);
+
+/** Элементы `items` ответа-списка, разобранные схемой элемента (без приведения типов). */
+export const itemsOf = <T extends z.ZodType>(body: unknown, item: T) =>
+  z.object({ items: z.array(item) }).parse(body).items;

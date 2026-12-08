@@ -1654,6 +1654,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/our-stores/{id}/prices/missing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Позиции корзин без цены магазина
+         * @description Постраничный список позиций корзин, для которых у нашего магазина **ещё нет цены** (чтобы создать её, передайте `basket_item_id` в `PUT /our-stores/{id}/prices`).
+         *
+         *     - Кто вызывает: любая офисная роль в зоне региона магазина (чужой регион — 403 `FORBIDDEN`, `region_not_allowed`).
+         *     - Фильтры те же, что у списка цен: корзина, `version=active|all` (по умолчанию только активные версии), поиск по коду и названию SKU. Позиции архивных корзин не показываются.
+         *     - Строка исчезает из списка, как только цена создана; удалённая цена снова попадает сюда.
+         */
+        get: operations["ourStorePricesListMissing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/our-stores/{id}/prices/{basketItemId}": {
         parameters: {
             query?: never;
@@ -3105,6 +3129,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/baskets/owner-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Кандидаты в ответственные за корзину
+         * @description Сотрудники офиса, которых можно выбрать в поле «Ответственный» формы корзины (`owner_id`).
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
+         *     - Список без постраничности: все действующие сотрудники офиса (менеджеры, утверждающие, суперадмины; не отключены и не в архиве) по алфавиту ФИО, с ролью. Это ровно те, кого принимает `owner_id` при создании и изменении корзины (иначе 404 `NOT_FOUND`, `details.field = owner_id`).
+         *     - Отдельно от `GET /admin/users`: тот раздел доступен только с правом `users.manage`, а корзинами управляет `settings.manage`.
+         */
+        get: operations["basketsOwnerCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets/{id}": {
         parameters: {
             query?: never;
@@ -3550,7 +3598,8 @@ export interface paths {
          *     - Форма: файл xlsx и `our_store_id` — магазин Korzinka, чьи цены в файле.
          *     - Колонки как в файле корзины: «Сап код», «Розн цена Korzinka», «Цена без промо Korzinka» (необязательна); остальные не читаются.
          *     - Цена записывается в версию корзины для SKU версии; уже заданная цена магазина заменяется. SKU, которых нет в версии, — в `skipped`.
-         *     - Ошибка в ячейке (не число, цена ≤ 0, пустая цена) — 422 `VALIDATION_FAILED`, путь `rows.<строка>.<колонка>`; файл не применяется.
+         *     - Ошибка в ячейке (не число, цена ≤ 0, пустая цена) — 422 `VALIDATION_FAILED`; файл не применяется. Адрес ошибки — `details.fields[].path` вида `rows.<строка>.<колонка>`: `<строка>` — номер строки Excel (с 1, как в файле), `<колонка>` — ключ колонки шаблона (`sap_code`, `our_price`, `our_regular_price`), `code` — причина (`invalid_number`, `must_be_positive`, `value_required`…). Показываются первые 50 ошибок.
+         *     - Колонки файла: в ответе `columns` — какие распознаны (`mapped`), какие пропущены (`ignored`) и каких необязательных нет (`missing`).
          */
         post: operations["regionPricesImportImport"];
         delete?: never;
@@ -3575,6 +3624,29 @@ export interface paths {
          *     - Номер волны — ISO-неделя старта (Q-07): фильтр `iso_year` + `number` даёт волны всех корзин одной недели.
          */
         get: operations["wavesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/waves/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Следующие волны корзин
+         * @description Следующие волны **нескольких корзин за один запрос** — чтобы список корзин показывал дату следующей волны без запроса на каждую строку.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`), список корзин.
+         *     - `basket_ids` — uuid через запятую (до 100); не задан — все корзины. Каждый элемент — то же, что `GET /admin/baskets/{id}/next-wave` (поля `blockers`, `due_now`, даты старта и срока); элементы идут по коду корзины, несуществующие id пропускаются.
+         */
+        get: operations["wavesNextWaves"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4154,10 +4226,20 @@ export interface components {
             group: components["schemas"]["ParameterGroup"];
             label: components["schemas"]["ParameterLabel"];
             /**
-             * @description Что делает параметр и откуда взято значение по умолчанию (ТЗ, решённые вопросы).
+             * @description Что делает параметр и откуда взято значение по умолчанию (ТЗ, решённые вопросы). Русский; переводы — `description_uz`, `description_en`.
              * @example Через сколько минут без активности маркет автоматически освобождается.
              */
             description: string;
+            /**
+             * @description Пояснение параметра на узбекском (новая латиница).
+             * @example Faollik bölmasa, dökon neça daqiqadan keyin avtomatik böşatiladi.
+             */
+            description_uz: string;
+            /**
+             * @description Пояснение параметра на английском.
+             * @example After how many minutes of inactivity a store is released automatically.
+             */
+            description_en: string;
             value_type: components["schemas"]["SystemParameterType"];
             value: components["schemas"]["ParameterValue"];
             /** @description Значение по умолчанию (из ТЗ или решённого вопроса). */
@@ -6266,6 +6348,16 @@ export interface components {
              */
             city_name_ru: string;
             /**
+             * @description Название города на узбекском (латиница; если перевода нет — русское название).
+             * @example Toşkent
+             */
+            city_name_uz: string;
+            /**
+             * @description Название города на английском (если перевода нет — русское название).
+             * @example Tashkent
+             */
+            city_name_en: string;
+            /**
              * Format: uuid
              * @description Регион маркета (по городу) — по нему применяется зона видимости.
              * @example 0194a1b2-0000-7000-8000-000000000001
@@ -6276,6 +6368,16 @@ export interface components {
              * @example г. Ташкент
              */
             region_name_ru: string;
+            /**
+             * @description Название региона на узбекском (латиница).
+             * @example Toşkent ş.
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона на английском.
+             * @example Tashkent city
+             */
+            region_name_en: string;
             /**
              * @description Название маркета.
              * @example Makro Юнусабад
@@ -6368,6 +6470,16 @@ export interface components {
              */
             city_name_ru: string;
             /**
+             * @description Название города на узбекском (латиница; если перевода нет — русское название).
+             * @example Toşkent
+             */
+            city_name_uz: string;
+            /**
+             * @description Название города на английском (если перевода нет — русское название).
+             * @example Tashkent
+             */
+            city_name_en: string;
+            /**
              * Format: uuid
              * @description Регион маркета (по городу) — по нему применяется зона видимости.
              * @example 0194a1b2-0000-7000-8000-000000000001
@@ -6378,6 +6490,16 @@ export interface components {
              * @example г. Ташкент
              */
             region_name_ru: string;
+            /**
+             * @description Название региона на узбекском (латиница).
+             * @example Toşkent ş.
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона на английском.
+             * @example Tashkent city
+             */
+            region_name_en: string;
             /**
              * @description Название маркета.
              * @example Makro Юнусабад
@@ -6434,7 +6556,53 @@ export interface components {
              * @example KVI
              */
             name: string;
+            /** @description Текущая волна корзины — последняя по старту (активная, а если её нет — последняя закрытая); `null` — у корзины ещё не было волн. */
+            current_wave: components["schemas"]["BoundBasketWave"] | null;
         };
+        /** @description Волна корзины и состояние маркета в ней. */
+        BoundBasketWave: {
+            /**
+             * Format: uuid
+             * @description Id волны.
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            id: string;
+            /**
+             * @description ISO-год недели старта волны.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны (ISO-неделя старта).
+             * @example 50
+             */
+            number: number;
+            status: components["schemas"]["WaveStatus"];
+            /**
+             * Format: date-time
+             * @description Старт волны, ISO 8601.
+             * @example 2026-12-06T19:00:00.000Z
+             */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description Срок сбора, ISO 8601.
+             * @example 2026-12-09T19:00:00.000Z
+             */
+            ends_at: string;
+            /**
+             * @description Статус этого маркета в волне; `null` — задания нет (маркет привязан к корзине после старта волны).
+             * @example not_started
+             * @enum {string|null}
+             */
+            task_status: "not_started" | "in_progress" | "collected" | "rework" | "approved" | "not_collected" | null;
+        };
+        /**
+         * @description Статус волны: `active` — идёт сбор, `closed` — закрыта (по сроку или досрочно).
+         * @example active
+         * @enum {string}
+         */
+        WaveStatus: "active" | "closed";
         /** @description Новый маркет конкурента или базар. */
         CreateStoreRequest: {
             /**
@@ -6551,6 +6719,16 @@ export interface components {
              */
             city_name_ru: string;
             /**
+             * @description Название города на узбекском (латиница; если перевода нет — русское название).
+             * @example Toşkent
+             */
+            city_name_uz: string;
+            /**
+             * @description Название города на английском (если перевода нет — русское название).
+             * @example Tashkent
+             */
+            city_name_en: string;
+            /**
              * Format: uuid
              * @description Регион магазина (по городу).
              * @example 0194a1b2-0000-7000-8000-000000000001
@@ -6561,6 +6739,16 @@ export interface components {
              * @example г. Ташкент
              */
             region_name_ru: string;
+            /**
+             * @description Название региона на узбекском (латиница).
+             * @example Toşkent ş.
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона на английском.
+             * @example Tashkent city
+             */
+            region_name_en: string;
             /**
              * @description Адрес; `null` — не указан.
              * @example г. Ташкент, ул. Бунёдкор, 12
@@ -6613,6 +6801,16 @@ export interface components {
              */
             city_name_ru: string;
             /**
+             * @description Название города на узбекском (латиница; если перевода нет — русское название).
+             * @example Toşkent
+             */
+            city_name_uz: string;
+            /**
+             * @description Название города на английском (если перевода нет — русское название).
+             * @example Tashkent
+             */
+            city_name_en: string;
+            /**
              * Format: uuid
              * @description Регион магазина (по городу).
              * @example 0194a1b2-0000-7000-8000-000000000001
@@ -6623,6 +6821,16 @@ export interface components {
              * @example г. Ташкент
              */
             region_name_ru: string;
+            /**
+             * @description Название региона на узбекском (латиница).
+             * @example Toşkent ş.
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона на английском.
+             * @example Tashkent city
+             */
+            region_name_en: string;
             /**
              * @description Адрес; `null` — не указан.
              * @example г. Ташкент, ул. Бунёдкор, 12
@@ -6810,6 +7018,76 @@ export interface components {
              * @example 2026-12-07T10:00:00.000Z
              */
             updated_at: string;
+        };
+        /** @description Постраничный список. */
+        OurStorePriceGapPage: {
+            /** @description Элементы текущей страницы. */
+            items: components["schemas"]["OurStorePriceGap"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Позиция корзины (SKU в версии), для которой у нашего магазина ещё нет цены. `basket_item_id` передаётся в `PUT /our-stores/{id}/prices`, чтобы создать цену. */
+        OurStorePriceGap: {
+            /**
+             * Format: uuid
+             * @description Строка корзины (SKU в версии корзины), к которой относится цена.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_item_id: string;
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-0000-7000-8000-0000000000a1
+             */
+            sku_id: string;
+            /**
+             * @description Код SKU (SAP).
+             * @example 104233
+             */
+            sku_code: string;
+            /**
+             * @description Название SKU.
+             * @example Молоко 3.2% 1 л
+             */
+            sku_name: string;
+            /**
+             * Format: uuid
+             * @description Корзина.
+             * @example 0194a1b2-0000-7000-8000-000000000091
+             */
+            basket_id: string;
+            /**
+             * @description Код корзины.
+             * @example FIRST_PRICE
+             */
+            basket_code: string;
+            /**
+             * @description Название корзины.
+             * @example First Price
+             */
+            basket_name: string;
+            /**
+             * Format: uuid
+             * @description Версия корзины, в которой стоит строка.
+             * @example 0194a1b2-0000-7000-8000-000000000081
+             */
+            version_id: string;
+            /**
+             * @description Номер версии корзины.
+             * @example 3
+             */
+            version: number;
+            /**
+             * @description Статус версии: `draft`, `active`, `superseded` (цены заменённых версий — история).
+             * @example active
+             * @enum {string}
+             */
+            version_status: "draft" | "active" | "superseded";
+            /**
+             * Format: date
+             * @description Срок нашей акции из строки корзины (только чтение; задаётся при загрузке корзины); `null` — не указан.
+             * @example 2026-12-31
+             */
+            our_promo_until: string | null;
         };
         /** @description Массовое сохранение цен нашего магазина (идемпотентно: повтор с теми же данными ничего не меняет). */
         UpsertOurStorePricesRequest: {
@@ -7020,6 +7298,11 @@ export interface components {
              * @example 3
              */
             km_number: number | null;
+            /**
+             * @description В скольких действующих (не архивных) корзинах SKU состоит в активной версии; `0` — ни в одной.
+             * @example 2
+             */
+            baskets_count: number;
             /**
              * Format: date-time
              * @description Когда архивирован; `null` — SKU действует.
@@ -10716,6 +10999,31 @@ export interface components {
              */
             items_count: number;
         };
+        /** @description Кандидаты в ответственные за корзину. */
+        BasketOwnerCandidateList: {
+            /** @description Действующие сотрудники офиса (не в архиве, не отключены) по алфавиту ФИО. */
+            items: components["schemas"]["BasketOwnerCandidate"][];
+        };
+        /** @description Сотрудник офиса, которого можно назначить ответственным. */
+        BasketOwnerCandidate: {
+            /**
+             * Format: uuid
+             * @description Id сотрудника — значение `owner_id` корзины.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00
+             */
+            id: string;
+            /**
+             * @description ФИО.
+             * @example Рустам Саидов
+             */
+            full_name: string;
+            /**
+             * @description Роль сотрудника офиса: `manager`, `approver` или `super` (суперадмин).
+             * @example super
+             * @enum {string}
+             */
+            role: "operator" | "manager" | "approver" | "super";
+        };
         /** @description Новая корзина. */
         CreateBasketRequest: {
             /**
@@ -10954,6 +11262,16 @@ export interface components {
              * @example Самаркандская область
              */
             region_name_ru: string;
+            /**
+             * @description Название региона (UZ, латиница).
+             * @example Samarqand viloyati
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона (EN).
+             * @example Samarkand region
+             */
+            region_name_en: string;
             /** @description Опорный магазин Korzinka в регионе. */
             our_store: {
                 /**
@@ -11719,6 +12037,8 @@ export interface components {
                  */
                 reason: "not_in_version";
             }[];
+            /** @description Сопоставление колонок файла: `mapped` — распознанные (код SAP, цена магазина, цена без акции), `ignored` — пропущенные (не загружаются), `missing` — необязательные колонки, которых нет в файле. */
+            columns: components["schemas"]["ImportColumns"];
         };
         /** @description Постраничный список. */
         WavePage: {
@@ -11821,6 +12141,69 @@ export interface components {
              * @example 6
              */
             unapproved: number;
+        };
+        /** @description Следующие волны нескольких корзин за один запрос (то же, что `GET /admin/baskets/{id}/next-wave`, по каждой корзине). */
+        NextWavesResponse: {
+            /** @description Превью по корзинам, отсортированным по коду; корзины, которых нет, пропускаются. */
+            items: components["schemas"]["NextWavePreview"][];
+        };
+        /** @description Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет. Для `two_weeks` цикл отсчитывается от последней волны корзины. */
+        NextWavePreview: {
+            /**
+             * Format: uuid
+             * @description Id корзины.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01
+             */
+            basket_id: string;
+            /**
+             * @description Частота расписания; `null` — расписания нет.
+             * @example week
+             * @enum {string|null}
+             */
+            frequency: "week" | "two_weeks" | "month" | null;
+            /**
+             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`. Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).
+             * @example []
+             */
+            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version")[];
+            /**
+             * @description `true` — волна текущего периода ещё не создана и её срок не истёк: появится на ближайшем тике планировщика.
+             * @example false
+             */
+            due_now: boolean;
+            /**
+             * @description ISO-год недели старта.
+             * @example 2026
+             */
+            iso_year: number | null;
+            /**
+             * @description Номер будущей волны (ISO-неделя старта).
+             * @example 51
+             */
+            number: number | null;
+            /**
+             * Format: date
+             * @description День старта (Asia/Tashkent).
+             * @example 2026-12-14
+             */
+            start_date: string | null;
+            /**
+             * Format: date-time
+             * @description Момент старта: 00:00 дня старта.
+             * @example 2026-12-13T19:00:00.000Z
+             */
+            starts_at: string | null;
+            /**
+             * Format: date-time
+             * @description Срок сбора.
+             * @example 2026-12-16T19:00:00.000Z
+             */
+            ends_at: string | null;
+            /**
+             * @description Срок сбора, суток.
+             * @example 3
+             */
+            collection_days: number | null;
         };
         /** @description Карточка волны. */
         WaveDetail: {
@@ -12056,64 +12439,6 @@ export interface components {
              */
             auto_finished: number;
             wave: components["schemas"]["WaveDetail"];
-        };
-        /** @description Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет. Для `two_weeks` цикл отсчитывается от последней волны корзины. */
-        NextWavePreview: {
-            /**
-             * Format: uuid
-             * @description Id корзины.
-             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01
-             */
-            basket_id: string;
-            /**
-             * @description Частота расписания; `null` — расписания нет.
-             * @example week
-             * @enum {string|null}
-             */
-            frequency: "week" | "two_weeks" | "month" | null;
-            /**
-             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`. Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).
-             * @example []
-             */
-            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version")[];
-            /**
-             * @description `true` — волна текущего периода ещё не создана и её срок не истёк: появится на ближайшем тике планировщика.
-             * @example false
-             */
-            due_now: boolean;
-            /**
-             * @description ISO-год недели старта.
-             * @example 2026
-             */
-            iso_year: number | null;
-            /**
-             * @description Номер будущей волны (ISO-неделя старта).
-             * @example 51
-             */
-            number: number | null;
-            /**
-             * Format: date
-             * @description День старта (Asia/Tashkent).
-             * @example 2026-12-14
-             */
-            start_date: string | null;
-            /**
-             * Format: date-time
-             * @description Момент старта: 00:00 дня старта.
-             * @example 2026-12-13T19:00:00.000Z
-             */
-            starts_at: string | null;
-            /**
-             * Format: date-time
-             * @description Срок сбора.
-             * @example 2026-12-16T19:00:00.000Z
-             */
-            ends_at: string | null;
-            /**
-             * @description Срок сбора, суток.
-             * @example 3
-             */
-            collection_days: number | null;
         };
         /** @description Результат ручного создания волны. */
         GenerateWaveResult: {
@@ -12623,6 +12948,8 @@ export interface operations {
                      *             "en": "Store lock timeout"
                      *           },
                      *           "description": "Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).",
+                     *           "description_uz": "Faollik bölmasa, dökon neça daqiqadan keyin avtomatik böşatiladi (TZ §5, §7: 3 soat).",
+                     *           "description_en": "After how many minutes of inactivity a store is released automatically (spec §5, §7: 3 hours).",
                      *           "value_type": "integer",
                      *           "value": 120,
                      *           "default_value": 180,
@@ -12721,6 +13048,8 @@ export interface operations {
                      *         "en": "Store lock timeout"
                      *       },
                      *       "description": "Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).",
+                     *       "description_uz": "Faollik bölmasa, dökon neça daqiqadan keyin avtomatik böşatiladi (TZ §5, §7: 3 soat).",
+                     *       "description_en": "After how many minutes of inactivity a store is released automatically (spec §5, §7: 3 hours).",
                      *       "value_type": "integer",
                      *       "value": 120,
                      *       "default_value": 180,
@@ -18095,6 +18424,8 @@ export interface operations {
                 q?: string;
                 /** @description Архивность: `active` — действующие (по умолчанию), `archived` — только архивные, `all` — все. Архивные видит только суперадмин (`settings.manage`), иначе 403 `FORBIDDEN`. */
                 status?: "active" | "archived" | "all";
+                /** @description Только записи с этими id: так можно получить названия известных id, не листая страницы. Сочетается с остальными фильтрами по «И»; архивные скрыты по умолчанию — для них задайте фильтр архива «все». Формат: uuid через запятую, до 100. */
+                ids?: string;
             };
             header?: never;
             path?: never;
@@ -18722,8 +19053,12 @@ export interface operations {
                      *           "kind": "chain",
                      *           "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *           "city_name_ru": "Ташкент",
+                     *           "city_name_uz": "Toşkent",
+                     *           "city_name_en": "Tashkent",
                      *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
                      *           "name": "Makro Юнусабад",
                      *           "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *           "our_store": {
@@ -18830,8 +19165,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -18847,12 +19186,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -18956,8 +19305,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -18973,12 +19326,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19080,8 +19443,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19097,12 +19464,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19206,8 +19583,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19223,12 +19604,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19326,8 +19717,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19343,12 +19738,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19454,8 +19859,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19471,12 +19880,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19580,8 +19999,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19597,12 +20020,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19704,8 +20137,12 @@ export interface operations {
                      *       "kind": "chain",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "name": "Makro Юнусабад",
                      *       "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
                      *       "our_store": {
@@ -19721,12 +20158,22 @@ export interface operations {
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000091",
                      *           "code": "KVI",
-                     *           "name": "KVI"
+                     *           "name": "KVI",
+                     *           "current_wave": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "iso_year": 2026,
+                     *             "number": 50,
+                     *             "status": "active",
+                     *             "starts_at": "2026-12-06T19:00:00.000Z",
+                     *             "ends_at": "2026-12-09T19:00:00.000Z",
+                     *             "task_status": "in_progress"
+                     *           }
                      *         },
                      *         {
                      *           "id": "0194a1b2-0000-7000-8000-000000000092",
                      *           "code": "FIRST_PRICE",
-                     *           "name": "First Price"
+                     *           "name": "First Price",
+                     *           "current_wave": null
                      *         }
                      *       ]
                      *     }
@@ -19841,8 +20288,12 @@ export interface operations {
                      *           "name": "Korzinka Чиланзар",
                      *           "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *           "city_name_ru": "Ташкент",
+                     *           "city_name_uz": "Toşkent",
+                     *           "city_name_en": "Tashkent",
                      *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
                      *           "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *           "archived_at": null,
                      *           "paired_stores_count": 2,
@@ -19941,8 +20392,12 @@ export interface operations {
                      *       "name": "Korzinka Чиланзар",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *       "archived_at": null,
                      *       "paired_stores_count": 2,
@@ -20062,8 +20517,12 @@ export interface operations {
                      *       "name": "Korzinka Чиланзар",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *       "archived_at": null,
                      *       "paired_stores_count": 2,
@@ -20174,8 +20633,12 @@ export interface operations {
                      *       "name": "Korzinka Чиланзар",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *       "archived_at": null,
                      *       "paired_stores_count": 2,
@@ -20297,8 +20760,12 @@ export interface operations {
                      *       "name": "Korzinka Чиланзар",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *       "archived_at": null,
                      *       "paired_stores_count": 2,
@@ -20414,8 +20881,12 @@ export interface operations {
                      *       "name": "Korzinka Чиланзар",
                      *       "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
                      *       "city_name_ru": "Ташкент",
+                     *       "city_name_uz": "Toşkent",
+                     *       "city_name_en": "Tashkent",
                      *       "region_id": "0194a1b2-0000-7000-8000-000000000001",
                      *       "region_name_ru": "г. Ташкент",
+                     *       "region_name_uz": "Toşkent ş.",
+                     *       "region_name_en": "Tashkent city",
                      *       "address": "г. Ташкент, ул. Бунёдкор, 12",
                      *       "archived_at": null,
                      *       "paired_stores_count": 2,
@@ -20742,6 +21213,127 @@ export interface operations {
             };
         };
     };
+    ourStorePricesListMissing: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Только позиции этой корзины. */
+                basket_id?: string;
+                /** @description `active` — только активные версии корзин (по умолчанию), `all` — включая черновики и заменённые. */
+                version?: "active" | "all";
+                /** @description Поиск по коду и названию SKU. */
+                q?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Id нашего магазина. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Страница позиций без цены. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "basket_item_id": "0194a1b2-0000-7000-8000-0000000000b1",
+                     *           "sku_id": "0194a1b2-0000-7000-8000-0000000000a1",
+                     *           "sku_code": "104233",
+                     *           "sku_name": "Молоко 3.2% 1 л",
+                     *           "basket_id": "0194a1b2-0000-7000-8000-000000000091",
+                     *           "basket_code": "FIRST_PRICE",
+                     *           "basket_name": "First Price",
+                     *           "version_id": "0194a1b2-0000-7000-8000-000000000081",
+                     *           "version": 3,
+                     *           "version_status": "active",
+                     *           "our_promo_until": "2026-12-31"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "page": 1,
+                     *         "page_size": 20,
+                     *         "total": 1,
+                     *         "total_pages": 1
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["OurStorePriceGapPage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     ourStorePricesRemove: {
         parameters: {
             query?: never;
@@ -20840,6 +21432,8 @@ export interface operations {
                 product_group?: components["schemas"]["ProductGroup"];
                 /** @description Архив: `active` — только действующие (по умолчанию), `archived` — только архивные, `all` — все. */
                 archive?: "active" | "archived" | "all";
+                /** @description Только записи с этими id: так можно получить названия известных id, не листая страницы. Сочетается с остальными фильтрами по «И»; архивные скрыты по умолчанию — для них задайте фильтр архива «все». Формат: uuid через запятую, до 100. */
+                ids?: string;
             };
             header?: never;
             path?: never;
@@ -21474,8 +22068,12 @@ export interface operations {
                 source?: components["schemas"]["SkuSource"];
                 /** @description `false` — только без штрихкода (вкладка «Без штрихкода»), `true` — только со штрихкодом. */
                 has_ean?: string;
+                /** @description `true` — только SKU, состоящие хотя бы в одной действующей (не архивной) корзине в её активной версии; `false` — только не входящие ни в одну корзину. */
+                in_baskets?: string;
                 /** @description Архив: `active` — только действующие (по умолчанию), `archived` — только архивные, `all` — все. */
                 archive?: "active" | "archived" | "all";
+                /** @description Только записи с этими id: так можно получить названия известных id, не листая страницы. Сочетается с остальными фильтрами по «И»; архивные скрыты по умолчанию — для них задайте фильтр архива «все». Формат: uuid через запятую, до 100. */
+                ids?: string;
                 /** @description Поле сортировки; по умолчанию наименование. */
                 sort?: "name" | "code" | "created_at" | "updated_at";
                 /** @description Направление сортировки: `asc` или `desc`. */
@@ -21513,6 +22111,7 @@ export interface operations {
                      *           "spec": null,
                      *           "ean": "4780012345011",
                      *           "km_number": 3,
+                     *           "baskets_count": 2,
                      *           "archived_at": null,
                      *           "created_at": "2026-11-02T06:00:00.000Z",
                      *           "updated_at": "2026-12-01T11:12:00.000Z"
@@ -21621,6 +22220,7 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T11:12:00.000Z"
@@ -21720,6 +22320,7 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T11:12:00.000Z"
@@ -21832,6 +22433,7 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T11:12:00.000Z"
@@ -21949,6 +22551,7 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "baskets_count": 2,
                      *       "archived_at": "2026-12-06T10:00:00.000Z",
                      *       "created_at": "2026-11-02T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T11:12:00.000Z"
@@ -22057,6 +22660,7 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T11:12:00.000Z"
@@ -27698,6 +28302,90 @@ export interface operations {
             };
         };
     };
+    basketsOwnerCandidates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сотрудники офиса. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
+                     *           "full_name": "Рустам Саидов",
+                     *           "role": "super"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketOwnerCandidateList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     basketsGet: {
         parameters: {
             query?: never;
@@ -30398,7 +31086,7 @@ export interface operations {
                 };
             };
             /**
-             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             * @description `VALIDATION_FAILED` — Неверные поля формы или ячейки файла. Для ячеек `details.fields[].path` = `rows.<строка Excel>.<ключ колонки>` (`sap_code`, `our_price`, `our_regular_price`), `code` — причина.
              *
              *     `IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:
              *     - `file_missing` — нет файла в поле `file`;
@@ -30511,6 +31199,100 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["WavePage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    wavesNextWaves: {
+        parameters: {
+            query?: {
+                /** @description Только эти корзины; не задан — все корзины, включая архивные (у них `blockers` содержит `basket_archived`). Формат: uuid через запятую, до 100. */
+                basket_ids?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Превью следующих волн по корзинам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "basket_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
+                     *           "frequency": "week",
+                     *           "blockers": [],
+                     *           "due_now": false,
+                     *           "iso_year": 2026,
+                     *           "number": 51,
+                     *           "start_date": "2026-12-14",
+                     *           "starts_at": "2026-12-13T19:00:00.000Z",
+                     *           "ends_at": "2026-12-16T19:00:00.000Z",
+                     *           "collection_days": 3
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["NextWavesResponse"];
                 };
             };
             /**

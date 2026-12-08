@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { idListQuery } from '../../../common/dto/id-list.dto';
 import { BasketFrequency } from '../../../common/enums';
 import { WaveBlocker } from '../planning/wave-planner.service';
 import { WaveDetailSchema } from './wave.dto';
@@ -57,6 +58,27 @@ export const NextWavePreviewSchema = z
   });
 
 export type NextWavePreview = z.infer<typeof NextWavePreviewSchema>;
+
+export const NextWavesQuerySchema = z.object({
+  basket_ids: idListQuery(
+    'Только эти корзины; не задан — все корзины, включая архивные (у них `blockers` содержит `basket_archived`).',
+  ),
+});
+export type NextWavesQuery = z.infer<typeof NextWavesQuerySchema>;
+
+export const NextWavesResponseSchema = z
+  .object({
+    items: z.array(NextWavePreviewSchema).meta({
+      description:
+        'Превью по корзинам, отсортированным по коду; корзины, которых нет, пропускаются.',
+    }),
+  })
+  .meta({
+    id: 'NextWavesResponse',
+    description:
+      'Следующие волны нескольких корзин за один запрос (то же, что `GET /admin/baskets/{id}/next-wave`, по каждой корзине).',
+  });
+export type NextWavesResponse = z.infer<typeof NextWavesResponseSchema>;
 
 export const GenerateWaveResultSchema = z
   .object({

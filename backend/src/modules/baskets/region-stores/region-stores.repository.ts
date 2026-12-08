@@ -23,6 +23,8 @@ export class RegionStoresRepository {
       .select({
         regionId: regions.id,
         regionNameRu: regions.nameRu,
+        regionNameUz: regions.nameUz,
+        regionNameEn: regions.nameEn,
         ourStoreId: ourStores.id,
         ourStoreCode: ourStores.code,
         ourStoreName: ourStores.name,

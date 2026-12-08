@@ -7,6 +7,7 @@ import { RegionScope } from '../access/region-scope';
 import { AuditAction } from '../audit/audit.enums';
 import { type AuditRecord, AuditService } from '../audit/audit.service';
 import { OurStorePricesRepository } from './our-store-prices.repository';
+import { OurStorePriceGapsRepository } from './our-store-price-gaps.repository';
 import { OurStorePricesService } from './our-store-prices.service';
 import { OurStoresService } from './our-stores.service';
 
@@ -56,6 +57,7 @@ async function setup(archivedAt: Date | null = null) {
     providers: [
       OurStorePricesService,
       { provide: OurStorePricesRepository, useValue: repository },
+      { provide: OurStorePriceGapsRepository, useValue: {} },
       { provide: OurStoresService, useValue: ourStores },
       { provide: AuditService, useValue: audit },
     ],

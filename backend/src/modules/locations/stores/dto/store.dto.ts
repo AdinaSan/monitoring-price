@@ -4,6 +4,7 @@ import {
   PaginationQuerySchema,
 } from '../../../../common/dto/pagination.dto';
 import { ChainKind, ReserveMode, StoreRole } from '../../../../common/enums';
+import { BoundBasketSchema, BOUND_BASKETS_EXAMPLE } from './bound-basket.dto';
 import { REGION_EXAMPLE } from '../../../regions/dto/region.dto';
 import { CHAIN_EXAMPLE } from '../../chains/dto/chain.dto';
 import { CITY_EXAMPLE } from '../../cities/dto/city.dto';
@@ -25,8 +26,12 @@ export const STORE_EXAMPLE = {
   kind: ChainKind.Chain,
   city_id: CITY_EXAMPLE.id,
   city_name_ru: CITY_EXAMPLE.name_ru,
+  city_name_uz: CITY_EXAMPLE.name_uz,
+  city_name_en: CITY_EXAMPLE.name_en,
   region_id: REGION_EXAMPLE.id,
   region_name_ru: REGION_EXAMPLE.name_ru,
+  region_name_uz: REGION_EXAMPLE.name_uz,
+  region_name_en: REGION_EXAMPLE.name_en,
   name: 'Makro Юнусабад',
   address: 'г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107',
   our_store: {
@@ -42,14 +47,7 @@ export const STORE_EXAMPLE = {
 
 export const STORE_DETAIL_EXAMPLE = {
   ...STORE_EXAMPLE,
-  baskets: [
-    { id: '0194a1b2-0000-7000-8000-000000000091', code: 'KVI', name: 'KVI' },
-    {
-      id: '0194a1b2-0000-7000-8000-000000000092',
-      code: 'FIRST_PRICE',
-      name: 'First Price',
-    },
-  ],
+  baskets: BOUND_BASKETS_EXAMPLE,
 } as const;
 
 export const STORE_PAGE_EXAMPLE = {
@@ -102,6 +100,16 @@ export const StoreSchema = z
       description: 'Название города на русском.',
       example: STORE_EXAMPLE.city_name_ru,
     }),
+    city_name_uz: z.string().meta({
+      description:
+        'Название города на узбекском (латиница; если перевода нет — русское название).',
+      example: STORE_EXAMPLE.city_name_uz,
+    }),
+    city_name_en: z.string().meta({
+      description:
+        'Название города на английском (если перевода нет — русское название).',
+      example: STORE_EXAMPLE.city_name_en,
+    }),
     region_id: z.uuid().meta({
       description:
         'Регион маркета (по городу) — по нему применяется зона видимости.',
@@ -110,6 +118,14 @@ export const StoreSchema = z
     region_name_ru: z.string().meta({
       description: 'Название региона на русском.',
       example: STORE_EXAMPLE.region_name_ru,
+    }),
+    region_name_uz: z.string().meta({
+      description: 'Название региона на узбекском (латиница).',
+      example: STORE_EXAMPLE.region_name_uz,
+    }),
+    region_name_en: z.string().meta({
+      description: 'Название региона на английском.',
+      example: STORE_EXAMPLE.region_name_en,
     }),
     name: z
       .string()
@@ -143,21 +159,6 @@ export const StoreSchema = z
     description: 'Маркет конкурента или базар. Регион определяется городом.',
   });
 export type Store = z.infer<typeof StoreSchema>;
-
-export const BoundBasketSchema = z
-  .object({
-    id: z.uuid().meta({
-      description: 'Id корзины.',
-      example: STORE_DETAIL_EXAMPLE.baskets[0].id,
-    }),
-    code: z.string().meta({ description: 'Код корзины.', example: 'KVI' }),
-    name: z.string().meta({ description: 'Название корзины.', example: 'KVI' }),
-  })
-  .meta({
-    id: 'BoundBasket',
-    description:
-      'Корзина, привязанная к маркету (из неё создаются задания волны «маркет × корзина»).',
-  });
 
 export const StoreDetailSchema = StoreSchema.extend({
   baskets: z.array(BoundBasketSchema).meta({
