@@ -25,7 +25,7 @@ Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) kör
 
 [Savatlar](/settings/baskets) → «Savat yaratiş» (kod, masalan KVI, nomi, masʼul). Savat kartoçkasida:
 
-1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan.
+1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan («Сап код», «Розн цена Korzinka» va «Объём продаж» ustunlari majburiy; sarlavhada davr bölişi mumkin, masalan «Объём продаж 12.09 - 22.09»).
 2. «Raqobatçilar» → «Raqobatçi qöşiş».
 3. «Savat dökonlari» → «Dökonlarni biriktiriş».
 4. «Davrlar jadvali» → davriylik, boşlaniş kuni, yiğiş muddati → «Jadvalni saqlaş».
@@ -38,7 +38,11 @@ Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) kör
 ## 5. Parametrlar, formulalar, bot
 
 - [Parametrlar](/settings/parameters) — narx oğiş çegarasi, dökon band qiliş muddati, eslatma, taklif muddati, dökonni özi tanlaş, promo turlari.
-- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan davrlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va «Indekslar» ekranida alohida qayta hisoblanadi.
+- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan davrlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va [Indekslar](/indexes) ekranidagi «Qayta hisoblaş» tugmasi bilan alohida qayta hisoblanadi.
 - [Telegram-bot](/settings/bot) — bot holati, bildirişnomalar va ularning matnlari.
 
-Yagona çeklov — «törtta köz» qoidasi: özi tekşirgan dökonni özi tasdiqlay olmaydi.
+## 6. Exceldan ötgan davrlar
+
+Tizimni işga tuşirişdan oldingi tarix PI trendida körinişi uçun eski monitoring fayllarini yuklang: [Indekslar](/indexes) → «Ötgan davrlar» → «Ötgan davrni yuklaş». Batafsil — [Indekslar va vidjetlar](/help/indexes).
+
+Superadmin barça hududlarda menejer va tasdiqlovçi qila oladigan hamma narsani qila oladi. Yagona çeklov — «törtta köz» qoidasi: özi tekşirgan dökonni özi tasdiqlay olmaydi.

@@ -9,6 +9,7 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 3. The operator takes a store in the Mini App, enters prices and photos, and finishes the collection.
 4. The manager reviews rows: accepts, corrects the price or returns for rework, then sends the store for approval.
 5. The approver sets the store to «Approved» — the data goes to the official export and PI.
+6. The [Price index](/indexes) screen and the dashboard widgets show how Korzinka's prices compare with competitors — see [Price index and widgets](/help/indexes).
 
 ## Roles
 
@@ -16,14 +17,21 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 | ---------- | ------------------------- | -------------------------------------------------------- |
 | Superadmin | Admin panel, all regions  | Directories, baskets, stores, staff, parameters, bot     |
 | Manager    | Admin panel, own regions  | Operators, assignments, row review, sending for approval |
-| Approver   | Admin panel, own regions  | The final «Approved» status                              |
+| Approver   | Admin panel, own regions  | The final «Approved» status, PI recalculation            |
 | Operator   | Telegram bot and Mini App | Collecting prices in stores                              |
 
 ## Where things are
 
-- Sections are in the header: [Dashboard](/), [Review](/review), [Photos](/photos), [Export](/export), [Operators](/operators).
+- Sections are in the header: [Dashboard](/), [Review](/review), [Photos](/photos), [Export](/export), [Operators](/operators), [Price index](/indexes). Which sections you see depends on your role.
 - The region you view — the selector in the header.
 - Interface language — RU · UZ · EN in the header.
-- Profile, settings and this section — the account menu at the top right.
+- «Help» — a button in the header and an item in the account menu at the top right. Profile and settings are in that menu too.
+- Managers and approvers can be given «All regions» — then every region is available in the selector.
+
+## Where to start
+
+1. Read the article for your role: [Superadmin](/help/superadmin), [Manager](/help/manager), [Approver](/help/approver). Send operators the [operator guide](/help/operator).
+2. Go through the [system check](/help/testing) — the full path from a basket to an approved export.
+3. What changed in recent versions — see [What's new](/help/whats-new).
 
 Every article can be downloaded with «Download PDF», for example to send it to a colleague.

@@ -15,6 +15,10 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 9. Menejer: tuzatişni qabul qildi va dökonni tasdiqlaşga yubordi.
 10. Tasdiqlovçi: dökonni tasdiqladi; tekşirgan menejer özi tasdiqlay olmadi.
 11. Ofis: «Faqat tasdiqlanganlar» eksportida dökon bor, narxlar va rasmlar mos.
+12. Tasdiqlovçi: [Indekslar](/indexes) ekranida raqobatçining rasmiy PIsi paydo böldi, «N tadan M topildi» yiğilgan bilan mos.
+13. Menejer yoki tasdiqlovçi: [boşqaruv paneli](/)da «Sozlaş» → vidjet qöşiş, ölçam va tartibni özgartiriş, olib taşlaş, «Tiklaş».
+14. Operator: Mini Appda savatdagi tovar ştrix-kodini skanerladi — uning kartoçkasi oçildi; notaniş ştrix-kodni analog sifatida boğladi.
+15. Menejer: [Tekşiruv](/review)da SKU uçun raqobatçilar aksiyalari tarixi körinadi.
 
 ## Qölda tekşiriladigan narsalar
 
@@ -28,4 +32,11 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 
 ## Xato haqida qanday xabar beriş
 
-Stend administratoriga yozing: rol va login, bölim va nima bosdingiz, nima kutdingiz va nima böldi, skrinşot, vaqt.
+Sizga stendga kiriş bergan odamga yozing. Körsating:
+
+- rol va login;
+- bölim va nimani bosdingiz;
+- nima kutdingiz va nima böldi;
+- skrinşot va taxminiy vaqt.
+
+Xabarlarda parollarni yubormang.

@@ -4,7 +4,7 @@ The [Price index](/indexes) screen shows Korzinka's price index (PI) against com
 
 ## How to read the PI
 
-PI = our basket / the competitor's basket over the SKUs found at the competitor. 0.91 — Korzinka is 9% cheaper, 1.00 — parity, 1.04 — 4% more expensive. Next to it, «found N of M» shows how many basket SKUs were found at the competitor. Detailed rules are in the «How we calculate the price index (PI)» block at the bottom of the screen.
+PI = our basket / the competitor's basket over the SKUs found at the competitor. 0.91 — Korzinka is 9% cheaper, 1.00 — parity, 1.04 — 4% more expensive. Next to it, «N of M found» shows how many basket SKUs were found at the competitor. Detailed rules are in the «How we calculate the price index (PI)» block at the bottom of the screen.
 
 ## The Price index screen
 

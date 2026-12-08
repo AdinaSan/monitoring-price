@@ -15,6 +15,10 @@ A full run — one basket, one store, four roles — takes about an hour.
 9. Manager: accepted the fix and sent the store for approval.
 10. Approver: approved the store; the manager who reviewed it could not approve it.
 11. Office: the «Approved only» export contains the store; prices and photos match.
+12. Approver: on the [Price index](/indexes) screen the competitor has an official PI, and «N of M found» matches what was collected.
+13. Manager or approver: on the [dashboard](/) «Customize» → add a widget, change its size and order, remove it, «Reset».
+14. Operator: in the Mini App scanned the barcode of a basket product — its card opened; linked an unknown barcode as a substitute.
+15. Manager: in [Review](/review) the SKU shows competitors' promo history.
 
 ## Manual checks
 
@@ -28,4 +32,11 @@ A full run — one basket, one store, four roles — takes about an hour.
 
 ## Reporting a problem
 
-Write to the test-stand administrator: role and login, section and what you clicked, what you expected and what happened, a screenshot, the time.
+Write to the person who gave you access to the stand. Include:
+
+- role and login;
+- section and what you clicked;
+- what you expected and what happened;
+- a screenshot and the approximate time.
+
+Do not send passwords in messages.

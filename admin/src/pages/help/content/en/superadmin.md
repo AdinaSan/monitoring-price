@@ -25,7 +25,7 @@ The report shows errors (they block the upload) and warnings (they do not). Clic
 
 [Baskets](/settings/baskets) → «Create basket» (code, e.g. KVI, name, owner). In the basket card:
 
-1. «Upload new version» — the basket items from xlsx.
+1. «Upload new version» — the basket items from xlsx (the «Сап код», «Розн цена Korzinka» and «Объём продаж» columns are required; the header may include a period, e.g. «Объём продаж 12.09 - 22.09»).
 2. «Competitors» → «Add competitor».
 3. «Basket stores» → «Bind stores».
 4. «Wave schedule» → frequency, start day, collection period → «Save schedule».
@@ -38,7 +38,11 @@ The report shows errors (they block the upload) and warnings (they do not). Clic
 ## 5. Parameters, formulas, bot
 
 - [Parameters](/settings/parameters) — price deviation threshold, store lock timeout, reminder, invitation lifetime, free store choice, promo types.
-- [Metrics and formulas](/settings/metrics) — formulas of PI and other metrics. A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved waves keeps the previous formula and is recalculated separately on the «Indexes» screen.
+- [Metrics and formulas](/settings/metrics) — formulas of PI and other metrics. A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved waves keeps the previous formula and is recalculated separately with «Recalculate» on the [Price index](/indexes) screen.
 - [Telegram bot](/settings/bot) — bot status, notifications and their texts.
 
-The only limit is the four-eyes rule: you cannot approve a store you reviewed yourself.
+## 6. Past waves from Excel
+
+To show history from before the launch in the PI trend, load old monitoring files: [Price index](/indexes) → «Past waves» → «Load a past wave». Details — [Price index and widgets](/help/indexes).
+
+The superadmin can do everything a manager and an approver can, in all regions. The only limit is the four-eyes rule: you cannot approve a store you reviewed yourself.

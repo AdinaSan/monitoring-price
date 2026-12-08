@@ -12,4 +12,8 @@ Dökonni faqat uning qatorlarini tekşirmagan odam tasdiqlay oladi. Bu qoida sup
 
 ## Tasdiqlangandan keyin
 
-Dökon [eksport](/export)da «Faqat tasdiqlanganlar» tanlovi bilan va davrning rasmiy PI'sida körinadi.
+Dökon [eksport](/export)da «Faqat tasdiqlanganlar» tanlovi bilan va [Indekslar](/indexes) ekranidagi davrning rasmiy PI'sida körinadi.
+
+## PIni qayta hisoblaş
+
+Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytida amalda bölgan formula böyiça saqlanadi. Superadmin formulani özgartirsa, [Indekslar](/indexes)ni oçing, hafta va savatni tanlang va «Qayta hisoblaş»ni bosing. Batafsil — [Indekslar va vidjetlar](/help/indexes).

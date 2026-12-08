@@ -77,13 +77,15 @@ Ofis qatorni qaytarsa, bot sabab va izohni yuboradi, topşiriqda «Tuzatiş» tu
 
 Işni davom ettiring: narxlar telefonda saqlanadi, yuqorida «Yuborilmagan: N» körinadi. Tarmoq paydo bölganda hammasi özi yuboriladi.
 
-## Ştrixkod skaneri
+## 12. Ştrix-kod skaneri
 
-1. Tovarlar röyxatida qidiruv qatoridagi skaner belgisini bosing va kamerani qadoqdagi ştrixkodga qarating (narx yorliğiga emas). Qoronğida fonarni yoqing. Kamera işlamasa — ştrixkodni qölda kiriting.
+1. Tovarlar röyxatida qidiruv qatoridagi skaner belgisini bosing va kamerani qadoqdagi ştrix-kodga qarating (narx yorliğiga emas). Qoronğida fonarni yoqing. Kamera işlamasa — ştrix-kodni qölda kiriting.
 2. «Savatda topildi» → «Kartoçkani oçiş» — şu tovar oçiladi, narxni odatdagidek kiriting.
-3. «Analog sifatida topildi» — bu ştrixkod avval savatdagi SKUga analog sifatida boğlangan. Kartoçka «Analog» mavjudligi va analog maʼlumotlari bilan oçiladi, narxni özingiz kiriting.
-4. «Topilmadi» → «Analog sifatida boğlaş»: tovar öxşaydigan topşiriq SKUsini tanlang. Keyingi davrlarda bu ştrixkod şu tarmoq va hududning dökonlarida analog sifatida topiladi. Boğlaş faqat dökon sizda band bölganda mumkin.
-5. Skanerga internet kerak. Aloqa yöq bölsa, tovarni röyxatdan nomi, SAP yoki ştrixkodi böyiça qidiring.
+3. «Analog sifatida topildi» — bu ştrix-kod avval savatdagi SKUga analog sifatida boğlangan. Kartoçka «Analog» mavjudligi va analog maʼlumotlari bilan oçiladi, narxni özingiz kiriting.
+4. «Topilmadi» → röyxatdan tovar öxşaydigan topşiriq SKUsini tanlang va «Analog sifatida boğlaş»ni bosing. Keyingi davrlarda bu ştrix-kod şu tarmoq va hududning dökonlarida analog sifatida topiladi. Boğlaş faqat dökon sizda band bölganda mumkin.
+5. Skanerga internet kerak. Aloqa yöq bölsa, tovarni röyxatdan nomi, SAP yoki ştrix-kodi böyiça qidiring.
+
+![Skaner: ştrix-kod topilmadi](/help/img/uz/operator-9-scan.jpg)
 
 ## Muammo bölsa
 

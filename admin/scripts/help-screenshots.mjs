@@ -6,10 +6,12 @@
 import { chromium } from "@playwright/test";
 const OUT = process.argv[2];
 const BASE = "http://localhost:5174";
+/** Верный EAN-13, которого нет в фикстурах мока. */
+const UNKNOWN_EAN = "4006381333931";
 const L = {
-  ru: { rework: "На доработке", go: "Освободить и перейти", name: "Русский", analog: "Аналог", promo: "Акция на ценнике", finish: "Завершить" },
-  uz: { rework: "Qayta işlaşda", go: "Böşatiş va ötiş", name: "Özbekça", analog: "Analog", promo: "Yorliqda aksiya bor", finish: "Yakunlaş" },
-  en: { rework: "Needs rework", go: "Release and switch", name: "English", analog: "Substitute", promo: "Promo on the tag", finish: "Finish" },
+  ru: { rework: "На доработке", go: "Освободить и перейти", name: "Русский", analog: "Аналог", promo: "Акция на ценнике", finish: "Завершить", scan: "Сканировать", manual: "Штрихкод вручную", find: "Найти" },
+  uz: { rework: "Qayta işlaşda", go: "Böşatiş va ötiş", name: "Özbekça", analog: "Analog", promo: "Yorliqda aksiya bor", finish: "Yakunlaş", scan: "Skanerlaş", manual: "Ştrix-kod qölda", find: "Topiş" },
+  en: { rework: "Needs rework", go: "Release and switch", name: "English", analog: "Substitute", promo: "Promo on the tag", finish: "Finish", scan: "Scan", manual: "Barcode manually", find: "Find" },
 };
 const browser = await chromium.launch();
 for (const lang of Object.keys(L)) {
@@ -74,6 +76,14 @@ for (const lang of Object.keys(L)) {
   await page.getByRole("heading", { level: 1 }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot("8-rework");
+  // Сканер: в моке камеры нет — вводим незнакомый штрихкод вручную, видна шторка «Не найден» → «Привязать как аналог».
+  await back();
+  await rows().first().waitFor();
+  await page.getByRole("button", { name: t.scan, exact: true }).first().click();
+  await page.getByRole("textbox", { name: t.manual }).fill(UNKNOWN_EAN);
+  await page.getByRole("button", { name: t.find, exact: true }).click();
+  await page.getByRole("dialog").waitFor();
+  await shot("9-scan");
   console.log(lang, "ok");
   await page.close();
 }

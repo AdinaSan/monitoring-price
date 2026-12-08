@@ -9,6 +9,7 @@ Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar n
 3. Operator Mini App'da dökonni oladi, narxlar va rasmlarni kiritadi, yiğişni yakunlaydi.
 4. Menejer qatorlarni tekşiradi: qabul qiladi, narxni tuzatadi yoki qayta işlaşga qaytaradi, keyin dökonni tasdiqlaşga yuboradi.
 5. Tasdiqlovçi dökonga «Tasdiqlandi» holatini qöyadi — maʼlumotlar rasmiy eksport va PI'ga tuşadi.
+6. [Indekslar](/indexes) ekranida va boşqaruv paneli vidjetlarida Korzinka narxlari raqobatçilarnikiga nisbatan qanday ekani körinadi — [Indekslar va vidjetlar](/help/indexes)ga qarang.
 
 ## Rollar
 
@@ -16,14 +17,21 @@ Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar n
 | ----------- | --------------------------- | ----------------------------------------------------------------- |
 | Superadmin  | Admin panel, barça hududlar | Maʼlumotnomalar, savatlar, dökonlar, xodimlar, parametrlar, bot   |
 | Menejer     | Admin panel, öz hududlari   | Operatorlar, biriktiriş, qatorlarni tekşiriş, tasdiqlaşga yuboriş |
-| Tasdiqlovçi | Admin panel, öz hududlari   | Yakuniy «Tasdiqlandi» holati                                      |
+| Tasdiqlovçi | Admin panel, öz hududlari   | Yakuniy «Tasdiqlandi» holati, PIni qayta hisoblaş                 |
 | Operator    | Telegram-bot va Mini App    | Dökonda narxlarni yiğiş                                           |
 
 ## Nima qayerda
 
-- Bölimlar — sarlavhada: [Boşqaruv paneli](/), [Tekşiruv](/review), [Rasmlar](/photos), [Eksport](/export), [Operatorlar](/operators).
+- Bölimlar — sarlavhada: [Boşqaruv paneli](/), [Tekşiruv](/review), [Rasmlar](/photos), [Eksport](/export), [Operatorlar](/operators), [Indekslar](/indexes). Qaysi bölimlar körinişi rolga boğliq.
 - Körilayotgan hudud — sarlavhadagi tanlagiç.
 - Interfeys tili — sarlavhada RU · UZ · EN.
-- Profil, sozlamalar va şu bölim — yuqori öng burçakdagi hisob menyusida.
+- «Öqitiş» — sarlavhadagi tugma va yuqori öng burçakdagi hisob menyusidagi band. Profil va sozlamalar ham şu menyuda.
+- Menejer va tasdiqlovçiga «Barça hududlar» berilsa, tanlagiçda barça hududlar böladi.
+
+## Nimadan boşlaş kerak
+
+1. Rolingiz maqolasini öqing: [Superadmin](/help/superadmin), [Menejer](/help/manager), [Tasdiqlovçi](/help/approver). Operatorlarga [operator uçun körsatma](/help/operator)ni yuboring.
+2. [Tizimni tekşiriş](/help/testing)dan öting — savatdan tasdiqlangan eksportgaça töliq yöl.
+3. Oxirgi versiyalarda nima özgargani — [Nima yangi](/help/whats-new) maqolasida.
 
 Har bir maqolani «PDF yuklab oliş» tugmasi bilan yuklab, hamkasbga yuboriş mumkin.

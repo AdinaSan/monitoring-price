@@ -25,3 +25,7 @@ Operatorga [operator uçun körsatma](/help/operator)ni PDF sifatida yuboriş mu
 2. Qator böyiça: «Qabul qiliş», «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» (sabab va izoh — operatorga bildirişnoma boradi), «Rahmat».
 3. Bir neçta qator — belgilab, birdaniga qabul qiliş.
 4. «Tasdiqlaşga yuboriş» — dökon yiğilgan, barça SKU belgilangan, qayta işlaşdagi va qabul qilinmagan «Diqqat» qatorlari yöq bölsa.
+
+## Indekslar va vidjetlar
+
+Raqobatçilarga nisbatan PI — [Indekslar](/indexes) ekranida, [boşqaruv paneli](/)da esa öz vidjetlaringizni yiğiş mumkin: yiğiş borişi, operatorlar reytingi va kiritiş sifati, qimmatlagan tovarlar. Batafsil — [Indekslar va vidjetlar](/help/indexes).

@@ -25,3 +25,7 @@ On the [dashboard](/) — wave progress and «In stores now». If an operator di
 2. Per row: «Accept», «Accept with correction», «Return for rework» (reason and comment — the operator is notified), «Thank you».
 3. Several rows — select them and accept together.
 4. «Send for approval» is available when the store is collected, all SKUs are marked, and there are no rows in rework or unaccepted «Attention» rows.
+
+## Price index and widgets
+
+The PI against competitors is on the [Price index](/indexes) screen, and on the [dashboard](/) you can build your own widgets: collection progress, operator ranking and input quality, products that got more expensive. Details — [Price index and widgets](/help/indexes).
