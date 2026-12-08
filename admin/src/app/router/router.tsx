@@ -31,6 +31,9 @@ export const router = createBrowserRouter([
               guarded(ROUTES.dashboard, () =>
                 import("@/pages/dashboard").then((m) => m.DashboardPage),
               ),
+              guarded(ROUTES.widgets, () =>
+                import("@/pages/widgets").then((m) => m.WidgetsCatalogPage),
+              ),
               guarded(ROUTES.review, () => import("@/pages/review").then((m) => m.ReviewPage)),
               guarded(ROUTES.photos, () => import("@/pages/photos").then((m) => m.PhotosPage)),
               guarded(ROUTES.export, () => import("@/pages/export").then((m) => m.ExportPage)),

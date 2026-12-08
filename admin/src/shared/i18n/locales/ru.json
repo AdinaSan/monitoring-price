@@ -1707,5 +1707,193 @@
       "testing": "Проверка системы",
       "whats-new": "Что нового"
     }
+  },
+  "widgets": {
+    "section_title": "Мои виджеты",
+    "section_default": "Набор по умолчанию для вашей роли",
+    "customize": "Настроить",
+    "done": "Готово",
+    "reset": "Сбросить",
+    "reset_title": "Вернуть виджеты по умолчанию?",
+    "reset_text": "Ваши виджеты и их настройки заменятся набором по умолчанию для вашей роли.",
+    "reset_done": "Виджеты сброшены",
+    "empty_title": "Виджетов пока нет",
+    "empty_text": "Добавьте графики и рейтинги из каталога: цены SKU, корзины, регионы, операторы.",
+    "toolbar": "Действия с виджетом «{{title}}»",
+    "move_up": "Выше",
+    "move_down": "Ниже",
+    "size_menu": "Размер",
+    "settings": "Настройки",
+    "remove": "Убрать",
+    "removed": "Виджет убран",
+    "undo": "Вернуть",
+    "saved": "Настройки виджета сохранены",
+    "limit_reached": "На дашборде уже {{max}} виджетов — уберите лишние, чтобы добавить новый.",
+    "catalog_title": "Добавить виджет",
+    "catalog_sub": "Выберите, что показывать на дашборде. Каждый виджет настраивается: SKU, категория, сети, регион, период.",
+    "back": "Дашборд",
+    "categories_label": "Разделы каталога",
+    "on_dashboard": "На дашборде",
+    "preview": "Предпросмотр",
+    "settings_title": "Настройки виджета",
+    "size_label": "Размер на дашборде",
+    "add_to_dashboard": "Добавить на дашборд",
+    "added": "Виджет «{{title}}» добавлен на дашборд",
+    "pick_widget": "Выберите виджет слева, чтобы увидеть предпросмотр и настройки.",
+    "category": {
+      "all": "Все",
+      "prices": "Цены и SKU",
+      "categories": "Категории и корзины",
+      "geo": "Маркеты и регионы",
+      "collection": "Сбор и проверка",
+      "operators": "Операторы"
+    },
+    "size": {
+      "narrow": "Узкий",
+      "half": "Половина",
+      "full": "Во всю ширину"
+    },
+    "filter": {
+      "region_id": "Регион",
+      "basket_id": "Корзина",
+      "sku_id": "SKU",
+      "chain_id": "Сеть",
+      "category_id": "Категория",
+      "wave": "Волна",
+      "weeks": "Период",
+      "compare": "Сравнить с",
+      "limit": "Сколько показать",
+      "sort": "Показатель"
+    },
+    "option": {
+      "region_header": "Как в шапке",
+      "all_baskets": "Все корзины",
+      "all_chains": "Все конкуренты",
+      "all_categories": "Все категории",
+      "latest_wave": "Последняя волна",
+      "weeks": "Последние {{count}} нед.",
+      "limit": "Топ-{{count}}"
+    },
+    "compare": {
+      "previous_wave": "Прошлая волна",
+      "month": "Месяц назад"
+    },
+    "sort": {
+      "rows": "Проверено SKU",
+      "stores": "Маркетов",
+      "speed": "Быстрее",
+      "quality": "Меньше ошибок"
+    },
+    "sku": {
+      "pick": "Выбрать SKU",
+      "change": "Сменить SKU",
+      "title": "Выбор SKU",
+      "search": "Название или код SAP",
+      "basket": "Корзина",
+      "none": "Ничего не найдено",
+      "no_baskets": "Нет корзин с действующей версией — SKU выбирается из состава корзины.",
+      "chosen": "SKU выбран",
+      "required": "Выберите SKU — без него виджет не показать"
+    },
+    "state": {
+      "wave_empty": "Волна ещё не началась",
+      "no_data": "Нет данных за выбранный период",
+      "needs_sku": "Выберите SKU в настройках виджета"
+    },
+    "view": {
+      "chart_price": "Цена «{{sku}}» по неделям и сетям",
+      "chart_basket": "Стоимость корзин по неделям",
+      "median": "Медиана: {{price}}",
+      "stores": "Маркетов: {{count}}",
+      "promo_stores": "По акции: {{count}}",
+      "range": "{{min}} – {{max}}",
+      "no_category": "Без категории",
+      "rising_falling": "Дороже: {{rising}} · дешевле: {{falling}}",
+      "promo_total": "По акции {{promo}} из {{rows}} строк",
+      "common_skus": "Общих SKU: {{count}}",
+      "skus_found": "Найдено SKU: {{count}}",
+      "collected": "Собрано",
+      "approved": "Утверждено",
+      "col_operator": "Оператор",
+      "col_rows": "SKU",
+      "col_time": "Время / визит",
+      "col_warn": "Предупр.",
+      "col_errors": "Ошибки",
+      "visits_total": "Визитов: {{count}}",
+      "visit_line": "Операторов: {{operators}} · {{time}}",
+      "with_warnings": "С предупреждением",
+      "returned": "Возвращено",
+      "corrected": "Поправил офис",
+      "errors": "Ошибки",
+      "kpi_promotions": "Акций за {{weeks}} нед.",
+      "kpi_interval": "В среднем раз в",
+      "kpi_interval_value": "{{count}} нед.",
+      "kpi_discount": "Средняя скидка",
+      "promo_frequency": "Акция {{promo}} из {{observed}} недель",
+      "col_where": "Сеть и период",
+      "col_price": "Акция / регулярная",
+      "col_mechanic": "Механика",
+      "ongoing": "идёт",
+      "until": "до {{date}}",
+      "cell_promo": "акция",
+      "cell_regular": "без акции",
+      "cell_none": "не собирали",
+      "cell_aria": "{{chain}}, неделя {{week}}: {{state}}",
+      "episodes_more": "Показано {{shown}} из {{total}}"
+    },
+    "promo_history": {
+      "title": "Промо конкурентов",
+      "summary": "За {{weeks}} нед.: акций {{promotions}}, средняя скидка {{discount}}",
+      "empty": "Конкуренты не ставили акцию на этот товар за {{weeks}} нед.",
+      "more": "Ещё"
+    },
+    "sku_price_history": {
+      "title": "История цены SKU",
+      "description": "Как менялась цена одного товара по неделям и сетям"
+    },
+    "sku_chain_prices": {
+      "title": "Цена SKU по сетям",
+      "description": "Одна позиция — сравнение текущих цен в сетях и на базарах"
+    },
+    "top_risers": {
+      "title": "Самые подорожавшие",
+      "description": "Топ SKU по росту цены к прошлой волне или месяцу"
+    },
+    "basket_cost": {
+      "title": "Стоимость корзины",
+      "description": "Сумма корзины KVI / SKVI / First Price по волнам"
+    },
+    "category_prices": {
+      "title": "Цены по категориям",
+      "description": "Средний рост цен: фрукты, молочное, бакалея…"
+    },
+    "promo_share": {
+      "title": "Доля промо",
+      "description": "Сколько позиций было по акции, по сетям"
+    },
+    "competitor_promos": {
+      "title": "Промо конкурентов по SKU",
+      "description": "Когда товар был по акции в каждой сети, по неделям — например, Coca-Cola в KVI у Хавас"
+    },
+    "region_comparison": {
+      "title": "Сравнение регионов",
+      "description": "Стоимость корзины в Ташкенте, Самарканде, Фергане"
+    },
+    "wave_coverage": {
+      "title": "Покрытие волны",
+      "description": "Сколько маркетов собрано и утверждено"
+    },
+    "operator_rating": {
+      "title": "Рейтинг операторов",
+      "description": "Кто сколько собрал, как быстро и с каким качеством"
+    },
+    "operator_visits": {
+      "title": "Где собирали",
+      "description": "Визиты операторов по маркетам и регионам"
+    },
+    "input_quality": {
+      "title": "Качество ввода",
+      "description": "Возвраты на доработку и ошибки по операторам"
+    }
   }
 }

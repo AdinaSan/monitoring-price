@@ -1,6 +1,8 @@
 /** Пути админки. Страницы и ссылки берут адреса отсюда, а не пишут строки руками. */
 export const ROUTES = {
   dashboard: "/",
+  /** «Добавить виджет» — каталог виджетов дашборда (макет Widgets). */
+  widgets: "/widgets",
   review: "/review",
   photos: "/photos",
   export: "/export",

@@ -1707,5 +1707,193 @@
       "testing": "Testing the system",
       "whats-new": "What's new"
     }
+  },
+  "widgets": {
+    "section_title": "My widgets",
+    "section_default": "Default set for your role",
+    "customize": "Customize",
+    "done": "Done",
+    "reset": "Reset",
+    "reset_title": "Restore default widgets?",
+    "reset_text": "Your widgets and their settings will be replaced with the default set for your role.",
+    "reset_done": "Widgets reset",
+    "empty_title": "No widgets yet",
+    "empty_text": "Add charts and rankings from the catalog: SKU prices, baskets, regions, operators.",
+    "toolbar": "Actions for the “{{title}}” widget",
+    "move_up": "Move up",
+    "move_down": "Move down",
+    "size_menu": "Size",
+    "settings": "Settings",
+    "remove": "Remove",
+    "removed": "Widget removed",
+    "undo": "Undo",
+    "saved": "Widget settings saved",
+    "limit_reached": "The dashboard already has {{max}} widgets — remove some to add a new one.",
+    "catalog_title": "Add widget",
+    "catalog_sub": "Choose what to show on the dashboard. Each widget is configurable: SKU, category, chains, region, period.",
+    "back": "Dashboard",
+    "categories_label": "Catalog sections",
+    "on_dashboard": "On dashboard",
+    "preview": "Preview",
+    "settings_title": "Widget settings",
+    "size_label": "Size on dashboard",
+    "add_to_dashboard": "Add to dashboard",
+    "added": "“{{title}}” added to the dashboard",
+    "pick_widget": "Pick a widget on the left to see its preview and settings.",
+    "category": {
+      "all": "All",
+      "prices": "Prices and SKUs",
+      "categories": "Categories and baskets",
+      "geo": "Stores and regions",
+      "collection": "Collection and review",
+      "operators": "Operators"
+    },
+    "size": {
+      "narrow": "Narrow",
+      "half": "Half",
+      "full": "Full width"
+    },
+    "filter": {
+      "region_id": "Region",
+      "basket_id": "Basket",
+      "sku_id": "SKU",
+      "chain_id": "Chain",
+      "category_id": "Category",
+      "wave": "Wave",
+      "weeks": "Period",
+      "compare": "Compare with",
+      "limit": "How many to show",
+      "sort": "Metric"
+    },
+    "option": {
+      "region_header": "Same as header",
+      "all_baskets": "All baskets",
+      "all_chains": "All competitors",
+      "all_categories": "All categories",
+      "latest_wave": "Latest wave",
+      "weeks": "Last {{count}} wks",
+      "limit": "Top {{count}}"
+    },
+    "compare": {
+      "previous_wave": "Previous wave",
+      "month": "A month ago"
+    },
+    "sort": {
+      "rows": "SKUs checked",
+      "stores": "Stores",
+      "speed": "Fastest",
+      "quality": "Fewest errors"
+    },
+    "sku": {
+      "pick": "Choose SKU",
+      "change": "Change SKU",
+      "title": "Choose SKU",
+      "search": "Name or SAP code",
+      "basket": "Basket",
+      "none": "Nothing found",
+      "no_baskets": "No baskets with an active version — SKUs are picked from a basket’s items.",
+      "chosen": "SKU selected",
+      "required": "Choose an SKU — the widget can’t be shown without it"
+    },
+    "state": {
+      "wave_empty": "The wave hasn’t started yet",
+      "no_data": "No data for the selected period",
+      "needs_sku": "Choose an SKU in the widget settings"
+    },
+    "view": {
+      "chart_price": "“{{sku}}” price by week and chain",
+      "chart_basket": "Basket cost by week",
+      "median": "Median: {{price}}",
+      "stores": "Stores: {{count}}",
+      "promo_stores": "On promo: {{count}}",
+      "range": "{{min}} – {{max}}",
+      "no_category": "No category",
+      "rising_falling": "Up: {{rising}} · down: {{falling}}",
+      "promo_total": "{{promo}} of {{rows}} rows on promo",
+      "common_skus": "Common SKUs: {{count}}",
+      "skus_found": "SKUs found: {{count}}",
+      "collected": "Collected",
+      "approved": "Approved",
+      "col_operator": "Operator",
+      "col_rows": "SKUs",
+      "col_time": "Time / visit",
+      "col_warn": "Warn.",
+      "col_errors": "Errors",
+      "visits_total": "Visits: {{count}}",
+      "visit_line": "Operators: {{operators}} · {{time}}",
+      "with_warnings": "With warnings",
+      "returned": "Returned",
+      "corrected": "Corrected by office",
+      "errors": "Errors",
+      "kpi_promotions": "Promos in {{weeks}} wks",
+      "kpi_interval": "On average every",
+      "kpi_interval_value": "{{count}} wks",
+      "kpi_discount": "Average discount",
+      "promo_frequency": "On promo {{promo}} of {{observed}} weeks",
+      "col_where": "Chain and period",
+      "col_price": "Promo / regular",
+      "col_mechanic": "Mechanics",
+      "ongoing": "ongoing",
+      "until": "until {{date}}",
+      "cell_promo": "promo",
+      "cell_regular": "no promo",
+      "cell_none": "not collected",
+      "cell_aria": "{{chain}}, week {{week}}: {{state}}",
+      "episodes_more": "Showing {{shown}} of {{total}}"
+    },
+    "promo_history": {
+      "title": "Competitor promos",
+      "summary": "In {{weeks}} wks: {{promotions}} promos, average discount {{discount}}",
+      "empty": "Competitors had no promo on this item in {{weeks}} wks.",
+      "more": "More"
+    },
+    "sku_price_history": {
+      "title": "SKU price history",
+      "description": "How one product’s price changed by week and chain"
+    },
+    "sku_chain_prices": {
+      "title": "SKU price by chain",
+      "description": "One item — current prices across chains and bazaars"
+    },
+    "top_risers": {
+      "title": "Biggest price increases",
+      "description": "Top SKUs by price growth vs last wave or month"
+    },
+    "basket_cost": {
+      "title": "Basket cost",
+      "description": "Total cost of KVI / SKVI / First Price baskets by wave"
+    },
+    "category_prices": {
+      "title": "Prices by category",
+      "description": "Average price change: fruit, dairy, groceries…"
+    },
+    "promo_share": {
+      "title": "Promo share",
+      "description": "How many items were on promotion, by chain"
+    },
+    "competitor_promos": {
+      "title": "Competitor promos by SKU",
+      "description": "When an item was on promo in each chain, by week — e.g. Coca-Cola in KVI at Havas"
+    },
+    "region_comparison": {
+      "title": "Region comparison",
+      "description": "Basket cost in Tashkent, Samarkand, Fergana"
+    },
+    "wave_coverage": {
+      "title": "Wave coverage",
+      "description": "How many stores are collected and approved"
+    },
+    "operator_rating": {
+      "title": "Operator ranking",
+      "description": "Who collected how much, how fast and how accurately"
+    },
+    "operator_visits": {
+      "title": "Where they collected",
+      "description": "Operator visits by store and region"
+    },
+    "input_quality": {
+      "title": "Input quality",
+      "description": "Returns for rework and input errors by operator"
+    }
   }
 }

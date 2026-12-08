@@ -4,6 +4,7 @@ import { ROUTES } from "./routes";
 /** Право, нужное для раздела. Страницы без записи (профиль, вход) доступны любому вошедшему. */
 export const ROUTE_PERMISSION = {
   [ROUTES.dashboard]: "dashboard.view",
+  [ROUTES.widgets]: "dashboard.view",
   [ROUTES.review]: "review.view",
   [ROUTES.photos]: "photos.view",
   [ROUTES.export]: "export.create",

@@ -8,6 +8,7 @@ import { reviewErrorText } from "@/features/review-actions";
 import type { ReviewRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { RowHistoryList } from "./RowHistoryList";
+import { RowPromoHistory } from "./RowPromoHistory";
 
 export interface RowPanelProps {
   row: ReviewRow;
@@ -16,7 +17,7 @@ export interface RowPanelProps {
   onReturn: (row: ReviewRow) => void;
 }
 
-/** Панель строки (макет Review, вкладка «SKU»): цены, фото, комментарий, действия и история. */
+/** Панель строки (макет Review, вкладка «SKU»): цены, фото, комментарий, действия, промо конкурентов и история. */
 export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -120,6 +121,10 @@ export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
           {t("review_screen.thanks")}
         </Button>
       ) : null}
+      <div className="flex flex-col gap-2">
+        <p className="text-body-strong">{t("widgets.promo_history.title")}</p>
+        <RowPromoHistory skuId={row.sku.id} />
+      </div>
       <div className="flex flex-col gap-2">
         <p className="text-body-strong">{t("review_screen.history")}</p>
         <RowHistoryList rowId={row.id} />

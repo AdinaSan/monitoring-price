@@ -9,6 +9,7 @@ import { delegateReview } from "./delegate-review";
 import { delegateExports } from "./delegate-exports";
 import { delegateDashboard, delegateOperatorProfile, delegatePhotos } from "./delegate-dashboard";
 import { delegateNotifications } from "./delegate-notifications";
+import { delegateWidgets } from "./delegate-widgets";
 import { createRealAdminApi } from "./real/real-admin-api";
 
 /**
@@ -57,4 +58,5 @@ export const adminApi: AdminApi = {
   ...delegateDashboard(() => implementation),
   ...delegatePhotos(() => implementation),
   ...delegateOperatorProfile(() => implementation),
+  ...delegateWidgets(() => implementation),
 };
