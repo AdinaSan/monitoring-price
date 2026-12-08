@@ -26,7 +26,7 @@ Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrl
 ![Tovarlar röyxati](/help/img/uz/operator-2-list.jpg)
 
 - Narx özgarmagan — qatorning özida «Dolzarb» ni bosing.
-- Butun toifa uçun — «Qolgan N tasi — dolzarb».
+- Butun kategoriya uçun — «Qolgan N tasi — dolzarb».
 - Narx boşqa yoki tovar yöq — qatorni oçing.
 
 ## 4. Tovar kartoçkasi
@@ -35,7 +35,7 @@ Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrl
 
 1. «Mavjudligi»: «Bor», «Mavjud emas» yoki «Analog».
 2. «Javondagi narx» va «Odatiy narx». Javonda arzonroq bölsa, tizim aksiya ekanini özi tuşunadi.
-3. «Nimani qidiriş» — toifa menejerining körsatmasi.
+3. «Nimani qidiriş» — kategoriya menejerining körsatmasi.
 4. Izoh va rasm — ixtiyoriy.
 5. «Keyingi SKU» — keyingi qatorga. Hammasi özi saqlanadi («Avtomatik saqlandi»).
 

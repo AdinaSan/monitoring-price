@@ -1141,7 +1141,7 @@
     "applied_basket": "{{version}}-versiya faol böldi{{replaced}}. SKUlar: {{count}}. Joriy davr özgarmaydi: yangi versiya keyingi davrga ketadi.",
     "applied_replaced": ", {{version}}-versiyani almaştirdi",
     "applied_sku": "Maʼlumotnoma yangilandi: yangilari {{created}}, özgarganlari {{updated}}, özgarişsiz {{unchanged}}.",
-    "applied_sku_categories": "Yangi toifalar: {{count}}.",
+    "applied_sku_categories": "Yangi kategoriyalar: {{count}}.",
     "open_basket": "Savatni oçiş",
     "open_catalog": "SKU maʼlumotnomasiga",
     "upload_next": "Yana fayl yuklaş",
@@ -1218,11 +1218,11 @@
     "sku_not_found": "SAP {{code}} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang",
     "sku_archived": "SKU {{code}} arxivda — maʼlumotnomada tiklang",
     "manual_sku": "SKU {{code}} qölda qöşilgan — yuklaş orqali özgarmaydi",
-    "category_not_found": "{{code}} toifasi maʼlumotnomada yöq",
-    "category_archived": "{{code}} toifasi arxivda",
+    "category_not_found": "{{code}} kategoriyasi maʼlumotnomada yöq",
+    "category_archived": "{{code}} kategoriyasi arxivda",
     "sku_skipped": "SAP {{code}} SKU maʼlumotnomasida yöq — qator yuklanmaydi",
     "competitor_not_found": "«{{name}}» raqobatçisi ({{letter}} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi",
-    "category_created": "«{{name}}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi",
+    "category_created": "«{{name}}» kategoriyasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi",
     "pack_not_recognized": "Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi",
     "purchase_price_missing": "Xarid narxi yöq — böş saqlanadi",
     "sales_volume_zero": "Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi",
@@ -1907,7 +1907,7 @@
     "saved": "Vidjet sozlamalari saqlandi",
     "limit_reached": "Panelda allaqaçon {{max}} ta vidjet bor — yangisini qöşiş uçun ortiqçasini olib taşlang.",
     "catalog_title": "Vidjet qöşiş",
-    "catalog_sub": "Boşqaruv panelida nimani körsatişni tanlang. Har bir vidjet sozlanadi: SKU, toifa, tarmoqlar, hudud, davr.",
+    "catalog_sub": "Boşqaruv panelida nimani körsatişni tanlang. Har bir vidjet sozlanadi: SKU, kategoriya, tarmoqlar, hudud, davr.",
     "back": "Boşqaruv paneli",
     "categories_label": "Katalog bölimlari",
     "on_dashboard": "Panelda",
@@ -1920,7 +1920,7 @@
     "category": {
       "all": "Barçasi",
       "prices": "Narxlar va SKU",
-      "categories": "Toifalar va savatlar",
+      "categories": "Kategoriyalar va savatlar",
       "geo": "Dökonlar va hududlar",
       "collection": "Yiğiş va tekşiruv",
       "operators": "Operatorlar"
@@ -1935,7 +1935,7 @@
       "basket_id": "Savat",
       "sku_id": "SKU",
       "chain_id": "Tarmoq",
-      "category_id": "Toifa",
+      "category_id": "Kategoriya",
       "wave": "Davr",
       "weeks": "Muddat",
       "compare": "Nima bilan soliştiriş",
@@ -1946,7 +1946,7 @@
       "region_header": "Sarlavhadagidek",
       "all_baskets": "Barça savatlar",
       "all_chains": "Barça raqobatçilar",
-      "all_categories": "Barça toifalar",
+      "all_categories": "Barça kategoriyalar",
       "latest_wave": "Soʼnggi davr",
       "weeks": "Soʼnggi {{count}} hafta",
       "limit": "Top-{{count}}"
@@ -1984,7 +1984,7 @@
       "stores": "Dökonlar: {{count}}",
       "promo_stores": "Aksiyada: {{count}}",
       "range": "{{min}} – {{max}}",
-      "no_category": "Toifasiz",
+      "no_category": "Kategoriyasiz",
       "rising_falling": "Qimmatlagan: {{rising}} · arzonlagan: {{falling}}",
       "promo_total": "{{rows}} qatordan {{promo}} tasi aksiyada",
       "common_skus": "Umumiy SKU: {{count}}",
@@ -2041,7 +2041,7 @@
       "description": "KVI / SKVI / First Price savati summasi davrlar böyiça"
     },
     "category_prices": {
-      "title": "Toifalar böyiça narxlar",
+      "title": "Kategoriyalar böyiça narxlar",
       "description": "Örtaça narx ösişi: mevalar, sut mahsulotlari, baqqollik…"
     },
     "promo_share": {

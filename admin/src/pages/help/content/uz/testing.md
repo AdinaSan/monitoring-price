@@ -5,7 +5,7 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 ## Tekşiruv röyxati
 
 1. Superadmin: raqobatçi tarmoği, şahar va dökoni kiritilgan.
-2. Superadmin: SKU maʼlumotnomasi yuklangan, toifalar va qadoq joyida.
+2. Superadmin: SKU maʼlumotnomasi yuklangan, kategoriyalar va qadoq joyida.
 3. Superadmin: versiya, raqobatçi, dökon va jadvalli savat; «Davrni hozir yaratiş» topşiriqlarni yaratdi.
 4. Superadmin: haqiqiy poçtali menejer va tasdiqlovçi kiritilgan.
 5. Menejer: operator yaratildi, havola yuborildi, dökon biriktirildi.

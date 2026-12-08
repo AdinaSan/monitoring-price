@@ -25,7 +25,7 @@ Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi vers
 
 [SKU maʼlumotnomasi](/settings/skus) → xlsx yuklaş. Etalon formatidagi eksport mos keladi:
 
-- toifa nomi böyiça olinadi, yangisi qöllaşda yaratiladi;
+- kategoriya nomi böyiça olinadi, yangisi qöllaşda yaratiladi;
 - qadoq nomdan olinadi («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
 - «Товар к товару» operatorga körsatma sifatida yozilmaydi.
 

@@ -74,8 +74,8 @@ const UZ: Catalog = {
     'SAP {code} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang',
   [C.SkuArchived]: 'SKU {code} arxivda — maʼlumotnomada tiklang',
   [C.ManualSku]: 'SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi',
-  [C.CategoryNotFound]: '{code} toifasi maʼlumotnomada yöq',
-  [C.CategoryArchived]: '{code} toifasi arxivda',
+  [C.CategoryNotFound]: '{code} kategoriyasi maʼlumotnomada yöq',
+  [C.CategoryArchived]: '{code} kategoriyasi arxivda',
   [C.PurchasePriceMissing]: 'Xarid narxi yöq — böş saqlanadi',
   [C.SalesVolumeZero]: 'Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi',
   [C.PriceChangeOverThreshold]:
@@ -85,7 +85,7 @@ const UZ: Catalog = {
   [C.PromoEnded]:
     'Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin',
   [C.CategoryCreated]:
-    '«{name}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi',
+    '«{name}» kategoriyasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi',
   [C.PackNotRecognized]:
     'Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi',
   [C.ColumnMissing]: '«{header}» ustuni yöq — qiymatlar böş böladi',

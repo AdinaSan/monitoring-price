@@ -33,7 +33,7 @@ Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanad
 3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi: vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
 4. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
 
-Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Toifalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Davr qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
+Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Kategoriyalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Davr qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
 
 ## Tekşiruvda aksiyalar tarixi
 
