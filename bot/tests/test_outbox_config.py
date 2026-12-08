@@ -19,6 +19,12 @@ def test_defaults_match_contract() -> None:
     assert s.bot_outbox_consumer
 
 
+def test_socket_timeout_outlasts_blocking_read() -> None:
+    s = OutboxSettings(_env_file=None, bot_outbox_block_ms=5000)
+    assert s.bot_outbox_socket_timeout_seconds > s.bot_outbox_block_ms / 1000
+    assert s.bot_outbox_socket_timeout_seconds == 15.0
+
+
 def test_reads_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("BOT_OUTBOX_STREAM", "custom:stream")
     monkeypatch.setenv("BOT_OUTBOX_CONSUMER", "bot-7")

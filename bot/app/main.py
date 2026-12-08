@@ -48,7 +48,11 @@ async def run(settings: Settings) -> None:
     """Запускает бота в режиме из конфига и освобождает ресурсы при остановке."""
     bot = Bot(token=settings.bot_token.get_secret_value())
     redis: Redis = Redis.from_url(settings.redis_url)
-    outbox_redis: Redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    outbox_redis: Redis = Redis.from_url(
+        settings.redis_url,
+        decode_responses=True,
+        socket_timeout=settings.outbox.bot_outbox_socket_timeout_seconds,
+    )
     backend = BackendClient(
         str(settings.backend_api_url),
         settings.backend_service_token.get_secret_value(),

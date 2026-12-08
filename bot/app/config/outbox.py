@@ -5,6 +5,8 @@ import socket
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.config.constants import MS_PER_SECOND
+
 
 class OutboxSettings(BaseSettings):
     """Потребитель `pm:bot:outbox`; контракт: backend/docs/contracts/realtime-events.md."""
@@ -25,6 +27,14 @@ class OutboxSettings(BaseSettings):
         description="Имя потребителя в группе; по умолчанию hostname (уникально на реплику)",
     )
     bot_outbox_block_ms: int = Field(default=5000, ge=1, description="Блокировка XREADGROUP")
+    bot_outbox_read_timeout_margin_seconds: float = Field(
+        default=10.0,
+        gt=0,
+        description=(
+            "Запас socket_timeout клиента outbox сверх блокировки XREADGROUP: без явного таймаута"
+            " redis-py 8 обрывает блокирующее чтение через 5 с (TimeoutError на каждом цикле)"
+        ),
+    )
     bot_outbox_batch_size: int = Field(default=20, ge=1, description="Записей за один XREADGROUP")
     bot_outbox_max_in_flight: int = Field(
         default=100, ge=1, description="Сколько записей обрабатывается одновременно"
@@ -64,3 +74,9 @@ class OutboxSettings(BaseSettings):
     telegram_retry_after_max_waits: int = Field(
         default=10, ge=1, description="Сколько раз подряд ждать RetryAfter, не считая попытку"
     )
+
+    @property
+    def bot_outbox_socket_timeout_seconds(self) -> float:
+        """Таймаут сокета клиента outbox: заведомо дольше блокирующего XREADGROUP."""
+        block_seconds = self.bot_outbox_block_ms / MS_PER_SECOND
+        return block_seconds + self.bot_outbox_read_timeout_margin_seconds
