@@ -249,7 +249,7 @@ docker stats --no-stream                  # потребление памяти 
 - Код лежит в `/opt/price-monitoring` (копия `git archive`, без `.git`): обновление — заново выгрузить архив коммита и `docker/prod.sh up -d --build`. С deploy key можно перейти на `git pull`.
 - Порты 80/443 занимает Caddy проекта finance: наш стек работает в режиме behind-proxy (`BEHIND_PROXY_NETWORK=finance_default`), блок с тремя доменами добавлен в `/opt/finance/deploy/Caddyfile` (рядом резервная копия `Caddyfile.bak-*`).
 - Пароль суперадмина сгенерирован и хранится только на сервере: `ssh contabo grep SEED_SUPERADMIN_PASSWORD /opt/price-monitoring/docker/.env.prod`.
-- Бот не запущен, пока нет токена тестового бота: в `docker/.env.prod` стоят заглушки `TELEGRAM_BOT_TOKEN` и `TELEGRAM_BOT_USERNAME`. После замены — `docker/prod.sh up -d` (поднимет и `bot`, и перечитает env в backend).
+- Бот: `@price_mo_bot`, режим webhook (`https://pm-api.169-58-158-98.sslip.io/telegram/webhook`), кнопка меню открывает Mini App. Это тот же бот, что в `backend/.env` для разработки: пока на него стоит webhook стенда, локальный бот в режиме polling получать обновления не сможет (Telegram отвечает 409). Для локальной работы заведите отдельного бота в @BotFather.
 
 ## 9. Доступы и секреты, которые нужно предоставить
 
