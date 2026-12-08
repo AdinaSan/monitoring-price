@@ -1,22 +1,26 @@
 import type { ApiClient } from "@pm/api-client";
 import { requireData } from "../client";
 import type { ImportsApi } from "../imports-api";
-import { buildFormData, fileNameFromDisposition, formDataSerializer } from "./multipart";
+import { buildFormData, downloadedFile, formDataSerializer } from "./multipart";
 
-const TEMPLATE_FALLBACK_NAME = "sku-import-template.xlsx";
+const TEMPLATE_FALLBACK_NAME = {
+  sku: "sku-import-template.xlsx",
+  basket: "basket-version-template.xlsx",
+} as const;
 
 /** Загрузки xlsx поверх сгенерированного клиента: multipart через `bodySerializer`, шаблон — как blob. */
 export function createRealImportsApi(api: ApiClient): ImportsApi {
   return {
-    downloadSkuImportTemplate: async () => {
-      const result = await api.GET("/api/v1/admin/skus/import/template", { parseAs: "blob" });
-      return {
-        blob: requireData(result),
-        fileName:
-          fileNameFromDisposition(result.response.headers.get("content-disposition")) ??
-          TEMPLATE_FALLBACK_NAME,
-      };
-    },
+    downloadSkuImportTemplate: async () =>
+      downloadedFile(
+        await api.GET("/api/v1/admin/skus/import/template", { parseAs: "blob" }),
+        TEMPLATE_FALLBACK_NAME.sku,
+      ),
+    downloadBasketImportTemplate: async () =>
+      downloadedFile(
+        await api.GET("/api/v1/admin/baskets/versions/import/template", { parseAs: "blob" }),
+        TEMPLATE_FALLBACK_NAME.basket,
+      ),
     uploadSkuImport: async (file) =>
       requireData(
         await api.POST("/api/v1/admin/skus/imports", {

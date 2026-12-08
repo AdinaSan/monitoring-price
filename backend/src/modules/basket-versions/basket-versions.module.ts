@@ -12,6 +12,8 @@ import { BasketVersionsService } from './basket-versions.service';
 import { BasketVersionApplier } from './import/basket-version-applier';
 import { BasketVersionImportService } from './import/basket-version-import.service';
 import { BasketVersionImportsController } from './import/basket-version-imports.controller';
+import { BasketImportTemplateController } from './import/basket-import-template.controller';
+import { BasketImportTemplateService } from './import/basket-import-template.service';
 
 /**
  * Версии корзины (BE-2.05): загрузка xlsx с проверкой и сравнением, применение,
@@ -20,6 +22,7 @@ import { BasketVersionImportsController } from './import/basket-version-imports.
 @Module({
   imports: [ImportsModule, BasketsModule, SkusModule],
   controllers: [
+    BasketImportTemplateController,
     BasketVersionsController,
     BasketVersionImportsController,
     RegionPricesImportController,
@@ -32,6 +35,7 @@ import { BasketVersionImportsController } from './import/basket-version-imports.
     BasketVersionApplier,
     OurStorePricesWriter,
     RegionPricesImportService,
+    BasketImportTemplateService,
   ],
 })
 export class BasketVersionsModule {}

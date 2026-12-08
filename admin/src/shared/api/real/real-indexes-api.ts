@@ -1,7 +1,9 @@
 import type { ApiClient } from "@pm/api-client";
 import { requireData } from "../client";
 import type { IndexesApi } from "../indexes-api";
-import { buildFormData, formDataSerializer } from "./multipart";
+import { buildFormData, downloadedFile, formDataSerializer } from "./multipart";
+
+const HISTORY_TEMPLATE_FALLBACK_NAME = "history-wave-template.xlsx";
 
 /** «Индексы» и прошлые волны поверх сгенерированного клиента; файл прошлой волны — multipart. */
 export function createRealIndexesApi(api: ApiClient): IndexesApi {
@@ -25,6 +27,11 @@ export function createRealIndexesApi(api: ApiClient): IndexesApi {
     deleteHistoryWave: async (id) => {
       await api.DELETE("/api/v1/admin/history-waves/{id}", { params: { path: { id } } });
     },
+    downloadHistoryImportTemplate: async () =>
+      downloadedFile(
+        await api.GET("/api/v1/admin/history-waves/import/template", { parseAs: "blob" }),
+        HISTORY_TEMPLATE_FALLBACK_NAME,
+      ),
     uploadHistoryImport: async ({ file, basket_id, region_id, wave_date }) =>
       requireData(
         await api.POST("/api/v1/admin/history-waves/imports", {

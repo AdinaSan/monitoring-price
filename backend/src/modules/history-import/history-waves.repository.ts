@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, inArray, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNull, type SQL } from 'drizzle-orm';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database, DbExecutor } from '../../database/database.types';
 import {
@@ -122,6 +122,15 @@ export class HistoryWavesRepository {
       .select({ id: chains.id, name: chains.name })
       .from(chains)
       .orderBy(asc(chains.archivedAt), asc(chains.name));
+  }
+
+  /** Действующие сети по названию — колонки конкурентов в шаблоне прошлой волны. */
+  activeChains() {
+    return this.db
+      .select({ name: chains.name, kind: chains.kind })
+      .from(chains)
+      .where(isNull(chains.archivedAt))
+      .orderBy(asc(chains.name));
   }
 
   /** SKU по коду SAP (архивные тоже). */

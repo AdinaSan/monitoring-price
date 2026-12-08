@@ -13,6 +13,7 @@ export function delegateIndexes(resolve: ResolveApi): IndexesApi {
     recalculatePi: async (waveId) => (await resolve()).recalculatePi(waveId),
     listHistoryWaves: async (query) => (await resolve()).listHistoryWaves(query),
     deleteHistoryWave: async (id) => (await resolve()).deleteHistoryWave(id),
+    downloadHistoryImportTemplate: async () => (await resolve()).downloadHistoryImportTemplate(),
     uploadHistoryImport: async (upload) => (await resolve()).uploadHistoryImport(upload),
     getHistoryImport: async (importId, request) =>
       (await resolve()).getHistoryImport(importId, request),
