@@ -9,7 +9,7 @@ const INTERNAL_LINK = /^\/(?!\/)/;
 
 /** Разметка статьи в стилях дизайн-системы: заголовки, списки, таблицы, скриншоты, ссылки. */
 const COMPONENTS: Components = {
-  h1: ({ children }) => <PageTitle>{children}</PageTitle>,
+  h1: ({ children }) => <PageTitle size="sub">{children}</PageTitle>,
   h2: ({ children }) => (
     <h2 className="mt-6 text-section-title text-balance break-words">{children}</h2>
   ),

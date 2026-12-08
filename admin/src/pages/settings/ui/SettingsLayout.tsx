@@ -1,30 +1,28 @@
-import { appIcons, Icon, useIsMobile } from "@pm/ui";
+import { useIsMobile } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet, useMatch } from "react-router";
+import { Outlet, useMatch } from "react-router";
 import { ROUTES } from "@/shared/config/routes";
+import { BackLink } from "@/shared/ui";
 import { SettingsMenu } from "@/widgets/settings-nav";
+
+/** Страница раздела настроек (`/settings/roles`); глубже (корзина, загрузка xlsx) — своя кнопка «назад». */
+const SETTINGS_SECTION = `${ROUTES.settings}/:section`;
 
 /**
  * Каркас `/settings/*` (Settings): на десктопе слева меню разделов, справа страница раздела;
- * на телефоне `/settings` — список разделов, а внутри раздела вверху кнопка «Настройки» назад к списку.
+ * на телефоне `/settings` — список разделов, а в разделе вверху кнопка «Настройки» назад к списку.
+ * На вложенных экранах (корзина, загрузка xlsx) у страницы своя кнопка «назад», вторую не показываем.
+ * Колонка страницы — контейнер для container queries: заголовок подбирает кегль по её ширине.
  */
 export function SettingsLayout() {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
-  const atIndex = useMatch({ path: ROUTES.settings, end: true }) !== null;
+  const atSection = useMatch({ path: SETTINGS_SECTION, end: true }) !== null;
 
   if (isMobile) {
     return (
       <div className="flex flex-col gap-4">
-        {atIndex ? null : (
-          <Link
-            to={ROUTES.settings}
-            className="inline-flex min-h-tap items-center gap-1 self-start text-body-strong focus-visible:focus-ring"
-          >
-            <Icon icon={appIcons.chevronLeft} />
-            {t("sections.settings")}
-          </Link>
-        )}
+        {atSection ? <BackLink to={ROUTES.settings}>{t("sections.settings")}</BackLink> : null}
         <Outlet />
       </div>
     );
@@ -34,7 +32,7 @@ export function SettingsLayout() {
       <aside className="sticky top-6">
         <SettingsMenu />
       </aside>
-      <div className="min-w-0">
+      <div className="@container min-w-0">
         <Outlet />
       </div>
     </div>

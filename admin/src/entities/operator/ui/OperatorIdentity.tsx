@@ -9,7 +9,7 @@ export function OperatorIdentity({ operator }: { operator: Operator }) {
       <Avatar name={operator.full_name} size="md" inactive={operator.status === "disabled"} />
       <span className="flex min-w-0 flex-col">
         <span className="text-body-strong break-words">{operator.full_name}</span>
-        <span className="text-label tnum break-words text-text-secondary">
+        <span className="text-label whitespace-nowrap tnum text-text-secondary">
           {formatPhone(operator.phone)}
         </span>
       </span>

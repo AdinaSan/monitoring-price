@@ -25,7 +25,7 @@ export function ProfileHeader({ operator }: { operator: Operator }) {
       <div className="flex flex-wrap items-center gap-4 md:gap-6">
         <Avatar name={operator.full_name} size="lg" inactive={operator.status === "disabled"} />
         <div className="flex min-w-0 flex-col items-start gap-2">
-          <PageTitle className="md:text-profile-title">{operator.full_name}</PageTitle>
+          <PageTitle size="sub">{operator.full_name}</PageTitle>
           <OperatorAccessTag access={operator.access} />
         </div>
       </div>

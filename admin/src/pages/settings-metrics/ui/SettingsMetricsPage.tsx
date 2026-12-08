@@ -7,7 +7,7 @@ export function SettingsMetricsPage() {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle>{t("sections.settings_metrics")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings_metrics")}</PageTitle>
       <MetricsPanel />
     </div>
   );

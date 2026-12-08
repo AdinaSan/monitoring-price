@@ -33,7 +33,7 @@ export function SettingsParametersPage() {
     );
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle>{t("sections.settings_parameters")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings_parameters")}</PageTitle>
       <Segment
         aria-label={t("sections.settings_parameters")}
         options={options}

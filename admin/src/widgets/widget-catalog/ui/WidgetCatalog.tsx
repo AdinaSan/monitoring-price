@@ -1,8 +1,7 @@
 import { breakpointsPx } from "@pm/design-system";
-import { appIcons, Icon, ResponsiveDialog, Skeleton, useMediaQuery } from "@pm/ui";
+import { ResponsiveDialog, Skeleton, useMediaQuery } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import {
   typesOnDashboard,
   useWidgetCatalog,
@@ -10,7 +9,7 @@ import {
 } from "@/entities/widget";
 import type { WidgetType } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
-import { PageTitle, QueryErrorState } from "@/shared/ui";
+import { BackLink, PageTitle, QueryErrorState } from "@/shared/ui";
 import { useAddWidget } from "../model/use-add-widget";
 import { CatalogCard } from "./CatalogCard";
 import { CatalogFilter } from "./CatalogFilter";
@@ -69,17 +68,13 @@ export function WidgetCatalog() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        to={ROUTES.dashboard}
-        className="inline-flex min-h-tap items-center gap-1 self-start text-body-strong focus-visible:focus-ring"
-      >
-        <Icon icon={appIcons.chevronLeft} />
-        {t("widgets.back")}
-      </Link>
-      <div className="flex flex-col gap-2">
-        <PageTitle>{t("widgets.catalog_title")}</PageTitle>
-        <p className="text-body text-text-secondary">{t("widgets.catalog_sub")}</p>
-      </div>
+      <header className="flex flex-col gap-4">
+        <BackLink to={ROUTES.dashboard}>{t("widgets.back")}</BackLink>
+        <div className="flex flex-col gap-2">
+          <PageTitle size="sub">{t("widgets.catalog_title")}</PageTitle>
+          <p className="text-body text-text-secondary">{t("widgets.catalog_sub")}</p>
+        </div>
+      </header>
       <CatalogFilter items={items} value={filter} onChange={setFilter} />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_27.5rem]">
         {grid}

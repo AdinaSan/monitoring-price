@@ -45,7 +45,7 @@ export function EmptyState({
       >
         <Icon icon={icon} size="lg" />
       </span>
-      <h2 className="text-section-title">{title}</h2>
+      <h2 className="max-w-modal text-section-title">{title}</h2>
       {description ? (
         <p className="max-w-modal text-item text-text-secondary">{description}</p>
       ) : null}

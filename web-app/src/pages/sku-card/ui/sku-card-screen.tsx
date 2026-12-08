@@ -58,7 +58,7 @@ export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-1">
+    <main className="flex min-h-dvh flex-col bg-surface-1">
       <p className="flex min-h-tap items-center px-4 text-label text-text-secondary tnum">
         {t("app.card.position", { index: position, total: ordered.length })}
       </p>
@@ -81,6 +81,6 @@ export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
           onClick: () => void goNext(),
         }}
       />
-    </div>
+    </main>
   );
 }

@@ -18,7 +18,7 @@ export function SettingsIndexPage() {
   if (!isMobile) return <Navigate to={first.route} replace />;
   return (
     <section className="flex flex-col gap-4">
-      <PageTitle>{t("sections.settings")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings")}</PageTitle>
       <SettingsSectionList />
     </section>
   );

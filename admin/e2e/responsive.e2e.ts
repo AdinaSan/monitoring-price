@@ -1,15 +1,23 @@
 import { expect, test, type Page } from "@playwright/test";
+import { basketImportPath, basketPath } from "../src/shared/config/routes";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /**
  * Адаптивность админки (CMN-6.07): на каждой ширине из ТЗ ни один раздел не даёт горизонтальной
  * прокрутки страницы и не вылезает за экран; на телефоне диалоги открываются шторкой снизу.
+ * С 1024 px заголовок страницы (H1) занимает не больше двух строк — крупный кегль в узкой колонке
+ * рядом с меню («Обучение», настройки) ломал его на три–пять.
  * Ширина задаётся в тесте, поэтому прогон — только в проекте `desktop`.
  */
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440] as const;
 const HEIGHT = 800;
 /** Шире этого — обычный диалог, уже — шторка (vaul), как в `ResponsiveDialog`. */
 const SHEET_MAX_WIDTH = 767;
+/** С этой ширины H1 обязан уложиться в `TITLE_MAX_LINES` строк. */
+const TITLE_CHECK_MIN_WIDTH = 1024;
+const TITLE_MAX_LINES = 2;
+/** Корзина KVI мока (`src/shared/api/mock/baskets-seed.ts`). */
+const KVI_BASKET_ID = "0194a1b2-0000-7000-8000-003100000001";
 /** Погрешность округления субпикселей. */
 const TOLERANCE_PX = 1;
 const PAGES = [
@@ -28,7 +36,10 @@ const PAGES = [
   "/indexes/history/import",
   "/profile",
   "/settings/baskets",
+  basketPath(KVI_BASKET_ID),
+  basketImportPath(KVI_BASKET_ID),
   "/settings/skus",
+  "/settings/skus/import",
   "/settings/locations",
   "/settings/parameters",
   "/settings/metrics",
@@ -36,6 +47,8 @@ const PAGES = [
   "/settings/roles",
   "/help/start",
   "/help/operator",
+  "/help/approver",
+  "/help/superadmin",
 ] as const;
 const OFFENDERS_SHOWN = 5;
 
@@ -71,6 +84,14 @@ function overflowOf(page: Page, tolerance: number) {
   );
 }
 
+/** Сколько строк занимает H1: высота блока / межстрочный интервал. */
+function titleLinesOf(page: Page) {
+  return page.getByRole("heading", { level: 1 }).evaluate((element) => {
+    const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
+    return Math.round(element.getBoundingClientRect().height / lineHeight);
+  });
+}
+
 /** Ширина задаётся в самом тесте: в проекте `mobile` прогон не нужен. */
 function desktopOnly() {
   test.skip(test.info().project.name !== "desktop", "ширина задаётся в тесте");
@@ -90,6 +111,10 @@ for (const width of WIDTHS) {
       const { pageOverflow, offenders } = await overflowOf(page, TOLERANCE_PX);
       if (pageOverflow > TOLERANCE_PX || offenders.length > 0) {
         problems.push(`${path}: +${String(pageOverflow)}px; ${offenders.join("; ")}`);
+      }
+      if (width >= TITLE_CHECK_MIN_WIDTH) {
+        const lines = await titleLinesOf(page);
+        if (lines > TITLE_MAX_LINES) problems.push(`${path}: H1 в ${String(lines)} строки`);
       }
     }
     expect(problems).toEqual([]);

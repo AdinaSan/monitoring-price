@@ -1,7 +1,8 @@
-import { appIcons, Icon, useIsMobile } from "@pm/ui";
+import { useIsMobile } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate, Outlet, useMatch } from "react-router";
+import { Navigate, Outlet, useMatch } from "react-router";
 import { helpPath, ROUTES } from "@/shared/config/routes";
+import { BackLink } from "@/shared/ui";
 import { DEFAULT_HELP_SLUG } from "../model/articles";
 import { HelpMenu } from "./HelpMenu";
 
@@ -18,13 +19,7 @@ export function HelpLayout() {
     if (atIndex) return <HelpMenu />;
     return (
       <div className="flex flex-col gap-4">
-        <Link
-          to={ROUTES.help}
-          className="inline-flex min-h-tap items-center gap-1 self-start text-body-strong focus-visible:focus-ring print:hidden"
-        >
-          <Icon icon={appIcons.chevronLeft} />
-          {t("help.title")}
-        </Link>
+        <BackLink to={ROUTES.help}>{t("help.title")}</BackLink>
         <Outlet />
       </div>
     );

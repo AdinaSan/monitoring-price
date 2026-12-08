@@ -7,7 +7,7 @@ export function SettingsSkusPage() {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle>{t("sections.settings_skus")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings_skus")}</PageTitle>
       <SkusCatalog />
     </div>
   );
