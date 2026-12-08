@@ -1,3 +1,6 @@
+import { requireData } from "../client";
+import type { DownloadedFile } from "../types-baskets";
+
 /** Тело multipart/form-data из файла и текстовых полей; пустые поля не отправляются. */
 export function buildFormData(
   file: File,
@@ -34,4 +37,16 @@ export function fileNameFromDisposition(header: string | null): string | null {
     }
   }
   return FILE_NAME_PLAIN.exec(header)?.[1]?.trim() ?? null;
+}
+
+/** Скачанный файл (`parseAs: "blob"`): тело и имя из `Content-Disposition`, иначе запасное имя. */
+export function downloadedFile(
+  result: { data?: Blob; response: Response },
+  fallbackName: string,
+): DownloadedFile {
+  return {
+    blob: requireData(result),
+    fileName:
+      fileNameFromDisposition(result.response.headers.get("content-disposition")) ?? fallbackName,
+  };
 }

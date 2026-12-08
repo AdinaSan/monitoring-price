@@ -1,4 +1,5 @@
 import type { ImportReportRequest } from "./imports-api";
+import type { DownloadedFile } from "./types-baskets";
 import type {
   BasketIndexes,
   BasketIndexesQuery,
@@ -43,6 +44,8 @@ export interface IndexesApi {
   listHistoryWaves: (query: HistoryWavesQuery) => Promise<HistoryWaveList>;
   /** `DELETE /admin/history-waves/{id}` (`settings.manage`): удалить прошлую волну со всеми ценами. */
   deleteHistoryWave: (id: string) => Promise<void>;
+  /** `GET /admin/history-waves/import/template` (`settings.manage`): xlsx-шаблон файла прошлой волны. */
+  downloadHistoryImportTemplate: () => Promise<DownloadedFile>;
   /**
    * `POST /admin/history-waves/imports` (`settings.manage`, multipart): проверить файл прошлой волны.
    * 409 `CONFLICT` — неделя занята (`details.reason`: `history_wave_exists` / `collected_wave_exists`).

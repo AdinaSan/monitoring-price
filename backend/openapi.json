@@ -29768,6 +29768,151 @@
         ]
       }
     },
+    "/api/v1/admin/history-waves/import/template": {
+      "get": {
+        "description": "Шаблон xlsx для загрузки прошлой волны — что должно быть в файле (формат upd.xlsx). Ничего не меняет. Право `settings.manage`, экран «Индексы → Прошлые волны → Загрузить».\n\n- Лист «Прошлая волна»: строка 1 — «Сап код*», «Наименование SKU», «Розн цена Korzinka*», «Объём продаж (посл 10дн)*» и названия действующих сетей справочника (блоки конкурентов); строка 2 — «Розн цена» под каждой сетью (по ней проверка находит блок). Данные — с 3-й строки. Справочник пуст — одна колонка-заготовка «Название сети».\n- «Пример» — три строки с двумя сетями: найденная цена, «Товар отсутствует», пустая ячейка.\n- «Сети» — действующие сети справочника (название, тип): название в файле должно совпадать без учёта регистра.\n- «Инструкция» — каждая колонка: обязательная или нет, другие названия заголовка, формат и единицы (сум; штуки или кг), пример; блоки конкурентов; что происходит с лишними колонками и пустыми колонками сетей; предел размера и числа строк файла.\n- Ответ — файл `history-wave-template.xlsx` (`Content-Disposition: attachment`).",
+        "operationId": "historyTemplateDownload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Файл `history-wave-template.xlsx`.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Шаблон файла прошлой волны",
+        "tags": [
+          "Admin · Indexes"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/history-waves/imports": {
       "post": {
         "description": "Проверяет Excel-файл прошлой волны в формате upd.xlsx (как `docs/Эталон файла мониторинга upd.xlsx`), чтобы тренды PI не начинались с нуля. Право `settings.manage`, регион — только свой.\n\n- Форма: файл, `basket_id`, `region_id`, `wave_date` (не позже сегодня). Номер волны — ISO-неделя даты.\n- Колонки: «Сап код», «Розн цена Korzinka», «Объём продаж …» (обязательны), «Наименование SKU». Блок конкурента — название сети в строке заголовка и «Розн цена» строкой ниже; название сравнивается с сетями справочника без учёта регистра. Не найденные сети — предупреждение `competitor_not_found`, их цены не загрузятся.\n- Цена конкурента: число > 0 — найден; 0, пусто, «Товар отсутствует», ошибка формулы — не найден (SKU входит в «N из M», но не в PI).\n- SKU нет в справочнике — предупреждение `sku_skipped`, строка пропускается. Ошибки ячеек (нет кода, цены Korzinka, объёма; повтор кода) блокируют применение.\n- Неделя уже занята: прошлой волной этой корзины и региона или собранной волной корзины — 409 `CONFLICT` (`details.reason`: `history_wave_exists`, `collected_wave_exists`).\n- Ответ — сессия загрузки (`draft`, 24 ч) с отчётом по строкам, как у справочника и корзин.",
@@ -46807,6 +46952,151 @@
         "summary": "Снять опорный магазин региона",
         "tags": [
           "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/baskets/versions/import/template": {
+      "get": {
+        "description": "Шаблон xlsx для загрузки новой версии корзины — что должно быть в файле. Не зависит от корзины: подходит для любой. Ничего не меняет.\n\n- Кто вызывает: суперадмин (`settings.manage`), «Настройки → Корзины → Загрузить xlsx».\n- Лист «Корзина» — заголовки ровно те, что узнаёт проверка файла (`POST /admin/baskets/{id}/versions/imports`); обязательные помечены «*» («Сап код*», «Розн цена Korzinka*», «Объём продаж (посл 10дн)*»), пометка при проверке игнорируется.\n- «Пример» — три заполненные строки (штучный товар с акцией, весовой товар, товар без акции); в заголовке объёма — период продаж («Объём продаж 28.11 - 07.12»: последние 10 дней), срок акции — через 30 дней от сегодня, поэтому пример всегда проходит проверку без замечаний.\n- «Магазины Korzinka» — действующие магазины: код, название и заголовки колонок цен магазина («РЦ K097», «Цена без промо K097»), которые узнаёт загрузка (BE-2.17).\n- «Инструкция» — каждая колонка: обязательная или нет, другие названия заголовка, формат и единицы (сум; штуки или кг), пример и смысл; что происходит с лишними колонками; предел размера и числа строк файла.\n- Ответ — файл `basket-version-template.xlsx` (`Content-Disposition: attachment`).",
+        "operationId": "basketImportTemplateDownload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Файл `basket-version-template.xlsx`.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Шаблон файла версии корзины",
+        "tags": [
+          "Admin · Settings · Basket versions"
         ],
         "x-required-permissions": [
           "settings.manage"

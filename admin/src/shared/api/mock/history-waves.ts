@@ -9,6 +9,7 @@ import { competitorsOf, itemsOf } from "./indexes-seed";
 import type { MockHistoryImport } from "./indexes-state";
 import { requireIndexes, requireBasket, type IndexesWorld } from "./indexes-world";
 import { assertFile } from "./import-file-guard";
+import { MOCK_TEMPLATE_NAMES, mockTemplateFile } from "./import-template";
 import { isoWeekOf } from "./iso-week";
 import type { LocationState } from "./locations-state";
 import { inScope, regionNotAllowed, requireAccess } from "./monitoring-scope";
@@ -18,6 +19,7 @@ type HistoryHandlers = Pick<
   AdminApi,
   | "listHistoryWaves"
   | "deleteHistoryWave"
+  | "downloadHistoryImportTemplate"
   | "uploadHistoryImport"
   | "getHistoryImport"
   | "applyHistoryImport"
@@ -97,6 +99,11 @@ export function createHistoryHandlers(
       if (!inScope(user, found.region_id)) throw regionNotAllowed();
       state.history = state.history.filter((wave) => wave.id !== id);
       state.rows.delete(id);
+    },
+    downloadHistoryImportTemplate: async () => {
+      await ctx.pause();
+      manager();
+      return mockTemplateFile(MOCK_TEMPLATE_NAMES.history);
     },
     uploadHistoryImport: async ({ file, basket_id, region_id, wave_date }) => {
       await ctx.pause();

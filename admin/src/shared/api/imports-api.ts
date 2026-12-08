@@ -23,6 +23,8 @@ export interface ImportReportRequest {
 export interface ImportsApi {
   /** `GET /admin/skus/import/template`: xlsx-шаблон справочника. */
   downloadSkuImportTemplate: () => Promise<DownloadedFile>;
+  /** `GET /admin/baskets/versions/import/template`: xlsx-шаблон файла версии корзины (любой корзины). */
+  downloadBasketImportTemplate: () => Promise<DownloadedFile>;
   /** `POST /admin/skus/imports` (multipart `file`). */
   uploadSkuImport: (file: File) => Promise<SkuImportSession>;
   /** `GET /admin/skus/imports/{importId}`. */

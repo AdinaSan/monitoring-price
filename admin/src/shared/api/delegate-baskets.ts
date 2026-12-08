@@ -43,6 +43,7 @@ export function delegateBaskets(resolve: ResolveApi): BasketsApi {
 export function delegateImports(resolve: ResolveApi): ImportsApi {
   return {
     downloadSkuImportTemplate: async () => (await resolve()).downloadSkuImportTemplate(),
+    downloadBasketImportTemplate: async () => (await resolve()).downloadBasketImportTemplate(),
     uploadSkuImport: async (file) => (await resolve()).uploadSkuImport(file),
     getSkuImport: async (importId, request) => (await resolve()).getSkuImport(importId, request),
     applySkuImport: async (importId) => (await resolve()).applySkuImport(importId),

@@ -2593,6 +2593,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/history-waves/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Шаблон файла прошлой волны
+         * @description Шаблон xlsx для загрузки прошлой волны — что должно быть в файле (формат upd.xlsx). Ничего не меняет. Право `settings.manage`, экран «Индексы → Прошлые волны → Загрузить».
+         *
+         *     - Лист «Прошлая волна»: строка 1 — «Сап код*», «Наименование SKU», «Розн цена Korzinka*», «Объём продаж (посл 10дн)*» и названия действующих сетей справочника (блоки конкурентов); строка 2 — «Розн цена» под каждой сетью (по ней проверка находит блок). Данные — с 3-й строки. Справочник пуст — одна колонка-заготовка «Название сети».
+         *     - «Пример» — три строки с двумя сетями: найденная цена, «Товар отсутствует», пустая ячейка.
+         *     - «Сети» — действующие сети справочника (название, тип): название в файле должно совпадать без учёта регистра.
+         *     - «Инструкция» — каждая колонка: обязательная или нет, другие названия заголовка, формат и единицы (сум; штуки или кг), пример; блоки конкурентов; что происходит с лишними колонками и пустыми колонками сетей; предел размера и числа строк файла.
+         *     - Ответ — файл `history-wave-template.xlsx` (`Content-Disposition: attachment`).
+         */
+        get: operations["historyTemplateDownload"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/history-waves/imports": {
         parameters: {
             query?: never;
@@ -4107,6 +4133,33 @@ export interface paths {
          * @description Маркеты региона без парного зонального магазина снова сравниваются с РЦ из версии корзины. Пишется в аудит корзины.
          */
         delete: operations["regionStoresRemove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/versions/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Шаблон файла версии корзины
+         * @description Шаблон xlsx для загрузки новой версии корзины — что должно быть в файле. Не зависит от корзины: подходит для любой. Ничего не меняет.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), «Настройки → Корзины → Загрузить xlsx».
+         *     - Лист «Корзина» — заголовки ровно те, что узнаёт проверка файла (`POST /admin/baskets/{id}/versions/imports`); обязательные помечены «*» («Сап код*», «Розн цена Korzinka*», «Объём продаж (посл 10дн)*»), пометка при проверке игнорируется.
+         *     - «Пример» — три заполненные строки (штучный товар с акцией, весовой товар, товар без акции); в заголовке объёма — период продаж («Объём продаж 28.11 - 07.12»: последние 10 дней), срок акции — через 30 дней от сегодня, поэтому пример всегда проходит проверку без замечаний.
+         *     - «Магазины Korzinka» — действующие магазины: код, название и заголовки колонок цен магазина («РЦ K097», «Цена без промо K097»), которые узнаёт загрузка (BE-2.17).
+         *     - «Инструкция» — каждая колонка: обязательная или нет, другие названия заголовка, формат и единицы (сум; штуки или кг), пример и смысл; что происходит с лишними колонками; предел размера и числа строк файла.
+         *     - Ответ — файл `basket-version-template.xlsx` (`Content-Disposition: attachment`).
+         */
+        get: operations["basketImportTemplateDownload"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -28730,6 +28783,70 @@ export interface operations {
             };
         };
     };
+    historyTemplateDownload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл `history-wave-template.xlsx`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     historyImportUpload: {
         parameters: {
             query?: never;
@@ -35485,6 +35602,70 @@ export interface operations {
             };
             /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    basketImportTemplateDownload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл `basket-version-template.xlsx`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

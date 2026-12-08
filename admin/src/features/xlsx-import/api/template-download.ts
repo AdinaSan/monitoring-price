@@ -1,0 +1,13 @@
+import { adminApi, type DownloadedFile } from "@/shared/api";
+import type { ImportType } from "../model/template-columns";
+
+/** Скачивание xlsx-шаблона по виду загрузки: у каждого вида свой эндпоинт шаблона. */
+const DOWNLOADS: Readonly<Record<ImportType, () => Promise<DownloadedFile>>> = {
+  sku: () => adminApi.downloadSkuImportTemplate(),
+  basket: () => adminApi.downloadBasketImportTemplate(),
+  history: () => adminApi.downloadHistoryImportTemplate(),
+};
+
+export function downloadTemplate(type: ImportType): Promise<DownloadedFile> {
+  return DOWNLOADS[type]();
+}

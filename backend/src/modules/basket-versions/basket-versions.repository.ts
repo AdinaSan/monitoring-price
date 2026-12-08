@@ -195,10 +195,11 @@ export class BasketVersionsRepository {
   }
 
   /** Действующие магазины Korzinka по кодам — для колонок цен в файле корзины (BE-2.17). */
-  activeOurStores(): Promise<{ id: string; code: string }[]> {
+  activeOurStores(): Promise<{ id: string; code: string; name: string }[]> {
     return this.db
-      .select({ id: ourStores.id, code: ourStores.code })
+      .select({ id: ourStores.id, code: ourStores.code, name: ourStores.name })
       .from(ourStores)
-      .where(isNull(ourStores.archivedAt));
+      .where(isNull(ourStores.archivedAt))
+      .orderBy(asc(ourStores.code));
   }
 }

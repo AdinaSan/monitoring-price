@@ -22,12 +22,13 @@ import {
 import { applyImportedVersion } from "./import-apply";
 import { assertFile } from "./import-file-guard";
 import { countsOf, viewBasketImport, viewSkuImport } from "./import-views";
-import { MOCK_TEMPLATE_BYTES, MOCK_TEMPLATE_NAME } from "./import-template";
+import { MOCK_TEMPLATE_NAMES, mockTemplateFile } from "./import-template";
 import { seedId } from "./common";
 
 type ImportHandlers = Pick<
   AdminApi,
   | "downloadSkuImportTemplate"
+  | "downloadBasketImportTemplate"
   | "uploadSkuImport"
   | "getSkuImport"
   | "applySkuImport"
@@ -105,12 +106,12 @@ export function createImportHandlers(ctx: MockContext, state: BasketsState): Imp
     downloadSkuImportTemplate: async () => {
       await ctx.pause();
       requireSuper(ctx);
-      return {
-        blob: new Blob([MOCK_TEMPLATE_BYTES], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        }),
-        fileName: MOCK_TEMPLATE_NAME,
-      };
+      return mockTemplateFile(MOCK_TEMPLATE_NAMES.sku);
+    },
+    downloadBasketImportTemplate: async () => {
+      await ctx.pause();
+      requireSuper(ctx);
+      return mockTemplateFile(MOCK_TEMPLATE_NAMES.basket);
     },
     uploadSkuImport: async (file) => {
       await ctx.pause();

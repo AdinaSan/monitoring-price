@@ -13,9 +13,9 @@ import { BasketUploadFields } from "./BasketUploadFields";
 import { HistoryUploadFields } from "./HistoryUploadFields";
 import { ImportAppliedStep } from "./ImportAppliedStep";
 import { ImportDropZone } from "./ImportDropZone";
+import { ImportFileGuide } from "./ImportFileGuide";
 import { ImportReportStep } from "./ImportReportStep";
 import { ImportSteps, type ImportStep } from "./ImportSteps";
-import { TemplateButton } from "./TemplateButton";
 
 type Phase =
   | { step: "file" }
@@ -37,7 +37,8 @@ const STEP_OF: Record<Phase["step"], ImportStep> = {
 
 /**
  * Загрузка xlsx в три шага (SettingsUpload): файл → проверка → предпросмотр с отчётом и применением.
- * Один поток на справочник SKU и версию корзины; различается только `kind`.
+ * Один поток на справочник SKU, версию корзины и прошлую волну; различается только `kind`.
+ * На первом шаге — «Какой файл нужен»: колонки и шаблон xlsx своего вида.
  */
 export function XlsxImportFlow({ kind }: { kind: ImportKind }) {
   const { t } = useTranslation();
@@ -80,17 +81,13 @@ export function XlsxImportFlow({ kind }: { kind: ImportKind }) {
       <ImportSteps current={STEP_OF[phase.step]} />
       {phase.step === "file" ? (
         <div className="flex flex-col gap-5">
-          {kind.type === "sku" ? (
-            <div>
-              <TemplateButton />
-            </div>
-          ) : null}
           {kind.type === "basket" ? (
             <BasketUploadFields value={fields} onChange={setFields} />
           ) : null}
           {kind.type === "history" ? (
             <HistoryUploadFields value={fields} onChange={setFields} />
           ) : null}
+          <ImportFileGuide type={kind.type} />
           <ImportDropZone onFile={onFile} error={failure} disabled={!fieldsReady(kind, fields)} />
         </div>
       ) : null}
