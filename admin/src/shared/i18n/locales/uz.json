@@ -1046,7 +1046,7 @@
     "f_valid_from": "Amal qiliş boşi",
     "f_valid_from_hint": "Yangi versiya keyingi davrdan amal qiladi; sana tarix uçun.",
     "f_sales_period": "Sotuv hajmi davri (ixtiyoriy)",
-    "f_sales_period_hint": "Töldirilmasa — davr fayldagi hajm ustuni sarlavhasidan olinadi, masalan «Sotuv hajmi 12.09 - 22.09».",
+    "f_sales_period_hint": "Töldirilmasa — davr fayldagi sotuv hajmi ustuni sarlavhasidan olinadi: masalan, sarlavha oxirida «12.09 - 22.09» tursa.",
     "pick_date": "Sanani tanlang",
     "pick_period": "Davrni tanlang",
     "reset_period": "Davrni tozalaş",

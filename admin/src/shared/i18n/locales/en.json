@@ -1046,7 +1046,7 @@
     "f_valid_from": "Valid from",
     "f_valid_from_hint": "The new version applies from the next wave; the date is for history.",
     "f_sales_period": "Sales volume period (optional)",
-    "f_sales_period_hint": "If empty, the period is taken from the sales volume column header in the file, e.g. “Sales volume 12.09 - 22.09”.",
+    "f_sales_period_hint": "If empty, the period is taken from the header of the sales volume column in the file — for example, when the header ends with “12.09 - 22.09”.",
     "pick_date": "Pick a date",
     "pick_period": "Pick a period",
     "reset_period": "Clear period",
