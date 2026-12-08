@@ -42,3 +42,4 @@ export * from './bot-outbox';
 export * from './bot-status';
 export * from './metrics';
 export * from './dashboard';
+export * from './scan';

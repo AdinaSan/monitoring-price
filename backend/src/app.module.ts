@@ -64,6 +64,7 @@ import { BotOutboxModule } from './modules/bot-outbox/bot-outbox.module';
 import { PhotosModule } from './modules/photos/photos.module';
 // rows
 import { AppRowsModule } from './modules/app-rows/app-rows.module';
+import { ScanModule } from './modules/scan/scan.module';
 import { RowHistoryModule } from './modules/row-history/row-history.module';
 
 @Module({
@@ -127,6 +128,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     // rows
     RowHistoryModule,
     AppRowsModule,
+    ScanModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

@@ -52,6 +52,12 @@ import { TaskLockRepository } from './writes/task-lock.repository';
     RowsActualService,
     OfflineSyncService,
   ],
-  exports: [PreviousPricesRepository, RowPhotosView],
+  exports: [
+    PreviousPricesRepository,
+    RowPhotosView,
+    TaskHeaderRepository,
+    TaskLockRepository,
+    CollectionSettingsService,
+  ],
 })
 export class AppRowsModule {}
