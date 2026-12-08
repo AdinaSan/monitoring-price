@@ -70,6 +70,7 @@ export function RegionStoreDialog({
         {error ? <Banner variant="error">{error}</Banner> : null}
         <ResponsiveSelect
           title={t("region_stores.f_store")}
+          searchable
           placeholder={t("region_stores.pick_store")}
           options={options}
           value={picked}

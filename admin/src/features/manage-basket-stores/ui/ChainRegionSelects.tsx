@@ -1,7 +1,7 @@
 import { ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { useChains } from "@/entities/location";
-import { regionName, useRegions } from "@/entities/region";
+import { regionSelectOption, useRegions } from "@/entities/region";
 import { useLocale } from "@/shared/i18n";
 
 export const ANY = "any";
@@ -31,15 +31,13 @@ export function ChainRegionSelects({
   ];
   const regionOptions: SelectOption[] = [
     { value: ANY, label: t("baskets.any_region") },
-    ...(regions.data ?? []).map((region) => ({
-      value: region.id,
-      label: regionName(region, locale),
-    })),
+    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
   ];
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <ResponsiveSelect
         title={t("baskets.stores_filter_chain")}
+        searchable
         placeholder={t("baskets.any_chain")}
         options={chainOptions}
         value={chainId}
@@ -47,6 +45,7 @@ export function ChainRegionSelects({
       />
       <ResponsiveSelect
         title={t("baskets.stores_filter_region")}
+        searchable
         placeholder={t("baskets.any_region")}
         options={regionOptions}
         value={regionId}

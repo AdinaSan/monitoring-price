@@ -105,6 +105,7 @@ export function StoreDialog({ store, onClose }: StoreDialogProps) {
             render={({ field }) => (
               <ResponsiveSelect
                 title={t("locations.f_chain")}
+                searchable
                 placeholder={t("locations.pick_chain")}
                 options={chainOptions}
                 value={field.value}

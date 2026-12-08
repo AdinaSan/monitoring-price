@@ -106,6 +106,7 @@ export function BasketForm({ id, basket, onSubmit }: BasketFormProps) {
           >
             <ResponsiveSelect
               title={t("baskets.f_owner")}
+              searchable
               placeholder={t("baskets.owner_none")}
               options={ownerOptions}
               value={field.value === "" ? NO_OWNER : field.value}

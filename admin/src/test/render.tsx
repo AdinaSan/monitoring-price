@@ -1,9 +1,9 @@
-import { UiProvider } from "@pm/ui";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { I18nextProvider } from "react-i18next";
 import { RouterProvider, createMemoryRouter, type RouteObject } from "react-router";
+import { UiKitProvider } from "@/app/providers/UiKitProvider";
 import { i18n } from "@/shared/i18n";
 
 export function createTestQueryClient(): QueryClient {
@@ -17,7 +17,7 @@ export function renderWithProviders(ui: ReactElement, client = createTestQueryCl
   return render(
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={client}>
-        <UiProvider>{ui}</UiProvider>
+        <UiKitProvider>{ui}</UiKitProvider>
       </QueryClientProvider>
     </I18nextProvider>,
   );

@@ -87,8 +87,8 @@ describe("locale dictionaries", () => {
     expect(logicalKeys(flatEn)).toEqual(ruLogical);
   });
 
-  test("there are 100 logical keys", () => {
-    expect(ruLogical.length).toBe(100);
+  test("there are 106 logical keys", () => {
+    expect(ruLogical.length).toBe(106);
   });
 
   test("plural forms match Intl.PluralRules categories of each language", () => {

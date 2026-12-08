@@ -1,6 +1,6 @@
 import { appIcons, Icon, Input, ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { regionName, useRegions } from "@/entities/region";
+import { regionSelectOption, useRegions } from "@/entities/region";
 import {
   ADMIN_ROLES,
   USER_STATUSES,
@@ -40,10 +40,7 @@ export function StaffFilters({ values, onChange }: StaffFiltersProps) {
   ];
   const regionOptions: SelectOption[] = [
     { value: FILTER_ANY, label: t("region.all") },
-    ...(regions.data ?? []).map((region) => ({
-      value: region.id,
-      label: regionName(region, locale),
-    })),
+    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
   ];
 
   return (
@@ -72,6 +69,7 @@ export function StaffFilters({ values, onChange }: StaffFiltersProps) {
       />
       <ResponsiveSelect
         title={t("staff.filter_region")}
+        searchable
         placeholder={t("region.all")}
         options={regionOptions}
         value={values.region}

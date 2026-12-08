@@ -71,6 +71,7 @@ function WaveTasksBlock({ wave, operator, canManage }: WaveTasksBlockProps) {
       {canManage ? (
         <ResponsiveSelect
           title={t("operator_markets.assign_title")}
+          searchable
           placeholder={t("operator_markets.assign_placeholder")}
           options={options}
           disabled={options.length === 0 || assign.isPending}

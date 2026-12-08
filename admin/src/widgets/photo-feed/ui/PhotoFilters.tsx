@@ -45,6 +45,7 @@ function Filter({
       <ResponsiveSelect
         id={id}
         title={label}
+        searchable
         placeholder={placeholder}
         options={options}
         value={value || FILTER_ANY}

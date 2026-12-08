@@ -24,6 +24,7 @@ export function ChainSelect({ chainIds, value, onChange, labels, className }: Ch
     <ResponsiveSelect
       className={className ?? "w-full sm:w-56"}
       title={t("indexes.chain_title")}
+      searchable
       placeholder={t("indexes.all_chains")}
       options={options}
       value={value}

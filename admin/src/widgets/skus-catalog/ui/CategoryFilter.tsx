@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { categoryName, useCategories } from "@/entities/catalog";
 import { useLocale } from "@/shared/i18n";
 import { ANY } from "../model/use-sku-filters";
+import { searchKeywords } from "@/shared/lib/search-keywords";
 
 const CATEGORIES_PAGE_SIZE = 100;
 
@@ -27,11 +28,13 @@ export function CategoryFilter({ value, onChange, variant }: CategoryFilterProps
       ...items.map((item) => ({
         value: item.id,
         label: `${categoryName(item, locale)} · ${item.sku_count}`,
+        keywords: searchKeywords(item),
       })),
     ];
     return (
       <ResponsiveSelect
         title={t("catalog.filter_category")}
+        searchable
         placeholder={t("catalog.all_categories")}
         options={options}
         value={value}

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useRegions } from "@/entities/region";
 import type { AdminRole } from "@/shared/api";
 import { QueryErrorState } from "@/shared/ui";
-import { RegionChips } from "./RegionChips";
+import { RegionsPicker } from "./RegionsPicker";
 import { RolePicker } from "./RolePicker";
 
 interface RoleRegionFieldsProps {
@@ -20,7 +20,7 @@ interface RoleRegionFieldsProps {
 
 /**
  * Роль и регионы сотрудника (RolesAssign): менеджеру и утверждающему нужен хотя бы один регион
- * или «Все регионы» (включая добавленные позже),
+ * (мультивыбор с поиском) или «Все регионы» (включая добавленные позже),
  * суперадмину регионы не назначаются — вместо них предупреждение о полном доступе.
  */
 export function RoleRegionFields({
@@ -43,7 +43,7 @@ export function RoleRegionFields({
     regionsBody = <QueryErrorState error={regions.error} onRetry={() => void regions.refetch()} />;
   } else {
     regionsBody = (
-      <RegionChips
+      <RegionsPicker
         regions={regions.data}
         value={regionIds}
         onChange={onRegionsChange}
@@ -65,9 +65,6 @@ export function RoleRegionFields({
         <div className="flex flex-col gap-2">
           <span className="text-label text-text-secondary">{t("staff.regions_label")}</span>
           {regionsBody}
-          {allRegions ? (
-            <p className="text-label text-text-secondary">{t("staff.all_regions_hint")}</p>
-          ) : null}
           {regionsError ? (
             <p role="alert" className="text-label text-brand-red">
               {regionsError}

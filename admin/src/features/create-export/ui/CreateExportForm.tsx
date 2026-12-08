@@ -15,7 +15,7 @@ import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useCreateExport } from "@/entities/export";
-import { regionName, useRegions } from "@/entities/region";
+import { regionSelectOption, useRegions } from "@/entities/region";
 import { describeError, PHOTO_LINK_MODES, type PhotoLinkMode, type Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import {
@@ -54,10 +54,7 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
 
   const regionOptions = [
     { value: ALL_REGIONS, label: t("export_screen.all_regions") },
-    ...(regions.data ?? []).map((region) => ({
-      value: region.id,
-      label: regionName(region, locale),
-    })),
+    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
   ];
   const photoModes: ChoiceOption<PhotoLinkMode>[] = PHOTO_LINK_MODES.map((mode) => ({
     value: mode,
@@ -102,6 +99,7 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
               render={({ field }) => (
                 <ResponsiveSelect
                   title={t("export_screen.region")}
+                  searchable
                   placeholder={t("export_screen.all_regions")}
                   options={regionOptions}
                   value={field.value}

@@ -105,6 +105,7 @@ export function RegionPricesDialog({ basketId, anchors, onClose }: RegionPricesD
               <span className="text-label text-text-secondary">{t("region_prices.f_store")}</span>
               <ResponsiveSelect
                 title={t("region_prices.f_store")}
+                searchable
                 placeholder={t("region_prices.pick_store")}
                 options={storeOptions}
                 value={storeId}

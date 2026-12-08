@@ -3,6 +3,7 @@
 // Утилиты
 export { cn } from "./lib/cn";
 export { getInitials } from "./lib/initials";
+export { matchesSearch, normalizeSearchText } from "./lib/search-text";
 export { APP_LOCALES, INTL_LOCALE_TAG, formatDate, type AppLocale } from "./lib/locales";
 
 // Иконки
@@ -57,6 +58,15 @@ export { Segment, type SegmentOption, type SegmentProps } from "./components/seg
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs";
 export { LangSwitch, type LangOption, type LangSwitchProps } from "./components/lang-switch";
 export { Calendar, type CalendarProps } from "./components/calendar";
+export {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "./components/command";
 
 // Статусы и данные
 export { StatusTag, type StatusTagProps } from "./components/status-tag";
@@ -173,6 +183,12 @@ export {
   type ResponsiveSelectProps,
   type SelectOption,
 } from "./responsive/responsive-select";
+export {
+  ResponsiveMultiSelect,
+  type ResponsiveMultiSelectProps,
+} from "./responsive/responsive-multi-select";
+export { SELECT_SEARCH_THRESHOLD } from "./responsive/select-option";
+export { type SelectLabels } from "./responsive/select-labels";
 export {
   ResponsiveDatePicker,
   type RangeDatePickerProps,

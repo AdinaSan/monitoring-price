@@ -19,6 +19,7 @@ import {
   valuesToRequest,
   type SkuFormValues,
 } from "../model/sku-schema";
+import { searchKeywords } from "@/shared/lib/search-keywords";
 
 const CATEGORY_PAGE_SIZE = 100;
 
@@ -47,6 +48,7 @@ export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
     ...(categories.data?.items ?? []).map((item) => ({
       value: item.id,
       label: categoryName(item, locale),
+      keywords: searchKeywords(item),
     })),
   ];
   const unitOptions: SelectOption[] = [
@@ -89,6 +91,7 @@ export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
           render={({ field }) => (
             <ResponsiveSelect
               title={t("catalog.f_category")}
+              searchable
               placeholder={t("catalog.no_category")}
               options={categoryOptions}
               value={field.value}

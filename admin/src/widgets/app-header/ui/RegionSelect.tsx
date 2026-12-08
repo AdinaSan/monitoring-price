@@ -1,8 +1,9 @@
-import { ChoiceGroup, ResponsiveSelect, type SelectOption } from "@pm/ui";
+import { ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { regionName, useRegion } from "@/entities/region";
+import { regionSelectOption, useRegion } from "@/entities/region";
 import { useLocale } from "@/shared/i18n";
 import { RegionLabel } from "./RegionLabel";
+import { RegionList } from "./RegionList";
 
 interface RegionSelectProps {
   /** `select` — компактный выбор в шапке; `list` — строки-радио для шторки меню (без вложенных шторок). */
@@ -10,7 +11,8 @@ interface RegionSelectProps {
 }
 
 /**
- * Переключатель региона (RegionSelect): на десктопе выпадающий список, на телефоне шторка снизу.
+ * Переключатель региона (RegionSelect): на десктопе выпадающий список, на телефоне шторка снизу;
+ * при длинном списке — с поиском по названиям на RU/UZ/EN.
  * «Все регионы» — только у пользователей с доступом ко всем. Один вариант — статичная подпись.
  */
 export function RegionSelect({ variant = "select" }: RegionSelectProps) {
@@ -20,23 +22,14 @@ export function RegionSelect({ variant = "select" }: RegionSelectProps) {
 
   if (isSingle) return <RegionLabel />;
 
-  const items: SelectOption[] = options.map((option) => ({
-    value: option.value,
-    label: option.region ? regionName(option.region, locale) : t("region.all"),
-  }));
+  const items: SelectOption[] = options.map((option) =>
+    option.region
+      ? { ...regionSelectOption(option.region, locale), value: option.value }
+      : { value: option.value, label: t("region.all") },
+  );
 
   if (variant === "list") {
-    return (
-      <div className="flex flex-col gap-1">
-        <span className="text-label text-text-secondary">{t("region.label")}</span>
-        <ChoiceGroup
-          aria-label={t("region.label")}
-          options={items}
-          value={selected}
-          onValueChange={setRegion}
-        />
-      </div>
-    );
+    return <RegionList items={items} value={selected} onValueChange={setRegion} />;
   }
 
   return (

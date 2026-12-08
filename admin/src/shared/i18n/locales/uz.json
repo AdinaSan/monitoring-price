@@ -78,7 +78,8 @@
   },
   "region": {
     "label": "Hudud",
-    "all": "Barça hududlar"
+    "all": "Barça hududlar",
+    "search": "Hududni qidiriş"
   },
   "profile": {
     "account": "Hisob",
@@ -164,6 +165,7 @@
     "all_regions": "Barça hududlar",
     "all_regions_hint": "Barça hududlarga kiriş, keyin qöşiladiganlariga ham.",
     "regions_required": "Kamida bitta hududni tanlang",
+    "regions_placeholder": "Hududlarni tanlang",
     "super_title": "Töliq ruxsat",
     "super_text": "Superadmin hamma narsani köradi va özgartiradi, boşqa xodimlar rollarini ham. Özgarişlar audit jurnaliga yoziladi.",
     "full_name": "FIO",

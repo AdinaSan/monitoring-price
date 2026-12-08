@@ -54,6 +54,7 @@ export function SkuSearch({ onPick, basketId }: SkuSearchProps) {
       {withVersion.length > 1 && basket ? (
         <ResponsiveSelect
           title={t("widgets.sku.basket")}
+          searchable
           placeholder={t("widgets.sku.basket")}
           options={withVersion.map((item) => ({ value: item.id, label: item.name }))}
           value={basket.id}

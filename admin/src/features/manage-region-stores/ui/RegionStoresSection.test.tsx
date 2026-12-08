@@ -51,9 +51,9 @@ describe("Корзина: опорные магазины Korzinka по реги
     await user.click(
       await within(dialog).findByRole("button", { name: new RegExp(t("region_stores.f_store")) }),
     );
-    expect(await screen.findByRole("radio", { name: /K112/ })).toBeInTheDocument();
-    expect(screen.queryByRole("radio", { name: /K201/ })).toBeNull();
-    await user.click(screen.getByRole("radio", { name: /K112/ }));
+    expect(await screen.findByRole("option", { name: /K112/ })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /K201/ })).toBeNull();
+    await user.click(screen.getByRole("option", { name: /K112/ }));
     await user.click(
       await screen.findByRole("button", { name: t("region_stores.save"), hidden: true }),
     );

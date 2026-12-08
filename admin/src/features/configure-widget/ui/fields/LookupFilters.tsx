@@ -3,12 +3,13 @@ import { useTranslation } from "react-i18next";
 import { useBaskets } from "@/entities/basket";
 import { useWeekOptions } from "@/entities/dashboard";
 import { useChains } from "@/entities/location";
-import { regionName, useRegions } from "@/entities/region";
+import { regionSelectOption, useRegions } from "@/entities/region";
 import { localizedName, useWidgetData } from "@/entities/widget";
 import type { WidgetFilters } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { LOOKUP_PAGE_SIZE, UNSET, weekKey } from "../../model/options";
 import { SelectFilter } from "./SelectFilter";
+import { searchKeywords } from "@/shared/lib/search-keywords";
 
 export interface FilterFieldProps {
   value: WidgetFilters;
@@ -31,15 +32,13 @@ export function RegionFilter({ value, onChange }: FilterFieldProps) {
   const regions = useRegions();
   const options: SelectOption[] = [
     { value: UNSET, label: t("widgets.option.region_header") },
-    ...(regions.data ?? []).map((region) => ({
-      value: region.id,
-      label: regionName(region, locale),
-    })),
+    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
   ];
   return (
     <SelectFilter
       label={t("widgets.filter.region_id")}
       options={options}
+      searchable
       value={value.region_id ?? UNSET}
       onChange={(next) => onChange(patch(value, "region_id", next))}
     />
@@ -57,6 +56,7 @@ export function BasketFilter({ value, onChange }: FilterFieldProps) {
   return (
     <SelectFilter
       label={t("widgets.filter.basket_id")}
+      searchable
       options={options}
       value={value.basket_id ?? UNSET}
       onChange={(next) => onChange(patch(value, "basket_id", next))}
@@ -75,6 +75,7 @@ export function ChainFilter({ value, onChange }: FilterFieldProps) {
   return (
     <SelectFilter
       label={t("widgets.filter.chain_id")}
+      searchable
       options={options}
       value={value.chain_id ?? UNSET}
       onChange={(next) => onChange(patch(value, "chain_id", next))}
@@ -99,11 +100,13 @@ export function CategoryFilter({ value, onChange }: FilterFieldProps) {
     ...categories.map((category) => ({
       value: category.id,
       label: localizedName(category, locale),
+      keywords: searchKeywords(category),
     })),
   ];
   return (
     <SelectFilter
       label={t("widgets.filter.category_id")}
+      searchable
       options={options}
       value={value.category_id ?? UNSET}
       onChange={(next) => onChange(patch(value, "category_id", next))}
