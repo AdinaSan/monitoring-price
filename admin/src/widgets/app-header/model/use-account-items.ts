@@ -1,11 +1,11 @@
 import { appIcons, type MenuAction, type MenuEntry } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { canOpenRoute, firstAllowedRoute, useLogout, useSession } from "@/entities/session";
+import { firstAllowedRoute, useLogout, useSession } from "@/entities/session";
 import { SETTINGS_ROUTES } from "@/shared/config/access";
 import { ROUTES } from "@/shared/config/routes";
 
-/** Пункты меню аккаунта: профиль, настройки и роли (по правам), выход. Один набор для шапки и шторки. */
+/** Пункты меню аккаунта: профиль, обучение, настройки (по правам; роли — внутри настроек), выход. Один набор для шапки и шторки. */
 export function useAccountItems(): { items: MenuEntry[] } {
   const { t } = useTranslation();
   const me = useSession();
@@ -32,14 +32,6 @@ export function useAccountItems(): { items: MenuEntry[] } {
       label: t("sections.settings"),
       icon: appIcons.settings,
       onSelect: () => void navigate(ROUTES.settings),
-    });
-  }
-  if (canOpenRoute(me, ROUTES.settingsRoles)) {
-    actions.push({
-      id: "roles",
-      label: t("sections.settings_roles"),
-      icon: appIcons.users,
-      onSelect: () => void navigate(ROUTES.settingsRoles),
     });
   }
   const logoutAction: MenuAction = {
