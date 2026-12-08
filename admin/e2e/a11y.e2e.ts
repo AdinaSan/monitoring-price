@@ -19,6 +19,8 @@ const PAGES = [
   "/settings/metrics",
   "/settings/bot",
   "/settings/roles",
+  "/help/start",
+  "/help/operator",
 ] as const;
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 /** Панель инструментов dev-сервера Vite — не часть приложения. */

@@ -11,7 +11,7 @@ export function AppLayout() {
   return (
     <RealtimeStatusContext value={realtime}>
       <RegionProvider>
-        <div className="min-h-dvh bg-bg-page text-ink">
+        <div className="min-h-dvh bg-bg-page text-ink print:bg-transparent">
           <AppHeader />
           <main className="flex flex-col gap-4 px-4 py-6 md:px-6 lg:px-12 lg:py-8">
             <OfflineBanner />

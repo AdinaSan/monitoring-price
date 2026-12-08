@@ -1689,5 +1689,21 @@
     "wd_5": "Ju",
     "wd_6": "Şa",
     "wd_7": "Ya"
+  },
+  "help": {
+    "title": "Öqitiş",
+    "for_your_role": "Sizning rolingiz uçun",
+    "download_pdf": "PDF yuklab oliş",
+    "open": "Öqitiş va körsatmalar",
+    "articles": {
+      "start": "Işni boşlaş",
+      "superadmin": "Superadmin",
+      "manager": "Menejer",
+      "approver": "Tasdiqlovçi",
+      "operator": "Operator uçun körsatma",
+      "statuses": "Qator va dökon holatlari",
+      "testing": "Tizimni tekşiriş",
+      "whats-new": "Nima yangi"
+    }
   }
 }

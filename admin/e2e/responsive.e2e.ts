@@ -28,6 +28,8 @@ const PAGES = [
   "/settings/metrics",
   "/settings/bot",
   "/settings/roles",
+  "/help/start",
+  "/help/operator",
 ] as const;
 const OFFENDERS_SHOWN = 5;
 

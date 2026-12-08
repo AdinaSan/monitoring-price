@@ -20,6 +20,8 @@ export const ROUTES = {
   settingsBot: "/settings/bot",
   login: "/login",
   profile: "/profile",
+  help: "/help",
+  helpArticle: "/help/:slug",
   noAccess: "/no-access",
   notFound: "*",
 } as const;
@@ -32,3 +34,6 @@ export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 /** Адрес корзины и экрана загрузки её версии. */
 export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;
 export const basketImportPath = (id: string): string => `${basketPath(id)}/import`;
+
+/** Статья раздела «Обучение». */
+export const helpPath = (slug: string): string => `${ROUTES.help}/${slug}`;

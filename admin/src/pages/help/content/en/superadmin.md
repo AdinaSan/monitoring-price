@@ -1,0 +1,44 @@
+# Superadmin: preparing data and waves
+
+The superadmin sets up everything operators need to receive tasks. The order matters: each step builds on the previous one. All settings — account menu → [Settings](/settings).
+
+## 1. Stores and regions
+
+[Stores and regions](/settings/locations):
+
+1. «Regions and cities» — 14 regions are already there; add the cities you need.
+2. «Chains and bazaars» — competitor chains (type «Chain») and bazaars (type «Bazaar»).
+3. «Our stores» — Korzinka stores with a code (for example, K097). Prices can be entered for items that have none yet.
+4. «Stores» → «Add store»: chain, city, name, address. For a bazaar, set the pair — our store in the same region.
+
+## 2. SKU directory
+
+[SKU directory](/settings/skus) → xlsx upload. An export in the reference-file format works:
+
+- the category is taken by name; a new one is created on apply;
+- the pack size is read from the name («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
+- «Товар к товару» does not become a hint for the operator.
+
+The report shows errors (they block the upload) and warnings (they do not). Click «Apply».
+
+## 3. Basket and wave
+
+[Baskets](/settings/baskets) → «Create basket» (code, e.g. KVI, name, owner). In the basket card:
+
+1. «Upload new version» — the basket items from xlsx.
+2. «Competitors» → «Add competitor».
+3. «Basket stores» → «Bind stores».
+4. «Wave schedule» → frequency, start day, collection period → «Save schedule».
+5. To skip the wait — «Create wave now».
+
+## 4. Staff
+
+[Roles](/settings/roles) → «Add team member»: login, full name, email, role, regions or «All regions», language, initial password (at least 12 characters). Share the password in person.
+
+## 5. Parameters, formulas, bot
+
+- [Parameters](/settings/parameters) — price deviation threshold, store lock timeout, reminder, invitation lifetime, free store choice, promo types.
+- [Metrics and formulas](/settings/metrics) — formulas of PI and other metrics. A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved waves keeps the previous formula and is recalculated separately on the «Indexes» screen.
+- [Telegram bot](/settings/bot) — bot status, notifications and their texts.
+
+The only limit is the four-eyes rule: you cannot approve a store you reviewed yourself.

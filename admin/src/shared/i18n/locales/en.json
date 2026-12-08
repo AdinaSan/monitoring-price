@@ -1689,5 +1689,21 @@
     "wd_5": "Fri",
     "wd_6": "Sat",
     "wd_7": "Sun"
+  },
+  "help": {
+    "title": "Help",
+    "for_your_role": "For your role",
+    "download_pdf": "Download PDF",
+    "open": "Help and guides",
+    "articles": {
+      "start": "Getting started",
+      "superadmin": "Superadmin",
+      "manager": "Manager",
+      "approver": "Approver",
+      "operator": "Operator guide",
+      "statuses": "Row and store statuses",
+      "testing": "Testing the system",
+      "whats-new": "What's new"
+    }
   }
 }

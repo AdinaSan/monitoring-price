@@ -1,0 +1,44 @@
+# Superadmin: maʼlumotlar va davrni tayyorlaş
+
+Superadmin operatorlar topşiriq oliş uçun zarur bölgan hamma narsani sozlaydi. Tartib muhim: har bir qadam oldingisiga tayanadi. Barça sozlamalar — hisob menyusi → [Sozlamalar](/settings).
+
+## 1. Marketlar va hududlar
+
+[Marketlar va hududlar](/settings/locations):
+
+1. «Viloyatlar va şaharlar» — 14 ta hudud tayyor, kerakli şaharlarni qöşing.
+2. «Tarmoqlar va bozorlar» — raqobatçi tarmoqlar («Tarmoq» turi) va bozorlar («Bozor» turi).
+3. «Bizning dökonlar» — kodli Korzinka dökonlari (masalan, K097). Hali narxi yöq pozitsiyalarga narxni kiritiş mumkin.
+4. «Dökonlar» → «Dökon qöşiş»: tarmoq, şahar, nomi, manzili. Bozor uçun juftini — şu hududdagi bizning dökonni belgilang.
+
+## 2. SKU maʼlumotnomasi
+
+[SKU maʼlumotnomasi](/settings/skus) → xlsx yuklaş. Etalon formatidagi eksport mos keladi:
+
+- toifa nomi böyiça olinadi, yangisi qöllaşda yaratiladi;
+- qadoq nomdan olinadi («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
+- «Товар к товару» operatorga körsatma sifatida yozilmaydi.
+
+Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) körinadi. «Qöllaş» ni bosing.
+
+## 3. Savat va davr
+
+[Savatlar](/settings/baskets) → «Savat yaratiş» (kod, masalan KVI, nomi, masʼul). Savat kartoçkasida:
+
+1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan.
+2. «Raqobatçilar» → «Raqobatçi qöşiş».
+3. «Savat dökonlari» → «Dökonlarni biriktiriş».
+4. «Davrlar jadvali» → davriylik, boşlaniş kuni, yiğiş muddati → «Jadvalni saqlaş».
+5. Jadvalni kutmaslik uçun — «Davrni hozir yaratiş».
+
+## 4. Xodimlar
+
+[Rollar](/settings/roles) → «Xodim qöşiş»: login, FISh, poçta, rol, hududlar yoki «Barça hududlar», til, boşlanğiç parol (kamida 12 belgi). Parolni şaxsan ayting.
+
+## 5. Parametrlar, formulalar, bot
+
+- [Parametrlar](/settings/parameters) — narx oğiş çegarasi, dökon band qiliş muddati, eslatma, taklif muddati, dökonni özi tanlaş, promo turlari.
+- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan davrlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va «Indekslar» ekranida alohida qayta hisoblanadi.
+- [Telegram-bot](/settings/bot) — bot holati, bildirişnomalar va ularning matnlari.
+
+Yagona çeklov — «törtta köz» qoidasi: özi tekşirgan dökonni özi tasdiqlay olmaydi.

@@ -88,6 +88,17 @@ export const router = createBrowserRouter([
                 ],
               },
               lazyPage(ROUTES.profile, () => import("@/pages/profile").then((m) => m.ProfilePage)),
+              {
+                path: ROUTES.help,
+                lazy: async () => ({
+                  Component: await import("@/pages/help").then((m) => m.HelpLayout),
+                }),
+                children: [
+                  lazyPage(ROUTES.helpArticle, () =>
+                    import("@/pages/help").then((m) => m.HelpArticlePage),
+                  ),
+                ],
+              },
               lazyPage(ROUTES.noAccess, () =>
                 import("@/pages/no-access").then((m) => m.NoAccessPage),
               ),

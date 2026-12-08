@@ -19,6 +19,12 @@ export function useAccountItems(): { items: MenuEntry[] } {
       icon: appIcons.user,
       onSelect: () => void navigate(ROUTES.profile),
     },
+    {
+      id: "help",
+      label: t("help.title"),
+      icon: appIcons.help,
+      onSelect: () => void navigate(ROUTES.help),
+    },
   ];
   if (firstAllowedRoute(me, SETTINGS_ROUTES) !== null) {
     actions.push({

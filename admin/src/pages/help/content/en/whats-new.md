@@ -1,0 +1,21 @@
+# What's new
+
+Changes by date — newest first.
+
+## 8 December 2026
+
+- **«Help» section** — guides per role, an operator guide with screenshots, PDF download.
+- **SKU directory import in the reference format** — the category is taken by name and created if needed; the pack size is read from the name; «Товар к товару» no longer goes into «What to look for».
+- **«All regions» for managers and approvers** — access to every region, including ones added later.
+- **Directories:**
+  - parameter descriptions in three languages;
+  - region and city names in the interface language;
+  - prices for our-store items that have none yet;
+  - «In baskets» filter and basket count for SKUs;
+  - current basket waves in the store card;
+  - basket owner;
+  - columns in the regional price upload report.
+- **Faster «Accept selected»** — a 300-row store is accepted in about a quarter of a second.
+- **Message to the operator on unlink** — the bot tells them access is closed.
+- **Emails** come from a.khusanbayeva@gmail.com.
+- **Fixed:** the SKU count of a category showed 0.
