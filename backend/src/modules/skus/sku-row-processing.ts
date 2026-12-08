@@ -6,6 +6,7 @@ import {
 } from './dto/sku-row-input.dto';
 import { type PreparedSkuRow, SkuRowAction } from './sku-bulk.types';
 import { categoryNameKey } from './sku-categories';
+import { isExactMatchMarker } from './sku-rules';
 import type { NewSku, SkuRow, SkuValues } from './skus.repository';
 
 /** Чистые функции разбора строки загрузки SKU и сравнения с текущей карточкой. */
@@ -20,6 +21,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
         action: SkuRowAction.Create,
         errors: [],
         newCategory: null,
+        packMissing: false,
       },
       row: result.data,
       categoryId: null,
@@ -39,6 +41,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
       action: SkuRowAction.Invalid,
       errors,
       newCategory: null,
+      packMissing: false,
     },
     row: null,
     categoryId: null,
@@ -88,7 +91,7 @@ export function toSkuValues(
     brand: row.brand ?? current?.brand ?? null,
     packQty: row.pack_qty ?? current?.packQty ?? null,
     packUnit: row.pack_unit ?? current?.packUnit ?? null,
-    spec: row.spec ?? current?.spec ?? null,
+    spec: specOf(row.spec, current?.spec ?? null),
     ean: row.ean ?? current?.ean ?? null,
     kmNumber: row.km_number ?? current?.kmNumber ?? null,
   };
@@ -123,4 +126,13 @@ export function splitWrites(
     }
   }
   return { toCreate, toUpdate };
+}
+
+/** «Что искать»: из файла, если это подсказка; «Товар к товару» (тип совпадения) не пишется и очищается. */
+function specOf(
+  incoming: string | null | undefined,
+  current: string | null,
+): string | null {
+  if (incoming && !isExactMatchMarker(incoming)) return incoming;
+  return isExactMatchMarker(current) ? null : current;
 }

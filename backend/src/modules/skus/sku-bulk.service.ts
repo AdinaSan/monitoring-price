@@ -187,7 +187,15 @@ export class SkuBulkService {
         categoryId,
         newCategoryName: creates,
         existing: current,
-        report: { ...item.report, action, newCategory: creates },
+        report: {
+          ...item.report,
+          action,
+          newCategory: creates,
+          packMissing:
+            action !== SkuRowAction.Invalid &&
+            row.pack_qty == null &&
+            (current?.packQty ?? null) === null,
+        },
       };
     });
   }

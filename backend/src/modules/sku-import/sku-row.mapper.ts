@@ -1,6 +1,7 @@
 import { type PackUnit, SkuSource } from '../../common/enums';
 import type { XlsxCell } from '../../common/xlsx/xlsx.types';
 import type { SkuRowInput } from '../skus/dto/sku-row-input.dto';
+import { packFromName } from '../skus/sku-pack-from-name';
 import { SKU_LIMITS } from '../skus/skus.constants';
 import type { CellOutcome } from '../imports/cells/cell-outcome';
 import { cellFail, cellOk } from '../imports/cells/cell-outcome';
@@ -99,7 +100,7 @@ export function mapSkuRow(
     }
     return outcome.value;
   };
-  const values: SkuImportValues = {
+  const parsed: SkuImportValues = {
     code: read(C.Code),
     name: read(C.Name),
     category_sap_code: read(C.CategorySapCode),
@@ -111,7 +112,27 @@ export function mapSkuRow(
     ean: read(C.Ean),
     km_number: read(C.KmNumber),
   };
-  return { rowNumber: row.rowNumber, values, issues, flagged };
+  return {
+    rowNumber: row.rowNumber,
+    values: withPackFromName(parsed),
+    issues,
+    flagged,
+  };
+}
+
+/** Колонок фасовки нет или они пусты — фасовка из наименования («1,5л», «900г», «вес»; Q-46). */
+function withPackFromName(values: SkuImportValues): SkuImportValues {
+  if (
+    values.pack_qty !== null ||
+    values.pack_unit !== null ||
+    values.name === null
+  ) {
+    return values;
+  }
+  const pack = packFromName(values.name);
+  return pack === null
+    ? values
+    : { ...values, pack_qty: pack.qty, pack_unit: pack.unit };
 }
 
 /** Вход `SkuBulkService`: пустые ячейки — «не передано» (поле SKU не меняется). */

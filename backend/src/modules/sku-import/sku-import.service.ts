@@ -17,7 +17,7 @@ import { IMPORT_FIRST_PAGE } from '../imports/imports.constants';
 import { readUploadTable } from '../imports/upload/read-upload-table';
 import type { UploadedXlsxFile } from '../imports/upload/uploaded-file';
 import type { SkuImportSession } from './dto/sku-import.dto';
-import { bulkIssues, newCategoryIssues } from './sku-bulk-issues';
+import { bulkIssues, newCategoryIssues, packIssues } from './sku-bulk-issues';
 import { SKU_IMPORT_COLUMNS } from './sku-import.columns';
 import { SKU_IMPORT_SPEC, type SkuImportValues } from './sku-import.kind';
 import { mapSkuRow, toSkuRowInput } from './sku-row.mapper';
@@ -73,6 +73,7 @@ export class SkuImportService {
           ...row.issues,
           ...bulkIssues(report?.errors ?? [], row, table, firstRowByCode),
           ...newCategoryIssues(report?.newCategory ?? null, row, table),
+          ...packIssues(report?.packMissing ?? false, row, table),
         ];
         return {
           rowNumber: row.rowNumber,

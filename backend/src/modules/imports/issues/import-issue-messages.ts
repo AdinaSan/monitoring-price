@@ -41,6 +41,8 @@ const RU: Catalog = {
     'Акция закончилась {date} — раньше начала версии {valid_from}',
   [C.CategoryCreated]:
     'Категории «{name}» нет в справочнике — она будет создана при применении',
+  [C.PackNotRecognized]:
+    'Фасовка не распознана в названии — укажите её колонками фасовки или в карточке SKU: без неё цена аналога не пересчитается',
   [C.ColumnMissing]: 'Нет колонки «{header}» — значения будут пустыми',
   [C.SalesPeriodFromHeader]:
     'Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален',
@@ -81,6 +83,8 @@ const UZ: Catalog = {
     'Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin',
   [C.CategoryCreated]:
     '«{name}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi',
+  [C.PackNotRecognized]:
+    'Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi',
   [C.ColumnMissing]: '«{header}» ustuni yöq — qiymatlar böş böladi',
   [C.SalesPeriodFromHeader]:
     'Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring',
@@ -121,6 +125,8 @@ const EN: Catalog = {
     'Promo ended on {date} — before the version start {valid_from}',
   [C.CategoryCreated]:
     'Category “{name}” is not in the catalogue — it will be created on apply',
+  [C.PackNotRecognized]:
+    'Pack size not recognised in the name — set it in the pack columns or the SKU card: the analog price cannot be recalculated without it',
   [C.ColumnMissing]: 'Column “{header}” is missing — values will be empty',
   [C.SalesPeriodFromHeader]:
     'Sales period {from} — {to} is taken from the header “{header}”. Check that it is current',

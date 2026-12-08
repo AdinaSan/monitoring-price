@@ -1159,6 +1159,7 @@
     "category_not_found": "Category {{code}} is not in the catalogue",
     "category_archived": "Category {{code}} is archived",
     "category_created": "Category “{{name}}” is not in the catalogue — it will be created on apply",
+    "pack_not_recognized": "Pack size not recognised in the name — set it in the pack columns or the SKU card: the analog price cannot be recalculated without it",
     "purchase_price_missing": "No purchase price — it will be stored empty",
     "sales_volume_zero": "Sales volume is 0 — the SKU will not affect PI",
     "price_change_over_threshold": "“{{header}}”: {{previous}} → {{current}} ({{change_percent}}%), above the {{threshold_percent}}% threshold",

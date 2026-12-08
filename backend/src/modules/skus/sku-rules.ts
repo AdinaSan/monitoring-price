@@ -56,3 +56,17 @@ export function isPackConsistent(
 ): boolean {
   return (packQty === null) === (packUnit === null);
 }
+
+/**
+ * «Спецификация» в выгрузке и эталоне («Товар к товару») — тип совпадения: нужен именно этот товар,
+ * а не подсказка оператору (Q-47). Точный товар система ищет и так, поэтому такое значение
+ * в «Что искать» не записывается, а уже записанное очищается при следующей загрузке.
+ */
+const EXACT_MATCH_MARKERS: ReadonlySet<string> = new Set(['товар к товару']);
+
+export function isExactMatchMarker(spec: string | null | undefined): boolean {
+  if (spec === null || spec === undefined) return false;
+  return EXACT_MATCH_MARKERS.has(
+    spec.trim().replace(/\s+/g, ' ').toLocaleLowerCase('ru'),
+  );
+}

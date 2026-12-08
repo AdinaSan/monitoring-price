@@ -21,6 +21,8 @@ export interface SkuRowReport {
   errors: ValidationFieldError[];
   /** Категория по названию, которой нет в справочнике: будет создана при записи; иначе `null`. */
   newCategory: string | null;
+  /** Фасовки нет ни в строке, ни в карточке: без неё не пересчитать цену аналога. */
+  packMissing: boolean;
 }
 
 export interface PreparedSkuRow {

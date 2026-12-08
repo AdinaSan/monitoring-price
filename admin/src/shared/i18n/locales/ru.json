@@ -1159,6 +1159,7 @@
     "category_not_found": "Категории {{code}} нет в справочнике",
     "category_archived": "Категория {{code}} в архиве",
     "category_created": "Категории «{{name}}» нет в справочнике — она будет создана при применении",
+    "pack_not_recognized": "Фасовка не распознана в названии — укажите её колонками фасовки или в карточке SKU: без неё цена аналога не пересчитается",
     "purchase_price_missing": "Нет закупочной цены — сохранится пустой",
     "sales_volume_zero": "Объём продаж 0 — SKU не повлияет на PI",
     "price_change_over_threshold": "«{{header}}»: {{previous}} → {{current}} ({{change_percent}}%), больше порога {{threshold_percent}}%",

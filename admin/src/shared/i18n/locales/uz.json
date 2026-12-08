@@ -1159,6 +1159,7 @@
     "category_not_found": "{{code}} toifasi maʼlumotnomada yöq",
     "category_archived": "{{code}} toifasi arxivda",
     "category_created": "«{{name}}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi",
+    "pack_not_recognized": "Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi",
     "purchase_price_missing": "Xarid narxi yöq — böş saqlanadi",
     "sales_volume_zero": "Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi",
     "price_change_over_threshold": "«{{header}}»: {{previous}} → {{current}} ({{change_percent}}%), {{threshold_percent}}% çegarasidan oşdi",

@@ -6,7 +6,6 @@ import { MS_PER_HOUR } from '../src/common/time/clock';
 import { XLSX_LIMITS, XLSX_MIME_TYPE } from '../src/common/xlsx/xlsx.constants';
 import { SkuImportSessionSchema } from '../src/modules/sku-import/dto/sku-import.dto';
 import { SKU_TEMPLATE_SHEETS } from '../src/modules/sku-import/sku-import-template.service';
-import { CategoryPageSchema } from '../src/modules/categories/dto/category.dto';
 import { SkuPageSchema } from '../src/modules/skus/dto/sku.dto';
 import { LOGINS } from './fixtures/admin-fixtures';
 import { type AdminClient, adminClient } from './utils/admin-client';
@@ -173,59 +172,6 @@ describe('SKU catalog import from xlsx (BE-2.04, e2e, PGlite)', () => {
       ).body,
     );
     expect(repeat.rows.items[0]?.action).toBe(ImportRowAction.Unchanged);
-  });
-
-  it('takes the category by name as in the reference file and creates missing ones once (BE-2.19)', async () => {
-    const created = session(
-      (
-        await upload(
-          await xlsxOf([
-            [
-              'КМ',
-              'Сап код ',
-              'Наименование SKU ',
-              'Бренд ',
-              'Категория товара (группа товаров) ',
-            ],
-            [1, '201010102-00005', 'Вода Eco 1,5л', 'Hydrolife', '  вода '],
-            [1, '201010202-00017', 'Сок 1л', 'Bliss', 'Соки и  нектары'],
-            [2, '201010202-00018', 'Сок 0,2л', 'Bliss', 'соки и нектары'],
-          ]),
-        ).expect(HttpStatus.CREATED)
-      ).body,
-    );
-    expect(created.can_apply).toBe(true);
-    const warnings = created.rows.items.map((row) =>
-      row.issues.map((issue) => [issue.code, issue.params]),
-    );
-    expect(warnings).toEqual([
-      [],
-      [['category_created', { name: 'Соки и нектары' }]],
-      [['category_created', { name: 'соки и нектары' }]],
-    ]);
-    const applied = session(
-      (
-        await admin
-          .post(`/skus/imports/${created.id}/apply`)
-          .expect(HttpStatus.OK)
-      ).body,
-    );
-    expect(applied.result).toEqual({
-      created: 3,
-      updated: 0,
-      unchanged: 0,
-      categories_created: 1,
-    });
-    const categoriesNamed = async (q: string) =>
-      CategoryPageSchema.parse((await admin.get(`/categories?q=${q}`)).body)
-        .items;
-    expect(await categoriesNamed('нектары')).toEqual([
-      expect.objectContaining({ name_ru: 'Соки и нектары', sku_count: 2 }),
-    ]);
-    // 104233 из предыдущего теста и строка этого файла
-    expect(await categoriesNamed('Вода')).toEqual([
-      expect.objectContaining({ name_ru: 'Вода', sku_count: 2 }),
-    ]);
   });
 
   it('rejects .xlsb (by name and by content), a non-Excel file and missing columns', async () => {

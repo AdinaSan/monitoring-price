@@ -152,3 +152,20 @@ export function newCategoryIssues(
     ),
   ];
 }
+
+/** Предупреждение: фасовка не распознана в наименовании и не задана в карточке. */
+export function packIssues(
+  packMissing: boolean,
+  row: MappedSkuRow,
+  table: ImportTable<C>,
+): ImportIssue[] {
+  if (!packMissing) return [];
+  const mapped = new Map<string, MappedColumn<C>>(table.columns).get(C.Name);
+  return [
+    importIssue(ImportIssueCode.PackNotRecognized, {
+      column: C.Name,
+      header: mapped?.header ?? null,
+      cell: mapped === undefined ? null : `${mapped.letter}${row.rowNumber}`,
+    }),
+  ];
+}

@@ -37,6 +37,7 @@ export enum ImportIssueCode {
   RegularPriceBelowPrice = 'regular_price_below_price',
   PromoEnded = 'promo_ended',
   CategoryCreated = 'category_created',
+  PackNotRecognized = 'pack_not_recognized',
   // Предупреждения файла
   ColumnMissing = 'column_missing',
   SalesPeriodFromHeader = 'sales_period_from_header',
@@ -50,6 +51,7 @@ const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
   ImportIssueCode.RegularPriceBelowPrice,
   ImportIssueCode.PromoEnded,
   ImportIssueCode.CategoryCreated,
+  ImportIssueCode.PackNotRecognized,
   ImportIssueCode.ColumnMissing,
   ImportIssueCode.SalesPeriodFromHeader,
   ImportIssueCode.SalesPeriodMissing,
