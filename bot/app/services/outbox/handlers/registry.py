@@ -8,6 +8,7 @@ from app.keyboards.open_tasks import MiniAppLink
 from app.services.outbox.handlers.base import OutboxHandler
 from app.services.outbox.handlers.collection_summary import CollectionSummaryHandler
 from app.services.outbox.handlers.lock_reminder import LockReminderHandler
+from app.services.outbox.handlers.operator_unlinked import OperatorUnlinkedHandler
 from app.services.outbox.handlers.rows_returned import RowsReturnedHandler
 from app.services.outbox.handlers.task_assigned import TaskAssignedHandler
 from app.services.outbox.handlers.thanks_digest import ThanksDigestHandler
@@ -37,4 +38,5 @@ def build_registry(settings: Settings, templates: TemplateStore) -> Mapping[str,
             templates, link=link, max_listed=cfg.bot_outbox_max_listed_rows
         ),
         OutboxType.THANKS_DIGEST: ThanksDigestHandler(templates),
+        OutboxType.OPERATOR_UNLINKED: OperatorUnlinkedHandler(),
     }

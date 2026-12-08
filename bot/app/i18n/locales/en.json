@@ -11,6 +11,7 @@
   "invite.expired": "This invite link no longer works: it expired ({hours} h) or has already been used. Ask the monitoring team for a new link.",
   "stranger.message": "This bot is available by invitation only. If you need access, contact the monitoring team.",
   "revoked.message": "Your access was disabled by the office. Your data is kept. If this is a mistake, contact the monitoring team.",
+  "unlinked.notice": "The office has unlinked your Telegram from the price monitoring system: access to tasks is closed. Your data is kept. If this is a mistake, contact the monitoring team.",
   "start.active": "Hello! Your tasks are behind the button below.",
   "language.choose": "Tilni tanlang · Выберите язык · Choose language",
   "language.changed": "Language changed: {language}",

@@ -11,6 +11,7 @@
   "invite.expired": "Bu taklif havolasi endi amal qilmaydi: muddati ({hours} soat) tugagan yoki undan allaqaçon foydalanilgan. Monitoring bölimidan yangi havola sörang.",
   "stranger.message": "Botdan faqat taklifnoma orqali foydalaniş mumkin. Ruxsat kerak bölsa, monitoring bölimiga murojaat qiling.",
   "revoked.message": "Ruxsat ofis tomonidan öçirilgan. Maʼlumotlaringiz saqlanib qolgan. Xato bölsa, monitoring bölimiga murojaat qiling.",
+  "unlinked.notice": "Ofis Telegramingizni narxlar monitoringi tizimidan ajratdi: topşiriqlarga ruxsat yopildi. Maʼlumotlaringiz saqlanib qolgan. Xato bölsa, monitoring bölimiga murojaat qiling.",
   "start.active": "Assalomu alaykum! Topşiriqlaringiz — quyidagi tugmada.",
   "language.choose": "Tilni tanlang · Выберите язык · Çoose language",
   "language.changed": "Til özgartirildi: {language}",
