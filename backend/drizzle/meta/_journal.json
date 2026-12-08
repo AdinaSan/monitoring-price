@@ -162,6 +162,13 @@
       "when": 1796733192615,
       "tag": "0022_dashboard_layouts",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796733566570,
+      "tag": "0023_scan_ean_bindings",
+      "breakpoints": true
     }
   ]
 }
