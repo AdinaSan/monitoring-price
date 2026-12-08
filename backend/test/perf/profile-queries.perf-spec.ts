@@ -2,8 +2,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'drizzle-orm';
+import { z } from 'zod';
 import { addMs, MS_PER_HOUR } from '../../src/common/time/clock';
 import { createMigratedTestDatabase } from '../../src/database/testing/pglite-database';
+import { createPostgresTestDatabase } from './postgres-database';
 import { createDbTestApp, type DbTestApp } from '../utils/create-db-test-app';
 import { resolvePerfIds } from './perf-ids';
 import {
@@ -47,7 +49,9 @@ function pgSettings(): string[] {
  * отчёт в Markdown (`PERF_REPORT`, по умолчанию — во временную папку). Запуск:
  * `bun run perf:profile`. Не входит в `test:e2e` — это замер, а не проверка.
  */
-describe('Query profiling (BE-6.03, PGlite)', () => {
+const CountRowsSchema = z.array(z.object({ n: z.number() }));
+
+describe('Query profiling (BE-6.03, CMN-6.05)', () => {
   const volumes = perfVolumes();
   const recorder = new QueryRecorder();
   let ctx: DbTestApp;
@@ -56,16 +60,22 @@ describe('Query profiling (BE-6.03, PGlite)', () => {
   const tableSizes = async () => {
     const sizes: Record<string, number> = {};
     for (const table of PROFILED_TABLES) {
-      const result = await ctx.database.client.query<{ n: number }>(
+      const result = await ctx.database.client.query(
         `select count(*)::int as n from ${table}`,
       );
-      sizes[table] = result.rows[0]?.n ?? 0;
+      sizes[table] = CountRowsSchema.parse(result.rows)[0]?.n ?? 0;
     }
     return sizes;
   };
 
   beforeAll(async () => {
-    ctx = await createDbTestApp(await createMigratedTestDatabase(recorder));
+    // Настоящий PostgreSQL: `PERF_DATABASE_URL=postgres://…/<имя>_perf` (CMN-6.05); иначе PGlite.
+    const url = process.env.PERF_DATABASE_URL;
+    ctx = await createDbTestApp(
+      url === undefined || url === ''
+        ? await createMigratedTestDatabase(recorder)
+        : await createPostgresTestDatabase(url, recorder),
+    );
     ctx.clock.set(addMs(CURRENT_WAVE_START, CLOCK_OFFSET_MS));
     const { regions, users } = ctx.fixtures;
     const catalog = await seedPerfCatalog(

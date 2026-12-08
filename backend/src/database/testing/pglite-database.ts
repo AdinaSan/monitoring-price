@@ -1,7 +1,8 @@
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import type { Logger } from 'drizzle-orm/logger';
-import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
+import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
+import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { DB_CASING, MIGRATIONS_FOLDER } from '../database.constants';
 import * as schema from '../schema';
@@ -9,12 +10,24 @@ import * as schema from '../schema';
 /** Путь к папке миграций от этого файла: src/database/testing → backend/drizzle. */
 const MIGRATIONS_PATH = resolve(__dirname, '..', '..', '..', MIGRATIONS_FOLDER);
 
-export type TestDatabase = PgliteDatabase<typeof schema>;
+/** База тестов: PGlite в памяти или настоящий PostgreSQL (профилирование, `test/perf`). */
+export type TestDatabase = PgDatabase<PgQueryResultHKT, typeof schema>;
+
+/** Прямой SQL к той же базе (одно соединение): `query` — строки без типа (разбирает вызывающий), `exec` — без результата. */
+export interface TestSqlClient {
+  query(text: string, params?: unknown[]): Promise<{ rows: unknown[] }>;
+  exec(text: string): Promise<unknown>;
+}
 
 export interface MigratedTestDatabase {
   readonly db: TestDatabase;
-  readonly client: PGlite;
+  readonly client: TestSqlClient;
   close(): Promise<void>;
+}
+
+/** PGlite-вариант: клиент — сам PGlite (тесты схемы читают его напрямую). */
+export interface PgliteTestDatabase extends MigratedTestDatabase {
+  readonly client: PGlite;
 }
 
 /**
@@ -24,7 +37,7 @@ export interface MigratedTestDatabase {
  */
 export async function createMigratedTestDatabase(
   logger?: Logger,
-): Promise<MigratedTestDatabase> {
+): Promise<PgliteTestDatabase> {
   const client = new PGlite();
   await migrate(drizzle({ client, schema, casing: DB_CASING }), {
     migrationsFolder: MIGRATIONS_PATH,

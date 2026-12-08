@@ -1,4 +1,4 @@
-import type { PGlite } from '@electric-sql/pglite';
+import type { TestSqlClient } from '../../src/database/testing/pglite-database';
 import type { PerfScenario } from './perf-scenarios';
 import {
   type ExplainedQuery,
@@ -47,7 +47,7 @@ export async function runScenario(
   scenario: PerfScenario,
   iterations: number,
   recorder: QueryRecorder,
-  client: PGlite,
+  client: TestSqlClient,
   bigTables: ReadonlySet<string>,
 ): Promise<ScenarioResult> {
   const count = scenario.iterations ?? iterations;

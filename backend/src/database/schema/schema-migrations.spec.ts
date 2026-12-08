@@ -4,7 +4,7 @@ import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { MarketStatus, RowStatus } from '../../common/enums';
 import {
   createMigratedTestDatabase,
-  type MigratedTestDatabase,
+  type PgliteTestDatabase,
 } from '../testing/pglite-database';
 import * as schema from './index';
 
@@ -33,7 +33,7 @@ function schemaColumns(): Map<string, string[]> {
 }
 
 describe('schema migrations (PGlite)', () => {
-  let database: MigratedTestDatabase;
+  let database: PgliteTestDatabase;
 
   beforeAll(async () => {
     database = await createMigratedTestDatabase();

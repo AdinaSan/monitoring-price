@@ -1,5 +1,6 @@
-import type { PGlite } from '@electric-sql/pglite';
+import type { TestSqlClient } from '../../src/database/testing/pglite-database';
 import type { Logger } from 'drizzle-orm/logger';
+import { z } from 'zod';
 
 export interface RecordedQuery {
   sql: string;
@@ -50,6 +51,8 @@ const SKIPPED_PREFIXES = [
 const asNumber = (match: RegExpExecArray | null): number | null =>
   match?.[1] === undefined ? null : Number(match[1]);
 
+const PlanRowsSchema = z.array(z.object({ 'QUERY PLAN': z.string() }));
+
 /**
  * `EXPLAIN (ANALYZE, BUFFERS, TIMING OFF)` записанного запроса внутри транзакции с откатом —
  * без замера каждого узла (в PGlite он раздувает время в разы), итог «Execution Time» честный.
@@ -57,7 +60,7 @@ const asNumber = (match: RegExpExecArray | null): number | null =>
  * ключ уже занят и т.п.), возвращается без времени — с текстом ошибки вместо плана.
  */
 export async function explain(
-  client: PGlite,
+  client: TestSqlClient,
   query: RecordedQuery,
   bigTables: ReadonlySet<string>,
 ): Promise<ExplainedQuery | null> {
@@ -65,11 +68,13 @@ export async function explain(
   if (SKIPPED_PREFIXES.some((prefix) => head.startsWith(prefix))) return null;
   await client.query('begin');
   try {
-    const result = await client.query<{ 'QUERY PLAN': string }>(
+    const result = await client.query(
       `explain (analyze, buffers, timing off) ${query.sql}`,
       query.params,
     );
-    const plan = result.rows.map((row) => row['QUERY PLAN']).join('\n');
+    const plan = PlanRowsSchema.parse(result.rows)
+      .map((row) => row['QUERY PLAN'])
+      .join('\n');
     const seqScans = [...plan.matchAll(SEQ_SCAN)]
       .map((match) => match[1] ?? '')
       .filter((table) => bigTables.has(table));
