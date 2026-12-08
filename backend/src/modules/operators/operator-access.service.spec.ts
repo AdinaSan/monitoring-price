@@ -2,6 +2,7 @@ import { Test } from '@nestjs/testing';
 import { Locale } from '../../common/constants/locale.constants';
 import {
   AccessEventType,
+  BotOutboxType,
   LockReleaseReason,
   UserRole,
   UserStatus,
@@ -20,6 +21,7 @@ import { AuditService } from '../audit/audit.service';
 import { InvitationsService } from '../invitations/invitations.service';
 import { OperatorAccessService } from './operator-access.service';
 import { OperatorChanges } from './operator-changes';
+import { BotOutboxRepository } from '../bot-outbox/bot-outbox.repository';
 import { OperatorUnlinkService } from './operator-unlink.service';
 import { OperatorTaskLocksRepository } from './operator-task-locks.repository';
 import {
@@ -104,6 +106,7 @@ async function setup(status: UserStatus) {
     journal: { record: jest.fn(() => Promise.resolve()) },
     audit: { record: jest.fn(() => Promise.resolve()) },
     events: { publish: jest.fn(() => Promise.resolve()) },
+    outbox: { enqueue: jest.fn(() => Promise.resolve(1)) },
   };
   const moduleRef = await Test.createTestingModule({
     providers: [
@@ -118,6 +121,7 @@ async function setup(status: UserStatus) {
       { provide: AccessJournalService, useValue: mocks.journal },
       { provide: AuditService, useValue: mocks.audit },
       { provide: DomainEventBus, useValue: mocks.events },
+      { provide: BotOutboxRepository, useValue: mocks.outbox },
       { provide: Clock, useValue: clock },
     ],
   }).compile();
@@ -180,6 +184,18 @@ describe('OperatorAccessService and OperatorUnlinkService', () => {
       TX,
     );
     expect(mocks.audit.record).toHaveBeenCalledTimes(1);
+    expect(mocks.outbox.enqueue).toHaveBeenCalledWith(
+      [
+        expect.objectContaining({
+          type: BotOutboxType.OperatorUnlinked,
+          userId: OPERATOR_ID,
+          telegramId: 123456789,
+          language: Locale.Uz,
+          payload: {},
+        }),
+      ],
+      TX,
+    );
     expect(mocks.events.publish).toHaveBeenCalledWith({
       type: DomainEventType.TaskReleased,
       taskId: 'task-1',
@@ -198,6 +214,7 @@ describe('OperatorAccessService and OperatorUnlinkService', () => {
 
     expect(mocks.repository.update).not.toHaveBeenCalled();
     expect(mocks.locks.releaseActive).not.toHaveBeenCalled();
+    expect(mocks.outbox.enqueue).not.toHaveBeenCalled();
     expect(mocks.journal.record).not.toHaveBeenCalled();
     expect(mocks.audit.record).not.toHaveBeenCalled();
     expect(mocks.events.publish).not.toHaveBeenCalled();
