@@ -489,7 +489,9 @@
     "cat_name_en": "Name (English)",
     "cat_sap": "SAP code",
     "cat_group": "PI group",
-    "cat_group_hint": "The PI price index is calculated by group."
+    "cat_group_hint": "The PI price index is calculated by group.",
+    "view_in_baskets": "In baskets",
+    "col_baskets": "Baskets"
   },
   "locations": {
     "tab_markets": "Stores",
@@ -657,7 +659,14 @@
     "role_saved": "Role saved.",
     "role_confirm_title": "Make “{{name}}” primary?",
     "role_confirm_text": "The current primary in this chain and region is “{{previous}}”. It becomes a reserve and collects only missing SKUs. The change applies from the next waves.",
-    "role_confirm_action": "Make primary"
+    "role_confirm_action": "Make primary",
+    "basket_no_wave": "No waves yet",
+    "basket_no_task": "No task",
+    "prices_tabs": "Items",
+    "prices_tab_priced": "With price",
+    "prices_tab_missing": "Without price",
+    "prices_missing_empty_title": "Every item has a price",
+    "prices_missing_empty_text": "Basket items that have no store price yet appear here."
   },
   "params": {
     "tab_parameters": "Parameters",
@@ -1010,7 +1019,11 @@
     "generate_created": "Wave #{{number}} created.",
     "generate_exists": "The wave already exists",
     "generate_exists_text": "Wave #{{number}} of this week already exists — no new wave was added.",
-    "generate_created_text": "Wave #{{number}} created, tasks: {{count}}."
+    "generate_created_text": "Wave #{{number}} created, tasks: {{count}}.",
+    "f_owner": "Owner",
+    "f_owner_hint": "Office employee responsible for the basket. Optional.",
+    "owner_none": "No owner",
+    "owner_load_error": "Could not load the list of employees."
   },
   "xlsx_import": {
     "title_basket": "Upload a new basket version",
@@ -1394,7 +1407,11 @@
     "skipped_row": "Row {{row}}",
     "reason_not_in_version": "Not in the version",
     "again": "Upload another file",
-    "close": "Close"
+    "close": "Close",
+    "columns_title": "File columns",
+    "columns_mapped": "Recognised",
+    "columns_ignored": "Skipped (not loaded)",
+    "columns_none": "none"
   },
   "review_screen": {
     "wave": "Wave",

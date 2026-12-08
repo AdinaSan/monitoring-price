@@ -1,19 +1,21 @@
 import { appIcons, Field, IconButton, Input, StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import type { OurStorePrice } from "@/shared/api";
+import type { OurStorePriceGap } from "@/shared/api";
 import type { PriceEdit, PriceRowErrors } from "../model/price-edits";
 
 interface PriceRowProps {
-  row: OurStorePrice;
+  /** Позиция корзины: с ценой магазина или без неё (тогда цена создаётся). */
+  row: OurStorePriceGap;
   edit: PriceEdit;
   dirty: boolean;
   errors: PriceRowErrors | undefined;
   canManage: boolean;
   onChange: (patch: Partial<PriceEdit>) => void;
-  onRemove: () => void;
+  /** Не задан у позиций без цены: удалять нечего. */
+  onRemove?: () => void;
 }
 
-/** Позиция корзины с двумя полями: цена полки и регулярная цена, сум. Изменённая строка помечена. */
+/** Позиция корзины с двумя полями: цена полки и регулярная цена, сум. Изменённая строка помечена; у позиции без цены поля пустые. */
 export function PriceRow({
   row,
   edit,
@@ -59,7 +61,7 @@ export function PriceRow({
           onChange={(event) => onChange({ regular: event.target.value })}
         />
       </Field>
-      {canManage ? (
+      {canManage && onRemove ? (
         <IconButton
           icon={appIcons.delete}
           label={`${t("locations.price_remove")}: ${row.sku_name}`}

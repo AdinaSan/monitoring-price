@@ -489,7 +489,9 @@
     "cat_name_en": "Nomi (ingliz tilida)",
     "cat_sap": "SAP kodi",
     "cat_group": "PI guruhi",
-    "cat_group_hint": "PI narx indeksi guruh böyiça hisoblanadi."
+    "cat_group_hint": "PI narx indeksi guruh böyiça hisoblanadi.",
+    "view_in_baskets": "Savatlarda",
+    "col_baskets": "Savatlar"
   },
   "locations": {
     "tab_markets": "Dökonlar",
@@ -657,7 +659,14 @@
     "role_saved": "Rol saqlandi.",
     "role_confirm_title": "«{{name}}» asosiy qilinsinmi?",
     "role_confirm_text": "Hozir bu tarmoq va viloyatda asosiy — «{{previous}}». U zaxiraga ötadi va faqat yetişmayotgan SKU larni yiğadi. Özgariş keyingi davrlardan amal qiladi.",
-    "role_confirm_action": "Asosiy qiliş"
+    "role_confirm_action": "Asosiy qiliş",
+    "basket_no_wave": "Tölqinlar hali bölmagan",
+    "basket_no_task": "Topşiriq yöq",
+    "prices_tabs": "Pozitsiyalar",
+    "prices_tab_priced": "Narxli",
+    "prices_tab_missing": "Narxsiz",
+    "prices_missing_empty_title": "Barça pozitsiyalarda narx bor",
+    "prices_missing_empty_text": "Dökon narxi hali berilmagan savat pozitsiyalari şu yerda köriladi."
   },
   "params": {
     "tab_parameters": "Parametrlar",
@@ -1010,7 +1019,11 @@
     "generate_created": "№{{number}}-davr yaratildi.",
     "generate_exists": "Davr allaqaçon bor",
     "generate_exists_text": "Bu haftaning №{{number}}-davri allaqaçon yaratilgan — yangisi qöşilmadi.",
-    "generate_created_text": "№{{number}}-davr yaratildi, topşiriqlar: {{count}}."
+    "generate_created_text": "№{{number}}-davr yaratildi, topşiriqlar: {{count}}.",
+    "f_owner": "Masʼul",
+    "f_owner_hint": "Savat uçun javobgar ofis xodimi. Majburiy emas.",
+    "owner_none": "Masʼulsiz",
+    "owner_load_error": "Xodimlar röyxatini yuklab bölmadi."
   },
   "xlsx_import": {
     "title_basket": "Savatning yangi versiyasini yuklaş",
@@ -1394,7 +1407,11 @@
     "skipped_row": "{{row}}-qator",
     "reason_not_in_version": "Versiyada yöq",
     "again": "Boşqa faylni yuklaş",
-    "close": "Yopiş"
+    "close": "Yopiş",
+    "columns_title": "Fayl ustunlari",
+    "columns_mapped": "Tanildi",
+    "columns_ignored": "Ötkazib yuborildi (yuklanmaydi)",
+    "columns_none": "yöq"
   },
   "review_screen": {
     "wave": "Davr",

@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   mapParameterError,
+  parameterDescription,
   parameterLabel,
   parseParameterInput,
   toInputText,
@@ -74,7 +75,7 @@ export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
         <div className="min-w-0 flex-1 basis-64">
           <p className="text-body-strong break-words">{label}</p>
           <p id={hintId} className="text-label text-text-secondary">
-            {parameter.description}
+            {parameterDescription(parameter, locale)}
             {rangeHint(parameter, t) ? ` · ${rangeHint(parameter, t)}` : ""}
           </p>
         </div>

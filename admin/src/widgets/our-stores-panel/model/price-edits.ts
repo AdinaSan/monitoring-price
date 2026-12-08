@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import type { OurStorePrice, OurStorePriceInput } from "@/shared/api";
+import type { OurStorePrice, OurStorePriceGap, OurStorePriceInput } from "@/shared/api";
 
 /** Верхняя граница цены в API (int32) и размер пакета сохранения. */
 export const PRICE_MAX = 2_147_483_647;
@@ -33,8 +33,14 @@ function parse(value: string): number | null {
   return parsed > 0 && parsed <= PRICE_MAX ? parsed : null;
 }
 
-/** Исходные значения полей строки. */
-export function editOf(row: OurStorePrice): PriceEdit {
+/** У позиции есть цена магазина (а не только место для неё). */
+export function hasPrice(row: OurStorePrice | OurStorePriceGap): row is OurStorePrice {
+  return "price" in row;
+}
+
+/** Исходные значения полей строки; у позиции без цены поля пустые. */
+export function editOf(row: OurStorePrice | OurStorePriceGap): PriceEdit {
+  if (!hasPrice(row)) return { price: "", regular: "" };
   return { price: String(row.price), regular: String(row.regular_price) };
 }
 

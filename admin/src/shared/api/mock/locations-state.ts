@@ -6,6 +6,7 @@ import type {
   OurStore,
   OurStoreDetail,
   OurStorePrice,
+  OurStorePriceGap,
   RegionAdmin,
   ReserveMode,
   Store,
@@ -55,6 +56,8 @@ export interface LocationState {
   stores: StoreRow[];
   ourStores: OurStoreRow[];
   prices: Map<string, OurStorePrice[]>;
+  /** Позиции корзин без цены магазина (создаются через `PUT /prices`). */
+  gaps: Map<string, OurStorePriceGap[]>;
 }
 
 // ── Сборка ответов API ──
@@ -107,11 +110,29 @@ export function viewChain(state: LocationState, row: ChainRow): Chain {
   };
 }
 
+/** Перевод, а если его нет (пусто) — русское название. */
+function translated(value: string | undefined, fallback: string | undefined): string {
+  return value === undefined || value === "" ? (fallback ?? "") : value;
+}
+
+/** Названия города и региона на трёх языках (перевод города необязателен — тогда русское). */
+function placeNames(state: LocationState, city: CityRow | undefined) {
+  const region = city ? regionOf(state, city) : undefined;
+  return {
+    city_name_ru: city?.nameRu ?? "",
+    city_name_uz: translated(city?.nameUz, city?.nameRu),
+    city_name_en: translated(city?.nameEn, city?.nameRu),
+    region_id: region?.id ?? "",
+    region_name_ru: region?.name_ru ?? "",
+    region_name_uz: region?.name_uz ?? "",
+    region_name_en: region?.name_en ?? "",
+  };
+}
+
 /** Маркет без списка корзин (строка списка). */
 export function viewStoreItem(state: LocationState, row: StoreRow): Store {
   const chain = state.chains.find((c) => c.id === row.chainId);
   const city = findCity(state, row.cityId);
-  const region = city ? regionOf(state, city) : undefined;
   const our = state.ourStores.find((o) => o.id === row.ourStoreId);
   return {
     id: row.id,
@@ -119,9 +140,7 @@ export function viewStoreItem(state: LocationState, row: StoreRow): Store {
     chain_name: chain?.name ?? "",
     kind: chain?.kind ?? "chain",
     city_id: row.cityId,
-    city_name_ru: city?.nameRu ?? "",
-    region_id: region?.id ?? "",
-    region_name_ru: region?.name_ru ?? "",
+    ...placeNames(state, city),
     name: row.name,
     address: row.address,
     our_store: our ? { id: our.id, code: our.code, name: our.name } : null,
@@ -144,16 +163,13 @@ export function viewStore(state: LocationState, row: StoreRow): StoreDetail {
 
 export function viewOurStoreItem(state: LocationState, row: OurStoreRow): OurStore {
   const city = findCity(state, row.cityId);
-  const region = city ? regionOf(state, city) : undefined;
   const paired = state.stores.filter((s) => s.ourStoreId === row.id && !s.archivedAt);
   return {
     id: row.id,
     code: row.code,
     name: row.name,
     city_id: row.cityId,
-    city_name_ru: city?.nameRu ?? "",
-    region_id: region?.id ?? "",
-    region_name_ru: region?.name_ru ?? "",
+    ...placeNames(state, city),
     address: row.address,
     archived_at: row.archivedAt,
     paired_stores_count: paired.length,

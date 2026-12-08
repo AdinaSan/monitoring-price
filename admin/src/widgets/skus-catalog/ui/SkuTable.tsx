@@ -29,6 +29,7 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
             <TableHead>{t("catalog.col_pack")}</TableHead>
             <TableHead>{t("catalog.col_ean")}</TableHead>
             <TableHead>{t("catalog.col_source")}</TableHead>
+            <TableHead numeric>{t("catalog.col_baskets")}</TableHead>
             <TableHead>
               <span className="sr-only">{t("settings_common.actions")}</span>
             </TableHead>
@@ -56,6 +57,7 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
                 {sku.ean ?? <StatusTag status="warning">{t("catalog.no_ean")}</StatusTag>}
               </TableCell>
               <TableCell>{t(`catalog.source_${sku.source}`)}</TableCell>
+              <TableCell numeric>{sku.baskets_count}</TableCell>
               <TableCell className="text-right">
                 {canManage ? <SkuRowMenu sku={sku} onAction={onAction} /> : null}
               </TableCell>

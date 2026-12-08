@@ -1,5 +1,5 @@
 import type { AdminApi } from "../admin-api";
-import type { OurStorePrice } from "../types";
+import type { OurStorePrice, OurStorePriceGap } from "../types";
 import { matchesArchive, matchesText, MOCK_NOW_ISO, paginate } from "./common";
 import { requireSuper, requireUser, type MockContext } from "./context";
 import { notFoundError } from "./errors";
@@ -27,6 +27,7 @@ type OurStoreHandlers = Pick<
   | "archiveOurStore"
   | "restoreOurStore"
   | "listOurStorePrices"
+  | "listOurStorePriceGaps"
   | "upsertOurStorePrices"
   | "removeOurStorePrice"
 >;
@@ -60,6 +61,12 @@ export function createOurStoreHandlers(ctx: MockContext, state: LocationState): 
     find(id);
     const list = state.prices.get(id) ?? [];
     state.prices.set(id, list);
+    return list;
+  };
+  const gapsOf = (id: string): OurStorePriceGap[] => {
+    find(id);
+    const list = state.gaps.get(id) ?? [];
+    state.gaps.set(id, list);
     return list;
   };
 
@@ -147,10 +154,19 @@ export function createOurStoreHandlers(ctx: MockContext, state: LocationState): 
         .filter((item) => matchesText(query.q, item.sku_code, item.sku_name));
       return paginate(found, query.page, query.page_size);
     },
+    listOurStorePriceGaps: async (id, query) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const found = gapsOf(id)
+        .filter((item) => !query.basket_id || item.basket_id === query.basket_id)
+        .filter((item) => matchesText(query.q, item.sku_code, item.sku_name));
+      return paginate(found, query.page, query.page_size);
+    },
     upsertOurStorePrices: async (id, items) => {
       await ctx.pause();
       requireSuper(ctx);
       const list = pricesOf(id);
+      const gaps = gapsOf(id);
       const issues = items.flatMap((item, index) => {
         const regular = item.regular_price ?? item.price;
         const path = `items.${index}`;
@@ -161,16 +177,29 @@ export function createOurStoreHandlers(ctx: MockContext, state: LocationState): 
           ...(regular >= item.price
             ? []
             : [{ path: `${path}.regular_price`, code: "invalid", message: "Below shelf price" }]),
-          ...(list.some((row) => row.basket_item_id === item.basket_item_id)
+          ...(list.some((row) => row.basket_item_id === item.basket_item_id) ||
+          gaps.some((row) => row.basket_item_id === item.basket_item_id)
             ? []
             : [{ path: `${path}.basket_item_id`, code: "invalid", message: "Unknown item" }]),
         ];
       });
       if (issues.length > 0) throw validationError(issues);
       for (const item of items) {
+        const regular = item.regular_price ?? item.price;
+        const gapIndex = gaps.findIndex((entry) => entry.basket_item_id === item.basket_item_id);
+        const gap = gapIndex < 0 ? undefined : gaps.splice(gapIndex, 1)[0];
+        if (gap) {
+          list.push({
+            ...gap,
+            price: item.price,
+            regular_price: regular,
+            is_promo: regular > item.price,
+            updated_at: MOCK_NOW_ISO,
+          });
+          continue;
+        }
         const row = list.find((entry) => entry.basket_item_id === item.basket_item_id);
         if (!row) continue;
-        const regular = item.regular_price ?? item.price;
         Object.assign(row, {
           price: item.price,
           regular_price: regular,
@@ -184,8 +213,21 @@ export function createOurStoreHandlers(ctx: MockContext, state: LocationState): 
       requireSuper(ctx);
       const list = pricesOf(id);
       const index = list.findIndex((row) => row.basket_item_id === basketItemId);
-      if (index < 0) throw notFoundError();
-      list.splice(index, 1);
+      const removed = list.splice(index, 1)[0];
+      if (!removed) throw notFoundError();
+      gapsOf(id).push({
+        basket_item_id: removed.basket_item_id,
+        sku_id: removed.sku_id,
+        sku_code: removed.sku_code,
+        sku_name: removed.sku_name,
+        basket_id: removed.basket_id,
+        basket_code: removed.basket_code,
+        basket_name: removed.basket_name,
+        version_id: removed.version_id,
+        version: removed.version,
+        version_status: removed.version_status,
+        our_promo_until: removed.our_promo_until,
+      });
     },
   };
 }

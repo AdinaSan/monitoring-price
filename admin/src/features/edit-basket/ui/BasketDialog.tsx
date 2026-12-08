@@ -27,13 +27,23 @@ export function BasketDialog({ open, onOpenChange, basket }: BasketDialogProps) 
 
   const onSubmit = async (values: BasketFormValues) => {
     const description = values.description === "" ? undefined : values.description;
+    const ownerId = values.owner_id === "" ? undefined : values.owner_id;
     if (basket) {
-      await update.mutateAsync({ name: values.name, description: description ?? null });
+      await update.mutateAsync({
+        name: values.name,
+        description: description ?? null,
+        owner_id: ownerId ?? null,
+      });
       toast.success(t("baskets.saved"));
       onOpenChange(false);
       return;
     }
-    const created = await create.mutateAsync({ code: values.code, name: values.name, description });
+    const created = await create.mutateAsync({
+      code: values.code,
+      name: values.name,
+      description,
+      owner_id: ownerId,
+    });
     toast.success(t("baskets.created_toast"));
     onOpenChange(false);
     void navigate(basketPath(created.id));

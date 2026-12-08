@@ -9,7 +9,13 @@ export {
   useUpdateCity,
   useUpdateRegion,
 } from "./api/use-regions-cities";
-export { useChains, useCreateChain, useSetChainArchived, useUpdateChain } from "./api/use-chains";
+export {
+  useChains,
+  useChainsByIds,
+  useCreateChain,
+  useSetChainArchived,
+  useUpdateChain,
+} from "./api/use-chains";
 export {
   useCreateStore,
   useSetStoreArchived,
@@ -22,6 +28,7 @@ export {
 export {
   useCreateOurStore,
   useOurStore,
+  useOurStorePriceGaps,
   useOurStorePrices,
   useOurStores,
   useRemoveOurStorePrice,
@@ -30,5 +37,6 @@ export {
   useUpdateOurStore,
 } from "./api/use-our-stores";
 export { cityName } from "./lib/city-name";
+export { placeCity, placeRegion, type PlaceNames } from "./lib/place-names";
 export { NONE, RegionCitySelect } from "./ui/RegionCitySelect";
 export { StoreRoleTag } from "./ui/StoreRoleTag";

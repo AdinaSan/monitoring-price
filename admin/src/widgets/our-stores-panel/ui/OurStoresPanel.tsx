@@ -19,6 +19,8 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   NONE,
+  placeCity,
+  placeRegion,
   RegionCitySelect,
   useOurStore,
   useOurStores,
@@ -27,6 +29,7 @@ import {
 import { useCanManageSettings } from "@/entities/session";
 import { OurStoreDialog } from "@/features/edit-location";
 import type { LocationStatus, OurStore, OurStoresQuery } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
 import {
   ArchivedTag,
@@ -51,6 +54,7 @@ type Dialog =
 /** Наши магазины (AD-2.08): список, создание, изменение, архив; карточка с парными маркетами и ценами по корзинам. */
 export function OurStoresPanel() {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const isMobile = useIsMobile();
   const canManage = useCanManageSettings();
   const [q, setQ] = useState("");
@@ -178,7 +182,7 @@ export function OurStoresPanel() {
                         {menu(store)}
                       </div>
                       <p className="text-body text-text-secondary">
-                        <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
+                        <MetaParts parts={[placeRegion(store, locale), placeCity(store, locale)]} />
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <StatusTag status="unchecked" icon={false}>
@@ -211,7 +215,9 @@ export function OurStoresPanel() {
                           {open(store)} {store.archived_at ? <ArchivedTag /> : null}
                         </TableCell>
                         <TableCell>
-                          <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
+                          <MetaParts
+                            parts={[placeRegion(store, locale), placeCity(store, locale)]}
+                          />
                         </TableCell>
                         <TableCell numeric>{store.paired_stores_count}</TableCell>
                         <TableCell numeric>{store.prices_count}</TableCell>

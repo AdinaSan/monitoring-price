@@ -19,6 +19,8 @@ export interface SkuFilterValues {
   group: ProductGroup | typeof ANY;
   source: SkuSource | typeof ANY;
   noEan: boolean;
+  /** Только SKU, состоящие хотя бы в одной действующей корзине. */
+  inBaskets: boolean;
   archive: ArchiveFilter;
   sort: SkuSort;
 }
@@ -29,6 +31,7 @@ const INITIAL: SkuFilterValues = {
   group: ANY,
   source: ANY,
   noEan: false,
+  inBaskets: false,
   archive: "active",
   sort: "name:asc",
 };
@@ -58,6 +61,7 @@ export function useSkuFilters() {
       ...(filters.group === ANY ? {} : { product_group: filters.group }),
       ...(filters.source === ANY ? {} : { source: filters.source }),
       ...(filters.noEan ? { has_ean: "false" } : {}),
+      ...(filters.inBaskets ? { in_baskets: "true" } : {}),
       ...(debouncedQ === "" ? {} : { q: debouncedQ.slice(0, SEARCH_MAX_LENGTH) }),
     }),
     [page, filters, debouncedQ],

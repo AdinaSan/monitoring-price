@@ -27,6 +27,17 @@ const SKIPPED_ROWS: readonly { row: number; code: string }[] = [
   { row: 57, code: "101010102-00123" },
 ];
 
+/** Колонки файла региона: распознанные и пропущенные (как в `columns` ответа бэкенда). */
+const IMPORT_COLUMNS: RegionPricesResult["columns"] = {
+  mapped: [
+    { key: "sap_code", letter: "A", header: "Сап код" },
+    { key: "our_price", letter: "C", header: "Розн цена Korzinka" },
+    { key: "our_regular_price", letter: "D", header: "Цена без промо Korzinka" },
+  ],
+  ignored: [{ letter: "B", header: "Наименование SKU" }],
+  missing: [],
+};
+
 /** Опорные магазины Korzinka корзины по регионам и загрузка цен региона файлом (`/admin/baskets/{id}/region-stores…`). */
 export function createRegionStoreHandlers(
   ctx: MockContext,
@@ -51,6 +62,8 @@ export function createRegionStoreHandlers(
               {
                 region_id: region.id,
                 region_name_ru: region.name_ru,
+                region_name_uz: region.name_uz,
+                region_name_en: region.name_en,
                 our_store: { id: our.id, code: our.code, name: our.name },
               },
             ]
@@ -132,6 +145,7 @@ export function createRegionStoreHandlers(
         our_store: { id: our.id, code: our.code },
         updated: version.items.length,
         skipped,
+        columns: IMPORT_COLUMNS,
       };
     },
   };

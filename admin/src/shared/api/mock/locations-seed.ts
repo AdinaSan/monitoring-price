@@ -1,4 +1,10 @@
-import type { BoundBasket, ChainKind, OurStorePrice, RegionAdmin } from "../types";
+import type {
+  BoundBasket,
+  ChainKind,
+  OurStorePrice,
+  OurStorePriceGap,
+  RegionAdmin,
+} from "../types";
 import type { ChainRow, CityRow, LocationState, OurStoreRow, StoreRow } from "./locations-state";
 import { MOCK_NOW_ISO, seedId } from "./common";
 import { MOCK_REGIONS } from "./seed";
@@ -15,9 +21,35 @@ const REGION_CODES = ["UZ-TK", "UZ-SA", "UZ-FA", "UZ-TO", "UZ-AN", "UZ-BU", "UZ-
 
 /** Базовый список корзин, к которым привязаны маркеты (детально корзины — экран AD-2.01). */
 export const MOCK_BASKET_REFS: readonly BoundBasket[] = [
-  { id: seedId(31, 1), code: "KVI", name: "KVI" },
-  { id: seedId(31, 2), code: "SKVI", name: "SKVI" },
-  { id: seedId(31, 3), code: "FP", name: "First Price" },
+  {
+    id: seedId(31, 1),
+    code: "KVI",
+    name: "KVI",
+    current_wave: {
+      id: seedId(33, 1),
+      iso_year: 2026,
+      number: 50,
+      status: "active",
+      starts_at: "2026-12-06T19:00:00.000Z",
+      ends_at: "2026-12-09T19:00:00.000Z",
+      task_status: "in_progress",
+    },
+  },
+  {
+    id: seedId(31, 2),
+    code: "SKVI",
+    name: "SKVI",
+    current_wave: {
+      id: seedId(33, 2),
+      iso_year: 2026,
+      number: 49,
+      status: "closed",
+      starts_at: "2026-11-29T19:00:00.000Z",
+      ends_at: "2026-12-02T19:00:00.000Z",
+      task_status: "approved",
+    },
+  },
+  { id: seedId(31, 3), code: "FP", name: "First Price", current_wave: null },
 ];
 
 const CITY_ROWS: readonly [string, string, string, string][] = [
@@ -73,6 +105,33 @@ const PRICE_ITEMS: readonly [string, string, number, number][] = [
   ["100084", "Масло подсолнечное 1 л", 24_900, 24_900],
   ["100091", "Яйца куриные С1 10 шт", 16_000, 16_000],
 ];
+
+/** Позиции без цены у каждого нашего магазина: их можно создать (экран «Наши магазины», вкладка «Без цены»). */
+const GAP_ITEMS: readonly [string, string][] = [
+  ["100105", "Рис шлифованный 1 кг"],
+  ["100112", "Макароны спагетти 400 г"],
+  ["100119", "Чай чёрный 100 пакетиков"],
+];
+const GAP_ID_OFFSET = 50;
+
+function gapRows(ourStoreN: number): OurStorePriceGap[] {
+  return GAP_ITEMS.map(([sku, name], index) => {
+    const basket = MOCK_BASKET_REFS[index % MOCK_BASKET_REFS.length] ?? MOCK_BASKET_REFS[0];
+    return {
+      basket_item_id: seedId(K_PRICE, ourStoreN * 100 + GAP_ID_OFFSET + index),
+      sku_id: seedId(12, GAP_ID_OFFSET + index),
+      sku_code: sku,
+      sku_name: name,
+      basket_id: basket?.id ?? "",
+      basket_code: basket?.code ?? "",
+      basket_name: basket?.name ?? "",
+      version_id: seedId(32, 1),
+      version: 3,
+      version_status: "active",
+      our_promo_until: null,
+    };
+  });
+}
 
 function priceRows(ourStoreN: number): OurStorePrice[] {
   return PRICE_ITEMS.map(([sku, name, price, regular], index) => {
@@ -147,5 +206,6 @@ export function seedLocations(): LocationState {
     our_stores_count: 0,
   }));
   const prices = new Map(ourStores.map((item, index) => [item.id, priceRows(index + 1)]));
-  return { regions, cities, chains, stores, ourStores, prices };
+  const gaps = new Map(ourStores.map((item, index) => [item.id, gapRows(index + 1)]));
+  return { regions, cities, chains, stores, ourStores, prices, gaps };
 }

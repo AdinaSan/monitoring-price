@@ -1,7 +1,8 @@
 import { ResponsiveDialog, Skeleton } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { useOurStore } from "@/entities/location";
+import { placeCity, placeRegion, useOurStore } from "@/entities/location";
 import { useCanManageSettings } from "@/entities/session";
+import { useLocale } from "@/shared/i18n";
 import { MetaParts, QueryErrorState } from "@/shared/ui";
 import { OurStorePrices } from "./OurStorePrices";
 
@@ -13,6 +14,7 @@ interface OurStoreSheetProps {
 /** Карточка нашего магазина: адрес, парные маркеты и цены по позициям корзин. */
 export function OurStoreSheet({ ourStoreId, onClose }: OurStoreSheetProps) {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const canManage = useCanManageSettings();
   const store = useOurStore(ourStoreId);
   let body;
@@ -24,7 +26,9 @@ export function OurStoreSheet({ ourStoreId, onClose }: OurStoreSheetProps) {
     body = (
       <div className="flex flex-col gap-6">
         <p className="text-body text-text-secondary">
-          <MetaParts parts={[detail.region_name_ru, detail.city_name_ru, detail.address]} />
+          <MetaParts
+            parts={[placeRegion(detail, locale), placeCity(detail, locale), detail.address]}
+          />
         </p>
         <section aria-label={t("locations.paired_title")} className="flex flex-col gap-2">
           <h3 className="text-body-strong">{t("locations.paired_title")}</h3>

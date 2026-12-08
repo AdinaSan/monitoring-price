@@ -13,6 +13,7 @@ import type {
   LocationStatus,
   OurStoreDetail,
   OurStorePage,
+  OurStorePriceGapPage,
   OurStorePricePage,
   OurStorePriceInput,
   OurStorePricesQuery,
@@ -85,7 +86,9 @@ export interface LocationsApi {
   archiveOurStore: (id: string) => Promise<OurStoreDetail>;
   restoreOurStore: (id: string) => Promise<OurStoreDetail>;
   listOurStorePrices: (id: string, query: OurStorePricesQuery) => Promise<OurStorePricePage>;
-  /** `PUT /admin/our-stores/{id}/prices`: 1–500 позиций за запрос, `regular_price` ≥ `price`. */
+  /** `GET /admin/our-stores/{id}/prices/missing`: позиции корзин, для которых у магазина ещё нет цены. */
+  listOurStorePriceGaps: (id: string, query: OurStorePricesQuery) => Promise<OurStorePriceGapPage>;
+  /** `PUT /admin/our-stores/{id}/prices`: создаёт новые и обновляет существующие, 1–500 позиций, `regular_price` ≥ `price`. */
   upsertOurStorePrices: (id: string, items: readonly OurStorePriceInput[]) => Promise<void>;
   removeOurStorePrice: (id: string, basketItemId: string) => Promise<void>;
 }

@@ -129,6 +129,8 @@ export type UpdateOurStoreRequest = Schemas["UpdateOurStoreRequest"];
 export type OurStoresQuery = NonNullable<operations["ourStoresList"]["parameters"]["query"]>;
 export type OurStorePrice = Schemas["OurStorePrice"];
 export type OurStorePricePage = Schemas["OurStorePricePage"];
+export type OurStorePriceGap = Schemas["OurStorePriceGap"];
+export type OurStorePriceGapPage = Schemas["OurStorePriceGapPage"];
 export type OurStorePricesQuery = NonNullable<
   operations["ourStorePricesList"]["parameters"]["query"]
 >;

@@ -1,8 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Banner, Field, Input, Textarea } from "@pm/ui";
+import { Banner, Field, Input, ResponsiveSelect, Textarea, type SelectOption } from "@pm/ui";
 import { useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useBasketOwners } from "@/entities/basket";
 import {
   mapFormError,
   BASKET_CODE_MAX,
@@ -18,6 +19,9 @@ import {
   type BasketFormValues,
 } from "../model/basket-schema";
 
+/** Значение «без ответственного» в списке: `ResponsiveSelect` работает со строками. */
+const NO_OWNER = "none";
+
 interface BasketFormProps {
   id: string;
   /** Редактируемая корзина; без неё — создание (код доступен). */
@@ -25,13 +29,27 @@ interface BasketFormProps {
   onSubmit: (values: BasketFormValues) => Promise<void>;
 }
 
-/** Форма корзины: код (при создании), название, описание; ошибки сервера раскладываются по полям. */
+/** Форма корзины: код (при создании), название, описание, ответственный; ошибки сервера раскладываются по полям. */
 export function BasketForm({ id, basket, onSubmit }: BasketFormProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const schema = useMemo(() => basketSchema(t, basket === null), [t, basket]);
   const [rootError, setRootError] = useState<string | null>(null);
-  const { register, handleSubmit, setError, formState } = useForm<BasketFormValues>({
+  const owners = useBasketOwners(true);
+  const ownerOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: NO_OWNER, label: t("baskets.owner_none") },
+      ...(owners.data ?? []).map((owner) => ({
+        value: owner.id,
+        label:
+          owner.role === "operator"
+            ? owner.full_name
+            : `${owner.full_name} · ${t(`roles.${owner.role}`)}`,
+      })),
+    ],
+    [owners.data, t],
+  );
+  const { register, control, handleSubmit, setError, formState } = useForm<BasketFormValues>({
     resolver: zodResolver(schema),
     defaultValues: basketToValues(basket),
   });
@@ -77,6 +95,25 @@ export function BasketForm({ id, basket, onSubmit }: BasketFormProps) {
       <Field label={t("baskets.f_description")} error={errors.description?.message}>
         <Textarea rows={3} maxLength={BASKET_DESCRIPTION_MAX} {...register("description")} />
       </Field>
+      <Controller
+        control={control}
+        name="owner_id"
+        render={({ field }) => (
+          <Field
+            label={t("baskets.f_owner")}
+            hint={owners.error ? t("baskets.owner_load_error") : t("baskets.f_owner_hint")}
+            error={errors.owner_id?.message}
+          >
+            <ResponsiveSelect
+              title={t("baskets.f_owner")}
+              placeholder={t("baskets.owner_none")}
+              options={ownerOptions}
+              value={field.value === "" ? NO_OWNER : field.value}
+              onValueChange={(next) => field.onChange(next === NO_OWNER ? "" : next)}
+            />
+          </Field>
+        )}
+      />
     </form>
   );
 }

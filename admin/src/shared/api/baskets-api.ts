@@ -1,6 +1,7 @@
 import type {
   Basket,
   BasketCompetitor,
+  BasketOwnerCandidate,
   BasketPage,
   BasketRegionStore,
   BasketStorePage,
@@ -30,6 +31,8 @@ import type {
 export interface BasketsApi {
   /** `GET /admin/baskets`: расписание, активная версия, счётчики; `archive=active` по умолчанию. */
   listBaskets: (query: BasketsQuery) => Promise<BasketPage>;
+  /** `GET /admin/baskets/owner-candidates` (`settings.manage`): сотрудники офиса для поля «Ответственный». */
+  listBasketOwnerCandidates: () => Promise<BasketOwnerCandidate[]>;
   /** `GET /admin/baskets/{id}`. */
   getBasket: (id: string) => Promise<Basket>;
   /** `POST /admin/baskets`: 409 `BASKET_CODE_TAKEN` (`details.field = code`). */
@@ -80,6 +83,8 @@ export interface BasketsApi {
   ) => Promise<BasketVersionComparison>;
   /** `GET /admin/baskets/{id}/next-wave`: когда будет следующая волна и что ей мешает. */
   getNextWave: (id: string) => Promise<NextWavePreview>;
+  /** `GET /admin/waves/next?basket_ids=`: следующие волны нескольких корзин одним запросом (для списка корзин). */
+  listNextWaves: (basketIds: readonly string[]) => Promise<NextWavePreview[]>;
   /** `POST /admin/baskets/{id}/waves/generate`: идемпотентно, `created = false` — волна уже есть. */
   generateWave: (id: string) => Promise<GenerateWaveResult>;
   /** `GET /admin/waves?basket_id=`: волны корзины. */

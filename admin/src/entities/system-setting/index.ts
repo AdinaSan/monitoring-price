@@ -10,4 +10,4 @@ export {
 } from "./api/use-promo-types";
 export { mapParameterError } from "./model/parameter-errors";
 export { parseParameterInput, toInputText } from "./model/parameter-input";
-export { parameterLabel } from "./model/parameter-label";
+export { parameterDescription, parameterLabel } from "./model/parameter-label";

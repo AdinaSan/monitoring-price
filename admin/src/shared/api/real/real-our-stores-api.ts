@@ -11,6 +11,7 @@ type OurStoresApi = Pick<
   | "archiveOurStore"
   | "restoreOurStore"
   | "listOurStorePrices"
+  | "listOurStorePriceGaps"
   | "upsertOurStorePrices"
   | "removeOurStorePrice"
 >;
@@ -39,6 +40,12 @@ export function createRealOurStoresApi(api: ApiClient): OurStoresApi {
     listOurStorePrices: async (id, query) =>
       requireData(
         await api.GET("/api/v1/admin/our-stores/{id}/prices", {
+          params: { path: { id }, query },
+        }),
+      ),
+    listOurStorePriceGaps: async (id, query) =>
+      requireData(
+        await api.GET("/api/v1/admin/our-stores/{id}/prices/missing", {
           params: { path: { id }, query },
         }),
       ),

@@ -65,6 +65,7 @@ export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
       const found = categories
         .filter((item) => matchesArchive(item.archived_at, query.archive))
         .filter((item) => !query.product_group || item.product_group === query.product_group)
+        .filter((item) => !query.ids || query.ids.split(",").includes(item.id))
         .filter((item) =>
           matchesText(query.q, item.name_ru, item.name_uz, item.name_en, item.sap_code),
         )
@@ -119,6 +120,12 @@ export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
           (item) => !query.product_group || item.category?.product_group === query.product_group,
         )
         .filter((item) => !query.source || item.source === query.source)
+        .filter((item) => !query.ids || query.ids.split(",").includes(item.id))
+        .filter(
+          (item) =>
+            query.in_baskets === undefined ||
+            (query.in_baskets === "true") === item.baskets_count > 0,
+        )
         .filter(
           (item) =>
             query.has_ean === undefined || (query.has_ean === "true") === (item.ean !== null),
@@ -145,6 +152,7 @@ export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
         spec: body.spec,
         ean: body.ean,
         km_number: body.km_number,
+        baskets_count: 0,
         archived_at: null,
         created_at: MOCK_NOW_ISO,
         updated_at: MOCK_NOW_ISO,

@@ -1,17 +1,27 @@
-import { Banner, Button, ResponsiveSelect, toast, type SelectOption } from "@pm/ui";
+import {
+  Banner,
+  Button,
+  ResponsiveSelect,
+  Segment,
+  toast,
+  type SegmentOption,
+  type SelectOption,
+} from "@pm/ui";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  useOurStorePriceGaps,
   useOurStorePrices,
   useRemoveOurStorePrice,
   useSaveOurStorePrices,
 } from "@/entities/location";
-import { describeError, type OurStorePrice } from "@/shared/api";
+import { describeError, type OurStorePrice, type OurStorePriceGap } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
 import { ConfirmAction, ListPagination, ListState, SearchField } from "@/shared/ui";
 import {
   editOf,
+  hasPrice,
   PRICES_BATCH_MAX,
   validatePriceEdits,
   type PriceEdits,
@@ -22,6 +32,9 @@ import { PriceRow } from "./PriceRow";
 const PAGE_SIZE = 50;
 const SEARCH_DEBOUNCE_MS = 300;
 const ALL = "all";
+/** Вкладки: позиции с ценой магазина и позиции без цены (их можно создать). */
+const PRICED = "priced";
+const MISSING = "missing";
 
 interface OurStorePricesProps {
   ourStoreId: string;
@@ -37,14 +50,23 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
   const { locale } = useLocale();
   const [q, setQ] = useState("");
   const [basketId, setBasketId] = useState(ALL);
+  const [tab, setTab] = useState(PRICED);
   const [page, setPage] = useState(1);
   const debouncedQ = useDebouncedValue(q.trim(), SEARCH_DEBOUNCE_MS);
-  const prices = useOurStorePrices(ourStoreId, {
+  const missing = tab === MISSING;
+  const query = {
     page,
     page_size: PAGE_SIZE,
     ...(basketId === ALL ? {} : { basket_id: basketId }),
     ...(debouncedQ === "" ? {} : { q: debouncedQ }),
-  });
+  };
+  const withPrice = useOurStorePrices(ourStoreId, query, !missing);
+  const withoutPrice = useOurStorePriceGaps(ourStoreId, query, missing);
+  const prices = missing ? withoutPrice : withPrice;
+  const tabs: SegmentOption[] = [
+    { value: PRICED, label: t("locations.prices_tab_priced") },
+    { value: MISSING, label: t("locations.prices_tab_missing") },
+  ];
   const save = useSaveOurStorePrices(ourStoreId);
   const remove = useRemoveOurStorePrice(ourStoreId);
   const [edits, setEdits] = useState<PriceEdits>({});
@@ -63,7 +85,7 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
   }, [rows, t]);
   const dirtyCount = Object.keys(edits).length;
 
-  const change = (row: OurStorePrice, patch: Partial<{ price: string; regular: string }>) => {
+  const change = (row: OurStorePriceGap, patch: Partial<{ price: string; regular: string }>) => {
     setEdits((previous) => ({
       ...previous,
       [row.basket_item_id]: { ...(previous[row.basket_item_id] ?? editOf(row)), ...patch },
@@ -95,6 +117,15 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
     <section aria-label={t("locations.prices_title")} className="flex flex-col gap-3">
       <h3 className="text-body-strong">{t("locations.prices_title")}</h3>
       <p className="text-label text-text-secondary">{t("locations.prices_hint")}</p>
+      <Segment
+        aria-label={t("locations.prices_tabs")}
+        options={tabs}
+        value={tab}
+        onValueChange={(next) => {
+          setTab(next === MISSING ? MISSING : PRICED);
+          setPage(1);
+        }}
+      />
       <div className="grid gap-3 sm:grid-cols-2">
         <SearchField
           value={q}
@@ -128,8 +159,12 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
           setBasketId(ALL);
           setPage(1);
         }}
-        emptyTitle={t("locations.prices_empty_title")}
-        emptyText={t("locations.prices_empty_text")}
+        emptyTitle={t(
+          missing ? "locations.prices_missing_empty_title" : "locations.prices_empty_title",
+        )}
+        emptyText={t(
+          missing ? "locations.prices_missing_empty_text" : "locations.prices_empty_text",
+        )}
         emptyAction={null}
       >
         {(items) => (
@@ -144,7 +179,7 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
                   errors={errors[row.basket_item_id]}
                   canManage={canManage}
                   onChange={(patch) => change(row, patch)}
-                  onRemove={() => setRemoving(row)}
+                  onRemove={hasPrice(row) ? () => setRemoving(row) : undefined}
                 />
               ))}
             </ul>

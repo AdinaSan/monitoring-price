@@ -2,7 +2,7 @@ import { Banner, Button, Checkbox, ResponsiveDialog, Segment, toast } from "@pm/
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useBindStores } from "@/entities/basket";
-import { useStores } from "@/entities/location";
+import { placeCity, useStores } from "@/entities/location";
 import { describeError, type BasketStoreSelection } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
@@ -132,7 +132,7 @@ export function BindStoresDialog({ basketId, open, onOpenChange }: BindStoresDia
                     <span className="flex min-w-0 flex-col">
                       <span className="text-body-strong break-words">{store.name}</span>
                       <span className="text-label text-text-secondary">
-                        <MetaParts parts={[store.chain_name, store.city_name_ru]} />
+                        <MetaParts parts={[store.chain_name, placeCity(store, locale)]} />
                       </span>
                     </span>
                   </label>

@@ -70,6 +70,8 @@ const SKU_ROWS: readonly SkuRow[] = [
 ];
 
 const ROW_REPEATS = 3;
+/** Каждый третий SKU мока не состоит ни в одной корзине; у остальных — одна или две. */
+const BASKETS_COUNT_PERIOD = 3;
 
 /** Каталог мока: 22 исходных позиции × 3 «отделов» ≈ 66 SKU, чтобы список был постраничным. */
 export function seedSkus(categories: readonly Category[]): Sku[] {
@@ -97,6 +99,7 @@ export function seedSkus(categories: readonly Category[]): Sku[] {
         spec: spec ?? null,
         ean: ean && repeat === 0 ? withCheckDigit(ean) : null,
         km_number: source === "manual" ? 1000 + n : null,
+        baskets_count: n % BASKETS_COUNT_PERIOD === 0 ? 0 : (n % 2) + 1,
         archived_at: null,
         created_at: MOCK_NOW_ISO,
         updated_at: MOCK_NOW_ISO,

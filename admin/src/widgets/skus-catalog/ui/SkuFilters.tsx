@@ -5,7 +5,7 @@ import { PRODUCT_GROUPS, SKU_SOURCES, type ArchiveFilter } from "@/shared/api";
 import { SearchField } from "@/shared/ui";
 import { ANY, SKU_SORTS, type SkuFilterValues, type SkuSort } from "../model/use-sku-filters";
 
-type QuickView = "all" | "no_ean" | "manual";
+type QuickView = "all" | "no_ean" | "manual" | "in_baskets";
 const SORT_LABEL = {
   "name:asc": "catalog.sort_name_asc",
   "name:desc": "catalog.sort_name_desc",
@@ -21,11 +21,12 @@ interface SkuFiltersProps {
 
 function quickView(values: SkuFilterValues): QuickView {
   if (values.noEan) return "no_ean";
+  if (values.inBaskets) return "in_baskets";
   return values.source === "manual" ? "manual" : "all";
 }
 
 function isQuickView(value: string): value is QuickView {
-  return value === "all" || value === "no_ean" || value === "manual";
+  return value === "all" || value === "no_ean" || value === "manual" || value === "in_baskets";
 }
 
 function isSort(value: string): value is SkuSort {
@@ -43,6 +44,7 @@ export function SkuFilters({ values, onChange }: SkuFiltersProps) {
     { value: "all", label: t("catalog.view_all") },
     { value: "no_ean", label: t("catalog.view_no_ean") },
     { value: "manual", label: t("catalog.view_manual") },
+    { value: "in_baskets", label: t("catalog.view_in_baskets") },
   ];
   const sourceOptions: SelectOption[] = [
     { value: ANY, label: t("catalog.source_any") },
@@ -64,6 +66,7 @@ export function SkuFilters({ values, onChange }: SkuFiltersProps) {
   const pickView = (view: QuickView) =>
     onChange({
       noEan: view === "no_ean",
+      inBaskets: view === "in_baskets",
       source: view === "manual" ? "manual" : values.source === "manual" ? ANY : values.source,
     });
 

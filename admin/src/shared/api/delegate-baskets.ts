@@ -6,6 +6,7 @@ import type { ImportsApi } from "./imports-api";
 export function delegateBaskets(resolve: ResolveApi): BasketsApi {
   return {
     listBaskets: async (query) => (await resolve()).listBaskets(query),
+    listBasketOwnerCandidates: async () => (await resolve()).listBasketOwnerCandidates(),
     getBasket: async (id) => (await resolve()).getBasket(id),
     createBasket: async (body) => (await resolve()).createBasket(body),
     updateBasket: async (id, body) => (await resolve()).updateBasket(id, body),
@@ -32,6 +33,7 @@ export function delegateBaskets(resolve: ResolveApi): BasketsApi {
     compareBasketVersions: async (id, fromId, toId) =>
       (await resolve()).compareBasketVersions(id, fromId, toId),
     getNextWave: async (id) => (await resolve()).getNextWave(id),
+    listNextWaves: async (basketIds) => (await resolve()).listNextWaves(basketIds),
     generateWave: async (id) => (await resolve()).generateWave(id),
     listWaves: async (query) => (await resolve()).listWaves(query),
   };

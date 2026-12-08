@@ -34,6 +34,8 @@ export function SkuCards({ skus, canManage, onAction }: SkuListProps) {
               <dd className="break-words">{sku.brand ?? t("catalog.no_brand")}</dd>
               <dt className="text-text-secondary">{t("catalog.col_pack")}</dt>
               <dd>{formatPack(sku, t)}</dd>
+              <dt className="text-text-secondary">{t("catalog.col_baskets")}</dt>
+              <dd className="tnum">{sku.baskets_count}</dd>
               {sku.ean ? (
                 <>
                   <dt className="text-text-secondary">{t("catalog.col_ean")}</dt>
