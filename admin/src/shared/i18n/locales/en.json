@@ -1171,6 +1171,8 @@
     "manual_sku": "SKU {{code}} was added manually — uploads do not change it",
     "category_not_found": "Category {{code}} is not in the catalogue",
     "category_archived": "Category {{code}} is archived",
+    "sku_skipped": "SAP {{code}} is not in the SKU catalogue — the row will not be loaded",
+    "competitor_not_found": "Competitor “{{name}}” (column {{letter}}) is not among the chains — its prices will not be loaded",
     "category_created": "Category “{{name}}” is not in the catalogue — it will be created on apply",
     "pack_not_recognized": "Pack size not recognised in the name — set it in the pack columns or the SKU card: the analog price cannot be recalculated without it",
     "purchase_price_missing": "No purchase price — it will be stored empty",

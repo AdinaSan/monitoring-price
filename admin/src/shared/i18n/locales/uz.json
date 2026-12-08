@@ -1171,6 +1171,8 @@
     "manual_sku": "SKU {{code}} qölda qöşilgan — yuklaş orqali özgarmaydi",
     "category_not_found": "{{code}} toifasi maʼlumotnomada yöq",
     "category_archived": "{{code}} toifasi arxivda",
+    "sku_skipped": "SAP {{code}} SKU maʼlumotnomasida yöq — qator yuklanmaydi",
+    "competitor_not_found": "«{{name}}» raqobatçisi ({{letter}} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi",
     "category_created": "«{{name}}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi",
     "pack_not_recognized": "Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi",
     "purchase_price_missing": "Xarid narxi yöq — böş saqlanadi",
