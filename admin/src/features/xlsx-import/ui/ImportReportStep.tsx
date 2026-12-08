@@ -9,8 +9,15 @@ import type { ImportKind, ImportView } from "../model/import-view";
 import { ImportActionBar } from "./ImportActionBar";
 import { ImportColumnsInfo } from "./ImportColumnsInfo";
 import { ImportComparison } from "./ImportComparison";
+import { ImportHistoryInfo } from "./ImportHistoryInfo";
 import { ImportRowsSection } from "./ImportRowsSection";
 import { ImportSummary } from "./ImportSummary";
+
+const APPLY_LABEL = {
+  sku: "xlsx_import.apply",
+  basket: "xlsx_import.apply_basket",
+  history: "xlsx_import.apply_history",
+} as const satisfies Record<ImportKind["type"], string>;
 
 type RestartCode = "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED";
 
@@ -80,6 +87,7 @@ export function ImportReportStep({ kind, importId, onApplied, onRestart }: Impor
     <div className="flex flex-col gap-6">
       <ImportSummary view={view} />
       {view.basket ? <ImportComparison info={view.basket} /> : null}
+      {view.history ? <ImportHistoryInfo info={view.history} /> : null}
       <ImportColumnsInfo view={view} />
       <ImportRowsSection
         view={view}
@@ -95,7 +103,7 @@ export function ImportReportStep({ kind, importId, onApplied, onRestart }: Impor
       />
       <ImportActionBar
         canApply={view.canApply}
-        applyLabel={t(kind.type === "basket" ? "xlsx_import.apply_basket" : "xlsx_import.apply")}
+        applyLabel={t(APPLY_LABEL[kind.type])}
         applying={apply.isPending}
         busy={apply.isPending || discard.isPending}
         onApply={onApply}

@@ -1,14 +1,20 @@
 import { adminApi, type ImportReportRequest } from "@/shared/api";
 import {
   fromBasketSession,
+  fromHistorySession,
   fromSkuSession,
   type ImportKind,
   type ImportView,
 } from "../model/import-view";
 
-/** Поля формы загрузки версии корзины; у справочника SKU формы нет. */
+/**
+ * Поля формы загрузки: у версии корзины — «Действует с» и период продаж, у прошлой волны — корзина, регион
+ * и дата старта волны (`validFrom`); у справочника SKU формы нет.
+ */
 export interface UploadFields {
   validFrom: string;
+  basketId?: string;
+  regionId?: string;
   salesPeriodFrom?: string;
   salesPeriodTo?: string;
 }
@@ -28,6 +34,22 @@ export function importAdapter(kind: ImportKind): ImportAdapter {
       get: async (id, request) => fromSkuSession(await adminApi.getSkuImport(id, request)),
       apply: async (id) => fromSkuSession(await adminApi.applySkuImport(id)),
       discard: (id) => adminApi.discardSkuImport(id),
+    };
+  }
+  if (kind.type === "history") {
+    return {
+      upload: async (file, fields) =>
+        fromHistorySession(
+          await adminApi.uploadHistoryImport({
+            file,
+            basket_id: fields.basketId ?? "",
+            region_id: fields.regionId ?? "",
+            wave_date: fields.validFrom,
+          }),
+        ),
+      get: async (id, request) => fromHistorySession(await adminApi.getHistoryImport(id, request)),
+      apply: async (id) => fromHistorySession(await adminApi.applyHistoryImport(id)),
+      discard: (id) => adminApi.discardHistoryImport(id),
     };
   }
   const { basketId } = kind;

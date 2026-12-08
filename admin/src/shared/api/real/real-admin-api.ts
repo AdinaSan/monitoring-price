@@ -16,6 +16,7 @@ import {
 } from "./real-monitoring-api";
 import { createRealNotificationsApi } from "./real-notifications-api";
 import { createRealSettingsApi } from "./real-settings-api";
+import { createRealIndexesApi } from "./real-indexes-api";
 
 interface RealApiClients {
   /** Для входа, выхода и `/me`: 401 не сбрасывает сессию. */
@@ -94,5 +95,6 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
     ...createRealDashboardApi(api),
     ...createRealPhotosApi(api),
     ...createRealOperatorProfileApi(api),
+    ...createRealIndexesApi(api),
   };
 }

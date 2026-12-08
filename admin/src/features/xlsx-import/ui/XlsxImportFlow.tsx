@@ -10,6 +10,7 @@ import { MAX_IMPORT_FILE_MB } from "../model/file-check";
 import { today } from "../model/iso-date";
 import type { ImportKind, ImportView } from "../model/import-view";
 import { BasketUploadFields } from "./BasketUploadFields";
+import { HistoryUploadFields } from "./HistoryUploadFields";
 import { ImportAppliedStep } from "./ImportAppliedStep";
 import { ImportDropZone } from "./ImportDropZone";
 import { ImportReportStep } from "./ImportReportStep";
@@ -21,6 +22,11 @@ type Phase =
   | { step: "uploading"; fileName: string }
   | { step: "report"; importId: string }
   | { step: "applied"; view: ImportView };
+
+/** У прошлой волны без корзины и региона файл не отправляется. */
+function fieldsReady(kind: ImportKind, fields: UploadFields): boolean {
+  return kind.type !== "history" || Boolean(fields.basketId && fields.regionId);
+}
 
 const STEP_OF: Record<Phase["step"], ImportStep> = {
   file: "file",
@@ -78,10 +84,14 @@ export function XlsxImportFlow({ kind }: { kind: ImportKind }) {
             <div>
               <TemplateButton />
             </div>
-          ) : (
+          ) : null}
+          {kind.type === "basket" ? (
             <BasketUploadFields value={fields} onChange={setFields} />
-          )}
-          <ImportDropZone onFile={onFile} error={failure} />
+          ) : null}
+          {kind.type === "history" ? (
+            <HistoryUploadFields value={fields} onChange={setFields} />
+          ) : null}
+          <ImportDropZone onFile={onFile} error={failure} disabled={!fieldsReady(kind, fields)} />
         </div>
       ) : null}
       {phase.step === "uploading" ? (

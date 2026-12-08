@@ -29,6 +29,7 @@ import { createSessionHandlers } from "./sessions";
 import { startSession } from "./sessions-store";
 import { seedUsers } from "./seed";
 import { createStaffHandlers } from "./staff";
+import { createIndexesMock } from "./indexes-mock";
 
 export { MOCK_LOCK_DURATION_MS, MOCK_MAX_ATTEMPTS } from "./auth";
 export { MOCK_ACCOUNTS, MOCK_PASSWORD } from "./seed";
@@ -115,5 +116,6 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createExportHandlers(ctx, baskets),
     ...createDashboardHandlers(ctx, world),
     ...createPhotoHandlers(ctx, world),
+    ...createIndexesMock(ctx, baskets, locations),
   };
 }
