@@ -4,6 +4,11 @@ Changes by date — newest first.
 
 ## 8 December 2026
 
+- **Price index screen** — PI by competitor, basket, category, KM and region; trend by wave; the SKUs that drive the PI most; market median; «Recalculate» after a formula change; loading past waves from Excel. Details — [Price index and widgets](/help/indexes).
+- **Dashboard widgets** — the «My widgets» block and a catalogue of 12 widgets: add, configure, resize, reorder, reset.
+- **Competitor promo history** in the SKU panel of the review screen.
+- **Barcode scanner in the Mini App** — find a basket product by barcode or link an unknown barcode as a substitute. See the [operator guide](/help/operator).
+- **Category and chain names** are visible to managers and approvers in all reports.
 - **«Help» section** — guides per role, an operator guide with screenshots, PDF download.
 - **SKU directory import in the reference format** — the category is taken by name and created if needed; the pack size is read from the name; «Товар к товару» no longer goes into «What to look for».
 - **«All regions» for managers and approvers** — access to every region, including ones added later.

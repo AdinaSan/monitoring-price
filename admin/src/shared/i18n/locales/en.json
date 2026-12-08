@@ -1720,6 +1720,7 @@
       "manager": "Manager",
       "approver": "Approver",
       "operator": "Operator guide",
+      "indexes": "Price index and widgets",
       "statuses": "Row and store statuses",
       "testing": "Testing the system",
       "whats-new": "What's new"

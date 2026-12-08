@@ -77,6 +77,14 @@ If the office returns a row, the bot sends the reason and comment, and the task 
 
 Keep working: prices are saved on the phone, «Not sent: N» shows at the top. Everything is sent automatically when the network returns.
 
+## Barcode scanner
+
+1. In the product list, tap the scanner icon in the search field and point the camera at the barcode on the package (not at the price tag). Turn on the torch in the dark. If the camera does not work, enter the barcode manually.
+2. «Found in the basket» → «Open card» — the product opens, enter the price as usual.
+3. «Found as a substitute» — this barcode was linked earlier as a substitute for a basket SKU. The card opens with availability «Substitute» and the substitute's details; enter the price yourself.
+4. «Not found» → «Link as substitute»: pick the task SKU the product resembles. In later waves this barcode will be found as a substitute in stores of the same chain and region. You can link only while you hold the store.
+5. The scanner needs internet. Without a connection, search the list by name, SAP code or barcode.
+
 ## If something goes wrong
 
 - «Store is busy» — another operator is collecting it; you see who and when it will be released.

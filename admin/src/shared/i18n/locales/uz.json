@@ -1720,6 +1720,7 @@
       "manager": "Menejer",
       "approver": "Tasdiqlovçi",
       "operator": "Operator uçun körsatma",
+      "indexes": "Indekslar va vidjetlar",
       "statuses": "Qator va dökon holatlari",
       "testing": "Tizimni tekşiriş",
       "whats-new": "Nima yangi"

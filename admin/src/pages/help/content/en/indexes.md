@@ -1,0 +1,40 @@
+# Price index and widgets
+
+The [Price index](/indexes) screen shows Korzinka's price index (PI) against competitors. The [dashboard](/) has customisable widgets below the wave progress.
+
+## How to read the PI
+
+PI = our basket / the competitor's basket over the SKUs found at the competitor. 0.91 — Korzinka is 9% cheaper, 1.00 — parity, 1.04 — 4% more expensive. Next to it, «found N of M» shows how many basket SKUs were found at the competitor. Detailed rules are in the «How we calculate the price index (PI)» block at the bottom of the screen.
+
+## The Price index screen
+
+1. At the top, pick the week and the basket. The region comes from the header.
+2. «Official» — PI of approved stores; «Draft» — over all collected rows, including those not approved yet; such values are marked «Draft». If the week's wave is not approved, you will see «The wave is not approved yet» → «Show draft».
+3. «Exact matches only» — PI without analogs.
+4. Tabs:
+   - **Competitors** — PI per competitor and basket, the PI trend by wave and «Biggest drivers of the PI» — the SKUs that move the index most;
+   - **Categories and KM** — PI by category, KM and region: cheaper · more expensive · equal;
+   - **Market median** — median, minimum and maximum competitor price per SKU and our price against the median;
+   - **Past waves** — waves loaded from Excel.
+5. Rows priced at 2× ours or more stay out of the PI until the office checks them — a banner warns about this.
+
+## Recalculate the PI
+
+The official PI of an approved wave is stored with the formula that was active at approval. If the superadmin changes the formula in [Metrics and formulas](/settings/metrics), the approver clicks «Recalculate» — the wave's PI is recalculated with the new formula and replaces the previous snapshot.
+
+## Load a past wave
+
+«Past waves» → «Load a past wave» (superadmin): basket, region, date and a monitoring file in upd.xlsx format. The system shows which competitors and SKUs it found and writes nothing until you click «Load wave». Loaded waves appear in the trend marked «Loaded from Excel».
+
+## Dashboard widgets
+
+1. The «My widgets» block on the [dashboard](/). At first it holds the default set for your role.
+2. «Customize» — each widget gets «Move up» / «Move down», size, «Settings» (region, basket, chain, category, week, period, SKU) and «Remove». Removed by mistake — «Undo» in the pop-up message.
+3. «Add widget» opens the [catalogue](/widgets): pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
+4. «Reset» brings back the default set. Each employee has their own layout, saved immediately.
+
+Widgets: «SKU price history», «SKU price by chain», «Biggest price increases», «Prices by category», «Basket cost», «Promo share», «Competitor promos by SKU», «Region comparison», «Wave coverage», «Operator ranking», «Where they collected», «Input quality».
+
+## Promo history in review
+
+In [Review](/review), the SKU panel shows competitors' promo history: how often a chain runs promotions on this product and the latest episodes with discount and mechanic.

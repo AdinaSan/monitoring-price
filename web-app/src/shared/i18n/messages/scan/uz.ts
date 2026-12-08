@@ -26,7 +26,7 @@ export const scanUz: AppMessages["scan"] = {
   search_in_list: "Röyxatdan qidiriş",
   card_barcode: "Analog ştrix-kodi: {{ean}}",
   result: {
-    in_basket: "KVI savatida topildi",
+    in_basket: "Savatda topildi",
     analog: "Analog sifatida topildi",
     not_found: "Topilmadi",
     unknown: "Nomaʼlum mahsulot",

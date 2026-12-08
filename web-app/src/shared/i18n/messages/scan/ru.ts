@@ -25,7 +25,7 @@ export const scanRu = {
   search_in_list: "Искать в списке",
   card_barcode: "Штрихкод аналога: {{ean}}",
   result: {
-    in_basket: "Найден в корзине KVI",
+    in_basket: "Найден в корзине",
     analog: "Найден как аналог",
     not_found: "Не найден",
     unknown: "Неизвестный товар",

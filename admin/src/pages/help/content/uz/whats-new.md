@@ -4,6 +4,11 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
 ## 2026-yil 8-dekabr
 
+- **«Indekslar» ekrani** — raqobatçilar, savatlar, kategoriyalar, KM va hududlar böyiça PI; davrlar böyiça trend; PIga eng kuçli taʼsir qiladigan SKUlar; bozor medianasi; formula özgargandan keyin «Qayta hisoblaş»; ötgan davrlarni Exceldan yuklaş. Batafsil — [Indekslar va vidjetlar](/help/indexes).
+- **Paneldagi vidjetlar** — «Mening vidjetlarim» bloki va 12 ta vidjet katalogi: qöşiş, sozlaş, ölçam va tartibni özgartiriş, tiklaş.
+- **Raqobatçilar aksiyalari tarixi** tekşiruv ekranidagi SKU panelida.
+- **Mini Appda ştrixkod skaneri** — savat tovarini ştrixkod böyiça topiş yoki notaniş ştrixkodni analog sifatida boğlaş. [Operator uçun körsatma](/help/operator)ga qarang.
+- **Kategoriya va tarmoq nomlari** menejer va tasdiqlovçiga barça hisobotlarda körinadi.
 - **«Öqitiş» bölimi** — rollar böyiça körsatmalar, skrinşotli operator körsatmasi, PDF yuklab oliş.
 - **SKU maʼlumotnomasini etalon böyiça import** — toifa nomi böyiça olinadi va kerak bölsa yaratiladi; qadoq nomdan olinadi; «Товар к товару» endi «Nimani qidiriş»ga tuşmaydi.
 - **Menejer va tasdiqlovçi uçun «Barça hududlar»** — keyin qöşiladiganlari bilan birga barça hududlarga ruxsat.

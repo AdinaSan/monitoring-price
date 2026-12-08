@@ -1,0 +1,40 @@
+# Indekslar va vidjetlar
+
+[Indekslar](/indexes) ekrani Korzinkaning raqobatçilarga nisbatan narx indeksini (PI) körsatadi. [Boşqaruv paneli](/)da davr borişi ostida sozlanadigan vidjetlar bor.
+
+## PIni qanday öqiş kerak
+
+PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0,91 — Korzinka 9% arzonroq, 1,00 — teng, 1,04 — 4% qimmatroq. Yonida «N tadan M topildi» — savatdagi nechta SKU raqobatçida topilgani. Batafsil qoidalar ekran pastidagi «Narx indeksini (PI) qanday hisoblaymiz» blokida.
+
+## «Indekslar» ekrani
+
+1. Yuqorida hafta va savatni tanlang. Hudud sarlavhadan olinadi.
+2. «Rasmiy» — tasdiqlangan dökonlar PIsi, «Qoralama» — barça yiğilgan qatorlar, hali tasdiqlanmaganlari ham; bunday qiymatlar «Qoralama» deb belgilanadi. Hafta davri tasdiqlanmagan bölsa, «Davr hali tasdiqlanmagan» → «Qoralamani körsatiş» çiqadi.
+3. «Faqat aniq mosliklar» — analoglarsiz PI.
+4. Bölimlar:
+   - **Raqobatçilar** — har bir raqobatçi va savat böyiça PI, davrlar böyiça PI trendi va «PIga eng kuçli taʼsir qiladiganlar» — indeksni eng köp siljitadigan SKUlar;
+   - **Kategoriyalar va KM** — kategoriya, KM va hududlar böyiça PI: arzonroq · qimmatroq · teng;
+   - **Bozor medianasi** — har bir SKU böyiça raqobatçilarning mediana, eng past va eng yuqori narxi hamda bizning narxning medianaga nisbati;
+   - **Ötgan davrlar** — Exceldan yuklangan davrlar.
+5. Narxi biznikidan 2 baravar va undan köp bölgan qatorlar ofis tekşirmaguncha PIga kirmaydi — bu haqda banner ogohlantiradi.
+
+## PIni qayta hisoblaş
+
+Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanadi. Superadmin [Metrikalar va formulalar](/settings/metrics)da formulani özgartirsa, tasdiqlovçi «Qayta hisoblaş»ni bosadi — davr PIsi yangi formula böyiça qayta hisoblanadi va avvalgi suratni almaştiradi.
+
+## Ötgan davrni yuklaş
+
+«Ötgan davrlar» → «Ötgan davrni yuklaş» (superadmin): savat, hudud, sana va upd.xlsx formatidagi monitoring fayli. Tizim qaysi raqobatçilar va SKUlarni topganini körsatadi va «Davrni yuklaş»ni bosmaguningizça heç narsa yozmaydi. Yuklangan davrlar trendda «Exceldan yuklangan» belgisi bilan körinadi.
+
+## Paneldagi vidjetlar
+
+1. [Boşqaruv paneli](/)dagi «Mening vidjetlarim» bloki. Avval u yerda rolingiz uçun standart töplam turadi.
+2. «Sozlaş» — har bir vidjetda «Yuqoriga» / «Pastga», ölçam, «Sozlamalar» (hudud, savat, tarmoq, kategoriya, hafta, davr, SKU) va «Olib taşlaş» paydo böladi. Xato olib taşlansa — xabardagi «Qaytariş».
+3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi: vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
+4. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
+
+Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Toifalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Davr qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
+
+## Tekşiruvda aksiyalar tarixi
+
+[Tekşiruv](/review)da SKU panelida raqobatçilar aksiyalari tarixi bor: tarmoq bu tovarga qançalik tez-tez aksiya qilişi va çegirma hamda mexanikasi bilan oxirgi epizodlar.

@@ -50,7 +50,7 @@ test.describe("Сканер штрихкода (этап 2)", () => {
     await expect(resultSheet(page)).toHaveCount(0);
   });
 
-  test("код из корзины → «Найден в корзине KVI» → карточка этого SKU", async ({ page }) => {
+  test("код из корзины → «Найден в корзине» → карточка этого SKU", async ({ page }) => {
     await openScanner(page);
     await enterEan(page, required(notMarkedRow.sku.ean, "штрихкод строки"));
 

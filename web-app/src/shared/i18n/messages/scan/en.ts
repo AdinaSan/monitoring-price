@@ -26,7 +26,7 @@ export const scanEn: AppMessages["scan"] = {
   search_in_list: "Search in the list",
   card_barcode: "Substitute barcode: {{ean}}",
   result: {
-    in_basket: "Found in KVI basket",
+    in_basket: "Found in the basket",
     analog: "Found as a substitute",
     not_found: "Not found",
     unknown: "Unknown product",
