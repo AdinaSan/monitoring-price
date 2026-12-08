@@ -2,6 +2,16 @@
 
 Superadmin operatorlar topşiriq oliş uçun zarur bölgan hamma narsani sozlaydi. Tartib muhim: har bir qadam oldingisiga tayanadi. Barça sozlamalar — hisob menyusi → [Sozlamalar](/settings).
 
+## Excel fayllarini qanday tayyorlaş
+
+Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi versiyasi, ötgan davr) ustunlar röyxati va «Şablonni yuklab oliş» tugmasi bilan «Qanday fayl kerak» bloki bor. Şablonni töldiriş eng qulay:
+
+- sarlavhasida «_» bölgan ustunlar majburiy — ularsiz fayl yuklanmaydi, bunday ustundagi böş katak esa qator xatosi hisoblanadi; «_» siz ustunlarni böş qoldiriş yoki öçiriş mumkin;
+- şablonning birinçi varağini töldiring; «Пример» varağı — namuna, uni öçiriş mumkin; «Инструкция» varağıda har bir ustun tasvirlangan: format, ölçov birligi, namuna;
+- ortiqça ustunlar xalaqit bermaydi — ular şunçaki yuklanmaydi;
+- ötgan davr şablonida barça tarmoqlar ustunlari bor — bu davrda bölmagan tarmoqlarni öçiring: tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi;
+- fayl avval töliq tekşiriladi va heç narsa yozmaydi: xato va ogohlantirişlar hisobotda körinadi, ularni tuzatib, qayta yuklang.
+
 ## 1. Marketlar va hududlar
 
 [Marketlar va hududlar](/settings/locations):

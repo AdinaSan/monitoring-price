@@ -6,6 +6,10 @@ import {
   XLSX_LIMITS,
 } from '../../common/xlsx/xlsx.constants';
 import { XlsxWriter } from '../../common/xlsx/xlsx.ports';
+import {
+  REQUIRED_MARK,
+  templateHeader,
+} from '../imports/template/import-template';
 import type { XlsxRow } from '../../common/xlsx/xlsx.types';
 import { CategoriesRepository } from '../categories/categories.repository';
 import {
@@ -55,7 +59,7 @@ const EXAMPLE_ROWS: readonly XlsxRow[] = [
 
 const HELP_LINES: readonly string[] = [
   'Заполните лист «SKU»: одна строка — один товар. Первая строка — заголовок, не меняйте названия колонок.',
-  'Обязательные колонки: «Код SAP» и «Наименование». Остальные можно оставить пустыми — у существующего SKU пустое поле не меняется.',
+  `Колонки со «${REQUIRED_MARK}» в заголовке обязательны: «Код SAP» и «Наименование». Остальные можно оставить пустыми — у существующего SKU пустое поле не меняется.`,
   'Код SAP — латиница, цифры, . _ / - ; коды M-… (ручные SKU) загрузкой не меняются. Один код — одна строка.',
   'Категория: «Код категории SAP» из листа «Справочник категорий» или «Категория» названием, как в выгрузке. Если указаны оба, главнее код. Категории с новым названием нет в справочнике — она создастся при применении загрузки (в отчёте будет предупреждение).',
   'Фасовка: количество и единица вместе (1,5 и l; 900 и g). Единицы: g, kg, ml, l, pcs (или г, кг, мл, л, шт). Весовой товар — 1 kg. Если колонки фасовки пусты, она берётся из наименования («1,5л», «900г», «вес»); где не распознана — предупреждение в отчёте.',
@@ -73,7 +77,7 @@ export class SkuImportTemplateService {
   ) {}
 
   async build(): Promise<Buffer> {
-    const headers = SKU_IMPORT_COLUMNS.map((column) => column.header);
+    const headers = SKU_IMPORT_COLUMNS.map(templateHeader);
     const { rows: categories } = await this.categories.list({
       archive: ArchiveFilter.Active,
       limit: TEMPLATE_CATEGORIES_LIMIT,

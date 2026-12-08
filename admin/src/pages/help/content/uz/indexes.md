@@ -24,7 +24,7 @@ Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanad
 
 ## Ötgan davrni yuklaş
 
-«Ötgan davrlar» → «Ötgan davrni yuklaş» (superadmin): savat, hudud, sana va upd.xlsx formatidagi monitoring fayli. Tizim qaysi raqobatçilar va SKUlarni topganini körsatadi va «Davrni yuklaş»ni bosmaguningizça heç narsa yozmaydi. Yuklangan davrlar trendda «Exceldan yuklangan» belgisi bilan körinadi.
+«Ötgan davrlar» → «Ötgan davrni yuklaş» (superadmin): savat, hudud, sana va upd.xlsx formatidagi monitoring fayli. Fayl şabloni — «Şablonni yuklab oliş» tugmasi: «*» bölgan ustunlar majburiy, bu davrda bölmagan tarmoqlar ustunlarini esa öçiring — tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi. Tizim qaysi raqobatçilar va SKUlarni topganini körsatadi va «Davrni yuklaş»ni bosmaguningizça heç narsa yozmaydi. Yuklangan davrlar trendda «Exceldan yuklangan» belgisi bilan körinadi.
 
 ## Paneldagi vidjetlar
 

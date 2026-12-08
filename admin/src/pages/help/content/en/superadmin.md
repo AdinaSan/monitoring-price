@@ -2,6 +2,16 @@
 
 The superadmin sets up everything operators need to receive tasks. The order matters: each step builds on the previous one. All settings — account menu → [Settings](/settings).
 
+## How to prepare Excel files
+
+The first step of every upload (SKU directory, new basket version, past wave) has a «What file is needed» block with the list of columns and a «Download template» button. The easiest way is to fill in the template (its sheets and headers are in Russian, as in the department's files):
+
+- columns marked «_» in the header are required — without them the file is not accepted, and an empty cell in such a column is a row error; columns without «_» can be left empty or deleted;
+- fill in the first sheet of the template; the «Пример» (example) sheet is a sample and can be deleted; the «Инструкция» (instructions) sheet describes every column: format, units, example;
+- extra columns do no harm — they are simply not loaded;
+- the past-wave template has columns for all chains — delete the chains that were not in this wave: an empty chain column is loaded as «product not found»;
+- the file is checked as a whole first and nothing is written: errors and warnings are shown in the report — fix them and upload again.
+
 ## 1. Stores and regions
 
 [Stores and regions](/settings/locations):

@@ -4,6 +4,8 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
 ## 2026-yil 8-dekabr
 
+- **Barça yuklaşlar uçun Excel şablonlari** — SKU maʼlumotnomasi, savatning yangi versiyasi va ötgan davr: «Qanday fayl kerak» bloki va «Şablonni yuklab oliş» tugmasi; majburiy ustunlar «*» bilan belgilangan. Fayllarni qanday tayyorlaş — [Superadmin](/help/superadmin) maqolasida.
+- **Toza sahifa tuzilişi** — sarlavhalar uç qatorga bölinmaydi, jadval va şakllar barça ekran kengliklarida tekisroq.
 - **«Indekslar» ekrani** — raqobatçilar, savatlar, kategoriyalar, KM va hududlar böyiça PI; davrlar böyiça trend; PIga eng kuçli taʼsir qiladigan SKUlar; bozor medianasi; formula özgargandan keyin «Qayta hisoblaş»; ötgan davrlarni Exceldan yuklaş. Batafsil — [Indekslar va vidjetlar](/help/indexes).
 - **Paneldagi vidjetlar** — «Mening vidjetlarim» bloki va 12 ta vidjet katalogi: qöşiş, sozlaş, ölçam va tartibni özgartiriş, tiklaş.
 - **Raqobatçilar aksiyalari tarixi** tekşiruv ekranidagi SKU panelida.

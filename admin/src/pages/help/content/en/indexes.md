@@ -24,7 +24,7 @@ The official PI of an approved wave is stored with the formula that was active a
 
 ## Load a past wave
 
-«Past waves» → «Load a past wave» (superadmin): basket, region, date and a monitoring file in upd.xlsx format. The system shows which competitors and SKUs it found and writes nothing until you click «Load wave». Loaded waves appear in the trend marked «Loaded from Excel».
+«Past waves» → «Load a past wave» (superadmin): basket, region, date and a monitoring file in upd.xlsx format. The file template is under «Download template»: columns marked «*» are required, and delete the columns of chains that were not in this wave — an empty chain column is loaded as «product not found». The system shows which competitors and SKUs it found and writes nothing until you click «Load wave». Loaded waves appear in the trend marked «Loaded from Excel».
 
 ## Dashboard widgets
 

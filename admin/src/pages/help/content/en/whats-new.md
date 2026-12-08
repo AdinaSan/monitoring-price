@@ -4,6 +4,8 @@ Changes by date — newest first.
 
 ## 8 December 2026
 
+- **Excel templates for every upload** — SKU directory, new basket version and past wave: a «What file is needed» block and a «Download template» button; required columns are marked «*». How to prepare files — see [Superadmin](/help/superadmin).
+- **Cleaner layout** — headings no longer break into three lines; tables and forms are neater at every screen width.
 - **Price index screen** — PI by competitor, basket, category, KM and region; trend by wave; the SKUs that drive the PI most; market median; «Recalculate» after a formula change; loading past waves from Excel. Details — [Price index and widgets](/help/indexes).
 - **Dashboard widgets** — the «My widgets» block and a catalogue of 12 widgets: add, configure, resize, reorder, reset.
 - **Competitor promo history** in the SKU panel of the review screen.
