@@ -16,14 +16,14 @@ import {
   type SkuWriteHooks,
   type SkuWriteSummary,
 } from './sku-bulk.types';
-import { actionFor, parseSkuRow, toSkuValues } from './sku-row-processing';
-import { SKU_BULK_CHUNK_SIZE } from './skus.constants';
 import {
-  type NewSku,
-  type SkuRow,
-  SkusRepository,
-  type SkuValues,
-} from './skus.repository';
+  createCategories,
+  loadCategoryLookup,
+  resolveRowCategory,
+} from './sku-categories';
+import { actionFor, parseSkuRow, splitWrites } from './sku-row-processing';
+import { SKU_BULK_CHUNK_SIZE } from './skus.constants';
+import { type SkuRow, SkusRepository } from './skus.repository';
 
 /**
  * Пакетная работа со справочником для загрузки xlsx (BE-2.04) и синхронизации SAP (этап 2).
@@ -74,34 +74,27 @@ export class SkuBulkService {
     summary: SkuWriteSummary,
     hooks: SkuWriteHooks = {},
   ): Promise<void> {
-    const toCreate: NewSku[] = [];
-    const toUpdate: { id: string; values: SkuValues }[] = [];
-    for (const item of prepared) {
-      const { row, report } = item;
-      if (row === null) {
-        continue;
-      }
-      if (report.action === SkuRowAction.Create) {
-        toCreate.push({
-          code: row.code,
-          source: row.source,
-          ...toSkuValues(row, item.categoryId, null),
-        });
-      } else if (report.action === SkuRowAction.Update && item.existing) {
-        toUpdate.push({
-          id: item.existing.id,
-          values: toSkuValues(row, item.categoryId, item.existing),
-        });
-      }
-    }
     // Только счётчики: отчёт по строкам в аудит не пишем (до 20 000 строк).
-    const counts: SkuWriteSummary = {
-      created: summary.created,
-      updated: summary.updated,
-      unchanged: summary.unchanged,
-    };
+    const newCategories = prepared.flatMap((item) =>
+      item.newCategoryName === null ? [] : [item.newCategoryName],
+    );
     await this.repository.transaction(async (tx) => {
       await hooks.before?.(tx);
+      const createdCategories = await createCategories(
+        this.categories,
+        newCategories,
+        actor.actorId,
+        tx,
+      );
+      const counts: SkuWriteSummary = {
+        created: summary.created,
+        updated: summary.updated,
+        unchanged: summary.unchanged,
+        ...(createdCategories.size > 0
+          ? { categories_created: createdCategories.size }
+          : {}),
+      };
+      const { toCreate, toUpdate } = splitWrites(prepared, createdCategories);
       for (
         let start = 0;
         start < toCreate.length;
@@ -136,16 +129,13 @@ export class SkuBulkService {
   ): Promise<PreparedSkuRow[]> {
     const parsed = rows.map((row, index) => parseSkuRow(row, index));
     const codes = parsed.flatMap((item) => (item.row ? [item.row.code] : []));
-    const categoryCodes = parsed.flatMap((item) =>
-      item.row?.category_sap_code ? [item.row.category_sap_code] : [],
-    );
-    const [existing, categoryRows] = await Promise.all([
+    const [existing, categoryLookup] = await Promise.all([
       this.findExisting(codes),
-      this.categories.findBySapCodes([...new Set(categoryCodes)]),
+      loadCategoryLookup(
+        this.categories,
+        parsed.map((item) => item.row),
+      ),
     ]);
-    const categoryByCode = new Map(
-      categoryRows.map((category) => [category.sapCode, category]),
-    );
     const seen = new Map<string, number>();
     return parsed.map((item) => {
       const { row } = item;
@@ -165,29 +155,11 @@ export class SkuBulkService {
           ),
         );
       }
-      let categoryId: string | null = null;
-      if (row.category_sap_code) {
-        const category = categoryByCode.get(row.category_sap_code);
-        if (!category) {
-          errors.push(
-            fieldError(
-              'category_sap_code',
-              'Category with this SAP code does not exist',
-              SkuRowErrorCode.CategoryNotFound,
-            ),
-          );
-        } else if (category.archivedAt !== null) {
-          errors.push(
-            fieldError(
-              'category_sap_code',
-              'Category is archived',
-              SkuRowErrorCode.CategoryArchived,
-            ),
-          );
-        } else {
-          categoryId = category.id;
-        }
-      }
+      const { categoryId, newCategoryName } = resolveRowCategory(
+        row,
+        categoryLookup,
+        errors,
+      );
       const current = existing.get(row.code) ?? null;
       if (current?.source === SkuSource.Manual) {
         errors.push(
@@ -202,14 +174,20 @@ export class SkuBulkService {
           fieldError('code', 'SKU is archived', SkuRowErrorCode.SkuArchived),
         );
       }
+      const action = actionFor(
+        row,
+        categoryId,
+        current,
+        errors,
+        newCategoryName !== null,
+      );
+      const creates = action === SkuRowAction.Invalid ? null : newCategoryName;
       return {
         ...item,
         categoryId,
+        newCategoryName: creates,
         existing: current,
-        report: {
-          ...item.report,
-          action: actionFor(row, categoryId, current, errors),
-        },
+        report: { ...item.report, action, newCategory: creates },
       };
     });
   }

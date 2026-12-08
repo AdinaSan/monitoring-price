@@ -82,7 +82,9 @@ function paramsFor(
       return { code: sku, first_row: firstRowByCode.get(sku) ?? null };
     case ImportIssueCode.CategoryNotFound:
     case ImportIssueCode.CategoryArchived:
-      return { code: row.values.category_sap_code };
+      return {
+        code: row.values.category_sap_code ?? row.values.category_name,
+      };
     case ImportIssueCode.SkuArchived:
     case ImportIssueCode.ManualSku:
       return { code: sku };
@@ -126,4 +128,27 @@ export function bulkIssues(
       ),
     ];
   });
+}
+
+/** Предупреждение: категории с таким названием нет — она будет создана при применении загрузки. */
+export function newCategoryIssues(
+  name: string | null,
+  row: MappedSkuRow,
+  table: ImportTable<C>,
+): ImportIssue[] {
+  if (name === null) return [];
+  const mapped = new Map<string, MappedColumn<C>>(table.columns).get(
+    C.CategoryName,
+  );
+  return [
+    importIssue(
+      ImportIssueCode.CategoryCreated,
+      {
+        column: C.CategoryName,
+        header: mapped?.header ?? null,
+        cell: mapped === undefined ? null : `${mapped.letter}${row.rowNumber}`,
+      },
+      { name },
+    ),
+  ];
 }

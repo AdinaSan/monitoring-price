@@ -19,6 +19,8 @@ export interface SkuRowReport {
   code: string;
   action: SkuRowAction;
   errors: ValidationFieldError[];
+  /** Категория по названию, которой нет в справочнике: будет создана при записи; иначе `null`. */
+  newCategory: string | null;
 }
 
 export interface PreparedSkuRow {
@@ -26,6 +28,8 @@ export interface PreparedSkuRow {
   /** Разобранная строка; `null`, если схема её не приняла. */
   row: ParsedSkuRow | null;
   categoryId: string | null;
+  /** Название категории, которую нужно создать при записи (категория по названию). */
+  newCategoryName: string | null;
   /** Текущая карточка с тем же кодом; `null` — новый SKU. */
   existing: SkuRow | null;
 }
@@ -48,6 +52,8 @@ export interface SkuWriteSummary {
   created: number;
   updated: number;
   unchanged: number;
+  /** Создано категорий по названию из файла. */
+  categories_created?: number;
 }
 
 export interface SkuWriteHooks {

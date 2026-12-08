@@ -49,6 +49,7 @@ const READERS: Readers = {
   [C.Code]: readText,
   [C.Name]: readText,
   [C.CategorySapCode]: readText,
+  [C.CategoryName]: readText,
   [C.Brand]: readText,
   [C.PackQty]: (cell) =>
     readNumber(cell, {
@@ -102,6 +103,7 @@ export function mapSkuRow(
     code: read(C.Code),
     name: read(C.Name),
     category_sap_code: read(C.CategorySapCode),
+    category_name: read(C.CategoryName),
     brand: read(C.Brand),
     pack_qty: read(C.PackQty),
     pack_unit: read(C.PackUnit),
@@ -119,6 +121,7 @@ export function toSkuRowInput(values: SkuImportValues): SkuRowInput {
     source: SkuSource.Xlsx,
     name: values.name ?? '',
     category_sap_code: values.category_sap_code,
+    category_name: values.category_name,
     brand: values.brand,
     pack_qty: values.pack_qty,
     pack_unit: values.pack_unit,

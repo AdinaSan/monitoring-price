@@ -30,8 +30,10 @@ const CATEGORY_COLUMNS = {
   archivedAt: categories.archivedAt,
   createdAt: categories.createdAt,
   updatedAt: categories.updatedAt,
+  // Внешняя ссылка — с именем таблицы: в запросе к одной таблице drizzle пишет колонки без него,
+  // и `id` внутри подзапроса означал бы skus.id (счётчик всегда был 0).
   skuCount:
-    sql<number>`(select count(*) from ${skus} where ${skus.categoryId} = ${categories.id} and ${skus.archivedAt} is null)`.mapWith(
+    sql<number>`(select count(*) from ${skus} where ${skus.categoryId} = ${categories}.id and ${skus.archivedAt} is null)`.mapWith(
       Number,
     ),
 };
@@ -49,6 +51,24 @@ export interface CategoryRow {
   /** Действующие SKU в категории. */
   skuCount: number;
 }
+
+/** Категория для привязки SKU при загрузке справочника. */
+export interface CategoryRef {
+  id: string;
+  sapCode: string | null;
+  nameRu: string;
+  archivedAt: Date | null;
+}
+
+const CATEGORY_REF_COLUMNS = {
+  id: categories.id,
+  sapCode: categories.sapCode,
+  nameRu: categories.nameRu,
+  archivedAt: categories.archivedAt,
+};
+
+/** Название без учёта регистра и лишних пробелов — как `categoryNameKey` в загрузке SKU. */
+const NAME_KEY = sql<string>`lower(regexp_replace(btrim(${categories.nameRu}), '\\s+', ' ', 'g'))`;
 
 export interface CategoryListFilter {
   search?: string;
@@ -100,21 +120,23 @@ export class CategoriesRepository {
   }
 
   /** Категории по кодам SAP (в том числе архивные) — для привязки SKU при загрузке. */
-  findBySapCodes(
-    sapCodes: readonly string[],
-  ): Promise<
-    { id: string; sapCode: string | null; archivedAt: Date | null }[]
-  > {
+  findBySapCodes(sapCodes: readonly string[]): Promise<CategoryRef[]> {
     return sapCodes.length === 0
       ? Promise.resolve([])
       : this.db
-          .select({
-            id: categories.id,
-            sapCode: categories.sapCode,
-            archivedAt: categories.archivedAt,
-          })
+          .select(CATEGORY_REF_COLUMNS)
           .from(categories)
           .where(inArray(categories.sapCode, [...sapCodes]));
+  }
+
+  /** Категории по ключам названия (`categoryNameKey`, в том числе архивные) — для загрузки SKU. */
+  findByNameKeys(keys: readonly string[]): Promise<CategoryRef[]> {
+    return keys.length === 0
+      ? Promise.resolve([])
+      : this.db
+          .select(CATEGORY_REF_COLUMNS)
+          .from(categories)
+          .where(inArray(NAME_KEY, [...keys]));
   }
 
   /** Есть ли другая категория (в том числе архивная) с таким кодом SAP. */

@@ -1919,7 +1919,7 @@ export interface paths {
          * @description Шаблон xlsx для загрузки справочника: лист «SKU» (заголовки колонок), «Пример» (две заполненные строки), «Справочник категорий» (действующие категории: код SAP, название, группа PI) и «Инструкция».
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU → Загрузить файл».
-         *     - Колонки: «Код SAP»* (`code`), «Наименование»* (`name`), «Код категории SAP» (`category_sap_code`), «Бренд» (`brand`), «Фасовка, количество» (`pack_qty`), «Фасовка, единица» (`pack_unit`: g, kg, ml, l, pcs или г, кг, мл, л, шт), «Что искать (спецификация)» (`spec`), «Штрихкод EAN» (`ean`), «КМ» (`km_number`). * — обязательные.
+         *     - Колонки: «Код SAP»* (`code`), «Наименование»* (`name`), «Код категории SAP» (`category_sap_code`), «Категория» (`category_name`: название; также «Категория товара (группа товаров)», «Группа товаров»; категория с новым названием создаётся при применении — предупреждение `category_created`), «Бренд» (`brand`), «Фасовка, количество» (`pack_qty`), «Фасовка, единица» (`pack_unit`: g, kg, ml, l, pcs или г, кг, мл, л, шт), «Что искать (спецификация)» (`spec`), «Штрихкод EAN» (`ean`), «КМ» (`km_number`). * — обязательные.
          *     - Колонки узнаются по заголовку (без учёта регистра и «ё»), порядок не важен; вместо заголовка можно написать ключ (`code`, `name`…). Лишние колонки игнорируются и перечисляются в `columns.ignored`.
          *     - Строки в ячейках, похожие на формулу (`=`, `+`, `-`, `@`), записаны текстом с апострофом.
          */
@@ -7345,13 +7345,14 @@ export interface components {
              *     - `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold
              *     - `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})
              *     - `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}
+             *     - `category_created` — Категории «{name}» нет в справочнике — она будет создана при применении / «{name}» toifasi maʼlumotnomada yöq — yuklash qöllanganda yaratiladi / Category “{name}” is not in the catalogue — it will be created on apply
              *     - `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty
              *     - `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current
              *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header
              * @example sku_not_found
              * @enum {string}
              */
-            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "column_missing" | "sales_period_from_header" | "sales_period_missing";
+            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "column_missing" | "sales_period_from_header" | "sales_period_missing";
             /**
              * @description Ключ колонки шаблона (`code`, `our_price`, `sales_volume`…); `null` — замечание ко всей строке или файлу.
              * @example sap_code
@@ -7394,6 +7395,11 @@ export interface components {
              * @example 404
              */
             unchanged: number;
+            /**
+             * @description Создано категорий по названию из колонки «Категория» (тех, что не было в справочнике); нет поля — ни одной.
+             * @example 9
+             */
+            categories_created?: number;
         };
         /** @description Строка отчёта проверки файла. */
         SkuImportRow: {
@@ -7440,6 +7446,11 @@ export interface components {
              * @example 101010102
              */
             category_sap_code: string | null;
+            /**
+             * @description Название категории (русское), если в файле нет кода SAP категории. Категория ищется по названию без учёта регистра; если её нет — создаётся при применении загрузки. `null` — не указано.
+             * @example Прохладительные напитки и снеки
+             */
+            category_name: string | null;
             /**
              * @description Бренд.
              * @example Hydrolife

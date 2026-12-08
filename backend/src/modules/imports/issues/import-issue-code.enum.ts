@@ -36,6 +36,7 @@ export enum ImportIssueCode {
   PriceChangeOverThreshold = 'price_change_over_threshold',
   RegularPriceBelowPrice = 'regular_price_below_price',
   PromoEnded = 'promo_ended',
+  CategoryCreated = 'category_created',
   // Предупреждения файла
   ColumnMissing = 'column_missing',
   SalesPeriodFromHeader = 'sales_period_from_header',
@@ -48,6 +49,7 @@ const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
   ImportIssueCode.PriceChangeOverThreshold,
   ImportIssueCode.RegularPriceBelowPrice,
   ImportIssueCode.PromoEnded,
+  ImportIssueCode.CategoryCreated,
   ImportIssueCode.ColumnMissing,
   ImportIssueCode.SalesPeriodFromHeader,
   ImportIssueCode.SalesPeriodMissing,

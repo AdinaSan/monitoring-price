@@ -6,6 +6,7 @@ export enum SkuImportColumn {
   Code = 'code',
   Name = 'name',
   CategorySapCode = 'category_sap_code',
+  CategoryName = 'category_name',
   Brand = 'brand',
   PackQty = 'pack_qty',
   PackUnit = 'pack_unit',
@@ -34,6 +35,18 @@ export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
     key: C.CategorySapCode,
     header: 'Код категории SAP',
     aliases: ['Код категории', 'Category SAP code'],
+    required: false,
+  },
+  {
+    // В выгрузке и эталоне категория записана названием («Прохладительные напитки и снеки»).
+    key: C.CategoryName,
+    header: 'Категория',
+    aliases: [
+      'Категория товара (группа товаров)',
+      'Категория товара',
+      'Группа товаров',
+      'Category',
+    ],
     required: false,
   },
   { key: C.Brand, header: 'Бренд', aliases: ['Brand'], required: false },
@@ -70,7 +83,9 @@ export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
 ];
 
 /** Ширина колонок шаблона, символов. */
-export const SKU_TEMPLATE_COLUMN_WIDTHS = [18, 48, 18, 18, 12, 12, 40, 16, 6];
+export const SKU_TEMPLATE_COLUMN_WIDTHS = [
+  18, 48, 18, 32, 18, 12, 12, 40, 16, 6,
+];
 
 /** Написания единиц фасовки в файле (нижний регистр) → единица. */
 export const PACK_UNIT_ALIASES: Readonly<Record<string, PackUnit>> = {

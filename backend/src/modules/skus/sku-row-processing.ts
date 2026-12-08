@@ -5,7 +5,8 @@ import {
   SkuRowInputSchema,
 } from './dto/sku-row-input.dto';
 import { type PreparedSkuRow, SkuRowAction } from './sku-bulk.types';
-import type { SkuRow, SkuValues } from './skus.repository';
+import { categoryNameKey } from './sku-categories';
+import type { NewSku, SkuRow, SkuValues } from './skus.repository';
 
 /** Чистые функции разбора строки загрузки SKU и сравнения с текущей карточкой. */
 
@@ -18,9 +19,11 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
         code: result.data.code,
         action: SkuRowAction.Create,
         errors: [],
+        newCategory: null,
       },
       row: result.data,
       categoryId: null,
+      newCategoryName: null,
       existing: null,
     };
   }
@@ -35,9 +38,11 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
       code: typeof input.code === 'string' ? input.code : '',
       action: SkuRowAction.Invalid,
       errors,
+      newCategory: null,
     },
     row: null,
     categoryId: null,
+    newCategoryName: null,
     existing: null,
   };
 }
@@ -47,12 +52,16 @@ export function actionFor(
   categoryId: string | null,
   current: SkuRow | null,
   errors: readonly ValidationFieldError[],
+  createsCategory = false,
 ): SkuRowAction {
   if (errors.length > 0) {
     return SkuRowAction.Invalid;
   }
   if (current === null) {
     return SkuRowAction.Create;
+  }
+  if (createsCategory) {
+    return SkuRowAction.Update;
   }
   const next = toSkuValues(row, categoryId, current);
   const same =
@@ -83,4 +92,35 @@ export function toSkuValues(
     ean: row.ean ?? current?.ean ?? null,
     kmNumber: row.km_number ?? current?.kmNumber ?? null,
   };
+}
+
+/** Что записать: новые и изменённые карточки; категории по названию — из только что созданных. */
+export function splitWrites(
+  prepared: readonly PreparedSkuRow[],
+  createdCategories: ReadonlyMap<string, string>,
+): { toCreate: NewSku[]; toUpdate: { id: string; values: SkuValues }[] } {
+  const toCreate: NewSku[] = [];
+  const toUpdate: { id: string; values: SkuValues }[] = [];
+  for (const item of prepared) {
+    const { row, report } = item;
+    if (row === null) continue;
+    const categoryId =
+      item.newCategoryName === null
+        ? item.categoryId
+        : (createdCategories.get(categoryNameKey(item.newCategoryName)) ??
+          null);
+    if (report.action === SkuRowAction.Create) {
+      toCreate.push({
+        code: row.code,
+        source: row.source,
+        ...toSkuValues(row, categoryId, null),
+      });
+    } else if (report.action === SkuRowAction.Update && item.existing) {
+      toUpdate.push({
+        id: item.existing.id,
+        values: toSkuValues(row, categoryId, item.existing),
+      });
+    }
+  }
+  return { toCreate, toUpdate };
 }

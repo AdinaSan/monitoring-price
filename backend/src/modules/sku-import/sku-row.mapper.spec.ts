@@ -35,6 +35,7 @@ describe('SKU file rows', () => {
       source: SkuSource.Xlsx,
       name: 'Кефир',
       category_sap_code: null,
+      category_name: null,
       brand: null,
       pack_qty: 0.9,
       pack_unit: PackUnit.Liter,

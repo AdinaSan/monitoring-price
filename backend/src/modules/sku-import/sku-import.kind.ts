@@ -18,6 +18,11 @@ export const SkuImportValuesSchema = z
         'Код категории SAP; `null` — не указан (у существующего SKU не меняется).',
       example: '101010102',
     }),
+    category_name: z.string().nullable().meta({
+      description:
+        'Название категории (русское), если в файле нет кода SAP категории. Категория ищется по названию без учёта регистра; если её нет — создаётся при применении загрузки. `null` — не указано.',
+      example: 'Прохладительные напитки и снеки',
+    }),
     brand: z
       .string()
       .nullable()
@@ -60,6 +65,11 @@ export const SkuImportResultSchema = z
       .int()
       .min(0)
       .meta({ description: 'Без изменений.', example: 404 }),
+    categories_created: z.int().min(0).optional().meta({
+      description:
+        'Создано категорий по названию из колонки «Категория» (тех, что не было в справочнике); нет поля — ни одной.',
+      example: 9,
+    }),
   })
   .meta({
     id: 'SkuImportResult',

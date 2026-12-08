@@ -178,6 +178,7 @@ export function simulateSkuRows(withErrors: boolean): MockImportRow[] {
       code: sku.code,
       name: sku.name,
       category_sap_code: sku.category?.sap_code ?? null,
+      category_name: null,
       brand: sku.brand,
       pack_qty: sku.pack_qty,
       pack_unit: sku.pack_unit,

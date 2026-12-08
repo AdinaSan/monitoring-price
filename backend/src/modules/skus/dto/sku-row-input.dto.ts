@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SkuSource } from '../../../common/enums';
 import { isPackConsistent, isValidImportedCode } from '../sku-rules';
 import { SKU_LIMITS } from '../skus.constants';
+import { CATEGORY_LIMITS } from '../../categories/categories.constants';
 import {
   PackUnitSchema,
   SkuBrandSchema,
@@ -33,6 +34,10 @@ export const SkuRowInputSchema = z
     source: z.enum([SkuSource.Sap, SkuSource.Xlsx]),
     name: SkuNameSchema,
     category_sap_code: optional(z.string().trim().min(1)),
+    /** Категория названием, если кода SAP нет; код SAP, если указан, главнее. */
+    category_name: optional(
+      z.string().trim().min(1).max(CATEGORY_LIMITS.NAME_MAX_LENGTH),
+    ),
     brand: optional(SkuBrandSchema),
     pack_qty: optional(SkuPackQtySchema),
     pack_unit: optional(PackUnitSchema),

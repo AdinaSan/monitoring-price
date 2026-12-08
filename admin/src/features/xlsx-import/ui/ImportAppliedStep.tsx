@@ -27,12 +27,18 @@ export function ImportAppliedStep({ kind, view, onAgain }: ImportAppliedStepProp
         updated: view.skuResult?.updated ?? 0,
         unchanged: view.skuResult?.unchanged ?? 0,
       });
+  // Новые категории (созданные по названию из файла) — отдельной фразой.
+  const newCategories = view.skuResult?.categories_created ?? 0;
+  const categoriesNote =
+    newCategories > 0
+      ? ` ${t("xlsx_import.applied_sku_categories", { count: newCategories })}`
+      : "";
   return (
     <EmptyState
       tone="success"
       icon={appIcons.success}
       title={t("xlsx_import.applied_title")}
-      description={description}
+      description={`${description}${categoriesNote}`}
       actions={
         <>
           <Button asChild>
