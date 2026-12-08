@@ -7,10 +7,19 @@ interface SelectFilterProps {
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
+  /** Поиск в списке; по умолчанию — сам, если пунктов больше порога кита. */
+  searchable?: boolean;
 }
 
 /** Поле настройки виджета: подпись и выбор (Select на десктопе, шторка на телефоне). */
-export function SelectFilter({ label, options, value, onChange, disabled }: SelectFilterProps) {
+export function SelectFilter({
+  label,
+  options,
+  value,
+  onChange,
+  disabled,
+  searchable,
+}: SelectFilterProps) {
   const id = useId();
   return (
     <div className="flex flex-col gap-2">
@@ -25,6 +34,7 @@ export function SelectFilter({ label, options, value, onChange, disabled }: Sele
         value={value}
         onValueChange={onChange}
         disabled={disabled}
+        searchable={searchable}
         className="w-full"
       />
     </div>

@@ -138,6 +138,7 @@ export function OurStorePrices({ ourStoreId, canManage }: OurStorePricesProps) {
         />
         <ResponsiveSelect
           title={t("locations.f_basket")}
+          searchable
           placeholder={t("locations.all_baskets")}
           options={baskets}
           value={basketId}

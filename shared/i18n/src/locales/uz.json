@@ -122,5 +122,14 @@
     "network": "Serverga ulanib bölmadi. Internetni tekşirib, qayta urinib köring.",
     "unexpected": "Server kutilmagan xato qaytardi. Keyinroq qayta urinib köring.",
     "unknown": "Nimadir xato ketdi. Qayta urinib köring."
+  },
+  "select": {
+    "search": "Qidiruv",
+    "nothing_found": "Heç narsa topilmadi",
+    "done": "Tayyor",
+    "select_all": "Barçasini tanlaş",
+    "clear_all": "Barçasini olib taşlaş",
+    "selected_count": "Tanlandi: {{count}}",
+    "remove_item": "«{{item}}»ni olib taşlaş"
   }
 }

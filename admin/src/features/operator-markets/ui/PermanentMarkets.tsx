@@ -94,6 +94,7 @@ export function PermanentMarkets({
       {canManage ? (
         <ResponsiveSelect
           title={t("operator_markets.add_title")}
+          searchable
           placeholder={t("operator_markets.add_placeholder")}
           options={options}
           disabled={options.length === 0}

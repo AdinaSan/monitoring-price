@@ -78,7 +78,8 @@
   },
   "region": {
     "label": "Region",
-    "all": "All regions"
+    "all": "All regions",
+    "search": "Search regions"
   },
   "profile": {
     "account": "Account",
@@ -164,6 +165,7 @@
     "all_regions": "All regions",
     "all_regions_hint": "Access to every region, including ones added later.",
     "regions_required": "Select at least one region",
+    "regions_placeholder": "Select regions",
     "super_title": "Full access",
     "super_text": "A super admin sees and changes everything, including other team members’ roles. Changes are recorded in the audit log.",
     "full_name": "Full name",

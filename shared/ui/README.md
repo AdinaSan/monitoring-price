@@ -30,9 +30,12 @@ import { UiProvider } from "@pm/ui";
 
 // Telegram Mini App: всегда шторки, даже в Telegram Desktop.
 <UiProvider mode="mobile">{children}</UiProvider>
+
+// Подписи списков выбора с поиском («Поиск», «Ничего не найдено», «Готово»…) — из `select.*` в @pm/i18n.
+<UiProvider selectLabels={useSelectLabels()}>{children}</UiProvider>
 ```
 
-`UiProvider` = `ResponsiveModeProvider` + `TooltipProvider` + `Toaster`. Пакет поставляется исходниками TS
+`UiProvider` = `ResponsiveModeProvider` + `TooltipProvider` + `Toaster` (+ подписи `selectLabels`). Пакет поставляется исходниками TS
 (`exports` → `src/index.ts`), собирает его Vite приложения; отдельной сборки нет. Импорт только из корня: `import { Button } from "@pm/ui"`.
 
 ## Правила кита
@@ -53,10 +56,10 @@ import { UiProvider } from "@pm/ui";
 | Выбор | `Checkbox`, `RadioGroup`/`RadioGroupItem`, `ChoiceGroup` (радио-строки ≥52px), `ChoiceList` + `ChoiceCheckbox`, `Switch`, `Select*` (Radix), `Segment` (ToggleGroup: `inline`/`block`/`grid` 2×2, счётчики), `Tabs*`, `LangSwitch`, `Calendar` (локали `ru`/`uz`/`en`, неделя с понедельника) |
 | Статусы и данные | `StatusTag` (`status`: маркет `not-started` · `in-progress` · `collected` · `rework` · `approved`; SKU `unchecked` · `checked` · `warning` · `error` · `promo` · `variant` · `office-edit`; иконки по умолчанию), `CountBadge`, `ProgressBar`, `TimerRing`, `Avatar` (инициалы из `name`, фото, `inactive`), `Card*`, `GroupList`/`GroupListItem`/`GroupListTitle`, `Table*` + `TableCard` (база для DataTable: `numeric`, `selected`, `inactive`), `Skeleton`, `Separator`, `ScrollArea`, `Logo` |
 | Обратная связь | `Banner` (`warning` · `info` · `offline` · `error`), `EmptyState` (`tone`), `Toaster` + `toast` (sonner), `Tooltip*` |
-| Слои (база) | `Dialog*`, `AlertDialog*`, `Drawer*` (vaul), `Popover*`, `DropdownMenu*` — экраны используют обёртки ниже |
-| Адаптивные обёртки | `ResponsiveDialog`, `ResponsiveMenu`, `ResponsiveSelect`, `ResponsiveDatePicker`, `ConfirmSheet` |
+| Слои (база) | `Dialog*`, `AlertDialog*`, `Drawer*` (vaul), `Popover*`, `DropdownMenu*`, `Command*` (cmdk: поиск + список) — экраны используют обёртки ниже |
+| Адаптивные обёртки | `ResponsiveDialog`, `ResponsiveMenu`, `ResponsiveSelect` (с поиском — `searchable`), `ResponsiveMultiSelect`, `ResponsiveDatePicker`, `ConfirmSheet` |
 | Хуки | `useIsMobile`, `useMediaQuery`, `useResponsiveMode`, `ResponsiveModeProvider`, `useControllableState` |
-| Утилиты | `cn` (tailwind-merge знает токены), `getInitials`, `formatDate`, `APP_LOCALES`, `INTL_LOCALE_TAG` |
+| Утилиты | `cn` (tailwind-merge знает токены), `getInitials`, `formatDate`, `APP_LOCALES`, `INTL_LOCALE_TAG`, `matchesSearch`/`normalizeSearchText` (поиск без регистра, диакритики и ʼ), `SELECT_SEARCH_THRESHOLD` |
 
 ## Адаптивные обёртки
 
@@ -119,6 +122,43 @@ const [open, setOpen] = useState(false);
   invalid={Boolean(errors.storeId)}
 />
 ```
+
+**Поиск.** Если пунктов больше `SELECT_SEARCH_THRESHOLD` (8) или передан `searchable`, вместо Radix Select
+открывается список с поиском (cmdk): десктоп — поповер у поля, поиск в фокусе, ↑/↓, Home/End, Enter выбирает и
+закрывает, Esc — закрыть; телефон — шторка на 90% высоты, поиск закреплён сверху, строки 52px. `searchable={false}` —
+никогда. Справочники, которые растут (регионы, города, сети, маркеты, корзины, категории, люди), передают `searchable`
+явно; короткие перечисления (роль, статус, язык) остаются простым списком.
+
+Поиск — без регистра, диакритики узбекской латиницы и апострофов (`fargona` найдёт «Fargʼona», `toskent` — «Toşkent»),
+по подписи, строке `meta` и `keywords`. Для справочников с названиями на трёх языках передавайте их в `keywords`,
+чтобы регион находился на любом языке интерфейса:
+
+```tsx
+options={regions.map((r) => ({ value: r.id, label: regionName(r, locale), keywords: [r.name_ru, r.name_uz, r.name_en] }))}
+```
+
+Если `label` — не строка, задайте `textValue` (текст для поиска и чипов).
+
+### ResponsiveMultiSelect
+
+```tsx
+<ResponsiveMultiSelect<RegionId>
+  title={t("staff.regions_label")}       // заголовок шторки и подпись поля для скринридера
+  placeholder={t("staff.regions_placeholder")}
+  options={regionOptions}               // SelectOption: label, meta, keywords, disabled
+  value={regionIds}                     // readonly V[]
+  onValueChange={setRegionIds}          // V[], сразу при каждом отмеченном пункте
+  invalid={Boolean(errors.region_ids)}
+  maxChips={2}                          // чипов в поле до «+N»; по умолчанию 2 (на телефоне 1)
+  bulkActions                           // «Выбрано: N» и «Выбрать все / Снять все» по найденным; по умолчанию да
+/>
+```
+
+Поле — чипы выбранных с крестиком («Убрать „…“») и «+N», имя поля для скринридера — подпись и весь выбор.
+Десктоп — поповер: поиск, «Выбрать все / Снять все», список с галочками (`role="option"` + `aria-checked`),
+выбор применяется сразу, Esc или клик мимо закрывают. Телефон — шторка на 90% высоты: поиск сверху, строки 52px,
+внизу «Готово». Особые варианты вроде «Все регионы» (доступ и к будущим) — отдельным переключателем над полем,
+а не пунктом списка.
 
 ### ResponsiveDatePicker
 

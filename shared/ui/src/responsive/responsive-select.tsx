@@ -1,5 +1,5 @@
-import { useId, useState, type ReactNode } from "react";
-import { ChoiceGroup, type ChoiceOption } from "../components/choice";
+import { useId, useState } from "react";
+import { ChoiceGroup } from "../components/choice";
 import {
   Drawer,
   DrawerBody,
@@ -21,30 +21,27 @@ import { useIsMobile } from "../hooks/use-is-mobile";
 import { appIcons } from "../icons/app-icons";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
+import { SearchableSelect } from "./searchable-select";
+import { isSearchable, type ResponsiveSelectProps } from "./select-option";
 import { describedByProps } from "./types";
 
-export type SelectOption<V extends string = string> = ChoiceOption<V>;
-
-export interface ResponsiveSelectProps<V extends string> {
-  options: readonly SelectOption<V>[];
-  value?: V;
-  defaultValue?: V;
-  onValueChange?: (value: V) => void;
-  /** Текст, пока ничего не выбрано. */
-  placeholder: ReactNode;
-  /** Заголовок шторки на мобильном и подпись поля для скринридера. */
-  title: string;
-  id?: string;
-  disabled?: boolean;
-  invalid?: boolean;
-  className?: string;
-}
+export type { ResponsiveSelectProps, SelectOption } from "./select-option";
 
 /**
- * Выбор из списка: на десктопе — Select (Radix), на мобильном — поле-кнопка и шторка
- * со строками-радио ≥52px; выбор закрывает шторку.
+ * Выбор из списка. Короткий список: на десктопе — Select (Radix), на мобильном — поле-кнопка и шторка
+ * со строками-радио ≥52px. Длинный (или `searchable`): поповер / шторка с поиском (cmdk), см. `SearchableSelect`.
+ * Выбор закрывает список.
  */
 export function ResponsiveSelect<V extends string>({
+  searchable,
+  ...props
+}: ResponsiveSelectProps<V>) {
+  if (isSearchable(props.options.length, searchable)) return <SearchableSelect {...props} />;
+  return <PlainSelect {...props} />;
+}
+
+/** Короткий список без поиска. */
+function PlainSelect<V extends string>({
   options,
   value,
   defaultValue,
@@ -55,7 +52,7 @@ export function ResponsiveSelect<V extends string>({
   disabled,
   invalid,
   className,
-}: ResponsiveSelectProps<V>) {
+}: Omit<ResponsiveSelectProps<V>, "searchable">) {
   const isMobile = useIsMobile();
   const [current, setCurrent] = useControllableState<V | undefined>({
     value,

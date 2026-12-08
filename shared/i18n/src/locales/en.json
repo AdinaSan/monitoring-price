@@ -122,5 +122,14 @@
     "network": "Cannot reach the server. Check your connection and try again.",
     "unexpected": "The server returned an unexpected error. Try again later.",
     "unknown": "Something went wrong. Please try again."
+  },
+  "select": {
+    "search": "Search",
+    "nothing_found": "Nothing found",
+    "done": "Done",
+    "select_all": "Select all",
+    "clear_all": "Clear all",
+    "selected_count": "Selected: {{count}}",
+    "remove_item": "Remove “{{item}}”"
   }
 }

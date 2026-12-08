@@ -11,7 +11,7 @@ import {
   PHONE_PREFIX,
   toE164,
 } from "@/entities/operator";
-import { regionName, useRegion, useRegions } from "@/entities/region";
+import { regionSelectOption, useRegion, useRegions } from "@/entities/region";
 import {
   FULL_NAME_MAX_LENGTH,
   type CreateOperatorRequest,
@@ -44,10 +44,9 @@ export function CreateOperatorForm({ id, mutation, onCreated }: CreateOperatorFo
   });
   const { errors } = formState;
 
-  const options: SelectOption[] = (regions.data ?? []).map((region) => ({
-    value: region.id,
-    label: regionName(region, locale),
-  }));
+  const options: SelectOption[] = (regions.data ?? []).map((region) =>
+    regionSelectOption(region, locale),
+  );
 
   const submit = handleSubmit((values) => {
     setRootError(null);
@@ -111,6 +110,7 @@ export function CreateOperatorForm({ id, mutation, onCreated }: CreateOperatorFo
           <Field label={t("operators.region")} error={errors.region_id?.message}>
             <ResponsiveSelect
               title={t("operators.region")}
+              searchable
               placeholder={t("operators.region_placeholder")}
               options={options}
               value={field.value === "" ? undefined : field.value}

@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { adminApi } from "@/shared/api";
 import { MOCK_REGIONS } from "@/shared/api/mock/seed";
@@ -10,6 +10,17 @@ import { CreateStaffDialog } from "./CreateStaffDialog";
 
 const VALID_PASSWORD = "Strong-start-2026";
 const TASHKENT_NAME = MOCK_REGIONS[0]?.name_ru ?? "";
+const TASHKENT_UZ = MOCK_REGIONS[0]?.name_uz ?? "";
+const regionsField = () => new RegExp(`^${i18n.t("staff.regions_label")}`);
+const allRegionsBox = () => new RegExp(`^${i18n.t("staff.all_regions")}`);
+
+/** Мультивыбор регионов: открыть список, отметить регион, закрыть Esc (окно сотрудника остаётся). */
+async function pickRegion(user: UserEvent, dialog: HTMLElement, name: string, search?: string) {
+  await user.click(await within(dialog).findByRole("combobox", { name: regionsField() }));
+  if (search) await user.type(await screen.findByPlaceholderText(i18n.t("select.search")), search);
+  await user.click(await screen.findByRole("option", { name }));
+  await user.keyboard("{Escape}");
+}
 
 async function setup() {
   await signIn("r.saidov");
@@ -17,7 +28,7 @@ async function setup() {
   const user = userEvent.setup();
   renderWithProviders(<CreateStaffDialog open onOpenChange={onOpenChange} />);
   const dialog = await screen.findByRole("dialog");
-  await within(dialog).findByRole("button", { name: TASHKENT_NAME });
+  await within(dialog).findByRole("combobox", { name: regionsField() });
 
   const fill = async (values: { login: string; name: string; email: string; password: string }) => {
     await user.type(within(dialog).getByLabelText(i18n.t("common.login")), values.login);
@@ -57,8 +68,11 @@ describe("CreateStaffDialog", () => {
       email: "all.regions@korzinka.uz",
       password: VALID_PASSWORD,
     });
-    await user.click(within(dialog).getByRole("button", { name: i18n.t("staff.all_regions") }));
-    expect(within(dialog).queryByRole("button", { name: TASHKENT_NAME })).not.toBeInTheDocument();
+    await pickRegion(user, dialog, TASHKENT_NAME);
+    await user.click(within(dialog).getByRole("checkbox", { name: allRegionsBox() }));
+    expect(
+      within(dialog).queryByRole("combobox", { name: regionsField() }),
+    ).not.toBeInTheDocument();
     expect(within(dialog).getByText(i18n.t("staff.all_regions_hint"))).toBeInTheDocument();
     await submit();
     await waitFor(() =>
@@ -76,7 +90,7 @@ describe("CreateStaffDialog", () => {
       email: "new.person@korzinka.uz",
       password: VALID_PASSWORD,
     });
-    await user.click(within(dialog).getByRole("button", { name: TASHKENT_NAME }));
+    await pickRegion(user, dialog, TASHKENT_NAME);
     await submit();
     const message = await within(dialog).findByText(i18n.t("staff.taken_login"));
     expect(message).toBeInTheDocument();
@@ -91,7 +105,7 @@ describe("CreateStaffDialog", () => {
       email: "d.yusupova@korzinka.uz",
       password: VALID_PASSWORD,
     });
-    await user.click(within(dialog).getByRole("button", { name: TASHKENT_NAME }));
+    await pickRegion(user, dialog, TASHKENT_NAME);
     await submit();
     expect(await within(dialog).findByText(i18n.t("staff.taken_email"))).toBeInTheDocument();
   });
@@ -104,7 +118,7 @@ describe("CreateStaffDialog", () => {
       email: "new.person@korzinka.uz",
       password: "short",
     });
-    await user.click(within(dialog).getByRole("button", { name: TASHKENT_NAME }));
+    await pickRegion(user, dialog, TASHKENT_NAME);
     await submit();
     expect(
       await within(dialog).findByText(i18n.t("password_policy.too_short", { min: 12 })),
@@ -119,7 +133,13 @@ describe("CreateStaffDialog", () => {
       email: "new.person@korzinka.uz",
       password: VALID_PASSWORD,
     });
-    await user.click(within(dialog).getByRole("button", { name: TASHKENT_NAME }));
+    // Поиск по узбекскому названию при русском интерфейсе.
+    await pickRegion(user, dialog, TASHKENT_NAME, TASHKENT_UZ.slice(0, 4));
+    expect(
+      within(dialog).getByRole("button", {
+        name: i18n.t("select.remove_item", { item: TASHKENT_NAME }),
+      }),
+    ).toBeInTheDocument();
     await submit();
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     const page = await adminApi.listUsers({ q: "new.person" });
@@ -139,7 +159,7 @@ describe("CreateStaffDialog", () => {
       within(dialog).getByLabelText(i18n.t("staff.initial_password")),
       VALID_PASSWORD,
     );
-    await user.click(await within(dialog).findByRole("button", { name: TASHKENT_NAME }));
+    await pickRegion(user, dialog, TASHKENT_NAME);
     await user.click(within(dialog).getByRole("button", { name: i18n.t("staff.create_submit") }));
     expect(await within(dialog).findByText(/Недостаточно прав/)).toBeInTheDocument();
     expect(onOpenChange).not.toHaveBeenCalledWith(false);

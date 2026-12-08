@@ -6,5 +6,5 @@ export default defineConfig([
   ...typed({ tsconfigRootDir: import.meta.dirname }),
   react,
   tailwind({ entryPoint: "playground/src/index.css", rootDir: import.meta.dirname }),
-  { ...node, files: ["playground/vite.config.ts"] },
+  { ...node, files: ["playground/vite.config.ts", "vitest.config.ts"] },
 ]);

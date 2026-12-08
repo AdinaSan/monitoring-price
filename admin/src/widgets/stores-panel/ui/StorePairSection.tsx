@@ -55,6 +55,7 @@ export function StorePairSection({ store, canManage }: StorePairSectionProps) {
       {error ? <Banner variant="error">{error}</Banner> : null}
       <ResponsiveSelect
         title={t("locations.pair_title")}
+        searchable
         placeholder={t("locations.pair_none")}
         options={options}
         value={picked}

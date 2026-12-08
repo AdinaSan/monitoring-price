@@ -1,9 +1,9 @@
 import { ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { regionName } from "@/entities/region";
+import { regionSelectOption } from "@/entities/region";
 import { useLocale } from "@/shared/i18n";
 import { useCities, useRegionsAdmin } from "../api/use-regions-cities";
-import { cityName } from "../lib/city-name";
+import { citySelectOption } from "../lib/city-option";
 
 const CITIES_PAGE_SIZE = 100;
 export const NONE = "none";
@@ -41,17 +41,13 @@ export function RegionCitySelect({
   const any: SelectOption[] = withAny ? [{ value: NONE, label: t("locations.any") }] : [];
   const regionOptions: SelectOption[] = [
     ...any,
-    ...(regions.data ?? []).map((region) => ({
-      value: region.id,
-      label: regionName(region, locale),
-    })),
+    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
   ];
   const cityOptions: SelectOption[] = [
     ...any,
-    ...(regionId === NONE ? [] : (cities.data?.items ?? [])).map((city) => ({
-      value: city.id,
-      label: cityName(city, locale),
-    })),
+    ...(regionId === NONE ? [] : (cities.data?.items ?? [])).map((city) =>
+      citySelectOption(city, locale),
+    ),
   ];
 
   return (
@@ -60,6 +56,7 @@ export function RegionCitySelect({
         <span className="text-label text-text-secondary">{t("locations.f_region")}</span>
         <ResponsiveSelect
           title={t("locations.f_region")}
+          searchable
           placeholder={t("locations.pick_region")}
           options={regionOptions}
           value={regionId}
@@ -76,6 +73,7 @@ export function RegionCitySelect({
         <span className="text-label text-text-secondary">{t("locations.f_city")}</span>
         <ResponsiveSelect
           title={t("locations.f_city")}
+          searchable
           placeholder={t("locations.pick_city")}
           options={cityOptions}
           value={cityId}

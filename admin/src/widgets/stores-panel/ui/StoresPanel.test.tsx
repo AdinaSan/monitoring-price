@@ -34,10 +34,10 @@ describe("Маркеты: пара «наш магазин — маркет»", 
         expect.objectContaining({ region_id: tashkent?.id, status: "active" }),
       ),
     );
-    expect(await screen.findByRole("radio", { name: /K097/ })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: /K112/ })).toBeInTheDocument();
-    expect(screen.queryByRole("radio", { name: /K201/ })).toBeNull();
-    expect(screen.queryByRole("radio", { name: /K305/ })).toBeNull();
+    expect(await screen.findByRole("option", { name: /K097/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /K112/ })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /K201/ })).toBeNull();
+    expect(screen.queryByRole("option", { name: /K305/ })).toBeNull();
   });
 
   it("смена пары сохраняется в API; сервер отклоняет магазин другого региона (STORE_PAIR_REGION_MISMATCH)", async () => {
@@ -47,7 +47,7 @@ describe("Маркеты: пара «наш магазин — маркет»", 
     await renderSettingsScreen(<StoresPanel />);
     const user = userEvent.setup();
     await openPairSelect(user);
-    await user.click(await screen.findByRole("radio", { name: /K112/ }));
+    await user.click(await screen.findByRole("option", { name: /K112/ }));
     await user.click(
       await screen.findByRole("button", { name: t("locations.pair_save"), hidden: true }),
     );

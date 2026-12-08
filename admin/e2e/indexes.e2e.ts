@@ -8,11 +8,15 @@ const SAMARKAND = "Самаркандская обл.";
 const KVI_SNAPSHOTS = 15;
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-/** Выбор в ResponsiveSelect: на десктопе — combobox и option, на телефоне — шторка с радио. */
+/**
+ * Выбор в ResponsiveSelect: на десктопе — combobox и option, на телефоне — шторка с радио
+ * (короткий список) или с поиском и option (длинный список).
+ */
 async function pick(page: Page, title: string, option: string) {
   const mobile = test.info().project.name === "mobile";
   await page.getByRole(mobile ? "button" : "combobox", { name: new RegExp(`^${title}`) }).click();
-  await page.getByRole(mobile ? "radio" : "option", { name: option, exact: true }).click();
+  const choice = { name: option, exact: true };
+  await page.getByRole("option", choice).or(page.getByRole("radio", choice)).click();
 }
 
 test.describe("Индексы (AD-11.01–11.03)", () => {

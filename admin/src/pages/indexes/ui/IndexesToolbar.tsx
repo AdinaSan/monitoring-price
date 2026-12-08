@@ -46,6 +46,7 @@ export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
         <ResponsiveSelect
           className="w-full md:w-56"
           title={t("indexes.basket_title")}
+          searchable
           placeholder={t("indexes.basket_title")}
           options={basketOptions}
           value={basketId}
