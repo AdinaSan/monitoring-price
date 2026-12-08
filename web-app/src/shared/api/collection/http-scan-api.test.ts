@@ -1,9 +1,9 @@
-import { ApiError, NetworkError, UnexpectedResponseError } from "@pm/api-client";
+import { ApiError, NetworkError, UnexpectedResponseError, createApiClient } from "@pm/api-client";
 import { describe, expect, it, vi } from "vitest";
 import { createHttpScanApi } from "./http-scan-api";
 
 const BASE_URL = "https://api.test";
-const TASK_ID = "task-1";
+const TASK_ID = "5d0c3a8e-1f2b-4c3d-9e4f-a1b2c3d4e5f6";
 const EAN = "4006381333931";
 const TIMEOUT_MS = 1000;
 
@@ -30,9 +30,9 @@ function setup(responses: (Response | Error)[], refresh = vi.fn(() => Promise.re
     const next = responses.shift() ?? json({}, 500);
     return next instanceof Error ? Promise.reject(next) : Promise.resolve(next);
   };
-  const api = createHttpScanApi({
+  const client = createApiClient({
     baseUrl: BASE_URL,
-    getToken: () => token,
+    auth: { getToken: () => token },
     refreshAuth: () => {
       token = "tok-2";
       return refresh();
@@ -40,6 +40,7 @@ function setup(responses: (Response | Error)[], refresh = vi.fn(() => Promise.re
     timeoutMs: TIMEOUT_MS,
     fetch: fetchImpl,
   });
+  const api = createHttpScanApi(client);
   return { api, seen, refresh };
 }
 

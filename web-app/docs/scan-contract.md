@@ -1,10 +1,9 @@
 # Контракт сканера штрихкода Mini App (этап 2, WA-7.01 / WA-7.02)
 
-Два эндпоинта для экрана «Сканер» оператора. Клиент уже работает по этому контракту на моке
-(`VITE_API_MOCK=true`): схемы — `web-app/src/shared/api/contracts/scan.ts` (zod), мок —
-`web-app/src/shared/api/collection/mock/mock-scan.ts`, HTTP — `web-app/src/shared/api/collection/http-scan-api.ts`.
-После реализации на бэкенде эндпоинты нужно описать в OpenAPI (Swagger) по правилам `CLAUDE.md`
-и перегенерировать `@pm/api-client` — клиент перейдёт на сгенерированные типы.
+Два эндпоинта для экрана «Сканер» оператора. Реализованы на бэкенде (BE-7.02, модуль `backend/src/modules/scan/`)
+и описаны в OpenAPI; клиент ходит в них через сгенерированный `@pm/api-client`
+(`web-app/src/shared/api/collection/http-scan-api.ts`), ответ дополнительно проверяется схемами zod
+(`web-app/src/shared/api/contracts/scan.ts`). Мок — `web-app/src/shared/api/collection/mock/mock-scan.ts`.
 
 ТЗ: раздел 4 («Сканер (этап 2)») и раздел 11 («штрихкод не найден → предложение привязать товар как аналог к SKU корзины»).
 Макеты: `Scanner`, `ScanResult`, `ScanAnalog`, `ScanNotFound`.

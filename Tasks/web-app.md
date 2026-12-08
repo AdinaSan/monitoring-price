@@ -60,5 +60,5 @@
 
 | ID | Задача | Статус | Макет |
 | --- | --- | --- | --- |
-| WA-7.01 | Сканер EAN: камера, распознавание (BarcodeDetector, запасной вариант на zxing) | 🔄 | Scanner |
-| WA-7.02 | Найден в корзине, найден как аналог, не найден → привязать аналог | 🔄 | ScanResult, ScanAnalog, ScanNotFound |
+| WA-7.01 | Сканер EAN: камера, распознавание (BarcodeDetector, запасной вариант на zxing) | ✅ | Scanner |
+| WA-7.02 | Найден в корзине, найден как аналог, не найден → привязать аналог | ✅ | ScanResult, ScanAnalog, ScanNotFound |

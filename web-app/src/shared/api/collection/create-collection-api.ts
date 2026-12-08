@@ -31,12 +31,6 @@ export async function createCollectionApi(
   });
   return {
     ...createHttpCollectionApi(client),
-    // Сканер — на `fetch`, пока его эндпоинтов нет в сгенерированном клиенте (`docs/scan-contract.md`).
-    ...createHttpScanApi({
-      baseUrl: env.VITE_API_BASE_URL,
-      getToken: options.getToken,
-      refreshAuth: options.refreshAuth,
-      timeoutMs: env.VITE_API_TIMEOUT_MS,
-    }),
+    ...createHttpScanApi(client),
   };
 }
