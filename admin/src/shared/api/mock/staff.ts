@@ -111,8 +111,8 @@ export function createStaffHandlers(ctx: MockContext): StaffHandlers {
         role: body.role,
         status: "active",
         language: body.language,
-        all_regions: body.role === "super",
-        regions: body.role === "super" ? [] : regionsByIds(body.region_ids ?? []),
+        all_regions: body.role === "super" || body.all_regions,
+        regions: body.role === "super" ? [] : regionsFor(body.all_regions, body.region_ids),
         last_login_at: null,
         locked_until: null,
         created_at: now,
@@ -126,7 +126,10 @@ export function createStaffHandlers(ctx: MockContext): StaffHandlers {
       requireSuper(ctx);
       const record = findRecord(ctx, id);
       const role = body.role ?? record.user.role;
-      const regionIds = body.region_ids ?? record.user.regions.map((region) => region.id);
+      const allRegions = role !== "super" && (body.all_regions ?? record.user.all_regions);
+      const regionIds = allRegions
+        ? MOCK_REGIONS.map((region) => region.id)
+        : (body.region_ids ?? record.user.regions.map((region) => region.id));
       if (!knownRegionIds(regionIds) || (role !== "super" && regionIds.length === 0)) {
         throw validationError([{ path: "region_ids", code: "too_small", message: "too_small" }]);
       }
@@ -138,7 +141,7 @@ export function createStaffHandlers(ctx: MockContext): StaffHandlers {
         role,
         status: body.status ?? record.user.status,
         language: body.language ?? record.user.language,
-        all_regions: role === "super",
+        all_regions: role === "super" || allRegions,
         regions: role === "super" ? [] : regionsByIds(regionIds),
         updated_at: new Date(ctx.now()).toISOString(),
       };
@@ -159,4 +162,9 @@ export function createStaffHandlers(ctx: MockContext): StaffHandlers {
       ctx.sessions = ctx.sessions.filter((item) => item.userId !== id);
     },
   };
+}
+
+/** «Все регионы» — все регионы мока; иначе выбранные. */
+function regionsFor(allRegions: boolean, regionIds: readonly string[] | undefined) {
+  return allRegions ? [...MOCK_REGIONS] : regionsByIds(regionIds ?? []);
 }

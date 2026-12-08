@@ -42,7 +42,8 @@ export const OfficeUserSchema = z
       .enum(Locale)
       .meta({ description: 'Язык интерфейса и писем.', example: Locale.Ru }),
     all_regions: z.boolean().meta({
-      description: '`true` — все регионы (суперадмин), тогда `regions` пуст.',
+      description:
+        '`true` — все регионы, включая добавленные позже: у суперадмина всегда (тогда `regions` пуст), у менеджера и утверждающего — если включено «Все регионы» (тогда в `regions` все действующие регионы).',
       example: false,
     }),
     regions: z

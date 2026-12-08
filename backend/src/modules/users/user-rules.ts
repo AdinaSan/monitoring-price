@@ -13,6 +13,7 @@ export interface UserState extends Record<string, unknown> {
   role: OfficeRole;
   status: UserStatus;
   language: Locale;
+  all_regions: boolean;
   region_ids: string[];
 }
 
@@ -22,8 +23,17 @@ export const AUDITED_USER_FIELDS = [
   'role',
   'status',
   'language',
+  'all_regions',
   'region_ids',
 ] as const;
+
+/** «Все регионы» имеет смысл только у менеджера и утверждающего: суперадмин видит всё и так. */
+export function normalizeAllRegions(
+  role: OfficeRole,
+  allRegions: boolean,
+): boolean {
+  return role !== UserRole.Super && allRegions;
+}
 
 /** Суперадмину регионы не назначаются (видит все); остальным нужен хотя бы один. */
 export function normalizeRegionIds(

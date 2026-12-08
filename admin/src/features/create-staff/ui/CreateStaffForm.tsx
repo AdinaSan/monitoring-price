@@ -24,6 +24,7 @@ const DEFAULT_VALUES: CreateStaffValues = {
   email: "",
   role: "manager",
   region_ids: [],
+  all_regions: false,
   language: "ru",
   password: "",
 };
@@ -42,12 +43,15 @@ export function CreateStaffForm({ id, mutation, onCreated }: CreateStaffFormProp
   const { errors } = formState;
   const role = useWatch({ control, name: "role" });
   const regionIds = useWatch({ control, name: "region_ids" });
+  const allRegions = useWatch({ control, name: "all_regions" });
 
   const submit = handleSubmit((values) => {
     setRootError(null);
+    const isSuper = values.role === "super";
     const body: CreateOfficeUserRequest = {
       ...values,
-      region_ids: values.role === "super" ? [] : values.region_ids,
+      all_regions: !isSuper && values.all_regions,
+      region_ids: isSuper || values.all_regions ? [] : values.region_ids,
     };
     mutation.mutate(body, {
       onSuccess: (created) => {
@@ -84,9 +88,13 @@ export function CreateStaffForm({ id, mutation, onCreated }: CreateStaffFormProp
       <RoleRegionFields
         role={role}
         regionIds={regionIds}
+        allRegions={allRegions}
         onRoleChange={(next) => setValue("role", next, { shouldValidate: formState.isSubmitted })}
         onRegionsChange={(ids) =>
           setValue("region_ids", ids, { shouldValidate: formState.isSubmitted })
+        }
+        onAllRegionsChange={(next) =>
+          setValue("all_regions", next, { shouldValidate: formState.isSubmitted })
         }
         regionsError={errors.region_ids?.message}
       />

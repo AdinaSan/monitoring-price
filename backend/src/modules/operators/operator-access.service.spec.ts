@@ -48,6 +48,7 @@ function record(status: UserStatus): OperatorRecord {
       updatedAt: now,
       updatedBy: null,
       archivedAt: null,
+      allRegions: false,
       role: UserRole.Operator,
       status,
       fullName: 'Дилноза Юсупова',

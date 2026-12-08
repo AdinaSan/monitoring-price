@@ -21,6 +21,7 @@ import type {
 } from './dto/user-requests.dto';
 import { PasswordPolicyService } from './password-policy.service';
 import { UserRegionsResolver } from './user-regions.resolver';
+import { normalizeAllRegions } from './user-rules';
 import { toOfficeUser } from './users.mapper';
 import { type UserRow, UsersRepository } from './users.repository';
 
@@ -82,9 +83,11 @@ export class UsersService {
     actor: ActorContext,
   ): Promise<OfficeUser> {
     await this.passwordPolicy.assertValid(request.password, request.login);
+    const allRegions = normalizeAllRegions(request.role, request.all_regions);
     const regionIds = await this.regionsResolver.resolve(
       request.role,
       request.region_ids,
+      allRegions,
     );
     await this.assertUnique({ login: request.login, email: request.email });
     const passwordHash = await hashPassword(request.password);
@@ -97,6 +100,7 @@ export class UsersService {
           login: request.login,
           email: request.email,
           locale: request.language,
+          allRegions,
           passwordHash,
           passwordChangedAt: this.clock.now(),
           updatedBy: actor.actorId,
@@ -121,6 +125,7 @@ export class UsersService {
             email: request.email,
             role: request.role,
             language: request.language,
+            all_regions: allRegions,
             region_ids: regionIds,
           },
         },

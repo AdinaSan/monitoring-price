@@ -46,7 +46,7 @@ export const RegionIdsSchema = z
   .transform((ids) => [...new Set(ids)])
   .meta({
     description:
-      'Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один; для суперадмина игнорируется (все регионы).',
+      'Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один, если не включено `all_regions`; при `all_regions: true` и для суперадмина игнорируется (все регионы).',
     example: ['0194a1b2-0000-7000-8000-000000000001'],
   });
 
@@ -58,3 +58,9 @@ export const NewPasswordSchema = z
       'Пароль, который сообщит сотруднику суперадмин. Политика: не короче `password_min_length` (12) и не совпадает с логином — иначе 422 `PASSWORD_POLICY_VIOLATION`. Хранится только хеш argon2id.',
     example: 'Korzinka-2026-start',
   });
+
+export const AllRegionsSchema = z.boolean().meta({
+  description:
+    '«Все регионы» для менеджера или утверждающего: доступ ко всем действующим регионам, в том числе к добавленным позже; `region_ids` тогда не нужен. Суперадмину не нужен (у него и так все регионы, флаг игнорируется).',
+  example: false,
+});

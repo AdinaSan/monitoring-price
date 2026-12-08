@@ -8,11 +8,21 @@ interface RegionChipsProps {
   regions: readonly Region[];
   value: readonly string[];
   onChange: (ids: string[]) => void;
+  /** «Все регионы»: доступ ко всем регионам, включая добавленные позже; отдельные регионы тогда скрыты. */
+  allRegions: boolean;
+  onAllRegionsChange: (next: boolean) => void;
   invalid?: boolean;
 }
 
 /** Мультивыбор регионов кнопками-переключателями (RolesAssign): выбранные — чёрные, остальные — белые. */
-export function RegionChips({ regions, value, onChange, invalid }: RegionChipsProps) {
+export function RegionChips({
+  regions,
+  value,
+  onChange,
+  allRegions,
+  onAllRegionsChange,
+  invalid,
+}: RegionChipsProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const toggle = (id: string) =>
@@ -20,7 +30,15 @@ export function RegionChips({ regions, value, onChange, invalid }: RegionChipsPr
 
   return (
     <div role="group" aria-label={t("staff.regions_label")} className="flex flex-wrap gap-2">
-      {regions.map((region) => {
+      <Button
+        variant={allRegions ? "primary" : "secondary"}
+        aria-pressed={allRegions}
+        aria-invalid={invalid ? true : undefined}
+        onClick={() => onAllRegionsChange(!allRegions)}
+      >
+        {t("staff.all_regions")}
+      </Button>
+      {(allRegions ? [] : regions).map((region) => {
         const on = value.includes(region.id);
         return (
           <Button

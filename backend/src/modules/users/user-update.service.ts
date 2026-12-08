@@ -13,6 +13,7 @@ import {
   AUDITED_USER_FIELDS,
   assertNotLastSuperadmin,
   auditActionForUpdate,
+  normalizeAllRegions,
   removesActiveSuperadmin,
   type UserState,
 } from './user-rules';
@@ -47,15 +48,21 @@ export class UserUpdateService {
       (await this.repository.regionIdsByUser([id])).get(id) ?? [];
     const before = toUserState(current, currentRegionIds);
     const role = request.role ?? before.role;
+    const allRegions = normalizeAllRegions(
+      role,
+      request.all_regions ?? before.all_regions,
+    );
     const after: UserState = {
       full_name: request.full_name ?? before.full_name,
       email: request.email ?? before.email,
       role,
       status: request.status ?? before.status,
       language: request.language ?? before.language,
+      all_regions: allRegions,
       region_ids: await this.regionsResolver.resolve(
         role,
         request.region_ids ?? before.region_ids,
+        allRegions,
       ),
     };
     if (request.email !== undefined && request.email !== before.email) {
@@ -90,6 +97,7 @@ export class UserUpdateService {
         role: after.role,
         status: after.status,
         locale: after.language,
+        allRegions: after.all_regions,
         updatedBy: actor.actorId,
       },
       tx,

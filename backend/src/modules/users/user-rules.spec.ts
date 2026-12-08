@@ -22,6 +22,7 @@ const SUPER: UserState = {
   role: UserRole.Super,
   status: UserStatus.Active,
   language: Locale.Ru,
+  all_regions: false,
   region_ids: [],
 };
 

@@ -28,7 +28,8 @@ export function toUserState(
     role: officeRole(row),
     status: row.status,
     language: row.locale,
-    region_ids: [...regionIds],
+    all_regions: row.allRegions,
+    region_ids: [...regionIds].sort(),
   };
 }
 
@@ -51,7 +52,7 @@ export function toOfficeUser(
     role,
     status: officeStatus(row),
     language: row.locale,
-    all_regions: role === UserRole.Super,
+    all_regions: role === UserRole.Super || row.allRegions,
     regions: [...regions],
     last_login_at: row.lastLoginAt?.toISOString() ?? null,
     locked_until: lockedUntil?.toISOString() ?? null,

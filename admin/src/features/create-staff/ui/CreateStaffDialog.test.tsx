@@ -48,6 +48,26 @@ describe("CreateStaffDialog", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
+  it("«Все регионы»: отправляет all_regions без списка регионов и прячет отдельные регионы", async () => {
+    const { dialog, user, fill, submit } = await setup();
+    const spy = vi.spyOn(adminApi, "createUser");
+    await fill({
+      login: "all.regions",
+      name: "Нодира Каримова",
+      email: "all.regions@korzinka.uz",
+      password: VALID_PASSWORD,
+    });
+    await user.click(within(dialog).getByRole("button", { name: i18n.t("staff.all_regions") }));
+    expect(within(dialog).queryByRole("button", { name: TASHKENT_NAME })).not.toBeInTheDocument();
+    expect(within(dialog).getByText(i18n.t("staff.all_regions_hint"))).toBeInTheDocument();
+    await submit();
+    await waitFor(() =>
+      expect(spy).toHaveBeenCalledWith(
+        expect.objectContaining({ all_regions: true, region_ids: [] }),
+      ),
+    );
+  });
+
   it("USER_ALREADY_EXISTS: подсвечивает занятый логин", async () => {
     const { dialog, user, fill, submit } = await setup();
     await fill({

@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import {
   type AnyPgColumn,
   bigint,
+  boolean,
   check,
   index,
   integer,
@@ -54,6 +55,11 @@ export const users = pgTable(
     /** Хеш argon2id в PHC-формате; сам пароль нигде не хранится. */
     passwordHash: text(),
     passwordChangedAt: timestamptz(),
+    /**
+     * Менеджер или утверждающий видит все регионы, включая добавленные позже: `user_regions` у него
+     * заполнены всеми регионами, а новый регион назначается ему при создании. Суперадмину не нужен.
+     */
+    allRegions: boolean().notNull().default(false),
     /** Язык интерфейса и уведомлений; у оператора берётся из Telegram. */
     locale: localeEnum().notNull().default(Locale.Ru),
     /** Неудачные попытки входа подряд; сбрасывается при успешном входе (BE-1.04). */

@@ -97,7 +97,9 @@ export function assertCreateBody(body: CreateOfficeUserRequest): void {
   }
   if (!body.email.includes("@")) bad("email", "invalid_format");
   const regionIds = body.region_ids ?? [];
-  if (body.role !== "super" && regionIds.length === 0) bad("region_ids", "too_small");
+  if (body.role !== "super" && !body.all_regions && regionIds.length === 0) {
+    bad("region_ids", "too_small");
+  }
   if (!knownRegionIds(regionIds)) bad("region_ids", "invalid_value");
   if (issues.length > 0) throw validationError(issues);
 }

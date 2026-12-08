@@ -36,6 +36,7 @@ export function createStaffSchema(t: TFunction) {
         .pipe(z.email(t("staff.email_invalid"))),
       role: z.enum(ADMIN_ROLES),
       region_ids: z.array(z.string()),
+      all_regions: z.boolean(),
       language: z.enum(["ru", "uz", "en"]),
       password: z
         .string()
@@ -43,7 +44,7 @@ export function createStaffSchema(t: TFunction) {
         .max(PASSWORD_MAX_LENGTH, t("staff.password_max", { count: PASSWORD_MAX_LENGTH })),
     })
     .superRefine((value, context) => {
-      if (value.role !== "super" && value.region_ids.length === 0) {
+      if (value.role !== "super" && !value.all_regions && value.region_ids.length === 0) {
         context.addIssue({
           code: "custom",
           path: ["region_ids"],

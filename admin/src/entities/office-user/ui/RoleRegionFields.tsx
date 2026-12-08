@@ -9,21 +9,27 @@ import { RolePicker } from "./RolePicker";
 interface RoleRegionFieldsProps {
   role: AdminRole;
   regionIds: readonly string[];
+  /** «Все регионы» у менеджера или утверждающего. */
+  allRegions: boolean;
   onRoleChange: (role: AdminRole) => void;
   onRegionsChange: (ids: string[]) => void;
+  onAllRegionsChange: (next: boolean) => void;
   /** Текст ошибки поля регионов (клиентская проверка или ответ сервера). */
   regionsError?: string;
 }
 
 /**
- * Роль и регионы сотрудника (RolesAssign): менеджеру и утверждающему нужен хотя бы один регион,
+ * Роль и регионы сотрудника (RolesAssign): менеджеру и утверждающему нужен хотя бы один регион
+ * или «Все регионы» (включая добавленные позже),
  * суперадмину регионы не назначаются — вместо них предупреждение о полном доступе.
  */
 export function RoleRegionFields({
   role,
   regionIds,
+  allRegions,
   onRoleChange,
   onRegionsChange,
+  onAllRegionsChange,
   regionsError,
 }: RoleRegionFieldsProps) {
   const { t } = useTranslation();
@@ -41,6 +47,8 @@ export function RoleRegionFields({
         regions={regions.data}
         value={regionIds}
         onChange={onRegionsChange}
+        allRegions={allRegions}
+        onAllRegionsChange={onAllRegionsChange}
         invalid={regionsError !== undefined}
       />
     );
@@ -57,6 +65,9 @@ export function RoleRegionFields({
         <div className="flex flex-col gap-2">
           <span className="text-label text-text-secondary">{t("staff.regions_label")}</span>
           {regionsBody}
+          {allRegions ? (
+            <p className="text-label text-text-secondary">{t("staff.all_regions_hint")}</p>
+          ) : null}
           {regionsError ? (
             <p role="alert" className="text-label text-brand-red">
               {regionsError}

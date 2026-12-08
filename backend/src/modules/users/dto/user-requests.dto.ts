@@ -10,6 +10,7 @@ import {
   LoginSchema,
   NewPasswordSchema,
   RegionIdsSchema,
+  AllRegionsSchema,
 } from './user-input.schemas';
 
 export const ListUsersQuerySchema = PaginationQuerySchema.extend({
@@ -42,6 +43,7 @@ export const CreateUserRequestSchema = z
     email: EmailSchema,
     role: OfficeRoleSchema,
     region_ids: RegionIdsSchema.default([]),
+    all_regions: AllRegionsSchema.default(false),
     language: z.enum(Locale).default(Locale.Ru).meta({
       description: 'Язык интерфейса и писем, по умолчанию `ru`.',
       example: Locale.Ru,
@@ -61,6 +63,7 @@ export const UpdateUserRequestSchema = z
     email: EmailSchema.optional(),
     role: OfficeRoleSchema.optional(),
     region_ids: RegionIdsSchema.optional(),
+    all_regions: AllRegionsSchema.optional(),
     status: OfficeUserStatusSchema.optional(),
     language: z
       .enum(Locale)

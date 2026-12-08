@@ -116,6 +116,7 @@ export class RegionsAdminService {
         },
         tx,
       );
+      await this.repository.assignToAllRegionsUsers(created, actor.actorId, tx);
       await this.audit.record(
         {
           actor,

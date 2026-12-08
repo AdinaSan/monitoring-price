@@ -161,6 +161,8 @@
     "created": "Team member “{{name}}” created",
     "updated": "Changes for “{{name}}” saved",
     "regions_label": "Regions they work with",
+    "all_regions": "All regions",
+    "all_regions_hint": "Access to every region, including ones added later.",
     "regions_required": "Select at least one region",
     "super_title": "Full access",
     "super_text": "A super admin sees and changes everything, including other team members’ roles. Changes are recorded in the audit log.",

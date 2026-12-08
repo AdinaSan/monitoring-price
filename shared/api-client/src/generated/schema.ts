@@ -468,7 +468,7 @@ export interface paths {
          *
          *     - Кто вызывает: суперадмин (`users.manage`), экран «Роли».
          *     - Логин и почта уникальны (без учёта регистра) — иначе 409 `USER_ALREADY_EXISTS` с `details.field`.
-         *     - Менеджеру и утверждающему нужен хотя бы один действующий регион (422 `VALIDATION_FAILED`, поле `region_ids`); суперадмину регионы не назначаются.
+         *     - Менеджеру и утверждающему нужен хотя бы один действующий регион (422 `VALIDATION_FAILED`, поле `region_ids`), либо `all_regions: true` — «Все регионы»: доступ ко всем действующим регионам, новый регион назначается ему автоматически при создании; суперадмину регионы не назначаются.
          *     - Пароль проверяется по политике (422 `PASSWORD_POLICY_VIOLATION`), хранится только хеш argon2id.
          *     - Побочные эффекты: запись в журнал аудита (`users`, `create`) без пароля.
          */
@@ -4790,7 +4790,7 @@ export interface components {
              */
             language: "ru" | "uz" | "en";
             /**
-             * @description `true` — все регионы (суперадмин), тогда `regions` пуст.
+             * @description `true` — все регионы, включая добавленные позже: у суперадмина всегда (тогда `regions` пуст), у менеджера и утверждающего — если включено «Все регионы» (тогда в `regions` все действующие регионы).
              * @example false
              */
             all_regions: boolean;
@@ -4888,12 +4888,18 @@ export interface components {
              */
             role: "manager" | "approver" | "super";
             /**
-             * @description Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один; для суперадмина игнорируется (все регионы).
+             * @description Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один, если не включено `all_regions`; при `all_regions: true` и для суперадмина игнорируется (все регионы).
              * @example [
              *       "0194a1b2-0000-7000-8000-000000000001"
              *     ]
              */
             region_ids?: string[];
+            /**
+             * @description «Все регионы» для менеджера или утверждающего: доступ ко всем действующим регионам, в том числе к добавленным позже; `region_ids` тогда не нужен. Суперадмину не нужен (у него и так все регионы, флаг игнорируется).
+             * @default false
+             * @example false
+             */
+            all_regions: boolean;
             /**
              * @description Язык интерфейса и писем, по умолчанию `ru`.
              * @default ru
@@ -4927,12 +4933,17 @@ export interface components {
              */
             role?: "manager" | "approver" | "super";
             /**
-             * @description Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один; для суперадмина игнорируется (все регионы).
+             * @description Регионы сотрудника (id из `GET /admin/regions`). Для менеджера и утверждающего — минимум один, если не включено `all_regions`; при `all_regions: true` и для суперадмина игнорируется (все регионы).
              * @example [
              *       "0194a1b2-0000-7000-8000-000000000001"
              *     ]
              */
             region_ids?: string[];
+            /**
+             * @description «Все регионы» для менеджера или утверждающего: доступ ко всем действующим регионам, в том числе к добавленным позже; `region_ids` тогда не нужен. Суперадмину не нужен (у него и так все регионы, флаг игнорируется).
+             * @example false
+             */
+            all_regions?: boolean;
             /**
              * @description `active` — может входить; `disabled` — доступ отключён, все сеансы завершены, данные сохранены.
              * @example active
@@ -7345,7 +7356,7 @@ export interface components {
              *     - `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold
              *     - `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})
              *     - `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}
-             *     - `category_created` — Категории «{name}» нет в справочнике — она будет создана при применении / «{name}» toifasi maʼlumotnomada yöq — yuklash qöllanganda yaratiladi / Category “{name}” is not in the catalogue — it will be created on apply
+             *     - `category_created` — Категории «{name}» нет в справочнике — она будет создана при применении / «{name}» toifasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi / Category “{name}” is not in the catalogue — it will be created on apply
              *     - `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty
              *     - `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current
              *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header

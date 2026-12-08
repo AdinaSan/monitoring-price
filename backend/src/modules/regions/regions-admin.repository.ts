@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, max, type SQL, sql } from 'drizzle-orm';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database, DbExecutor } from '../../database/database.types';
-import { regions } from '../../database/schema';
+import { regions, userRegions, users } from '../../database/schema';
 import type { RegionScope } from '../access/region-scope';
 import {
   type RecordStatus,
@@ -67,6 +67,29 @@ export class RegionsAdminRepository {
       throw new Error('Region insert returned no row');
     }
     return row.id;
+  }
+
+  /** Новый регион сразу виден сотрудникам с «Все регионы» (`users.all_regions`). */
+  async assignToAllRegionsUsers(
+    regionId: string,
+    actorId: string,
+    executor: DbExecutor,
+  ): Promise<void> {
+    const holders = await executor
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.allRegions, true));
+    if (holders.length === 0) return;
+    await executor
+      .insert(userRegions)
+      .values(
+        holders.map((user) => ({
+          userId: user.id,
+          regionId,
+          createdBy: actorId,
+        })),
+      )
+      .onConflictDoNothing();
   }
 
   async update(

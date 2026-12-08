@@ -28,6 +28,7 @@ export type UserPatch = Partial<
     | 'role'
     | 'status'
     | 'locale'
+    | 'allRegions'
     | 'passwordHash'
     | 'passwordChangedAt'
     | 'failedLoginCount'

@@ -161,6 +161,8 @@
     "created": "«{{name}}» xodimi yaratildi",
     "updated": "«{{name}}» uçun özgarişlar saqlandi",
     "regions_label": "Işlaydigan hududlar",
+    "all_regions": "Barça hududlar",
+    "all_regions_hint": "Barça hududlarga kiriş, keyin qöşiladiganlariga ham.",
     "regions_required": "Kamida bitta hududni tanlang",
     "super_title": "Töliq ruxsat",
     "super_text": "Superadmin hamma narsani köradi va özgartiradi, boşqa xodimlar rollarini ham. Özgarişlar audit jurnaliga yoziladi.",

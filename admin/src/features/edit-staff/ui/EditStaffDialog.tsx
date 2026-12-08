@@ -27,18 +27,20 @@ export function EditStaffDialog({ user, onClose }: EditStaffDialogProps) {
   const update = useUpdateStaff();
   const [role, setRole] = useState<AdminRole>(user.role);
   const [regionIds, setRegionIds] = useState<string[]>(user.regions.map((region) => region.id));
+  const [allRegions, setAllRegions] = useState(user.role !== "super" && user.all_regions);
   const [regionsError, setRegionsError] = useState<string | undefined>();
   const [rootError, setRootError] = useState<string | null>(null);
 
   const handleSubmit = () => {
     setRootError(null);
-    if (role !== "super" && regionIds.length === 0) {
+    if (role !== "super" && !allRegions && regionIds.length === 0) {
       setRegionsError(t("staff.regions_required"));
       return;
     }
     setRegionsError(undefined);
-    const body: UpdateOfficeUserRequest =
-      role === "super" ? { role } : { role, region_ids: regionIds };
+    let body: UpdateOfficeUserRequest = { role, all_regions: true };
+    if (role === "super") body = { role };
+    else if (!allRegions) body = { role, all_regions: false, region_ids: regionIds };
     update.mutate(
       { id: user.id, body },
       {
@@ -91,8 +93,10 @@ export function EditStaffDialog({ user, onClose }: EditStaffDialogProps) {
         <RoleRegionFields
           role={role}
           regionIds={regionIds}
+          allRegions={allRegions}
           onRoleChange={setRole}
           onRegionsChange={setRegionIds}
+          onAllRegionsChange={setAllRegions}
           regionsError={regionsError}
         />
       </form>
