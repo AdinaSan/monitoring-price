@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
+import type { Logger } from 'drizzle-orm/logger';
 import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { DB_CASING, MIGRATIONS_FOLDER } from '../database.constants';
@@ -19,11 +20,16 @@ export interface MigratedTestDatabase {
 /**
  * PostgreSQL в памяти (PGlite, та же major-версия, что в production) с применёнными
  * миграциями из backend/drizzle — для тестов схемы и сидеров без Docker.
+ * `logger` — журнал SQL Drizzle (профилирование запросов, test/perf); миграции он не видит.
  */
-export async function createMigratedTestDatabase(): Promise<MigratedTestDatabase> {
+export async function createMigratedTestDatabase(
+  logger?: Logger,
+): Promise<MigratedTestDatabase> {
   const client = new PGlite();
-  const db = drizzle({ client, schema, casing: DB_CASING });
-  await migrate(db, { migrationsFolder: MIGRATIONS_PATH });
+  await migrate(drizzle({ client, schema, casing: DB_CASING }), {
+    migrationsFolder: MIGRATIONS_PATH,
+  });
+  const db = drizzle({ client, schema, casing: DB_CASING, logger });
   return { db, client, close: () => client.close() };
 }
 

@@ -39,9 +39,14 @@ export interface DbTestApp {
   close(): Promise<void>;
 }
 
-/** Приложение целиком на PostgreSQL в памяти (PGlite) с тестовыми сотрудниками и управляемыми часами. */
-export async function createDbTestApp(): Promise<DbTestApp> {
-  const database = await createMigratedTestDatabase();
+/**
+ * Приложение целиком на PostgreSQL в памяти (PGlite) с тестовыми сотрудниками и управляемыми часами.
+ * `prepared` — заранее созданная БД (профилирование подключает журнал SQL, test/perf).
+ */
+export async function createDbTestApp(
+  prepared?: MigratedTestDatabase,
+): Promise<DbTestApp> {
+  const database = prepared ?? (await createMigratedTestDatabase());
   const fixtures = await seedAdminFixtures(database.db);
   const clock = new FakeClock(new Date());
   const mail = new CapturingMailTransport();
