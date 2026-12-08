@@ -53,8 +53,7 @@
     "busy": "Занят",
     "yours": "Ваш",
     "released_in": "Освободится через {{minutes}} мин",
-    "edited_office": "изменено офисом",
-    "stage3": "этап 3"
+    "edited_office": "изменено офисом"
   },
   "row_status": {
     "not_marked": "Не отмечено",

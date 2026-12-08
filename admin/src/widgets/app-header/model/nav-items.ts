@@ -7,8 +7,6 @@ import { ROUTES } from "@/shared/config/routes";
 export interface NavItem {
   route: GuardedRoute;
   labelKey: ParseKeys;
-  /** Раздел следующего этапа: рядом с названием метка «этап 3». */
-  stage?: boolean;
 }
 
 /** Основные разделы шапки (AdminHeader). Настройки и роли — в меню аккаунта. */
@@ -18,7 +16,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { route: ROUTES.photos, labelKey: "nav.photos" },
   { route: ROUTES.export, labelKey: "common.export" },
   { route: ROUTES.operators, labelKey: "nav.operators" },
-  { route: ROUTES.indexes, labelKey: "nav.indexes", stage: true },
+  { route: ROUTES.indexes, labelKey: "nav.indexes" },
 ];
 
 /** Разделы, доступные пользователю по `Me.permissions`. */

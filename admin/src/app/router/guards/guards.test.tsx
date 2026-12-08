@@ -71,7 +71,7 @@ describe("права на разделы", () => {
     expect(nav).not.toHaveTextContent(i18n.t("nav.operators"));
   });
 
-  it("менеджер видит «Операторов» и «Индексы» (этап 3) по матрице прав", async () => {
+  it("менеджер видит «Операторов» и «Индексы» по матрице прав", async () => {
     await signIn("d.yusupova");
     renderRoutes(routes, "/review");
     await screen.findByText("review-page");

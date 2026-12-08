@@ -28,6 +28,8 @@ RUN --mount=type=cache,target=/root/.bun/install/cache \
 COPY shared shared
 COPY admin admin
 COPY web-app web-app
+# Статьи «Обучения» — Markdown; если .dockerignore их отрежет, раздел соберётся пустым. Падаем сразу.
+RUN ls admin/src/pages/help/content/ru/*.md >/dev/null
 # build включает tsc -b и (для Mini App) проверку бюджета размера бандла
 RUN bun run --cwd admin build && bun run --cwd web-app build
 

@@ -53,8 +53,7 @@
     "busy": "Band",
     "yours": "Sizniki",
     "released_in": "{{minutes}} daqiqadan keyin böşaydi",
-    "edited_office": "ofis tomonidan özgartirildi",
-    "stage3": "3-bosqiç"
+    "edited_office": "ofis tomonidan özgartirildi"
   },
   "row_status": {
     "not_marked": "Belgilanmagan",

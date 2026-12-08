@@ -11,7 +11,7 @@ interface NavLinksProps {
   onNavigate?: () => void;
 }
 
-/** Разделы по правам пользователя: активный подчёркнут и жирный, метка «этап 3» у будущих разделов. */
+/** Разделы по правам пользователя: активный подчёркнут и жирный. */
 export function NavLinks({ layout, onNavigate }: NavLinksProps) {
   const { t } = useTranslation();
   const items = visibleNavItems(useSession());
@@ -45,11 +45,6 @@ export function NavLinks({ layout, onNavigate }: NavLinksProps) {
           }
         >
           {t(item.labelKey)}
-          {item.stage ? (
-            <span className="rounded-tag bg-surface-2 px-1.5 text-caption text-text-secondary">
-              {t("status.stage3")}
-            </span>
-          ) : null}
         </NavLink>
       ))}
     </nav>

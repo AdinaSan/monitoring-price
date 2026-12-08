@@ -53,8 +53,7 @@
     "busy": "Busy",
     "yours": "Yours",
     "released_in": "Free in {{minutes}} min",
-    "edited_office": "edited by office",
-    "stage3": "stage 3"
+    "edited_office": "edited by office"
   },
   "row_status": {
     "not_marked": "Not marked",

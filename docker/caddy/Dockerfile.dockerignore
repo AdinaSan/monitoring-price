@@ -16,5 +16,7 @@
 **/.env.*
 !**/.env.example
 **/*.md
+# Статьи раздела «Обучение» собираются в админку (import.meta.glob) — без них раздел пустой.
+!admin/src/pages/help/content/**/*.md
 web-app/playwright-report
 web-app/test-results
