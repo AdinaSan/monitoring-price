@@ -133,6 +133,7 @@ describe('Query profiling (BE-6.03, CMN-6.05)', () => {
         volumes,
         sizes,
         process.env.PERF_PLANS === 'all',
+        process.env.PERF_DATABASE_URL ? 'PostgreSQL' : 'PGlite',
       );
       writeFileSync(REPORT_PATH, report);
       process.stdout.write(`\nPerf report: ${REPORT_PATH}\n`);

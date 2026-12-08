@@ -6,29 +6,18 @@ import { DomainEventBus } from '../../common/events/domain-event-bus';
 import type { DomainEvent } from '../../common/events/domain-events';
 import { Clock } from '../../common/time/clock';
 import type { DbExecutor } from '../../database/database.types';
-import { FOREIGN_REGION_REASON, RegionScope } from '../access/region-scope';
+import { RegionScope } from '../access/region-scope';
 import { taskChanged } from '../app-rows/domain/collection-events';
 import { PiService } from '../pi/pi.service';
 import { approveBlock, sendBlock } from './domain/market-rules';
-import {
-  type BulkAccept,
-  type BulkAcceptResult,
-  BulkItemOutcome,
-} from './dto/review-actions.dto';
+import { BulkAcceptService } from './bulk-accept.service';
+import type { BulkAccept, BulkAcceptResult } from './dto/review-actions.dto';
 import { ApproveBlock } from './review.enums';
 import {
   type ReviewTask,
   ReviewWritesRepository,
 } from './review-writes.repository';
-import { stateOf } from './review-row-state';
-import {
-  type Reviewer,
-  RowReviewService,
-  TASK_VERSION_REASON,
-} from './row-review.service';
-
-/** Не найдено при «Принять выбранные». */
-const NOT_FOUND_REASON = 'not_found';
+import { type Reviewer, TASK_VERSION_REASON } from './row-review.service';
 
 /**
  * Маркет в проверке (BE-5.05, BE-5.06): «Принять выбранные», передача на утверждение,
@@ -38,22 +27,18 @@ const NOT_FOUND_REASON = 'not_found';
 export class MarketReviewService {
   constructor(
     private readonly writes: ReviewWritesRepository,
-    private readonly rows: RowReviewService,
+    private readonly bulk: BulkAcceptService,
     private readonly pi: PiService,
     private readonly bus: DomainEventBus,
     private readonly clock: Clock,
   ) {}
 
-  /** Каждая строка — своя транзакция: конфликт одной не отменяет остальные. */
-  async acceptBulk(
+  /** «Принять выбранные»: пакетом в одной транзакции (`BulkAcceptService`). */
+  acceptBulk(
     request: BulkAccept,
     reviewer: Reviewer,
   ): Promise<BulkAcceptResult> {
-    const results: BulkAcceptResult['results'] = [];
-    for (const item of request.items) {
-      results.push(await this.acceptOne(item, reviewer));
-    }
-    return { results };
+    return this.bulk.accept(request, reviewer);
   }
 
   async sendToApproval(
@@ -137,59 +122,6 @@ export class MarketReviewService {
       ? await this.writes.reviewers(task.id)
       : new Set<string>();
     return approveBlock(task, approverId, reviewers);
-  }
-
-  private async acceptOne(
-    item: BulkAccept['items'][number],
-    reviewer: Reviewer,
-  ): Promise<BulkAcceptResult['results'][number]> {
-    const skipped = (reason: string) => ({
-      row_id: item.row_id,
-      outcome: BulkItemOutcome.Skipped,
-      reason,
-      row: null,
-    });
-    try {
-      const { state, events } = await this.writes.transaction((tx) =>
-        this.rows.acceptIn(
-          tx,
-          item.row_id,
-          { version: item.version },
-          reviewer,
-        ),
-      );
-      await this.bus.publish(...events);
-      return {
-        row_id: item.row_id,
-        outcome: BulkItemOutcome.Accepted,
-        reason: null,
-        row: state,
-      };
-    } catch (error) {
-      if (!(error instanceof DomainException)) throw error;
-      if (error.code === ErrorCode.ROW_VERSION_CONFLICT) {
-        const [current] = await this.writes.transaction((tx) =>
-          this.writes.lockRows(tx, [item.row_id]),
-        );
-        return {
-          row_id: item.row_id,
-          outcome: BulkItemOutcome.Conflict,
-          reason: null,
-          row: current === undefined ? null : stateOf(current.row),
-        };
-      }
-      if (error.code === ErrorCode.NOT_FOUND) return skipped(NOT_FOUND_REASON);
-      if (error.code === ErrorCode.FORBIDDEN)
-        return skipped(FOREIGN_REGION_REASON);
-      const reason =
-        error.details !== null && 'reason' in error.details
-          ? error.details.reason
-          : undefined;
-      if (error.code === ErrorCode.CONFLICT && typeof reason === 'string') {
-        return skipped(reason);
-      }
-      throw error;
-    }
   }
 
   private async lockTask(

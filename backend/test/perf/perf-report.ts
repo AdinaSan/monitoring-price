@@ -61,12 +61,13 @@ export function perfReport(
   volumes: PerfVolumes,
   tableSizes: Readonly<Record<string, number>>,
   allPlans = false,
+  engine = 'PGlite',
 ): string {
   const sizes = Object.entries(tableSizes)
     .map(([table, rows]) => `${table}: ${String(rows)}`)
     .join(', ');
   return [
-    '# Профилирование запросов (PGlite)',
+    `# Профилирование запросов (${engine})`,
     '',
     `Объёмы: ${JSON.stringify(volumes)}`,
     '',

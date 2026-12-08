@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BulkAcceptService } from './bulk-accept.service';
 import { AppRowsModule } from '../app-rows/app-rows.module';
 import { PiModule } from '../pi/pi.module';
 import { RowHistoryModule } from '../row-history/row-history.module';
@@ -20,6 +21,7 @@ import { RowReviewService } from './row-review.service';
     ReviewQueriesService,
     RowReviewService,
     MarketReviewService,
+    BulkAcceptService,
   ],
 })
 export class ReviewModule {}

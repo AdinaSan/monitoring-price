@@ -3,7 +3,7 @@ import { and, count, eq, inArray, sql } from 'drizzle-orm';
 import {
   type MarketStatus,
   RowEventAction,
-  type RowStatus,
+  RowStatus,
 } from '../../common/enums';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database, DbExecutor } from '../../database/database.types';
@@ -105,6 +105,29 @@ export class ReviewWritesRepository {
       .returning();
     if (row === undefined) throw new Error(`Row ${rowId} was not updated`);
     return row;
+  }
+
+  /**
+   * «Принять выбранные» одним запросом (BE-6.03): статус «Проверено офисом», кто и когда
+   * проверил, версия +1 — как `updateRow` с `reviewed`, но для всех строк сразу.
+   */
+  async acceptRows(
+    tx: DbExecutor,
+    rowIds: readonly string[],
+    actor: { actorId: string; now: Date },
+  ) {
+    if (rowIds.length === 0) return [];
+    return tx
+      .update(taskRows)
+      .set({
+        status: RowStatus.OfficeChecked,
+        reviewedBy: actor.actorId,
+        reviewedAt: actor.now,
+        updatedAt: actor.now,
+        version: sql`${taskRows.version} + 1`,
+      })
+      .where(inArray(taskRows.id, [...rowIds]))
+      .returning();
   }
 
   async setTask(
