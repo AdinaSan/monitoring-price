@@ -96,18 +96,24 @@ export class WavePlanner {
     basketId: string,
     now: Date,
   ): Promise<BasketPreview | undefined> {
-    const [row] = await this.repository.candidates(basketId);
-    if (row === undefined) {
-      return undefined;
-    }
-    const input = planningInputOf(row);
-    return {
-      row,
-      blockers: blockersOf(row),
-      preview:
-        input === null
-          ? null
-          : previewWindow(input, now, this.config.get('APP_TZ')),
-    };
+    const [found] = await this.previewMany(now, [basketId]);
+    return found;
+  }
+
+  /** Превью ближайших волн сразу нескольких корзин (все, если `basketIds` не задан) — без запроса на каждую. */
+  async previewMany(
+    now: Date,
+    basketIds?: readonly string[],
+  ): Promise<BasketPreview[]> {
+    const timeZone = this.config.get('APP_TZ');
+    const rows = await this.repository.candidates(basketIds);
+    return rows.map((row) => {
+      const input = planningInputOf(row);
+      return {
+        row,
+        blockers: blockersOf(row),
+        preview: input === null ? null : previewWindow(input, now, timeZone),
+      };
+    });
   }
 }

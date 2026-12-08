@@ -28,6 +28,11 @@ import { RequirePermissions } from '../access/decorators/require-permissions.dec
 import { Permission } from '../access/permission.enum';
 import { type Basket, BasketPageSchema, BasketSchema } from './dto/basket.dto';
 import {
+  BASKET_OWNER_CANDIDATES_EXAMPLE,
+  type BasketOwnerCandidateList,
+  BasketOwnerCandidateListSchema,
+} from './dto/basket-owners.dto';
+import {
   BasketIdParamSchema,
   type CreateBasketRequest,
   CreateBasketRequestSchema,
@@ -72,6 +77,23 @@ export class BasketsController {
     @Query({ schema: ListBasketsQuerySchema }) query: ListBasketsQuery,
   ): Promise<Paginated<Basket>> {
     return this.baskets.list(query);
+  }
+
+  /** Объявлен раньше `:id`, иначе `owner-candidates` разбирался бы как id корзины. */
+  @Get('owner-candidates')
+  @RequirePermissions(Permission.SettingsManage)
+  @ApiOperation({
+    summary: 'Кандидаты в ответственные за корзину',
+    description: BASKETS_DOCS.ownerCandidates,
+  })
+  @ApiOkResponse({
+    description: 'Сотрудники офиса.',
+    standardSchema: BasketOwnerCandidateListSchema,
+    example: BASKET_OWNER_CANDIDATES_EXAMPLE,
+  })
+  @ApiStandardErrors()
+  ownerCandidates(): Promise<BasketOwnerCandidateList> {
+    return this.baskets.ownerCandidates();
   }
 
   @Get(':id')

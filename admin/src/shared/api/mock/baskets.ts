@@ -19,6 +19,7 @@ type BasketHandlers = Pick<
   AdminApi,
   | "listBaskets"
   | "getBasket"
+  | "listBasketOwnerCandidates"
   | "createBasket"
   | "updateBasket"
   | "archiveBasket"
@@ -84,6 +85,14 @@ export function createBasketHandlers(
         .sort((a, b) => a.code.localeCompare(b.code))
         .map((item) => viewBasket(item, locations));
       return paginate(found, query.page, query.page_size);
+    },
+    listBasketOwnerCandidates: async () => {
+      await ctx.pause();
+      requireSuper(ctx);
+      return ctx.users
+        .filter((item) => item.user.status === "active")
+        .map(({ user }) => ({ id: user.id, full_name: user.full_name, role: user.role }))
+        .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"));
     },
     getBasket: async (id) => {
       await ctx.pause();

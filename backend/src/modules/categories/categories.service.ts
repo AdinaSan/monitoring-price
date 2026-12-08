@@ -68,6 +68,7 @@ export class CategoriesService {
     const { rows, total } = await this.repository.list({
       search: query.q,
       productGroup: query.product_group,
+      ids: query.ids,
       archive: query.archive,
       limit: query.page_size,
       offset: toPaginationOffset(query),

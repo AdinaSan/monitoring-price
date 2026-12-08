@@ -192,6 +192,7 @@ export function createLocationHandlers(
       const found = state.chains
         .filter((chain) => matchesArchive(chain.archivedAt, query.status))
         .filter((chain) => !query.kind || chain.kind === query.kind)
+        .filter((chain) => !query.ids || query.ids.split(",").includes(chain.id))
         .filter((chain) => matchesText(query.q, chain.name))
         .map((chain) => viewChain(state, chain));
       return paginate(found, query.page, query.page_size);

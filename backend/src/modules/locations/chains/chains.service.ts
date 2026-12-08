@@ -68,6 +68,7 @@ export class ChainsService {
     const { rows, total } = await this.repository.list({
       kind: query.kind,
       search: query.q,
+      ids: query.ids,
       status: query.status,
       limit: query.page_size,
       offset: toPaginationOffset(query),

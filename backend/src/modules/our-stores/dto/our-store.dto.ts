@@ -26,8 +26,12 @@ export const OUR_STORE_EXAMPLE = {
   name: 'Korzinka Чиланзар',
   city_id: CITY_EXAMPLE.id,
   city_name_ru: CITY_EXAMPLE.name_ru,
+  city_name_uz: CITY_EXAMPLE.name_uz,
+  city_name_en: CITY_EXAMPLE.name_en,
   region_id: REGION_EXAMPLE.id,
   region_name_ru: REGION_EXAMPLE.name_ru,
+  region_name_uz: REGION_EXAMPLE.name_uz,
+  region_name_en: REGION_EXAMPLE.name_en,
   address: 'г. Ташкент, ул. Бунёдкор, 12',
   archived_at: null,
   paired_stores_count: 2,
@@ -74,6 +78,16 @@ export const OurStoreSchema = z
       description: 'Название города на русском.',
       example: OUR_STORE_EXAMPLE.city_name_ru,
     }),
+    city_name_uz: z.string().meta({
+      description:
+        'Название города на узбекском (латиница; если перевода нет — русское название).',
+      example: OUR_STORE_EXAMPLE.city_name_uz,
+    }),
+    city_name_en: z.string().meta({
+      description:
+        'Название города на английском (если перевода нет — русское название).',
+      example: OUR_STORE_EXAMPLE.city_name_en,
+    }),
     region_id: z.uuid().meta({
       description: 'Регион магазина (по городу).',
       example: OUR_STORE_EXAMPLE.region_id,
@@ -81,6 +95,14 @@ export const OurStoreSchema = z
     region_name_ru: z.string().meta({
       description: 'Название региона на русском.',
       example: OUR_STORE_EXAMPLE.region_name_ru,
+    }),
+    region_name_uz: z.string().meta({
+      description: 'Название региона на узбекском (латиница).',
+      example: OUR_STORE_EXAMPLE.region_name_uz,
+    }),
+    region_name_en: z.string().meta({
+      description: 'Название региона на английском.',
+      example: OUR_STORE_EXAMPLE.region_name_en,
     }),
     address: z.string().nullable().meta({
       description: 'Адрес; `null` — не указан.',

@@ -15,6 +15,7 @@ export type BasketStore = Schemas["BasketStore"];
 export type BasketStorePage = Schemas["BasketStorePage"];
 export type BasketStoreSelection = Schemas["BasketStoreSelection"];
 export type BasketStoresChange = Schemas["BasketStoresChange"];
+export type BasketOwnerCandidate = Schemas["BasketOwnerCandidate"];
 export type BasketsQuery = NonNullable<operations["basketsList"]["parameters"]["query"]>;
 export type BasketStoresQuery = NonNullable<operations["basketLinksStores"]["parameters"]["query"]>;
 export type Frequency = BasketSchedule["frequency"];

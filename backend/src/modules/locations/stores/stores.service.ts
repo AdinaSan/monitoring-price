@@ -23,8 +23,14 @@ import type {
   StoreDetail,
   UpdateStoreRequest,
 } from './dto/store.dto';
-import { AUDITED_FIELDS, auditState, toStore } from './stores.mapper';
+import {
+  AUDITED_FIELDS,
+  auditState,
+  toBoundBasket,
+  toStore,
+} from './stores.mapper';
 import { StorePairValidator } from './store-pair.validator';
+import { StoresBoundBasketsRepository } from './stores-bound-baskets.repository';
 import { type StoreRow, StoresRepository } from './stores.repository';
 
 /**
@@ -36,6 +42,7 @@ import { type StoreRow, StoresRepository } from './stores.repository';
 export class StoresService {
   constructor(
     private readonly repository: StoresRepository,
+    private readonly boundBaskets: StoresBoundBasketsRepository,
     private readonly pairs: StorePairValidator,
     private readonly audit: AuditService,
     private readonly clock: Clock,
@@ -76,7 +83,10 @@ export class StoresService {
 
   async get(id: string, admin: AdminPrincipal): Promise<StoreDetail> {
     const row = await this.getRow(id, admin);
-    return { ...toStore(row), baskets: await this.repository.boundBaskets(id) };
+    return {
+      ...toStore(row),
+      baskets: (await this.boundBaskets.list(id)).map(toBoundBasket),
+    };
   }
 
   async create(

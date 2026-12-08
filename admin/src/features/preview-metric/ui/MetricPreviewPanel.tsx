@@ -34,7 +34,7 @@ export function MetricPreviewPanel({
   const preview = usePreviewMetric();
   const [picked, setPicked] = useState<string | null>(null);
   const [official, setOfficial] = useState(false);
-  const lookups = usePreviewLookups(level === "sku");
+  const lookups = usePreviewLookups(preview.data?.items);
   const { reset } = preview;
   useEffect(() => reset(), [formula, level, reset]);
 

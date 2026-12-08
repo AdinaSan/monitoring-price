@@ -4,6 +4,8 @@ export const basketKeys = {
   list: (query: object) => ["baskets", "list", query] as const,
   one: (id: string) => ["baskets", "one", id] as const,
   nextWave: (id: string) => ["baskets", "next-wave", id] as const,
+  nextWaves: (ids: readonly string[]) => ["baskets", "next-waves", ids] as const,
+  owners: ["baskets", "owners"] as const,
   competitors: (id: string) => ["baskets", "competitors", id] as const,
   stores: (id: string, query: object) => ["baskets", "stores", id, query] as const,
   regionStores: (id: string) => ["baskets", "region-stores", id] as const,

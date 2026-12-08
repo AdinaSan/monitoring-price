@@ -28,6 +28,25 @@ export function useNextWave(id: string) {
   return useQuery({ queryKey: basketKeys.nextWave(id), queryFn: () => adminApi.getNextWave(id) });
 }
 
+/** Следующие волны корзин списка одним запросом (`GET /admin/waves/next`) — вместо запроса на каждую строку. */
+export function useNextWaves(ids: readonly string[]) {
+  return useQuery({
+    queryKey: basketKeys.nextWaves(ids),
+    queryFn: () => adminApi.listNextWaves(ids),
+    enabled: ids.length > 0,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Сотрудники офиса для поля «Ответственный» (`GET /admin/baskets/owner-candidates`, `settings.manage`). */
+export function useBasketOwners(enabled: boolean) {
+  return useQuery({
+    queryKey: basketKeys.owners,
+    queryFn: () => adminApi.listBasketOwnerCandidates(),
+    enabled,
+  });
+}
+
 function useInvalidate() {
   const client = useQueryClient();
   return () => client.invalidateQueries({ queryKey: basketKeys.all });

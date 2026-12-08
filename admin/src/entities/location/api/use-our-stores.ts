@@ -59,15 +59,26 @@ export function useSetOurStoreArchived() {
 }
 
 /** Цены нашего магазина по позициям корзин (`GET /admin/our-stores/{id}/prices`). */
-export function useOurStorePrices(id: string, query: OurStorePricesQuery) {
+export function useOurStorePrices(id: string, query: OurStorePricesQuery, enabled = true) {
   return useQuery({
     queryKey: locationKeys.prices(id, query),
     queryFn: () => adminApi.listOurStorePrices(id, query),
     placeholderData: keepPreviousData,
+    enabled,
   });
 }
 
-/** Массовое сохранение цен одним запросом (до 500 позиций). */
+/** Позиции корзин без цены магазина (`GET /admin/our-stores/{id}/prices/missing`) — для создания цен. */
+export function useOurStorePriceGaps(id: string, query: OurStorePricesQuery, enabled: boolean) {
+  return useQuery({
+    queryKey: locationKeys.priceGaps(id, query),
+    queryFn: () => adminApi.listOurStorePriceGaps(id, query),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+/** Массовое сохранение цен одним запросом (до 500 позиций): новые создаются, существующие обновляются. */
 export function useSaveOurStorePrices(id: string) {
   const invalidate = useInvalidate();
   return useMutation({

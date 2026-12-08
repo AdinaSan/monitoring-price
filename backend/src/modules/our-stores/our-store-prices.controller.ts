@@ -35,8 +35,11 @@ import {
   type ListOurStorePricesQuery,
   ListOurStorePricesQuerySchema,
   OUR_STORE_PRICE_EXAMPLE,
+  OUR_STORE_PRICE_GAP_PAGE_EXAMPLE,
   OUR_STORE_PRICE_PAGE_EXAMPLE,
   type OurStorePrice,
+  type OurStorePriceGap,
+  OurStorePriceGapPageSchema,
   type OurStorePriceList,
   OurStorePriceListSchema,
   OurStorePricePageSchema,
@@ -69,6 +72,26 @@ export class OurStorePricesController {
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<Paginated<OurStorePrice>> {
     return this.prices.list(id, query, admin);
+  }
+
+  @Get('missing')
+  @ApiOperation({
+    summary: 'Позиции корзин без цены магазина',
+    description: OUR_STORE_PRICES_DOCS.missing,
+  })
+  @ApiOkResponse({
+    description: 'Страница позиций без цены.',
+    standardSchema: OurStorePriceGapPageSchema,
+    example: OUR_STORE_PRICE_GAP_PAGE_EXAMPLE,
+  })
+  @ApiStandardErrors(ErrorCode.NOT_FOUND)
+  listMissing(
+    @Param('id', { schema: OurStoreIdParamSchema }) id: string,
+    @Query({ schema: ListOurStorePricesQuerySchema })
+    query: ListOurStorePricesQuery,
+    @CurrentAdmin() admin: AdminPrincipal,
+  ): Promise<Paginated<OurStorePriceGap>> {
+    return this.prices.listGaps(id, query, admin);
   }
 
   @Put()

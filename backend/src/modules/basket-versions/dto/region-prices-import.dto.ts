@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ImportColumnsSchema } from '../../imports/dto/import-session.dto';
 import { xlsxUploadForm } from '../../imports/upload/xlsx-upload-form';
 
 export const RegionPricesFormSchema = xlsxUploadForm({
@@ -47,6 +48,10 @@ export const RegionPricesResultSchema = z
         }),
       )
       .meta({ description: 'Строки, которые не записаны.' }),
+    columns: ImportColumnsSchema.meta({
+      description:
+        'Сопоставление колонок файла: `mapped` — распознанные (код SAP, цена магазина, цена без акции), `ignored` — пропущенные (не загружаются), `missing` — необязательные колонки, которых нет в файле.',
+    }),
   })
   .meta({ id: 'RegionPricesResult' });
 

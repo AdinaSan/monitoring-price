@@ -72,6 +72,11 @@ export const SkuSchema = z
       description: 'Номер категорийного менеджера; `null` — не задан.',
       example: 3,
     }),
+    baskets_count: z.int().min(0).meta({
+      description:
+        'В скольких действующих (не архивных) корзинах SKU состоит в активной версии; `0` — ни в одной.',
+      example: 2,
+    }),
     archived_at: datetime().nullable().meta({
       description: 'Когда архивирован; `null` — SKU действует.',
       example: null,
@@ -108,6 +113,7 @@ export const SKU_EXAMPLE: Sku = {
   spec: null,
   ean: '4780012345011',
   km_number: 3,
+  baskets_count: 2,
   archived_at: null,
   created_at: '2026-11-02T06:00:00.000Z',
   updated_at: '2026-12-01T11:12:00.000Z',

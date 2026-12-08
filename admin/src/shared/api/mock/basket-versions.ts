@@ -15,6 +15,7 @@ type VersionHandlers = Pick<
   | "getBasketVersion"
   | "compareBasketVersions"
   | "getNextWave"
+  | "listNextWaves"
   | "generateWave"
   | "listWaves"
 >;
@@ -73,6 +74,14 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
       await ctx.pause();
       requireUser(ctx);
       return previewNextWave(find(id));
+    },
+    listNextWaves: async (basketIds) => {
+      await ctx.pause();
+      requireUser(ctx);
+      return state.baskets
+        .filter((row) => basketIds.length === 0 || basketIds.includes(row.id))
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map(previewNextWave);
     },
     generateWave: async (id) => {
       await ctx.pause();

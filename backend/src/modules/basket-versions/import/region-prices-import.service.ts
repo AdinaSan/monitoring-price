@@ -12,6 +12,7 @@ import { XlsxReader } from '../../../common/xlsx/xlsx.ports';
 import { AuditAction, AuditEntity } from '../../audit/audit.enums';
 import { AuditService } from '../../audit/audit.service';
 import { readNumber, readText } from '../../imports/cells/cell-parsers';
+import { describeColumns } from '../../imports/import-summary';
 import { readUploadTable } from '../../imports/upload/read-upload-table';
 import type { UploadedXlsxFile } from '../../imports/upload/uploaded-file';
 import { BasketVersionWriterRepository } from '../basket-version-writer.repository';
@@ -154,6 +155,7 @@ export class RegionPricesImportService {
       our_store: { id: ourStore.id, code: ourStore.code },
       updated,
       skipped,
+      columns: describeColumns(table),
     };
   }
 }

@@ -45,6 +45,8 @@ export class SkusService {
       productGroup: query.product_group,
       source: query.source,
       hasEan: query.has_ean,
+      inBaskets: query.in_baskets,
+      ids: query.ids,
       archive: query.archive,
       sort: query.sort,
       order: query.order,

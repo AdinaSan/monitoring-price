@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ArchiveFilterSchema } from '../../../common/dto/archive-filter.dto';
+import { IdsQuerySchema } from '../../../common/dto/id-list.dto';
 import { PaginationQuerySchema } from '../../../common/dto/pagination.dto';
 import { ProductGroupSchema } from '../../categories/dto/category.dto';
 import { isPackConsistent } from '../sku-rules';
@@ -58,7 +59,13 @@ export const ListSkusQuerySchema = PaginationQuerySchema.extend({
       '`false` — только без штрихкода (вкладка «Без штрихкода»), `true` — только со штрихкодом.',
     example: false,
   }),
+  in_baskets: z.stringbool().optional().meta({
+    description:
+      '`true` — только SKU, состоящие хотя бы в одной действующей (не архивной) корзине в её активной версии; `false` — только не входящие ни в одну корзину.',
+    example: true,
+  }),
   archive: ArchiveFilterSchema,
+  ids: IdsQuerySchema,
   sort: z.enum(SkuSortField).default(SkuSortField.Name).meta({
     description: 'Поле сортировки; по умолчанию наименование.',
     example: SkuSortField.Name,

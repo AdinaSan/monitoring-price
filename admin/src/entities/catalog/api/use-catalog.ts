@@ -1,6 +1,13 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   adminApi,
+  IDS_QUERY_MAX,
   type CategoriesQuery,
   type Category,
   type CreateCategoryRequest,
@@ -10,6 +17,7 @@ import {
   type UpdateCategoryRequest,
   type UpdateSkuRequest,
 } from "@/shared/api";
+import { chunk } from "@/shared/lib/chunk";
 
 export const catalogKeys = {
   categories: ["catalog", "categories"] as const,
@@ -34,6 +42,35 @@ export function useSkus(query: SkusQuery, enabled = true) {
     queryFn: () => adminApi.listSkus(query),
     placeholderData: keepPreviousData,
     enabled,
+  });
+}
+
+/** Категории по списку id (`GET /admin/categories?ids=`), включая архивные: названия для подписей. */
+export function useCategoriesByIds(ids: readonly string[]): Category[] {
+  return useQueries({
+    queries: chunk(ids, IDS_QUERY_MAX).map((part) => {
+      const query: CategoriesQuery = {
+        ids: part.join(","),
+        page_size: IDS_QUERY_MAX,
+        archive: "all",
+      };
+      return {
+        queryKey: catalogKeys.categoryList(query),
+        queryFn: () => adminApi.listCategories(query),
+      };
+    }),
+    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
+  });
+}
+
+/** SKU по списку id (`GET /admin/skus?ids=`), включая архивные: названия для подписей. */
+export function useSkusByIds(ids: readonly string[]): Sku[] {
+  return useQueries({
+    queries: chunk(ids, IDS_QUERY_MAX).map((part) => {
+      const query: SkusQuery = { ids: part.join(","), page_size: IDS_QUERY_MAX, archive: "all" };
+      return { queryKey: catalogKeys.skuList(query), queryFn: () => adminApi.listSkus(query) };
+    }),
+    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
   });
 }
 

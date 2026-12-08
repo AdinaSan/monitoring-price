@@ -12,6 +12,14 @@ export const BasketRegionStoreSchema = z
       description: 'Название региона (RU).',
       example: 'Самаркандская область',
     }),
+    region_name_uz: z.string().meta({
+      description: 'Название региона (UZ, латиница).',
+      example: 'Samarqand viloyati',
+    }),
+    region_name_en: z.string().meta({
+      description: 'Название региона (EN).',
+      example: 'Samarkand region',
+    }),
     our_store: z
       .object({
         id: z

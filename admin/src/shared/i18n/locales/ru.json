@@ -489,7 +489,9 @@
     "cat_name_en": "Название (английский)",
     "cat_sap": "Код SAP",
     "cat_group": "Группа PI",
-    "cat_group_hint": "По группе считается индекс цен PI."
+    "cat_group_hint": "По группе считается индекс цен PI.",
+    "view_in_baskets": "В корзинах",
+    "col_baskets": "Корзины"
   },
   "locations": {
     "tab_markets": "Маркеты",
@@ -657,7 +659,14 @@
     "role_saved": "Роль сохранена.",
     "role_confirm_title": "Сделать «{{name}}» основным?",
     "role_confirm_text": "Сейчас основной в этой сети и регионе — «{{previous}}». Он станет резервным и будет собирать только недостающие SKU. Изменение действует со следующих волн.",
-    "role_confirm_action": "Сделать основным"
+    "role_confirm_action": "Сделать основным",
+    "basket_no_wave": "Волн ещё не было",
+    "basket_no_task": "Задания нет",
+    "prices_tabs": "Позиции",
+    "prices_tab_priced": "С ценой",
+    "prices_tab_missing": "Без цены",
+    "prices_missing_empty_title": "У всех позиций есть цена",
+    "prices_missing_empty_text": "Позиции корзин, для которых цена магазина ещё не задана, появятся здесь."
   },
   "params": {
     "tab_parameters": "Параметры",
@@ -1010,7 +1019,11 @@
     "generate_created": "Волна №{{number}} создана.",
     "generate_exists": "Волна уже есть",
     "generate_exists_text": "Волна №{{number}} этой недели уже создана — новая не добавлена.",
-    "generate_created_text": "Волна №{{number}} создана, заданий: {{count}}."
+    "generate_created_text": "Волна №{{number}} создана, заданий: {{count}}.",
+    "f_owner": "Ответственный",
+    "f_owner_hint": "Сотрудник офиса, отвечающий за корзину. Необязательно.",
+    "owner_none": "Без ответственного",
+    "owner_load_error": "Не удалось загрузить список сотрудников."
   },
   "xlsx_import": {
     "title_basket": "Загрузка новой версии корзины",
@@ -1394,7 +1407,11 @@
     "skipped_row": "Строка {{row}}",
     "reason_not_in_version": "Нет в версии",
     "again": "Загрузить другой файл",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "columns_title": "Колонки файла",
+    "columns_mapped": "Распознаны",
+    "columns_ignored": "Пропущены (не загружаются)",
+    "columns_none": "нет"
   },
   "review_screen": {
     "wave": "Волна",

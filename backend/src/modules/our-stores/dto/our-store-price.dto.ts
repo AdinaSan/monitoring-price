@@ -105,6 +105,50 @@ export const OurStorePriceSchema = z
       'Цена нашего магазина по позиции корзины (SKU в версии). Сравнивается с ценой парного базара в First Price (ТЗ §6).',
   });
 export type OurStorePrice = z.infer<typeof OurStorePriceSchema>;
+
+/** Позиция корзины, для которой у нашего магазина цены ещё нет (можно создать через `PUT`). */
+export const OurStorePriceGapSchema = OurStorePriceSchema.pick({
+  basket_item_id: true,
+  sku_id: true,
+  sku_code: true,
+  sku_name: true,
+  basket_id: true,
+  basket_code: true,
+  basket_name: true,
+  version_id: true,
+  version: true,
+  version_status: true,
+  our_promo_until: true,
+}).meta({
+  id: 'OurStorePriceGap',
+  description:
+    'Позиция корзины (SKU в версии), для которой у нашего магазина ещё нет цены. `basket_item_id` передаётся в `PUT /our-stores/{id}/prices`, чтобы создать цену.',
+});
+export type OurStorePriceGap = z.infer<typeof OurStorePriceGapSchema>;
+export const OurStorePriceGapPageSchema = paginatedResponseSchema(
+  OurStorePriceGapSchema,
+  'OurStorePriceGapPage',
+);
+
+export const OUR_STORE_PRICE_GAP_PAGE_EXAMPLE = {
+  items: [
+    {
+      basket_item_id: OUR_STORE_PRICE_EXAMPLE.basket_item_id,
+      sku_id: OUR_STORE_PRICE_EXAMPLE.sku_id,
+      sku_code: OUR_STORE_PRICE_EXAMPLE.sku_code,
+      sku_name: OUR_STORE_PRICE_EXAMPLE.sku_name,
+      basket_id: OUR_STORE_PRICE_EXAMPLE.basket_id,
+      basket_code: OUR_STORE_PRICE_EXAMPLE.basket_code,
+      basket_name: OUR_STORE_PRICE_EXAMPLE.basket_name,
+      version_id: OUR_STORE_PRICE_EXAMPLE.version_id,
+      version: OUR_STORE_PRICE_EXAMPLE.version,
+      version_status: OUR_STORE_PRICE_EXAMPLE.version_status,
+      our_promo_until: OUR_STORE_PRICE_EXAMPLE.our_promo_until,
+    },
+  ],
+  meta: { page: 1, page_size: 20, total: 1, total_pages: 1 },
+} as const;
+
 export const OurStorePricePageSchema = paginatedResponseSchema(
   OurStorePriceSchema,
   'OurStorePricePage',

@@ -116,6 +116,14 @@ describe('Korzinka prices by region (BE-2.17) and card price (BE-4.13), e2e', ()
       updated: 1,
       skipped: [{ code: UNKNOWN_CODE, reason: 'not_in_version' }],
     });
+    expect(result.columns.mapped.map((column) => column.key)).toEqual([
+      'sap_code',
+      'our_price',
+      'our_regular_price',
+    ]);
+    expect(result.columns.ignored.map((column) => column.header)).toEqual([
+      'Наименование SKU',
+    ]);
     const [price] = await ctx.database.db
       .select({
         price: ourStorePrices.price,

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, desc, eq, type SQL } from 'drizzle-orm';
+import { and, desc, eq, inArray, type SQL } from 'drizzle-orm';
 import { BasketVersionStatus } from '../../../common/enums';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database } from '../../../database/database.types';
@@ -28,9 +28,12 @@ export interface BasketPlanningRow {
 export class WavePlanningRepository {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
-  async candidates(basketId?: string): Promise<BasketPlanningRow[]> {
+  /** Корзины с расписанием, активной версией и последней волной: все или только перечисленные (2 запроса). */
+  async candidates(
+    basketIds?: readonly string[],
+  ): Promise<BasketPlanningRow[]> {
     const byBasket = (column: typeof baskets.id | typeof waves.basketId) =>
-      basketId === undefined ? undefined : eq(column, basketId);
+      basketIds === undefined ? undefined : inArray(column, [...basketIds]);
     const [rows, lastWaves] = await Promise.all([
       this.db
         .select({

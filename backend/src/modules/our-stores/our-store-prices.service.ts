@@ -19,10 +19,15 @@ import {
 import type {
   ListOurStorePricesQuery,
   OurStorePrice,
+  OurStorePriceGap,
   OurStorePriceList,
   UpsertOurStorePricesRequest,
 } from './dto/our-store-price.dto';
 import { PriceVersionFilter } from './dto/our-store-price.dto';
+import {
+  OurStorePriceGapsRepository,
+  type OurStorePriceGapRow,
+} from './our-store-price-gaps.repository';
 import {
   OurStorePricesRepository,
   type OurStorePriceRow,
@@ -51,6 +56,22 @@ export function toOurStorePrice(row: OurStorePriceRow): OurStorePrice {
   };
 }
 
+export function toOurStorePriceGap(row: OurStorePriceGapRow): OurStorePriceGap {
+  return {
+    basket_item_id: row.basketItemId,
+    sku_id: row.skuId,
+    sku_code: row.skuCode,
+    sku_name: row.skuName,
+    basket_id: row.basketId,
+    basket_code: row.basketCode,
+    basket_name: row.basketName,
+    version_id: row.versionId,
+    version: row.version,
+    version_status: row.versionStatus,
+    our_promo_until: row.ourPromoUntil,
+  };
+}
+
 /**
  * Цены наших магазинов по позициям корзин (BE-2.13). Цена хранится на строку корзины
  * (SKU в версии): у K097, K083, K102 свои цены. Чтение — по региону магазина,
@@ -60,6 +81,7 @@ export function toOurStorePrice(row: OurStorePriceRow): OurStorePrice {
 export class OurStorePricesService {
   constructor(
     private readonly repository: OurStorePricesRepository,
+    private readonly gaps: OurStorePriceGapsRepository,
     private readonly ourStores: OurStoresService,
     private readonly audit: AuditService,
   ) {}
@@ -80,6 +102,27 @@ export class OurStorePricesService {
     });
     return {
       items: rows.map(toOurStorePrice),
+      meta: toPaginationMeta(query, total),
+    };
+  }
+
+  /** Позиции корзин, для которых у магазина ещё нет цены: их можно создать через `upsert`. */
+  async listGaps(
+    ourStoreId: string,
+    query: ListOurStorePricesQuery,
+    admin: AdminPrincipal,
+  ): Promise<Paginated<OurStorePriceGap>> {
+    await this.ourStores.getRow(ourStoreId, admin);
+    const { rows, total } = await this.gaps.list({
+      ourStoreId,
+      basketId: query.basket_id,
+      activeOnly: query.version === PriceVersionFilter.Active,
+      search: query.q,
+      limit: query.page_size,
+      offset: toPaginationOffset(query),
+    });
+    return {
+      items: rows.map(toOurStorePriceGap),
       meta: toPaginationMeta(query, total),
     };
   }

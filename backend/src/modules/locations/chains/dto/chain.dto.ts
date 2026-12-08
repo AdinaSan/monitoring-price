@@ -1,3 +1,4 @@
+import { IdsQuerySchema } from '../../../../common/dto/id-list.dto';
 import { z } from 'zod';
 import {
   paginatedResponseSchema,
@@ -63,6 +64,7 @@ export const ListChainsQuerySchema = PaginationQuerySchema.extend({
   kind: ChainKindSchema.optional(),
   q: searchField('Поиск по названию, подстрока без учёта регистра.', 'mak'),
   status: RecordStatusQuerySchema,
+  ids: IdsQuerySchema,
 });
 export type ListChainsQuery = z.infer<typeof ListChainsQuerySchema>;
 

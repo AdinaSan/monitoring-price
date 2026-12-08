@@ -7,6 +7,8 @@ export function createRealBasketsApi(api: ApiClient): BasketsApi {
   return {
     listBaskets: async (query) =>
       requireData(await api.GET("/api/v1/admin/baskets", { params: { query } })),
+    listBasketOwnerCandidates: async () =>
+      requireData(await api.GET("/api/v1/admin/baskets/owner-candidates")).items,
     getBasket: async (id) =>
       requireData(await api.GET("/api/v1/admin/baskets/{id}", { params: { path: { id } } })),
     createBasket: async (body) => requireData(await api.POST("/api/v1/admin/baskets", { body })),
@@ -99,6 +101,12 @@ export function createRealBasketsApi(api: ApiClient): BasketsApi {
       requireData(
         await api.GET("/api/v1/admin/baskets/{id}/next-wave", { params: { path: { id } } }),
       ),
+    listNextWaves: async (basketIds) =>
+      requireData(
+        await api.GET("/api/v1/admin/waves/next", {
+          params: { query: { basket_ids: basketIds.join(",") } },
+        }),
+      ).items,
     generateWave: async (id) =>
       requireData(
         await api.POST("/api/v1/admin/baskets/{id}/waves/generate", {

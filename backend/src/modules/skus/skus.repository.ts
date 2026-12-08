@@ -18,7 +18,14 @@ import type { PackUnit, ProductGroup, SkuSource } from '../../common/enums';
 import { containsPattern } from '../../common/utils/like-pattern';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database, DbExecutor } from '../../database/database.types';
-import { categories, skus } from '../../database/schema';
+import {
+  basketItems,
+  basketVersions,
+  baskets,
+  categories,
+  skus,
+} from '../../database/schema';
+import { BasketVersionStatus } from '../../common/enums';
 import { SkuSortField, SortOrder } from './dto/sku-requests.dto';
 
 export interface SkuRow {
@@ -36,6 +43,7 @@ export interface SkuRow {
   spec: string | null;
   ean: string | null;
   kmNumber: number | null;
+  basketsCount: number;
   archivedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -64,12 +72,17 @@ export interface SkuListFilter {
   productGroup?: ProductGroup;
   source?: SkuSource;
   hasEan?: boolean;
+  inBaskets?: boolean;
+  ids?: readonly string[];
   archive: ArchiveFilter;
   sort: SkuSortField;
   order: SortOrder;
   limit: number;
   offset: number;
 }
+
+/** Сколько действующих (не архивных) корзин содержат SKU в своей активной версии. */
+const BASKETS_COUNT = sql<number>`(select count(*)::int from ${basketItems} inner join ${basketVersions} on ${basketVersions.id} = ${basketItems.versionId} inner join ${baskets} on ${baskets.id} = ${basketVersions.basketId} where ${basketItems.skuId} = ${skus.id} and ${basketVersions.status} = ${BasketVersionStatus.Active} and ${baskets.archivedAt} is null)`;
 
 const SKU_COLUMNS = {
   id: skus.id,
@@ -86,6 +99,7 @@ const SKU_COLUMNS = {
   spec: skus.spec,
   ean: skus.ean,
   kmNumber: skus.kmNumber,
+  basketsCount: BASKETS_COUNT,
   archivedAt: skus.archivedAt,
   createdAt: skus.createdAt,
   updatedAt: skus.updatedAt,
@@ -222,6 +236,12 @@ export class SkusRepository {
         : filter.hasEan
           ? isNotNull(skus.ean)
           : isNull(skus.ean),
+      filter.ids === undefined ? undefined : inArray(skus.id, [...filter.ids]),
+      filter.inBaskets === undefined
+        ? undefined
+        : filter.inBaskets
+          ? sql`${BASKETS_COUNT} > 0`
+          : sql`${BASKETS_COUNT} = 0`,
       pattern === undefined
         ? undefined
         : or(

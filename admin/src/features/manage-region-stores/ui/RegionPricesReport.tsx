@@ -1,13 +1,14 @@
 import { Banner, Button } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import type { RegionPricesResult } from "@/shared/api";
+import { RegionPricesColumns } from "./RegionPricesColumns";
 
 interface RegionPricesReportProps {
   result: RegionPricesResult;
   onAgain: () => void;
 }
 
-/** Итог загрузки цен региона: сколько записано и какие строки пропущены (SKU нет в версии корзины). */
+/** Итог загрузки цен региона: сколько записано, какие колонки распознаны и пропущены, какие строки пропущены (SKU нет в версии корзины). */
 export function RegionPricesReport({ result, onAgain }: RegionPricesReportProps) {
   const { t } = useTranslation();
   const skippedTitle = t("region_prices.skipped_title", { count: result.skipped.length });
@@ -16,6 +17,7 @@ export function RegionPricesReport({ result, onAgain }: RegionPricesReportProps)
       <Banner variant="info" title={t("region_prices.done_title", { code: result.our_store.code })}>
         {t("region_prices.done_text", { count: result.updated })}
       </Banner>
+      <RegionPricesColumns columns={result.columns} />
       {result.skipped.length > 0 ? (
         <section aria-label={skippedTitle} className="flex flex-col gap-2">
           <h3 className="text-body-strong">{skippedTitle}</h3>

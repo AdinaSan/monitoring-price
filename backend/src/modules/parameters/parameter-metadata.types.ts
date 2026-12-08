@@ -39,7 +39,7 @@ export interface ParameterMetadata {
   group: ParameterGroup;
   label: ParameterLabel;
   /** Что делает параметр и откуда взято значение (ТЗ, решённые вопросы). */
-  description: string;
+  description: ParameterLabel;
   unit: ParameterUnit | null;
   min: number | null;
   max: number | null;

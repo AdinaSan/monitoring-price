@@ -49,9 +49,19 @@ export const ParameterSchema = z
     label: ParameterLabelSchema,
     description: z.string().meta({
       description:
-        'Что делает параметр и откуда взято значение по умолчанию (ТЗ, решённые вопросы).',
+        'Что делает параметр и откуда взято значение по умолчанию (ТЗ, решённые вопросы). Русский; переводы — `description_uz`, `description_en`.',
       example:
         'Через сколько минут без активности маркет автоматически освобождается.',
+    }),
+    description_uz: z.string().meta({
+      description: 'Пояснение параметра на узбекском (новая латиница).',
+      example:
+        'Faollik bölmasa, dökon neça daqiqadan keyin avtomatik böşatiladi.',
+    }),
+    description_en: z.string().meta({
+      description: 'Пояснение параметра на английском.',
+      example:
+        'After how many minutes of inactivity a store is released automatically.',
     }),
     value_type: z.enum(SystemParameterType).meta({
       id: 'SystemParameterType',
@@ -157,6 +167,10 @@ export const PARAMETER_EXAMPLE: SystemParameter = {
   },
   description:
     'Через сколько минут без активности маркет автоматически освобождается (ТЗ §5, §7: 3 часа).',
+  description_uz:
+    'Faollik bölmasa, dökon neça daqiqadan keyin avtomatik böşatiladi (TZ §5, §7: 3 soat).',
+  description_en:
+    'After how many minutes of inactivity a store is released automatically (spec §5, §7: 3 hours).',
   value_type: SystemParameterType.Integer,
   value: 120,
   default_value: 180,

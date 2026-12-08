@@ -11,8 +11,9 @@ import {
   useIsMobile,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { StoreRoleTag } from "@/entities/location";
+import { placeCity, placeRegion, StoreRoleTag } from "@/entities/location";
 import type { Store } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
 import { ArchivedTag, EntityMenu, MetaParts } from "@/shared/ui";
 
 interface StoreListProps {
@@ -56,6 +57,7 @@ export function StoreList({
   onRestore,
 }: StoreListProps) {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const isMobile = useIsMobile();
   const menu = (store: Store) =>
     canManage ? (
@@ -88,7 +90,7 @@ export function StoreList({
                 {menu(store)}
               </div>
               <p className="text-body text-text-secondary">
-                <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
+                <MetaParts parts={[placeRegion(store, locale), placeCity(store, locale)]} />
               </p>
               <Tags store={store} />
             </Card>
@@ -119,7 +121,7 @@ export function StoreList({
                 <p className="text-label text-text-secondary">{store.address}</p>
               </TableCell>
               <TableCell>
-                <MetaParts parts={[store.region_name_ru, store.city_name_ru]} />
+                <MetaParts parts={[placeRegion(store, locale), placeCity(store, locale)]} />
               </TableCell>
               <TableCell>
                 <Tags store={store} />

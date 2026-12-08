@@ -34,6 +34,7 @@ export function toSku(row: SkuRow): Sku {
     spec: row.spec,
     ean: row.ean,
     km_number: row.kmNumber,
+    baskets_count: row.basketsCount,
     archived_at: row.archivedAt?.toISOString() ?? null,
     created_at: row.createdAt.toISOString(),
     updated_at: row.updatedAt.toISOString(),

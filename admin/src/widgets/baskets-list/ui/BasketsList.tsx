@@ -1,7 +1,7 @@
 import { appIcons, Button, Icon, ResponsiveSelect, useIsMobile, type SelectOption } from "@pm/ui";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useBaskets } from "@/entities/basket";
+import { useBaskets, useNextWaves } from "@/entities/basket";
 import { useCanManageSettings } from "@/entities/session";
 import { BasketDialog } from "@/features/edit-basket";
 import type { ArchiveFilter } from "@/shared/api";
@@ -20,6 +20,15 @@ export function BasketsList() {
   const { filters, query, update, reset, setPage, isFiltered } = useBasketFilters();
   const baskets = useBaskets(query);
   const [creating, setCreating] = useState(false);
+  const basketIds = useMemo(
+    () => (baskets.data?.items ?? []).map((item) => item.id),
+    [baskets.data],
+  );
+  const nextWaves = useNextWaves(basketIds);
+  const nextByBasket = useMemo(
+    () => new Map((nextWaves.data ?? []).map((item) => [item.basket_id, item])),
+    [nextWaves.data],
+  );
   const archiveOptions: SelectOption[] = ARCHIVE_VALUES.map((value) => ({
     value,
     label: t(`settings_common.archive_${value}`),
@@ -72,7 +81,7 @@ export function BasketsList() {
       >
         {(items) => (
           <div aria-busy={baskets.isFetching} className="flex flex-col gap-4">
-            <List baskets={items} />
+            <List baskets={items} nextWaves={nextByBasket} />
             {baskets.data ? <ListPagination meta={baskets.data.meta} onPage={setPage} /> : null}
           </div>
         )}

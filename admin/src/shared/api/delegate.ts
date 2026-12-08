@@ -56,6 +56,7 @@ export function delegateLocations(resolve: ResolveApi): LocationsApi {
     archiveOurStore: async (id) => (await resolve()).archiveOurStore(id),
     restoreOurStore: async (id) => (await resolve()).restoreOurStore(id),
     listOurStorePrices: async (id, query) => (await resolve()).listOurStorePrices(id, query),
+    listOurStorePriceGaps: async (id, query) => (await resolve()).listOurStorePriceGaps(id, query),
     upsertOurStorePrices: async (id, items) => (await resolve()).upsertOurStorePrices(id, items),
     removeOurStorePrice: async (id, itemId) => (await resolve()).removeOurStorePrice(id, itemId),
   };

@@ -11,6 +11,7 @@ import {
   stores,
 } from '../../database/schema';
 import type { RegionScope } from '../access/region-scope';
+import { LOCALIZED_PLACE_COLUMNS } from '../locations/shared/localized-names';
 import { likePattern } from '../locations/shared/location-errors';
 import {
   type RecordStatus,
@@ -27,6 +28,7 @@ const OUR_STORE_COLUMNS = {
   cityNameRu: cities.nameRu,
   regionId: cities.regionId,
   regionNameRu: regions.nameRu,
+  ...LOCALIZED_PLACE_COLUMNS,
   address: ourStores.address,
   archivedAt: ourStores.archivedAt,
   pairedStoresCount: sql<number>`${PAIRED}`,

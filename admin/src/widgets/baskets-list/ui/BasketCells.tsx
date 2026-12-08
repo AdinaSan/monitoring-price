@@ -1,7 +1,7 @@
 import { StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { useNextWave, weekdayKey } from "@/entities/basket";
-import type { Basket } from "@/shared/api";
+import { weekdayKey } from "@/entities/basket";
+import type { Basket, NextWavePreview } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { EMPTY_VALUE, shortDate } from "@/shared/lib/format-values";
 import { ArchivedTag } from "@/shared/ui";
@@ -19,16 +19,15 @@ export function FrequencyCell({ basket }: { basket: Basket }) {
   );
 }
 
-/** Дата следующей волны по API: число недели и день старта; прочерк, если волна не создастся. */
-export function NextWaveCell({ basketId }: { basketId: string }) {
+/** Дата следующей волны (из общего ответа списка): день старта и номер; прочерк, если волны не будет или ответ ещё не пришёл. */
+export function NextWaveCell({ next }: { next: NextWavePreview | undefined }) {
   const { locale } = useLocale();
-  const next = useNextWave(basketId);
-  if (!next.data?.start_date || next.data.blockers.length > 0) {
+  if (!next?.start_date || next.blockers.length > 0) {
     return <span className="text-text-secondary">{EMPTY_VALUE}</span>;
   }
   return (
     <span className="tnum">
-      {shortDate(next.data.start_date, locale)} · №{next.data.number}
+      {shortDate(next.start_date, locale)} · №{next.number}
     </span>
   );
 }

@@ -9,14 +9,14 @@ import {
 
 const CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
 
-export const BASKET_FIELDS = ["code", "name", "description"] as const;
+export const BASKET_FIELDS = ["code", "name", "description", "owner_id"] as const;
 export type BasketField = (typeof BASKET_FIELDS)[number];
 
 export function isBasketField(value: string): value is BasketField {
   return BASKET_FIELDS.some((field) => field === value);
 }
 
-/** Форма корзины: код (только при создании), название и описание. */
+/** Форма корзины: код (только при создании), название, описание и ответственный (пусто — без ответственного). */
 export function basketSchema(t: TFunction, withCode: boolean) {
   return z.object({
     code: withCode
@@ -32,6 +32,7 @@ export function basketSchema(t: TFunction, withCode: boolean) {
       .min(1, t("baskets.err_name"))
       .max(BASKET_NAME_MAX, t("baskets.err_too_long")),
     description: z.string().trim().max(BASKET_DESCRIPTION_MAX, t("baskets.err_too_long")),
+    owner_id: z.string(),
   });
 }
 
@@ -42,5 +43,6 @@ export function basketToValues(basket: Basket | null): BasketFormValues {
     code: basket?.code ?? "",
     name: basket?.name ?? "",
     description: basket?.description ?? "",
+    owner_id: basket?.owner?.id ?? "",
   };
 }
