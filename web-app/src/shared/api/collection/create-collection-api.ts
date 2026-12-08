@@ -2,6 +2,7 @@ import { createApiClient } from "@pm/api-client";
 import { env } from "@/shared/config/env";
 import type { CollectionApi } from "./collection-api";
 import { createHttpCollectionApi } from "./http-collection-api";
+import { createHttpScanApi } from "./http-scan-api";
 
 export interface CreateCollectionApiOptions {
   getToken: () => string | null;
@@ -22,12 +23,20 @@ export async function createCollectionApi(
       latencyMs: env.VITE_API_MOCK_LATENCY_MS,
     });
   }
-  return createHttpCollectionApi(
-    createApiClient({
+  const client = createApiClient({
+    baseUrl: env.VITE_API_BASE_URL,
+    auth: { getToken: options.getToken },
+    refreshAuth: options.refreshAuth,
+    timeoutMs: env.VITE_API_TIMEOUT_MS,
+  });
+  return {
+    ...createHttpCollectionApi(client),
+    // Сканер — на `fetch`, пока его эндпоинтов нет в сгенерированном клиенте (`docs/scan-contract.md`).
+    ...createHttpScanApi({
       baseUrl: env.VITE_API_BASE_URL,
-      auth: { getToken: options.getToken },
+      getToken: options.getToken,
       refreshAuth: options.refreshAuth,
       timeoutMs: env.VITE_API_TIMEOUT_MS,
     }),
-  );
+  };
 }

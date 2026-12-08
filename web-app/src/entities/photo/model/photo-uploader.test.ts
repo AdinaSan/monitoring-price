@@ -27,6 +27,8 @@ function apiWith(upload: CollectionApi["uploadPhoto"]): CollectionApi {
     markActual: unused,
     getPromoTypes: unused,
     syncRows: unused,
+    scanBarcode: unused,
+    linkAnalog: unused,
     uploadPhoto: upload,
   };
 }

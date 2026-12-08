@@ -19,7 +19,9 @@ function requireData<T>(result: { data?: T }): T {
  * повторный вход и один повтор запроса). Ошибки бросает клиент: `ApiError`, `NetworkError`,
  * `UnexpectedResponseError`.
  */
-export function createHttpCollectionApi(client: ApiClient): CollectionApi {
+export function createHttpCollectionApi(
+  client: ApiClient,
+): Omit<CollectionApi, "scanBarcode" | "linkAnalog"> {
   return {
     getTasks: async () => requireData(await client.GET("/api/v1/app/tasks")),
     takeTask: async (taskId, body) =>
