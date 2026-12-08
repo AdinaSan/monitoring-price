@@ -39,7 +39,7 @@ export function PhotoTagPage() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-1">
+    <main className="flex min-h-dvh flex-col bg-surface-1">
       <div className="flex flex-col gap-3 px-4 pt-2 pb-4">
         <h1 className="text-app-title">{t("app.photo.tag_title")}</h1>
         <div className="flex items-end gap-3">
@@ -90,6 +90,6 @@ export function PhotoTagPage() {
           onClick: () => void upload(),
         }}
       />
-    </div>
+    </main>
   );
 }

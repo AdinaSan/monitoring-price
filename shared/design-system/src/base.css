@@ -16,6 +16,24 @@
     hyphens: manual;
   }
 
+  /*
+   * Заголовки переносятся сбалансированно (строки примерно равной длины, без «висящего» слова),
+   * абзацы — без одиночного слова в последней строке. Утилиты `text-wrap`/`text-balance` перекрывают.
+   */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+  }
+
   ::placeholder {
     color: var(--text-tertiary);
     opacity: 1;

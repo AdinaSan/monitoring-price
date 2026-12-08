@@ -72,7 +72,7 @@ export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
   return (
     <div className="flex flex-col gap-2 border-b border-border py-4 last:border-b-0">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 basis-64">
+        <div className="min-w-0 flex-1 basis-56">
           <p className="text-body-strong break-words">{label}</p>
           <p id={hintId} className="text-label text-text-secondary">
             {parameterDescription(parameter, locale)}
@@ -92,7 +92,8 @@ export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
                 onChange={change}
               />
             </div>
-            {unit ? <span className="text-body text-text-secondary">{unit}</span> : null}
+            {/* Слот единицы одной ширины во всех строках: поля и «Сохранить» стоят ровной колонкой. */}
+            {isSwitch ? null : <span className="w-12 text-body text-text-secondary">{unit}</span>}
           </div>
           {canManage && !isSwitch ? (
             <Button disabled={!dirty} loading={update.isPending} onClick={() => void save(text)}>

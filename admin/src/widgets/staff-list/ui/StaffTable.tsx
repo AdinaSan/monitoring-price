@@ -34,7 +34,7 @@ export function StaffTable({ users, onAction }: StaffTableProps) {
             <TableHead>{t("staff.role")}</TableHead>
             <TableHead>{t("staff.col_regions")}</TableHead>
             <TableHead>{t("staff.col_status")}</TableHead>
-            <TableHead>{t("staff.col_last_login")}</TableHead>
+            <TableHead numeric>{t("staff.col_last_login")}</TableHead>
             <TableHead>
               <span className="sr-only">{t("staff.actions")}</span>
             </TableHead>

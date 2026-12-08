@@ -29,7 +29,7 @@ export function SettingsBotPage() {
   );
   return (
     <div className="flex flex-col gap-8">
-      <PageTitle>{t("sections.settings_bot")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings_bot")}</PageTitle>
       <NotificationTemplatesPanel channel="telegram" intro={intro} />
       <NotificationTemplatesPanel channel="email" />
     </div>

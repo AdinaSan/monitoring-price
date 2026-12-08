@@ -39,7 +39,9 @@ export function SettingsRolesPage() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <PageTitle className="flex-1 basis-80">{t("staff.title")}</PageTitle>
+        <PageTitle size="sub" className="flex-1 basis-80">
+          {t("staff.title")}
+        </PageTitle>
         {canOpenRoute(me, ROUTES.operators) ? (
           <Link
             to={ROUTES.operators}

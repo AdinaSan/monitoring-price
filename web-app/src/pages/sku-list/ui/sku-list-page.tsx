@@ -80,7 +80,7 @@ export function SkuListPage() {
   }));
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-1">
+    <main className="flex min-h-dvh flex-col bg-surface-1">
       <TopBar />
       <OfflineBanner />
       {data ? <CollectHeader task={data.task} menuItems={menuItems} /> : null}
@@ -168,6 +168,6 @@ export function SkuListPage() {
           onReleased={() => void navigate(ROUTES.tasks, { replace: true })}
         />
       ) : null}
-    </div>
+    </main>
   );
 }

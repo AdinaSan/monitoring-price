@@ -21,7 +21,8 @@ function Article({ slug }: { slug: HelpSlug }) {
   const article = useArticle(locale, slug);
 
   return (
-    <article className="flex flex-col gap-4">
+    // Колонка статьи одной ширины с текстом: «Скачать PDF» встаёт по правому краю статьи, а не экрана.
+    <article className="@container flex max-w-3xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-end gap-2 print:hidden">
         <Button asChild variant="secondary">
           <a href={helpPdfUrl(locale, slug)} download={`${t(`help.articles.${slug}`)}.pdf`}>

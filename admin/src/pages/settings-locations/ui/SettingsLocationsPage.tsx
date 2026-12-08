@@ -36,7 +36,7 @@ export function SettingsLocationsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageTitle>{t("sections.settings_locations")}</PageTitle>
+      <PageTitle size="sub">{t("sections.settings_locations")}</PageTitle>
       <Segment
         aria-label={t("sections.settings_locations")}
         layout="grid"

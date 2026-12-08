@@ -19,7 +19,7 @@ export function PhotosPage() {
   const online = useOnline();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-1">
+    <main className="flex min-h-dvh flex-col bg-surface-1">
       <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-4">
         <h1 className="text-app-title">{t("app.photo.list_title")}</h1>
         {online ? null : (
@@ -48,6 +48,6 @@ export function PhotosPage() {
           onClick: () => void navigate(paths.skuList(taskId), { replace: true }),
         }}
       />
-    </div>
+    </main>
   );
 }

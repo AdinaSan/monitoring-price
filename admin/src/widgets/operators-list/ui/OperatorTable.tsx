@@ -35,7 +35,7 @@ export function OperatorTable({ operators, onAction }: OperatorTableProps) {
             <TableHead>{t("operators.col_status")}</TableHead>
             <TableHead numeric>{t("operators.col_markets")}</TableHead>
             <TableHead numeric>{t("operators.col_warnings")}</TableHead>
-            <TableHead>{t("operators.col_last_login")}</TableHead>
+            <TableHead numeric>{t("operators.col_last_login")}</TableHead>
             <TableHead>
               <span className="sr-only">{t("operators.actions")}</span>
             </TableHead>

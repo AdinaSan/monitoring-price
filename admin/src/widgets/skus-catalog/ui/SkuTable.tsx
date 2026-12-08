@@ -26,7 +26,7 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
             <TableHead>{t("catalog.col_name")}</TableHead>
             <TableHead>{t("catalog.col_category")}</TableHead>
             <TableHead>{t("catalog.col_brand")}</TableHead>
-            <TableHead>{t("catalog.col_pack")}</TableHead>
+            <TableHead numeric>{t("catalog.col_pack")}</TableHead>
             <TableHead>{t("catalog.col_ean")}</TableHead>
             <TableHead>{t("catalog.col_source")}</TableHead>
             <TableHead numeric>{t("catalog.col_baskets")}</TableHead>
@@ -38,7 +38,7 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
         <TableBody>
           {skus.map((sku) => (
             <TableRow key={sku.id} inactive={sku.archived_at !== null}>
-              <TableCell numeric>{sku.code}</TableCell>
+              <TableCell className="whitespace-nowrap tnum">{sku.code}</TableCell>
               <TableCell>
                 <p className="text-body-strong break-words">{sku.name}</p>
                 {sku.spec ? (
@@ -53,8 +53,12 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
                 {sku.brand ?? <span className="text-text-secondary">{t("catalog.no_brand")}</span>}
               </TableCell>
               <TableCell numeric>{formatPack(sku, t)}</TableCell>
-              <TableCell numeric>
-                {sku.ean ?? <StatusTag status="warning">{t("catalog.no_ean")}</StatusTag>}
+              <TableCell className="whitespace-nowrap tnum">
+                {sku.ean ?? (
+                  <StatusTag status="warning" className="whitespace-nowrap">
+                    {t("catalog.no_ean")}
+                  </StatusTag>
+                )}
               </TableCell>
               <TableCell>{t(`catalog.source_${sku.source}`)}</TableCell>
               <TableCell numeric>{sku.baskets_count}</TableCell>

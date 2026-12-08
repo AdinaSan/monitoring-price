@@ -34,7 +34,7 @@ export function ExportTable({ jobs, params, onRevoke }: ExportListProps) {
         <TableBody>
           {jobs.map((job) => (
             <TableRow key={job.id}>
-              <TableCell numeric className="whitespace-nowrap">
+              <TableCell className="whitespace-nowrap tnum">
                 {dateTime(job.created_at, locale)}
               </TableCell>
               <TableCell className="max-w-md">

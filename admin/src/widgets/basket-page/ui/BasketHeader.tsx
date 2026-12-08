@@ -6,7 +6,7 @@ import { useSetBasketArchived } from "@/entities/basket";
 import { BasketDialog } from "@/features/edit-basket";
 import type { Basket } from "@/shared/api";
 import { basketImportPath, ROUTES } from "@/shared/config/routes";
-import { ArchivedTag, ConfirmAction, PageTitle } from "@/shared/ui";
+import { ArchivedTag, BackLink, ConfirmAction, PageTitle } from "@/shared/ui";
 
 interface BasketHeaderProps {
   basket: Basket;
@@ -41,16 +41,10 @@ export function BasketHeader({ basket, canManage }: BasketHeaderProps) {
 
   return (
     <header className="flex flex-col gap-4">
-      <Link
-        to={ROUTES.settingsBaskets}
-        className="inline-flex min-h-tap items-center gap-1 self-start text-body-strong focus-visible:focus-ring"
-      >
-        <Icon icon={appIcons.chevronLeft} />
-        {t("baskets.back")}
-      </Link>
+      <BackLink to={ROUTES.settingsBaskets}>{t("baskets.back")}</BackLink>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-2">
-          <PageTitle>{basket.name}</PageTitle>
+          <PageTitle size="sub">{basket.name}</PageTitle>
           <div className="flex flex-wrap items-center gap-2 text-body text-text-secondary">
             <span className="tnum">{basket.code}</span>
             {archived ? <ArchivedTag /> : null}

@@ -13,7 +13,7 @@ export function ProfileHero() {
     <div className="flex flex-wrap items-center gap-4 md:gap-6">
       <Avatar name={me.full_name} size="lg" />
       <div className="flex min-w-0 flex-1 basis-60 flex-col items-start gap-2">
-        <PageTitle>{me.full_name}</PageTitle>
+        <PageTitle size="sub">{me.full_name}</PageTitle>
         <StatusTag status={ROLE_TAG_STATUS[me.role]}>{t(`roles.${me.role}`)}</StatusTag>
       </div>
       <Button variant="secondary" loading={logout.isPending} onClick={() => logout.mutate()}>
