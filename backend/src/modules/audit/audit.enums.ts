@@ -32,6 +32,8 @@ export enum AuditEntity {
   NotificationTemplates = 'notification_templates',
   /** Справочник метрик и формул (BE-5.17). */
   Metrics = 'metrics',
+  /** Прошлые волны из Excel для трендов PI (BE-11.04). */
+  HistoryWaves = 'history_waves',
 }
 
 /** Код действия в журнале аудита. */

@@ -149,6 +149,7 @@ Mini App и расчёта PI. Переключатель — `NODE_ENV`: при
 |            | `photos`, `row_photos`                          | фото и их связь со строками (многие ко многим)                                                   |
 |            | `idempotency_keys`                              | ключи `Idempotency-Key` для офлайн-повторов                                                      |
 | Итоги      | `pi_snapshots`                                  | снимки PI по разрезам волны                                                                      |
+|            | `history_waves`, `history_wave_rows`            | прошлые волны из Excel (upd.xlsx) для трендов PI: корзина × регион × неделя, цены «SKU × сеть»   |
 |            | `export_jobs`                                   | выгрузки xlsx: параметры, статус, файл                                                           |
 |            | `export_photo_links`, `export_photo_link_opens` | временные ссылки на фото и журнал открытий                                                       |
 | Настройки  | `notification_templates`                        | тексты и включение уведомлений (Telegram, почта)                                                 |

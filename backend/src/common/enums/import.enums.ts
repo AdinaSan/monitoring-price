@@ -9,6 +9,8 @@ export enum ImportKind {
   SkuCatalog = 'sku_catalog',
   /** Версия корзины: состав, цены Korzinka, объём продаж, закуп (BE-2.05). */
   BasketVersion = 'basket_version',
+  /** Прошлая волна из Excel в формате upd.xlsx — история для трендов PI (BE-11.04). */
+  HistoryWave = 'history_wave',
 }
 
 /** Состояние сессии загрузки. */

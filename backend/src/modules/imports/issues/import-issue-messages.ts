@@ -48,6 +48,9 @@ const RU: Catalog = {
     'Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален',
   [C.SalesPeriodMissing]:
     'Период объёма продаж не указан ни в форме, ни в заголовке колонки',
+  [C.SkuSkipped]: 'SAP {code} нет в справочнике SKU — строка не загрузится',
+  [C.CompetitorNotFound]:
+    'Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся',
 };
 
 const UZ: Catalog = {
@@ -90,6 +93,9 @@ const UZ: Catalog = {
     'Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring',
   [C.SalesPeriodMissing]:
     'Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan',
+  [C.SkuSkipped]: 'SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi',
+  [C.CompetitorNotFound]:
+    '«{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi',
 };
 
 const EN: Catalog = {
@@ -132,6 +138,10 @@ const EN: Catalog = {
     'Sales period {from} — {to} is taken from the header “{header}”. Check that it is current',
   [C.SalesPeriodMissing]:
     'The sales volume period is given neither in the form nor in the column header',
+  [C.SkuSkipped]:
+    'SAP {code} is not in the SKU catalogue — the row will not be loaded',
+  [C.CompetitorNotFound]:
+    'Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded',
 };
 
 export const IMPORT_ISSUE_MESSAGES: Readonly<Record<Locale, Catalog>> = {
