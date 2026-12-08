@@ -18,6 +18,7 @@ class Msg(StrEnum):
     INVITE_EXPIRED = "invite.expired"
     STRANGER_MESSAGE = "stranger.message"
     REVOKED_MESSAGE = "revoked.message"
+    UNLINKED_NOTICE = "unlinked.notice"
     START_ACTIVE = "start.active"
     LANGUAGE_CHOOSE = "language.choose"
     LANGUAGE_CHANGED = "language.changed"

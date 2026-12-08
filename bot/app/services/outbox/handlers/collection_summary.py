@@ -11,7 +11,9 @@ from app.services.templates import TemplateEvent
 class CollectionSummaryPayload(BaseModel):
     """`payload` события `collection.summary` (контракт realtime-events.md)."""
 
-    task_id: str = Field(min_length=1)
+    task_id: str | None = Field(
+        default=None, description="Задание; в контракте не обязателен, боту не нужен"
+    )
     store_name: str = Field(min_length=1)
     done: int = Field(ge=0, description="Внесено строк")
     total: int = Field(ge=0, description="Всего строк в задании")

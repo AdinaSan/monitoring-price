@@ -18,6 +18,7 @@ class OutboxType(StrEnum):
     ROWS_RETURNED = "rows.returned"
     COLLECTION_SUMMARY = "collection.summary"
     THANKS_DIGEST = "thanks.digest"
+    OPERATOR_UNLINKED = "operator.unlinked"
 
 
 class DeadReason(StrEnum):
