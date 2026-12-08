@@ -4,7 +4,7 @@ import { Icon, IconButton, Input, appIcons, cn } from "@pm/ui";
 export interface SearchFieldProps {
   value: string;
   onValueChange: (value: string) => void;
-  /** Нажатие на кнопку сканера. Без обработчика кнопка скрыта (сканер — этап 2). */
+  /** Нажатие на кнопку сканера штрихкода. Без обработчика кнопка скрыта. */
   onScan?: () => void;
   className?: string;
 }

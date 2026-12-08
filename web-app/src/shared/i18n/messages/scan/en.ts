@@ -1,0 +1,46 @@
+import type { AppMessages } from "../types";
+
+export const scanEn: AppMessages["scan"] = {
+  title: "Scanner",
+  close: "Close scanner",
+  viewfinder: "Scanner viewfinder",
+  hint: "Point the camera at the barcode on the product package, not at the price tag",
+  starting: "Starting the camera…",
+  torch_on: "Turn on the flashlight",
+  torch_off: "Turn off the flashlight",
+  manual_label: "Barcode manually",
+  manual_placeholder: "4 780 000 000 000",
+  find: "Find",
+  ean_required: "Enter the barcode from the package",
+  ean_invalid: "Check the barcode: 8 or 13 digits, the last one is the check digit",
+  denied_title: "No camera access",
+  denied_text:
+    "Allow Telegram to use the camera in the phone settings or enter the barcode manually.",
+  unavailable_title: "Camera unavailable",
+  unavailable_text:
+    "The camera does not work on this device or in this Telegram window. Enter the barcode manually.",
+  retry: "Retry",
+  offline_title: "The scanner needs a connection",
+  offline_text:
+    "The barcode cannot be checked offline. Find the product in the list by name, SAP or barcode.",
+  search_in_list: "Search in the list",
+  card_barcode: "Substitute barcode: {{ean}}",
+  result: {
+    in_basket: "Found in KVI basket",
+    analog: "Found as a substitute",
+    not_found: "Not found",
+    unknown: "Unknown product",
+    analog_untitled: "Substitute without description",
+    barcode: "Barcode",
+    sku: "SKU in basket",
+    linked_to: "Substitute for",
+    open: "Open card",
+    again: "Scan again",
+    manual: "Enter manually",
+    link: "Link as substitute",
+    pick_hint: "This barcode is not in the basket. Link it as a substitute for:",
+    pick_search: "Find an SKU in this task",
+    pick_empty: "Nothing found",
+    pick_more: "Showing the first {{count}} — refine the search",
+  },
+};

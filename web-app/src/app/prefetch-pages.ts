@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import { pageLoaders } from "./lazy-routes";
 
-/** Экраны, на которые оператор переходит сразу после «Моих заданий»: список SKU и карточка. */
-const HOT_PAGES = [pageLoaders.skuList, pageLoaders.skuCard];
+/**
+ * Экраны, на которые оператор переходит сразу после «Моих заданий»: список SKU и карточка; сканер —
+ * чтобы открывался без ожидания и при плохой связи (распознаватель zxing грузится только по нужде).
+ */
+const HOT_PAGES = [pageLoaders.skuList, pageLoaders.skuCard, pageLoaders.scanner];
 /** Если браузер не умеет `requestIdleCallback`, подгружаем через эту паузу, мс. */
 const FALLBACK_DELAY_MS = 200;
 

@@ -17,6 +17,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.tasks, element: <TasksPage /> },
       { path: ROUTES.skuList, lazy: lazyPage(pageLoaders.skuList) },
       { path: ROUTES.skuCard, lazy: lazyPage(pageLoaders.skuCard) },
+      { path: ROUTES.scanner, lazy: lazyPage(pageLoaders.scanner) },
       { path: ROUTES.lockLost, lazy: lazyPage(pageLoaders.lockLost) },
       { path: ROUTES.photos, lazy: lazyPage(pageLoaders.photos) },
       { path: ROUTES.photoNew, lazy: lazyPage(pageLoaders.photoCamera) },

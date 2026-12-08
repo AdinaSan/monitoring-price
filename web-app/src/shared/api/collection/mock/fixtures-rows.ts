@@ -1,4 +1,5 @@
 import type { AppRow, RowCategory } from "../../contracts/collection";
+import { withCheckDigit } from "../../../lib/barcode/ean";
 import { priceWarnings } from "./rules";
 
 const MS_PER_DAY = 86_400_000;
@@ -8,7 +9,8 @@ const PRICE_STEP = 500;
 const PRICE_SPREAD = 60;
 const PRICE_MULTIPLIER = 7919;
 const SAP_BASE = 100000;
-const EAN_BASE = 4780000000000;
+/** Штрихкоды SKU корзины: 12 цифр тела + контрольная (EAN-13 с префиксом Узбекистана 478). */
+const EAN_BODY_BASE = 478000000000;
 const SPEC_EVERY = 4;
 const ATTENTION_EVERY = 9;
 const OOS_INDEX = 11;
@@ -105,7 +107,7 @@ export function buildRows(taskId: string, total: number, options: RowsFixtureOpt
         name: `${category?.items[index % 5] ?? "Товар"} ${SIZES[index % SIZES.length] ?? ""}`.trim(),
         pack: index % 2 === 0 ? { qty: 1, unit: "kg" } : null,
         spec: index % SPEC_EVERY === 0 ? SPEC_HINT : null,
-        ean: String(EAN_BASE + index),
+        ean: withCheckDigit(String(EAN_BODY_BASE + index)),
       },
       status: "not_marked",
       availability: null,

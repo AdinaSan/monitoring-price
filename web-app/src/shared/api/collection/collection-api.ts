@@ -13,6 +13,7 @@ import type {
   TakeTaskBody,
   TasksResponse,
 } from "../contracts/collection";
+import type { LinkAnalogResponse, ScanResult } from "../contracts/scan";
 
 /** Методы API сбора цен Mini App (`backend/docs/contracts/app-collection.md`). Реализации: HTTP и dev-мок. */
 export interface CollectionApi {
@@ -36,6 +37,10 @@ export interface CollectionApi {
   uploadPhoto(input: PhotoUploadInput): Promise<AppPhoto>;
   /** `POST /app/sync/rows`: очередь правок с телефона, итог по каждой (WA-4.05, BE-4.06). */
   syncRows(items: readonly SyncRowItem[]): Promise<SyncRowsResponse>;
+  /** `GET /app/tasks/{id}/scan/{ean}`: что за штрихкод — SKU корзины, известный аналог или неизвестный (`docs/scan-contract.md`). */
+  scanBarcode(taskId: string, ean: string): Promise<ScanResult>;
+  /** `POST /app/tasks/{id}/scan/{ean}/analog`: запомнить штрихкод как аналог SKU строки; повтор безопасен. */
+  linkAnalog(taskId: string, ean: string, rowId: string): Promise<LinkAnalogResponse>;
 }
 
 /** Фото из очереди телефона: файл уже сжат до ~1600 px. */

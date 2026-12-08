@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { paths } from "@/app/routes";
 import { FIRST_LOCATION_KEY } from "@/app/telegram/back-navigation";
+import { readScanHandoff } from "@/entities/scan";
 import { findNextRow, orderByCategory } from "@/entities/sku";
 import { RowEditForm, SaveStatusLine, useRowEditor } from "@/features/edit-row";
 import { useSkuFilterParams } from "@/features/sku-search";
@@ -17,13 +18,16 @@ export interface SkuCardScreenProps {
 }
 
 /**
- * Карточка SKU (макеты SkuCard, CardOOS, CardError, CardWarning): позиция в списке, форма с автосохранением и
+ * Карточка SKU (макеты SkuCard, CardOOS, CardError, CardWarning, CardAnalog): позиция в списке, форма с автосохранением и
  * «Следующий SKU» — следующая неотмеченная строка в текущем фильтре (или возврат к списку, когда все отмечены).
  */
 export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { key } = useLocation();
+  const location = useLocation();
+  const { key } = location;
+  // Открыта из сканера (WA-7.02): режим «Аналог», поля аналога и его штрихкод.
+  const scan = readScanHandoff(location.state);
   const filters = useSkuFilterParams();
   const [leaving, setLeaving] = useState(false);
   const editor = useRowEditor({
@@ -31,6 +35,7 @@ export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
     taskId,
     isBazaar: data.task.store.kind === "bazaar",
     onLockLost: () => void navigate(paths.lockLost(taskId), { replace: true }),
+    scan,
   });
 
   const ordered = orderByCategory(data.rows, data.categories);
@@ -61,6 +66,7 @@ export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
         <RowEditForm
           row={row}
           editor={editor}
+          scanEan={scan?.ean ?? null}
           onAddPhoto={() => {
             editor.flush();
             void navigate(paths.photoNew(taskId, row.id));

@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import type { ScanHandoff } from "@/entities/scan";
 import { useSaveRow } from "@/entities/sku";
 import { hasCollectionCode, readErrorDetails } from "@/shared/api/collection";
 import {
@@ -14,6 +15,7 @@ import { useUnsavedChanges } from "@/shared/lib/unsaved-changes";
 import { applyServerErrors } from "./map-server-errors";
 import { draftSignature, formToDraft, rowToDraft, rowToFormValues } from "./row-form-mapping";
 import { rowFormSchema, type RowFormValues } from "./row-form-schema";
+import { isScanPrefilled, withScanPrefill } from "./scan-prefill";
 
 /** `invalid` — ввод с ошибкой, ничего не сохранено (ошибка видна у поля). */
 /** `queued` — нет связи, правка сохранена на телефоне и уйдёт сама. */
@@ -28,6 +30,8 @@ export interface UseRowEditorParams {
   isBazaar: boolean;
   /** `TASK_NOT_LOCKED_BY_YOU`: маркет уже не за оператором — экран ведёт на «Блокировка истекла». */
   onLockLost: () => void;
+  /** Карточка открыта из сканера: режим «Аналог» и поля аналога (WA-7.02). */
+  scan?: ScanHandoff | null;
 }
 
 /**
@@ -36,11 +40,17 @@ export interface UseRowEditorParams {
  * Сохранения идут по очереди (версия строки обновляется между ними), у каждого изменения свой `Idempotency-Key`.
  * Пока ввод не сохранён, Telegram спрашивает подтверждение при закрытии Mini App.
  */
-export function useRowEditor({ row, taskId, isBazaar, onLockLost }: UseRowEditorParams) {
+export function useRowEditor({
+  row,
+  taskId,
+  isBazaar,
+  onLockLost,
+  scan = null,
+}: UseRowEditorParams) {
   const save = useSaveRow(taskId);
   const form = useForm<RowFormValues>({
     resolver: zodResolver(rowFormSchema),
-    defaultValues: rowToFormValues(row, isBazaar),
+    defaultValues: withScanPrefill(rowToFormValues(row, isBazaar), row, scan),
     mode: "onBlur",
   });
   const [status, setStatus] = useState<SaveStatus>("idle");
@@ -48,7 +58,8 @@ export function useRowEditor({ row, taskId, isBazaar, onLockLost }: UseRowEditor
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const persisted = useRef(draftSignature(rowToDraft(row, isBazaar)));
   const queue = useRef<Promise<SaveResult>>(Promise.resolve("saved"));
-  const edited = useRef(false);
+  // Форма из сканера уже отличается от строки: «Следующий SKU» проверит и сохранит её.
+  const edited = useRef(isScanPrefilled(row, scan));
 
   function handleFailure(error: unknown): SaveResult {
     if (hasCollectionCode(error, COLLECTION_ERROR.ROW_VERSION_CONFLICT)) {

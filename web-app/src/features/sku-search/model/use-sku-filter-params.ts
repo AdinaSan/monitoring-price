@@ -4,6 +4,11 @@ import { DEFAULT_SKU_FILTER, parseSkuFilter, type SkuFilter } from "@/entities/s
 const FILTER_PARAM = "status";
 const QUERY_PARAM = "q";
 
+/** Строка адреса списка с поиском (`?q=…`): сканер без связи передаёт штрихкод в поиск по списку. */
+export function skuListSearch(query: string): string {
+  return `?${new URLSearchParams({ [QUERY_PARAM]: query }).toString()}`;
+}
+
 /**
  * Фильтр и поиск списка SKU лежат в адресе (`?status=attention&q=молоко`): переживают переход в карточку и назад,
  * а «Следующий SKU» в карточке идёт по тому же списку. Правки заменяют запись истории, а не засоряют её.

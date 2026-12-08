@@ -1,0 +1,46 @@
+import type { AppMessages } from "../types";
+
+export const scanUz: AppMessages["scan"] = {
+  title: "Skaner",
+  close: "Skanerni yopiş",
+  viewfinder: "Skaner körinişi",
+  hint: "Kamerani narx yorliğiga emas, mahsulot qadoğidagi ştrix-kodga qarating",
+  starting: "Kamera yoqilmoqda…",
+  torch_on: "Fonarni yoqiş",
+  torch_off: "Fonarni öçiriş",
+  manual_label: "Ştrix-kod qölda",
+  manual_placeholder: "4 780 000 000 000",
+  find: "Topiş",
+  ean_required: "Qadoqdagi ştrix-kodni kiriting",
+  ean_invalid: "Ştrix-kodni tekşiring: 8 yoki 13 raqam, oxirgisi — nazorat raqami",
+  denied_title: "Kameraga ruxsat yöq",
+  denied_text:
+    "Telefon sozlamalarida Telegramga kameradan foydalaniş uçun ruxsat bering yoki ştrix-kodni qölda kiriting.",
+  unavailable_title: "Kamera mavjud emas",
+  unavailable_text:
+    "Bu qurilmada yoki Telegramning bu oynasida kamera işlamaydi. Ştrix-kodni qölda kiriting.",
+  retry: "Qayta uriniş",
+  offline_title: "Skanerga aloqa kerak",
+  offline_text:
+    "Internetsiz ştrix-kodni tekşirib bölmaydi. Mahsulotni röyxatdan nomi, SAP yoki ştrix-kodi böyiça toping.",
+  search_in_list: "Röyxatdan qidiriş",
+  card_barcode: "Analog ştrix-kodi: {{ean}}",
+  result: {
+    in_basket: "KVI savatida topildi",
+    analog: "Analog sifatida topildi",
+    not_found: "Topilmadi",
+    unknown: "Nomaʼlum mahsulot",
+    analog_untitled: "Tavsifsiz analog",
+    barcode: "Ştrix-kod",
+    sku: "Savatdagi SKU",
+    linked_to: "Qaysi SKU analogi",
+    open: "Kartoçkani oçiş",
+    again: "Yana skanerlaş",
+    manual: "Qölda kiritiş",
+    link: "Analog sifatida boğlaş",
+    pick_hint: "Ştrix-kod savatda yöq. Quyidagi SKUga analog sifatida boğlaş:",
+    pick_search: "Topşiriqdan SKU qidiriş",
+    pick_empty: "Heç narsa topilmadi",
+    pick_more: "Dastlabki {{count}} tasi körsatilgan — qidiruvni aniqlaştiring",
+  },
+};

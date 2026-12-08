@@ -10,6 +10,7 @@ import type { CollectionApi } from "../collection-api";
 import { MOCK_LOCK_MINUTES, MOCK_REMINDER_MINUTES, blockOf, isFree } from "./fixtures-tasks";
 import { MOCK_PROMO_TYPES } from "./fixtures-promo-types";
 import { summarizeFinish } from "./finish-summary";
+import { createMockScan } from "./mock-scan";
 import { MockPhotoStore } from "./photo-store";
 import { syncFailure } from "./sync-result";
 import { applyPatch, patchErrors } from "./row-patch";
@@ -236,5 +237,6 @@ export function createMockCollectionApi(options: MockCollectionOptions): Collect
     },
     patchRow,
     markActual,
+    ...createMockScan({ state, requireMine, delay }),
   };
 }

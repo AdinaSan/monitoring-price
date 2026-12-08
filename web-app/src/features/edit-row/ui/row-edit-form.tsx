@@ -15,13 +15,15 @@ export interface RowEditFormProps {
   editor: RowEditor;
   /** «+» в блоке фото: снять ценник этого SKU. */
   onAddPhoto: () => void;
+  /** Штрихкод аналога, если карточку открыли из сканера. */
+  scanEan?: string | null;
 }
 
 /**
  * Содержимое карточки SKU (WA-3.08/3.09, WA-4.01–4.03): плашки, сводка, наличие, аналог, диапазон
  * базара или цены, промо, комментарий. Кнопка «Следующий SKU» — на экране.
  */
-export function RowEditForm({ row, editor, onAddPhoto }: RowEditFormProps) {
+export function RowEditForm({ row, editor, onAddPhoto, scanEan = null }: RowEditFormProps) {
   const { form } = editor;
   const hasInputError = Object.keys(form.formState.errors).length > 0;
   const availability = form.watch("availability");
@@ -38,7 +40,9 @@ export function RowEditForm({ row, editor, onAddPhoto }: RowEditFormProps) {
       <RowNotices row={row} status={editor.status} onDismissConflict={editor.dismissConflict} />
       <RowSummary row={row} hasInputError={hasInputError} />
       <AvailabilityField editor={editor} />
-      {availability === "analog" ? <AnalogFields editor={editor} row={row} /> : null}
+      {availability === "analog" ? (
+        <AnalogFields editor={editor} row={row} scanEan={scanEan} />
+      ) : null}
       {priced && bazaar ? <BazaarFields editor={editor} /> : null}
       {priced && !(bazaar && range) ? <PriceFields editor={editor} row={row} /> : null}
       {priced && !(bazaar && range) ? <PromoFields editor={editor} /> : null}
