@@ -3,13 +3,11 @@ import { Button, EmptyState, appIcons } from "@pm/ui";
 
 export interface SkuListEmptyProps {
   onReset: () => void;
+  onScan: () => void;
 }
 
-/**
- * «Ничего не найдено» (макет StateEmptySearch): «Сбросить поиск» и «Сканировать». Сканер — этап 2,
- * поэтому кнопка отключена и под ней стоит короткая подсказка.
- */
-export function SkuListEmpty({ onReset }: SkuListEmptyProps) {
+/** «Ничего не найдено» (макет StateEmptySearch): «Сбросить поиск» и «Сканировать» (сканер штрихкода). */
+export function SkuListEmpty({ onReset, onScan }: SkuListEmptyProps) {
   const { t } = useTranslation();
   return (
     <EmptyState
@@ -21,12 +19,7 @@ export function SkuListEmpty({ onReset }: SkuListEmptyProps) {
           <Button variant="secondary" onClick={onReset}>
             {t("app.sku.reset_search")}
           </Button>
-          <Button disabled aria-describedby="scan-later-hint">
-            {t("common.scan")}
-          </Button>
-          <p id="scan-later-hint" className="w-full text-label text-text-secondary">
-            {t("app.sku.scan_later")}
-          </p>
+          <Button onClick={onScan}>{t("common.scan")}</Button>
         </>
       }
     />

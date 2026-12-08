@@ -1,3 +1,4 @@
+import { scanEn } from "./scan/en";
 import type { AppMessages } from "./types";
 
 export const en: AppMessages = {
@@ -50,8 +51,8 @@ export const en: AppMessages = {
     bulk_actual_other: "Mark other {{count}} as up to date",
     actual_result:
       "Marked: {{updated}}. Skipped: {{skipped}} — no previous price or checked by the office.",
-    scan_later: "The barcode scanner will appear in the next stage.",
   },
+  scan: scanEn,
   collect: {
     actions: "Store actions",
     timer_label: "Until auto-release: {{time}}",

@@ -35,7 +35,7 @@ function filterLabelKey(filter: SkuFilter) {
 }
 
 /**
- * Список SKU (WA-3.06, WA-3.07): шапка с кольцом времени и меню, прогресс, поиск, фильтр по статусу,
+ * Список SKU (WA-3.06, WA-3.07): шапка с кольцом времени и меню, прогресс, поиск со сканером, фильтр по статусу,
  * виртуализированные строки по категориям, «✓ Актуально» и «Остальные N — актуальны», нижняя панель.
  */
 export function SkuListPage() {
@@ -48,6 +48,7 @@ export function SkuListPage() {
   const guard = useLockGuard(rows.data?.task);
   const [releaseOpen, setReleaseOpen] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
+  const openScanner = () => void navigate(paths.scanner(taskId, filters.search));
 
   if (guard.lost) return <Navigate to={paths.lockLost(taskId)} replace />;
 
@@ -102,7 +103,11 @@ export function SkuListPage() {
         <div className="flex flex-1 flex-col gap-3">
           <div className="flex flex-col gap-3 px-4">
             <ProgressBar value={done} max={total} label={t("common.progress", { done, total })} />
-            <SearchField value={filters.query} onValueChange={filters.setQuery} />
+            <SearchField
+              value={filters.query}
+              onValueChange={filters.setQuery}
+              onScan={openScanner}
+            />
             <Segment
               layout="grid"
               aria-label={t("app.sku.filter_label")}
@@ -124,7 +129,7 @@ export function SkuListPage() {
             ) : null}
           </div>
           {items.length === 0 ? (
-            <SkuListEmpty onReset={filters.reset} />
+            <SkuListEmpty onReset={filters.reset} onScan={openScanner} />
           ) : (
             <VirtualSkuList
               taskId={taskId}

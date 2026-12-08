@@ -1,3 +1,4 @@
+import { scanUz } from "./scan/uz";
 import type { AppMessages } from "./types";
 
 export const uz: AppMessages = {
@@ -50,8 +51,8 @@ export const uz: AppMessages = {
     bulk_actual_other: "Qolgan {{count}} tasi — dolzarb",
     actual_result:
       "Belgilandi: {{updated}}. Ötkazib yuborildi: {{skipped}} — oldingi narx yöq yoki qatorni ofis tekşirgan.",
-    scan_later: "Ştrix-kod skaneri keyingi bosqiçda paydo böladi.",
   },
+  scan: scanUz,
   collect: {
     actions: "Dökon bilan amallar",
     timer_label: "Avtomatik böşatişgaça: {{time}}",

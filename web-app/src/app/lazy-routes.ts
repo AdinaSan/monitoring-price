@@ -2,11 +2,12 @@ import type { ComponentType } from "react";
 
 /**
  * Загрузчики экранов: каждый экран — отдельный чанк (WA-6.02). В стартовый бандл входит только
- * «Мои задания»; камера, сжатие фото, календарь и форма карточки подгружаются при первом переходе.
+ * «Мои задания»; сканер, камера, сжатие фото, календарь и форма карточки подгружаются при первом переходе.
  */
 export const pageLoaders = {
   skuList: () => import("@/pages/sku-list").then((module) => module.SkuListPage),
   skuCard: () => import("@/pages/sku-card").then((module) => module.SkuCardPage),
+  scanner: () => import("@/pages/scanner").then((module) => module.ScannerPage),
   lockLost: () => import("@/pages/lock-lost").then((module) => module.LockLostPage),
   photos: () => import("@/pages/photos").then((module) => module.PhotosPage),
   photoCamera: () => import("@/pages/photo-camera").then((module) => module.PhotoCameraPage),

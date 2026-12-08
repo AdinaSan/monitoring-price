@@ -28,6 +28,10 @@ src/
 └── shared/     api (типы), config (env, константы), i18n, lib, mocks, ui
 ```
 
+Сканер штрихкода (этап 2) — `pages/scanner`, `features/scan-barcode`, `shared/lib/barcode`; контракт API для бэкенда —
+[docs/scan-contract.md](docs/scan-contract.md). Запасной распознаватель zxing грузится отдельным чанком только там,
+где нет встроенного `BarcodeDetector`.
+
 Алиас `@/` = `src/`. Строки интерфейса — из `@pm/i18n`; чего там нет, лежит в `src/shared/i18n/messages/*` под ключом `app`.
 
 ## Telegram SDK и язык

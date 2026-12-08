@@ -14,6 +14,7 @@ const SCREENS = [
   listUrl(ACTIVE_TASK_ID),
   cardUrl(ACTIVE_TASK_ID, notMarkedRow),
   `/tasks/${ACTIVE_TASK_ID}/photos`,
+  `/tasks/${ACTIVE_TASK_ID}/scan`,
   // Без захвата маркета ведёт на «Блокировка истекла» — тоже экран Mini App.
   listUrl(REWORK_TASK_ID),
 ] as const;
