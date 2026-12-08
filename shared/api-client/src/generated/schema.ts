@@ -2435,6 +2435,279 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/indexes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * PI волны в разрезе
+         * @description PI одной волны в разрезе: сеть (по всем видимым регионам или по региону фильтра), сеть в каждом регионе, сеть × категория, сеть × КМ. Общего PI «по рынку» нет (Q-41). Рядом — покрытие «найдено N из M» (без порога) и доля аналогов.
+         *
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         *     - Подкатегорий в справочнике нет: разрез — по категории SKU.
+         */
+        get: operations["indexesReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/indexes/baskets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * PI по конкурентам и корзинам недели
+         * @description PI по конкурентам и корзинам одной ISO-недели (макет «PI по конкурентам и корзинам · волна 45»): по каждой корзине — её волна недели (собранная или загруженные из Excel по регионам), по каждой сети — PI, «N из M», доля аналогов.
+         *
+         *     - `iso_year` + `number` — неделя; без них — последняя неделя с собранными волнами в своих регионах. Волн нет — пустые списки.
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         */
+        get: operations["indexesByBasket"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/indexes/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Отчёт по категориям и КМ
+         * @description Отчёт «категория × конкурент» или «КМ × конкурент» (`by`): PI, покрытие, доля аналогов и сколько SKU у нас дешевле, дороже и по той же цене (метрики `cheaper_count`, `pricier_count`, `equal_count`; «равно» — только полное совпадение).
+         *
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         */
+        get: operations["indexesCategoryReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/indexes/trend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Тренд PI по волнам
+         * @description Тренд PI корзины по волнам: последние `limit` недель, по каждой сети — PI, «N из M», доля аналогов. Точка — неделя: собранная волна или прошлые волны из Excel (`source = imported`), чтобы тренд не начинался с нуля.
+         *
+         *     - Без `region_id` сеть считается по всем видимым регионам недели; с ним — только по региону.
+         *     - Нет корзины — 404.
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         */
+        get: operations["indexAnalyticsTrend"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/indexes/contributions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * SKU с наибольшим вкладом в PI
+         * @description SKU с наибольшим вкладом в отклонение PI от паритета (макет «Сильнее всего влияют на PI»): вклад = вес SKU × отклонение цены = (наша − конкурент) × Q / Σ(конкурент × Q). Сумма вкладов SKU сети = PI − 1 по формуле ТЗ.
+         *
+         *     - Сортировка по модулю вклада; `limit` — сколько SKU. `chain_id` — одна сеть, без него — все сети волны.
+         *     - Если формулу `pi` в справочнике изменили, вклады всё равно раскладывают формулу ТЗ: Σ(наша × Q) / Σ(конкурент × Q).
+         *     - `sales_volume` — только с правом `purchase_price.view`.
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         */
+        get: operations["indexAnalyticsContributions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/indexes/market-median": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Медиана рынка по SKU и PI к медиане
+         * @description Медиана рынка по каждому SKU в регионе волны: медиана (от 3 конкурентов, базары входят, при чётном числе — среднее двух средних), минимальная и максимальная цена конкурентов, отклонение нашей цены от медианы; PI к медиане по регионам и всего — Σ(наша × Q) / Σ(медиана × Q). Те же метрики, что в колонках выгрузки.
+         *
+         *     - Фильтры: категория, КМ, поиск по коду и названию, «только с медианой»; PI к медиане считается по SKU после фильтров категории, КМ и поиска. Постранично, по коду SAP.
+         *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
+         *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
+         *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
+         *     - Волна — собранная или загруженная из Excel (`source = imported`, цены файла как есть).
+         */
+        get: operations["indexAnalyticsMarketMedian"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/history-waves/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Проверить файл прошлой волны
+         * @description Проверяет Excel-файл прошлой волны в формате upd.xlsx (как `docs/Эталон файла мониторинга upd.xlsx`), чтобы тренды PI не начинались с нуля. Право `settings.manage`, регион — только свой.
+         *
+         *     - Форма: файл, `basket_id`, `region_id`, `wave_date` (не позже сегодня). Номер волны — ISO-неделя даты.
+         *     - Колонки: «Сап код», «Розн цена Korzinka», «Объём продаж …» (обязательны), «Наименование SKU». Блок конкурента — название сети в строке заголовка и «Розн цена» строкой ниже; название сравнивается с сетями справочника без учёта регистра. Не найденные сети — предупреждение `competitor_not_found`, их цены не загрузятся.
+         *     - Цена конкурента: число > 0 — найден; 0, пусто, «Товар отсутствует», ошибка формулы — не найден (SKU входит в «N из M», но не в PI).
+         *     - SKU нет в справочнике — предупреждение `sku_skipped`, строка пропускается. Ошибки ячеек (нет кода, цены Korzinka, объёма; повтор кода) блокируют применение.
+         *     - Неделя уже занята: прошлой волной этой корзины и региона или собранной волной корзины — 409 `CONFLICT` (`details.reason`: `history_wave_exists`, `collected_wave_exists`).
+         *     - Ответ — сессия загрузки (`draft`, 24 ч) с отчётом по строкам, как у справочника и корзин.
+         */
+        post: operations["historyImportUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/history-waves/imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Отчёт загрузки прошлой волны
+         * @description Сводка, блоки конкурентов и страница отчёта загрузки прошлой волны (фильтр строк `filter`, пагинация). Право `settings.manage`, только свой регион.
+         */
+        get: operations["historyImportGet"];
+        put?: never;
+        post?: never;
+        /**
+         * Отменить загрузку прошлой волны
+         * @description Отменяет непримененную загрузку прошлой волны; отчёт удаляется. Повтор безопасен; применённую отменить нельзя (409 `IMPORT_ALREADY_APPLIED`) — удалите прошлую волну.
+         */
+        delete: operations["historyImportDiscard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/history-waves/imports/{importId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Применить загрузку прошлой волны
+         * @description Применяет загрузку без ошибок: создаёт закрытую прошлую волну (`history_waves`) со строками «SKU × конкурент». Право `settings.manage`, только свой регион.
+         *
+         *     - Прошлая волна видна в индексах и трендах (`source = imported`): цены файла берутся как есть (аналог, промо и базар уже учтены отделом), вес — объём продаж из файла, категория и КМ — из текущего справочника.
+         *     - Повтор безопасен: уже применённая загрузка возвращается как есть. Неделю заняли за это время — 409 `CONFLICT`.
+         *     - Запись в журнал аудита (`history_waves`, `import`).
+         */
+        post: operations["historyImportApply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/history-waves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Загруженные прошлые волны
+         * @description Загруженные прошлые волны в своих регионах, новые сверху; фильтр по корзине и региону. Право `indexes.view`.
+         */
+        get: operations["historyWavesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/history-waves/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Удалить прошлую волну
+         * @description Удаляет прошлую волну со всеми ценами (например, чтобы загрузить файл заново). Право `settings.manage`, только свой регион. Запись в журнал аудита.
+         */
+        delete: operations["historyWavesDelete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/review/stores": {
         parameters: {
             query?: never;
@@ -7445,11 +7718,11 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version";
+            kind: "sku_catalog" | "basket_version" | "history_wave";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -7644,10 +7917,12 @@ export interface components {
              *     - `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty
              *     - `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current
              *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header
+             *     - `sku_skipped` — SAP {code} нет в справочнике SKU — строка не загрузится / SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi / SAP {code} is not in the SKU catalogue — the row will not be loaded
+             *     - `competitor_not_found` — Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся / «{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi / Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded
              * @example sku_not_found
              * @enum {string}
              */
-            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing";
+            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing" | "sku_skipped" | "competitor_not_found";
             /**
              * @description Ключ колонки шаблона (`code`, `our_price`, `sales_volume`…); `null` — замечание ко всей строке или файлу.
              * @example sap_code
@@ -8416,6 +8691,1019 @@ export interface components {
                  */
                 rows: number;
             }[];
+        };
+        /** @description PI волны в разрезе. */
+        IndexReport: {
+            wave: components["schemas"]["IndexWave"];
+            /**
+             * @description Разрез ответа.
+             * @example chain
+             * @enum {string}
+             */
+            slice: "chain" | "chain_region" | "chain_category" | "chain_km";
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * @description Формула метрики `pi` из «Метрики и формулы», по которой посчитано.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы `pi`.
+             * @example 1
+             */
+            formula_version: number;
+            /**
+             * @description Строк с ценой в 2+ раза от нашей, которые ждут проверки офиса и в PI не вошли.
+             * @example 0
+             */
+            pending_check: number;
+            /** @description PI по разрезу. */
+            items: components["schemas"]["IndexItem"][];
+        };
+        /** @description Волна, по которой посчитан индекс. */
+        IndexWave: {
+            /**
+             * Format: uuid
+             * @description Id волны.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Корзина волны.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * @description `collected` — собрана операторами; `imported` — прошлая волна, загруженная из Excel (пометка «загружено»).
+             * @example collected
+             * @enum {string}
+             */
+            source: "collected" | "imported";
+            /**
+             * @description ISO-год недели.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны (ISO-неделя старта).
+             * @example 45
+             */
+            number: number;
+            /**
+             * Format: date-time
+             * @description Старт волны.
+             * @example 2026-11-02T00:00:00+05:00
+             */
+            starts_at: string;
+            /**
+             * Format: uuid
+             * @description Регион загруженной волны; null у собранной (все регионы).
+             * @example null
+             */
+            region_id: string | null;
+        };
+        /** @description PI в разрезе. */
+        IndexItem: {
+            /**
+             * Format: uuid
+             * @description Сеть (конкурент).
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string | null;
+            /**
+             * Format: uuid
+             * @description Регион в разрезе `chain_region`; иначе null.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * Format: uuid
+             * @description Категория в разрезе `chain_category` (null — SKU без категории или другой разрез).
+             * @example null
+             */
+            category_id: string | null;
+            /**
+             * @description Номер КМ в разрезе `chain_km`.
+             * @example null
+             */
+            km_number: number | null;
+            /**
+             * @description PI = Σ(наша × Q) / Σ(конкурент × Q) по формуле `pi`, полная точность (на экране — 2 знака и смысл словами: «0,91 · дешевле на 9%»). null — нет найденных SKU.
+             * @example 0.989467
+             */
+            pi: number | null;
+            /**
+             * @description Найдено SKU (входят в PI): N в «N из M».
+             * @example 60
+             */
+            found: number;
+            /**
+             * @description Всего SKU в разрезе: M в «N из M».
+             * @example 101
+             */
+            total: number;
+            /**
+             * @description Из найденных — по аналогу.
+             * @example 4
+             */
+            analog: number;
+            /**
+             * @description Доля аналогов среди найденных (метрика `analog_share`, 0–1); null — ничего не найдено.
+             * @example 0.0667
+             */
+            analog_share: number | null;
+        };
+        /** @description PI по конкурентам и корзинам одной недели. */
+        BasketIndexes: {
+            /**
+             * @description ISO-год недели; null — волн нет.
+             * @example 2026
+             */
+            iso_year: number | null;
+            /**
+             * @description Номер волны; null — волн нет.
+             * @example 45
+             */
+            number: number | null;
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * @description Формула метрики `pi` из «Метрики и формулы», по которой посчитано.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы `pi`.
+             * @example 1
+             */
+            formula_version: number;
+            /** @description Волны недели по корзинам: собранная или загруженные из Excel (по одной на регион). */
+            waves: components["schemas"]["IndexWave"][];
+            /** @description PI по конкурентам и корзинам («—» в макете — сети нет в корзине: такой пары просто нет). */
+            items: components["schemas"]["BasketIndexItem"][];
+        };
+        /** @description PI сети по корзине. */
+        BasketIndexItem: {
+            /**
+             * Format: uuid
+             * @description Корзина.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Сеть (конкурент).
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string | null;
+            /**
+             * @description PI = Σ(наша × Q) / Σ(конкурент × Q) по формуле `pi`, полная точность (на экране — 2 знака и смысл словами: «0,91 · дешевле на 9%»). null — нет найденных SKU.
+             * @example 0.989467
+             */
+            pi: number | null;
+            /**
+             * @description Найдено SKU (входят в PI): N в «N из M».
+             * @example 60
+             */
+            found: number;
+            /**
+             * @description Всего SKU в разрезе: M в «N из M».
+             * @example 101
+             */
+            total: number;
+            /**
+             * @description Из найденных — по аналогу.
+             * @example 4
+             */
+            analog: number;
+            /**
+             * @description Доля аналогов среди найденных (метрика `analog_share`, 0–1); null — ничего не найдено.
+             * @example 0.0667
+             */
+            analog_share: number | null;
+        };
+        /** @description Отчёт по категориям или КМ: PI, покрытие, аналоги, дешевле/дороже. */
+        CategoryReport: {
+            wave: components["schemas"]["IndexWave"];
+            /**
+             * @description Группировка отчёта.
+             * @example category
+             * @enum {string}
+             */
+            by: "category" | "km";
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * @description Формула метрики `pi` из «Метрики и формулы», по которой посчитано.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы `pi`.
+             * @example 1
+             */
+            formula_version: number;
+            /** @description Строки отчёта: группа × конкурент. */
+            items: components["schemas"]["CategoryReportItem"][];
+        };
+        /** @description Строка отчёта: группа × конкурент. */
+        CategoryReportItem: {
+            /**
+             * Format: uuid
+             * @description Категория (при `by = category`; null — SKU без категории или `by = km`).
+             * @example 0194a1b2-0000-7000-8000-0000000000e1
+             */
+            category_id: string | null;
+            /**
+             * @description Номер КМ (при `by = km`; null — без КМ или `by = category`).
+             * @example null
+             */
+            km_number: number | null;
+            /**
+             * Format: uuid
+             * @description Сеть (конкурент).
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string | null;
+            /**
+             * @description PI = Σ(наша × Q) / Σ(конкурент × Q) по формуле `pi`, полная точность (на экране — 2 знака и смысл словами: «0,91 · дешевле на 9%»). null — нет найденных SKU.
+             * @example 0.989467
+             */
+            pi: number | null;
+            /**
+             * @description Найдено SKU (входят в PI): N в «N из M».
+             * @example 60
+             */
+            found: number;
+            /**
+             * @description Всего SKU в разрезе: M в «N из M».
+             * @example 101
+             */
+            total: number;
+            /**
+             * @description Из найденных — по аналогу.
+             * @example 4
+             */
+            analog: number;
+            /**
+             * @description Доля аналогов среди найденных (метрика `analog_share`, 0–1); null — ничего не найдено.
+             * @example 0.0667
+             */
+            analog_share: number | null;
+            /**
+             * @description SKU, где мы дешевле конкурента (метрика `cheaper_count`).
+             * @example 31
+             */
+            cheaper: number;
+            /**
+             * @description SKU, где мы дороже (метрика `pricier_count`).
+             * @example 22
+             */
+            pricier: number;
+            /**
+             * @description SKU с той же ценой — только полное совпадение (метрика `equal_count`).
+             * @example 7
+             */
+            equal: number;
+        };
+        /** @description Тренд PI по волнам. */
+        IndexTrend: {
+            /**
+             * Format: uuid
+             * @description Корзина.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Сеть фильтра; null — все.
+             * @example null
+             */
+            chain_id: string | null;
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * @description Формула метрики `pi` из «Метрики и формулы», по которой посчитано.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы `pi`.
+             * @example 1
+             */
+            formula_version: number;
+            /** @description Волны тренда по возрастанию даты. */
+            points: components["schemas"]["TrendPoint"][];
+            /** @description PI каждой сети в каждой волне (ряд на графике — сеть). */
+            items: components["schemas"]["TrendItem"][];
+        };
+        /** @description Волна (неделя) тренда. */
+        TrendPoint: {
+            /**
+             * @description ISO-год недели.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны.
+             * @example 45
+             */
+            number: number;
+            /**
+             * Format: date-time
+             * @description Старт волны (самый ранний из волн недели).
+             * @example 2026-11-02T00:00:00+05:00
+             */
+            starts_at: string;
+            /**
+             * @description `collected` — собранная волна; `imported` — загружена из Excel (пометка «загружено»).
+             * @example collected
+             * @enum {string}
+             */
+            source: "collected" | "imported";
+            /**
+             * @description Волны точки: собранная или загруженные из Excel по регионам (для перехода к PI волны).
+             * @example [
+             *       "019a8d2e-4c10-7f00-8000-000000000051"
+             *     ]
+             */
+            wave_ids: string[];
+        };
+        /** @description PI сети в волне. */
+        TrendItem: {
+            /**
+             * @description ISO-год недели.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны.
+             * @example 45
+             */
+            number: number;
+            /**
+             * Format: uuid
+             * @description Сеть.
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string | null;
+            /**
+             * @description PI = Σ(наша × Q) / Σ(конкурент × Q) по формуле `pi`, полная точность (на экране — 2 знака и смысл словами: «0,91 · дешевле на 9%»). null — нет найденных SKU.
+             * @example 0.989467
+             */
+            pi: number | null;
+            /**
+             * @description Найдено SKU (входят в PI): N в «N из M».
+             * @example 60
+             */
+            found: number;
+            /**
+             * @description Всего SKU в разрезе: M в «N из M».
+             * @example 101
+             */
+            total: number;
+            /**
+             * @description Из найденных — по аналогу.
+             * @example 4
+             */
+            analog: number;
+            /**
+             * @description Доля аналогов среди найденных (метрика `analog_share`, 0–1); null — ничего не найдено.
+             * @example 0.0667
+             */
+            analog_share: number | null;
+        };
+        /** @description SKU с наибольшим вкладом в PI. */
+        IndexContributions: {
+            wave: components["schemas"]["IndexWave"];
+            /**
+             * Format: uuid
+             * @description Сеть фильтра; null — все.
+             * @example null
+             */
+            chain_id: string | null;
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /**
+             * @description Формула метрики `pi` из «Метрики и формулы», по которой посчитано.
+             * @example SUM(our_price * sales_qty, found) / SUM(competitor_price * sales_qty, found)
+             */
+            formula: string;
+            /**
+             * @description Версия формулы `pi`.
+             * @example 1
+             */
+            formula_version: number;
+            /** @description PI сетей, к которым относятся вклады. */
+            chains: {
+                /**
+                 * Format: uuid
+                 * @description Сеть.
+                 * @example 0194a1b2-0000-7000-8000-0000000000c1
+                 */
+                chain_id: string | null;
+                /**
+                 * @description PI = Σ(наша × Q) / Σ(конкурент × Q) по формуле `pi`, полная точность (на экране — 2 знака и смысл словами: «0,91 · дешевле на 9%»). null — нет найденных SKU.
+                 * @example 0.989467
+                 */
+                pi: number | null;
+                /**
+                 * @description Найдено SKU (входят в PI): N в «N из M».
+                 * @example 60
+                 */
+                found: number;
+                /**
+                 * @description Всего SKU в разрезе: M в «N из M».
+                 * @example 101
+                 */
+                total: number;
+                /**
+                 * @description Из найденных — по аналогу.
+                 * @example 4
+                 */
+                analog: number;
+                /**
+                 * @description Доля аналогов среди найденных (метрика `analog_share`, 0–1); null — ничего не найдено.
+                 * @example 0.0667
+                 */
+                analog_share: number | null;
+            }[];
+            /** @description SKU с наибольшим по модулю вкладом, сильнейшие сверху. */
+            items: components["schemas"]["ContributionItem"][];
+        };
+        /** @description SKU и его вклад в PI. */
+        ContributionItem: {
+            sku: components["schemas"]["IndexSkuRef"];
+            /**
+             * Format: uuid
+             * @description Сеть.
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string;
+            /**
+             * Format: uuid
+             * @description Регион строки.
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            region_id: string;
+            /**
+             * @description Наша цена, сум.
+             * @example 11390
+             */
+            our_price: number;
+            /**
+             * @description Цена конкурента для PI (на нашу фасовку, по правилам промо), сум.
+             * @example 11490
+             */
+            competitor_price: number;
+            /**
+             * @description Объём продаж SKU — вес в PI (шт или кг). Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example 61831
+             */
+            sales_volume?: number;
+            /**
+             * @description Вес SKU в PI сети: доля в обороте конкурента по найденным SKU (0–1).
+             * @example 0.0412
+             */
+            weight: number;
+            /**
+             * @description Отклонение нашей цены: наша / конкурент − 1 (−0,05 — мы дешевле на 5%).
+             * @example -0.0087
+             */
+            deviation: number;
+            /**
+             * @description Вклад в PI − 1 = вес × отклонение; сумма по SKU сети = PI − 1 (по формуле ТЗ). > 0 — тянет PI вверх.
+             * @example -0.00036
+             */
+            contribution: number;
+        };
+        /** @description SKU. */
+        IndexSkuRef: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-0000-7000-8000-0000000000a1
+             */
+            id: string;
+            /**
+             * @description Код SAP или M-код.
+             * @example 101010102-00005
+             */
+            code: string;
+            /**
+             * @description Название.
+             * @example Hydrolife_Вода Eco без газа 1,5л [6]*
+             */
+            name: string;
+        };
+        /** @description Медиана рынка, минимум и максимум по SKU и PI к медиане. */
+        MarketMedian: {
+            wave: components["schemas"]["IndexWave"];
+            /**
+             * @description Официальный PI (true) или черновик (false).
+             * @example true
+             */
+            official: boolean;
+            /**
+             * @description Только точные совпадения (без аналогов).
+             * @example false
+             */
+            exact_only: boolean;
+            /**
+             * Format: uuid
+             * @description Регион фильтра; null — все видимые регионы.
+             * @example null
+             */
+            region_id: string | null;
+            /** @description Формулы, по которым посчитано. */
+            metrics: {
+                /** @description Метрика `market_median`. */
+                market_median: {
+                    /**
+                     * @description Формула метрики `market_median` из «Метрики и формулы».
+                     * @example IF(COUNT(found) >= 3, MEDIAN(competitor_price, found), NA())
+                     */
+                    formula: string;
+                    /**
+                     * @description Версия формулы.
+                     * @example 1
+                     */
+                    version: number;
+                };
+                /** @description Метрика `pi_median`. */
+                pi_median: {
+                    /**
+                     * @description Формула метрики `pi_median` из «Метрики и формулы».
+                     * @example SUM(our_price * sales_qty, market_median > 0) / SUM(market_median * sales_qty, market_median > 0)
+                     */
+                    formula: string;
+                    /**
+                     * @description Версия формулы.
+                     * @example 1
+                     */
+                    version: number;
+                };
+            };
+            /** @description PI к медиане рынка по регионам и всего. */
+            pi_to_median: {
+                /**
+                 * Format: uuid
+                 * @description Регион; null — все регионы ответа вместе.
+                 * @example null
+                 */
+                region_id: string | null;
+                /**
+                 * @description PI к медиане = Σ(наша × Q) / Σ(медиана × Q) по SKU с медианой (с учётом фильтров категории, КМ и поиска).
+                 * @example 0.9634
+                 */
+                value: number | null;
+                /**
+                 * @description SKU с медианой.
+                 * @example 88
+                 */
+                skus_with_median: number;
+                /**
+                 * @description Всего SKU.
+                 * @example 101
+                 */
+                skus_total: number;
+            }[];
+            /** @description SKU текущей страницы (по коду SAP). */
+            items: components["schemas"]["MarketMedianItem"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Рынок по SKU в регионе. */
+        MarketMedianItem: {
+            sku: components["schemas"]["IndexSkuRef"];
+            /**
+             * Format: uuid
+             * @description Регион.
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            region_id: string;
+            /**
+             * Format: uuid
+             * @description Категория SKU.
+             * @example 0194a1b2-0000-7000-8000-0000000000e1
+             */
+            category_id: string | null;
+            /**
+             * @description Номер КМ SKU.
+             * @example 3
+             */
+            km_number: number | null;
+            /**
+             * @description Наша цена в регионе, сум (самая частая среди конкурентов: зональные магазины отдельно).
+             * @example 14000
+             */
+            our_price: number | null;
+            /**
+             * @description Медиана рынка, сум: от 3 конкурентов (базары входят), при чётном числе — среднее двух средних (метрика `market_median`). null — найден меньше чем у 3.
+             * @example 14700
+             */
+            median: number | null;
+            /**
+             * @description Минимальная цена конкурентов, сум (метрика `min_price`).
+             * @example 13900
+             */
+            min_price: number | null;
+            /**
+             * @description Максимальная цена конкурентов, сум (метрика `max_price`).
+             * @example 15900
+             */
+            max_price: number | null;
+            /**
+             * @description Наша цена / медиана − 1 (−0,05 — мы на 5% ниже медианы).
+             * @example -0.0476
+             */
+            deviation_from_median: number | null;
+            /**
+             * @description У скольких конкурентов SKU найден.
+             * @example 4
+             */
+            competitors_found: number;
+            /**
+             * @description Сколько конкурентов в волне региона.
+             * @example 6
+             */
+            competitors_total: number;
+        };
+        HistoryImportForm: {
+            /**
+             * Format: binary
+             * @description Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`.
+             */
+            file: string;
+            /**
+             * Format: uuid
+             * @description Корзина прошлой волны (KVI, SKVI, First Price).
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id?: string;
+            /**
+             * Format: uuid
+             * @description Регион, к которому относятся цены файла (только из своих регионов).
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            region_id?: string;
+            /**
+             * Format: date
+             * @description Дата старта прошлой волны, `YYYY-MM-DD`, не позже сегодняшней. Номер волны — её ISO-неделя (Q-07).
+             * @example 2026-11-02
+             */
+            wave_date?: string;
+        };
+        /** @description Загрузка прошлой волны из Excel: сводка, блоки конкурентов и отчёт по строкам. */
+        HistoryImportSession: {
+            /**
+             * Format: uuid
+             * @description Id загрузки.
+             * @example 01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b
+             */
+            id: string;
+            /**
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @example basket_version
+             * @enum {string}
+             */
+            kind: "sku_catalog" | "basket_version" | "history_wave";
+            /**
+             * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
+             * @example draft
+             * @enum {string}
+             */
+            status: "draft" | "applied" | "discarded" | "expired";
+            /**
+             * @description `true` — статус `draft` и ошибок нет: кнопка «Применить» активна.
+             * @example false
+             */
+            can_apply: boolean;
+            /**
+             * @description Имя файла.
+             * @example KVI 04.11.2026.xlsx
+             */
+            file_name: string;
+            /**
+             * @description Размер файла, байт.
+             * @example 48213
+             */
+            file_size: number;
+            /**
+             * @description Лист, с которого взяты данные.
+             * @example KVI
+             */
+            sheet_name: string;
+            /**
+             * @description Номер строки заголовка на листе.
+             * @example 1
+             */
+            header_row: number;
+            counts: components["schemas"]["ImportCounts"];
+            columns: components["schemas"]["ImportColumns"];
+            /** @description Предупреждения ко всему файлу: нет необязательной колонки, период продаж из заголовка или не указан. */
+            file_issues: components["schemas"]["ImportIssue"][];
+            /**
+             * Format: date-time
+             * @description Когда загружен.
+             * @example 2026-12-07T09:15:00.000Z
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description До какого момента можно применить (24 ч от загрузки). Позже — 410 `IMPORT_EXPIRED`, отчёт по строкам удаляется.
+             * @example 2026-12-08T09:15:00.000Z
+             */
+            expires_at: string;
+            /**
+             * Format: date-time
+             * @description Когда применён; `null` — не применён.
+             * @example null
+             */
+            applied_at: string | null;
+            /**
+             * Format: uuid
+             * @description Корзина прошлой волны.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Регион, к которому относятся цены файла.
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            region_id: string;
+            /**
+             * Format: date
+             * @description Дата старта прошлой волны.
+             * @example 2026-11-02
+             */
+            wave_date: string;
+            /**
+             * @description ISO-год недели даты волны.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны — ISO-неделя даты (Q-07).
+             * @example 45
+             */
+            number: number;
+            /** @description Блоки конкурентов, найденные среди сетей. */
+            competitors: {
+                /**
+                 * Format: uuid
+                 * @description Сеть справочника.
+                 * @example 0194a1b2-0000-7000-8000-0000000000c1
+                 */
+                chain_id: string;
+                /**
+                 * @description Название конкурента в файле.
+                 * @example Havas
+                 */
+                name: string;
+                /**
+                 * @description Колонка цены («Розн цена») в файле.
+                 * @example M
+                 */
+                letter: string;
+            }[];
+            /** @description Блоки, названия которых нет среди сетей: их цены не загрузятся (заведите сеть или поправьте название в файле). */
+            unknown_competitors: {
+                /**
+                 * @description Название конкурента в файле.
+                 * @example Havas
+                 */
+                name: string;
+                /**
+                 * @description Колонка цены («Розн цена») в файле.
+                 * @example M
+                 */
+                letter: string;
+            }[];
+            /** @description Итог применения; `null` — ещё не применена. */
+            result: components["schemas"]["HistoryImportResult"] | null;
+            /** @description Отчёт по строкам, постранично (query `page`, `page_size`, `filter`). */
+            rows: {
+                /**
+                 * @description Применённый фильтр строк.
+                 * @example all
+                 * @enum {string}
+                 */
+                filter: "all" | "errors" | "warnings";
+                /** @description Строки отчёта текущей страницы. */
+                items: components["schemas"]["HistoryImportRow"][];
+                meta: components["schemas"]["PaginationMeta"];
+            };
+        };
+        /** @description Итог применения. */
+        HistoryImportResult: {
+            /**
+             * Format: uuid
+             * @description Созданная прошлая волна.
+             * @example 0194a1b2-0000-7000-8000-0000000000f1
+             */
+            history_wave_id: string;
+            /**
+             * @description Загружено SKU.
+             * @example 101
+             */
+            skus: number;
+            /**
+             * @description Цен конкурентов с товаром в наличии.
+             * @example 180
+             */
+            prices_found: number;
+            /**
+             * @description Всего пар «SKU × конкурент» (найдено и нет).
+             * @example 202
+             */
+            prices_total: number;
+        };
+        /** @description Строка отчёта проверки файла. */
+        HistoryImportRow: {
+            /**
+             * @description Номер строки на листе Excel — как видит пользователь.
+             * @example 88
+             */
+            row_number: number;
+            /**
+             * @description Код SAP строки; `null` — ячейка пуста.
+             * @example 101010102-00005
+             */
+            key: string | null;
+            /**
+             * @description Что произойдёт при применении: `create` — новое, `update` — изменится, `unchanged` — без изменений, `invalid` — есть ошибки.
+             * @example update
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "invalid";
+            /**
+             * @description `error` — есть ошибки, `warning` — только предупреждения, `ok` — замечаний нет.
+             * @example ok
+             * @enum {string}
+             */
+            status: "ok" | "warning" | "error";
+            /** @description Ошибки и предупреждения строки по колонкам, в порядке колонок. */
+            issues: components["schemas"]["ImportIssue"][];
+            values: components["schemas"]["HistoryImportValues"];
+        };
+        /** @description Разобранная строка. */
+        HistoryImportValues: {
+            /**
+             * Format: uuid
+             * @description SKU справочника по коду SAP; `null` — кода нет в справочнике, строка не загрузится.
+             * @example 0194a1b2-0000-7000-8000-0000000000a1
+             */
+            sku_id: string | null;
+            /**
+             * @description Розничная цена Korzinka в той волне, сум.
+             * @example 4790
+             */
+            our_price: number | null;
+            /**
+             * @description Объём продаж SKU — вес в PI той волны (шт или кг). Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example 70452
+             */
+            sales_volume?: number | null;
+            /** @description Цены конкурентов строки по блокам файла. */
+            prices: {
+                /**
+                 * Format: uuid
+                 * @description Сеть, сопоставленная с блоком конкурента.
+                 * @example 0194a1b2-0000-7000-8000-0000000000c1
+                 */
+                chain_id: string;
+                /**
+                 * @description Цена конкурента, сум; `null` — товара не было («Товар отсутствует», 0 или пусто).
+                 * @example 4900
+                 */
+                price: number | null;
+            }[];
+        };
+        /** @description Загруженные прошлые волны. */
+        HistoryWaveList: {
+            /** @description Прошлые волны, новые сверху. */
+            items: components["schemas"]["HistoryWave"][];
+        };
+        /** @description Прошлая волна, загруженная из Excel (закрыта, в сбор не идёт). */
+        HistoryWave: {
+            /**
+             * Format: uuid
+             * @description Id прошлой волны.
+             * @example 0194a1b2-0000-7000-8000-0000000000f1
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Корзина.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Регион цен файла.
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            region_id: string;
+            /**
+             * @description ISO-год недели.
+             * @example 2026
+             */
+            iso_year: number;
+            /**
+             * @description Номер волны (ISO-неделя).
+             * @example 45
+             */
+            number: number;
+            /**
+             * Format: date-time
+             * @description Начало дня даты волны (Asia/Tashkent).
+             * @example 2026-11-02T00:00:00+05:00
+             */
+            starts_at: string;
+            /**
+             * @description Файл, из которого загружена.
+             * @example KVI 02.11.2026.xlsx
+             */
+            file_name: string;
+            /**
+             * Format: date-time
+             * @description Когда загружена.
+             * @example 2026-12-08T10:15:00+05:00
+             */
+            created_at: string;
         };
         ReviewStoreList: {
             /** @description Маркеты волны в ваших регионах. */
@@ -11678,11 +12966,11 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version";
+            kind: "sku_catalog" | "basket_version" | "history_wave";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -13135,7 +14423,7 @@ export interface operations {
                 /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
                 page_size?: number;
                 /** @description Сущность (имя таблицы): `users` — сотрудники, `sessions` — сеансы. */
-                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates" | "metrics";
+                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates" | "metrics" | "history_waves";
                 /** @description Идентификатор конкретного объекта сущности. */
                 entity_id?: string;
                 /** @description Кто совершил действие (id сотрудника). */
@@ -25317,6 +26605,1153 @@ export interface operations {
              *
              *     `METRIC_FORMULA_INVALID` — Формула с ошибкой. Исправьте выделенное место.
              */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexesReport: {
+        parameters: {
+            query: {
+                /** @description Волна: собранная (`/admin/waves`) или загруженная из Excel (`/admin/history-waves`). */
+                wave_id: string;
+                /** @description Разрез: `chain` (по умолчанию) — сеть; `chain_region` — сеть в каждом регионе; `chain_category` — сеть × категория; `chain_km` — сеть × КМ. */
+                slice?: "chain" | "chain_region" | "chain_category" | "chain_km";
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PI по разрезу. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexReport"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexesByBasket: {
+        parameters: {
+            query?: {
+                /** @description ISO-год недели; вместе с `number`. Без них — последняя неделя с собранными волнами. */
+                iso_year?: number;
+                /** @description Номер волны (ISO-неделя); вместе с `iso_year`. */
+                number?: number;
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PI сетей по корзинам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BasketIndexes"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexesCategoryReport: {
+        parameters: {
+            query: {
+                /** @description Волна: собранная (`/admin/waves`) или загруженная из Excel (`/admin/history-waves`). */
+                wave_id: string;
+                /** @description `category` (по умолчанию) — категория × конкурент; `km` — КМ × конкурент. */
+                by?: "category" | "km";
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Строки «группа × конкурент». */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryReport"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexAnalyticsTrend: {
+        parameters: {
+            query: {
+                /** @description Корзина тренда. */
+                basket_id: string;
+                /** @description Только эта сеть; без неё — все конкуренты корзины. */
+                chain_id?: string;
+                /** @description Сколько последних волн (недель): от 1 до 52, по умолчанию 12. */
+                limit?: number;
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PI сетей по волнам. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexTrend"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexAnalyticsContributions: {
+        parameters: {
+            query: {
+                /** @description Волна: собранная (`/admin/waves`) или загруженная из Excel (`/admin/history-waves`). */
+                wave_id: string;
+                /** @description Только эта сеть; без неё — все сети волны вперемешку. */
+                chain_id?: string;
+                /** @description Сколько SKU: от 1 до 200, по умолчанию 20. */
+                limit?: number;
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description SKU по убыванию вклада. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexContributions"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    indexAnalyticsMarketMedian: {
+        parameters: {
+            query: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Волна: собранная (`/admin/waves`) или загруженная из Excel (`/admin/history-waves`). */
+                wave_id: string;
+                /** @description Только SKU этой категории. */
+                category_id?: string;
+                /** @description Только SKU этого КМ. */
+                km_number?: number;
+                /** @description Поиск по коду SAP и названию SKU (без учёта регистра). */
+                search?: string;
+                /** @description `true` — только SKU с медианой (найдены у 3+ конкурентов). */
+                only_with_median?: "true" | "false";
+                /** @description `true` (по умолчанию) — официальный PI: только утверждённые маркеты (Q-41); `false` — черновик по всем внесённым ценам. Загруженные из Excel волны всегда официальные. */
+                official?: "true" | "false";
+                /** @description `true` — «только точные совпадения»: цены аналогов не входят в PI и медиану, SKU остаётся в «N из M» как не найденный. По умолчанию `false`. */
+                exact_only?: "true" | "false";
+                /** @description Только этот регион (из своих; чужой — 403). Без него — все видимые регионы, сеть считается по всем регионам вместе. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Медиана, минимум и максимум по SKU. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketMedian"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyImportUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["HistoryImportForm"];
+            };
+        };
+        responses: {
+            /** @description Файл проверен, загрузка создана (`draft`). */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: "file_too_large", max_bytes }`. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:
+             *     - `file_missing` — нет файла в поле `file`;
+             *     - `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;
+             *     - `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;
+             *     - `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);
+             *     - `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;
+             *     - `duplicate_columns` — колонка шаблона дважды: `details.columns`;
+             *     - `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyImportGet: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Какие строки отчёта вернуть: `all` — все, `errors` — только с ошибками (вкладка «Ошибки»), `warnings` — с предупреждениями. */
+                filter?: "all" | "errors" | "warnings";
+            };
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сводка и страница отчёта. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyImportDiscard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Загрузка отменена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `IMPORT_ALREADY_APPLIED` — Загрузка уже применена — отменить её нельзя. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyImportApply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Применено: `status = applied`, `result.history_wave_id` — прошлая волна. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите.
+             *
+             *     `IMPORT_HAS_ERRORS` — В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyWavesList: {
+        parameters: {
+            query?: {
+                /** @description Только эта корзина. */
+                basket_id?: string;
+                /** @description Только этот регион (из своих; чужой — 403). */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Прошлые волны. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryWaveList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    historyWavesDelete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id прошлой волны (из `GET /admin/history-waves`). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Удалена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
             422: {
                 headers: {
                     [name: string]: unknown;
