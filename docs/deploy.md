@@ -60,6 +60,8 @@ Docker сам публикует порты в обход ufw, поэтому co
 | `APP_DOMAIN` | A | IP сервера |
 | `API_DOMAIN` | A | IP сервера |
 
+Для тестового сервера без своего домена подходят имена [sslip.io](https://sslip.io): любой поддомен вида `<имя>.<IP-через-дефисы>.sslip.io` уже указывает на этот IP, записи создавать не нужно (например `pm-admin.169-58-158-98.sslip.io`).
+
 Дождитесь распространения (проверка: `dig +short <домен>` возвращает IP сервера). Пока DNS не обновился, Let's Encrypt не выпустит сертификат, а при повторных неудачах включает временные ограничения.
 
 ## 3. Клонирование и настройка
@@ -79,6 +81,24 @@ nano docker/.env.prod        # заполните все значения CHANGE
 Для тестового сервера рекомендуем: `API_DOCS_ENABLED=true` (документация API на `https://<API_DOMAIN>/api/docs`), `SENTRY_ENVIRONMENT=staging`. Таблица отличий dev / stage / prod — в [docker/README.md](../docker/README.md).
 
 Любые другие переменные backend (их список — `backend/.env.example`) можно положить в необязательный файл `docker/.env.backend.extra` в формате `KEY=value`.
+
+### Если порты 80 и 443 уже заняты другим прокси
+
+На сервере может уже работать другой проект со своим Caddy или nginx (так на тестовом Contabo: Caddy проекта finance). Тогда HTTPS держит он, а наш `web` работает за ним только по HTTP:
+
+1. Узнайте docker-сеть внешнего прокси: `docker inspect <контейнер-прокси> --format '{{json .NetworkSettings.Networks}}'`.
+2. В `docker/.env.prod` задайте `BEHIND_PROXY_NETWORK=<имя сети>` и `TRUST_PROXY_HOPS=2`. `docker/prod.sh` сам подключит `docker/docker-compose.behind-proxy.yml`: `web` не публикует порты, слушает HTTP и доступен внешнему прокси по имени `pm-web`.
+3. Добавьте во внешний Caddy блок с тремя доменами и перезагрузите его конфиг без перезапуска (`docker exec <контейнер> caddy reload --config /etc/caddy/Caddyfile`):
+
+```caddy
+pm-admin.example.com, pm-app.example.com, pm-api.example.com {
+	reverse_proxy pm-web:80 {
+		flush_interval -1
+	}
+}
+```
+
+`flush_interval -1` нужен для живых событий (SSE). Сертификаты выпускает внешний прокси; заголовки безопасности и CSP по-прежнему ставит наш `web`.
 
 ## 4. Telegram-бот
 
@@ -216,6 +236,20 @@ docker stats --no-stream                  # потребление памяти 
 | В журнале аудита у всех один IP, лимиты срабатывают у всех сразу | не задан `TRUST_PROXY_HOPS=1` (backend за Caddy должен брать IP из `X-Forwarded-For`) |
 
 Остановка и полное удаление: `docker/prod.sh down` останавливает стек, данные сохраняются в томах. `docker/prod.sh down -v` удаляет тома, то есть **все данные**; без свежего бэкапа так делать нельзя.
+
+## Тестовый стенд (Contabo)
+
+| Что | Адрес |
+| --- | --- |
+| Админка | https://pm-admin.169-58-158-98.sslip.io |
+| Mini App | https://pm-app.169-58-158-98.sslip.io |
+| API и документация | https://pm-api.169-58-158-98.sslip.io/api/docs |
+| Sentry | организация `slovait`: проекты `korzinka-pm-backend`, `korzinka-pm-bot`, `korzinka-pm-admin`, `korzinka-pm-miniapp`, окружение `staging` |
+
+- Код лежит в `/opt/price-monitoring` (копия `git archive`, без `.git`): обновление — заново выгрузить архив коммита и `docker/prod.sh up -d --build`. С deploy key можно перейти на `git pull`.
+- Порты 80/443 занимает Caddy проекта finance: наш стек работает в режиме behind-proxy (`BEHIND_PROXY_NETWORK=finance_default`), блок с тремя доменами добавлен в `/opt/finance/deploy/Caddyfile` (рядом резервная копия `Caddyfile.bak-*`).
+- Пароль суперадмина сгенерирован и хранится только на сервере: `ssh contabo grep SEED_SUPERADMIN_PASSWORD /opt/price-monitoring/docker/.env.prod`.
+- Бот не запущен, пока нет токена тестового бота: в `docker/.env.prod` стоят заглушки `TELEGRAM_BOT_TOKEN` и `TELEGRAM_BOT_USERNAME`. После замены — `docker/prod.sh up -d` (поднимет и `bot`, и перечитает env в backend).
 
 ## 9. Доступы и секреты, которые нужно предоставить
 
