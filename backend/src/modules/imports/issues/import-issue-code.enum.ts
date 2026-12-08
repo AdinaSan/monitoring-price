@@ -42,6 +42,11 @@ export enum ImportIssueCode {
   ColumnMissing = 'column_missing',
   SalesPeriodFromHeader = 'sales_period_from_header',
   SalesPeriodMissing = 'sales_period_missing',
+  // Прошлая волна из Excel (BE-11.04)
+  /** SKU нет в справочнике: строка прошлой волны пропускается. */
+  SkuSkipped = 'sku_skipped',
+  /** Блок конкурента в файле не сопоставлен ни с одной сетью: его цены пропускаются. */
+  CompetitorNotFound = 'competitor_not_found',
 }
 
 const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
@@ -55,6 +60,8 @@ const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
   ImportIssueCode.ColumnMissing,
   ImportIssueCode.SalesPeriodFromHeader,
   ImportIssueCode.SalesPeriodMissing,
+  ImportIssueCode.SkuSkipped,
+  ImportIssueCode.CompetitorNotFound,
 ]);
 
 export function severityOf(code: ImportIssueCode): ImportIssueSeverity {

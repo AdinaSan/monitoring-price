@@ -23,6 +23,7 @@ export * from './baskets';
 export * from './basket-versions';
 export * from './waves';
 export * from './imports';
+export * from './history';
 
 // Сбор цен
 export * from './tasks';

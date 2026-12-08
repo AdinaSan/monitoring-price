@@ -26,6 +26,8 @@ import { PromoTypesModule } from './modules/promo-types/promo-types.module';
 import { BotStatusModule } from './modules/bot-status/bot-status.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 import { PiModule } from './modules/pi/pi.module';
+import { IndexesModule } from './modules/indexes/indexes.module';
+import { HistoryImportModule } from './modules/history-import/history-import.module';
 import { ReviewModule } from './modules/review/review.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
@@ -98,6 +100,8 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     BotStatusModule,
     MetricsModule,
     PiModule,
+    IndexesModule,
+    HistoryImportModule,
     ReviewModule,
     ExportsModule,
     DashboardModule,
