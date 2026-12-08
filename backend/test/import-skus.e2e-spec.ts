@@ -66,9 +66,11 @@ describe('SKU catalog import from xlsx (BE-2.04, e2e, PGlite)', () => {
     expect(sheets.map((sheet) => sheet.name)).toEqual(
       Object.values(SKU_TEMPLATE_SHEETS),
     );
-    expect(sheets[0]?.rows[0]?.slice(0, 2)).toEqual([
-      'Код SAP',
-      'Наименование',
+    // Обязательные колонки помечены «*»; парсер пометку отбрасывает.
+    expect(sheets[0]?.rows[0]?.slice(0, 3)).toEqual([
+      'Код SAP*',
+      'Наименование*',
+      'Код категории SAP',
     ]);
     expect(sheets[2]?.rows[1]).toEqual(['101010102', 'Вода', null]);
   });
