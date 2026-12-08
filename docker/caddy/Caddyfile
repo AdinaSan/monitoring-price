@@ -4,12 +4,18 @@
 #   API_DOMAIN    - «чистый» API: ссылки на фото в xlsx-выгрузках, документация, webhook бота
 # HTTPS выпускается и продлевается автоматически (Let's Encrypt); для localhost и *.localhost Caddy
 # сам использует свой внутренний CA - так стек проверяется локально.
+# SITE_SCHEME=http - режим за внешним прокси, который сам держит HTTPS (docker-compose.behind-proxy.yml).
 #
 # SPA ходят на /api СВОЕГО домена (cookie-сессия админки и проверка Origin на бэкенде работают без
 # cross-site cookie); backend получает запросы по внутренней сети docker, наружу его порт не открыт.
 
 {
 	email {$ACME_EMAIL}
+	# За внешним reverse-proxy (docker/docker-compose.behind-proxy.yml) ему доверяем X-Forwarded-For/-Proto,
+	# иначе backend увидит IP прокси и схему http. По умолчанию доверия нет (только loopback).
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+	}
 }
 
 # --- Общие заголовки безопасности ---
@@ -80,7 +86,7 @@
 	}
 }
 
-{$ADMIN_DOMAIN} {
+{$SITE_SCHEME:https}://{$ADMIN_DOMAIN} {
 	import security_headers
 	log
 	import api_proxy
@@ -88,14 +94,14 @@
 }
 
 # Mini App открывается внутри Telegram: web-клиент Telegram встраивает её во frame.
-{$APP_DOMAIN} {
+{$SITE_SCHEME:https}://{$APP_DOMAIN} {
 	import security_headers
 	log
 	import api_proxy
 	import spa /srv/app "https://web.telegram.org https://*.telegram.org" "{$APP_SENTRY_DSN:}"
 }
 
-{$API_DOMAIN} {
+{$SITE_SCHEME:https}://{$API_DOMAIN} {
 	# Заголовки безопасности API ставит сам backend (helmet): здесь их не дублируем.
 	header -Server
 	log

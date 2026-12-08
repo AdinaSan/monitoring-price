@@ -1,0 +1,25 @@
+# Режим «за внешним reverse-proxy»: порты 80/443 на сервере уже заняты другим прокси (например, Caddy
+# другого проекта или балансировщик IT), и HTTPS держит он. Наш web тогда слушает только HTTP внутри
+# docker-сети этого прокси, а тот проксирует на него три наших домена (пример блока — docs/deploy.md).
+#
+# Включается сам: docker/prod.sh добавляет этот файл, если в docker/.env.prod задан BEHIND_PROXY_NETWORK.
+# В этом режиме задайте также TRUST_PROXY_HOPS=2 (внешний прокси -> наш Caddy -> backend).
+
+services:
+  web:
+    # Наружу ничего не публикуем: сюда ходит только внешний прокси по своей сети.
+    ports: !reset []
+    environment:
+      SITE_SCHEME: http
+      # Доверяем X-Forwarded-For/-Proto от внешнего прокси (он в частной docker-сети).
+      TRUSTED_PROXIES: private_ranges
+    networks:
+      edge: {}
+      proxy:
+        aliases: [pm-web]
+
+networks:
+  # Существующая docker-сеть внешнего прокси (docker network ls).
+  proxy:
+    external: true
+    name: ${BEHIND_PROXY_NETWORK:?BEHIND_PROXY_NETWORK is required for behind-proxy mode}

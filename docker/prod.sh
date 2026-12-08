@@ -63,4 +63,9 @@ if [ -z "${PM_ENV_FILE:-}" ] && grep -v '^[[:space:]]*#' "$ENV_FILE" | grep -q '
   exit 1
 fi
 
+# Режим за внешним reverse-proxy (порты 80/443 заняты другим прокси): см. docker-compose.behind-proxy.yml.
+if grep -q '^BEHIND_PROXY_NETWORK=..*' "$ENV_FILE"; then
+  exec docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" -f "$DIR/docker-compose.behind-proxy.yml" "$@"
+fi
+
 exec docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"
