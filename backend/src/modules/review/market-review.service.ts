@@ -127,7 +127,16 @@ export class MarketReviewService {
     >,
     approverId: string,
   ): Promise<ApproveBlock | null> {
-    return approveBlock(task, approverId, await this.writes.reviewers(task.id));
+    // Проверявших нужно знать только для переданного и не утверждённого маркета, который
+    // передавал не этот сотрудник: список «Проверка» не делает запрос на каждый маркет (BE-6.03).
+    const needsReviewers =
+      task.status !== MarketStatus.Approved &&
+      task.sentToApprovalAt !== null &&
+      task.sentToApprovalBy !== approverId;
+    const reviewers = needsReviewers
+      ? await this.writes.reviewers(task.id)
+      : new Set<string>();
+    return approveBlock(task, approverId, reviewers);
   }
 
   private async acceptOne(

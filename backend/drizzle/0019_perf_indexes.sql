@@ -1,0 +1,2 @@
+CREATE INDEX "task_locks_task_locked_idx" ON "task_locks" USING btree ("task_id","locked_at");--> statement-breakpoint
+CREATE INDEX "task_rows_promo_type_idx" ON "task_rows" USING btree ("promo_type_id") WHERE "task_rows"."promo_type_id" is not null;

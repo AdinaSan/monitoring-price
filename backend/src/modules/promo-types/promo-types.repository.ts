@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { asc, count, eq, isNotNull, isNull, max, type SQL } from 'drizzle-orm';
+import { asc, eq, isNotNull, isNull, max, type SQL } from 'drizzle-orm';
 import { ArchiveFilter } from '../../common/dto/archive-filter.dto';
 import type { PromoIndexRule, PromoInputField } from '../../common/enums';
 import { DRIZZLE } from '../../database/database.constants';
@@ -129,13 +129,17 @@ export class PromoTypesRepository {
     await executor.delete(promoTypes).where(eq(promoTypes.id, id));
   }
 
-  /** Использован ли тип в строках заданий (тогда удалять нельзя — только архив). */
+  /**
+   * Использован ли тип в строках заданий (тогда удалять нельзя — только архив). Одна строка
+   * по частичному индексу `task_rows_promo_type_idx` — без подсчёта всех строк типа.
+   */
   async isUsed(id: string, executor: DbExecutor): Promise<boolean> {
-    const [row] = await executor
-      .select({ value: count() })
+    const rows = await executor
+      .select({ id: taskRows.id })
       .from(taskRows)
-      .where(eq(taskRows.promoTypeId, id));
-    return (row?.value ?? 0) > 0;
+      .where(eq(taskRows.promoTypeId, id))
+      .limit(1);
+    return rows.length > 0;
   }
 
   transaction<T>(work: (tx: DbExecutor) => Promise<T>): Promise<T> {

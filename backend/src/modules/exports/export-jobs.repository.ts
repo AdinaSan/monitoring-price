@@ -115,12 +115,16 @@ export class ExportJobsRepository {
       .where(eq(exportJobs.id, id));
   }
 
-  /** «Повторить» упавшую выгрузку; `false` — она не в статусе `failed`. */
+  /**
+   * «Повторить» упавшую выгрузку; `false` — она не в статусе `failed`. Текст прошлой ошибки
+   * снимается сразу: `error_message` по контракту есть только у `failed`.
+   */
   async requeue(id: string, actorId: string, now: Date): Promise<boolean> {
     const rows = await this.db
       .update(exportJobs)
       .set({
         status: ExportStatus.Queued,
+        errorMessage: null,
         finishedAt: null,
         updatedAt: now,
         updatedBy: actorId,

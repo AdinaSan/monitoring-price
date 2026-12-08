@@ -110,6 +110,13 @@ export const taskRows = pgTable(
     index('task_rows_reviewed_by_idx').on(t.reviewedBy),
     /** Статистика оператора (BE-5.13): его отметки за период. */
     index('task_rows_entered_by_idx').on(t.enteredBy, t.enteredAt),
+    /**
+     * Строки с типом промо (BE-6.03): «тип использован — удалить нельзя» и проверка внешнего
+     * ключа при удалении типа без чтения всей task_rows. Частичный — промо-строк мало.
+     */
+    index('task_rows_promo_type_idx')
+      .on(t.promoTypeId)
+      .where(sql`${t.promoTypeId} is not null`),
     check(
       'task_rows_prices_chk',
       sql`(${t.shelfPrice} is null or ${t.shelfPrice} > 0) and (${t.regularPrice} is null or ${t.regularPrice} > 0)`,

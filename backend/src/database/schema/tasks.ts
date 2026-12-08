@@ -114,6 +114,11 @@ export const taskLocks = pgTable(
       .on(t.expiresAt)
       .where(sql`${t.releasedAt} is null`),
     index('task_locks_operator_locked_idx').on(t.lockedBy, t.lockedAt),
+    /**
+     * Визиты маркета (BE-6.03): последняя блокировка задания (загрузка фото, история),
+     * «брал ли оператор этот маркет» (офлайн-синхронизация), маркеты оператора в волне.
+     */
+    index('task_locks_task_locked_idx').on(t.taskId, t.lockedAt),
     check('task_locks_expires_chk', sql`${t.expiresAt} > ${t.lockedAt}`),
     check(
       'task_locks_release_chk',
