@@ -31,5 +31,6 @@
 | `rows.returned` (S5) | офис вернул строки на доработку (одно сообщение на действие) | `{ "task_id", "store_name", "count", "rows": [{ "row_id", "sku_name", "reason", "comment" }] }`; `reason` — `photo`, `price`, `analog`, `other` |
 | `collection.summary` (S4) | сбор завершён | `{ "store_name", "done", "total", "photos", "warnings" }` |
 | `thanks.digest` (BE-4.08) | после `thanks_digest_time` (19:00, APP_TZ), одно в день, только если офис сегодня сказал оператору спасибо | `{ "date": "2026-12-07", "accepted", "thanks" }` — сколько строк оператора (по `entered_by`) офис принял за день и сколько раз поблагодарил |
+| `operator.unlinked` (BOT-6.01) | офис отвязал Telegram оператора («Отвязать Telegram»); ставится в той же транзакции, что и отвязка, если у оператора есть Telegram и бот не заблокирован | `{}` — системное сообщение «доступ закрыт» на языке оператора, без шаблона в админке и без кнопок |
 
 Тексты сообщений бот берёт из своих шаблонов RU/UZ/EN (с S4 — из админки, BOT-4.05); кнопка «Открыть» ведёт в Mini App с `startapp=task_<task_id>`.

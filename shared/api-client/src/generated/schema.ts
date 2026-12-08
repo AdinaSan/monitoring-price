@@ -854,6 +854,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/internal/bot/users/{telegramId}/blocked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Бот заблокирован пользователем
+         * @description Бот получил от Telegram 403 «bot was blocked by the user» (BOT-3.02). Бэкенд помечает пользователя (`users.bot_blocked_at`) и не ставит ему уведомления в outbox, пока отметка не снята. Повтор безопасен. 404 — Telegram-аккаунт не привязан ни к одному пользователю (бот считает это успехом).
+         */
+        post: operations["botBlockedBlock"];
+        /**
+         * Бот снова доступен пользователю
+         * @description Пользователь снова написал боту (`/start`) — снять отметку «бот заблокирован», уведомления снова идут. Повтор безопасен; 404 — аккаунт не привязан.
+         */
+        delete: operations["botBlockedUnblock"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/internal/bot/invitations/{token}": {
         parameters: {
             query?: never;
@@ -3891,30 +3915,6 @@ export interface paths {
          */
         post: operations["adminLocksUnlock"];
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/internal/bot/users/{telegramId}/blocked": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Бот заблокирован пользователем
-         * @description Бот получил от Telegram 403 «bot was blocked by the user» (BOT-3.02). Бэкенд помечает пользователя (`users.bot_blocked_at`) и не ставит ему уведомления в outbox, пока отметка не снята. Повтор безопасен. 404 — Telegram-аккаунт не привязан ни к одному пользователю (бот считает это успехом).
-         */
-        post: operations["botBlockedBlock"];
-        /**
-         * Бот снова доступен пользователю
-         * @description Пользователь снова написал боту (`/start`) — снять отметку «бот заблокирован», уведомления снова идут. Повтор безопасен; 404 — аккаунт не привязан.
-         */
-        delete: operations["botBlockedUnblock"];
         options?: never;
         head?: never;
         patch?: never;
@@ -16564,6 +16564,138 @@ export interface operations {
              *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
              */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    botBlockedBlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id Telegram-аккаунта. */
+                telegramId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Отметка поставлена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    botBlockedUnblock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id Telegram-аккаунта. */
+                telegramId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Отметка снята. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32045,138 +32177,6 @@ export interface operations {
              *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
              */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    botBlockedBlock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id Telegram-аккаунта. */
-                telegramId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Отметка поставлена. */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    botBlockedUnblock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id Telegram-аккаунта. */
-                telegramId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Отметка снята. */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
-            401: {
                 headers: {
                     [name: string]: unknown;
                 };

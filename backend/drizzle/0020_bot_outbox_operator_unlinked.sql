@@ -1,0 +1,1 @@
+ALTER TYPE "public"."bot_outbox_type" ADD VALUE 'operator.unlinked';

@@ -1,8 +1,8 @@
 import { HttpStatus } from '@nestjs/common';
 import { and, eq, isNull } from 'drizzle-orm';
-import { AccessEventType } from '../src/common/enums';
+import { AccessEventType, BotOutboxType } from '../src/common/enums';
 import { ErrorCode } from '../src/common/errors/error-code.enum';
-import { sessions } from '../src/database/schema';
+import { botOutbox, sessions } from '../src/database/schema';
 import { AppSessionSchema } from '../src/modules/app-auth/dto/app-auth.dto';
 import {
   BotUserStatusSchema,
@@ -213,6 +213,19 @@ describe('Operator access: invitation → bot → Mini App → revoke (e2e, PGli
       state: 'revoked',
     });
     expect(await activate(PHONE)).toMatchObject({ status: 'revoked' });
+
+    // Сообщение в бот «доступ закрыт» поставлено в outbox один раз (BOT-6.01).
+    const notices = await ctx.database.db
+      .select()
+      .from(botOutbox)
+      .where(eq(botOutbox.type, BotOutboxType.OperatorUnlinked));
+    expect(notices).toEqual([
+      expect.objectContaining({
+        userId: operatorId,
+        telegramId: TELEGRAM_ID,
+        payload: {},
+      }),
+    ]);
   });
 
   it('restore issues a fresh link and unbinds Telegram', async () => {

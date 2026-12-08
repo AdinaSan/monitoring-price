@@ -9001,6 +9001,322 @@
         ]
       }
     },
+    "/api/v1/internal/bot/users/{telegramId}/blocked": {
+      "post": {
+        "description": "Бот получил от Telegram 403 «bot was blocked by the user» (BOT-3.02). Бэкенд помечает пользователя (`users.bot_blocked_at`) и не ставит ему уведомления в outbox, пока отметка не снята. Повтор безопасен. 404 — Telegram-аккаунт не привязан ни к одному пользователю (бот считает это успехом).",
+        "operationId": "botBlockedBlock",
+        "parameters": [
+          {
+            "name": "telegramId",
+            "required": true,
+            "in": "path",
+            "description": "Id Telegram-аккаунта.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991,
+              "description": "Id Telegram-аккаунта.",
+              "example": 123456789
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Отметка поставлена."
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "summary": "Бот заблокирован пользователем",
+        "tags": [
+          "Internal · Bot"
+        ]
+      },
+      "delete": {
+        "description": "Пользователь снова написал боту (`/start`) — снять отметку «бот заблокирован», уведомления снова идут. Повтор безопасен; 404 — аккаунт не привязан.",
+        "operationId": "botBlockedUnblock",
+        "parameters": [
+          {
+            "name": "telegramId",
+            "required": true,
+            "in": "path",
+            "description": "Id Telegram-аккаунта.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991,
+              "description": "Id Telegram-аккаунта.",
+              "example": 123456789
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Отметка снята."
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "summary": "Бот снова доступен пользователю",
+        "tags": [
+          "Internal · Bot"
+        ]
+      }
+    },
     "/api/v1/internal/bot/invitations/{token}": {
       "get": {
         "description": "Проверка ссылки-приглашения при `/start <token>`. Побочных эффектов нет.\n\n- Кто вызывает: Telegram-бот (сервисный токен `X-Internal-Token`).\n- Ищется по SHA-256 токена. `valid` — ссылка действует; `used` — уже использована; `expired` — истёк срок (`invitation_ttl_hours`), ссылку перевыпустили или отозвали, номер не совпал (ссылка погашена), оператор отвязан; `not_found` — такого токена нет.\n- `ttl_hours` — текущее значение параметра для текста «истёк срок (N ч)».",
@@ -44775,322 +45091,6 @@
         ],
         "x-required-permissions": [
           "operators.manage"
-        ]
-      }
-    },
-    "/api/v1/internal/bot/users/{telegramId}/blocked": {
-      "post": {
-        "description": "Бот получил от Telegram 403 «bot was blocked by the user» (BOT-3.02). Бэкенд помечает пользователя (`users.bot_blocked_at`) и не ставит ему уведомления в outbox, пока отметка не снята. Повтор безопасен. 404 — Telegram-аккаунт не привязан ни к одному пользователю (бот считает это успехом).",
-        "operationId": "botBlockedBlock",
-        "parameters": [
-          {
-            "name": "telegramId",
-            "required": true,
-            "in": "path",
-            "description": "Id Telegram-аккаунта.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true,
-              "maximum": 9007199254740991,
-              "description": "Id Telegram-аккаунта.",
-              "example": 123456789
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Отметка поставлена."
-          },
-          "401": {
-            "description": "`UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "UNAUTHORIZED": {
-                    "summary": "UNAUTHORIZED",
-                    "value": {
-                      "code": "UNAUTHORIZED",
-                      "message_ru": "Требуется вход в систему.",
-                      "message_uz": "Tizimga kiriş talab etiladi.",
-                      "message_en": "Sign-in is required.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "NOT_FOUND": {
-                    "summary": "NOT_FOUND",
-                    "value": {
-                      "code": "NOT_FOUND",
-                      "message_ru": "Запрошенный объект не найден.",
-                      "message_uz": "Söralgan obyekt topilmadi.",
-                      "message_en": "The requested item was not found.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "VALIDATION_FAILED": {
-                    "summary": "VALIDATION_FAILED",
-                    "value": {
-                      "code": "VALIDATION_FAILED",
-                      "message_ru": "Данные не прошли проверку.",
-                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
-                      "message_en": "The data failed validation.",
-                      "details": {
-                        "fields": [
-                          {
-                            "path": "shelf_price",
-                            "code": "too_small",
-                            "message": "Too small: expected number to be >0"
-                          },
-                          {
-                            "path": "availability",
-                            "code": "invalid_value",
-                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "TOO_MANY_REQUESTS": {
-                    "summary": "TOO_MANY_REQUESTS",
-                    "value": {
-                      "code": "TOO_MANY_REQUESTS",
-                      "message_ru": "Слишком много запросов. Повторите позже.",
-                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
-                      "message_en": "Too many requests. Please try again later.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "INTERNAL_ERROR": {
-                    "summary": "INTERNAL_ERROR",
-                    "value": {
-                      "code": "INTERNAL_ERROR",
-                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
-                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
-                      "message_en": "Internal server error. We are already looking into it.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "serviceToken": []
-          }
-        ],
-        "summary": "Бот заблокирован пользователем",
-        "tags": [
-          "Internal · Bot"
-        ]
-      },
-      "delete": {
-        "description": "Пользователь снова написал боту (`/start`) — снять отметку «бот заблокирован», уведомления снова идут. Повтор безопасен; 404 — аккаунт не привязан.",
-        "operationId": "botBlockedUnblock",
-        "parameters": [
-          {
-            "name": "telegramId",
-            "required": true,
-            "in": "path",
-            "description": "Id Telegram-аккаунта.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true,
-              "maximum": 9007199254740991,
-              "description": "Id Telegram-аккаунта.",
-              "example": 123456789
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Отметка снята."
-          },
-          "401": {
-            "description": "`UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "UNAUTHORIZED": {
-                    "summary": "UNAUTHORIZED",
-                    "value": {
-                      "code": "UNAUTHORIZED",
-                      "message_ru": "Требуется вход в систему.",
-                      "message_uz": "Tizimga kiriş talab etiladi.",
-                      "message_en": "Sign-in is required.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "NOT_FOUND": {
-                    "summary": "NOT_FOUND",
-                    "value": {
-                      "code": "NOT_FOUND",
-                      "message_ru": "Запрошенный объект не найден.",
-                      "message_uz": "Söralgan obyekt topilmadi.",
-                      "message_en": "The requested item was not found.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "VALIDATION_FAILED": {
-                    "summary": "VALIDATION_FAILED",
-                    "value": {
-                      "code": "VALIDATION_FAILED",
-                      "message_ru": "Данные не прошли проверку.",
-                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
-                      "message_en": "The data failed validation.",
-                      "details": {
-                        "fields": [
-                          {
-                            "path": "shelf_price",
-                            "code": "too_small",
-                            "message": "Too small: expected number to be >0"
-                          },
-                          {
-                            "path": "availability",
-                            "code": "invalid_value",
-                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "TOO_MANY_REQUESTS": {
-                    "summary": "TOO_MANY_REQUESTS",
-                    "value": {
-                      "code": "TOO_MANY_REQUESTS",
-                      "message_ru": "Слишком много запросов. Повторите позже.",
-                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
-                      "message_en": "Too many requests. Please try again later.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "INTERNAL_ERROR": {
-                    "summary": "INTERNAL_ERROR",
-                    "value": {
-                      "code": "INTERNAL_ERROR",
-                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
-                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
-                      "message_en": "Internal server error. We are already looking into it.",
-                      "details": null
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "serviceToken": []
-          }
-        ],
-        "summary": "Бот снова доступен пользователю",
-        "tags": [
-          "Internal · Bot"
         ]
       }
     },

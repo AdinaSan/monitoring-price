@@ -1,17 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import {
   AccessEventType,
+  BotOutboxType,
   LockReleaseReason,
   UserStatus,
 } from '../../common/enums';
 import { DomainEventBus } from '../../common/events/domain-event-bus';
 import { DomainEventType } from '../../common/events/domain-events';
 import type { ActorContext } from '../../common/http/actor-context';
+import type { DbExecutor } from '../../database/database.types';
 import { Clock } from '../../common/time/clock';
 import { AccessJournalService } from '../access-journal/access-journal.service';
 import type { RegionScope } from '../access/region-scope';
 import { AppSessionsService } from '../app-auth/app-sessions.service';
 import { AuditAction } from '../audit/audit.enums';
+import { BotOutboxRepository } from '../bot-outbox/bot-outbox.repository';
 import { InvitationsService } from '../invitations/invitations.service';
 import type { Operator, OperatorWithInvitation } from './dto/operator.dto';
 import { assertOperatorStatus, OperatorChanges } from './operator-changes';
@@ -19,7 +22,10 @@ import {
   OperatorTaskLocksRepository,
   type ReleasedLock,
 } from './operator-task-locks.repository';
-import { OperatorsRepository } from './operators.repository';
+import {
+  type OperatorRecord,
+  OperatorsRepository,
+} from './operators.repository';
 import { OperatorsService } from './operators.service';
 
 /**
@@ -37,6 +43,7 @@ export class OperatorUnlinkService {
     private readonly locks: OperatorTaskLocksRepository,
     private readonly journal: AccessJournalService,
     private readonly events: DomainEventBus,
+    private readonly outbox: BotOutboxRepository,
     private readonly clock: Clock,
   ) {}
 
@@ -74,7 +81,7 @@ export class OperatorUnlinkService {
           tx,
         );
         const lock = await this.locks.releaseActive(id, at, actor.actorId, tx);
-        // TODO(BE-4): сообщение оператору в бот об отключении — с модулем уведомлений S4.
+        await this.notifyUnlinked(record.user, at, tx);
         const details = {
           sessions_revoked: sessions,
           invitations_revoked: retired.map((row) => row.id),
@@ -177,5 +184,33 @@ export class OperatorUnlinkService {
       return next;
     });
     return this.changes.withInvitation(id, scope, issued);
+  }
+
+  /**
+   * Сообщение оператору в бот «доступ закрыт» (`operator.unlinked`, контракт realtime-events.md):
+   * в той же транзакции, что и отвязка, — отвязка без сообщения или сообщение без отвязки
+   * невозможны. Без Telegram или с заблокированным ботом писать некому.
+   */
+  private async notifyUnlinked(
+    user: OperatorRecord['user'],
+    at: Date,
+    tx: DbExecutor,
+  ): Promise<void> {
+    if (user.telegramId === null || user.botBlockedAt !== null) {
+      return;
+    }
+    await this.outbox.enqueue(
+      [
+        {
+          type: BotOutboxType.OperatorUnlinked,
+          userId: user.id,
+          dedupKey: `${BotOutboxType.OperatorUnlinked}:${user.id}:${at.toISOString()}`,
+          telegramId: user.telegramId,
+          language: user.locale,
+          payload: {},
+        },
+      ],
+      tx,
+    );
   }
 }

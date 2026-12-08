@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BotOutboxModule } from '../bot-outbox/bot-outbox.module';
 import { AccessJournalModule } from '../access-journal/access-journal.module';
 import { AppAuthModule } from '../app-auth/app-auth.module';
 import { InvitationsModule } from '../invitations/invitations.module';
@@ -26,6 +27,7 @@ import { OperatorsService } from './operators.service';
   imports: [
     AccessJournalModule,
     AppAuthModule,
+    BotOutboxModule,
     InvitationsModule,
     RegionsModule,
     WaveWeeksModule,

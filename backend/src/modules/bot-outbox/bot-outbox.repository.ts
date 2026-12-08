@@ -108,11 +108,14 @@ export class BotOutboxRepository {
   }
 
   /** Повторная постановка того же уведомления (тот же `dedup_key`) ничего не меняет. */
-  async enqueue(records: readonly NewOutboxRecord[]): Promise<number> {
+  async enqueue(
+    records: readonly NewOutboxRecord[],
+    executor: DbExecutor = this.db,
+  ): Promise<number> {
     if (records.length === 0) {
       return 0;
     }
-    const inserted = await this.db
+    const inserted = await executor
       .insert(botOutbox)
       .values([...records])
       .onConflictDoNothing({ target: botOutbox.dedupKey })

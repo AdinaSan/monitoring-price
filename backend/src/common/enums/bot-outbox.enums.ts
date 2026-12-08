@@ -13,4 +13,6 @@ export enum BotOutboxType {
   CollectionSummary = 'collection.summary',
   /** Сводка благодарностей в 19:00 (S4). */
   ThanksDigest = 'thanks.digest',
+  /** Офис отвязал Telegram оператора: системное сообщение «доступ закрыт», `payload` пустой. */
+  OperatorUnlinked = 'operator.unlinked',
 }

@@ -27,8 +27,8 @@ BACKEND: Final = Path(__file__).resolve().parents[2] / "backend"
 CONTRACT: Final = BACKEND / "docs" / "contracts" / "realtime-events.md"
 BACKEND_ENUM: Final = BACKEND / "src" / "common" / "enums" / "bot-outbox.enums.ts"
 
-# Событие, которое бот уже умеет, но бэкенд ещё не публикует и в контракте его нет.
-PROPOSED: Final = frozenset({OutboxType.OPERATOR_UNLINKED})
+# События без полей payload (`{}` в контракте): модели payload у них нет.
+PAYLOADLESS: Final = frozenset({OutboxType.OPERATOR_UNLINKED})
 
 PAYLOADS: Final[dict[OutboxType, type[BaseModel]]] = {
     OutboxType.TASK_ASSIGNED: TaskAssignedPayload,
@@ -86,14 +86,16 @@ def test_contract_table_is_parsed() -> None:
 
 def test_event_types_match_contract_and_backend_enum() -> None:
     documented = set(documented_payloads())
-    bot = {t.value for t in OutboxType} - {t.value for t in PROPOSED}
+    bot = {t.value for t in OutboxType}
     assert bot == documented
     backend = set(re.findall(r"=\s*'([a-z]+\.[a-z_]+)'", BACKEND_ENUM.read_text(encoding="utf-8")))
     assert bot == backend
 
 
-def test_every_type_has_a_payload_model_or_is_proposed() -> None:
-    assert set(PAYLOADS) | PROPOSED == set(OutboxType)
+def test_every_type_has_a_payload_model_or_is_payloadless() -> None:
+    assert set(PAYLOADS) | PAYLOADLESS == set(OutboxType)
+    documented = documented_payloads()
+    assert all(documented[t.value] == set() for t in PAYLOADLESS)
 
 
 @pytest.mark.parametrize("type_", list(PAYLOADS), ids=lambda t: t.value)

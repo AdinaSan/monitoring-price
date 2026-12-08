@@ -20,6 +20,11 @@ import { ThanksDigestScheduler } from './thanks-digest/thanks-digest.scheduler';
     ThanksDigestRepository,
     ThanksDigestScheduler,
   ],
-  exports: [BotOutboxPublisher, BotOutboxEnqueuer, ThanksDigestScheduler],
+  exports: [
+    BotOutboxPublisher,
+    BotOutboxEnqueuer,
+    BotOutboxRepository,
+    ThanksDigestScheduler,
+  ],
 })
 export class BotOutboxModule {}
