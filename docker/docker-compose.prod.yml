@@ -1,7 +1,7 @@
 # Production-стек «Мониторинг цен Korzinka»: PostgreSQL, Redis, backend, бот, Caddy (HTTPS + SPA), бэкапы.
 # Запуск и все команды - через docker/prod.sh (подставляет docker/.env.prod), см. docs/deploy.md.
 # Версии PostgreSQL и Redis совпадают с разработкой (docker-compose.dev.yml).
-# Наружу открыты только порты 80 и 443 контейнера web; БД и Redis доступны лишь во внутренней сети.
+# Наружу открыты только порты 80 и 443 контейнера pm-web; БД и Redis доступны лишь во внутренней сети.
 
 name: price-monitoring-prod
 
@@ -201,7 +201,9 @@ services:
     cap_drop: [ALL]
 
   # Reverse-proxy: HTTPS (Let's Encrypt), SPA админки и Mini App, прокси /api (SSE без буфера).
-  web:
+  # Имя сервиса — pm-web, а не web: в режиме behind-proxy он входит в чужую docker-сеть, где имя
+  # сервиса становится DNS-именем; «web» там уже занят сайтом соседнего проекта.
+  pm-web:
     image: ${IMAGE_PREFIX:-pm}/web:${IMAGE_TAG:-latest}
     build:
       context: ..

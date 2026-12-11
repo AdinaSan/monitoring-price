@@ -87,7 +87,7 @@ nano docker/.env.prod        # заполните все значения CHANGE
 На сервере может уже работать другой проект со своим Caddy или nginx (так на тестовом Contabo: Caddy проекта finance). Тогда HTTPS держит он, а наш `web` работает за ним только по HTTP:
 
 1. Узнайте docker-сеть внешнего прокси: `docker inspect <контейнер-прокси> --format '{{json .NetworkSettings.Networks}}'`.
-2. В `docker/.env.prod` задайте `BEHIND_PROXY_NETWORK=<имя сети>` и `TRUST_PROXY_HOPS=2`. `docker/prod.sh` сам подключит `docker/docker-compose.behind-proxy.yml`: `web` не публикует порты, слушает HTTP и доступен внешнему прокси по имени `pm-web`.
+2. В `docker/.env.prod` задайте `BEHIND_PROXY_NETWORK=<имя сети>` и `TRUST_PROXY_HOPS=2`. `docker/prod.sh` сам подключит `docker/docker-compose.behind-proxy.yml`: сервис `pm-web` не публикует порты, слушает HTTP и доступен внешнему прокси по имени `pm-web`. Имена наших сервисов в чужой сети не должны совпадать с именами сервисов соседнего проекта (например, `web`): Docker DNS отдаст оба контейнера по очереди.
 3. Добавьте во внешний Caddy блок с тремя доменами и перезагрузите его конфиг без перезапуска (`docker exec <контейнер> caddy reload --config /etc/caddy/Caddyfile`):
 
 ```caddy
@@ -122,7 +122,7 @@ curl -s "https://api.telegram.org/bot<ТОКЕН>/getWebhookInfo"
 cd /opt/price-monitoring
 docker/prod.sh up -d --build     # сборка образов занимает 5-10 минут
 docker/prod.sh ps                # все сервисы должны стать healthy (migrate — Exited 0)
-docker/prod.sh logs -f web backend
+docker/prod.sh logs -f pm-web backend
 ```
 
 Порядок запуска задан зависимостями: PostgreSQL и Redis → `migrate` (миграции БД) → `backend` → `bot`. Миграции применяются автоматически при каждом `up`, повторный запуск безопасен.
@@ -216,19 +216,19 @@ docker/prod.sh run --rm restore-check
 
 ```bash
 docker/prod.sh ps                         # состояние и healthcheck
-docker/prod.sh logs -f --tail 200 backend # логи (JSON, pino); также: bot, web, postgres, redis, backup
+docker/prod.sh logs -f --tail 200 backend # логи (JSON, pino); также: bot, pm-web, postgres, redis, backup
 docker/prod.sh logs --since 1h migrate    # результат миграций
 docker/prod.sh exec postgres psql -U pm price_monitoring     # консоль БД
 docker stats --no-stream                  # потребление памяти и CPU
 ```
 
-Логи каждого контейнера ротируются автоматически (5 файлов по 10 МБ). Access-логи Caddy (JSON) — в `docker/prod.sh logs web`.
+Логи каждого контейнера ротируются автоматически (5 файлов по 10 МБ). Access-логи Caddy (JSON) — в `docker/prod.sh logs pm-web`.
 
 Частые проблемы:
 
 | Симптом | Причина и решение |
 | --- | --- |
-| Браузер не доверяет сертификату или `web` пишет ошибки ACME | DNS ещё не указывает на сервер или закрыт порт 80/443. Проверьте `dig`, `ufw status`, `docker/prod.sh logs web` |
+| Браузер не доверяет сертификату или `pm-web` пишет ошибки ACME | DNS ещё не указывает на сервер или закрыт порт 80/443. Проверьте `dig`, `ufw status`, `docker/prod.sh logs pm-web` |
 | `backend` в статусе unhealthy | `docker/prod.sh logs backend`: чаще всего неверная переменная окружения (сообщение валидации env) или недоступен PostgreSQL/Redis |
 | `migrate` завершился с ошибкой | `docker/prod.sh logs migrate`; backend не стартует, пока миграции не прошли |
 | Бот не отвечает | `docker/prod.sh logs bot`; проверьте `getWebhookInfo`, `BOT_WEBHOOK_SECRET`, что `API_DOMAIN` открывается снаружи |
