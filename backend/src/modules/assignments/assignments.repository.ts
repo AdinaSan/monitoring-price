@@ -28,6 +28,12 @@ export interface AssignmentListFilter {
   offset: number;
 }
 
+/** Задание, которое получило другого оператора. */
+export interface ReassignedTask {
+  id: string;
+  waveId: string;
+}
+
 /** Постоянные закрепления и разовые назначения на задания (BE-2.09). */
 @Injectable()
 export class AssignmentsRepository {
@@ -149,17 +155,18 @@ export class AssignmentsRepository {
   /**
    * Переносит постоянное закрепление на «Не начатые» задания маркета в активных волнах —
    * только свободные и назначенные постоянно (разовые назначения не трогаются).
+   * Возвращает задания, у которых оператор действительно сменился.
    */
   async applyToActiveWaves(
     tx: DbExecutor,
     storeId: string,
     operatorId: string | null,
-  ): Promise<number> {
+  ): Promise<ReassignedTask[]> {
     const activeWaves = tx
       .select({ id: waves.id })
       .from(waves)
       .where(eq(waves.status, WaveStatus.Active));
-    const rows = await tx
+    return tx
       .update(tasks)
       .set({
         operatorId,
@@ -168,6 +175,7 @@ export class AssignmentsRepository {
       .where(
         and(
           eq(tasks.storeId, storeId),
+          sql`${tasks.operatorId} is distinct from ${operatorId}`,
           eq(tasks.status, MarketStatus.NotStarted),
           inArray(tasks.waveId, activeWaves),
           or(
@@ -176,8 +184,7 @@ export class AssignmentsRepository {
           ),
         ),
       )
-      .returning({ id: tasks.id });
-    return rows.length;
+      .returning({ id: tasks.id, waveId: tasks.waveId });
   }
 
   async lockTask(tx: DbExecutor, taskId: string) {

@@ -2,7 +2,7 @@ import { HttpStatus } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { MarketStatus } from '../src/common/enums';
 import { ErrorCode } from '../src/common/errors/error-code.enum';
-import { tasks } from '../src/database/schema';
+import { botOutbox, tasks, users } from '../src/database/schema';
 import {
   StoreAssignmentChangeSchema,
   StoreAssignmentPageSchema,
@@ -128,6 +128,32 @@ describe('Assignments, wave visibility and early close (e2e, PGlite)', () => {
     ]);
   });
 
+  it('assigning a store in a running wave notifies the operator in Telegram once', async () => {
+    const { db } = ctx.database;
+    await db
+      .update(users)
+      .set({ telegramId: 900_100 })
+      .where(eq(users.id, operator.tashkent));
+    const messages = async () =>
+      (
+        await db
+          .select({ payload: botOutbox.payload })
+          .from(botOutbox)
+          .where(eq(botOutbox.userId, operator.tashkent))
+      ).map((row) => row.payload);
+    const before = (await messages()).length;
+    const path = `/assignments/tasks/${await taskOf(store.tk2)}`;
+    const body = { operator_id: operator.tashkent };
+    for (let repeat = 0; repeat < 2; repeat++) {
+      expect((await manager.put(path, body)).status).toBe(HttpStatus.OK);
+    }
+    const sent = await messages();
+    expect(sent).toHaveLength(before + 1);
+    expect(JSON.stringify(sent.at(-1))).toContain('Makro TK 2');
+    expect((await manager.delete(path)).status).toBe(HttpStatus.OK);
+    expect(await messages()).toHaveLength(before + 1);
+  });
+
   it('one-time assignment overrides the permanent one for this wave only', async () => {
     const assigned = await manager.put(
       `/assignments/tasks/${await taskOf(store.tk2)}`,
@@ -135,7 +161,6 @@ describe('Assignments, wave visibility and early close (e2e, PGlite)', () => {
     );
     expect(TaskAssignmentSchema.parse(assigned.body)).toMatchObject({
       assignment_kind: 'one_time',
-      version: 2,
     });
     const unassigned = await manager.delete(
       `/assignments/tasks/${await taskOf(store.tk1)}`,

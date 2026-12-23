@@ -17,6 +17,7 @@ import type {
   StoreAssignment,
   StoreAssignmentChange,
 } from './dto/assignment.dto';
+import { AssignmentNotifier } from './assignment-notifier';
 import {
   type AssignmentRow,
   AssignmentsRepository,
@@ -57,6 +58,7 @@ export class StoreAssignmentsService {
     private readonly repository: AssignmentsRepository,
     private readonly audit: AuditService,
     private readonly clock: Clock,
+    private readonly notifier: AssignmentNotifier,
   ) {}
 
   async list(
@@ -92,7 +94,7 @@ export class StoreAssignmentsService {
       if (current?.operator.id === operatorId) {
         return applyToActiveWaves
           ? this.repository.applyToActiveWaves(tx, storeId, operatorId)
-          : 0;
+          : [];
       }
       const archived = await this.repository.archiveActive(
         tx,
@@ -106,9 +108,9 @@ export class StoreAssignmentsService {
         operatorId,
         actor.actorId,
       );
-      const count = applyToActiveWaves
+      const tasks = applyToActiveWaves
         ? await this.repository.applyToActiveWaves(tx, storeId, operatorId)
-        : 0;
+        : [];
       await this.audit.record(
         {
           actor,
@@ -121,18 +123,19 @@ export class StoreAssignmentsService {
               old: archived[0]?.operatorId ?? null,
               new: operatorId,
             },
-            applied_to_tasks: count,
+            applied_to_tasks: tasks.length,
           },
         },
         tx,
       );
-      return count;
+      return tasks;
     });
+    await this.notifier.assigned(operatorId, applied);
     const assignment = await this.repository.findActive(storeId);
     return {
       assignment:
         assignment === undefined ? null : toStoreAssignment(assignment),
-      applied_to_tasks: applied,
+      applied_to_tasks: applied.length,
     };
   }
 
@@ -152,11 +155,11 @@ export class StoreAssignmentsService {
       );
       const [previous] = archived;
       if (previous === undefined) {
-        return 0;
+        return [];
       }
-      const count = applyToActiveWaves
+      const tasks = applyToActiveWaves
         ? await this.repository.applyToActiveWaves(tx, storeId, null)
-        : 0;
+        : [];
       await this.audit.record(
         {
           actor,
@@ -166,14 +169,14 @@ export class StoreAssignmentsService {
           diff: {
             store_id: storeId,
             operator_id: { old: previous.operatorId, new: null },
-            applied_to_tasks: count,
+            applied_to_tasks: tasks.length,
           },
         },
         tx,
       );
-      return count;
+      return tasks;
     });
-    return { assignment: null, applied_to_tasks: applied };
+    return { assignment: null, applied_to_tasks: applied.length };
   }
 
   /** Маркет в зоне видимости: 404 — нет или в архиве, 403 — чужой регион. Возвращает регион. */

@@ -65,7 +65,11 @@ export class BotOutboxEnqueuer implements OnModuleInit, OnModuleDestroy {
     const record: NewOutboxRecord = {
       type: BotOutboxType.TaskAssigned,
       userId: recipient.userId,
-      dedupKey: taskAssignedDedupKey(event.waveId, recipient.userId),
+      dedupKey: taskAssignedDedupKey(
+        event.waveId,
+        recipient.userId,
+        event.taskIds,
+      ),
       telegramId: recipient.telegramId,
       language: recipient.language,
       payload: {

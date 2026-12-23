@@ -8,6 +8,7 @@ import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
 import type { TaskAssignment } from './dto/assignment.dto';
 import { AssignmentsRepository, type TaskRow } from './assignments.repository';
+import { AssignmentNotifier } from './assignment-notifier';
 import { assertEligibleOperator } from './operator-eligibility';
 
 /**
@@ -20,6 +21,7 @@ export class TaskAssignmentsService {
   constructor(
     private readonly repository: AssignmentsRepository,
     private readonly audit: AuditService,
+    private readonly notifier: AssignmentNotifier,
   ) {}
 
   /** `operatorId = null` — снять назначение (маркет станет свободным в этой волне). */
@@ -33,7 +35,7 @@ export class TaskAssignmentsService {
       operatorId === null
         ? undefined
         : await this.repository.operator(operatorId);
-    const task = await this.repository.transaction(async (tx) => {
+    const { task, changed } = await this.repository.transaction(async (tx) => {
       const locked = await this.repository.lockTask(tx, taskId);
       if (locked === undefined) {
         throw new DomainException(ErrorCode.NOT_FOUND);
@@ -52,7 +54,7 @@ export class TaskAssignmentsService {
         assertEligibleOperator(operator, locked.task.regionId);
       }
       if (locked.task.operatorId === operatorId) {
-        return locked.task;
+        return { task: locked.task, changed: false };
       }
       const updated = await this.repository.setTaskOperator(
         tx,
@@ -79,8 +81,9 @@ export class TaskAssignmentsService {
         },
         tx,
       );
-      return updated;
+      return { task: updated, changed: true };
     });
+    if (changed) await this.notifier.assigned(operatorId, [task]);
     return this.present(task);
   }
 

@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AssignmentNotifier } from './assignment-notifier';
 import { AssignmentsController } from './assignments.controller';
 import { AssignmentsRepository } from './assignments.repository';
 import { StoreAssignmentsService } from './store-assignments.service';
@@ -12,6 +13,7 @@ import { TaskAssignmentsService } from './task-assignments.service';
 @Module({
   controllers: [AssignmentsController],
   providers: [
+    AssignmentNotifier,
     AssignmentsRepository,
     StoreAssignmentsService,
     TaskAssignmentsService,
