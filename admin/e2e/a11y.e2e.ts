@@ -25,7 +25,10 @@ const PAGES = [
   "/settings/metrics",
   "/settings/bot",
   "/settings/roles",
+  "/settings/roles?tab=operators",
   "/help/start",
+  "/help/scenario",
+  "/help/testing",
   "/help/operator",
 ] as const;
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

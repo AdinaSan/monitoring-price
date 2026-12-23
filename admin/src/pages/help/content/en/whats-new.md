@@ -2,6 +2,15 @@
 
 Changes by date — newest first.
 
+## 23 December 2026
+
+- **Operators in «Settings → Roles»** — the «Operator» role in «Add team member» and a tab with all operators.
+- **Edit an operator** — name, phone and regions; there can be several regions or «All regions».
+- **New task message** also arrives when a store is assigned in a running wave. Before, only when the wave started.
+- **SKU directory template** — exactly the columns of your export. «КМ» is the category number.
+- **Excel files** open in older versions too: Excel 2007 and newer.
+- **«Help» opens faster**, new article [How it all works](/help/scenario).
+
 ## 8 December 2026
 
 - **Excel templates for every upload** — SKU directory, new basket version and past wave: a «What file is needed» block and a «Download template» button; required columns are marked «*». How to prepare files — see [Superadmin](/help/superadmin).

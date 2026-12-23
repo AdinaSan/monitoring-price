@@ -6,8 +6,9 @@ Superadmin operatorlar topşiriq oliş uçun zarur bölgan hamma narsani sozlayd
 
 Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi versiyasi, ötgan davr) ustunlar röyxati va «Şablonni yuklab oliş» tugmasi bilan «Qanday fayl kerak» bloki bor. Şablonni töldiriş eng qulay:
 
-- sarlavhasida «_» bölgan ustunlar majburiy — ularsiz fayl yuklanmaydi, bunday ustundagi böş katak esa qator xatosi hisoblanadi; «_» siz ustunlarni böş qoldiriş yoki öçiriş mumkin;
+- sarlavhasida «\*» bölgan ustunlar majburiy — ularsiz fayl yuklanmaydi, bunday ustundagi böş katak esa qator xatosi hisoblanadi; «\*» siz ustunlarni böş qoldiriş yoki öçiriş mumkin;
 - şablonning birinçi varağini töldiring; «Пример» varağı — namuna, uni öçiriş mumkin; «Инструкция» varağıda har bir ustun tasvirlangan: format, ölçov birligi, namuna;
+- şablon Excel 2007 va yangiroğida oçiladi; eski .xls faylni avval .xlsx qilib saqlang;
 - ortiqça ustunlar xalaqit bermaydi — ular şunçaki yuklanmaydi;
 - ötgan davr şablonida barça tarmoqlar ustunlari bor — bu davrda bölmagan tarmoqlarni öçiring: tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi;
 - fayl avval töliq tekşiriladi va heç narsa yozmaydi: xato va ogohlantirişlar hisobotda körinadi, ularni tuzatib, qayta yuklang.
@@ -23,7 +24,7 @@ Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi vers
 
 ## 2. SKU maʼlumotnomasi
 
-[SKU maʼlumotnomasi](/settings/skus) → xlsx yuklaş. Etalon formatidagi eksport mos keladi:
+[SKU maʼlumotnomasi](/settings/skus) → xlsx yuklaş. Odatdagi eksportingiz mos keladi: «КМ» (kategoriya raqami), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Faqat kod va nom majburiy:
 
 - kategoriya nomi böyiça olinadi, yangisi qöllaşda yaratiladi;
 - qadoq nomdan olinadi («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
@@ -44,6 +45,8 @@ Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) kör
 ## 4. Xodimlar
 
 [Rollar](/settings/roles) → «Xodim qöşiş»: login, FISh, poçta, rol, hududlar yoki «Barça hududlar», til, boşlanğiç parol (kamida 12 belgi). Parolni şaxsan ayting.
+
+Operator ham şu yerda qöşiladi: «Operator» rolini tanlang, ism, telefon va bitta yoki bir neçta hududni kiriting. Parol örniga tizim taklif havolasini beradi — uni operatorga yuboring. Barça operatorlar «Operatorlar» bölimida: «Özgartiriş» ism, telefon va hududlarni özgartiradi.
 
 ## 5. Parametrlar, formulalar, bot
 

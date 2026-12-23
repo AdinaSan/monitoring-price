@@ -1749,6 +1749,7 @@
     "open": "Help and guides",
     "articles": {
       "start": "Getting started",
+      "scenario": "How it all works",
       "superadmin": "Superadmin",
       "manager": "Manager",
       "approver": "Approver",

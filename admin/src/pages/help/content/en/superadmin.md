@@ -6,8 +6,9 @@ The superadmin sets up everything operators need to receive tasks. The order mat
 
 The first step of every upload (SKU directory, new basket version, past wave) has a «What file is needed» block with the list of columns and a «Download template» button. The easiest way is to fill in the template (its sheets and headers are in Russian, as in the department's files):
 
-- columns marked «_» in the header are required — without them the file is not accepted, and an empty cell in such a column is a row error; columns without «_» can be left empty or deleted;
+- columns marked «\*» in the header are required — without them the file is not accepted, and an empty cell in such a column is a row error; columns without «\*» can be left empty or deleted;
 - fill in the first sheet of the template; the «Пример» (example) sheet is a sample and can be deleted; the «Инструкция» (instructions) sheet describes every column: format, units, example;
+- the template opens in Excel 2007 and newer; save an old .xls file as .xlsx first;
 - extra columns do no harm — they are simply not loaded;
 - the past-wave template has columns for all chains — delete the chains that were not in this wave: an empty chain column is loaded as «product not found»;
 - the file is checked as a whole first and nothing is written: errors and warnings are shown in the report — fix them and upload again.
@@ -23,7 +24,7 @@ The first step of every upload (SKU directory, new basket version, past wave) ha
 
 ## 2. SKU directory
 
-[SKU directory](/settings/skus) → xlsx upload. An export in the reference-file format works:
+[SKU directory](/settings/skus) → xlsx upload. Your usual export works: «КМ» (category number), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Only the code and the name are required:
 
 - the category is taken by name; a new one is created on apply;
 - the pack size is read from the name («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
@@ -44,6 +45,8 @@ The report shows errors (they block the upload) and warnings (they do not). Clic
 ## 4. Staff
 
 [Roles](/settings/roles) → «Add team member»: login, full name, email, role, regions or «All regions», language, initial password (at least 12 characters). Share the password in person.
+
+Operators are added in the same place: choose the «Operator» role, enter the name, phone and one or more regions. Instead of a password the system gives an invitation link — send it to the operator. All operators are on the «Operators» tab: «Edit» changes the name, phone and regions.
 
 ## 5. Parameters, formulas, bot
 

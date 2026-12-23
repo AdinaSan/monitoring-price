@@ -4,6 +4,7 @@ import type { AdminRole } from "@/shared/api";
 /** Статьи раздела «Обучение» в порядке меню. Тексты — `content/<язык>/<slug>.md`. */
 export const HELP_SLUGS = [
   "start",
+  "scenario",
   "superadmin",
   "manager",
   "approver",
@@ -25,6 +26,7 @@ export interface HelpArticle {
 
 export const HELP_ARTICLES: readonly HelpArticle[] = [
   { slug: "start", icon: appIcons.info, role: null },
+  { slug: "scenario", icon: appIcons.refresh, role: null },
   { slug: "superadmin", icon: appIcons.settings, role: "super" },
   { slug: "manager", icon: appIcons.users, role: "manager" },
   { slug: "approver", icon: appIcons.success, role: "approver" },

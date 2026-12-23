@@ -30,8 +30,9 @@ Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar n
 
 ## Nimadan boşlaş kerak
 
-1. Rolingiz maqolasini öqing: [Superadmin](/help/superadmin), [Menejer](/help/manager), [Tasdiqlovçi](/help/approver). Operatorlarga [operator uçun körsatma](/help/operator)ni yuboring.
-2. [Tizimni tekşiriş](/help/testing)dan öting — savatdan tasdiqlangan eksportgaça töliq yöl.
-3. Oxirgi versiyalarda nima özgargani — [Nima yangi](/help/whats-new) maqolasida.
+1. Umumiy manzara va operatorga topşiriq beriş: [Hammasi qanday işlaydi](/help/scenario).
+2. Rolingiz maqolasini öqing: [Superadmin](/help/superadmin), [Menejer](/help/manager), [Tasdiqlovçi](/help/approver). Operatorlarga [operator uçun körsatma](/help/operator)ni yuboring.
+3. [Tizimni tekşiriş](/help/testing)dan öting — savatdan tasdiqlangan eksportgaça töliq yöl.
+4. Oxirgi versiyalarda nima özgargani — [Nima yangi](/help/whats-new) maqolasida.
 
 Har bir maqolani «PDF yuklab oliş» tugmasi bilan yuklab, hamkasbga yuboriş mumkin.

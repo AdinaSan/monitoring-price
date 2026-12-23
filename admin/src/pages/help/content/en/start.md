@@ -30,8 +30,9 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 
 ## Where to start
 
-1. Read the article for your role: [Superadmin](/help/superadmin), [Manager](/help/manager), [Approver](/help/approver). Send operators the [operator guide](/help/operator).
-2. Go through the [system check](/help/testing) — the full path from a basket to an approved export.
-3. What changed in recent versions — see [What's new](/help/whats-new).
+1. See the big picture and how to give an operator a task: [How it all works](/help/scenario).
+2. Read the article for your role: [Superadmin](/help/superadmin), [Manager](/help/manager), [Approver](/help/approver). Send operators the [operator guide](/help/operator).
+3. Go through the [system check](/help/testing) — the full path from a basket to an approved export.
+4. What changed in recent versions — see [What's new](/help/whats-new).
 
 Every article can be downloaded with «Download PDF», for example to send it to a colleague.

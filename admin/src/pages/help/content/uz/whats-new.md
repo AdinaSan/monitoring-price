@@ -2,6 +2,15 @@
 
 Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
+## 2026-yil 23-dekabr
+
+- **Operatorlar «Sozlamalar → Rollar»da** — «Xodim qöşiş» oynasida «Operator» roli va barça operatorlar bölimi.
+- **Operatorni özgartiriş** — ism, telefon va hududlar; hududlar bir neçta yoki «Barça hududlar» bölişi mumkin.
+- **Yangi topşiriq xabari** dökon davom etayotgan davrga biriktirilganda ham keladi. Avval faqat davr boşlanganda kelardi.
+- **SKU maʼlumotnomasi şabloni** — aynan eksportingiz ustunlari. «КМ» — kategoriya raqami.
+- **Excel fayllari** eski versiyalarda ham oçiladi: Excel 2007 va yangiroği.
+- **«Öqitiş» tezroq oçiladi**, yangi maqola: [Hammasi qanday işlaydi](/help/scenario).
+
 ## 2026-yil 8-dekabr
 
 - **Barça yuklaşlar uçun Excel şablonlari** — SKU maʼlumotnomasi, savatning yangi versiyasi va ötgan davr: «Qanday fayl kerak» bloki va «Şablonni yuklab oliş» tugmasi; majburiy ustunlar «*» bilan belgilangan. Fayllarni qanday tayyorlaş — [Superadmin](/help/superadmin) maqolasida.

@@ -73,10 +73,13 @@ export function OperatorsList({ embedded = false }: { embedded?: boolean }) {
       />
     );
   } else {
-    const List = isMobile ? OperatorCards : OperatorTable;
     body = (
       <div aria-busy={isFetching} className="flex flex-col gap-4">
-        <List operators={data.items} onAction={handleAction} />
+        {isMobile ? (
+          <OperatorCards operators={data.items} onAction={handleAction} />
+        ) : (
+          <OperatorTable operators={data.items} onAction={handleAction} compact={embedded} />
+        )}
         <ListPagination meta={data.meta} onPage={setPage} />
       </div>
     );

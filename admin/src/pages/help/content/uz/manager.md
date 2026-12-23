@@ -4,7 +4,7 @@ Menejer öz hududlarida davrni boşqaradi: operatorlarni taklif qiladi, yiğişn
 
 ## Operatorni taklif qiliş
 
-1. [Operatorlar](/operators) → «Operator qöşiş»: FISh, telefon (+998 va 9 raqam — operatorning Telegram raqami), hudud.
+1. [Operatorlar](/operators) → «Operator qöşiş»: FISh, telefon (+998 va 9 raqam — operatorning Telegram raqami), bitta yoki bir neçta hudud. Keyin qator menyusidagi «Özgartiriş» ism, telefon va hududlarni özgartiradi.
 2. «Yaratiş va havolani oliş». Havola bir marta körsatiladi, bir martalik va 72 soat amal qiladi — operatorga yuboring.
 3. Kirgunça operator «Faollaştirmagan»da, keyin — «Faol»da.
 4. Qator menyusida: «Havolani qayta beriş», «Havolani bekor qiliş», «Telegramni ajratiş» (operatorga xabar boradi, maʼlumotlar saqlanadi), «Ruxsatni qaytariş».
@@ -12,6 +12,8 @@ Menejer öz hududlarida davrni boşqaradi: operatorlarni taklif qiladi, yiğişn
 Operatorga [operator uçun körsatma](/help/operator)ni PDF sifatida yuboriş mumkin.
 
 ## Dökonlarni biriktiriş
+
+Qadamma-qadam — [Hammasi qanday işlaydi](/help/scenario) maqolasida.
 
 «Operator profili» → «Dökonni biriktiriş» (har bir yangi davrda) yoki «Davrga biriktiriş» (bir marta).
 

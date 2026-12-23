@@ -14,15 +14,19 @@ import { OperatorRowMenu, type OperatorMenuAction } from "./OperatorRowMenu";
 interface OperatorTableProps {
   operators: readonly OperatorListItem[];
   onAction: (action: OperatorMenuAction, operator: OperatorListItem) => void;
+  compact?: boolean;
 }
 
 /**
  * Таблица операторов для широких экранов (Operators): оператор (ссылка в профиль), регион, язык, доступ, статус
  * («В маркете» / «Не в сети»), маркеты за волну, доля предупреждений, последний вход, действия.
+ * `compact` — без показателей работы: рядом с меню настроек все колонки не помещаются; язык и
+ * последний вход — только на широком экране.
  */
-export function OperatorTable({ operators, onAction }: OperatorTableProps) {
+export function OperatorTable({ operators, onAction, compact = false }: OperatorTableProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
+  const wideOnly = compact ? "max-xl:hidden" : undefined;
   return (
     <TableCard>
       <Table>
@@ -30,12 +34,18 @@ export function OperatorTable({ operators, onAction }: OperatorTableProps) {
           <TableRow>
             <TableHead>{t("operators.col_operator")}</TableHead>
             <TableHead>{t("operators.col_region")}</TableHead>
-            <TableHead>{t("operators.col_language")}</TableHead>
+            <TableHead className={wideOnly}>{t("operators.col_language")}</TableHead>
             <TableHead>{t("operators.col_access")}</TableHead>
-            <TableHead>{t("operators.col_status")}</TableHead>
-            <TableHead numeric>{t("operators.col_markets")}</TableHead>
-            <TableHead numeric>{t("operators.col_warnings")}</TableHead>
-            <TableHead numeric>{t("operators.col_last_login")}</TableHead>
+            {compact ? null : (
+              <>
+                <TableHead>{t("operators.col_status")}</TableHead>
+                <TableHead numeric>{t("operators.col_markets")}</TableHead>
+                <TableHead numeric>{t("operators.col_warnings")}</TableHead>
+              </>
+            )}
+            <TableHead numeric className={wideOnly}>
+              {t("operators.col_last_login")}
+            </TableHead>
             <TableHead>
               <span className="sr-only">{t("operators.actions")}</span>
             </TableHead>
@@ -53,20 +63,24 @@ export function OperatorTable({ operators, onAction }: OperatorTableProps) {
                 </Link>
               </TableCell>
               <TableCell>{regionsLabel(operator, t, locale)}</TableCell>
-              <TableCell>
+              <TableCell className={wideOnly}>
                 {LOCALE_NAMES.find((item) => item.value === operator.language)?.label}
               </TableCell>
               <TableCell>
                 <OperatorAccessTag access={operator.access} />
               </TableCell>
-              <TableCell>
-                <OperatorActivityStatus operator={operator} />
-              </TableCell>
-              <TableCell numeric>{amount(operator.activity.markets, locale)}</TableCell>
-              <TableCell numeric>
-                {percent(operator.activity.warning_share_percent, locale)}
-              </TableCell>
-              <TableCell numeric>
+              {compact ? null : (
+                <>
+                  <TableCell>
+                    <OperatorActivityStatus operator={operator} />
+                  </TableCell>
+                  <TableCell numeric>{amount(operator.activity.markets, locale)}</TableCell>
+                  <TableCell numeric>
+                    {percent(operator.activity.warning_share_percent, locale)}
+                  </TableCell>
+                </>
+              )}
+              <TableCell numeric className={wideOnly}>
                 {operator.last_login_at
                   ? formatDate(operator.last_login_at, locale, "dateTime")
                   : t("operators.never")}

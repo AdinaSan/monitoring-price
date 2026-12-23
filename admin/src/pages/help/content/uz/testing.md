@@ -20,6 +20,41 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 14. Operator: Mini Appda savatdagi tovar ştrix-kodini skanerladi — uning kartoçkasi oçildi; notaniş ştrix-kodni analog sifatida boğladi.
 15. Menejer: [Tekşiruv](/review)da SKU uçun raqobatçilar aksiyalari tarixi körinadi.
 
+## Hisob-kitobni tekşiriş
+
+Tayyor misol: beşta tovardan savat yarating, narxlarni kiriting va indeksni javob bilan soliştiring. Tizim xuddi şu sonlarni avtotestda ham tekşiradi.
+
+| Tovar       | Bizning narx | Sotuv | Makro                                      | Havas                                  |
+| ----------- | ------------ | ----- | ------------------------------------------ | -------------------------------------- |
+| Suv         | 5 000        | 100   | 4 500                                      | 5 200                                  |
+| Yoğ         | 20 000       | 10    | 22 000                                     | 19 000                                 |
+| Guruç, 1 kg | 15 000       | 40    | analog 900 g 13 500 → 1 kg uçun 15 000     | 16 000                                 |
+| Şarbat      | 12 000       | 20    | 1+1 aksiyasi böyiça 20 000 → donasi 10 000 | 12 500                                 |
+| Pişloq      | 80 000       | 5     | mavjud emas                                | avval 200 000, keyin 78 000 ga tuzatiş |
+
+Ikkala dökon tasdiqlangaç, natija şunday bölişi kerak:
+
+- **Makro — 1,05**, 5 tadan 4 topildi: 1 540 000 / 1 470 000. Pişloq topilmagan, şuning uçun bizda ham, ularda ham hisobga olinmaydi.
+- **Havas — 0,97**, 5 tadan 5 topildi: 1 940 000 / 1 990 000.
+- Havasda pişloq 200 000 turganda, u tekşiruvni kutadi va indeksga kirmaydi: qoralama — 0,96, 5 tadan 4 topildi.
+- Eksportda PI xuddi şunday: faylda u Excel formulalari bilan hisoblangan.
+
+Boşqaruv paneli vidjetlari narx yorliğidagi narxni aksiya qoidalarisiz körsatadi. Şuning uçun şarbat ularda 20 000, indeksda esa 10 000.
+
+## Tizim ruxsat bermasligi kerak bölgan holatlar
+
+| Sinab köring                                                    | Nima bölişi kerak                                       |
+| --------------------------------------------------------------- | ------------------------------------------------------- |
+| Operator: narxsiz «Bor»                                         | Xato, qator saqlanmaydi                                 |
+| Operator: narxda ortiqça nol                                    | Ogohlantiriş va «Diqqat» holati                         |
+| Operator: taklif havolasini boşqa telefondan ikkinçi marta oçiş | Bot havola endi amal qilmasligini aytadi                |
+| Menejer: «Diqqat» qatori bor dökonni tasdiqlaşga yuboriş        | Qator tekşirilmagunça rad etiladi                       |
+| Menejer yoki tasdiqlovçi: özi tekşirganini tasdiqlaş            | Rad etiladi: tekşiruvçi va tasdiqlovçi boşqa-boşqa odam |
+| Ikki menejer bitta qatorni tuzatadi                             | Ikkinçisi qator özgartirilganini köradi                 |
+| Menejer: boşqa hududni oçiş                                     | «Ruxsat yöq»                                            |
+| Bitta qatorida xatosi bor faylni yuklaş                         | Fayl yuklanmaydi, xato katak böyiça körsatiladi         |
+| Parolni beş marta notöğri kiritiş                               | Kiriş 15 daqiqaga yopiladi                              |
+
 ## Qölda tekşiriladigan narsalar
 
 | Nima                          | Qanday                                                                                   | Kim                 |

@@ -1749,6 +1749,7 @@
     "open": "Öqitiş va körsatmalar",
     "articles": {
       "start": "Işni boşlaş",
+      "scenario": "Hammasi qanday işlaydi",
       "superadmin": "Superadmin",
       "manager": "Menejer",
       "approver": "Tasdiqlovçi",
