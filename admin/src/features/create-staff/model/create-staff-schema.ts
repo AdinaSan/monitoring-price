@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
 import {
-  ADMIN_ROLES,
+  type AdminRole,
   EMAIL_MAX_LENGTH,
   FULL_NAME_MAX_LENGTH,
   LOGIN_MAX_LENGTH,
@@ -14,7 +14,7 @@ import {
  * Схема формы «Новый сотрудник». Границы полей — из контракта API; длину пароля и его правила (политика Q-32)
  * проверяет сервер, ответ `PASSWORD_POLICY_VIOLATION` показывается у поля.
  */
-export function createStaffSchema(t: TFunction) {
+export function createStaffSchema(t: TFunction, role: AdminRole) {
   return z
     .object({
       login: z
@@ -34,7 +34,6 @@ export function createStaffSchema(t: TFunction) {
         .min(1, t("staff.email_required"))
         .max(EMAIL_MAX_LENGTH, t("staff.email_invalid"))
         .pipe(z.email(t("staff.email_invalid"))),
-      role: z.enum(ADMIN_ROLES),
       region_ids: z.array(z.string()),
       all_regions: z.boolean(),
       language: z.enum(["ru", "uz", "en"]),
@@ -44,7 +43,7 @@ export function createStaffSchema(t: TFunction) {
         .max(PASSWORD_MAX_LENGTH, t("staff.password_max", { count: PASSWORD_MAX_LENGTH })),
     })
     .superRefine((value, context) => {
-      if (value.role !== "super" && !value.all_regions && value.region_ids.length === 0) {
+      if (role !== "super" && !value.all_regions && value.region_ids.length === 0) {
         context.addIssue({
           code: "custom",
           path: ["region_ids"],

@@ -17,39 +17,53 @@ export enum SkuImportColumn {
 
 const C = SkuImportColumn;
 
-/** Порядок — как в шаблоне. Обязательны код SAP и наименование. */
-export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
+/**
+ * Колонки шаблона — ровно те, что есть в выгрузке отдела (ответ заказчика 23.12.2026): порядок и
+ * названия как в эталоне upd.xlsx. «КМ» — номер категории: в эталоне один номер — одна категория.
+ */
+export const SKU_TEMPLATE_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
+  {
+    key: C.KmNumber,
+    header: 'КМ',
+    aliases: ['Номер КМ', 'Номер категории', 'KM'],
+    required: false,
+  },
   {
     key: C.Code,
-    header: 'Код SAP',
-    aliases: ['Сап код', 'SAP код', 'SAP', 'Код', 'SAP code'],
+    header: 'Сап код',
+    aliases: ['Код SAP', 'SAP код', 'SAP', 'Код', 'SAP code'],
     required: true,
   },
   {
     key: C.Name,
-    header: 'Наименование',
-    aliases: ['Наименование SKU', 'Название', 'Name'],
+    header: 'Наименование SKU',
+    aliases: ['Наименование', 'Название', 'Name'],
     required: true,
   },
-  {
-    key: C.CategorySapCode,
-    header: 'Код категории SAP',
-    aliases: ['Код категории', 'Category SAP code'],
-    required: false,
-  },
+  { key: C.Brand, header: 'Бренд', aliases: ['Brand'], required: false },
   {
     // В выгрузке и эталоне категория записана названием («Прохладительные напитки и снеки»).
     key: C.CategoryName,
-    header: 'Категория',
-    aliases: [
-      'Категория товара (группа товаров)',
-      'Категория товара',
-      'Группа товаров',
-      'Category',
-    ],
+    header: 'Категория товара (группа товаров)',
+    aliases: ['Категория товара', 'Категория', 'Группа товаров', 'Category'],
     required: false,
   },
-  { key: C.Brand, header: 'Бренд', aliases: ['Brand'], required: false },
+  {
+    key: C.Spec,
+    header: 'Спецификация',
+    aliases: ['Что искать (спецификация)', 'Что искать', 'Spec'],
+    required: false,
+  },
+];
+
+/** Необязательные колонки, которых в выгрузке отдела нет: в шаблон не входят, но узнаются. */
+export const SKU_EXTRA_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
+  {
+    key: C.Ean,
+    header: 'Штрихкод EAN',
+    aliases: ['Штрихкод', 'EAN', 'Barcode'],
+    required: false,
+  },
   {
     key: C.PackQty,
     header: 'Фасовка, количество',
@@ -63,29 +77,21 @@ export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
     required: false,
   },
   {
-    key: C.Spec,
-    header: 'Что искать (спецификация)',
-    aliases: ['Спецификация', 'Что искать', 'Spec'],
-    required: false,
-  },
-  {
-    key: C.Ean,
-    header: 'Штрихкод EAN',
-    aliases: ['Штрихкод', 'EAN', 'Barcode'],
-    required: false,
-  },
-  {
-    key: C.KmNumber,
-    header: 'КМ',
-    aliases: ['Номер КМ', 'KM'],
+    key: C.CategorySapCode,
+    header: 'Код категории SAP',
+    aliases: ['Код категории', 'Category SAP code'],
     required: false,
   },
 ];
 
-/** Ширина колонок шаблона, символов. */
-export const SKU_TEMPLATE_COLUMN_WIDTHS = [
-  18, 48, 18, 32, 18, 12, 12, 40, 16, 6,
+/** Все колонки, которые узнаёт загрузка. Обязательны код SAP и наименование. */
+export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
+  ...SKU_TEMPLATE_COLUMNS,
+  ...SKU_EXTRA_COLUMNS,
 ];
+
+/** Ширина колонок шаблона, символов. */
+export const SKU_TEMPLATE_COLUMN_WIDTHS = [6, 18, 48, 18, 38, 44];
 
 /** Написания единиц фасовки в файле (нижний регистр) → единица. */
 export const PACK_UNIT_ALIASES: Readonly<Record<string, PackUnit>> = {

@@ -34,6 +34,7 @@ export type OperatorListItem = Schemas["OperatorListItem"];
 export type OperatorWithInvitation = Schemas["OperatorWithInvitation"];
 export type IssuedInvitation = Schemas["IssuedInvitation"];
 export type CreateOperatorRequest = Schemas["CreateOperatorRequest"];
+export type UpdateOperatorRequest = Schemas["UpdateOperatorRequest"];
 export type AccessEvent = Schemas["AccessEvent"];
 export type AccessEventPage = Schemas["AccessEventPage"];
 

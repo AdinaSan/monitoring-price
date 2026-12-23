@@ -6,7 +6,7 @@ import { MOCK_REGIONS } from "@/shared/api/mock/seed";
 import { i18n } from "@/shared/i18n";
 import { renderWithProviders } from "@/test/render";
 import { signIn } from "@/test/sign-in";
-import { CreateStaffDialog } from "./CreateStaffDialog";
+import { AddPersonDialog } from "./AddPersonDialog";
 
 const VALID_PASSWORD = "Strong-start-2026";
 const TASHKENT_NAME = MOCK_REGIONS[0]?.name_ru ?? "";
@@ -26,7 +26,9 @@ async function setup() {
   await signIn("r.saidov");
   const onOpenChange = vi.fn();
   const user = userEvent.setup();
-  renderWithProviders(<CreateStaffDialog open onOpenChange={onOpenChange} />);
+  renderWithProviders(
+    <AddPersonDialog open onOpenChange={onOpenChange} onOperatorCreated={vi.fn()} />,
+  );
   const dialog = await screen.findByRole("dialog");
   await within(dialog).findByRole("combobox", { name: regionsField() });
 
@@ -44,7 +46,7 @@ async function setup() {
   return { dialog, user, fill, submit, onOpenChange };
 }
 
-describe("CreateStaffDialog", () => {
+describe("AddPersonDialog", () => {
   it("валидирует пустую форму до запроса и просит выбрать регион", async () => {
     const { dialog, submit } = await setup();
     const spy = vi.spyOn(adminApi, "createUser");
@@ -150,7 +152,9 @@ describe("CreateStaffDialog", () => {
     await signIn("d.yusupova");
     const onOpenChange = vi.fn();
     const user = userEvent.setup();
-    renderWithProviders(<CreateStaffDialog open onOpenChange={onOpenChange} />);
+    renderWithProviders(
+      <AddPersonDialog open onOpenChange={onOpenChange} onOperatorCreated={vi.fn()} />,
+    );
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText(i18n.t("common.login")), "new.person");
     await user.type(within(dialog).getByLabelText(i18n.t("staff.full_name")), "Новый Сотрудник");

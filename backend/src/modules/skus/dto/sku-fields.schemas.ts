@@ -58,6 +58,6 @@ export const SkuKmNumberSchema = z
   .max(SKU_LIMITS.KM_NUMBER_MAX)
   .meta({
     description:
-      'Номер категорийного менеджера (колонка «КМ» в Excel). TODO(Q-30): справочник КМ.',
+      'Номер категории (колонка «КМ» в Excel): в выгрузке отдела один номер — одна категория.',
     example: 3,
   });

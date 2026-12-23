@@ -34,7 +34,7 @@ describe('Negative scenarios: bot invitation links (§11, e2e, PGlite)', () => {
           .post(OPERATORS_PATH, manager, {
             full_name: fullName,
             phone,
-            region_id: ctx.fixtures.regions.tashkent,
+            region_ids: [ctx.fixtures.regions.tashkent],
           })
           .expect(HttpStatus.CREATED)
       ).body,

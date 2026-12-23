@@ -2,7 +2,7 @@ import { GroupList, GroupListItem, GroupListTitle } from "@pm/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhone, useOperatorMarkets } from "@/entities/operator";
-import { regionName } from "@/entities/region";
+import { regionsLabel } from "@/entities/region";
 import type { Operator } from "@/shared/api";
 import { LOCALE_NAMES } from "@/shared/config/locales";
 import { useLocale } from "@/shared/i18n";
@@ -30,7 +30,7 @@ export function ProfileInfo({ operator }: { operator: Operator }) {
   const status = useStatusText(operator);
   const language = LOCALE_NAMES.find((item) => item.value === operator.language)?.label;
   const rows: readonly [string, ReactNode][] = [
-    [t("operator_profile.info_region"), regionName(operator.region, locale)],
+    [t("operator_profile.info_region"), regionsLabel(operator, t, locale)],
     [t("operator_profile.info_phone"), formatPhone(operator.phone)],
     [t("operator_profile.info_language"), language ?? operator.language],
     [t("operator_profile.info_status"), status ?? "…"],

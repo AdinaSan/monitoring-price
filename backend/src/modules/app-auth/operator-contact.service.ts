@@ -7,7 +7,7 @@ import type { OperatorContact } from './dto/app-errors.dto';
 
 /**
  * Контакт для экрана «Доступ отключён» (403 `OPERATOR_REVOKED`, контракт app-auth.md):
- * активный менеджер региона оператора, если его нет — суперадмин (параметры системы).
+ * активный менеджер одного из регионов оператора, если его нет — суперадмин (параметры системы).
  */
 @Injectable()
 export class OperatorContactService {
@@ -17,11 +17,7 @@ export class OperatorContactService {
   ) {}
 
   async contactFor(operatorId: string): Promise<OperatorContact> {
-    const regionId = await this.operators.findRegionId(operatorId);
-    const manager =
-      regionId === undefined
-        ? undefined
-        : await this.operators.findRegionManager(regionId);
+    const manager = await this.operators.findManagerOf(operatorId);
     if (manager) {
       return { name: manager.fullName, phone: manager.phone };
     }

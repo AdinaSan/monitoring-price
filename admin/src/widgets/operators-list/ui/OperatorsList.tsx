@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useCanManageOperators, useOperatorList, type OperatorAction } from "@/entities/operator";
 import { CreateOperatorDialog } from "@/features/create-operator";
+import { EditOperatorDialog } from "@/features/edit-operator";
 import { InvitationLinkDialog } from "@/features/operator-invitation-link";
 import { OperatorActionConfirm } from "@/features/operator-access";
 import type { Operator, OperatorWithInvitation } from "@/shared/api";
@@ -23,9 +24,10 @@ interface PendingAction {
 /**
  * «Операторы» (Operators): вкладки по статусу, поиск, фильтр «Доступ», регион из шапки; таблица или карточки,
  * постраничный вывод. Приглашение — по ссылке («Копировать» / «Поделиться», SMS нет, Q-12).
+ * `embedded` — вкладкой в «Настройки → Роли», без заголовка страницы.
  * Состояния: скелет, «никого нет» / «ничего не найдено», ошибка с повтором (403 — «Нет прав»).
  */
-export function OperatorsList() {
+export function OperatorsList({ embedded = false }: { embedded?: boolean }) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const canManage = useCanManageOperators();
@@ -34,10 +36,12 @@ export function OperatorsList() {
   const [creating, setCreating] = useState(false);
   const [issued, setIssued] = useState<OperatorWithInvitation | null>(null);
   const [pending, setPending] = useState<PendingAction | null>(null);
+  const [editing, setEditing] = useState<Operator | null>(null);
   const navigate = useNavigate();
 
   const handleAction = (action: OperatorMenuAction, operator: Operator) => {
     if (action === "open") void navigate(operatorPath(operator.id));
+    else if (action === "edit") setEditing(operator);
     else setPending({ action, operator });
   };
 
@@ -81,7 +85,11 @@ export function OperatorsList() {
   return (
     <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <PageTitle className="flex-1 basis-80">{t("nav.operators")}</PageTitle>
+        {embedded ? (
+          <p className="flex-1 basis-80 text-body text-text-secondary">{t("operators.note")}</p>
+        ) : (
+          <PageTitle className="flex-1 basis-80">{t("nav.operators")}</PageTitle>
+        )}
         {canManage ? (
           <Button onClick={() => setCreating(true)}>
             <Icon icon={appIcons.add} />
@@ -92,6 +100,7 @@ export function OperatorsList() {
       <OperatorFilters values={filters} onChange={update} />
       {body}
       <CreateOperatorDialog open={creating} onOpenChange={setCreating} onCreated={setIssued} />
+      {editing ? <EditOperatorDialog operator={editing} onClose={() => setEditing(null)} /> : null}
       {issued ? <InvitationLinkDialog issued={issued} onClose={() => setIssued(null)} /> : null}
       {pending ? (
         <OperatorActionConfirm

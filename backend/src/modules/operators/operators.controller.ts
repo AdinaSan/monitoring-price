@@ -1,4 +1,4 @@
-import { Body, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import {
   ApiCreatedResponse,
   ApiOkResponse,
@@ -42,6 +42,8 @@ import {
   OperatorIdParamSchema,
   type ListOperatorsQuery,
   ListOperatorsQuerySchema,
+  type UpdateOperatorRequest,
+  UpdateOperatorRequestSchema,
 } from './dto/operator-requests.dto';
 import {
   ACCESS_EVENT_PAGE_EXAMPLE,
@@ -50,12 +52,16 @@ import {
   OPERATOR_WITH_INVITATION_EXAMPLE,
 } from './dto/operators.examples';
 import { ApiBotLinkUnavailable } from './operators.api-docs';
+import { OperatorUpdateService } from './operator-update.service';
 import { OPERATORS_DOCS } from './operators.docs';
 import { OperatorsService } from './operators.service';
 
 @AdminController('operators', ApiTag.AdminOperators)
 export class OperatorsController {
-  constructor(private readonly operators: OperatorsService) {}
+  constructor(
+    private readonly operators: OperatorsService,
+    private readonly updates: OperatorUpdateService,
+  ) {}
 
   @Get()
   @RequirePermissions(Permission.OperatorsView)
@@ -122,6 +128,32 @@ export class OperatorsController {
     @Actor() actor: ActorContext,
   ): Promise<OperatorWithInvitation> {
     return this.operators.create(body, admin.regionScope, actor);
+  }
+
+  @Patch(':id')
+  @RequirePermissions(Permission.OperatorsManage)
+  @ApiOperation({
+    summary: 'Изменить оператора',
+    description: OPERATORS_DOCS.update,
+  })
+  @ApiOkResponse({
+    description: 'Оператор после изменения.',
+    standardSchema: OperatorSchema,
+    example: OPERATOR_EXAMPLE,
+  })
+  @ApiErrorResponse(ErrorCode.OPERATOR_PHONE_TAKEN, {
+    description:
+      'Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`.',
+    details: { field: 'phone' },
+  })
+  @ApiStandardErrors(ErrorCode.NOT_FOUND)
+  update(
+    @Param('id', { schema: OperatorIdParamSchema }) id: string,
+    @Body({ schema: UpdateOperatorRequestSchema }) body: UpdateOperatorRequest,
+    @CurrentAdmin() admin: AdminPrincipal,
+    @Actor() actor: ActorContext,
+  ): Promise<Operator> {
+    return this.updates.update(id, body, admin.regionScope, actor);
   }
 
   @Get(':id/access-events')

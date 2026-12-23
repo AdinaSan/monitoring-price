@@ -3,7 +3,7 @@ import { Table, TableBody, TableCard, TableCell, TableHead, TableHeader, TableRo
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { OperatorAccessTag, OperatorActivityStatus, OperatorIdentity } from "@/entities/operator";
-import { regionName } from "@/entities/region";
+import { regionsLabel } from "@/entities/region";
 import type { OperatorListItem } from "@/shared/api";
 import { LOCALE_NAMES } from "@/shared/config/locales";
 import { operatorPath } from "@/shared/config/routes";
@@ -52,7 +52,7 @@ export function OperatorTable({ operators, onAction }: OperatorTableProps) {
                   <OperatorIdentity operator={operator} />
                 </Link>
               </TableCell>
-              <TableCell>{regionName(operator.region, locale)}</TableCell>
+              <TableCell>{regionsLabel(operator, t, locale)}</TableCell>
               <TableCell>
                 {LOCALE_NAMES.find((item) => item.value === operator.language)?.label}
               </TableCell>

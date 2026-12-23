@@ -2,13 +2,14 @@ import { appIcons, Button, EmptyState, Icon, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useStaffList } from "@/entities/office-user";
-import { CreateStaffDialog } from "@/features/create-staff";
 import { EditStaffDialog } from "@/features/edit-staff";
+import { InvitationLinkDialog } from "@/features/operator-invitation-link";
 import { ResetPasswordDialog } from "@/features/reset-staff-password";
 import { StaffStatusConfirm } from "@/features/toggle-staff-status";
-import type { OfficeUser } from "@/shared/api";
+import type { OfficeUser, OperatorWithInvitation } from "@/shared/api";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import { useStaffFilters } from "../model/use-staff-filters";
+import { AddPersonDialog } from "./AddPersonDialog";
 import { StaffCards } from "./StaffCards";
 import { StaffFilters } from "./StaffFilters";
 import { StaffPagination } from "./StaffPagination";
@@ -24,12 +25,13 @@ interface ActiveDialog {
  * «Сотрудники офиса» (Roles): фильтры, таблица или карточки, пагинация и все окна действий.
  * Состояния по States: скелет при загрузке, «ничего не найдено» / «сотрудников нет», ошибка с повтором.
  */
-export function StaffList() {
+export function StaffList({ onOperatorCreated }: { onOperatorCreated: () => void }) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const { filters, query, update, reset, setPage, isFiltered } = useStaffFilters();
   const { data, error, isPending, isFetching, refetch } = useStaffList(query);
   const [creating, setCreating] = useState(false);
+  const [issued, setIssued] = useState<OperatorWithInvitation | null>(null);
   const [dialog, setDialog] = useState<ActiveDialog | null>(null);
   const close = () => setDialog(null);
   const handleAction = (action: StaffAction, user: OfficeUser) => setDialog({ action, user });
@@ -80,7 +82,16 @@ export function StaffList() {
       </div>
       <StaffFilters values={filters} onChange={update} />
       {body}
-      <CreateStaffDialog open={creating} onOpenChange={setCreating} />
+      <AddPersonDialog open={creating} onOpenChange={setCreating} onOperatorCreated={setIssued} />
+      {issued ? (
+        <InvitationLinkDialog
+          issued={issued}
+          onClose={() => {
+            setIssued(null);
+            onOperatorCreated();
+          }}
+        />
+      ) : null}
       {dialog?.action === "edit" ? <EditStaffDialog user={dialog.user} onClose={close} /> : null}
       {dialog?.action === "reset" ? (
         <ResetPasswordDialog user={dialog.user} onClose={close} />

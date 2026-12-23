@@ -1,28 +1,27 @@
 import { Segment, type SegmentOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router";
-import { canOpenRoute, useSession } from "@/entities/session";
-import { ROUTES } from "@/shared/config/routes";
+import { useSearchParams } from "react-router";
 import { PageTitle } from "@/shared/ui";
+import { OperatorsList } from "@/widgets/operators-list";
 import { RolesMatrixView } from "@/widgets/roles-matrix";
 import { StaffList } from "@/widgets/staff-list";
 
 const TAB_PARAM = "tab";
-const TABS = ["staff", "matrix"] as const;
+const TABS = ["staff", "operators", "matrix"] as const;
 type Tab = (typeof TABS)[number];
 
 function parseTab(value: string | null): Tab {
   return TABS.find((tab) => tab === value) ?? "staff";
 }
 
-/** Роли и права доступа (Roles / RolesAssign / RolesMatrix): сотрудники офиса и матрица прав; вкладка — в `?tab=`. */
+/** Роли и права доступа (Roles / RolesAssign / RolesMatrix): сотрудники офиса, операторы и матрица прав; вкладка — в `?tab=`. */
 export function SettingsRolesPage() {
   const { t } = useTranslation();
-  const me = useSession();
   const [params, setParams] = useSearchParams();
   const tab = parseTab(params.get(TAB_PARAM));
   const options: SegmentOption<Tab>[] = [
     { value: "staff", label: t("staff.tab_staff") },
+    { value: "operators", label: t("nav.operators") },
     { value: "matrix", label: t("staff.tab_matrix") },
   ];
 
@@ -38,19 +37,7 @@ export function SettingsRolesPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <PageTitle size="sub" className="flex-1 basis-80">
-          {t("staff.title")}
-        </PageTitle>
-        {canOpenRoute(me, ROUTES.operators) ? (
-          <Link
-            to={ROUTES.operators}
-            className="text-body-strong underline underline-offset-3 focus-visible:focus-ring"
-          >
-            {t("staff.to_operators")}
-          </Link>
-        ) : null}
-      </div>
+      <PageTitle size="sub">{t("staff.title")}</PageTitle>
       <Segment
         aria-label={t("staff.title")}
         options={options}
@@ -58,7 +45,9 @@ export function SettingsRolesPage() {
         onValueChange={selectTab}
         className="self-start"
       />
-      {tab === "staff" ? <StaffList /> : <RolesMatrixView />}
+      {tab === "staff" ? <StaffList onOperatorCreated={() => selectTab("operators")} /> : null}
+      {tab === "operators" ? <OperatorsList embedded /> : null}
+      {tab === "matrix" ? <RolesMatrixView /> : null}
     </div>
   );
 }

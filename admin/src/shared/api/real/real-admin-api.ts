@@ -63,6 +63,10 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
           params: { path: { id }, query },
         }),
       ),
+    updateOperator: async (id, body) =>
+      requireData(
+        await api.PATCH("/api/v1/admin/operators/{id}", { params: { path: { id } }, body }),
+      ),
     createOperator: async (body) =>
       requireData(await api.POST("/api/v1/admin/operators", { body })),
     reissueOperatorInvitation: async (id) =>

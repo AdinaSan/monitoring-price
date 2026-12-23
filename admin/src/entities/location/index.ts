@@ -23,6 +23,7 @@ export {
   useSetStoreRole,
   useStore,
   useStores,
+  useStoresOfRegions,
   useUpdateStore,
 } from "./api/use-stores";
 export {

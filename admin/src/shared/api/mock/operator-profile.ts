@@ -34,7 +34,8 @@ export function createOperatorProfileHandlers(
     const record = findOperator(ctx, id);
     const stores = new Map<string, MockStoreRef>();
     for (const task of world.tasks) {
-      if (task.regionId === record.operator.region.id) stores.set(task.store.id, task.store);
+      if (record.operator.regions.some((region) => region.id === task.regionId))
+        stores.set(task.store.id, task.store);
     }
     const seed = ctx.operators.indexOf(record) + 1;
     return record.operator.status === "active"

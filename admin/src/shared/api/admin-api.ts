@@ -2,6 +2,7 @@ import type {
   AccessEventPage,
   AccessEventsQuery,
   CreateOperatorRequest,
+  UpdateOperatorRequest,
   Operator,
   OperatorPage,
   OperatorsQuery,
@@ -89,6 +90,8 @@ export interface AdminApi
    * `POST /admin/operators` (`operators.manage`): 201 с оператором и ссылкой (показывается один раз);
    * 409 `OPERATOR_PHONE_TAKEN` / `INVITATION_ALREADY_ACTIVE`, 422, 503 (не задан бот).
    */
+  /** `PATCH /admin/operators/{id}`: ФИО, телефон, регионы; 403 чужой регион, 409 `OPERATOR_PHONE_TAKEN`. */
+  updateOperator: (id: string, body: UpdateOperatorRequest) => Promise<Operator>;
   createOperator: (body: CreateOperatorRequest) => Promise<OperatorWithInvitation>;
   /** `POST /admin/operators/{id}/invite`: новая ссылка, прежняя гаснет; только для `invited`, иначе 409 `OPERATOR_STATE_CONFLICT`. */
   reissueOperatorInvitation: (id: string) => Promise<OperatorWithInvitation>;

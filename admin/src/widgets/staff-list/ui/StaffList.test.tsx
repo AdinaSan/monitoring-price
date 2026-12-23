@@ -1,6 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { i18n } from "@/shared/i18n";
 import { renderWithProviders } from "@/test/render";
 import { signIn } from "@/test/sign-in";
@@ -19,7 +19,7 @@ async function openRowMenu(name: string) {
 describe("StaffList", () => {
   it("показывает сотрудников таблицей с ролью, регионами и статусом", async () => {
     await signIn("r.saidov");
-    renderWithProviders(<StaffList />);
+    renderWithProviders(<StaffList onOperatorCreated={vi.fn()} />);
     const row = (await screen.findByText(SUPER_NAME)).closest("tr");
     expect(row).not.toBeNull();
     expect(row).toHaveTextContent(i18n.t("roles.super"));
@@ -29,7 +29,7 @@ describe("StaffList", () => {
 
   it("поиск без совпадений — пустое состояние со сбросом фильтров", async () => {
     await signIn("r.saidov");
-    renderWithProviders(<StaffList />);
+    renderWithProviders(<StaffList onOperatorCreated={vi.fn()} />);
     const user = userEvent.setup();
     await user.type(
       await screen.findByLabelText(i18n.t("staff.search_label")),
@@ -42,13 +42,13 @@ describe("StaffList", () => {
 
   it("403 у менеджера: «Нет прав доступа» вместо таблицы", async () => {
     await signIn("d.yusupova");
-    renderWithProviders(<StaffList />);
+    renderWithProviders(<StaffList onOperatorCreated={vi.fn()} />);
     expect(await screen.findByText(i18n.t("no_access.title"))).toBeInTheDocument();
   });
 
   it("отключение последнего суперадмина: окно остаётся, причина — LAST_SUPERADMIN", async () => {
     await signIn("r.saidov");
-    renderWithProviders(<StaffList />);
+    renderWithProviders(<StaffList onOperatorCreated={vi.fn()} />);
     await screen.findByText(SUPER_NAME);
     const user = await openRowMenu(SUPER_NAME);
     await user.click(await screen.findByRole("menuitem", { name: i18n.t("staff.action_disable") }));
@@ -62,7 +62,7 @@ describe("StaffList", () => {
 
   it("отключение обычного сотрудника меняет его статус в списке", async () => {
     await signIn("r.saidov");
-    renderWithProviders(<StaffList />);
+    renderWithProviders(<StaffList onOperatorCreated={vi.fn()} />);
     const name = "Малика Турсунова";
     await screen.findByText(name);
     const user = await openRowMenu(name);

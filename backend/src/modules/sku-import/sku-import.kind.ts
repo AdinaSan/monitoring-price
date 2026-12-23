@@ -47,7 +47,7 @@ export const SkuImportValuesSchema = z
     km_number: z
       .int()
       .nullable()
-      .meta({ description: 'Номер КМ.', example: 1 }),
+      .meta({ description: 'Номер категории (колонка «КМ»).', example: 1 }),
   })
   .meta({
     id: 'SkuImportValues',

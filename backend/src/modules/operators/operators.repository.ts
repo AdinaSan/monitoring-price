@@ -23,12 +23,22 @@ import { OperatorAccess } from './operator-access.enum';
 
 export type OperatorUserRow = typeof users.$inferSelect;
 export type OperatorPatch = Partial<
-  Pick<OperatorUserRow, 'status' | 'telegramId' | 'locale' | 'updatedBy'>
+  Pick<
+    OperatorUserRow,
+    | 'status'
+    | 'telegramId'
+    | 'locale'
+    | 'fullName'
+    | 'phone'
+    | 'allRegions'
+    | 'updatedBy'
+  >
 >;
 
 export interface OperatorRecord {
   user: OperatorUserRow;
-  regionId: string;
+  /** Регионы, где работает оператор (один или несколько). */
+  regionIds: string[];
 }
 
 export interface OperatorListFilter {
@@ -47,7 +57,7 @@ const NON_DIGITS = /\D/g;
 const escapeLike = (value: string) =>
   value.replace(LIKE_SPECIAL_CHARS, (char) => `\\${char}`);
 
-/** Операторы (role = operator, не в архиве) с их регионом (у оператора он один). */
+/** Операторы (role = operator, не в архиве) с их регионами. */
 @Injectable()
 export class OperatorsRepository {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
@@ -56,25 +66,24 @@ export class OperatorsRepository {
     filter: OperatorListFilter,
   ): Promise<{ rows: OperatorRecord[]; total: number }> {
     const where = and(
-      ...this.baseConditions(filter.scope),
+      ...this.operatorConditions(),
+      this.worksIn(filter.scope.whereRegion(userRegions.regionId)),
       ...this.filters(filter),
     );
     const [rows, [total]] = await Promise.all([
       this.db
-        .select({ user: users, regionId: userRegions.regionId })
+        .select()
         .from(users)
-        .innerJoin(userRegions, eq(userRegions.userId, users.id))
         .where(where)
         .orderBy(asc(users.fullName), asc(users.id))
         .limit(filter.limit)
         .offset(filter.offset),
-      this.db
-        .select({ value: count() })
-        .from(users)
-        .innerJoin(userRegions, eq(userRegions.userId, users.id))
-        .where(where),
+      this.db.select({ value: count() }).from(users).where(where),
     ]);
-    return { rows, total: total?.value ?? 0 };
+    return {
+      rows: await this.withRegions(rows, this.db),
+      total: total?.value ?? 0,
+    };
   }
 
   /** Оператор по id; `forUpdate` — блокировка строки пользователя до конца транзакции. */
@@ -84,14 +93,12 @@ export class OperatorsRepository {
     forUpdate = false,
   ): Promise<OperatorRecord | undefined> {
     const query = executor
-      .select({ user: users, regionId: userRegions.regionId })
+      .select()
       .from(users)
-      .innerJoin(userRegions, eq(userRegions.userId, users.id))
       .where(and(eq(users.id, id), ...this.operatorConditions()));
-    const [row] = await (forUpdate
-      ? query.for('update', { of: users })
-      : query);
-    return row;
+    const rows = await (forUpdate ? query.for('update') : query);
+    const [record] = await this.withRegions(rows, executor);
+    return record;
   }
 
   /** Занят ли номер другим неархивным пользователем (любой роли). */
@@ -111,8 +118,13 @@ export class OperatorsRepository {
   }
 
   async insert(
-    operator: { fullName: string; phone: string; actorId: string },
-    regionId: string,
+    operator: {
+      fullName: string;
+      phone: string;
+      allRegions: boolean;
+      actorId: string;
+    },
+    regionIds: readonly string[],
     executor: DbExecutor,
   ): Promise<OperatorUserRow> {
     const [row] = await executor
@@ -122,15 +134,14 @@ export class OperatorsRepository {
         status: UserStatus.Invited,
         fullName: operator.fullName,
         phone: operator.phone,
+        allRegions: operator.allRegions,
         updatedBy: operator.actorId,
       })
       .returning();
     if (!row) {
       throw new Error('Operator insert returned no row');
     }
-    await executor
-      .insert(userRegions)
-      .values({ userId: row.id, regionId, createdBy: operator.actorId });
+    await this.addRegions(row.id, regionIds, operator.actorId, executor);
     return row;
   }
 
@@ -142,6 +153,34 @@ export class OperatorsRepository {
     await executor.update(users).set(patch).where(eq(users.id, id));
   }
 
+  async addRegions(
+    userId: string,
+    regionIds: readonly string[],
+    createdBy: string,
+    executor: DbExecutor,
+  ): Promise<void> {
+    if (regionIds.length === 0) return;
+    await executor
+      .insert(userRegions)
+      .values(regionIds.map((regionId) => ({ userId, regionId, createdBy })));
+  }
+
+  async removeRegions(
+    userId: string,
+    regionIds: readonly string[],
+    executor: DbExecutor,
+  ): Promise<void> {
+    if (regionIds.length === 0) return;
+    await executor
+      .delete(userRegions)
+      .where(
+        and(
+          eq(userRegions.userId, userId),
+          inArray(userRegions.regionId, [...regionIds]),
+        ),
+      );
+  }
+
   transaction<T>(work: (tx: DbExecutor) => Promise<T>): Promise<T> {
     return this.db.transaction(work);
   }
@@ -150,11 +189,38 @@ export class OperatorsRepository {
     return [eq(users.role, UserRole.Operator), isNull(users.archivedAt)];
   }
 
-  private baseConditions(scope: RegionScope): (SQL | undefined)[] {
-    return [
-      ...this.operatorConditions(),
-      scope.whereRegion(userRegions.regionId),
-    ];
+  /** Хотя бы один регион оператора подходит под условие; `undefined` — без ограничения. */
+  private worksIn(condition: SQL | undefined): SQL | undefined {
+    return condition === undefined
+      ? undefined
+      : exists(
+          this.db
+            .select({ regionId: userRegions.regionId })
+            .from(userRegions)
+            .where(and(eq(userRegions.userId, users.id), condition)),
+        );
+  }
+
+  private async withRegions(
+    rows: readonly OperatorUserRow[],
+    executor: DbExecutor,
+  ): Promise<OperatorRecord[]> {
+    if (rows.length === 0) return [];
+    const links = await executor
+      .select({ userId: userRegions.userId, regionId: userRegions.regionId })
+      .from(userRegions)
+      .where(
+        inArray(
+          userRegions.userId,
+          rows.map((row) => row.id),
+        ),
+      );
+    return rows.map((user) => ({
+      user,
+      regionIds: links
+        .filter((link) => link.userId === user.id)
+        .map((link) => link.regionId),
+    }));
   }
 
   private filters(filter: OperatorListFilter): (SQL | undefined)[] {
@@ -164,7 +230,7 @@ export class OperatorsRepository {
         : inArray(users.status, [...filter.statuses]),
       filter.regionId === undefined
         ? undefined
-        : eq(userRegions.regionId, filter.regionId),
+        : this.worksIn(eq(userRegions.regionId, filter.regionId)),
       filter.access === undefined
         ? undefined
         : this.accessCondition(filter.access, filter.now),

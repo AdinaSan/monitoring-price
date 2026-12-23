@@ -28,41 +28,18 @@ export const GUIDE_HINT_PARAMS = {
 
 export const TEMPLATE_COLUMNS = {
   sku: [
-    { id: "code", header: "Код SAP", required: true, hint: "xlsx_import.guide_sku_code" },
-    { id: "name", header: "Наименование", required: true, hint: "xlsx_import.guide_sku_name" },
-    {
-      id: "category_sap_code",
-      header: "Код категории SAP",
-      required: false,
-      hint: "xlsx_import.guide_sku_category_sap_code",
-    },
+    { id: "km_number", header: "КМ", required: false, hint: "xlsx_import.guide_sku_km_number" },
+    { id: "code", header: "Сап код", required: true, hint: "xlsx_import.guide_sku_code" },
+    { id: "name", header: "Наименование SKU", required: true, hint: "xlsx_import.guide_sku_name" },
+    { id: "brand", header: "Бренд", required: false, hint: "xlsx_import.guide_sku_brand" },
     {
       id: "category_name",
-      header: "Категория",
+      header: "Категория товара (группа товаров)",
       required: false,
       hint: "xlsx_import.guide_sku_category_name",
     },
-    { id: "brand", header: "Бренд", required: false, hint: "xlsx_import.guide_sku_brand" },
-    {
-      id: "pack_qty",
-      header: "Фасовка, количество",
-      required: false,
-      hint: "xlsx_import.guide_sku_pack_qty",
-    },
-    {
-      id: "pack_unit",
-      header: "Фасовка, единица",
-      required: false,
-      hint: "xlsx_import.guide_sku_pack_unit",
-    },
-    {
-      id: "spec",
-      header: "Что искать (спецификация)",
-      required: false,
-      hint: "xlsx_import.guide_sku_spec",
-    },
+    { id: "spec", header: "Спецификация", required: false, hint: "xlsx_import.guide_sku_spec" },
     { id: "ean", header: "Штрихкод EAN", required: false, hint: "xlsx_import.guide_sku_ean" },
-    { id: "km_number", header: "КМ", required: false, hint: "xlsx_import.guide_sku_km_number" },
   ],
   basket: [
     {

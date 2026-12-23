@@ -17,9 +17,9 @@ import {
   type SkuWriteSummary,
 } from './sku-bulk.types';
 import {
-  createCategories,
   loadCategoryLookup,
   resolveRowCategory,
+  writeCategories,
 } from './sku-categories';
 import { actionFor, parseSkuRow, splitWrites } from './sku-row-processing';
 import { SKU_BULK_CHUNK_SIZE } from './skus.constants';
@@ -75,14 +75,11 @@ export class SkuBulkService {
     hooks: SkuWriteHooks = {},
   ): Promise<void> {
     // Только счётчики: отчёт по строкам в аудит не пишем (до 20 000 строк).
-    const newCategories = prepared.flatMap((item) =>
-      item.newCategoryName === null ? [] : [item.newCategoryName],
-    );
     await this.repository.transaction(async (tx) => {
       await hooks.before?.(tx);
-      const createdCategories = await createCategories(
+      const createdCategories = await writeCategories(
         this.categories,
-        newCategories,
+        prepared.filter((item) => item.report.action !== SkuRowAction.Invalid),
         actor.actorId,
         tx,
       );
@@ -155,11 +152,8 @@ export class SkuBulkService {
           ),
         );
       }
-      const { categoryId, newCategoryName } = resolveRowCategory(
-        row,
-        categoryLookup,
-        errors,
-      );
+      const { categoryId, newCategoryName, categoryNumber } =
+        resolveRowCategory(row, categoryLookup, errors);
       const current = existing.get(row.code) ?? null;
       if (current?.source === SkuSource.Manual) {
         errors.push(
@@ -186,6 +180,7 @@ export class SkuBulkService {
         ...item,
         categoryId,
         newCategoryName: creates,
+        categoryNumber,
         existing: current,
         report: {
           ...item.report,

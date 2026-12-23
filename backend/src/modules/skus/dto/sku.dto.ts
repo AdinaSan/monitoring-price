@@ -69,7 +69,7 @@ export const SkuSchema = z
       example: '4780012345011',
     }),
     km_number: z.int().nullable().meta({
-      description: 'Номер категорийного менеджера; `null` — не задан.',
+      description: 'Номер категории (колонка «КМ» в Excel); `null` — не задан.',
       example: 3,
     }),
     baskets_count: z.int().min(0).meta({

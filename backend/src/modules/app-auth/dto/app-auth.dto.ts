@@ -38,7 +38,10 @@ export const AppOperatorSchema = z
         'Язык интерфейса и уведомлений бота. Сохраняется при активации приглашения (язык из бота) и через `PUT /app/me/language`; `null` — ещё не выбран (тогда Mini App берёт язык Telegram и сохраняет выбор).',
       example: Locale.Uz,
     }),
-    region: RegionSchema.meta({ description: 'Регион оператора.' }),
+    regions: z.array(RegionSchema).meta({
+      description:
+        'Действующие регионы оператора (один или несколько), в порядке справочника.',
+    }),
   })
   .meta({
     id: 'AppOperator',
@@ -86,7 +89,7 @@ export const APP_OPERATOR_EXAMPLE: AppOperator = {
   id: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b',
   full_name: 'Дилноза Юсупова',
   language: Locale.Uz,
-  region: { ...REGION_EXAMPLE },
+  regions: [{ ...REGION_EXAMPLE }],
 };
 
 export const APP_SESSION_EXAMPLE: AppSession = {

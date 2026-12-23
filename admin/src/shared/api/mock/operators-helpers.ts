@@ -34,27 +34,35 @@ export function inScope(ctx: MockContext, region: Region): boolean {
   return record.user.all_regions || record.user.regions.some((item) => item.id === region.id);
 }
 
+/** Хотя бы один регион оператора доступен сотруднику. */
+function worksInScope(ctx: MockContext, operator: Operator): boolean {
+  return operator.regions.some((region) => inScope(ctx, region));
+}
+
+/** 403 `region_not_allowed`: чужой регион. */
+export function foreignRegionError() {
+  return mockError(
+    HTTP.forbidden,
+    "FORBIDDEN",
+    {
+      ru: "Этот оператор из чужого региона.",
+      uz: "Bu operator boşqa hududdan.",
+      en: "This operator belongs to another region.",
+    },
+    { reason: "region_not_allowed" },
+  );
+}
+
 /** Операторы для списка: чужие регионы менеджера скрыты. */
 export function visibleOperators(ctx: MockContext): MockOperatorRecord[] {
-  return ctx.operators.filter((item) => inScope(ctx, item.operator.region));
+  return ctx.operators.filter((item) => worksInScope(ctx, item.operator));
 }
 
 /** Оператор по id; нет — 404, чужой регион — 403 `region_not_allowed`. */
 export function findOperator(ctx: MockContext, id: string): MockOperatorRecord {
   const record = ctx.operators.find((item) => item.operator.id === id);
   if (!record) throw notFoundError();
-  if (!inScope(ctx, record.operator.region)) {
-    throw mockError(
-      HTTP.forbidden,
-      "FORBIDDEN",
-      {
-        ru: "Этот оператор из чужого региона.",
-        uz: "Bu operator boşqa hududdan.",
-        en: "This operator belongs to another region.",
-      },
-      { reason: "region_not_allowed" },
-    );
-  }
+  if (!worksInScope(ctx, record.operator)) throw foreignRegionError();
   return record;
 }
 
@@ -175,7 +183,9 @@ export function matchesQuery(operator: Operator, query: OperatorsQuery): boolean
   const statuses = query.status?.split(",").filter((item) => item !== "");
   if (statuses && statuses.length > 0 && !statuses.includes(operator.status)) return false;
   if (query.access && operator.access !== query.access) return false;
-  if (query.region_id && operator.region.id !== query.region_id) return false;
+  if (query.region_id && !operator.regions.some((region) => region.id === query.region_id)) {
+    return false;
+  }
   const needle = query.q?.trim().toLowerCase();
   if (!needle) return true;
   const digits = needle.replace(/\D/g, "");

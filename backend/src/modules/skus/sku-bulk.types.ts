@@ -32,6 +32,8 @@ export interface PreparedSkuRow {
   categoryId: string | null;
   /** Название категории, которую нужно создать при записи (категория по названию). */
   newCategoryName: string | null;
+  /** Номер «КМ», который получит категория без кода при записи; `null` — не нужен. */
+  categoryNumber: string | null;
   /** Текущая карточка с тем же кодом; `null` — новый SKU. */
   existing: SkuRow | null;
 }

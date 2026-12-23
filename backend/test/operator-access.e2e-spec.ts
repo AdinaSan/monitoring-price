@@ -62,7 +62,7 @@ describe('Operator access: invitation → bot → Mini App → revoke (e2e, PGli
       .post(OPERATORS_PATH, manager, {
         full_name: 'Дилноза Юсупова',
         phone: '+998 (90) 555-11-22',
-        region_id: ctx.fixtures.regions.tashkent,
+        region_ids: [ctx.fixtures.regions.tashkent],
       })
       .expect(HttpStatus.CREATED);
     const created = OperatorWithInvitationSchema.parse(response.body);
@@ -173,7 +173,7 @@ describe('Operator access: invitation → bot → Mini App → revoke (e2e, PGli
       id: operatorId,
       full_name: 'Дилноза Юсупова',
       language: 'uz',
-      region: { id: ctx.fixtures.regions.tashkent },
+      regions: [{ id: ctx.fixtures.regions.tashkent }],
     });
     appToken = session.token;
 

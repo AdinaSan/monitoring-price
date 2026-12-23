@@ -1,4 +1,10 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  useQueries,
+} from "@tanstack/react-query";
 import {
   adminApi,
   type CreateStoreRequest,
@@ -15,6 +21,17 @@ export function useStores(query: StoresQuery) {
     queryKey: locationKeys.stores(query),
     queryFn: () => adminApi.listStores(query),
     placeholderData: keepPreviousData,
+  });
+}
+
+/** Маркеты нескольких регионов (регионы оператора): по запросу на регион, одним списком. */
+export function useStoresOfRegions(regionIds: readonly string[], pageSize: number) {
+  return useQueries({
+    queries: regionIds.map((regionId) => {
+      const query: StoresQuery = { region_id: regionId, page_size: pageSize };
+      return { queryKey: locationKeys.stores(query), queryFn: () => adminApi.listStores(query) };
+    }),
+    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
   });
 }
 

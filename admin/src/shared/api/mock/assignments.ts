@@ -74,7 +74,10 @@ export function createAssignmentHandlers(
     const operator = operatorById(operatorId);
     if (!operator) throw notEligible("not_operator");
     if (operator.status === "disabled") throw notEligible("disabled");
-    if (operator.region.id !== regionOfStore(store).id) throw notEligible("other_region");
+    const storeRegion = regionOfStore(store).id;
+    if (!operator.regions.some((region) => region.id === storeRegion)) {
+      throw notEligible("other_region");
+    }
   };
 
   const viewAssignment = (storeId: string): StoreAssignment | null => {

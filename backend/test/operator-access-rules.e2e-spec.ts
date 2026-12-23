@@ -41,7 +41,7 @@ describe('Operator access rules (e2e, PGlite)', () => {
       .post(OPERATORS_PATH, superadmin, {
         full_name: 'Шахзод Рахимов',
         phone: '93 777 66 55',
-        region_id: ctx.fixtures.regions.samarkand,
+        region_ids: [ctx.fixtures.regions.samarkand],
       })
       .expect(HttpStatus.CREATED);
     samarkandOperator = OperatorWithInvitationSchema.parse(created.body)
@@ -65,7 +65,7 @@ describe('Operator access rules (e2e, PGlite)', () => {
     const create = await c.admin.post(OPERATORS_PATH, manager, {
       full_name: 'Чужой',
       phone: '+998901110000',
-      region_id: ctx.fixtures.regions.samarkand,
+      region_ids: [ctx.fixtures.regions.samarkand],
     });
     expect(create.status).toBe(HttpStatus.FORBIDDEN);
 
@@ -103,14 +103,14 @@ describe('Operator access rules (e2e, PGlite)', () => {
     const invalid = await c.admin.post(OPERATORS_PATH, superadmin, {
       full_name: 'Нет номера',
       phone: 'not a phone',
-      region_id: ctx.fixtures.regions.tashkent,
+      region_ids: [ctx.fixtures.regions.tashkent],
     });
     expect(invalid.status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
 
     const duplicate = await c.admin.post(OPERATORS_PATH, superadmin, {
       full_name: 'Двойник',
       phone: '+998 93 777-66-55',
-      region_id: ctx.fixtures.regions.tashkent,
+      region_ids: [ctx.fixtures.regions.tashkent],
     });
     expect(duplicate.status).toBe(HttpStatus.CONFLICT);
     expect(errorOf(duplicate.body)).toMatchObject({

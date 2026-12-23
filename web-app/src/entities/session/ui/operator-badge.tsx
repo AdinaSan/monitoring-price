@@ -15,7 +15,16 @@ function regionName(region: AppRegion, locale: Locale): string {
   }
 }
 
-/** Имя и регион оператора в шапке: аватар с инициалами и две строки текста. */
+/** Сколько регионов называем в шапке, остальные — «+N». */
+const NAMED_REGIONS = 1;
+
+function regionsLabel(regions: readonly AppRegion[], locale: Locale): string {
+  const names = regions.map((region) => regionName(region, locale));
+  const shown = names.slice(0, NAMED_REGIONS).join(", ");
+  return names.length > NAMED_REGIONS ? `${shown} +${names.length - NAMED_REGIONS}` : shown;
+}
+
+/** Имя и регионы оператора в шапке: аватар с инициалами и две строки текста. */
 export function OperatorBadge() {
   const operator = useOperator();
   const locale = useLocale();
@@ -26,7 +35,7 @@ export function OperatorBadge() {
       <div className="flex min-w-0 flex-col">
         <span className="truncate text-body-strong">{operator.full_name}</span>
         <span className="truncate text-label text-text-secondary">
-          {regionName(operator.region, locale)}
+          {regionsLabel(operator.regions, locale)}
         </span>
       </div>
     </div>

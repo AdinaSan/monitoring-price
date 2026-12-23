@@ -18,7 +18,7 @@ import {
 import { MOCK_LOCK_TIMEOUT_MINUTES } from "./dashboard-lists";
 import { operatorActivity } from "./operator-activity";
 import type { MonitoringWorld } from "./monitoring-types";
-import { MOCK_REGIONS } from "./seed";
+import { resolveMockRegions } from "./operator-regions";
 import { validationError } from "./staff-validation";
 
 type OperatorHandlers = Pick<
@@ -27,6 +27,7 @@ type OperatorHandlers = Pick<
   | "getOperator"
   | "listOperatorAccessEvents"
   | "createOperator"
+  | "updateOperator"
   | "reissueOperatorInvitation"
   | "revokeOperatorInvitation"
   | "revokeOperatorAccess"
@@ -55,6 +56,13 @@ function paginate<T>(items: readonly T[], page: number, pageSize: number) {
  * 503 (телефон на `0503`), 403 чужой регион.
  */
 export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld): OperatorHandlers {
+  const assertPhoneFree = (phone: string, exceptId?: string) => {
+    const taken = ctx.operators.some(
+      ({ operator }) =>
+        operator.phone === phone && operator.status !== "disabled" && operator.id !== exceptId,
+    );
+    if (taken) throw phoneTakenError();
+  };
   return {
     listOperators: async (query) => {
       await ctx.pause();
@@ -85,30 +93,21 @@ export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld)
     },
     createOperator: async (body) => {
       await ctx.pause();
-      const actor = requireOperatorsPermission(ctx, "manage");
+      requireOperatorsPermission(ctx, "manage");
       const fullName = body.full_name.trim();
-      const region = MOCK_REGIONS.find((item) => item.id === body.region_id);
       if (fullName === "") {
         throw validationError([{ path: "full_name", code: "too_small", message: "too_small" }]);
       }
-      if (!region) {
-        throw validationError([{ path: "region_id", code: "invalid", message: "invalid" }]);
-      }
       const phone = normalizePhone(body.phone);
-      if (!actor.user.all_regions && !actor.user.regions.some((item) => item.id === region.id)) {
-        throw validationError([{ path: "region_id", code: "invalid", message: "invalid" }]);
-      }
-      const taken = ctx.operators.some(
-        (item) => item.operator.phone === phone && item.operator.status !== "disabled",
-      );
-      if (taken) throw phoneTakenError();
+      const regions = resolveMockRegions(ctx, body);
+      assertPhoneFree(phone);
       if (phone.endsWith(MOCK_BOT_UNAVAILABLE_PHONE_SUFFIX)) throw botUnavailableError();
       const now = new Date(ctx.now()).toISOString();
       const operator: Operator = {
         id: ctx.nextId(),
         full_name: fullName,
         phone,
-        region,
+        ...regions,
         language: "ru",
         status: "invited",
         access: "no_invitation",
@@ -123,6 +122,22 @@ export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld)
       const issued = issueInvitation(ctx, record);
       logEvent(ctx, record, "invite_created");
       return issued;
+    },
+    updateOperator: async (id, body) => {
+      await ctx.pause();
+      requireOperatorsPermission(ctx, "manage");
+      const record = findOperator(ctx, id);
+      const regions = resolveMockRegions(ctx, body, record.operator);
+      const phone = body.phone === undefined ? record.operator.phone : normalizePhone(body.phone);
+      assertPhoneFree(phone, id);
+      record.operator = {
+        ...record.operator,
+        ...regions,
+        full_name: body.full_name?.trim() ?? record.operator.full_name,
+        phone,
+        updated_at: new Date(ctx.now()).toISOString(),
+      };
+      return record.operator;
     },
     reissueOperatorInvitation: async (id) => {
       await ctx.pause();

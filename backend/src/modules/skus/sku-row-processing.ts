@@ -26,6 +26,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
       row: result.data,
       categoryId: null,
       newCategoryName: null,
+      categoryNumber: null,
       existing: null,
     };
   }
@@ -46,6 +47,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
     row: null,
     categoryId: null,
     newCategoryName: null,
+    categoryNumber: null,
     existing: null,
   };
 }

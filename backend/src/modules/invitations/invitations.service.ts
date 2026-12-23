@@ -48,6 +48,17 @@ export function effectiveInvitationStatus(
     : invitation.status;
 }
 
+/** Нарушение «одно действующее приглашение на номер» → 409, остальное — как есть. */
+function activeInvitationError(error: unknown): unknown {
+  return uniqueViolationConstraint(error) === ACTIVE_INVITATION_PER_PHONE
+    ? new DomainException(
+        ErrorCode.INVITATION_ALREADY_ACTIVE,
+        { field: 'phone' },
+        { cause: error },
+      )
+    : error;
+}
+
 /**
  * Ссылки-приглашения операторов (BE-1.11): выпуск одноразового токена со сроком из параметров,
  * погашение действующей ссылки при перевыпуске, отзыве и отвязке. Токен в БД — только SHA-256.
@@ -87,14 +98,7 @@ export class InvitationsService {
         ttlHours,
       };
     } catch (error: unknown) {
-      if (uniqueViolationConstraint(error) === ACTIVE_INVITATION_PER_PHONE) {
-        throw new DomainException(
-          ErrorCode.INVITATION_ALREADY_ACTIVE,
-          { field: 'phone' },
-          { cause: error },
-        );
-      }
-      throw error;
+      throw activeInvitationError(error);
     }
   }
 
@@ -125,6 +129,23 @@ export class InvitationsService {
       );
     }
     return active;
+  }
+
+  /**
+   * Офис исправил номер оператора: действующая ссылка остаётся, но сверяться будет новый номер.
+   * 409 `INVITATION_ALREADY_ACTIVE` — на новый номер уже есть действующее приглашение.
+   */
+  async changePhone(
+    userId: string,
+    phone: string,
+    actorId: string,
+    executor: DbExecutor,
+  ): Promise<void> {
+    try {
+      await this.repository.updateActivePhone(userId, phone, actorId, executor);
+    } catch (error: unknown) {
+      throw activeInvitationError(error);
+    }
   }
 
   /** Последнее приглашение каждого пользователя (без токена — его нет в БД). */

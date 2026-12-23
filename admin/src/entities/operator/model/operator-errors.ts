@@ -4,7 +4,7 @@ import type { TFunction } from "i18next";
 import { describeError, validationDetailsSchema } from "@/shared/api";
 
 /** Поля формы оператора, к которым сервер привязывает ошибки. */
-export const OPERATOR_FIELDS = ["full_name", "phone", "region_id"] as const;
+export const OPERATOR_FIELDS = ["full_name", "phone", "region_ids"] as const;
 export type OperatorField = (typeof OPERATOR_FIELDS)[number];
 
 export function isOperatorField(value: string): value is OperatorField {

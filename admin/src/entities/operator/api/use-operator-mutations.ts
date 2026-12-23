@@ -4,6 +4,7 @@ import {
   type CreateOperatorRequest,
   type Operator,
   type OperatorWithInvitation,
+  type UpdateOperatorRequest,
 } from "@/shared/api";
 import { operatorKeys } from "./use-operators";
 
@@ -19,6 +20,18 @@ export function useCreateOperator() {
   return useMutation<OperatorWithInvitation, Error, CreateOperatorRequest>({
     mutationFn: (body) => adminApi.createOperator(body),
     onSuccess: refresh,
+  });
+}
+
+/**
+ * Изменить ФИО, телефон, регионы (`PATCH …/{id}`). Убранный регион снимает закрепления и задания,
+ * поэтому устаревают и назначения.
+ */
+export function useUpdateOperator() {
+  const queryClient = useQueryClient();
+  return useMutation<Operator, Error, { id: string; body: UpdateOperatorRequest }>({
+    mutationFn: ({ id, body }) => adminApi.updateOperator(id, body),
+    onSuccess: () => queryClient.invalidateQueries(),
   });
 }
 

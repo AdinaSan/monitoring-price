@@ -1,20 +1,30 @@
 import { ChoiceGroup, type ChoiceOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { ADMIN_ROLES, type AdminRole } from "@/shared/api";
+import type { PersonRole } from "../model/person-roles";
 
-interface RolePickerProps {
-  value: AdminRole;
-  onChange: (role: AdminRole) => void;
+interface RoleChoiceProps<Role extends PersonRole> {
+  roles: readonly Role[];
+  value: Role;
+  onChange: (role: Role) => void;
   disabled?: boolean;
 }
 
-/** Выбор роли строками-радио с описанием (RolesAssign): менеджер, утверждающий, суперадмин. */
-export function RolePicker({ value, onChange, disabled }: RolePickerProps) {
+/** Выбор роли строками-радио с описанием (RolesAssign). */
+export function RoleChoice<Role extends PersonRole>({
+  roles,
+  value,
+  onChange,
+  disabled,
+}: RoleChoiceProps<Role>) {
   const { t } = useTranslation();
-  const options: ChoiceOption<AdminRole>[] = ADMIN_ROLES.map((role) => ({
-    value: role,
+  const text = (role: PersonRole) => ({
     label: t(`roles.${role}`),
     meta: t(`role_desc.${role}`),
+  });
+  const options: ChoiceOption<Role>[] = roles.map((role) => ({
+    value: role,
+    ...text(role),
     disabled,
   }));
   return (
@@ -25,4 +35,11 @@ export function RolePicker({ value, onChange, disabled }: RolePickerProps) {
       onValueChange={onChange}
     />
   );
+}
+
+type RolePickerProps = Omit<RoleChoiceProps<AdminRole>, "roles">;
+
+/** Роль сотрудника офиса: менеджер, утверждающий, суперадмин. */
+export function RolePicker(props: RolePickerProps) {
+  return <RoleChoice roles={ADMIN_ROLES} {...props} />;
 }

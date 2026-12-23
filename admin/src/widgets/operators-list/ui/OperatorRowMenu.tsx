@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { availableActions, useCanManageOperators, type OperatorAction } from "@/entities/operator";
 import type { OperatorListItem } from "@/shared/api";
 
-export type OperatorMenuAction = OperatorAction | "open";
+export type OperatorMenuAction = OperatorAction | "open" | "edit";
 
 interface OperatorRowMenuProps {
   operator: OperatorListItem;
@@ -41,6 +41,16 @@ export function OperatorRowMenu({ operator, onAction }: OperatorRowMenuProps) {
       icon: appIcons.show,
       onSelect: () => onAction("open", operator),
     },
+    ...(canManage
+      ? [
+          {
+            id: "edit",
+            label: t("operators.action_edit"),
+            icon: appIcons.edit,
+            onSelect: () => onAction("edit", operator),
+          },
+        ]
+      : []),
     ...(manage.length > 0 ? [{ type: "separator" as const, id: "sep" }, ...manage] : []),
   ];
   return (

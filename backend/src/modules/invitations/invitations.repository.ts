@@ -66,6 +66,24 @@ export class InvitationsRepository {
       .where(eq(invitations.id, id));
   }
 
+  /** Новый номер у действующих приглашений пользователя: ссылка та же, сверяется новый номер. */
+  async updateActivePhone(
+    userId: string,
+    phone: string,
+    actorId: string,
+    executor: DbExecutor = this.db,
+  ): Promise<void> {
+    await executor
+      .update(invitations)
+      .set({ phone, updatedBy: actorId })
+      .where(
+        and(
+          eq(invitations.userId, userId),
+          eq(invitations.status, InvitationStatus.Active),
+        ),
+      );
+  }
+
   async markUsed(
     id: string,
     usedAt: Date,

@@ -8,7 +8,8 @@ export {
   type StaffField,
 } from "./model/staff-errors";
 export { STAFF_STATUS_TAG } from "./model/staff-labels";
-export { RegionsPicker } from "./ui/RegionsPicker";
-export { RolePicker } from "./ui/RolePicker";
+
 export { StaffIdentity } from "./ui/StaffIdentity";
-export { RoleRegionFields } from "./ui/RoleRegionFields";
+export { RoleRegionFields, StaffRegionsField } from "./ui/RoleRegionFields";
+export { PERSON_ROLES, type PersonRole } from "./model/person-roles";
+export { RoleChoice, RolePicker } from "./ui/RolePicker";

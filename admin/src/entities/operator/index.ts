@@ -16,6 +16,7 @@ export {
   useRestoreOperatorAccess,
   useRevokeInvitation,
   useRevokeOperatorAccess,
+  useUpdateOperator,
 } from "./api/use-operator-mutations";
 export { useCanManageOperators } from "./model/use-can-manage";
 export { ACCESS_TAG, availableActions, type OperatorAction } from "./model/operator-labels";
@@ -33,6 +34,8 @@ export {
   PHONE_PREFIX,
   toE164,
 } from "./model/phone";
+export type { OperatorFormValues } from "./model/operator-form";
+export { OperatorForm } from "./ui/OperatorForm";
 export { OperatorAccessTag } from "./ui/OperatorAccessTag";
 export { OperatorActivityStatus } from "./ui/OperatorActivityStatus";
 export { OperatorIdentity } from "./ui/OperatorIdentity";

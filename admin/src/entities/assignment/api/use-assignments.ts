@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   adminApi,
   type PutStoreAssignmentRequest,
@@ -40,6 +40,21 @@ export function useWaveTasks(waveId: string, query: WaveTasksQuery) {
   return useQuery({
     queryKey: assignmentKeys.waveTasks(waveId, query),
     queryFn: () => adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
+  });
+}
+
+/** Свободные «Не начатые» задания волны в регионах оператора: по запросу на регион. */
+export function useFreeWaveTasks(waveId: string, regionIds: readonly string[]) {
+  return useQueries({
+    queries: regionIds.map((regionId) => {
+      const query = { region_id: regionId, unassigned: "true", status: "not_started" } as const;
+      return {
+        queryKey: assignmentKeys.waveTasks(waveId, query),
+        queryFn: () =>
+          adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
+      };
+    }),
+    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
   });
 }
 

@@ -4,8 +4,8 @@ import type { UseMutationResult } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { isStaffField, mapStaffError, RoleRegionFields } from "@/entities/office-user";
-import type { CreateOfficeUserRequest, OfficeUser } from "@/shared/api";
+import { isStaffField, mapStaffError, StaffRegionsField } from "@/entities/office-user";
+import type { AdminRole, CreateOfficeUserRequest, OfficeUser } from "@/shared/api";
 import { LOCALE_NAMES } from "@/shared/config/locales";
 import { useLocale } from "@/shared/i18n";
 import { PasswordField } from "@/shared/ui";
@@ -14,6 +14,8 @@ import { createStaffSchema, type CreateStaffValues } from "../model/create-staff
 interface CreateStaffFormProps {
   /** Id формы: кнопка «Создать» лежит в подвале окна и отправляет форму через `form`. */
   id: string;
+  /** Роль выбирается в окне над формой; введённое при её смене не теряется. */
+  role: AdminRole;
   mutation: UseMutationResult<OfficeUser, Error, CreateOfficeUserRequest>;
   onCreated: () => void;
 }
@@ -22,7 +24,6 @@ const DEFAULT_VALUES: CreateStaffValues = {
   login: "",
   full_name: "",
   email: "",
-  role: "manager",
   region_ids: [],
   all_regions: false,
   language: "ru",
@@ -30,26 +31,26 @@ const DEFAULT_VALUES: CreateStaffValues = {
 };
 
 /**
- * Форма нового сотрудника офиса: логин, ФИО, почта, роль, регионы, язык, начальный пароль.
+ * Форма нового сотрудника офиса: логин, ФИО, почта, регионы, язык, начальный пароль.
  * Ошибки сервера (`USER_ALREADY_EXISTS`, `PASSWORD_POLICY_VIOLATION`, 422, 403) подсвечивают поля или идут плашкой.
  */
-export function CreateStaffForm({ id, mutation, onCreated }: CreateStaffFormProps) {
+export function CreateStaffForm({ id, role, mutation, onCreated }: CreateStaffFormProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const schema = useMemo(() => createStaffSchema(t), [t]);
+  const schema = useMemo(() => createStaffSchema(t, role), [t, role]);
   const [rootError, setRootError] = useState<string | null>(null);
   const { register, control, handleSubmit, setError, setValue, formState } =
     useForm<CreateStaffValues>({ resolver: zodResolver(schema), defaultValues: DEFAULT_VALUES });
   const { errors } = formState;
-  const role = useWatch({ control, name: "role" });
   const regionIds = useWatch({ control, name: "region_ids" });
   const allRegions = useWatch({ control, name: "all_regions" });
 
   const submit = handleSubmit((values) => {
     setRootError(null);
-    const isSuper = values.role === "super";
+    const isSuper = role === "super";
     const body: CreateOfficeUserRequest = {
       ...values,
+      role,
       all_regions: !isSuper && values.all_regions,
       region_ids: isSuper || values.all_regions ? [] : values.region_ids,
     };
@@ -61,7 +62,7 @@ export function CreateStaffForm({ id, mutation, onCreated }: CreateStaffFormProp
       onError: (error) => {
         const mapped = mapStaffError(error, t, locale);
         for (const [field, message] of Object.entries(mapped.fields)) {
-          if (isStaffField(field)) setError(field, { type: "server", message });
+          if (isStaffField(field) && field !== "role") setError(field, { type: "server", message });
         }
         setRootError(mapped.root);
       },
@@ -85,11 +86,10 @@ export function CreateStaffForm({ id, mutation, onCreated }: CreateStaffFormProp
       <Field label={t("staff.email")} error={errors.email?.message}>
         <Input type="email" autoComplete="off" autoCapitalize="none" {...register("email")} />
       </Field>
-      <RoleRegionFields
+      <StaffRegionsField
         role={role}
         regionIds={regionIds}
         allRegions={allRegions}
-        onRoleChange={(next) => setValue("role", next, { shouldValidate: formState.isSubmitted })}
         onRegionsChange={(ids) =>
           setValue("region_ids", ids, { shouldValidate: formState.isSubmitted })
         }

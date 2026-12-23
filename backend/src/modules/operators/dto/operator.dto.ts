@@ -57,7 +57,15 @@ export const OperatorSchema = z
         'Телефон в E.164 — с ним сверяется номер из Telegram при входе по приглашению.',
       example: '+998901234567',
     }),
-    region: RegionSchema.meta({ description: 'Регион оператора.' }),
+    regions: z.array(RegionSchema).meta({
+      description:
+        'Действующие регионы, где работает оператор: один или несколько (при `all_regions` — все). Пусто, только если все его регионы в архиве — назначьте новый.',
+    }),
+    all_regions: z.boolean().meta({
+      description:
+        'Оператор работает во всех регионах, включая добавленные позже.',
+      example: false,
+    }),
     language: z.enum(Locale).meta({
       description:
         'Язык бота и Mini App. До активации — `ru`; при активации берётся из бота, дальше оператор меняет его сам.',

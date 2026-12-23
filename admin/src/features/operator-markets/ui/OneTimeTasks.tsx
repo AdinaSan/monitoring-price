@@ -4,6 +4,7 @@ import {
   useActiveWaves,
   useAssignTask,
   useUnassignTask,
+  useFreeWaveTasks,
   useWaveTasks,
 } from "@/entities/assignment";
 import type { Operator, Wave } from "@/shared/api";
@@ -17,23 +18,22 @@ interface WaveTasksBlockProps {
   canManage: boolean;
 }
 
-/** Задания одной активной волны: мои (разовые можно снять) и свободные «Не начатые» маркеты региона. */
+/** Задания одной активной волны: мои (разовые можно снять) и свободные «Не начатые» маркеты его регионов. */
 function WaveTasksBlock({ wave, operator, canManage }: WaveTasksBlockProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const mine = useWaveTasks(wave.id, { operator_id: operator.id });
-  const free = useWaveTasks(wave.id, {
-    region_id: operator.region.id,
-    unassigned: "true",
-    status: "not_started",
-  });
+  const free = useFreeWaveTasks(
+    wave.id,
+    operator.regions.map((region) => region.id),
+  );
   const assign = useAssignTask();
   const unassign = useUnassignTask();
   const onError = (error: unknown) => toast.error(assignmentErrorText(error, t, locale));
 
   if (mine.isPending) return <Skeleton className="h-16" />;
   if (mine.error) return <QueryErrorState error={mine.error} onRetry={() => void mine.refetch()} />;
-  const options = (free.data?.items ?? []).map((task) => ({
+  const options = free.map((task) => ({
     value: task.id,
     label: task.store.name,
     meta: task.store.chain.name,

@@ -618,7 +618,7 @@ export interface paths {
          * @description Создаёт оператора со статусом `invited` и сразу выдаёт ссылку-приглашение (Q-34: оператор есть в списке до входа, ему можно назначать маркеты).
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Телефон нормализуется к E.164; занят другим пользователем — 409 `OPERATOR_PHONE_TAKEN`. Регион — только из зоны видимости.
+         *     - Телефон нормализуется к E.164; занят другим пользователем — 409 `OPERATOR_PHONE_TAKEN`. Регионов может быть несколько, но только из зоны видимости; пустой список без `all_regions` — 422.
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
          *     - Побочные эффекты: журнал доступа `invite_created`, аудит (`users`, `create`).
          */
@@ -641,7 +641,7 @@ export interface paths {
          * @description Карточка оператора: статус, доступ, последнее приглашение (без ссылки).
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экраны «Операторы» и «Профиль оператора».
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          */
         get: operations["operatorsGet"];
         put?: never;
@@ -649,7 +649,19 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Изменить оператора
+         * @description Меняет ФИО, телефон и регионы оператора. Экраны «Настройки → Роли» и «Профиль оператора».
+         *
+         *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
+         *     - Регионов может быть несколько; `region_ids` заменяет список целиком. Менеджер добавляет и убирает только свои регионы, чужие регионы оператора передаёт без изменений. `all_regions` включает только тот, кто сам видит все регионы.
+         *     - **Убрали регион** — в нём снимаются постоянные закрепления оператора и его задания «Не начат» в активных волнах (маркеты станут свободными). Начатые маркеты остаются за оператором: он их доделает, внесённые цены не пропадают.
+         *     - Телефон: действующая ссылка-приглашение продолжает работать, но сверится уже новый номер. У вошедшего оператора привязка к Telegram не меняется.
+         *     - Ничего не изменилось — запись в аудит не делается.
+         *     - Побочные эффекты: аудит `users`, `update` (`unassigned_stores`, `unassigned_tasks`); при смене регионов — журнал доступа `role_changed`.
+         */
+        patch: operations["operatorsUpdate"];
         trace?: never;
     };
     "/api/v1/admin/operators/{id}/access-events": {
@@ -664,7 +676,7 @@ export interface paths {
          * @description Журнал доступа оператора, новые записи первыми: приглашения, активация, «номер не совпал», отвязка, восстановление.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.view`), экраны «Операторы» и «Профиль оператора».
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          */
         get: operations["operatorsAccessEvents"];
         put?: never;
@@ -689,7 +701,7 @@ export interface paths {
          * @description Перевыпуск ссылки-приглашения: прежняя гаснет сразу (бот ответит «ссылка больше не действует»), выдаётся новая.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Только для оператора в статусе `invited`. Активному перевыпуск не нужен, отвязанному — `POST …/restore`: иначе 409 `OPERATOR_STATE_CONFLICT` (`details.status`, `details.allowed`).
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
          *     - Побочные эффекты: журнал `invite_reissued` (`details.previous_invitation_ids`), аудит `invite`.
@@ -715,7 +727,7 @@ export interface paths {
          * @description Отзывает действующую ссылку-приглашение без выдачи новой (например, ссылку отправили не тому).
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Идемпотентен: если действующей ссылки нет, ничего не меняется и журнал не пишется.
          *     - Побочные эффекты: журнал `invite_revoked`, аудит `invite_revoke`.
          */
@@ -740,7 +752,7 @@ export interface paths {
          * @description Отвязка оператора («Отвязать Telegram»): доступ к боту и Mini App закрывается сразу, данные сохраняются.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Статус → `disabled`; все сессии Mini App гаснут (Mini App получит 403 `OPERATOR_REVOKED`), бот отвечает «доступ отключён офисом»; действующая ссылка гаснет.
          *     - Активный маркет освобождается: блокировка закрывается с причиной `operator_disabled`, внесённые строки остаются.
          *     - Привязка к Telegram сохраняется, чтобы бот узнавал отключённого оператора. Идемпотентен: повтор для отвязанного ничего не меняет.
@@ -767,7 +779,7 @@ export interface paths {
          * @description Возвращает доступ отвязанному оператору — только через новое приглашение: статус → `invited`, привязка к Telegram снимается, выдаётся новая ссылка. Оператор входит через бота заново, номер сверяется снова.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`.
+         *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Только для статуса `disabled`, иначе 409 `OPERATOR_STATE_CONFLICT`.
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
          *     - Побочные эффекты: журнал `access_restored` и `invite_created`, аудит `enable`.
@@ -1967,7 +1979,9 @@ export interface paths {
          * @description Шаблон xlsx для загрузки справочника: лист «SKU» (заголовки колонок), «Пример» (две заполненные строки), «Справочник категорий» (действующие категории: код SAP, название, группа PI) и «Инструкция».
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU → Загрузить файл».
-         *     - Колонки: «Код SAP»* (`code`), «Наименование»* (`name`), «Код категории SAP» (`category_sap_code`), «Категория» (`category_name`: название; также «Категория товара (группа товаров)», «Группа товаров»; категория с новым названием создаётся при применении — предупреждение `category_created`), «Бренд» (`brand`), «Фасовка, количество» (`pack_qty`), «Фасовка, единица» (`pack_unit`: g, kg, ml, l, pcs или г, кг, мл, л, шт; если колонок нет или они пусты — фасовка берётся из наименования: «1,5л», «900г», «500гр ± 20гр», «вес» = 1 кг; не распознана и нет в карточке — предупреждение `pack_not_recognized`), «Что искать (спецификация)» (`spec`; «Товар к товару» — тип совпадения, а не подсказка: не записывается, ранее записанное очищается), «Штрихкод EAN» (`ean`), «КМ» (`km_number`). * — обязательные.
+         *     - Колонки шаблона (как в выгрузке отдела): «КМ» (`km_number` — номер категории), «Сап код»* (`code`), «Наименование SKU»* (`name`), «Бренд» (`brand`), «Категория товара (группа товаров)» (`category_name`), «Спецификация» (`spec`: с чем сравнивать; «Товар к товару» — тип совпадения, а не подсказка: не записывается, ранее записанное очищается). * — обязательные. Прежние названия («Код SAP», «Наименование», «Категория», «Что искать») тоже узнаются.
+         *     - Категория: по названию, новая создаётся при применении (предупреждение `category_created`) и получает номер из «КМ»; если названия нет — по номеру «КМ».
+         *     - Необязательные дополнительные колонки: «Штрихкод EAN» (`ean`), «Фасовка, количество» (`pack_qty`), «Фасовка, единица» (`pack_unit`: g, kg, ml, l, pcs или г, кг, мл, л, шт), «Код категории SAP» (`category_sap_code`, главнее названия). Нет колонок фасовки — она берётся из наименования: «1,5л», «900г», «500гр ± 20гр», «вес» = 1 кг; не распознана и нет в карточке — предупреждение `pack_not_recognized`.
          *     - Колонки узнаются по заголовку (без учёта регистра и «ё»), порядок не важен; вместо заголовка можно написать ключ (`code`, `name`…). Лишние колонки игнорируются и перечисляются в `columns.ignored`.
          *     - Строки в ячейках, похожие на формулу (`=`, `+`, `-`, `@`), записаны текстом с апострофом.
          */
@@ -5590,8 +5604,8 @@ export interface components {
              * @enum {string|null}
              */
             language: "ru" | "uz" | "en" | null;
-            /** @description Регион оператора. */
-            region: components["schemas"]["Region"];
+            /** @description Действующие регионы оператора (один или несколько), в порядке справочника. */
+            regions: components["schemas"]["Region"][];
         };
         /** @description Язык оператора (тот же язык бот использует в уведомлениях). */
         UpdateAppLanguageRequest: {
@@ -5849,8 +5863,13 @@ export interface components {
              * @example +998901234567
              */
             phone: string;
-            /** @description Регион оператора. */
-            region: components["schemas"]["Region"];
+            /** @description Действующие регионы, где работает оператор: один или несколько (при `all_regions` — все). Пусто, только если все его регионы в архиве — назначьте новый. */
+            regions: components["schemas"]["Region"][];
+            /**
+             * @description Оператор работает во всех регионах, включая добавленные позже.
+             * @example false
+             */
+            all_regions: boolean;
             /**
              * @description Язык бота и Mini App. До активации — `ru`; при активации берётся из бота, дальше оператор меняет его сам.
              * @example uz
@@ -6047,8 +6066,13 @@ export interface components {
              * @example +998901234567
              */
             phone: string;
-            /** @description Регион оператора. */
-            region: components["schemas"]["Region"];
+            /** @description Действующие регионы, где работает оператор: один или несколько (при `all_regions` — все). Пусто, только если все его регионы в архиве — назначьте новый. */
+            regions: components["schemas"]["Region"][];
+            /**
+             * @description Оператор работает во всех регионах, включая добавленные позже.
+             * @example false
+             */
+            all_regions: boolean;
             /**
              * @description Язык бота и Mini App. До активации — `ru`; при активации берётся из бота, дальше оператор меняет его сам.
              * @example uz
@@ -6106,11 +6130,18 @@ export interface components {
              */
             phone: string;
             /**
-             * Format: uuid
-             * @description Регион оператора (id из `GET /admin/regions`). Менеджер — только свой регион (иначе 403 `FORBIDDEN`).
-             * @example 0194a1b2-0000-7000-8000-000000000001
+             * @description Регионы оператора (id из `GET /admin/regions`), один или несколько: здесь ему можно назначать маркеты. Минимум один, если не включено `all_regions` (иначе 422). Менеджер добавляет и убирает только свои регионы (иначе 403 `FORBIDDEN`, `details.reason = region_not_allowed`).
+             * @example [
+             *       "0194a1b2-0000-7000-8000-000000000001"
+             *     ]
              */
-            region_id: string;
+            region_ids?: string[];
+            /**
+             * @description Работает во всех регионах, включая добавленные позже; `region_ids` тогда не нужен. Включить может только тот, кто сам видит все регионы (иначе 403).
+             * @default false
+             * @example false
+             */
+            all_regions: boolean;
         };
         /** @description Оператор и только что выданная ссылка-приглашение. */
         OperatorWithInvitation: {
@@ -6142,6 +6173,31 @@ export interface components {
              * @example 72
              */
             ttl_hours: number;
+        };
+        /** @description Изменения оператора: переданные поля заменяются, остальные не меняются. `region_ids` — полный новый список регионов. */
+        UpdateOperatorRequest: {
+            /**
+             * @description ФИО оператора, до 200 символов.
+             * @example Дилноза Юсупова
+             */
+            full_name?: string;
+            /**
+             * @description Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN`.
+             * @example +998 90 123 45 67
+             */
+            phone?: string;
+            /**
+             * @description Регионы оператора (id из `GET /admin/regions`), один или несколько: здесь ему можно назначать маркеты. Минимум один, если не включено `all_regions` (иначе 422). Менеджер добавляет и убирает только свои регионы (иначе 403 `FORBIDDEN`, `details.reason = region_not_allowed`).
+             * @example [
+             *       "0194a1b2-0000-7000-8000-000000000001"
+             *     ]
+             */
+            region_ids?: string[];
+            /**
+             * @description Работает во всех регионах, включая добавленные позже; `region_ids` тогда не нужен. Включить может только тот, кто сам видит все регионы (иначе 403).
+             * @example false
+             */
+            all_regions?: boolean;
         };
         /** @description Постраничный список. */
         AccessEventPage: {
@@ -8072,7 +8128,7 @@ export interface components {
              */
             ean: string | null;
             /**
-             * @description Номер категорийного менеджера; `null` — не задан.
+             * @description Номер категории (колонка «КМ» в Excel); `null` — не задан.
              * @example 3
              */
             km_number: number | null;
@@ -8168,7 +8224,7 @@ export interface components {
              */
             ean: string | null;
             /**
-             * @description Номер категорийного менеджера (колонка «КМ» в Excel). TODO(Q-30): справочник КМ.
+             * @description Номер категории (колонка «КМ» в Excel): в выгрузке отдела один номер — одна категория.
              * @default null
              * @example 3
              */
@@ -8209,7 +8265,7 @@ export interface components {
              */
             ean?: string | null;
             /**
-             * @description Номер категорийного менеджера (колонка «КМ» в Excel). TODO(Q-30): справочник КМ.
+             * @description Номер категории (колонка «КМ» в Excel): в выгрузке отдела один номер — одна категория.
              * @example 3
              */
             km_number?: number | null;
@@ -8553,7 +8609,7 @@ export interface components {
              */
             ean: string | null;
             /**
-             * @description Номер КМ.
+             * @description Номер категории (колонка «КМ»).
              * @example 1
              */
             km_number: number | null;
@@ -17471,12 +17527,14 @@ export interface operations {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *         "full_name": "Дилноза Юсупова",
                      *         "language": "uz",
-                     *         "region": {
-                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toşkent ş.",
-                     *           "name_en": "Tashkent city"
-                     *         }
+                     *         "regions": [
+                     *           {
+                     *             "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *             "name_ru": "г. Ташкент",
+                     *             "name_uz": "Toşkent ş.",
+                     *             "name_en": "Tashkent city"
+                     *           }
+                     *         ]
                      *       }
                      *     }
                      */
@@ -17554,12 +17612,14 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *       "full_name": "Дилноза Юсупова",
                      *       "language": "uz",
-                     *       "region": {
-                     *         "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toşkent ş.",
-                     *         "name_en": "Tashkent city"
-                     *       }
+                     *       "regions": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "name_ru": "г. Ташкент",
+                     *           "name_uz": "Toşkent ş.",
+                     *           "name_en": "Tashkent city"
+                     *         }
+                     *       ]
                      *     }
                      */
                     "application/json": components["schemas"]["AppOperator"];
@@ -18568,12 +18628,15 @@ export interface operations {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *           "full_name": "Дилноза Юсупова",
                      *           "phone": "+998901234567",
-                     *           "region": {
-                     *             "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *             "name_ru": "г. Ташкент",
-                     *             "name_uz": "Toşkent ş.",
-                     *             "name_en": "Tashkent city"
-                     *           },
+                     *           "regions": [
+                     *             {
+                     *               "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *               "name_ru": "г. Ташкент",
+                     *               "name_uz": "Toşkent ş.",
+                     *               "name_en": "Tashkent city"
+                     *             }
+                     *           ],
+                     *           "all_regions": false,
                      *           "language": "uz",
                      *           "status": "invited",
                      *           "access": "awaiting_activation",
@@ -18691,12 +18754,15 @@ export interface operations {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *         "full_name": "Дилноза Юсупова",
                      *         "phone": "+998901234567",
-                     *         "region": {
-                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toşkent ş.",
-                     *           "name_en": "Tashkent city"
-                     *         },
+                     *         "regions": [
+                     *           {
+                     *             "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *             "name_ru": "г. Ташкент",
+                     *             "name_uz": "Toşkent ş.",
+                     *             "name_en": "Tashkent city"
+                     *           }
+                     *         ],
+                     *         "all_regions": false,
                      *         "language": "uz",
                      *         "status": "invited",
                      *         "access": "awaiting_activation",
@@ -18832,12 +18898,15 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *       "full_name": "Дилноза Юсупова",
                      *       "phone": "+998901234567",
-                     *       "region": {
-                     *         "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toşkent ş.",
-                     *         "name_en": "Tashkent city"
-                     *       },
+                     *       "regions": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "name_ru": "г. Ташкент",
+                     *           "name_uz": "Toşkent ş.",
+                     *           "name_en": "Tashkent city"
+                     *         }
+                     *       ],
+                     *       "all_regions": false,
                      *       "language": "uz",
                      *       "status": "invited",
                      *       "access": "awaiting_activation",
@@ -18885,6 +18954,134 @@ export interface operations {
             };
             /** @description `NOT_FOUND` — Запрошенный объект не найден. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    operatorsUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id оператора. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOperatorRequest"];
+            };
+        };
+        responses: {
+            /** @description Оператор после изменения. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *       "full_name": "Дилноза Юсупова",
+                     *       "phone": "+998901234567",
+                     *       "regions": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "name_ru": "г. Ташкент",
+                     *           "name_uz": "Toşkent ş.",
+                     *           "name_en": "Tashkent city"
+                     *         }
+                     *       ],
+                     *       "all_regions": false,
+                     *       "language": "uz",
+                     *       "status": "invited",
+                     *       "access": "awaiting_activation",
+                     *       "telegram_id": null,
+                     *       "invitation": {
+                     *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a71",
+                     *         "status": "active",
+                     *         "created_at": "2026-11-01T13:30:00.000Z",
+                     *         "expires_at": "2026-11-04T13:30:00.000Z",
+                     *         "used_at": null
+                     *       },
+                     *       "last_login_at": null,
+                     *       "created_at": "2026-11-01T13:30:00.000Z",
+                     *       "updated_at": "2026-11-01T13:30:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Operator"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `OPERATOR_PHONE_TAKEN` — Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19059,12 +19256,15 @@ export interface operations {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *         "full_name": "Дилноза Юсупова",
                      *         "phone": "+998901234567",
-                     *         "region": {
-                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toşkent ş.",
-                     *           "name_en": "Tashkent city"
-                     *         },
+                     *         "regions": [
+                     *           {
+                     *             "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *             "name_ru": "г. Ташкент",
+                     *             "name_uz": "Toşkent ş.",
+                     *             "name_en": "Tashkent city"
+                     *           }
+                     *         ],
+                     *         "all_regions": false,
                      *         "language": "uz",
                      *         "status": "invited",
                      *         "access": "awaiting_activation",
@@ -19200,12 +19400,15 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *       "full_name": "Дилноза Юсупова",
                      *       "phone": "+998901234567",
-                     *       "region": {
-                     *         "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toşkent ş.",
-                     *         "name_en": "Tashkent city"
-                     *       },
+                     *       "regions": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "name_ru": "г. Ташкент",
+                     *           "name_uz": "Toşkent ş.",
+                     *           "name_en": "Tashkent city"
+                     *         }
+                     *       ],
+                     *       "all_regions": false,
                      *       "language": "uz",
                      *       "status": "invited",
                      *       "access": "awaiting_activation",
@@ -19312,12 +19515,15 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *       "full_name": "Дилноза Юсупова",
                      *       "phone": "+998901234567",
-                     *       "region": {
-                     *         "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *         "name_ru": "г. Ташкент",
-                     *         "name_uz": "Toşkent ş.",
-                     *         "name_en": "Tashkent city"
-                     *       },
+                     *       "regions": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "name_ru": "г. Ташкент",
+                     *           "name_uz": "Toşkent ş.",
+                     *           "name_en": "Tashkent city"
+                     *         }
+                     *       ],
+                     *       "all_regions": false,
                      *       "language": "uz",
                      *       "status": "invited",
                      *       "access": "awaiting_activation",
@@ -19425,12 +19631,15 @@ export interface operations {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
                      *         "full_name": "Дилноза Юсупова",
                      *         "phone": "+998901234567",
-                     *         "region": {
-                     *           "id": "0194a1b2-0000-7000-8000-000000000001",
-                     *           "name_ru": "г. Ташкент",
-                     *           "name_uz": "Toşkent ş.",
-                     *           "name_en": "Tashkent city"
-                     *         },
+                     *         "regions": [
+                     *           {
+                     *             "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *             "name_ru": "г. Ташкент",
+                     *             "name_uz": "Toşkent ş.",
+                     *             "name_en": "Tashkent city"
+                     *           }
+                     *         ],
+                     *         "all_regions": false,
                      *         "language": "uz",
                      *         "status": "invited",
                      *         "access": "awaiting_activation",

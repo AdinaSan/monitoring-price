@@ -46,7 +46,7 @@ function toInvitationSummary(
 /** Строка БД → ответ API. `now` — чтобы просроченная ссылка показывалась как `expired`. */
 export function toOperator(
   user: OperatorUserRow,
-  region: Region,
+  regions: readonly Region[],
   invitation: InvitationRow | undefined,
   now: Date,
 ): Operator {
@@ -56,7 +56,8 @@ export function toOperator(
     id: user.id,
     full_name: user.fullName,
     phone: user.phone ?? '',
-    region,
+    regions: [...regions],
+    all_regions: user.allRegions,
     language: user.locale,
     status: user.status,
     access: operatorAccessOf(user.status, summary?.status ?? null),

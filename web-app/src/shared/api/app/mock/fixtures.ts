@@ -5,12 +5,14 @@ export const MOCK_OPERATOR: AppOperator = {
   id: "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
   full_name: "Дилноза Юсупова",
   language: "uz",
-  region: {
-    id: "0194a1b2-0000-7000-8000-000000000001",
-    name_ru: "Ташкент",
-    name_uz: "Toşkent",
-    name_en: "Tashkent",
-  },
+  regions: [
+    {
+      id: "0194a1b2-0000-7000-8000-000000000001",
+      name_ru: "Ташкент",
+      name_uz: "Toşkent",
+      name_en: "Tashkent",
+    },
+  ],
 };
 
 export const MOCK_CONTACT: RevokedContact = { name: "Азиз Каримов", phone: "+998901234567" };

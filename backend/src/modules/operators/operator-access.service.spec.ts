@@ -43,7 +43,7 @@ const TX: DbExecutor | null = null;
 function record(status: UserStatus): OperatorRecord {
   const now = new Date('2026-12-01T10:00:00Z');
   return {
-    regionId: 'region-1',
+    regionIds: ['region-1'],
     user: {
       id: OPERATOR_ID,
       createdAt: now,

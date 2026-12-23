@@ -7,7 +7,7 @@ import {
   useOperatorStoreAssignments,
   usePutStoreAssignment,
 } from "@/entities/assignment";
-import { useStores } from "@/entities/location";
+import { useStoresOfRegions } from "@/entities/location";
 import type { Operator } from "@/shared/api";
 import { QueryErrorState } from "@/shared/ui";
 import { StoreAssignConfirm } from "./StoreAssignConfirm";
@@ -31,7 +31,10 @@ export function PermanentMarkets({
 }) {
   const { t } = useTranslation();
   const assignments = useOperatorStoreAssignments(operator.id);
-  const stores = useStores({ region_id: operator.region.id, page_size: ASSIGNMENTS_PAGE_SIZE });
+  const stores = useStoresOfRegions(
+    operator.regions.map((region) => region.id),
+    ASSIGNMENTS_PAGE_SIZE,
+  );
   const put = usePutStoreAssignment();
   const remove = useDeleteStoreAssignment();
   const [pending, setPending] = useState<Pending | null>(null);
@@ -42,7 +45,7 @@ export function PermanentMarkets({
   }
   const assigned = assignments.data.items;
   const assignedIds = new Set(assigned.map((item) => item.store.id));
-  const options = (stores.data?.items ?? [])
+  const options = stores
     .filter((store) => !assignedIds.has(store.id))
     .map((store) => ({ value: store.id, label: store.name, meta: store.chain_name }));
 
@@ -99,7 +102,7 @@ export function PermanentMarkets({
           options={options}
           disabled={options.length === 0}
           onValueChange={(storeId) => {
-            const store = stores.data?.items.find((item) => item.id === storeId);
+            const store = stores.find((item) => item.id === storeId);
             if (store) setPending({ mode: "add", storeId, storeName: store.name });
           }}
         />

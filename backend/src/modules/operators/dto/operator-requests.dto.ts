@@ -3,7 +3,10 @@ import { PaginationQuerySchema } from '../../../common/dto/pagination.dto';
 import { UserStatus } from '../../../common/enums';
 import { normalizePhone } from '../../../common/phone/phone';
 import { REGION_EXAMPLE } from '../../regions/dto/region.dto';
-import { FullNameSchema } from '../../users/dto/user-input.schemas';
+import {
+  FullNameSchema,
+  RegionIdsSchema,
+} from '../../users/dto/user-input.schemas';
 import { USER_LIMITS } from '../../users/users.constants';
 import { OperatorAccess } from '../operator-access.enum';
 
@@ -36,18 +39,29 @@ export const OperatorPhoneSchema = z
     example: '+998 90 123 45 67',
   });
 
+const OperatorFullNameSchema = FullNameSchema.meta({
+  description: `ФИО оператора, до ${USER_LIMITS.FULL_NAME_MAX_LENGTH} символов.`,
+  example: 'Дилноза Юсупова',
+});
+
+const OperatorRegionIdsSchema = RegionIdsSchema.meta({
+  description:
+    'Регионы оператора (id из `GET /admin/regions`), один или несколько: здесь ему можно назначать маркеты. Минимум один, если не включено `all_regions` (иначе 422). Менеджер добавляет и убирает только свои регионы (иначе 403 `FORBIDDEN`, `details.reason = region_not_allowed`).',
+  example: [REGION_EXAMPLE.id],
+});
+
+const OperatorAllRegionsSchema = z.boolean().meta({
+  description:
+    'Работает во всех регионах, включая добавленные позже; `region_ids` тогда не нужен. Включить может только тот, кто сам видит все регионы (иначе 403).',
+  example: false,
+});
+
 export const CreateOperatorRequestSchema = z
   .object({
-    full_name: FullNameSchema.meta({
-      description: `ФИО оператора, до ${USER_LIMITS.FULL_NAME_MAX_LENGTH} символов.`,
-      example: 'Дилноза Юсупова',
-    }),
+    full_name: OperatorFullNameSchema,
     phone: OperatorPhoneSchema,
-    region_id: z.uuid().meta({
-      description:
-        'Регион оператора (id из `GET /admin/regions`). Менеджер — только свой регион (иначе 403 `FORBIDDEN`).',
-      example: REGION_EXAMPLE.id,
-    }),
+    region_ids: OperatorRegionIdsSchema.default([]),
+    all_regions: OperatorAllRegionsSchema.default(false),
   })
   .meta({
     id: 'CreateOperatorRequest',
@@ -56,6 +70,21 @@ export const CreateOperatorRequestSchema = z
   });
 
 export type CreateOperatorRequest = z.infer<typeof CreateOperatorRequestSchema>;
+
+export const UpdateOperatorRequestSchema = z
+  .object({
+    full_name: OperatorFullNameSchema.optional(),
+    phone: OperatorPhoneSchema.optional(),
+    region_ids: OperatorRegionIdsSchema.optional(),
+    all_regions: OperatorAllRegionsSchema.optional(),
+  })
+  .meta({
+    id: 'UpdateOperatorRequest',
+    description:
+      'Изменения оператора: переданные поля заменяются, остальные не меняются. `region_ids` — полный новый список регионов.',
+  });
+
+export type UpdateOperatorRequest = z.infer<typeof UpdateOperatorRequestSchema>;
 
 export const ListOperatorsQuerySchema = PaginationQuerySchema.extend({
   status: z

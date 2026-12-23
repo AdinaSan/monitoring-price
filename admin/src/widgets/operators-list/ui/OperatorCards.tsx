@@ -3,7 +3,7 @@ import { Card } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { OperatorAccessTag, OperatorActivityStatus, OperatorIdentity } from "@/entities/operator";
-import { regionName } from "@/entities/region";
+import { regionsLabel } from "@/entities/region";
 import type { OperatorListItem } from "@/shared/api";
 import { operatorPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
@@ -38,7 +38,7 @@ export function OperatorCards({ operators, onAction }: OperatorCardsProps) {
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body">
               <dt className="text-text-secondary">{t("operators.col_region")}</dt>
-              <dd className="break-words">{regionName(operator.region, locale)}</dd>
+              <dd className="break-words">{regionsLabel(operator, t, locale)}</dd>
               <dt className="text-text-secondary">{t("operators.col_status")}</dt>
               <dd>
                 <OperatorActivityStatus operator={operator} />

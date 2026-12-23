@@ -13,6 +13,8 @@ import { OperatorStatsService } from './operator-stats.service';
 import { OperatorAccessController } from './operator-access.controller';
 import { OperatorAccessService } from './operator-access.service';
 import { OperatorChanges } from './operator-changes';
+import { OperatorRegionTasksRepository } from './operator-region-tasks.repository';
+import { OperatorUpdateService } from './operator-update.service';
 import { OperatorUnlinkService } from './operator-unlink.service';
 import { OperatorTaskLocksRepository } from './operator-task-locks.repository';
 import { OperatorsController } from './operators.controller';
@@ -43,6 +45,8 @@ import { OperatorsService } from './operators.service';
     OperatorAccessService,
     OperatorUnlinkService,
     OperatorChanges,
+    OperatorRegionTasksRepository,
+    OperatorUpdateService,
     OperatorTaskLocksRepository,
     OperatorActivityRepository,
     OperatorActivityService,

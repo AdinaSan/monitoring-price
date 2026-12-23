@@ -1,1 +1,1 @@
-export { CreateStaffDialog } from "./ui/CreateStaffDialog";
+export { CreateStaffForm } from "./ui/CreateStaffForm";

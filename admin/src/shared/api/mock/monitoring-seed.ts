@@ -107,7 +107,11 @@ function worldWaves(baskets: BasketsState): MockWave[] {
 
 function operatorPool(operators: readonly MockOperatorRecord[], regionId: string) {
   return operators
-    .filter((item) => item.operator.status === "active" && item.operator.region.id === regionId)
+    .filter(
+      (item) =>
+        item.operator.status === "active" &&
+        item.operator.regions.some((region) => region.id === regionId),
+    )
     .map((item): MockPersonRef => ({ id: item.operator.id, full_name: item.operator.full_name }));
 }
 

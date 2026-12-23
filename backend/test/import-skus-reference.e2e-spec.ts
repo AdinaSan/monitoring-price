@@ -132,6 +132,28 @@ describe('SKU import in the reference file format (BE-2.19, e2e, PGlite)', () =>
     expect((await skuByCode('301010101-00004'))?.spec).toBe('Только в пачке');
   });
 
+  it('«КМ» is the category number: a new category gets it, a nameless row is found by it', async () => {
+    await importRows([
+      [27, '401010101-00001', 'Масло 200г', 'Asl', 'Сыры и масло', EXACT],
+    ]);
+    expect(await categoriesNamed('Сыры')).toEqual([
+      expect.objectContaining({ name_ru: 'Сыры и масло', sap_code: '27' }),
+    ]);
+    await importRows([[27, '401010101-00002', 'Сыр 300г', 'Asl', null, EXACT]]);
+    const [first, second] = [
+      await skuByCode('401010101-00001'),
+      await skuByCode('401010101-00002'),
+    ];
+    expect(second?.category?.id).toBe(first?.category?.id);
+    // Номер занят другой категорией — новая остаётся без номера, чужой не забирает.
+    await importRows([
+      [27, '401010101-00003', 'Йогурт 100г', 'Asl', 'Йогурты', EXACT],
+    ]);
+    expect(await categoriesNamed('Йогурты')).toEqual([
+      expect.objectContaining({ sap_code: null }),
+    ]);
+  });
+
   it('clears «Товар к товару» saved as a hint by an earlier import', async () => {
     await ctx.database.db
       .update(skus)

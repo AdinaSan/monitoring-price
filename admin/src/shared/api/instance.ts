@@ -41,6 +41,7 @@ export const adminApi: AdminApi = {
   getOperator: async (id) => (await implementation).getOperator(id),
   listOperatorAccessEvents: async (id, query) =>
     (await implementation).listOperatorAccessEvents(id, query),
+  updateOperator: async (id, body) => (await implementation).updateOperator(id, body),
   createOperator: async (body) => (await implementation).createOperator(body),
   reissueOperatorInvitation: async (id) => (await implementation).reissueOperatorInvitation(id),
   revokeOperatorInvitation: async (id) => (await implementation).revokeOperatorInvitation(id),

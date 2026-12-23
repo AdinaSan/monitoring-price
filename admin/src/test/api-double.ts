@@ -45,6 +45,7 @@ export const delegatingAdminApi: AdminApi = {
   listOperators: (query) => current.listOperators(query),
   getOperator: (id) => current.getOperator(id),
   listOperatorAccessEvents: (id, query) => current.listOperatorAccessEvents(id, query),
+  updateOperator: (id, body) => current.updateOperator(id, body),
   createOperator: (body) => current.createOperator(body),
   reissueOperatorInvitation: (id) => current.reissueOperatorInvitation(id),
   revokeOperatorInvitation: (id) => current.revokeOperatorInvitation(id),

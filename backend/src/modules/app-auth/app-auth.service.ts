@@ -67,23 +67,23 @@ export class AppAuthService {
   }
 
   async me(operatorId: string): Promise<AppOperator> {
-    const row = await this.operators.findProfile(operatorId);
+    const [row, regionRows] = await Promise.all([
+      this.operators.findProfile(operatorId),
+      this.operators.findRegions(operatorId),
+    ]);
     if (!row) {
       throw new DomainException(ErrorCode.UNAUTHORIZED);
-    }
-    if (!row.region) {
-      throw new Error(`Operator ${operatorId} has no region`);
     }
     return {
       id: row.id,
       full_name: row.fullName,
       language: row.locale,
-      region: {
-        id: row.region.id,
-        name_ru: row.region.nameRu,
-        name_uz: row.region.nameUz,
-        name_en: row.region.nameEn,
-      },
+      regions: regionRows.map((region) => ({
+        id: region.id,
+        name_ru: region.nameRu,
+        name_uz: region.nameUz,
+        name_en: region.nameEn,
+      })),
     };
   }
 
