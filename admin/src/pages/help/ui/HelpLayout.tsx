@@ -2,7 +2,9 @@ import { useIsCompact } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Navigate, Outlet, useMatch } from "react-router";
 import { helpPath, ROUTES } from "@/shared/config/routes";
+import { useLocale } from "@/shared/i18n";
 import { BackLink } from "@/shared/ui";
+import { usePrefetchArticles } from "../model/article-content";
 import { DEFAULT_HELP_SLUG } from "../model/articles";
 import { HelpMenu } from "./HelpMenu";
 
@@ -12,6 +14,7 @@ import { HelpMenu } from "./HelpMenu";
  */
 export function HelpLayout() {
   const { t } = useTranslation();
+  usePrefetchArticles(useLocale().locale);
   const isCompact = useIsCompact();
   const atIndex = useMatch({ path: ROUTES.help, end: true }) !== null;
 

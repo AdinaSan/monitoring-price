@@ -1,3 +1,4 @@
+import { reloadOnStaleChunk } from "@pm/ui";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/app/app";
@@ -13,6 +14,7 @@ import { initI18n, resolveInitialLocale } from "@/shared/i18n";
 import "@/app/styles/index.css";
 
 async function start(): Promise<void> {
+  reloadOnStaleChunk();
   void initMonitoring();
   const container = document.getElementById("root");
   if (!container) throw new Error("#root not found");

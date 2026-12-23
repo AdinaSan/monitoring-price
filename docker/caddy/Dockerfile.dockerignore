@@ -8,6 +8,7 @@
 !web-app/
 !shared/
 !docker/caddy/Caddyfile
+!docker/caddy/precompress.mjs
 
 **/node_modules
 **/dist

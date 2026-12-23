@@ -32,6 +32,9 @@ COPY web-app web-app
 RUN ls admin/src/pages/help/content/ru/*.md >/dev/null
 # build включает tsc -b и (для Mini App) проверку бюджета размера бандла
 RUN bun run --cwd admin build && bun run --cwd web-app build
+# Готовые .br и .gz рядом с файлами сборки: brotli максимального уровня меньше gzip на лету
+COPY docker/caddy/precompress.mjs docker/caddy/
+RUN node docker/caddy/precompress.mjs admin/dist/assets web-app/dist/assets
 
 FROM caddy:${CADDY_VERSION}-alpine AS runtime
 COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile

@@ -201,3 +201,4 @@ export { ConfirmSheet, type ConfirmSheetProps } from "./responsive/confirm-sheet
 export type { OverlayOpenProps } from "./responsive/types";
 export type { DateRange } from "react-day-picker";
 export type { LucideIcon } from "lucide-react";
+export { reloadOnStaleChunk } from "./lib/reload-on-stale-chunk";

@@ -9,6 +9,12 @@ const srcDir = fileURLToPath(new URL("./src", import.meta.url));
 const CHUNK_SIZE_WARNING_KB = 800;
 const DEFAULT_API_PROXY_TARGET = "http://localhost:3000";
 const API_PATH_PREFIX = "/api";
+/**
+ * Библиотеки, которые нужны на каждом экране, — отдельным файлом: при выкладке новой версии он не
+ * меняется, и браузер не качает его заново. Тяжёлые библиотеки отдельных экранов сюда не добавляем.
+ */
+const VENDOR_PACKAGES =
+  /node_modules[\\/](react|react-dom|react-router|scheduler|@tanstack|@radix-ui|@floating-ui|i18next|react-i18next|vaul|cmdk|sonner|zod|tailwind-merge)[\\/]/;
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -30,8 +36,11 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      // Кит (Radix, vaul, day-picker) и react-dom идут в основном чанке; страницы — отдельными ленивыми чанками.
+      // Библиотеки — чанк vendor, код приложения и кит — основной чанк, страницы — ленивые чанки.
       chunkSizeWarningLimit: CHUNK_SIZE_WARNING_KB,
+      rolldownOptions: {
+        output: { codeSplitting: { groups: [{ name: "vendor", test: VENDOR_PACKAGES }] } },
+      },
     },
     test: {
       environment: "jsdom",

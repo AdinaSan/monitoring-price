@@ -71,15 +71,29 @@
 		header Cache-Control "no-cache"
 		respond `{"sentry_dsn":"{args[2]}","environment":"{$SENTRY_ENVIRONMENT:production}"}` 200
 	}
+	# Файлы сборки с хешем в имени неизменны - кэшируем на год. Файла нет (вкладка открыта до выкладки
+	# новой версии) - честный 404 без кэша, а не index.html: иначе браузер запомнил бы HTML вместо
+	# скрипта на год. Клиент на 404 сам обновляет страницу (reload-on-stale-chunk).
+	handle /assets/* {
+		root * {args[0]}
+		@missing not file {path}
+		handle @missing {
+			header Cache-Control "no-store"
+			respond "Not Found" 404
+		}
+		handle {
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server {
+				precompressed br gzip
+			}
+		}
+	}
 	handle {
 		root * {args[0]}
 		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://{$API_DOMAIN}; font-src 'self' data:; connect-src 'self' https://{$API_DOMAIN} {$SENTRY_CSP_ORIGIN:}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {args[1]}"
-		# Файлы с хешем в имени неизменны - кэшируем на год; всё остальное (index.html) - всегда перепроверяем.
-		@hashed path /assets/*
-		header @hashed Cache-Control "public, max-age=31536000, immutable"
-		@revalidate not path /assets/*
-		header @revalidate Cache-Control "no-cache"
-		# Клиентский роутинг: неизвестный путь без расширения отдаёт index.html.
+		# index.html и файлы без хеша - всегда перепроверяем.
+		header Cache-Control "no-cache"
+		# Клиентский роутинг: неизвестный путь отдаёт index.html.
 		try_files {path} /index.html
 		encode zstd gzip
 		file_server
