@@ -39,6 +39,7 @@ export function buildDetailsSheet(data: ExportData): WorkbookSheet {
     detail.analog === null ? null : text(detail.analog),
     num(detail.pricePerOurPack, FORMATS.price),
     detail.bazaarRange === null ? null : text(detail.bazaarRange),
+    num(detail.comparisonPrice, FORMATS.price),
     num(detail.ourPrice, FORMATS.price),
     num(detail.deviation, FORMATS.percent),
     detail.comment === null ? null : text(detail.comment),

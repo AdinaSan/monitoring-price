@@ -149,7 +149,11 @@ describe('export workbook (BE-5.10)', () => {
     const [header, ...rows] = buildDetailsSheet(data).rows;
     expect(header?.[0]).toMatchObject({ value: 'Конкурент' });
     expect(rows).toHaveLength(3);
-    expect(rows[0]?.[14]).toMatchObject({ kind: 'number' });
+    const [comparison, our, deviation] = (rows[0] ?? []).slice(13, 16);
+    expect(comparison).toMatchObject({ kind: 'number', value: 11_000 });
+    expect(our).toMatchObject({ kind: 'number', value: 10_000 });
+    expect(deviation).toMatchObject({ kind: 'number' });
+    expect(deviation?.kind === 'number' && deviation.value).toBeCloseTo(0.1);
   });
 
   it('writer marks array formulas in the sheet XML', async () => {

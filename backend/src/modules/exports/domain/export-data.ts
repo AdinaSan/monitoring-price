@@ -44,6 +44,8 @@ export interface ExportDetail {
   analog: string | null;
   pricePerOurPack: number | null;
   bazaarRange: string | null;
+  /** Цена, с которой сравниваем: на нашу фасовку и по правилу акции (1+1 — половина цены). */
+  comparisonPrice: number | null;
   ourPrice: number | null;
   deviation: number | null;
   comment: string | null;

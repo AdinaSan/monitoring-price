@@ -45,6 +45,7 @@ export function detailsOf(
       analog: note?.analog ?? null,
       pricePerOurPack: comparison.perOurPack,
       bazaarRange: note?.bazaarRange ?? null,
+      comparisonPrice: comparison.price,
       ourPrice: our,
       deviation:
         comparison.price !== null && our !== null && our > 0
