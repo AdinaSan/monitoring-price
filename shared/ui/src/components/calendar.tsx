@@ -1,12 +1,10 @@
 import { DayPicker, type ChevronProps, type DayPickerProps } from "react-day-picker";
-import { enUS, ru, uz } from "react-day-picker/locale";
 import { appIcons } from "../icons/app-icons";
 import { Icon } from "../icons/icon";
 import { cn } from "../lib/cn";
 import { WEEK_STARTS_ON, type AppLocale } from "../lib/locales";
 import { calendarClassNames } from "./calendar-class-names";
-
-const DAY_PICKER_LOCALE = { ru, uz, en: enUS } as const;
+import { calendarLocaleProps } from "./calendar-locale";
 
 const CHEVRON_ICON = {
   left: appIcons.chevronLeft,
@@ -21,17 +19,17 @@ function CalendarChevron({ orientation = "left", className }: ChevronProps) {
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
-export type CalendarProps = DistributiveOmit<DayPickerProps, "locale"> & {
+export type CalendarProps = DistributiveOmit<DayPickerProps, "locale" | "formatters" | "labels"> & {
   /** Язык интерфейса: названия месяцев, дней недели и aria-подписи навигации. */
   locale: AppLocale;
 };
 
-/** Календарь (react-day-picker): дни 44px, неделя с понедельника, локали ru/uz/en. */
+/** Календарь (react-day-picker): дни 44px, неделя с понедельника, тексты ru/uz/en. */
 export function Calendar({ locale, className, classNames, components, ...props }: CalendarProps) {
   return (
     <DayPicker
       data-slot="calendar"
-      locale={DAY_PICKER_LOCALE[locale]}
+      {...calendarLocaleProps(locale)}
       weekStartsOn={WEEK_STARTS_ON}
       showOutsideDays
       className={cn("text-ink", className)}

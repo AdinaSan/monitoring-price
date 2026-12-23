@@ -42,8 +42,7 @@ export function ReviewPage() {
   const noWaves = !waves.isPending && waves.error === null && waveList.length === 0;
   const editable =
     hasPermission(me, "review.edit") &&
-    store !== null &&
-    store.sent_to_approval_at === null &&
+    store?.sent_to_approval_at === null &&
     store.status !== "approved";
   const panel = selected ? (
     <RowPanel row={selected} editable={editable} onReturn={setReturning} />

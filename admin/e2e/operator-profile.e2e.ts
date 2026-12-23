@@ -24,6 +24,6 @@ test.describe("Профиль оператора (AD-5.09)", () => {
     await expect(page.getByText(t("operator_profile.calendar_legend"))).toBeVisible();
 
     await page.getByRole("link", { name: t("operator_profile.back") }).click();
-    await expect(page).toHaveURL(/\/operators$/);
+    await expect(page).toHaveURL(/\/operators(\?region=all)?$/);
   });
 });

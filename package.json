@@ -27,7 +27,13 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "lefthook": "^2.3.1",
-    "prettier": "^3.10.2"
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "valibot": "^1.6.0",
+    "esbuild": "^0.28.2",
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.10"
   }
 }

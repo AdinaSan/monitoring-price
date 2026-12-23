@@ -50,7 +50,8 @@ for (const locale of LOCALES) {
     });
     // Инструменты разработчика dev-сервера и TanStack не попадают в PDF.
     await page.addStyleTag({
-      content: "devframes-dock-embedded, .tsqd-parent-container, [aria-label='Open Tanstack query devtools'] { display: none !important; }",
+      content:
+        "devframes-dock-embedded, .tsqd-parent-container, [aria-label='Open Tanstack query devtools'] { display: none !important; }",
     });
     await page.emulateMedia({ media: "print" });
     await page.pdf({
