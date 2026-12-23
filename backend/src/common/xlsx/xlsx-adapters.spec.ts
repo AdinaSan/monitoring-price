@@ -21,7 +21,7 @@ async function failureOf(work: Promise<unknown>): Promise<XlsxFileError> {
   throw new Error('expected XlsxFileError');
 }
 
-describe('xlsx adapters (read-excel-file / write-excel-file)', () => {
+describe('xlsx adapters (read-excel-file и своя запись OOXML)', () => {
   it('writes and reads back sheets, numbers, dates and Cyrillic text', async () => {
     const content = await writer.write([
       {
