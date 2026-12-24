@@ -16,6 +16,7 @@ import {
   type ExportJobRecord,
   ExportJobsRepository,
 } from './export-jobs.repository';
+import { ExportReadinessService } from './export-readiness.service';
 import { ExportProcessor, fileNameOf } from './export.processor';
 
 /** Причина 409 `CONFLICT`: повторить можно только упавшую выгрузку, скачать — готовую. */
@@ -34,6 +35,7 @@ export class ExportsService {
     private readonly jobs: ExportJobsRepository,
     private readonly data: ExportDataRepository,
     private readonly processor: ExportProcessor,
+    private readonly readiness: ExportReadinessService,
     private readonly storage: FileStorage,
     private readonly clock: Clock,
   ) {}
@@ -45,13 +47,12 @@ export class ExportsService {
     if ((await this.data.wave(request.wave_id)) === undefined) {
       throw new DomainException(ErrorCode.NOT_FOUND);
     }
-    for (const regionId of request.region_ids ?? [])
-      admin.regionScope.assertRegion(regionId);
-    const regionIds =
-      request.region_ids ??
-      (admin.regionScope.allRegions
-        ? null
-        : admin.regionScope.assignedRegionIds);
+    const regionIds = this.readiness.regionsOf(request.region_ids, admin);
+    await this.readiness.assertNotEmpty(
+      request.wave_id,
+      regionIds,
+      request.draft,
+    );
     const job = await this.jobs.create({
       params: ExportParamsSchema.parse({
         wave_id: request.wave_id,
@@ -95,7 +96,15 @@ export class ExportsService {
   }
 
   async retry(id: string, admin: AdminPrincipal): Promise<ExportJobDto> {
-    await this.visible(id, admin);
+    const { job } = await this.visible(id, admin);
+    if (job.status === ExportStatus.Failed) {
+      const params = ExportParamsSchema.parse(job.params);
+      await this.readiness.assertNotEmpty(
+        params.wave_id,
+        params.region_ids,
+        job.isDraft,
+      );
+    }
     if (!(await this.jobs.requeue(id, admin.userId, this.clock.now()))) {
       throw new DomainException(ErrorCode.CONFLICT, {
         reason: ExportConflict.NotFailed,

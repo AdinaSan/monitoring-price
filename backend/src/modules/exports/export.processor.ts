@@ -1,6 +1,9 @@
 import { reportError } from '../../common/monitoring/error-reporting';
 import { Injectable, Logger } from '@nestjs/common';
 import { NotificationEvent } from '../../common/enums';
+import { Locale } from '../../common/constants/locale.constants';
+import { DomainException } from '../../common/errors/domain.exception';
+import { ERROR_MESSAGES } from '../../common/errors/error-catalog';
 import { FileStorage } from '../../common/storage/file-storage';
 import { Clock } from '../../common/time/clock';
 import { AppConfigService } from '../../config/app-config.service';
@@ -22,6 +25,13 @@ const DRAIN_LIMIT = 5;
 /** Имя файла из ключа хранилища. */
 export function fileNameOf(fileKey: string): string {
   return fileKey.slice(fileKey.lastIndexOf('/') + 1);
+}
+
+/** Доменная ошибка — понятным текстом каталога, остальное — технический текст для поддержки. */
+function messageOf(error: unknown): string {
+  if (error instanceof DomainException)
+    return ERROR_MESSAGES[Locale.Ru][error.code];
+  return error instanceof Error ? error.message : String(error);
 }
 
 /**
@@ -63,7 +73,7 @@ export class ExportProcessor {
     try {
       await this.complete(job);
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = messageOf(error);
       this.logger.error(`Export ${job.id} failed: ${message}`);
       reportError(error, { job: 'export', export_id: job.id });
       await this.jobs.fail(job.id, message, this.clock.now());

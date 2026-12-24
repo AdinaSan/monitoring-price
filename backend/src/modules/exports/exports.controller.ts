@@ -5,6 +5,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Query,
   StreamableFile,
 } from '@nestjs/common';
 import {
@@ -30,6 +31,13 @@ import {
   ExportJobListSchema,
   ExportJobSchema,
 } from './dto/export.dto';
+import {
+  type ExportPreviewDto,
+  type ExportPreviewQuery,
+  ExportPreviewQuerySchema,
+  ExportPreviewSchema,
+} from './dto/export-preview.dto';
+import { ExportReadinessService } from './export-readiness.service';
 import { EXPORTS_DOCS } from './exports.docs';
 import { ExportsService } from './exports.service';
 
@@ -38,7 +46,10 @@ const JOB_OK = { description: 'Выгрузка.', standardSchema: ExportJobSche
 @AdminController('exports', ApiTag.AdminExports)
 @RequirePermissions(Permission.ExportCreate)
 export class ExportsController {
-  constructor(private readonly exports: ExportsService) {}
+  constructor(
+    private readonly exports: ExportsService,
+    private readonly readiness: ExportReadinessService,
+  ) {}
 
   @Post()
   @HttpCode(HttpStatus.ACCEPTED)
@@ -47,7 +58,7 @@ export class ExportsController {
     description: EXPORTS_DOCS.create,
   })
   @ApiAcceptedResponse(JOB_OK)
-  @ApiStandardErrors(ErrorCode.NOT_FOUND)
+  @ApiStandardErrors(ErrorCode.NOT_FOUND, ErrorCode.EXPORT_NOTHING_TO_EXPORT)
   create(
     @Body({ schema: CreateExportSchema }) body: CreateExport,
     @CurrentAdmin() admin: AdminPrincipal,
@@ -66,6 +77,24 @@ export class ExportsController {
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<{ items: ExportJobDto[] }> {
     return { items: await this.exports.list(admin) };
+  }
+
+  /* Раньше `:id`, иначе `preview` попал бы в параметр. */
+  @Get('preview')
+  @ApiOperation({
+    summary: 'Что попадёт в выгрузку',
+    description: EXPORTS_DOCS.preview,
+  })
+  @ApiOkResponse({
+    description: 'Маркеты сбора и срок временных ссылок.',
+    standardSchema: ExportPreviewSchema,
+  })
+  @ApiStandardErrors(ErrorCode.NOT_FOUND)
+  preview(
+    @Query({ schema: ExportPreviewQuerySchema }) query: ExportPreviewQuery,
+    @CurrentAdmin() admin: AdminPrincipal,
+  ): Promise<ExportPreviewDto> {
+    return this.readiness.preview(query, admin);
   }
 
   @Get(':id')
@@ -108,7 +137,11 @@ export class ExportsController {
     description: EXPORTS_DOCS.retry,
   })
   @ApiAcceptedResponse(JOB_OK)
-  @ApiStandardErrors(ErrorCode.NOT_FOUND, ErrorCode.CONFLICT)
+  @ApiStandardErrors(
+    ErrorCode.NOT_FOUND,
+    ErrorCode.CONFLICT,
+    ErrorCode.EXPORT_NOTHING_TO_EXPORT,
+  )
   retry(
     @Param('id', { schema: ExportIdParamSchema }) id: string,
     @CurrentAdmin() admin: AdminPrincipal,

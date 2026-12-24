@@ -54,6 +54,8 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.IMPORT_EXPIRED]: HttpStatus.GONE,
   [ErrorCode.IMPORT_DISCARDED]: HttpStatus.GONE,
   [ErrorCode.IMPORT_FILE_INVALID]: HttpStatus.UNPROCESSABLE_ENTITY,
+  // exports
+  [ErrorCode.EXPORT_NOTHING_TO_EXPORT]: HttpStatus.CONFLICT,
   [ErrorCode.GONE]: HttpStatus.GONE,
   [ErrorCode.INVITE_EXPIRED]: HttpStatus.GONE,
   [ErrorCode.PAYLOAD_TOO_LARGE]: HttpStatus.PAYLOAD_TOO_LARGE,

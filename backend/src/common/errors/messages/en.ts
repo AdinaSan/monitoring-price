@@ -89,6 +89,9 @@ export const ERROR_MESSAGES_EN: Record<ErrorCode, string> = {
   IMPORT_DISCARDED: 'The upload was cancelled. Upload the file again.',
   IMPORT_FILE_INVALID:
     'The file is not suitable: an .xlsx following the template is required. See the error details for the reason.',
+  // exports
+  EXPORT_NOTHING_TO_EXPORT:
+    'There is nothing to export: this collection has no stores with suitable prices yet. Approve stores in Review or choose another collection.',
   // locks
   OPERATOR_HAS_ACTIVE_TASK:
     'You already have a store in progress. Release it first.',

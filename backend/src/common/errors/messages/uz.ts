@@ -89,6 +89,9 @@ export const ERROR_MESSAGES_UZ: Record<ErrorCode, string> = {
   IMPORT_DISCARDED: 'Yuklaş bekor qilingan. Faylni qayta yuklang.',
   IMPORT_FILE_INVALID:
     'Fayl mos emas: şablon böyiça .xlsx kerak. Sababi — xato tafsilotlarida.',
+  // exports
+  EXPORT_NOTHING_TO_EXPORT:
+    'Yuklab oladigan narsa yöq: bu yiğişda hali mos narxli dökonlar yöq. «Tekşiruv»da dökonlarni tasdiqlang yoki boşqa yiğişni tanlang.',
   // locks
   OPERATOR_HAS_ACTIVE_TASK:
     'Sizda allaqaçon işdagi market bor. Avval uni böşating.',

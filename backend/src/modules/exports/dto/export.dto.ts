@@ -89,7 +89,8 @@ export const ExportJobSchema = z
       example: 'KVI_2026-12-14_W51.xlsx',
     }),
     error_message: z.string().nullable().meta({
-      description: 'Технический текст ошибки для `failed` (для поддержки).',
+      description:
+        'Текст ошибки для `failed`: понятная причина (например, к моменту сборки не осталось утверждённых маркетов) или технический текст для поддержки.',
       example: null,
     }),
     attempts: z

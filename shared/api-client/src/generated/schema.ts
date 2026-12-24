@@ -2985,6 +2985,7 @@ export interface paths {
          *
          *     - У корзины может быть несколько сборов за неделю: неделю представляет один — последний по старту, где в запрошенном режиме есть цена, вошедшая в PI (в видимых регионах или в `region_id`); цен нет ни в одном — последний начатый. Сборы не смешиваются. `exact_only` и `chain_id` на выбор не влияют.
          *     - `iso_year` + `number` — неделя; без них — последняя неделя с собранными волнами в своих регионах. Волн нет — пустые списки.
+         *     - `awaiting_approval` — сети, которые есть в сборе, но без единого утверждённого маркета: официального PI у них ещё нет. Сети нет ни там, ни в `items` — её нет в корзине.
          *     - Право `indexes.view`; данные — только по своим регионам. `region_id` чужого региона или загруженная волна чужого региона — 403 `FORBIDDEN`.
          *     - Формулы — из «Метрики и формулы» (Q-48): `pi`, `analog_share` и другие; в ответе формула `pi` и её версия. PI отдаётся с полной точностью (на экране — 2 знака и смысл словами).
          *     - `official=true` (по умолчанию) — только утверждённые маркеты; `false` — черновик. `exact_only=true` — без аналогов. Цена в 2+ раза от нашей не входит до проверки офиса.
@@ -3649,10 +3650,35 @@ export interface paths {
          *     - Лист 1 — строго по шаблону `upd.xlsx` (Q-24): товары корзины, блок из 6 колонок на конкурента (сеть в регионе), медиана, мин. и макс. цена конкурентов; PI в строке 3 — живой формулой Excel по формуле метрики `pi` из «Метрик и формул» (Q-48). Если у конкурента своя наша цена (базар и парный магазин) или формула читает поля, которых нет на листе, — число из системы.
          *     - «Детали»: каждая строка сбора — аналог, промо, базар, отклонение от нашей цены. «Сводка»: PI и все метрики уровня «конкурент» по каждому конкуренту, живыми формулами по листу 1, где это возможно.
          *     - `draft=false` — только утверждённые маркеты; `true` — все с пометкой «Черновик». Отсутствующий товар — пустая цена и «Товар отсутствует», PI пуст. Цена в 2+ раза от нашей без проверки офиса — пусто и пометка.
+         *     - Пустой файл не создаётся: нет ни одного утверждённого маркета (`draft=false`) или ни одного отмеченного товара (`draft=true`) — 409 `EXPORT_NOTHING_TO_EXPORT`, причина в `details.reason`: `no_approved_markets` или `no_collected_prices`. Проверить заранее — `GET /admin/exports/preview`.
          *     - Регионы — в пределах своих (чужой — 403). Закупочная цена — только если у автора есть `purchase_price.view`.
          *     - «Средняя разница» в сводке — от нашей цены или от цены конкурента: параметр `first_price_diff_from_competitor` (Q-45).
          */
         post: operations["exportsCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exports/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Что попадёт в выгрузку
+         * @description Что попадёт в выгрузку — до её создания (право `export.create`): сколько маркетов в сборе, сколько утверждено, сколько с ценами. Экран «Экспорт» показывает «утверждено N из M» и выключает кнопку, если файл получился бы пустым.
+         *
+         *     - `region_id` — в пределах своих (чужой — 403); без него — все свои регионы.
+         *     - `temporary_link_ttl_days` — срок временных ссылок на фото из параметров системы.
+         *     - Нет сбора — 404. Ничего не создаёт и не меняет.
+         */
+        get: operations["exportsPreview"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3710,7 +3736,7 @@ export interface paths {
         put?: never;
         /**
          * Повторить выгрузку
-         * @description Повторить упавшую выгрузку (`failed` → `queued`). Другой статус — 409 `CONFLICT` (`details.reason = not_failed`).
+         * @description Повторить упавшую выгрузку (`failed` → `queued`). Другой статус — 409 `CONFLICT` (`details.reason = not_failed`). Выгружать по-прежнему нечего — 409 `EXPORT_NOTHING_TO_EXPORT`.
          */
         post: operations["exportsRetry"];
         delete?: never;
@@ -5637,7 +5663,7 @@ export interface components {
              * @example VALIDATION_FAILED
              * @enum {string}
              */
-            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
+            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "EXPORT_NOTHING_TO_EXPORT" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
             /**
              * @description Сообщение для пользователя на русском.
              * @example Данные не прошли проверку.
@@ -11187,8 +11213,10 @@ export interface components {
              *     ]
              */
             shown_wave_ids: string[];
-            /** @description PI по конкурентам и корзинам («—» в макете — сети нет в корзине: такой пары просто нет). */
+            /** @description PI по конкурентам и корзинам. Пары нет ни здесь, ни в `awaiting_approval` — сети нет в корзине («—» на экране). */
             items: components["schemas"]["BasketIndexItem"][];
+            /** @description Пары «сеть × корзина», которые есть в показанном сборе, но в `items` не попали: у сети нет ни одного утверждённого маркета (`official=true`). В черновике (`official=false`) — всегда пусто. */
+            awaiting_approval: components["schemas"]["BasketIndexAwaiting"][];
         };
         /** @description PI сети по корзине. */
         BasketIndexItem: {
@@ -11247,6 +11275,26 @@ export interface components {
              * @example 0.0667
              */
             analog_share: number | null;
+        };
+        /** @description Сеть есть в корзине, но официального PI ещё нет. */
+        BasketIndexAwaiting: {
+            /**
+             * Format: uuid
+             * @description Корзина.
+             * @example 0194a1b2-0000-7000-8000-0000000000b1
+             */
+            basket_id: string;
+            /**
+             * Format: uuid
+             * @description Сеть (конкурент).
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            chain_id: string;
+            /**
+             * @description Сколько маркетов сети в показанном сборе (в видимых регионах) — ни один ещё не утверждён.
+             * @example 2
+             */
+            markets: number;
         };
         /** @description Отчёт по категориям или КМ: PI, покрытие, аналоги, дешевле/дороже. */
         CategoryReport: {
@@ -13589,7 +13637,7 @@ export interface components {
              */
             file_name: string | null;
             /**
-             * @description Технический текст ошибки для `failed` (для поддержки).
+             * @description Текст ошибки для `failed`: понятная причина (например, к моменту сборки не осталось утверждённых маркетов) или технический текст для поддержки.
              * @example null
              */
             error_message: string | null;
@@ -13640,6 +13688,29 @@ export interface components {
         ExportJobList: {
             /** @description Новые первыми. */
             items: components["schemas"]["ExportJob"][];
+        };
+        /** @description Что попадёт в выгрузку: маркеты сбора и срок ссылок. */
+        ExportPreview: {
+            /**
+             * @description Сколько маркетов в сборе в выбранных регионах.
+             * @example 12
+             */
+            markets_total: number;
+            /**
+             * @description Из них утверждено — попадут в файл «только утверждённые». 0 — такой файл был бы пустым.
+             * @example 7
+             */
+            markets_approved: number;
+            /**
+             * @description Маркеты, где оператор отметил хотя бы один товар, — попадут в черновик. 0 — черновик был бы пустым.
+             * @example 10
+             */
+            markets_with_prices: number;
+            /**
+             * @description Сколько дней живут временные ссылки на фото (параметр `export_temporary_link_ttl_days`).
+             * @example 30
+             */
+            temporary_link_ttl_days: number;
         };
         /** @description Сводка дашборда: ход волны, покрытие, сбор по дням. Только регионы пользователя. */
         DashboardSummary: {
@@ -18054,7 +18125,7 @@ export interface components {
              * @example BASKET_NOTHING_TO_COLLECT
              * @enum {string}
              */
-            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
+            code: "BAD_REQUEST" | "IDEMPOTENCY_KEY_MISSING" | "UNAUTHORIZED" | "SESSION_EXPIRED" | "TELEGRAM_INIT_DATA_INVALID" | "AUTH_INVALID_CREDENTIALS" | "FORBIDDEN" | "AUTH_ACCESS_DENIED" | "ORIGIN_NOT_ALLOWED" | "OPERATOR_NOT_REGISTERED" | "OPERATOR_REVOKED" | "NOT_FOUND" | "CONFLICT" | "TASK_LOCKED" | "ROW_VERSION_CONFLICT" | "IDEMPOTENCY_REQUEST_IN_PROGRESS" | "USER_ALREADY_EXISTS" | "LAST_SUPERADMIN" | "OPERATOR_PHONE_TAKEN" | "INVITATION_ALREADY_ACTIVE" | "OPERATOR_STATE_CONFLICT" | "REGION_CODE_TAKEN" | "LOCATION_NAME_TAKEN" | "LOCATION_IN_USE" | "CATEGORY_HAS_SKUS" | "CATALOG_CODE_TAKEN" | "CATALOG_ITEM_ARCHIVED" | "CATALOG_ITEM_PROTECTED" | "BASKET_CODE_TAKEN" | "BASKET_ARCHIVED" | "BASKET_NO_ACTIVE_VERSION" | "BASKET_NOTHING_TO_COLLECT" | "WAVE_CLOSED" | "TASK_ASSIGNMENT_CONFLICT" | "QUEUE_JOB_NOT_FAILED" | "ASSIGNMENT_OPERATOR_NOT_ELIGIBLE" | "IMPORT_HAS_ERRORS" | "IMPORT_ALREADY_APPLIED" | "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED" | "IMPORT_FILE_INVALID" | "EXPORT_NOTHING_TO_EXPORT" | "GONE" | "INVITE_EXPIRED" | "PAYLOAD_TOO_LARGE" | "VALIDATION_FAILED" | "IDEMPOTENCY_KEY_REUSED" | "PASSWORD_POLICY_VIOLATION" | "LOCATION_ARCHIVED" | "STORE_PAIR_REGION_MISMATCH" | "PARAMETER_VALUE_INVALID" | "TOO_MANY_REQUESTS" | "AUTH_LOCKED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "OPERATOR_HAS_ACTIVE_TASK" | "TASK_NOT_LOCKED_BY_YOU" | "TASK_NOT_AVAILABLE" | "ROW_LOCKED_BY_OFFICE" | "PHOTO_FILE_INVALID" | "PHOTO_LINK_INVALID" | "METRIC_FORMULA_INVALID" | "METRIC_CODE_TAKEN";
         };
         /** @description Волна, закрытая по сроку. */
         SchedulerTickClosedWave: {
@@ -37109,6 +37180,102 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description `EXPORT_NOTHING_TO_EXPORT` — Выгружать нечего: в этом сборе ещё нет маркетов с подходящими ценами. Утвердите маркеты в «Проверке» или выберите другой сбор. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportsPreview: {
+        parameters: {
+            query: {
+                /** @description Сбор, который собираются выгрузить. */
+                wave_id: string;
+                /** @description Только этот регион. Не передан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Маркеты сбора и срок временных ссылок. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportPreview"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
             422: {
                 headers: {
@@ -37382,7 +37549,11 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите. */
+            /**
+             * @description `CONFLICT` — Конфликт данных. Обновите страницу и повторите.
+             *
+             *     `EXPORT_NOTHING_TO_EXPORT` — Выгружать нечего: в этом сборе ещё нет маркетов с подходящими ценами. Утвердите маркеты в «Проверке» или выберите другой сбор.
+             */
             409: {
                 headers: {
                     [name: string]: unknown;

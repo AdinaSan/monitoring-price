@@ -66,6 +66,7 @@ describe('Indexes: several collections of a basket in one ISO week (e2e)', () =>
     const week = await byBasket(official);
     expect(week.shown_wave_ids).toEqual([waveId]);
     expect(week.items).toHaveLength(1);
+    expect(week.awaiting_approval).toEqual([]);
     const [item] = week.items;
     expect(item).toMatchObject({
       wave_id: waveId,
@@ -156,6 +157,31 @@ describe('Indexes: several collections of a basket in one ISO week (e2e)', () =>
       expect(week.waves).toHaveLength(2);
       expect(week.items).toEqual([]);
       expect(week.shown_wave_ids).toEqual([current.waveId]);
+    });
+
+    it('a chain without approved stores is listed as awaiting approval, not lost', async () => {
+      const path = '/indexes/baskets?iso_year=2026&number=51';
+      const week = BasketIndexesSchema.parse(await getOk(t, path));
+      expect(week.awaiting_approval).toHaveLength(1);
+      expect(week.awaiting_approval[0]).toMatchObject({
+        basket_id: t.fixture.basketId,
+        markets: 1,
+      });
+      const draft = BasketIndexesSchema.parse(
+        await getOk(t, `${path}&official=false`),
+      );
+      expect(draft.awaiting_approval).toEqual([]);
+      expect(draft.items[0]?.chain_id).toBe(
+        week.awaiting_approval[0]?.chain_id,
+      );
+      // W50 собрана только в Ташкенте: в другом регионе ждать нечего.
+      const other = BasketIndexesSchema.parse(
+        await getOk(
+          t,
+          `/indexes/baskets?iso_year=2026&number=50&region_id=${t.ctx.fixtures.regions.samarkand}`,
+        ),
+      );
+      expect(other.awaiting_approval).toEqual([]);
     });
 
     it('`limit` counts weeks, not collections', async () => {
