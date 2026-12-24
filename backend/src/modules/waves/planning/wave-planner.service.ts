@@ -90,7 +90,13 @@ export class WavePlanner {
     const rows = await this.repository.candidates();
     return rows.flatMap((row) => {
       const input = planningInputOf(row);
-      if (input === null || blockersOf(row).length > 0) {
+      // Корзина по набору или списку без версии всё равно планируется: генератор соберёт
+      // версию из справочника (или пропустит сбор, если в наборе пусто).
+      const blockers = blockersOf(row).filter(
+        (blocker) =>
+          !(row.fromDirectory && blocker === WaveBlocker.NoActiveVersion),
+      );
+      if (input === null || blockers.length > 0) {
         return [];
       }
       const window = dueWindow(input, now, timeZone);

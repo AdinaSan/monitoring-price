@@ -51,7 +51,7 @@ describe("Загрузка справочника SKU", () => {
     await userEvent.setup().upload(input, xlsx("skus.xlsx"));
     const changes = await screen.findByRole("region", { name: t("sku_sets.changes_title") });
     expect(
-      within(changes).getByText(t("sku_sets.change", { added: 5, removed: 3, kept: 9 })),
+      within(changes).getByText(t("sku_sets.change", { added: 5, removed: 3, kept: 27 })),
     ).toBeVisible();
   });
 });

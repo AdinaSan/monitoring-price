@@ -1,4 +1,5 @@
 import { Banner, Button, toast } from "@pm/ui";
+import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { describeError, type ImportRowFilter } from "@/shared/api";
@@ -9,6 +10,7 @@ import type { ImportKind, ImportView } from "../model/import-view";
 import { ImportActionBar } from "./ImportActionBar";
 import { ImportColumnsInfo } from "./ImportColumnsInfo";
 import { ImportComparison } from "./ImportComparison";
+import { ImportCompetitorsInfo } from "./ImportCompetitorsInfo";
 import { ImportHistoryInfo } from "./ImportHistoryInfo";
 import { ImportPricingInfo } from "./ImportPricingInfo";
 import { ImportSetChanges } from "./ImportSetChanges";
@@ -20,7 +22,14 @@ const APPLY_LABEL = {
   basket: "xlsx_import.apply_basket",
   history: "xlsx_import.apply_history",
   pricing: "xlsx_import.apply",
-} as const satisfies Record<ImportKind["type"], string>;
+} as const satisfies Record<Exclude<ImportKind["type"], "competitor">, string>;
+
+/** Подпись «Применить»: у конкурентов — сколько маркетов добавится. */
+function applyLabel(t: TFunction, kind: ImportKind, view: ImportView): string {
+  if (kind.type !== "competitor") return t(APPLY_LABEL[kind.type]);
+  const count = view.competitors?.plan.new_stores ?? 0;
+  return count > 0 ? t("competitors.import_apply", { count }) : t("xlsx_import.apply");
+}
 
 type RestartCode = "IMPORT_OUTDATED" | "IMPORT_EXPIRED" | "IMPORT_DISCARDED";
 
@@ -93,6 +102,7 @@ export function ImportReportStep({ kind, importId, onApplied, onRestart }: Impor
       {view.history ? <ImportHistoryInfo info={view.history} /> : null}
       {view.setChanges ? <ImportSetChanges changes={view.setChanges} /> : null}
       {view.pricing ? <ImportPricingInfo info={view.pricing} /> : null}
+      {view.competitors ? <ImportCompetitorsInfo info={view.competitors} /> : null}
       <ImportColumnsInfo view={view} />
       <ImportRowsSection
         view={view}
@@ -108,7 +118,7 @@ export function ImportReportStep({ kind, importId, onApplied, onRestart }: Impor
       />
       <ImportActionBar
         canApply={view.canApply}
-        applyLabel={t(APPLY_LABEL[kind.type])}
+        applyLabel={applyLabel(t, kind, view)}
         applying={apply.isPending}
         busy={apply.isPending || discard.isPending}
         onApply={onApply}

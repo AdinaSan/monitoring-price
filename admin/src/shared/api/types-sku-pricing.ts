@@ -3,13 +3,9 @@ import type { components, operations } from "@pm/api-client";
 type Schemas = components["schemas"];
 
 // ── Наборы SKU ──
-export type SkuSet = Schemas["SkuSet"];
 export type SkuSetsOverview = Schemas["SkuSetsOverview"];
 export type SkuSetSummary = SkuSetsOverview["items"][number];
 export type SkuSetChange = NonNullable<Schemas["SkuImportSession"]["set_changes"]>[number];
-
-/** Наборы в порядке показа. */
-export const SKU_SETS = ["kvi", "skvi", "top", "first_price"] as const satisfies readonly SkuSet[];
 
 // ── «Цены и продажи»: цены наших магазинов и продажи SKU, одни на все корзины ──
 export type SkuPricingStatus = Schemas["SkuPricingStatus"];

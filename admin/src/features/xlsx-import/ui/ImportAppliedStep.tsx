@@ -2,7 +2,7 @@ import { appIcons, Button, EmptyState } from "@pm/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { basketPath, indexesHistoryPath, ourStoresTabPath, ROUTES } from "@/shared/config/routes";
+import { basketPath, indexesHistoryPath, ROUTES } from "@/shared/config/routes";
 import type { ImportKind, ImportView } from "../model/import-view";
 
 interface ImportAppliedStepProps {
@@ -31,6 +31,14 @@ function describe(t: TFunction, view: ImportView): string {
       .filter((part) => part !== null)
       .join(" ");
   }
+  const competitors = view.competitors?.result;
+  if (competitors) {
+    return t("competitors.import_applied", {
+      competitors: competitors.competitors_created,
+      stores: competitors.stores_created,
+      unchanged: competitors.unchanged,
+    });
+  }
   const result = view.basket?.result;
   if (result) {
     return t("xlsx_import.applied_basket", {
@@ -58,11 +66,13 @@ const OPEN_LABEL = {
   basket: "xlsx_import.open_basket",
   history: "xlsx_import.open_indexes",
   pricing: "sku_pricing.back",
+  competitor: "competitors.import_open",
 } as const satisfies Record<ImportKind["type"], string>;
 
 function openPath(kind: ImportKind): string {
   if (kind.type === "basket") return basketPath(kind.basketId);
-  if (kind.type === "pricing") return ourStoresTabPath;
+  if (kind.type === "pricing") return ROUTES.settingsOurStores;
+  if (kind.type === "competitor") return ROUTES.settingsCompetitors;
   return kind.type === "history" ? indexesHistoryPath : ROUTES.settingsSkus;
 }
 

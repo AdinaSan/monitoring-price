@@ -21,6 +21,7 @@ const CHAIN_COLUMNS = {
   id: chains.id,
   name: chains.name,
   kind: chains.kind,
+  pricesDiffer: chains.pricesDiffer,
   archivedAt: chains.archivedAt,
   /* Литеральные имена: в запросе по одной таблице Drizzle убирает квалификацию колонок. */
   storesCount: sql<number>`(select count(*)::int from stores s where s.chain_id = "chains"."id" and s.archived_at is null)`,
@@ -42,6 +43,7 @@ export interface ChainListFilter {
 export interface ChainValues {
   name: string;
   kind: ChainKind;
+  pricesDiffer: boolean;
   updatedBy: string;
 }
 
@@ -116,6 +118,11 @@ export class ChainsRepository {
       .where(and(eq(stores.chainId, chainId), isNull(stores.archivedAt)))
       .returning({ id: stores.id });
     return rows.map((row) => row.id);
+  }
+
+  /** Конкуренты по id в порядке списка (вид, название). */
+  findMany(ids: readonly string[], executor: DbExecutor = this.db) {
+    return this.select(inArray(chains.id, [...ids]), executor);
   }
 
   transaction<T>(work: (tx: DbExecutor) => Promise<T>): Promise<T> {

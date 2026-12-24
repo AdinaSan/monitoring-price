@@ -64,6 +64,15 @@ export function ImportRowValues({ row }: { row: ImportRowView }) {
     );
   }
   if (row.pricing) return <PricingRowValues values={row.pricing} />;
+  if (row.competitor) {
+    const { kind, city, address, our_store_code: ourStore } = row.competitor;
+    const kindLabel = kind ? t(`locations.kind_${kind}`) : null;
+    return (
+      <span className="text-label text-text-secondary">
+        <MetaParts parts={[kindLabel, city, address, ourStore]} />
+      </span>
+    );
+  }
   if (row.sku) {
     const sets = row.sku.sets?.map((set) => t(`sku_sets.name_${set}`)).join(", ");
     return (

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { TFunction } from "i18next";
-import { ourStoresTabPath, ROUTES } from "../src/shared/config/routes";
+import { ROUTES } from "../src/shared/config/routes";
 import { ACCOUNTS, signIn } from "./support/session";
 
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -16,7 +16,7 @@ async function chooseFile(page: Page, name: string) {
 
 async function openPricingUpload(page: Page): Promise<TFunction> {
   const t = await signIn(page, ACCOUNTS.superadmin);
-  await page.goto(ourStoresTabPath);
+  await page.goto(ROUTES.settingsOurStores);
   await page.getByRole("link", { name: t("sku_pricing.upload") }).click();
   await expect(page).toHaveURL(new RegExp(ROUTES.settingsSkuPricingImport));
   return t;
@@ -76,7 +76,7 @@ test("файл с неизвестными кодами: коды списком
 
 test("карточка магазина: общие цены отдельно от цен из файла корзины", async ({ page }) => {
   const t = await signIn(page, ACCOUNTS.superadmin);
-  await page.goto(ourStoresTabPath);
+  await page.goto(ROUTES.settingsOurStores);
   await page.getByRole("button", { name: /^K097/ }).click();
   const sheet = page.getByRole("dialog");
   await expect(sheet.getByText(t("sku_pricing.shared_hint"))).toBeVisible();

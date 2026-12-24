@@ -1,6 +1,7 @@
 import type { components, operations } from "@pm/api-client";
 
 export * from "./types-baskets";
+export * from "./types-basket-setup";
 export * from "./types-assignments";
 export * from "./types-notifications";
 export * from "./types-metrics";
@@ -12,6 +13,7 @@ export * from "./types-widgets";
 export * from "./types-operator-profile";
 export * from "./types-indexes";
 export * from "./types-sku-pricing";
+export * from "./types-competitors";
 
 type Schemas = components["schemas"];
 

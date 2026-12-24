@@ -30,9 +30,9 @@ describe("Наборы в справочнике SKU", () => {
       "button",
       { name: new RegExp(`^${t("sku_sets.name_kvi")}`) },
     );
-    expect(kvi).toHaveTextContent(t("sku_sets.skus", { count: 12 }));
-    expect(kvi).toHaveTextContent(t("sku_sets.without_price", { count: 1 }));
-    expect(kvi).toHaveTextContent(t("sku_sets.without_sales", { count: 1 }));
+    expect(kvi).toHaveTextContent(t("sku_sets.skus", { count: 30 }));
+    expect(kvi).toHaveTextContent(t("sku_sets.without_price", { count: 3 }));
+    expect(kvi).toHaveTextContent(t("sku_sets.without_sales", { count: 2 }));
   });
 
   it("нажатие на набор и фильтр «Набор» уходят в GET /admin/skus", async () => {

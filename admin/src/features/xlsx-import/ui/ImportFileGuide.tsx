@@ -15,6 +15,7 @@ const LEAD = {
   sku: "xlsx_import.guide_lead_sku",
   basket: "xlsx_import.guide_lead_basket",
   history: "xlsx_import.guide_lead_history",
+  competitor: "xlsx_import.guide_lead_competitor",
   pricing: "sku_pricing.guide_lead",
 } as const satisfies Record<ImportType, string>;
 

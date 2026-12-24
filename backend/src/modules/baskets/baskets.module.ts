@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { BasketCompositionModule } from '../basket-composition/basket-composition.module';
+import { BasketSetupController } from './setup/basket-setup.controller';
+import { BasketSetupService } from './setup/basket-setup.service';
 import { TasksModule } from '../tasks/tasks.module';
 import { BasketCreationService } from './basket-creation.service';
 import { BasketLinksController } from './basket-links.controller';
@@ -20,12 +23,13 @@ import { RegionStoresService } from './region-stores/region-stores.service';
  * Версии корзины и импорт xlsx — BE-2.05. Волны по корзине — модуль waves.
  */
 @Module({
-  imports: [TasksModule],
+  imports: [TasksModule, BasketCompositionModule],
   controllers: [
     BasketsController,
     BasketLinksController,
     BasketOperatorsController,
     RegionStoresController,
+    BasketSetupController,
   ],
   providers: [
     BasketsRepository,
@@ -38,6 +42,7 @@ import { RegionStoresService } from './region-stores/region-stores.service';
     BasketLinksService,
     RegionStoresRepository,
     RegionStoresService,
+    BasketSetupService,
   ],
   exports: [BasketsService],
 })

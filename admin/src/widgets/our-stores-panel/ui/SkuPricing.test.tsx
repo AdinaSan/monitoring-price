@@ -19,7 +19,7 @@ describe("«Цены и продажи» в наших магазинах", () =
     expect(await within(block).findByText(/^Цены обновлены/)).toBeVisible();
     expect(within(block).getByText(/^Продажи обновлены/)).toBeVisible();
     expect(
-      within(block).getByText(new RegExp(t("sku_pricing.missing_price", { count: 2 }))),
+      within(block).getByText(new RegExp(t("sku_pricing.missing_price", { count: 3 }))),
     ).toBeVisible();
     expect(within(block).getByRole("link", { name: t("sku_pricing.upload") })).toHaveAttribute(
       "href",

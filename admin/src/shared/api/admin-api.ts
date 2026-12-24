@@ -19,9 +19,11 @@ import type {
   UsersQuery,
 } from "./types";
 import type { AssignmentsApi } from "./assignments-api";
+import type { BasketSetupApi } from "./basket-setup-api";
 import type { BasketsApi } from "./baskets-api";
 import type { CatalogApi } from "./catalog-api";
 import type { ImportsApi } from "./imports-api";
+import type { CompetitorsApi } from "./competitors-api";
 import type { LocationsApi } from "./locations-api";
 import type { MetricsApi } from "./metrics-api";
 import type { ReviewApi } from "./review-api";
@@ -44,9 +46,11 @@ export interface AdminApi
   extends
     CatalogApi,
     LocationsApi,
+    CompetitorsApi,
     SettingsApi,
     MetricsApi,
     BasketsApi,
+    BasketSetupApi,
     ImportsApi,
     AssignmentsApi,
     NotificationsApi,

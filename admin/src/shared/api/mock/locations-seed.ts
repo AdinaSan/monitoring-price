@@ -169,6 +169,7 @@ export function seedLocations(): LocationState {
     id: seedId(K_CHAIN, index + 1),
     name,
     kind,
+    pricesDiffer: false,
     archivedAt: null,
   }));
   const ourStores: OurStoreRow[] = OUR_ROWS.map(([code, name, city, address], index) => ({

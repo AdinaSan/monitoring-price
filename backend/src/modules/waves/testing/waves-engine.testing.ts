@@ -11,6 +11,10 @@ import {
 } from '../../../database/testing/pglite-database';
 import { AuditRepository } from '../../audit/audit.repository';
 import { AuditService } from '../../audit/audit.service';
+import { CompositionActionsService } from '../../basket-composition/composition-actions.service';
+import { CompositionRepository } from '../../basket-composition/composition.repository';
+import { CompositionService } from '../../basket-composition/composition.service';
+import { CompositionWriter } from '../../basket-composition/composition.writer';
 import { ParametersRepository } from '../../parameters/parameters.repository';
 import { ParametersService } from '../../parameters/parameters.service';
 import { BasketOperatorsDistributor } from '../../tasks/basket-operators/basket-operators.distributor';
@@ -40,6 +44,8 @@ export interface WavesEngine {
   tick: SchedulerTickService;
   notifier: WaveNotifier;
   events: DomainEventBus;
+  composition: CompositionService;
+  compositionActions: CompositionActionsService;
 }
 
 /** Движок волн (планировщик, генератор, срок) на PGlite с управляемыми часами — без Redis и HTTP. */
@@ -60,6 +66,10 @@ export async function createWavesEngine(now: Date): Promise<WavesEngine> {
       ParametersService,
       BasketOperatorsDistributor,
       TaskGenerator,
+      CompositionRepository,
+      CompositionWriter,
+      CompositionService,
+      CompositionActionsService,
       WavePlanningRepository,
       WavePlanner,
       WaveGenerationRepository,
@@ -82,5 +92,7 @@ export async function createWavesEngine(now: Date): Promise<WavesEngine> {
     tick: moduleRef.get(SchedulerTickService),
     notifier: moduleRef.get(WaveNotifier),
     events: moduleRef.get(DomainEventBus),
+    composition: moduleRef.get(CompositionService),
+    compositionActions: moduleRef.get(CompositionActionsService),
   };
 }

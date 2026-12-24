@@ -6,7 +6,8 @@ export type ImportType = ImportKind["type"];
 /**
  * Колонка файла для подсказки «Какой файл нужен». `header` — заголовок в xlsx, как его узнаёт
  * проверка файла на сервере (колонки парсера: sku-import.columns, basket-import.columns,
- * history-import.constants, sku-pricing.columns); он одинаков во всех языках интерфейса. `hint` — ключ i18n пояснения.
+ * history-import.constants, competitors-import.columns, sku-pricing.columns); он одинаков во всех языках
+ * интерфейса. `hint` — ключ i18n пояснения.
  */
 interface TemplateColumnSpec {
   readonly id: string;
@@ -173,6 +174,19 @@ export const TEMPLATE_COLUMNS = {
       header: "Закупочная цена",
       required: false,
       hint: "sku_pricing.guide_purchase_price",
+    },
+  ],
+  competitor: [
+    { id: "competitor", header: "Конкурент", required: true, hint: "competitors.guide_competitor" },
+    { id: "kind", header: "Вид", required: true, hint: "competitors.guide_kind" },
+    { id: "city", header: "Город", required: true, hint: "competitors.guide_city" },
+    { id: "store", header: "Маркет", required: true, hint: "competitors.guide_store" },
+    { id: "address", header: "Адрес", required: false, hint: "competitors.guide_address" },
+    {
+      id: "our_store_code",
+      header: "Наш магазин",
+      required: false,
+      hint: "competitors.guide_our_store",
     },
   ],
 } as const satisfies Readonly<Record<ImportType, readonly TemplateColumnSpec[]>>;

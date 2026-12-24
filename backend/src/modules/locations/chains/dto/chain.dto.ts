@@ -21,6 +21,7 @@ export const CHAIN_EXAMPLE = {
   id: '0194a1b2-0000-7000-8000-0000000000d1',
   name: 'Makro',
   kind: ChainKind.Chain,
+  prices_differ: false,
   archived_at: null,
   stores_count: 8,
 } as const;
@@ -34,6 +35,13 @@ export const ChainKindSchema = z
   .enum(ChainKind)
   .meta({ description: CHAIN_KIND_DESCRIPTION, example: ChainKind.Chain });
 
+/** `prices_differ` только у сети: базар сравнивается с парным нашим магазином. */
+export const PRICES_DIFFER_BAZAAR_MESSAGE = 'prices_differ is only for a chain';
+export const PRICES_DIFFER_FIELD = 'prices_differ';
+
+const PRICES_DIFFER_DESCRIPTION =
+  'В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`.';
+
 export const ChainSchema = z
   .object({
     id: z.uuid().meta({ description: 'Id сети.', example: CHAIN_EXAMPLE.id }),
@@ -43,6 +51,9 @@ export const ChainSchema = z
       example: 'Makro',
     }),
     kind: ChainKindSchema,
+    prices_differ: z
+      .boolean()
+      .meta({ description: PRICES_DIFFER_DESCRIPTION, example: false }),
     archived_at: archivedAtSchema,
     stores_count: z
       .int()
@@ -68,26 +79,50 @@ export const ListChainsQuerySchema = PaginationQuerySchema.extend({
 });
 export type ListChainsQuery = z.infer<typeof ListChainsQuerySchema>;
 
-export const CreateChainRequestSchema = z
-  .object({
-    name: nameField(
-      'Название сети или базара. Дубль — 409 `LOCATION_NAME_TAKEN`.',
-      'Makro',
-    ),
-    kind: ChainKindSchema,
-  })
-  .meta({
-    id: 'CreateChainRequest',
-    description: 'Новая сеть конкурентов или базар.',
-  });
+/** Поля конкурента без проверки сочетания — основа для создания, изменения и формы с маркетами. */
+export const ChainFieldsSchema = z.object({
+  name: nameField(
+    'Название сети или базара. Дубль — 409 `LOCATION_NAME_TAKEN`.',
+    'Makro',
+  ),
+  kind: ChainKindSchema,
+  prices_differ: z
+    .boolean()
+    .optional()
+    .meta({
+      description: `${PRICES_DIFFER_DESCRIPTION} \`true\` для базара — 422 \`VALIDATION_FAILED\`. Не передан при создании — \`false\`.`,
+      example: false,
+    }),
+});
+
+/** У базара признака «разные цены» нет. */
+export const pricesDifferFitsKind = (value: {
+  kind?: ChainKind;
+  prices_differ?: boolean;
+}): boolean =>
+  !(value.kind === ChainKind.Bazaar && value.prices_differ === true);
+
+export const PRICES_DIFFER_RULE = {
+  error: PRICES_DIFFER_BAZAAR_MESSAGE,
+  path: [PRICES_DIFFER_FIELD],
+};
+
+export const CreateChainRequestSchema = ChainFieldsSchema.refine(
+  pricesDifferFitsKind,
+  PRICES_DIFFER_RULE,
+).meta({
+  id: 'CreateChainRequest',
+  description: 'Новая сеть конкурентов или базар.',
+});
 export type CreateChainRequest = z.infer<typeof CreateChainRequestSchema>;
 
-export const UpdateChainRequestSchema = CreateChainRequestSchema.partial()
+export const UpdateChainRequestSchema = ChainFieldsSchema.partial()
   .refine(hasAnyField, { error: EMPTY_PATCH_MESSAGE })
+  .refine(pricesDifferFitsKind, PRICES_DIFFER_RULE)
   .meta({
     id: 'UpdateChainRequest',
     description:
-      'Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны.',
+      'Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны. Смена `kind` на `bazaar` сбрасывает `prices_differ` в `false`. Смена `prices_differ` пересматривает роли маркетов (см. описание эндпоинта).',
   });
 export type UpdateChainRequest = z.infer<typeof UpdateChainRequestSchema>;
 

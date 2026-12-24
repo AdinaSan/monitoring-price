@@ -73,10 +73,10 @@ const ROW_REPEATS = 3;
 /** Каждый третий SKU мока не состоит ни в одной корзине; у остальных — одна или две. */
 const BASKETS_COUNT_PERIOD = 3;
 
-/** KVI — первые 12 SKU, TOP — первые 4 из них и ещё 6, SKVI и First Price — по несколько; остальные без набора. */
+/** KVI — первые 30 SKU, TOP — 10 из них, SKVI и First Price — по несколько; остальные без набора. */
 const SET_RANGES: readonly (readonly [set: SkuSet, from: number, to: number])[] = [
-  ["kvi", 1, 12],
-  ["skvi", 13, 18],
+  ["kvi", 1, 30],
+  ["skvi", 31, 36],
   ["top", 1, 4],
   ["top", 19, 24],
   ["first_price", 20, 22],

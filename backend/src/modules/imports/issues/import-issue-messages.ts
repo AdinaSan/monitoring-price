@@ -32,7 +32,8 @@ const RU: Catalog = {
   [C.ManualSku]: 'SKU {code} добавлен вручную — загрузкой не меняется',
   [C.CategoryNotFound]: 'Категории {code} нет в справочнике',
   [C.CategoryArchived]: 'Категория {code} в архиве',
-  [C.OurStoreNotFound]: 'Магазина {code} нет в списке «Наши магазины»',
+  [C.OurStoreNotFound]:
+    'Нашего магазина {code} нет среди действующих — проверьте код в «Наших магазинах»',
   [C.OurStoreArchived]: 'Магазин {code} в архиве — восстановите его',
   [C.PurchasePriceMissing]: 'Нет закупочной цены — сохранится пустой',
   [C.SalesVolumeZero]: 'Объём продаж 0 — SKU не повлияет на PI',
@@ -53,6 +54,19 @@ const RU: Catalog = {
   [C.SkuSkipped]: 'SAP {code} нет в справочнике SKU — строка не загрузится',
   [C.CompetitorNotFound]:
     'Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся',
+  [C.CompetitorArchived]:
+    'Конкурент «{name}» в архиве — сначала верните его из архива',
+  [C.CompetitorKindMismatch]:
+    '«{header}»: у конкурента «{name}» другой вид — {expected}',
+  [C.CityNotFound]:
+    'Города «{name}» нет в справочнике — добавьте его в «Регионы и города»',
+  [C.CityAmbiguous]:
+    'Город «{name}» есть в нескольких регионах ({regions}) — добавьте этот маркет вручную',
+  [C.OurStoreOtherRegion]: 'Наш магазин {code} в другом регионе ({region})',
+  [C.StoreDuplicateInFile]:
+    'Маркет «{name}» повторяется (также в строке {first_row})',
+  [C.StoreArchived]:
+    'Маркет «{name}» уже есть, но в архиве — загрузка его не вернёт',
 };
 
 const UZ: Catalog = {
@@ -78,7 +92,8 @@ const UZ: Catalog = {
   [C.ManualSku]: 'SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi',
   [C.CategoryNotFound]: '{code} kategoriyasi maʼlumotnomada yöq',
   [C.CategoryArchived]: '{code} kategoriyasi arxivda',
-  [C.OurStoreNotFound]: '{code} dökoni «Bizning dökonlar» röyxatida yöq',
+  [C.OurStoreNotFound]:
+    '{code} dökonimiz faol dökonlar orasida yöq — kodni «Bizning dökonlar»da tekşiring',
   [C.OurStoreArchived]: '{code} dökoni arxivda — uni tiklang',
   [C.PurchasePriceMissing]: 'Xarid narxi yöq — böş saqlanadi',
   [C.SalesVolumeZero]: 'Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi',
@@ -100,6 +115,19 @@ const UZ: Catalog = {
   [C.SkuSkipped]: 'SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi',
   [C.CompetitorNotFound]:
     '«{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi',
+  [C.CompetitorArchived]:
+    '«{name}» raqobatçisi arxivda — avval uni arxivdan qaytaring',
+  [C.CompetitorKindMismatch]:
+    '«{header}»: «{name}» raqobatçisining turi boşqa — {expected}',
+  [C.CityNotFound]:
+    '«{name}» şahri maʼlumotnomada yöq — uni «Viloyatlar va şaharlar» bölimida qöşing',
+  [C.CityAmbiguous]:
+    '«{name}» şahri bir neça viloyatda bor ({regions}) — bu dökonni qölda qöşing',
+  [C.OurStoreOtherRegion]: '{code} dökonimiz boşqa viloyatda ({region})',
+  [C.StoreDuplicateInFile]:
+    '«{name}» dökoni takrorlangan ({first_row}-qatorda ham)',
+  [C.StoreArchived]:
+    '«{name}» dökoni bor, lekin arxivda — yuklaş uni qaytarmaydi',
 };
 
 const EN: Catalog = {
@@ -125,7 +153,8 @@ const EN: Catalog = {
   [C.ManualSku]: 'SKU {code} was added manually — uploads do not change it',
   [C.CategoryNotFound]: 'Category {code} is not in the catalogue',
   [C.CategoryArchived]: 'Category {code} is archived',
-  [C.OurStoreNotFound]: 'Store {code} is not in the “Our stores” list',
+  [C.OurStoreNotFound]:
+    'Our store {code} is not among the active stores — check the code in “Our stores”',
   [C.OurStoreArchived]: 'Store {code} is archived — restore it',
   [C.PurchasePriceMissing]: 'No purchase price — it will be stored empty',
   [C.SalesVolumeZero]: 'Sales volume is 0 — the SKU will not affect PI',
@@ -148,6 +177,18 @@ const EN: Catalog = {
     'SAP {code} is not in the SKU catalogue — the row will not be loaded',
   [C.CompetitorNotFound]:
     'Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded',
+  [C.CompetitorArchived]: 'Competitor “{name}” is archived — restore it first',
+  [C.CompetitorKindMismatch]:
+    '“{header}”: competitor “{name}” has another type — {expected}',
+  [C.CityNotFound]:
+    'City “{name}” is not in the directory — add it in “Regions and cities”',
+  [C.CityAmbiguous]:
+    'City “{name}” exists in several regions ({regions}) — add this store manually',
+  [C.OurStoreOtherRegion]: 'Our store {code} is in another region ({region})',
+  [C.StoreDuplicateInFile]:
+    'Store “{name}” is repeated (also in row {first_row})',
+  [C.StoreArchived]:
+    'Store “{name}” exists but is archived — the upload will not restore it',
 };
 
 export const IMPORT_ISSUE_MESSAGES: Readonly<Record<Locale, Catalog>> = {

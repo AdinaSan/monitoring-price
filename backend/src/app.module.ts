@@ -23,6 +23,7 @@ import { CategoriesModule } from './modules/categories/categories.module';
 import { SkusModule } from './modules/skus/skus.module';
 import { SkuImportModule } from './modules/sku-import/sku-import.module';
 import { SkuPricingModule } from './modules/sku-pricing/sku-pricing.module';
+import { CompetitorsImportModule } from './modules/competitors-import/competitors-import.module';
 import { PromoTypesModule } from './modules/promo-types/promo-types.module';
 import { BotStatusModule } from './modules/bot-status/bot-status.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
@@ -51,6 +52,7 @@ import { SessionsModule } from './modules/sessions/sessions.module';
 import { UsersModule } from './modules/users/users.module';
 import { RedisModule } from './redis/redis.module';
 // waves
+import { BasketCompositionModule } from './modules/basket-composition/basket-composition.module';
 import { BasketsModule } from './modules/baskets/baskets.module';
 import { BasketVersionsModule } from './modules/basket-versions/basket-versions.module';
 import { WavesModule } from './modules/waves/waves.module';
@@ -100,6 +102,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     SkusModule,
     SkuImportModule,
     SkuPricingModule,
+    CompetitorsImportModule,
     PromoTypesModule,
     NotificationTemplatesModule,
     BotStatusModule,
@@ -116,6 +119,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     WidgetsModule,
     OfficeMailModule,
     // waves
+    BasketCompositionModule,
     BasketsModule,
     BasketVersionsModule,
     WavesModule,

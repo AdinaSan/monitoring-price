@@ -1,7 +1,12 @@
 import type { AdminApi } from "@/shared/api/admin-api";
 import { delegateCatalog, delegateLocations, delegateSettings } from "@/shared/api/delegate";
-import { delegateBaskets, delegateImports } from "@/shared/api/delegate-baskets";
+import {
+  delegateBasketSetup,
+  delegateBaskets,
+  delegateImports,
+} from "@/shared/api/delegate-baskets";
 import { delegateAssignments } from "@/shared/api/delegate-assignments";
+import { delegateCompetitors } from "@/shared/api/delegate-competitors";
 import { delegateMetrics } from "@/shared/api/delegate-metrics";
 import { delegateReview } from "@/shared/api/delegate-review";
 import { delegateExports } from "@/shared/api/delegate-exports";
@@ -54,9 +59,11 @@ export const delegatingAdminApi: AdminApi = {
   restoreOperatorAccess: (id) => current.restoreOperatorAccess(id),
   ...delegateCatalog(() => Promise.resolve(current)),
   ...delegateLocations(() => Promise.resolve(current)),
+  ...delegateCompetitors(() => Promise.resolve(current)),
   ...delegateSettings(() => Promise.resolve(current)),
   ...delegateMetrics(() => Promise.resolve(current)),
   ...delegateBaskets(() => Promise.resolve(current)),
+  ...delegateBasketSetup(() => Promise.resolve(current)),
   ...delegateImports(() => Promise.resolve(current)),
   ...delegateAssignments(() => Promise.resolve(current)),
   ...delegateNotifications(() => Promise.resolve(current)),

@@ -48,6 +48,7 @@ export function useApplyImport(kind: ImportKind) {
       void client.invalidateQueries({ queryKey: ["catalog"] });
       void client.invalidateQueries({ queryKey: ["indexes"] });
       void client.invalidateQueries({ queryKey: ["sku-pricing"] });
+      void client.invalidateQueries({ queryKey: ["locations"] });
     },
   });
 }

@@ -12,6 +12,11 @@ import { ImportFileGuide } from "./ImportFileGuide";
 const CASES = [
   { type: "sku", method: "downloadSkuImportTemplate", file: "sku-import-template.xlsx" },
   { type: "basket", method: "downloadBasketImportTemplate", file: "basket-version-template.xlsx" },
+  {
+    type: "competitor",
+    method: "downloadCompetitorsImportTemplate",
+    file: "competitors-template.xlsx",
+  },
   { type: "history", method: "downloadHistoryImportTemplate", file: "history-wave-template.xlsx" },
 ] as const satisfies readonly { type: ImportType; method: string; file: string }[];
 

@@ -2,6 +2,8 @@ import type {
   BasketImportResult,
   BasketImportRow,
   BasketImportSession,
+  CompetitorImportRow,
+  CompetitorImportSession,
   HistoryCompetitor,
   HistoryImportResult,
   HistoryImportSession,
@@ -26,11 +28,12 @@ import type {
   SkuSetChange,
 } from "@/shared/api";
 
-/** Что загружаем: справочник SKU, новую версию конкретной корзины, прошлую волну или «Цены и продажи». */
+/** Что загружаем: справочник SKU, версию корзины, прошлую волну, конкурентов или «Цены и продажи». */
 export type ImportKind =
   | { type: "sku" }
   | { type: "basket"; basketId: string }
   | { type: "history" }
+  | { type: "competitor" }
   | { type: "pricing" };
 
 export interface ImportRowView {
@@ -45,6 +48,7 @@ export interface ImportRowView {
   basket: BasketImportRow["values"] | null;
   sku: SkuImportRow["values"] | null;
   history: HistoryImportValues | null;
+  competitor: CompetitorImportRow["values"] | null;
   pricing: SkuPricingImportRow["values"] | null;
 }
 
@@ -77,7 +81,10 @@ export interface BasketImportInfo {
   result: BasketImportResult | null;
 }
 
-/** Единый вид сессии загрузки для обоих видов: экран не знает, чей это файл. */
+/** Конкуренты: что создаст применение и итог после него. */
+export type CompetitorImportInfo = Pick<CompetitorImportSession, "plan" | "result">;
+
+/** Единый вид сессии загрузки для всех видов: экран не знает, чей это файл. */
 export interface ImportView {
   id: string;
   status: ImportStatus;
@@ -95,15 +102,26 @@ export interface ImportView {
   basket: BasketImportInfo | null;
   skuResult: SkuImportResult | null;
   history: HistoryImportInfo | null;
+  competitors: CompetitorImportInfo | null;
   pricing: PricingImportInfo | null;
   /** Изменения наборов SKU; `null` — не справочник или колонки «Набор» нет. */
   setChanges: SkuSetChange[] | null;
 }
 
-const NO_ROW_VALUES = { basket: null, sku: null, history: null, pricing: null } as const;
+const NO_ROW_VALUES = {
+  basket: null,
+  sku: null,
+  history: null,
+  competitor: null,
+  pricing: null,
+} as const;
 
 type AnySession =
-  SkuImportSession | BasketImportSession | HistoryImportSession | SkuPricingImportSession;
+  | SkuImportSession
+  | BasketImportSession
+  | HistoryImportSession
+  | CompetitorImportSession
+  | SkuPricingImportSession;
 
 /** Общая часть отчёта; блоки своего вида загрузки (`basket`, `history`, …) добавляет каждый `from*`. */
 function sessionView(session: AnySession) {
@@ -123,6 +141,7 @@ function sessionView(session: AnySession) {
     basket: null,
     skuResult: null,
     history: null,
+    competitors: null,
     pricing: null,
     setChanges: null,
   };
@@ -194,6 +213,24 @@ export function fromHistorySession(session: HistoryImportSession): ImportView {
       unknownCompetitors: session.unknown_competitors,
       result: session.result,
     },
+  };
+}
+
+export function fromCompetitorSession(session: CompetitorImportSession): ImportView {
+  return {
+    ...sessionView(session),
+    rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: String(row.row_number),
+      rowNumber: row.row_number,
+      key: null,
+      title: [row.values.competitor, row.values.store].filter(Boolean).join(" · "),
+      action: row.action,
+      status: row.status,
+      issues: row.issues,
+      competitor: row.values,
+    })),
+    competitors: { plan: session.plan, result: session.result },
   };
 }
 

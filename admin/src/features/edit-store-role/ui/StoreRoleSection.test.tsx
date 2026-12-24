@@ -1,16 +1,19 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StoresPanel } from "@/widgets/stores-panel/ui/StoresPanel";
+import { CompetitorsPanel } from "@/widgets/competitors-panel";
 import { currentTestAdminApi } from "@/test/api-double";
+import { openCompetitor } from "@/test/competitors";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
 import { useMobileViewport } from "@/test/viewport";
 
+const CHAIN = "Сеть А";
 const PRIMARY = "Сеть А · Самарканд";
 const RESERVE = "Сеть А · Каттакурган";
 
 async function openCard(user: ReturnType<typeof userEvent.setup>, name: string) {
+  await openCompetitor(user, CHAIN);
   await user.click(await screen.findByRole("button", { name }));
   return screen.findByRole("dialog");
 }
@@ -22,17 +25,18 @@ async function storeByName(name: string) {
 }
 
 describe("Маркеты: роль в сети и регионе", () => {
-  it("в списке у маркетов виден тег роли: основной и резервный с режимом", async () => {
-    await renderSettingsScreen(<StoresPanel />);
-    await screen.findByRole("button", { name: RESERVE });
-    expect(screen.getAllByText(t("locations.role_primary")).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(t("locations.role_reserve_missing_only"))).toHaveLength(1);
+  it("в карточке запасного виден тег роли с режимом", async () => {
+    await renderSettingsScreen(<CompetitorsPanel />);
+    const dialog = await openCard(userEvent.setup(), RESERVE);
+    expect(
+      await within(dialog).findByText(t("locations.role_reserve_missing_only")),
+    ).toBeInTheDocument();
   });
 
   it("основной становится резервным без подтверждения; режим уходит в запрос", async () => {
     useMobileViewport();
     const set = vi.spyOn(currentTestAdminApi(), "setStoreRole");
-    await renderSettingsScreen(<StoresPanel />);
+    await renderSettingsScreen(<CompetitorsPanel />);
     const user = userEvent.setup();
     const dialog = await openCard(user, RESERVE);
     await user.click(
@@ -53,7 +57,7 @@ describe("Маркеты: роль в сети и регионе", () => {
     useMobileViewport();
     const api = currentTestAdminApi();
     const set = vi.spyOn(api, "setStoreRole");
-    await renderSettingsScreen(<StoresPanel />);
+    await renderSettingsScreen(<CompetitorsPanel />);
     const user = userEvent.setup();
     const dialog = await openCard(user, RESERVE);
     await user.click(
@@ -82,7 +86,7 @@ describe("Маркеты: роль в сети и регионе", () => {
   });
 
   it("только просмотр: роль видна, кнопки сохранения нет", async () => {
-    await renderSettingsScreen(<StoresPanel />, READ_ONLY_LOGIN);
+    await renderSettingsScreen(<CompetitorsPanel />, READ_ONLY_LOGIN);
     const user = userEvent.setup();
     const dialog = await openCard(user, RESERVE);
     expect(await within(dialog).findByText(t("locations.role_title"))).toBeInTheDocument();
@@ -92,7 +96,7 @@ describe("Маркеты: роль в сети и регионе", () => {
 
 describe("API мока: роль маркета", () => {
   it("режим у основного отклоняется (422), архивный маркет — LOCATION_ARCHIVED", async () => {
-    await renderSettingsScreen(<StoresPanel />);
+    await renderSettingsScreen(<CompetitorsPanel />);
     const api = currentTestAdminApi();
     const store = await storeByName(PRIMARY);
     await expect(

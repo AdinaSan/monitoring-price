@@ -10,7 +10,6 @@ import {
   IDS_QUERY_MAX,
   type Chain,
   type ChainsQuery,
-  type CreateChainRequest,
   type UpdateChainRequest,
 } from "@/shared/api";
 import { chunk } from "@/shared/lib/chunk";
@@ -33,14 +32,6 @@ export function useChainsByIds(ids: readonly string[]): Chain[] {
       return { queryKey: locationKeys.chains(query), queryFn: () => adminApi.listChains(query) };
     }),
     combine: (results) => results.flatMap((result) => result.data?.items ?? []),
-  });
-}
-
-export function useCreateChain() {
-  const client = useQueryClient();
-  return useMutation<Chain, Error, CreateChainRequest>({
-    mutationFn: (body) => adminApi.createChain(body),
-    onSuccess: () => client.invalidateQueries({ queryKey: locationKeys.all }),
   });
 }
 

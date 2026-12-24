@@ -27,7 +27,8 @@ export const priceKey = (ourStoreId: string, skuId: string) => `${ourStoreId}:${
 
 const SEED_UPDATED_AT = "2026-12-05T08:30:00.000Z";
 const SEED_PERIOD = { periodFrom: "2026-11-25", periodTo: "2026-12-05" };
-const SEEDED_SKUS = 30;
+/** Цены и продажи есть у всех SKU из наборов (`SET_RANGES` в catalog-seed), кроме нескольких. */
+const SEEDED_SKUS = 36;
 /** Каждый десятый из первых SKU — без цены, каждый одиннадцатый — без продаж. */
 const NO_PRICE_PERIOD = 10;
 const NO_SALES_PERIOD = 11;

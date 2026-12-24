@@ -16,9 +16,14 @@ export const ROUTES = {
   settingsBasketImport: "/settings/baskets/:id/import",
   settingsSkus: "/settings/skus",
   settingsSkusImport: "/settings/skus/import",
-  settingsLocations: "/settings/locations",
+  settingsCompetitors: "/settings/competitors",
+  settingsCompetitorsImport: "/settings/competitors/import",
+  settingsOurStores: "/settings/our-stores",
   /** Загрузка «Цены и продажи» — одного файла на все корзины. */
-  settingsSkuPricingImport: "/settings/locations/prices-import",
+  settingsSkuPricingImport: "/settings/our-stores/import",
+  settingsRegions: "/settings/regions",
+  /** Прежний экран «Маркеты и регионы»: перенаправляет на новые разделы по `?tab=`. */
+  settingsLocations: "/settings/locations",
   settingsParameters: "/settings/parameters",
   settingsMetrics: "/settings/metrics",
   settingsRoles: "/settings/roles",
@@ -52,9 +57,6 @@ export const operatorsTabPath = `${ROUTES.settingsRoles}?tab=operators`;
 /** Адрес корзины и экрана загрузки её версии. */
 export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;
 export const basketImportPath = (id: string): string => `${basketPath(id)}/import`;
-
-/** «Наши магазины» внутри «Маркеты и регионы». */
-export const ourStoresTabPath = `${ROUTES.settingsLocations}?tab=ours`;
 
 /** «Индексы» на вкладке прошлых волн. */
 export const indexesHistoryPath = `${ROUTES.indexes}?tab=history`;

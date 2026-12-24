@@ -3,15 +3,10 @@ import { matchesArchive, matchesText, paginate } from "./common";
 import { requireSuper, requireUser, type MockContext } from "./context";
 import { notFoundError } from "./errors";
 import { assertRegionAllowed, cityVisible } from "./locations-scope";
-import {
-  findCity,
-  viewStore,
-  viewStoreItem,
-  type LocationState,
-  type StoreRow,
-} from "./locations-state";
-import { locationArchivedError, pairRegionMismatchError } from "./settings-errors";
-import { applyStoreRole, initialRole } from "./store-role";
+import { viewStore, viewStoreItem, type LocationState, type StoreRow } from "./locations-state";
+import { locationArchivedError } from "./settings-errors";
+import { createStoreChecks, insertStore } from "./store-checks";
+import { applyStoreRole, settleRole } from "./store-role";
 import { validationError } from "./staff-validation";
 
 type StoreHandlers = Pick<
@@ -36,36 +31,8 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
     if (!found) throw notFoundError();
     return found;
   };
-  const regionOfCity = (cityId: string) => findCity(state, cityId)?.regionId;
-  const assertNamed = (name: string | undefined) => {
-    if (name?.trim() === "") {
-      throw validationError([{ path: "name", code: "invalid", message: "Required" }]);
-    }
-  };
-  const assertCityActive = (cityId: string) => {
-    const city = findCity(state, cityId);
-    if (!city) throw validationError([{ path: "city_id", code: "invalid", message: "Unknown" }]);
-    if (city.archivedAt !== null) throw locationArchivedError();
-  };
-  const assertChainActive = (chainId: string) => {
-    const chain = state.chains.find((item) => item.id === chainId);
-    if (!chain) throw validationError([{ path: "chain_id", code: "invalid", message: "Unknown" }]);
-    if (chain.archivedAt !== null) throw locationArchivedError();
-  };
-  const assertPair = (store: StoreRow, ourStoreId: string) => {
-    const our = state.ourStores.find((item) => item.id === ourStoreId);
-    if (!our) throw notFoundError();
-    if (our.archivedAt !== null) throw locationArchivedError();
-    const storeRegion = regionOfCity(store.cityId);
-    const ourRegion = regionOfCity(our.cityId);
-    if (storeRegion !== ourRegion) {
-      throw pairRegionMismatchError({
-        our_store_id: ourStoreId,
-        store_region_id: storeRegion ?? null,
-        our_store_region_id: ourRegion ?? null,
-      });
-    }
-  };
+  const { regionOfCity, assertNamed, assertCityActive, assertChainActive, assertPair } =
+    createStoreChecks(state);
 
   return {
     listStores: async (query) => {
@@ -103,21 +70,14 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
       assertNamed(body.name);
       assertChainActive(body.chain_id);
       assertCityActive(body.city_id);
-      const row: StoreRow = {
-        id: ctx.nextId(),
+      if (body.our_store_id) assertPair(body.city_id, body.our_store_id);
+      const row = insertStore(state, ctx.nextId(), {
         chainId: body.chain_id,
         cityId: body.city_id,
         name: body.name,
         address: body.address ?? "",
-        ourStoreId: null,
-        role: "primary",
-        reserveMode: null,
-        archivedAt: null,
-      };
-      Object.assign(row, initialRole(state, row));
-      if (body.our_store_id) assertPair(row, body.our_store_id);
-      row.ourStoreId = body.our_store_id ?? null;
-      state.stores.push(row);
+        ourStoreId: body.our_store_id ?? null,
+      });
       return viewStore(state, row);
     },
     updateStore: async (id, body) => {
@@ -127,12 +87,15 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
       const row = find(id);
       if (body.chain_id) assertChainActive(body.chain_id);
       if (body.city_id) assertCityActive(body.city_id);
+      const place = `${row.chainId} ${regionOfCity(row.cityId) ?? ""}`;
       Object.assign(row, {
         ...(body.chain_id ? { chainId: body.chain_id } : {}),
         ...(body.city_id ? { cityId: body.city_id } : {}),
         ...(body.name === undefined ? {} : { name: body.name }),
         ...(body.address === undefined ? {} : { address: body.address }),
       });
+      const moved = place !== `${row.chainId} ${regionOfCity(row.cityId) ?? ""}`;
+      if (moved && row.archivedAt === null) settleRole(state, row);
       return viewStore(state, row);
     },
     archiveStore: async (id) => {
@@ -149,6 +112,7 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
       assertChainActive(row.chainId);
       assertCityActive(row.cityId);
       row.archivedAt = null;
+      settleRole(state, row);
       return viewStore(state, row);
     },
     pairStore: async (id, ourStoreId) => {
@@ -156,7 +120,7 @@ export function createStoreHandlers(ctx: MockContext, state: LocationState): Sto
       requireSuper(ctx);
       const row = find(id);
       if (row.archivedAt !== null) throw locationArchivedError();
-      assertPair(row, ourStoreId);
+      assertPair(row.cityId, ourStoreId);
       row.ourStoreId = ourStoreId;
       return viewStore(state, row);
     },

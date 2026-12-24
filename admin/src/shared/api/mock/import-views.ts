@@ -2,6 +2,7 @@ import type {
   BasketImportRow,
   BasketImportSession,
   ImportCounts,
+  ImportIssue,
   ImportRowFilter,
   SkuImportSession,
 } from "../types";
@@ -11,7 +12,13 @@ import { activeVersion } from "./baskets-views";
 import { paginate } from "./common";
 import { BASKET_COLUMNS, SKU_COLUMNS } from "./import-simulation";
 
-export function countsOf(record: MockImport): ImportCounts {
+type CountedRow = Pick<MockImportRow, "action" | "status" | "issues">;
+
+/** Счётчики отчёта по строкам и замечаниям к файлу; годится для любого вида загрузки. */
+export function countsOf(record: {
+  rows: readonly CountedRow[];
+  fileIssues: readonly ImportIssue[];
+}): ImportCounts {
   const rows = record.rows;
   const fileWarnings = record.fileIssues.filter((item) => item.severity === "warning").length;
   const sum = (severity: "error" | "warning") =>
@@ -61,7 +68,7 @@ const common = (record: MockImport) => ({
 
 /** Как изменятся наборы, если применить файл мока. */
 const MOCK_SET_CHANGES: SkuImportSession["set_changes"] = [
-  { set: "kvi", added: 5, removed: 3, kept: 9 },
+  { set: "kvi", added: 5, removed: 3, kept: 27 },
   { set: "skvi", added: 0, removed: 0, kept: 6 },
   { set: "top", added: 2, removed: 0, kept: 8 },
   { set: "first_price", added: 0, removed: 1, kept: 2 },

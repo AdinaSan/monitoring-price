@@ -9,13 +9,8 @@ export {
   useUpdateCity,
   useUpdateRegion,
 } from "./api/use-regions-cities";
-export {
-  useChains,
-  useChainsByIds,
-  useCreateChain,
-  useSetChainArchived,
-  useUpdateChain,
-} from "./api/use-chains";
+export { useChains, useChainsByIds, useSetChainArchived, useUpdateChain } from "./api/use-chains";
+export { useAddCompetitorStores, useCompetitors, useCreateCompetitor } from "./api/use-competitors";
 export {
   useCreateStore,
   useSetStoreArchived,

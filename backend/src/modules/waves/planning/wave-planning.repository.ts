@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, desc, eq, inArray, type SQL } from 'drizzle-orm';
-import { BasketVersionStatus } from '../../../common/enums';
+import { BasketComposition, BasketVersionStatus } from '../../../common/enums';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database } from '../../../database/database.types';
 import {
@@ -21,6 +21,8 @@ export interface BasketPlanningRow {
   archived: boolean;
   schedule: ScheduleRow | null;
   activeVersionId: string | null;
+  /** Состав по набору или списку: версия собирается из справочника перед сбором. */
+  fromDirectory: boolean;
   lastWave: LastWave | null;
   /** Маркетов, которые получат задание (правила TaskGenerator). */
   collectableStores: number;
@@ -43,6 +45,7 @@ export class WavePlanningRepository {
           basketId: baskets.id,
           code: baskets.code,
           archivedAt: baskets.archivedAt,
+          composition: baskets.composition,
           schedule: basketSchedules,
           activeVersionId: basketVersions.id,
         })
@@ -66,6 +69,7 @@ export class WavePlanningRepository {
       archived: row.archivedAt !== null,
       schedule: row.schedule,
       activeVersionId: row.activeVersionId,
+      fromDirectory: row.composition !== BasketComposition.File,
       lastWave: lastWaves.get(row.basketId) ?? null,
       collectableStores: coverage.get(row.basketId)?.collectableStores ?? 0,
     }));

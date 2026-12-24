@@ -31,6 +31,9 @@ export function toBasket(
     id: basket.id,
     code: basket.code,
     name: basket.name,
+    kind: basket.kind,
+    composition: basket.composition,
+    set_code: basket.setCode,
     description: basket.description,
     owner:
       basket.ownerId === null || record.ownerName === null

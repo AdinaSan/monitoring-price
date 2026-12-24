@@ -2,10 +2,12 @@ import type { ApiClient } from "@pm/api-client";
 import type { AdminApi } from "../admin-api";
 import { requireData } from "../client";
 import { createRealAssignmentsApi } from "./real-assignments-api";
+import { createRealBasketSetupApi } from "./real-basket-setup-api";
 import { createRealBasketsApi } from "./real-baskets-api";
 import { createRealCatalogApi } from "./real-catalog-api";
 import { createRealImportsApi } from "./real-imports-api";
 import { createRealSkuPricingApi } from "./real-sku-pricing-api";
+import { createRealCompetitorsApi } from "./real-competitors-api";
 import { createRealLocationsApi } from "./real-locations-api";
 import { createRealMetricsApi } from "./real-metrics-api";
 import { createRealReviewApi } from "./real-review-api";
@@ -90,9 +92,11 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
       ),
     ...createRealCatalogApi(api),
     ...createRealLocationsApi(api),
+    ...createRealCompetitorsApi(api),
     ...createRealSettingsApi(api),
     ...createRealMetricsApi(api),
     ...createRealBasketsApi(api),
+    ...createRealBasketSetupApi(api),
     ...createRealImportsApi(api),
     ...createRealSkuPricingApi(api),
     ...createRealAssignmentsApi(api),

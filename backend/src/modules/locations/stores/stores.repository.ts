@@ -8,12 +8,11 @@ import {
   inArray,
   isNotNull,
   isNull,
-  ne,
   or,
   type SQL,
   sql,
 } from 'drizzle-orm';
-import { type ChainKind, ReserveMode, StoreRole } from '../../../common/enums';
+import type { ChainKind, ReserveMode, StoreRole } from '../../../common/enums';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database, DbExecutor } from '../../../database/database.types';
 import {
@@ -74,8 +73,8 @@ export interface StoreValues {
   name: string;
   address: string | null;
   ourStoreId: string | null;
-  role?: StoreRole;
-  reserveMode?: ReserveMode | null;
+  role: StoreRole;
+  reserveMode: ReserveMode | null;
   updatedBy: string;
 }
 
@@ -120,6 +119,11 @@ export class StoresRepository {
   async find(id: string, executor: DbExecutor = this.db) {
     const [row] = await this.select(eq(stores.id, id), executor);
     return row;
+  }
+
+  /** Маркеты по id в порядке списка (регион, сеть, название). */
+  findMany(ids: readonly string[], executor: DbExecutor = this.db) {
+    return this.select(inArray(stores.id, [...ids]), executor);
   }
 
   async findChain(id: string) {
@@ -214,43 +218,5 @@ export class StoresRepository {
         asc(stores.name),
         asc(stores.id),
       );
-  }
-
-  /** Другие действующие основные маркеты той же сети в регионе (BE-2.18). */
-  async primaryPeers(
-    store: { id: string; chainId: string; regionId: string },
-    executor: DbExecutor,
-  ): Promise<string[]> {
-    const rows = await executor
-      .select({ id: stores.id })
-      .from(stores)
-      .innerJoin(cities, eq(cities.id, stores.cityId))
-      .where(
-        and(
-          eq(stores.chainId, store.chainId),
-          eq(cities.regionId, store.regionId),
-          eq(stores.role, StoreRole.Primary),
-          isNull(stores.archivedAt),
-          ne(stores.id, store.id),
-        ),
-      );
-    return rows.map((row) => row.id);
-  }
-
-  /** Перевод основных маркетов в резервные (режим по умолчанию — только недостающие). */
-  async demote(
-    ids: readonly string[],
-    updatedBy: string,
-    executor: DbExecutor,
-  ): Promise<void> {
-    if (ids.length === 0) return;
-    await executor
-      .update(stores)
-      .set({
-        role: StoreRole.Reserve,
-        reserveMode: ReserveMode.MissingOnly,
-        updatedBy,
-      })
-      .where(inArray(stores.id, [...ids]));
   }
 }

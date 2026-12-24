@@ -9,6 +9,7 @@ const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.s
 export const MOCK_TEMPLATE_NAMES = {
   sku: MOCK_TEMPLATE_NAME,
   basket: "basket-version-template.xlsx",
+  competitor: "competitors-template.xlsx",
   history: "history-wave-template.xlsx",
   pricing: "prices-and-sales-template.xlsx",
 } as const;

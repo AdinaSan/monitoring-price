@@ -5,10 +5,8 @@ import { notFoundError } from "./errors";
 import { visibleRegionIds, assertRegionAllowed } from "./locations-scope";
 import {
   findCity,
-  viewChain,
   viewCity,
   viewRegion,
-  type ChainRow,
   type CityRow,
   type LocationState,
 } from "./locations-state";
@@ -20,7 +18,7 @@ import {
 } from "./settings-errors";
 import { validationError } from "./staff-validation";
 
-type RegionCityChainHandlers = Pick<
+type RegionCityHandlers = Pick<
   AdminApi,
   | "listRegionsAdmin"
   | "createRegion"
@@ -32,24 +30,16 @@ type RegionCityChainHandlers = Pick<
   | "updateCity"
   | "archiveCity"
   | "restoreCity"
-  | "listChains"
-  | "createChain"
-  | "updateChain"
-  | "archiveChain"
-  | "restoreChain"
 >;
 
-function requireName(value: string | undefined, path: string): void {
+export function requireName(value: string | undefined, path: string): void {
   if (value?.trim() === "") {
     throw validationError([{ path, code: "invalid", message: "Required" }]);
   }
 }
 
-/** Регионы, города, сети и базары (`/admin/regions|cities|chains`): счётчики, архив, ограничения на архивацию. */
-export function createLocationHandlers(
-  ctx: MockContext,
-  state: LocationState,
-): RegionCityChainHandlers {
+/** Регионы и города (`/admin/regions|cities`): счётчики, архив, ограничения на архивацию. */
+export function createLocationHandlers(ctx: MockContext, state: LocationState): RegionCityHandlers {
   const findRegion = (id: string) => {
     const found = state.regions.find((item) => item.id === id);
     if (!found) throw notFoundError();
@@ -57,11 +47,6 @@ export function createLocationHandlers(
   };
   const findCityRow = (id: string): CityRow => {
     const found = findCity(state, id);
-    if (!found) throw notFoundError();
-    return found;
-  };
-  const findChain = (id: string): ChainRow => {
-    const found = state.chains.find((item) => item.id === id);
     if (!found) throw notFoundError();
     return found;
   };
@@ -184,52 +169,6 @@ export function createLocationHandlers(
       if (findRegion(row.regionId).archived_at !== null) throw locationArchivedError();
       row.archivedAt = null;
       return viewCity(state, row);
-    },
-
-    listChains: async (query) => {
-      await ctx.pause();
-      requireUser(ctx);
-      const found = state.chains
-        .filter((chain) => matchesArchive(chain.archivedAt, query.status))
-        .filter((chain) => !query.kind || chain.kind === query.kind)
-        .filter((chain) => !query.ids || query.ids.split(",").includes(chain.id))
-        .filter((chain) => matchesText(query.q, chain.name))
-        .map((chain) => viewChain(state, chain));
-      return paginate(found, query.page, query.page_size);
-    },
-    createChain: async (body) => {
-      await ctx.pause();
-      requireSuper(ctx);
-      requireName(body.name, "name");
-      if (state.chains.some((chain) => chain.name === body.name)) {
-        throw locationNameTakenError("chain", "name");
-      }
-      const row: ChainRow = { id: ctx.nextId(), ...body, archivedAt: null };
-      state.chains.push(row);
-      return viewChain(state, row);
-    },
-    updateChain: async (id, body) => {
-      await ctx.pause();
-      requireSuper(ctx);
-      requireName(body.name, "name");
-      return viewChain(state, Object.assign(findChain(id), body));
-    },
-    archiveChain: async (id) => {
-      await ctx.pause();
-      requireSuper(ctx);
-      const row = findChain(id);
-      row.archivedAt = archivedAt(true);
-      for (const store of state.stores) {
-        if (store.chainId === id) store.archivedAt = row.archivedAt;
-      }
-      return viewChain(state, row);
-    },
-    restoreChain: async (id) => {
-      await ctx.pause();
-      requireSuper(ctx);
-      const row = findChain(id);
-      row.archivedAt = null;
-      return viewChain(state, row);
     },
   };
 }
