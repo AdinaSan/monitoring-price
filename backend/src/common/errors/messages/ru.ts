@@ -85,6 +85,9 @@ export const ERROR_MESSAGES_RU: Record<ErrorCode, string> = {
   IMPORT_DISCARDED: 'Загрузка отменена. Загрузите файл снова.',
   IMPORT_FILE_INVALID:
     'Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки.',
+  // exports
+  EXPORT_NOTHING_TO_EXPORT:
+    'Выгружать нечего: в этом сборе ещё нет маркетов с подходящими ценами. Утвердите маркеты в «Проверке» или выберите другой сбор.',
   // locks
   OPERATOR_HAS_ACTIVE_TASK:
     'У вас уже есть маркет в работе. Сначала освободите его.',

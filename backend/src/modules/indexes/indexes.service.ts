@@ -4,7 +4,7 @@ import { SliceDimension } from '../pi/domain/metric-slices';
 import { WaveWeeksService } from '../wave-weeks/wave-weeks.service';
 import { comparisonFormulas, indexFormulas } from './domain/index-metrics';
 import { comparisonItems, indexItems } from './domain/index-items';
-import type { IndexWave } from './domain/index-wave';
+import { type IndexWave, WaveSource } from './domain/index-wave';
 import { shownWave } from './domain/week-candidates';
 import {
   type CategoryReportDto,
@@ -20,7 +20,7 @@ import {
   IndexSlice,
 } from './dto/index-report.dto';
 import { appliedOf, formulaOf, optionsOf, valuesOf } from './index-response';
-import { IndexRowsService } from './index-rows.service';
+import { IndexRowsService, type RowsOptions } from './index-rows.service';
 import { IndexWavesRepository } from './index-waves.repository';
 import { IndexWeeksService } from './index-weeks.service';
 
@@ -107,6 +107,7 @@ export class IndexesService {
         waves: [],
         shown_wave_ids: [],
         items: [],
+        awaiting_approval: [],
       };
     }
     const collected = await Promise.all(
@@ -121,6 +122,7 @@ export class IndexesService {
       ...imported,
     ];
     const items: BasketIndexesDto['items'] = [];
+    const awaiting: BasketIndexesDto['awaiting_approval'] = [];
     const shownIds: string[] = [];
     for (const [basketId, members] of groupByBasket(waves)) {
       const { rows, waves: used } = await this.weekRows.rows(
@@ -145,7 +147,10 @@ export class IndexesService {
           ...valuesOf(item),
         });
       }
+      awaiting.push(...(await this.awaitingOf(basketId, used, options, scope)));
     }
+    // Сеть с ценами из Excel уже есть в `items`: ждать утверждения ей не нужно.
+    const calculated = new Set(items.map(pairKey));
     return {
       iso_year: week.isoYear,
       number: week.number,
@@ -153,7 +158,30 @@ export class IndexesService {
       waves: waves.map(toWaveDto),
       shown_wave_ids: shownIds,
       items,
+      awaiting_approval: awaiting.filter(
+        (pair) => !calculated.has(pairKey(pair)),
+      ),
     };
+  }
+
+  /** Сети показанных сборов корзины без утверждённых маркетов; в черновике таких нет. */
+  private async awaitingOf(
+    basketId: string,
+    shown: readonly IndexWave[],
+    options: RowsOptions,
+    scope: RegionScope,
+  ): Promise<BasketIndexesDto['awaiting_approval']> {
+    const wave = shown.find((item) => item.source === WaveSource.Collected);
+    if (!options.official || wave === undefined) return [];
+    const chains = await this.waves.awaitingApproval(wave.id, {
+      scope,
+      regionId: options.regionId,
+    });
+    return chains.map(({ chainId, markets }) => ({
+      basket_id: basketId,
+      chain_id: chainId,
+      markets,
+    }));
   }
 
   /** Отчёт по категориям или КМ × конкурент (BE-11.05). */
@@ -186,6 +214,10 @@ export class IndexesService {
       })),
     };
   }
+}
+
+function pairKey(pair: { basket_id: string; chain_id: string | null }): string {
+  return `${pair.basket_id}:${pair.chain_id ?? ''}`;
 }
 
 function groupByBasket(waves: readonly IndexWave[]): Map<string, IndexWave[]> {

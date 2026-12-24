@@ -1,8 +1,9 @@
 import { formatDuration } from "@pm/i18n";
-import { Avatar, Button, Card, CardHeader, CardTitle, TimerRing } from "@pm/ui";
+import { Button, Card, CardHeader, CardTitle, TimerRing } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { OperatorAvatarLink, OperatorLink } from "@/entities/link";
 import { useDashboardLive } from "@/entities/dashboard";
 import { useCanManageOperators } from "@/entities/operator";
 import type { DashboardLive, DashboardLiveLock, DashboardLiveQuery } from "@/shared/api";
@@ -62,9 +63,11 @@ function LiveRow({ lock, live, elapsedMs, canUnlock, onUnlock }: LiveRowProps) {
   const market = `${lock.store.chain_name} · ${lock.store.name} · ${lock.basket.code}`;
   return (
     <li className="flex items-center gap-3 rounded-card bg-surface-2 p-4">
-      <Avatar name={lock.operator.full_name} />
+      <OperatorAvatarLink operator={lock.operator} />
       <div className="flex min-w-0 flex-1 flex-col items-start">
-        <span className="text-body-strong break-words">{lock.operator.full_name}</span>
+        <span className="text-body-strong break-words">
+          <OperatorLink operator={lock.operator} />
+        </span>
         <Link
           to={reviewPath(lock.wave.id, lock.task_id)}
           aria-label={t("dashboard_screen.live_open_aria", { name: market })}

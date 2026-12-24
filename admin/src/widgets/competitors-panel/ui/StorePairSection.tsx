@@ -1,7 +1,7 @@
 import { Banner, Button, ResponsiveSelect, toast, type SelectOption } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NONE, useOurStores, useSetStorePair } from "@/entities/location";
+import { NONE, NoOurStoreNote, useOurStores, useSetStorePair } from "@/entities/location";
 import { describeError, type StoreDetail } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 
@@ -62,6 +62,7 @@ export function StorePairSection({ store, canManage }: StorePairSectionProps) {
         disabled={!canManage || store.archived_at !== null}
         onValueChange={setPicked}
       />
+      {ours.data?.items.length === 0 ? <NoOurStoreNote /> : null}
       {canManage ? (
         <div className="flex flex-wrap gap-2">
           <Button disabled={!changed} loading={setPair.isPending} onClick={() => void save()}>

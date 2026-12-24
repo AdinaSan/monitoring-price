@@ -28,7 +28,7 @@ export function HBarList({ items, label }: { items: readonly HBarItem[]; label: 
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto]"
         >
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-body">{item.label}</span>
+            <span className="break-words text-body">{item.label}</span>
             {item.meta ? (
               <span className="truncate text-label text-text-secondary">{item.meta}</span>
             ) : null}

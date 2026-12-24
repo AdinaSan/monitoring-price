@@ -7,7 +7,6 @@ import { MOCK_SKUS } from "./monitoring-rows";
 import type { MonitoringWorld } from "./monitoring-types";
 
 const K_EXTRA_CHAIN = 66;
-const K_MONITORING_SKU = 63;
 const DAY_MS = 86_400_000;
 const WEEK_DAYS = 7;
 const THURSDAY = 4;
@@ -67,8 +66,8 @@ export function monitoringSku(index: number): MockWidgetSku | null {
   const sku = MOCK_SKUS[index];
   if (!sku) return null;
   return {
-    id: seedId(K_MONITORING_SKU, index),
-    code: `101010102-${String(index + 1).padStart(5, "0")}`,
+    id: sku.id,
+    code: sku.code,
     name: sku.name,
     basePrice: sku.price,
     category: categoryRef(MONITORING_CATEGORY[index]),
@@ -77,7 +76,7 @@ export function monitoringSku(index: number): MockWidgetSku | null {
 
 /** SKU по id: мир мониторинга или справочник; нет такого — 404, как у бэкенда. */
 export function findSku(id: string): MockWidgetSku {
-  const index = MOCK_SKUS.findIndex((_, n) => seedId(K_MONITORING_SKU, n) === id);
+  const index = MOCK_SKUS.findIndex((sku) => sku.id === id);
   const fromWorld = index >= 0 ? monitoringSku(index) : null;
   if (fromWorld) return fromWorld;
   const found = CATALOG_SKUS.find((sku) => sku.id === id);

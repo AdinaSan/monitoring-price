@@ -31,7 +31,10 @@ export function useStoresOfRegions(regionIds: readonly string[], pageSize: numbe
       const query: StoresQuery = { region_id: regionId, page_size: pageSize };
       return { queryKey: locationKeys.stores(query), queryFn: () => adminApi.listStores(query) };
     }),
-    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
+    combine: (results) => ({
+      items: results.flatMap((result) => result.data?.items ?? []),
+      isLoaded: results.every((result) => result.isSuccess),
+    }),
   });
 }
 

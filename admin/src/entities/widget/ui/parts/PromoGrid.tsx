@@ -1,6 +1,7 @@
 import { formatDate } from "@pm/i18n";
 import { cn } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { CompetitorLink } from "@/entities/link";
 import type { AnalyticsWeek, PromoGridRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 
@@ -51,7 +52,7 @@ export function PromoGrid({
                   scope="row"
                   className="w-28 truncate pr-2 text-left text-label font-normal text-text-secondary"
                 >
-                  {row.chain.name}
+                  <CompetitorLink name={row.chain.name} />
                 </th>
                 {row.cells.map((cell, index) => (
                   <td key={weeks[index]?.starts_at ?? index} className="p-0">

@@ -4,6 +4,7 @@ type Schemas = components["schemas"];
 
 /** «Индексы» (`Admin · Indexes`, право `indexes.view`): типы — из сгенерированной схемы. */
 export type BasketIndexes = Schemas["BasketIndexes"];
+export type BasketIndexAwaiting = Schemas["BasketIndexAwaiting"];
 export type BasketIndexItem = Schemas["BasketIndexItem"];
 export type IndexWave = Schemas["IndexWave"];
 export type IndexReport = Schemas["IndexReport"];

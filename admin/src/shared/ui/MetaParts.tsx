@@ -1,11 +1,11 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
 /** Разделитель мета-строки: точка с неразрывным пробелом перед ней остаётся в конце строки, а не уезжает в начало следующей. */
 const GLUED_SEPARATOR = " ·";
 
 export interface MetaPartsProps {
-  /** Части мета-строки; пустые пропускаются. */
-  parts: readonly (string | null | undefined)[];
+  /** Части мета-строки, текст или ссылка; пустые пропускаются. */
+  parts: readonly ReactNode[];
 }
 
 /**
@@ -14,11 +14,9 @@ export interface MetaPartsProps {
  * внутри себя (`max-w-full`).
  */
 export function MetaParts({ parts }: MetaPartsProps) {
-  const filled = parts.filter(
-    (part): part is string => part !== null && part !== undefined && part !== "",
-  );
+  const filled = parts.filter((part) => part !== null && part !== undefined && part !== "");
   return filled.map((part, index) => (
-    <Fragment key={`${String(index)}-${part}`}>
+    <Fragment key={index}>
       {index > 0 ? " " : null}
       <span className="inline-block max-w-full">
         {part}

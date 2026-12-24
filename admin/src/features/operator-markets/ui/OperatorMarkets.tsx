@@ -12,10 +12,12 @@ export function OperatorMarkets({ operator }: { operator: Operator }) {
     <>
       <section aria-label={t("operator_markets.permanent")} className="flex flex-col gap-3">
         <h3 className="text-body-strong">{t("operator_markets.permanent")}</h3>
+        <p className="text-label text-text-secondary">{t("operator_markets.permanent_hint")}</p>
         <PermanentMarkets operator={operator} canManage={canManage} />
       </section>
       <section aria-label={t("operator_markets.one_time")} className="flex flex-col gap-3">
         <h3 className="text-body-strong">{t("operator_markets.one_time")}</h3>
+        <p className="text-label text-text-secondary">{t("operator_markets.one_time_hint")}</p>
         <OneTimeTasks operator={operator} canManage={canManage} />
       </section>
     </>

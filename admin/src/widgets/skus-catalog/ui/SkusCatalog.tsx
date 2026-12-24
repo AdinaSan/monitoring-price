@@ -11,6 +11,7 @@ import { ROUTES } from "@/shared/config/routes";
 import { ConfirmAction, ListPagination, ListState } from "@/shared/ui";
 import { useSkuFilters } from "../model/use-sku-filters";
 import { CategoryFilter } from "./CategoryFilter";
+import { LinkedSkuDialog } from "./LinkedSkuDialog";
 import { SkuCards } from "./SkuCards";
 import { SkuFilters } from "./SkuFilters";
 import type { SkuAction } from "./SkuRowMenu";
@@ -104,6 +105,7 @@ export function SkusCatalog() {
           </ListState>
         </div>
       </div>
+      {canManage ? <LinkedSkuDialog /> : null}
       <SkuDialog sku={null} open={creating} onOpenChange={setCreating} />
       {active?.action === "edit" ? (
         <SkuDialog sku={active.sku} open onOpenChange={(open) => !open && close()} />

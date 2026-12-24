@@ -7,7 +7,7 @@ const INCOMPLETE = "Сеть Б · Юнусабад";
 const COMPLETE = "Сеть Б · Сиаб";
 const SENT = "Havas · Сергели";
 const ATTENTION_ROWS = ["Сметана 20% 400 г", "Масло сливочное 82% 180 г"];
-const RETURN_ROW = "Молоко 2,5% 0,9 л";
+const RETURN_ROW = "Молоко 3,2% 1 л";
 const FIXED_PRICE = "19900";
 
 async function openMarket(page: Page, name: string) {
@@ -117,5 +117,42 @@ test.describe("Проверка и утверждение (AD-12.01)", () => {
     await expect(
       page.getByRole("status").filter({ hasText: t("review_screen.approved_note") }),
     ).toBeVisible();
+  });
+
+  test("фото строки открывается в просмотре, товар и оператор — на своих экранах", async ({
+    page,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await openMarket(page, COMPLETE);
+    const [sku = ""] = ATTENTION_ROWS;
+    await remark(page, sku)
+      .getByRole("button", { name: t("review_screen.photo_of", { name: sku }) })
+      .first()
+      .click();
+    const viewer = page.getByRole("dialog", { name: t("photos_screen.viewer_title") });
+    await expect(viewer.getByText(sku)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(viewer).toBeHidden();
+
+    await remark(page, sku).getByRole("link", { name: sku }).click();
+    await expect(page.getByRole("dialog", { name: t("catalog.edit_title") })).toBeVisible();
+
+    await openMarket(page, COMPLETE);
+    await page.locator('section a[href^="/operators/"]').first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(/\/operators\/[\w-]+/);
+  });
+
+  test("утверждающему имена, куда ему нельзя, показаны текстом; «Спасибо» не предлагаем", async ({
+    page,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.approver);
+    await openMarket(page, SENT);
+    await expect(
+      page.locator('main a[href^="/operators/"], main a[href^="/settings/"]'),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: new RegExp(`^${RETURN_ROW}`) }).click();
+    await expect(page.getByText(t("review_screen.history"), { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: t("review_screen.thanks") })).toHaveCount(0);
   });
 });

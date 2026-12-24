@@ -1,8 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, desc, eq, exists, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, exists, type SQL, sql } from 'drizzle-orm';
+import { MarketStatus } from '../../common/enums';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database } from '../../database/database.types';
-import { historyWaves, tasks, waves } from '../../database/schema';
+import { historyWaves, stores, tasks, waves } from '../../database/schema';
 import type { RegionScope } from '../access/region-scope';
 import { type IndexWave, WaveSource } from './domain/index-wave';
 
@@ -78,6 +79,29 @@ export class IndexWavesRepository {
       ),
     );
     return rows.map(toImported);
+  }
+
+  /** Сети сбора, у которых в видимых регионах нет ни одного утверждённого маркета. */
+  async awaitingApproval(
+    waveId: string,
+    { scope, regionId }: WaveFilter,
+  ): Promise<{ chainId: string; markets: number }[]> {
+    return this.db
+      .select({ chainId: stores.chainId, markets: count() })
+      .from(tasks)
+      .innerJoin(stores, eq(stores.id, tasks.storeId))
+      .where(
+        and(
+          eq(tasks.waveId, waveId),
+          scope.whereRegion(tasks.regionId),
+          regionId === undefined ? undefined : eq(tasks.regionId, regionId),
+        ),
+      )
+      .groupBy(stores.chainId)
+      .having(
+        sql`count(*) filter (where ${tasks.status} = ${MarketStatus.Approved}) = 0`,
+      )
+      .orderBy(stores.chainId);
   }
 
   private collected() {

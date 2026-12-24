@@ -19,6 +19,7 @@ import {
   type RowNoteRecord,
 } from './export-data.repository';
 import type { ExportJobRecord } from './export-jobs.repository';
+import { ExportReadinessService } from './export-readiness.service';
 import { ExportPhotoLinksService } from './photo-links/export-photo-links.service';
 import { WorkbookWriter } from './xlsx/workbook-writer';
 
@@ -52,12 +53,19 @@ export class ExportBuilder {
     private readonly links: ExportPhotoLinksService,
     private readonly writer: WorkbookWriter,
     private readonly config: AppConfigService,
+    private readonly readiness: ExportReadinessService,
   ) {}
 
   async build(job: ExportJobRecord): Promise<BuiltExport> {
     const params = ExportParamsSchema.parse(job.params);
     const wave = await this.data.wave(params.wave_id);
     if (wave === undefined) throw new Error(`Wave ${params.wave_id} not found`);
+    // Пока выгрузка ждала в очереди, маркет могли вернуть в доработку: пустой файл не собираем.
+    await this.readiness.assertNotEmpty(
+      wave.id,
+      params.region_ids,
+      job.isDraft,
+    );
     const regions =
       params.region_ids === null ? null : new Set(params.region_ids);
     const sources = (await this.sources.forWave(wave.id)).filter(

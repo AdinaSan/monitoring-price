@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { RowGroups } from "@/entities/review";
 import type { ReviewRow } from "@/shared/api";
 import { CompactRows } from "./CompactRows";
+import type { OpenRowPhotos } from "./RowPhotos";
 import { RemarkCard } from "./RemarkCard";
 
 export interface ReviewSectionsProps {
@@ -12,6 +13,7 @@ export interface ReviewSectionsProps {
   selectedId: string | null;
   onOpen: (rowId: string) => void;
   onReturn: (row: ReviewRow) => void;
+  onPhotos: OpenRowPhotos;
 }
 
 function SectionTitle({ children, count }: { children: ReactNode; count: number }) {
@@ -33,6 +35,7 @@ export function ReviewSections({
   selectedId,
   onOpen,
   onReturn,
+  onPhotos,
 }: ReviewSectionsProps) {
   const { t } = useTranslation();
   const lists = [
@@ -64,6 +67,7 @@ export function ReviewSections({
               editable={editable}
               onReturn={onReturn}
               onOpen={onOpen}
+              onPhotos={onPhotos}
             />
           ))}
         </section>
@@ -77,7 +81,12 @@ export function ReviewSections({
           >
             <SectionTitle count={list.rows.length}>{list.title}</SectionTitle>
             {list.text ? <p className="text-body text-text-secondary">{list.text}</p> : null}
-            <CompactRows rows={list.rows} selectedId={selectedId} onOpen={onOpen} />
+            <CompactRows
+              rows={list.rows}
+              selectedId={selectedId}
+              onOpen={onOpen}
+              onPhotos={onPhotos}
+            />
           </section>
         ),
       )}

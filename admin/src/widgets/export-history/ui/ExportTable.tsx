@@ -4,17 +4,19 @@ import { ExportStatusTag } from "@/entities/export";
 import type { ExportJob } from "@/shared/api";
 import { dateTime } from "@/shared/lib/format-values";
 import { useLocale } from "@/shared/i18n";
+import { ExportBasket, type ExportBasketProps } from "./ExportBasket";
 import { ExportJobActions } from "./ExportJobActions";
 import { ExportJobNote } from "./ExportJobNote";
 
 export interface ExportListProps {
   jobs: readonly ExportJob[];
   params: (job: ExportJob) => string;
+  basketOf: (job: ExportJob) => ExportBasketProps["basket"];
   onRevoke: (job: ExportJob) => void;
 }
 
 /** История выгрузок на широком экране: дата, параметры, автор, статус, действия. */
-export function ExportTable({ jobs, params, onRevoke }: ExportListProps) {
+export function ExportTable({ jobs, params, basketOf, onRevoke }: ExportListProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   return (
@@ -39,6 +41,7 @@ export function ExportTable({ jobs, params, onRevoke }: ExportListProps) {
               </TableCell>
               <TableCell className="max-w-md">
                 <span className="block break-words">{params(job)}</span>
+                <ExportBasket basket={basketOf(job)} />
                 {job.file_name ? (
                   <span className="block text-label text-text-secondary">{job.file_name}</span>
                 ) : null}

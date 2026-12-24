@@ -124,6 +124,25 @@ export const BasketIndexItemSchema = z
   })
   .meta({ id: 'BasketIndexItem', description: 'PI сети по корзине.' });
 
+export const AwaitingApprovalSchema = z
+  .object({
+    basket_id: z
+      .uuid()
+      .meta({ description: 'Корзина.', example: EXAMPLE.basket }),
+    chain_id: z
+      .uuid()
+      .meta({ description: 'Сеть (конкурент).', example: EXAMPLE.chain }),
+    markets: z.int().min(1).meta({
+      description:
+        'Сколько маркетов сети в показанном сборе (в видимых регионах) — ни один ещё не утверждён.',
+      example: 2,
+    }),
+  })
+  .meta({
+    id: 'BasketIndexAwaiting',
+    description: 'Сеть есть в корзине, но официального PI ещё нет.',
+  });
+
 export const BasketIndexesSchema = z
   .object({
     iso_year: z.int().nullable().meta({
@@ -147,7 +166,11 @@ export const BasketIndexesSchema = z
     }),
     items: z.array(BasketIndexItemSchema).meta({
       description:
-        'PI по конкурентам и корзинам («—» в макете — сети нет в корзине: такой пары просто нет).',
+        'PI по конкурентам и корзинам. Пары нет ни здесь, ни в `awaiting_approval` — сети нет в корзине («—» на экране).',
+    }),
+    awaiting_approval: z.array(AwaitingApprovalSchema).meta({
+      description:
+        'Пары «сеть × корзина», которые есть в показанном сборе, но в `items` не попали: у сети нет ни одного утверждённого маркета (`official=true`). В черновике (`official=false`) — всегда пусто.',
     }),
   })
   .meta({

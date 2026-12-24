@@ -3,10 +3,12 @@ import { Button, Field, GroupList, GroupListItem, Input, StatusTag, toast } from
 import { rowStatusLabelKey } from "@pm/i18n";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import { isAcceptable, ROW_TAG, useAcceptRow, useThankRow } from "@/entities/review";
 import { reviewErrorText } from "@/features/review-actions";
 import type { ReviewRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
+import { type OpenRowPhotos, RowPhotos } from "@/widgets/review-rows";
 import { RowHistoryList } from "./RowHistoryList";
 import { RowPromoHistory } from "./RowPromoHistory";
 
@@ -14,11 +16,14 @@ export interface RowPanelProps {
   row: ReviewRow;
   /** Строки маркета можно менять: маркет не передан на утверждение и есть право `review.edit`. */
   editable: boolean;
+  /** «Спасибо» отправляет тот, у кого есть `review.edit`: остальным сервер откажет. */
+  canThank: boolean;
   onReturn: (row: ReviewRow) => void;
+  onPhotos: OpenRowPhotos;
 }
 
 /** Панель строки (макет Review, вкладка «SKU»): цены, фото, комментарий, действия, промо конкурентов и история. */
-export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
+export function RowPanel({ row, editable, canThank, onReturn, onPhotos }: RowPanelProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const accept = useAcceptRow();
@@ -41,7 +46,9 @@ export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h3 className="text-section-title break-words">{row.sku.name}</h3>
+        <h3 className="text-section-title break-words">
+          <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
+        </h3>
         <span className="text-label text-text-secondary">SAP {row.sku.code}</span>
         <StatusTag status={ROW_TAG[row.status]}>{t(rowStatusLabelKey(row.status))}</StatusTag>
       </div>
@@ -59,21 +66,7 @@ export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
       ) : null}
       <div className="flex flex-col gap-2">
         <p className="text-body-strong">{t("review_screen.photos")}</p>
-        {row.photos.length === 0 ? (
-          <p className="text-body text-text-secondary">{t("review_screen.no_photos")}</p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {row.photos.map((photo) => (
-              <a key={photo.id} href={photo.url} target="_blank" rel="noreferrer">
-                <img
-                  src={photo.thumb_url}
-                  alt={row.sku.name}
-                  className="size-20 rounded-field object-cover"
-                />
-              </a>
-            ))}
-          </div>
-        )}
+        <RowPhotos row={row} onPhotos={onPhotos} className="self-start" />
       </div>
       {editable ? (
         <div className="flex flex-col gap-2">
@@ -108,7 +101,7 @@ export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
           ) : null}
         </div>
       ) : null}
-      {row.status !== "not_marked" ? (
+      {canThank && row.status !== "not_marked" ? (
         <Button
           variant="link"
           loading={thanks.isPending}

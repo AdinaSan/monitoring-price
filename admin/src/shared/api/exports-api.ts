@@ -1,9 +1,16 @@
 import type { DownloadedFile } from "./types-baskets";
-import type { CreateExportRequest, ExportJob } from "./types-exports";
+import type {
+  CreateExportRequest,
+  ExportJob,
+  ExportPreview,
+  ExportPreviewQuery,
+} from "./types-exports";
 
 /** Выгрузки xlsx (`Admin · Exports`, право `export.create`). */
 export interface ExportsApi {
-  /** `POST /admin/exports` (202): выгрузка в очереди, файл собирается в фоне. */
+  /** `GET /admin/exports/preview`: сколько маркетов сбора попадёт в файл и срок временных ссылок. */
+  previewExport: (query: ExportPreviewQuery) => Promise<ExportPreview>;
+  /** `POST /admin/exports` (202): выгрузка в очереди; выгружать нечего — 409 `EXPORT_NOTHING_TO_EXPORT`. */
   createExport: (body: CreateExportRequest) => Promise<ExportJob>;
   /** `GET /admin/exports`: история, новые первыми (своя; у суперадмина — все). */
   listExports: () => Promise<ExportJob[]>;

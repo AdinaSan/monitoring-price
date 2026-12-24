@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import {
   deviationTone,
   formatDeviation,
@@ -49,7 +50,9 @@ export function MedianTable({ items, labels }: MedianViewProps) {
           {items.map((item) => (
             <TableRow key={rowKey(item)}>
               <TableCell className="max-w-72">
-                <span className="block text-body-strong break-words">{item.sku.name}</span>
+                <span className="block text-body-strong break-words">
+                  <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>
+                </span>
                 <span className="block text-label text-text-secondary tnum">{item.sku.code}</span>
               </TableCell>
               <TableCell>{labels.region(item.region_id)}</TableCell>
@@ -97,7 +100,9 @@ export function MedianCards({ items, labels }: MedianViewProps) {
           className="flex flex-col gap-2 rounded-card border border-border bg-surface-1 p-4"
         >
           <div className="min-w-0">
-            <p className="text-body-strong break-words">{item.sku.name}</p>
+            <p className="text-body-strong break-words">
+              <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>
+            </p>
             <p className="text-label text-text-secondary">
               {item.sku.code} · {labels.region(item.region_id)}
             </p>

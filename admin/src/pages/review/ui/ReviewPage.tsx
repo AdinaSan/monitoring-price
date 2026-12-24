@@ -18,6 +18,7 @@ import {
   useReviewWaves,
 } from "@/entities/review";
 import { hasPermission, useSession } from "@/entities/session";
+import { fromReviewRow, PhotoViewer } from "@/features/photo-viewer";
 import { ReturnRowDialog } from "@/features/review-actions";
 import type { ReviewRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
@@ -41,6 +42,8 @@ export function ReviewPage() {
   const location = useReviewLocation();
   const waves = useReviewWaves();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<{ row: ReviewRow; index: number } | null>(null);
+  const openPhotos = (row: ReviewRow, index: number) => setViewing({ row, index });
   const [returning, setReturning] = useState<ReviewRow | null>(null);
   const waveList = waves.data?.items ?? [];
   const currentWave =
@@ -67,7 +70,13 @@ export function ReviewPage() {
   const noWaves = !waves.isPending && waves.error === null && waveList.length === 0;
   const editable = can.edit && store?.sent_to_approval_at === null && store.status !== "approved";
   const panel = selected ? (
-    <RowPanel row={selected} editable={editable} onReturn={setReturning} />
+    <RowPanel
+      row={selected}
+      editable={editable}
+      canThank={can.edit}
+      onReturn={setReturning}
+      onPhotos={openPhotos}
+    />
   ) : null;
   const openMarket = (taskId: string | null) => {
     location.openMarket(taskId);
@@ -150,6 +159,7 @@ export function ReviewPage() {
               <ReviewRowsSection
                 key={store.task_id}
                 store={store}
+                basketId={waveList.find((wave) => wave.id === currentWave)?.basket.id ?? null}
                 collection={waveLabels.get(currentWave ?? "") ?? ""}
                 rows={rows.data}
                 loading={rows.isPending}
@@ -159,6 +169,7 @@ export function ReviewPage() {
                 selectedId={selectedId}
                 onOpen={setSelectedId}
                 onReturn={setReturning}
+                onPhotos={openPhotos}
               />
             </div>
           )}
@@ -178,6 +189,14 @@ export function ReviewPage() {
         >
           {panel}
         </ResponsiveDialog>
+      ) : null}
+      {viewing && store ? (
+        <PhotoViewer
+          photos={fromReviewRow(viewing.row, store)}
+          index={viewing.index}
+          onIndexChange={(index) => setViewing({ ...viewing, index })}
+          onClose={() => setViewing(null)}
+        />
       ) : null}
       <ReturnRowDialog
         row={returning}

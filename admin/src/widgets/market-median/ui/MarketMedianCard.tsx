@@ -8,7 +8,7 @@ import {
   type IndexFlags,
 } from "@/entities/price-index";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
-import { ListPagination, QueryErrorState, RowsSkeleton, SearchField } from "@/shared/ui";
+import { ListPagination, QueryErrorState, RowsSkeleton, SearchField, TermHint } from "@/shared/ui";
 import { MedianCards, MedianTable } from "./MedianViews";
 import { PiToMedianSummary } from "./PiToMedianSummary";
 
@@ -65,7 +65,10 @@ export function MarketMedianCard({ waveId, regionId, flags, draft }: MarketMedia
   return (
     <Card aria-labelledby="indexes-median">
       <CardHeader>
-        <CardTitle id="indexes-median">{t("indexes.median_title")}</CardTitle>
+        <div className="flex min-w-0 items-center gap-1">
+          <CardTitle id="indexes-median">{t("indexes.median_title")}</CardTitle>
+          <TermHint term="median" />
+        </div>
         {draft ? <SourceTag kind="draft" /> : null}
       </CardHeader>
       {query.data ? <PiToMedianSummary items={query.data.pi_to_median} labels={labels} /> : null}

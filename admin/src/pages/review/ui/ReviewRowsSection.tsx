@@ -6,7 +6,7 @@ import type { ReviewRow, ReviewStore } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
 import { QueryErrorState } from "@/shared/ui";
 import { MarketHeader } from "@/widgets/review-market-header";
-import { ReviewSections } from "@/widgets/review-rows";
+import { type OpenRowPhotos, ReviewSections } from "@/widgets/review-rows";
 
 /** Сколько строк сервер принимает одним запросом (`POST /admin/rows/accept-bulk`). */
 const BULK_ACCEPT_MAX_ITEMS = 500;
@@ -15,6 +15,7 @@ export interface ReviewRowsSectionProps {
   store: ReviewStore;
   /** Сбор маркета: «KVI · 28–30 дек». */
   collection: string;
+  basketId: string | null;
   rows: readonly ReviewRow[] | undefined;
   loading: boolean;
   error: unknown;
@@ -23,6 +24,8 @@ export interface ReviewRowsSectionProps {
   selectedId: string | null;
   onOpen: (rowId: string) => void;
   onReturn: (row: ReviewRow) => void;
+  /** Открыть фото строки в просмотре. */
+  onPhotos: OpenRowPhotos;
 }
 
 /**
@@ -32,6 +35,7 @@ export interface ReviewRowsSectionProps {
 export function ReviewRowsSection({
   store,
   collection,
+  basketId,
   rows,
   loading,
   error,
@@ -40,6 +44,7 @@ export function ReviewRowsSection({
   selectedId,
   onOpen,
   onReturn,
+  onPhotos,
 }: ReviewRowsSectionProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -77,6 +82,7 @@ export function ReviewRowsSection({
       <MarketHeader
         store={store}
         collection={collection}
+        basketId={basketId}
         summary={editable ? summary : null}
         accepting={acceptMany.isPending}
         onAcceptClean={() => void acceptClean()}
@@ -92,6 +98,7 @@ export function ReviewRowsSection({
           selectedId={selectedId}
           onOpen={onOpen}
           onReturn={onReturn}
+          onPhotos={onPhotos}
         />
       )}
     </div>

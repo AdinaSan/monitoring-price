@@ -11,13 +11,14 @@ import {
   toast,
   type ChoiceOption,
 } from "@pm/ui";
-import { useMemo, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useId, useMemo, useState } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useCreateExport } from "@/entities/export";
+import { useCreateExport, useExportPreview } from "@/entities/export";
 import { regionSelectOption, useRegions } from "@/entities/region";
 import { describeError, PHOTO_LINK_MODES, type PhotoLinkMode, type Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { TermHint, TurnoverHint } from "@/shared/ui";
 import {
   ALL_REGIONS,
   EMPTY_EXPORT,
@@ -26,6 +27,8 @@ import {
   exportToRequest,
   type ExportFormValues,
 } from "../model/export-schema";
+import { isEmptyExport, readinessOf } from "../model/readiness";
+import { ExportReadiness } from "./ExportReadiness";
 import { FormSection } from "./FormSection";
 
 interface CreateExportFormProps {
@@ -52,6 +55,15 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
     resetOptions: { keepDirtyValues: true },
   });
 
+  const readinessId = useId();
+  const [waveId, region, scope] = useWatch({ control, name: ["wave_id", "region", "scope"] });
+  const { data: preview } = useExportPreview({
+    wave_id: waveId,
+    ...(region === ALL_REGIONS ? {} : { region_id: region }),
+  });
+  const readiness = preview ? readinessOf(preview, scope) : null;
+  const nothingToExport = readiness !== null && isEmptyExport(readiness);
+
   const regionOptions = [
     { value: ALL_REGIONS, label: t("export_screen.all_regions") },
     ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
@@ -59,7 +71,10 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
   const photoModes: ChoiceOption<PhotoLinkMode>[] = PHOTO_LINK_MODES.map((mode) => ({
     value: mode,
     label: t(`export_screen.photo_${mode}`),
-    meta: t(`export_screen.photo_${mode}_hint`),
+    meta:
+      mode === "temporary" && preview
+        ? t("export_screen.photo_temporary_ttl", { count: preview.temporary_link_ttl_days })
+        : t(`export_screen.photo_${mode}_hint`),
   }));
 
   const submit = handleSubmit(async (values) => {
@@ -127,8 +142,15 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
             )}
           />
         </FormSection>
+        {preview && readiness ? (
+          <ExportReadiness id={readinessId} state={readiness} preview={preview} waveId={waveId} />
+        ) : null}
         <div className="grid gap-4 md:grid-cols-2">
-          <FormSection title={t("export_screen.sheets")} hint={t("export_screen.sheets_hint")}>
+          <FormSection
+            title={t("export_screen.sheets")}
+            action={<TermHint term="pi" />}
+            hint={t("export_screen.sheets_hint")}
+          >
             <ChoiceList className="rounded-card border border-border px-4">
               <Controller
                 control={control}
@@ -172,8 +194,14 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
             />
           </FormSection>
         </div>
+        <TurnoverHint />
         {rootError ? <Banner variant="error">{rootError}</Banner> : null}
-        <Button type="submit" className="self-start max-sm:w-full" disabled={create.isPending}>
+        <Button
+          type="submit"
+          className="self-start max-sm:w-full"
+          disabled={create.isPending || nothingToExport}
+          aria-describedby={readiness ? readinessId : undefined}
+        >
           {t("export_screen.generate")}
         </Button>
       </form>

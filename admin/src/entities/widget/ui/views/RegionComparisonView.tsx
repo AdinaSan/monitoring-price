@@ -1,5 +1,6 @@
 import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { BasketLink } from "@/entities/link";
 import type { RegionComparisonWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { localizedName } from "../../model/labels";
@@ -21,7 +22,9 @@ export function RegionComparisonView({ data }: { data: RegionComparisonWidget })
         return (
           <section key={basket.wave_id} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-body-strong">{captionOf(basket)}</h3>
+              <h3 className="text-body-strong">
+                <BasketLink basketId={basket.basket.id}>{captionOf(basket)}</BasketLink>
+              </h3>
               <span className="text-label text-text-secondary">
                 {t("widgets.view.common_skus", { count: basket.common_skus })}
               </span>

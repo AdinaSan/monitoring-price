@@ -1,11 +1,12 @@
 import { Banner, Button, Field, Input, StatusTag, toast } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import { useAcceptRow } from "@/entities/review";
 import { reviewErrorText } from "@/features/review-actions";
 import type { ReviewRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
-import { RowPhotos } from "./RowPhotos";
+import { type OpenRowPhotos, RowPhotos } from "./RowPhotos";
 import { useRemarkReasons } from "./remark-reasons";
 import { useRowFormat } from "./use-row-format";
 
@@ -15,6 +16,7 @@ export interface RemarkCardProps {
   editable: boolean;
   onReturn: (row: ReviewRow) => void;
   onOpen: (rowId: string) => void;
+  onPhotos: OpenRowPhotos;
 }
 
 /** «12 500» → 12500; пусто или не целое положительное — null. */
@@ -27,7 +29,7 @@ function parsePrice(text: string): number | null {
  * Строка с замечанием системы (макет «Проверка»): причина словами, цена конкурента рядом с прошлой
  * и нашей, фото ценника и три действия — цена верная, исправить цену, вернуть оператору.
  */
-export function RemarkCard({ row, editable, onReturn, onOpen }: RemarkCardProps) {
+export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: RemarkCardProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const format = useRowFormat();
@@ -70,7 +72,9 @@ export function RemarkCard({ row, editable, onReturn, onOpen }: RemarkCardProps)
     >
       <div className="flex flex-wrap items-start gap-2">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h4 className="text-item font-bold break-words">{row.sku.name}</h4>
+          <h4 className="text-item font-bold break-words">
+            <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
+          </h4>
           <span className="text-label text-text-secondary">SAP {row.sku.code}</span>
         </div>
         {resolved ? (
@@ -93,7 +97,7 @@ export function RemarkCard({ row, editable, onReturn, onOpen }: RemarkCardProps)
             </div>
           ))}
         </dl>
-        <RowPhotos row={row} className="sm:ml-auto" />
+        <RowPhotos row={row} onPhotos={onPhotos} className="sm:ml-auto" />
       </div>
       {row.comment ? (
         <p className="rounded-field bg-surface-2 p-3 text-body break-words">

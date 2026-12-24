@@ -5,6 +5,11 @@ type Schemas = components["schemas"];
 /** «Экспорт» (`Admin · Exports`): типы — из сгенерированной схемы. */
 export type ExportJob = Schemas["ExportJob"];
 export type CreateExportRequest = Schemas["CreateExportRequest"];
+export type ExportPreview = Schemas["ExportPreview"];
+export interface ExportPreviewQuery {
+  wave_id: string;
+  region_id?: string;
+}
 export type ExportStatus = ExportJob["status"];
 export type PhotoLinkMode = ExportJob["photo_link_mode"];
 

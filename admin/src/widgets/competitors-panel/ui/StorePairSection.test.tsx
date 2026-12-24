@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { ROUTES } from "@/shared/config/routes";
 import { currentTestAdminApi } from "@/test/api-double";
 import { openCompetitor } from "@/test/competitors";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
@@ -74,5 +75,21 @@ describe("Маркеты: пара «наш магазин — маркет»", 
     await user.click(screen.getByRole("button", { name: BAZAAR }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).queryByRole("button", { name: t("locations.pair_save") })).toBeNull();
+  });
+
+  it("в регионе нет нашего магазина — сначала добавить его, со ссылкой", async () => {
+    useMobileViewport();
+    const api = currentTestAdminApi();
+    const user = userEvent.setup();
+    await renderSettingsScreen(<CompetitorsPanel />);
+    const page = await api.listOurStores({ page: 1 });
+    vi.spyOn(api, "listOurStores").mockResolvedValue({ ...page, items: [] });
+    await openCompetitor(user, BAZAAR);
+    await user.click(await screen.findByRole("button", { name: BAZAAR }));
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText(t("locations.no_our_store"))).toBeVisible();
+    expect(
+      within(dialog).getByRole("link", { name: t("locations.open_our_stores") }),
+    ).toHaveAttribute("href", ROUTES.settingsOurStores);
   });
 });

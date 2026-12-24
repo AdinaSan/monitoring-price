@@ -58,10 +58,12 @@ export function useFreeWaveTasks(waveId: string, regionIds: readonly string[]) {
           adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
       };
     }),
-    combine: (results) =>
-      results
+    combine: (results) => ({
+      items: results
         .flatMap((result) => result.data?.items ?? [])
         .filter((task) => ASSIGNABLE_STATUSES.includes(task.status)),
+      isLoaded: results.every((result) => result.isSuccess),
+    }),
   });
 }
 

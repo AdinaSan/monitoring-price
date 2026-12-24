@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { i18n } from "@/shared/i18n";
 import { currentTestAdminApi } from "@/test/api-double";
-import { renderOperatorProfile } from "@/test/operators";
+import { AZIZ_ID, renderOperatorProfile } from "@/test/operators";
 import { signIn } from "@/test/sign-in";
 
 /** Шахзод Рахимов — оператор Самарканда (сид мока), недоступный менеджеру Ташкента. */
@@ -65,5 +65,24 @@ describe("Профиль оператора (AD-5.09)", () => {
     await signIn("m.tursunova");
     renderOperatorProfile(SAMARKAND_OPERATOR_ID);
     expect(await screen.findByText(i18n.t("no_access.title"))).toBeInTheDocument();
+  });
+
+  it("объясняет постоянные и разовые маркеты, а под закрытым выбором — почему он закрыт", async () => {
+    await signIn("r.saidov");
+    const api = currentTestAdminApi();
+    const stores = await api.listStores({ page: 1 });
+    vi.spyOn(api, "listStores").mockResolvedValue({ ...stores, items: [] });
+    renderOperatorProfile();
+    expect(await screen.findByText(i18n.t("operator_markets.permanent_hint"))).toBeVisible();
+    expect(screen.getByText(i18n.t("operator_markets.one_time_hint"))).toBeVisible();
+    expect(await screen.findByText(i18n.t("operator_markets.none_in_region"))).toBeVisible();
+  });
+
+  it("оператор в архиве: вместо назначений — почему их нет", async () => {
+    await signIn("r.saidov");
+    const { id } = await currentTestAdminApi().revokeOperatorAccess(AZIZ_ID);
+    renderOperatorProfile(id);
+    expect(await screen.findByText(i18n.t("operator_markets.disabled_text"))).toBeVisible();
+    expect(screen.queryByText(i18n.t("operator_markets.permanent_hint"))).toBeNull();
   });
 });

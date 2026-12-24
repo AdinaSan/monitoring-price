@@ -7,6 +7,8 @@ import { PiModule } from '../pi/pi.module';
 import { ExportBuilder } from './export-builder.service';
 import { ExportDataRepository } from './export-data.repository';
 import { ExportJobsRepository } from './export-jobs.repository';
+import { ExportReadinessRepository } from './export-readiness.repository';
+import { ExportReadinessService } from './export-readiness.service';
 import { ExportProcessor } from './export.processor';
 import { ExportsController } from './exports.controller';
 import { ExportsService } from './exports.service';
@@ -36,6 +38,8 @@ import { WorkbookWriter } from './xlsx/workbook-writer';
     ExportDataRepository,
     ExportJobsRepository,
     ExportProcessor,
+    ExportReadinessRepository,
+    ExportReadinessService,
     ExportsService,
     ExportPhotoLinksService,
     WorkbookWriter,

@@ -1,6 +1,6 @@
 import { Table, TableBody, TableCard, TableCell, TableHead, TableHeader, TableRow } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import type { IndexLabels } from "@/entities/price-index";
+import { ChainName, type IndexLabels } from "@/entities/price-index";
 import { EMPTY_VALUE } from "@/shared/lib/format-values";
 import type { ReportRow } from "../model/report-matrix";
 import { ReportCellValue } from "./ReportCellValue";
@@ -23,7 +23,7 @@ export function ReportTable({ chainIds, rows, groupTitle, groupLabel, labels }: 
             <TableHead>{groupTitle}</TableHead>
             {chainIds.map((id) => (
               <TableHead key={id ?? ""} numeric>
-                {labels.chain(id)}
+                <ChainName id={id} labels={labels} />
               </TableHead>
             ))}
           </TableRow>
@@ -64,7 +64,9 @@ export function ReportCards({ chainIds, rows, groupLabel, labels }: ReportViewPr
                   key={chainIds[index] ?? index}
                   className="flex items-start justify-between gap-3 py-2"
                 >
-                  <dt className="text-body">{labels.chain(chainIds[index] ?? null)}</dt>
+                  <dt className="text-body">
+                    <ChainName id={chainIds[index] ?? null} labels={labels} />
+                  </dt>
                   <dd className="shrink-0">
                     <ReportCellValue cell={cell} />
                   </dd>

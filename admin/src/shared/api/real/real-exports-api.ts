@@ -9,6 +9,8 @@ const FALLBACK_NAME = "export.xlsx";
 export function createRealExportsApi(api: ApiClient): ExportsApi {
   const path = (id: string) => ({ params: { path: { id } } });
   return {
+    previewExport: async (query) =>
+      requireData(await api.GET("/api/v1/admin/exports/preview", { params: { query } })),
     createExport: async (body) => requireData(await api.POST("/api/v1/admin/exports", { body })),
     listExports: async () => requireData(await api.GET("/api/v1/admin/exports")).items,
     downloadExport: async (id) => {
