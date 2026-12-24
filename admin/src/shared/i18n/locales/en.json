@@ -1776,7 +1776,20 @@
     "note_not_started": "not started yet",
     "note_sent": "waiting for approval",
     "note_approved": "approved",
-    "note_not_collected": "not collected"
+    "note_not_collected": "not collected",
+    "ready_partial_send_one": "The operator did not mark {{count}} product. You can send the store without it: only marked products go into the index and the export.",
+    "ready_partial_send_few": "The operator did not mark {{count}} products. You can send the store without them: only marked products go into the index and the export.",
+    "ready_partial_send_many": "The operator did not mark {{count}} products. You can send the store without them: only marked products go into the index and the export.",
+    "ready_partial_send_other": "The operator did not mark {{count}} products. You can send the store without them: only marked products go into the index and the export.",
+    "ready_partial_approve_one": "The operator did not mark {{count}} product. You can approve the store without it: only marked products go into the index and the export.",
+    "ready_partial_approve_few": "The operator did not mark {{count}} products. You can approve the store without them: only marked products go into the index and the export.",
+    "ready_partial_approve_many": "The operator did not mark {{count}} products. You can approve the store without them: only marked products go into the index and the export.",
+    "ready_partial_approve_other": "The operator did not mark {{count}} products. You can approve the store without them: only marked products go into the index and the export.",
+    "partial_title_one": "{{count}} product is not marked",
+    "partial_title_few": "{{count}} products are not marked",
+    "partial_title_many": "{{count}} products are not marked",
+    "partial_title_other": "{{count}} products are not marked",
+    "partial_text": "Their prices will not go into the index or the export. The rest of the store prices will."
   },
   "export_screen": {
     "wave": "Collection",

@@ -1,4 +1,5 @@
-import { appIcons, Button, Icon, toast } from "@pm/ui";
+import { appIcons, Button, ConfirmSheet, Icon, toast } from "@pm/ui";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApproveStore, useSendToApproval, type ReviewOutcome } from "@/entities/review";
 import { reviewErrorText } from "@/features/review-actions";
@@ -20,47 +21,62 @@ const FINISHED: ReadonlySet<ReviewOutcome["kind"]> = new Set([
   "not_collected",
 ]);
 
-/** Одна кнопка шага «Итог»: передать, утвердить или открыть следующий маркет; нельзя — кнопки нет. */
+/**
+ * Одна кнопка шага «Итог»: передать, утвердить или открыть следующий маркет; нельзя — кнопки нет.
+ * Если оператор отметил не все товары, офис подтверждает, что передаёт маркет без них (Q-68):
+ * сервер без этого согласия откажет.
+ */
 export function FinalButton({ store, outcome, onNextMarket }: FinalButtonProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const send = useSendToApproval();
   const approve = useApproveStore();
-  const target = { taskId: store.task_id, version: store.version };
+  const [confirming, setConfirming] = useState(false);
+  const notMarked = store.rows.not_marked;
   const onError = (error: unknown) => toast.error(reviewErrorText(error, t, locale));
 
-  if (outcome.kind === "approve") {
-    return (
-      <Button
-        loading={approve.isPending}
-        onClick={() =>
-          approve.mutate(target, {
-            onSuccess: () => toast.success(t("review_screen.approved_done")),
-            onError,
-          })
-        }
-      >
-        <Icon icon={appIcons.check} />
-        {t("review_screen.approve_market")}
-      </Button>
-    );
+  if (outcome.kind !== "approve" && outcome.kind !== "send") {
+    return FINISHED.has(outcome.kind) && onNextMarket ? (
+      <Button onClick={onNextMarket}>{t("review_steps.next_market")}</Button>
+    ) : null;
   }
-  if (outcome.kind === "send") {
-    return (
-      <Button
-        loading={send.isPending}
-        onClick={() =>
-          send.mutate(target, {
-            onSuccess: () => toast.success(t("review_screen.sent_done")),
-            onError,
-          })
-        }
-      >
-        {t("review_screen.send_to_approval")}
-      </Button>
+
+  const approving = outcome.kind === "approve";
+  // Переданный маркет утверждает уже другой человек: согласие дал тот, кто передавал.
+  const needsConsent = notMarked > 0 && store.sent_to_approval_at === null;
+  const action = approving ? approve : send;
+  const label = t(approving ? "review_screen.approve_market" : "review_screen.send_to_approval");
+  const run = (acceptNotMarked: boolean) =>
+    action.mutateAsync(
+      { taskId: store.task_id, version: store.version, acceptNotMarked },
+      {
+        onSuccess: () =>
+          toast.success(t(approving ? "review_screen.approved_done" : "review_screen.sent_done")),
+        onError,
+      },
     );
-  }
-  return FINISHED.has(outcome.kind) && onNextMarket ? (
-    <Button onClick={onNextMarket}>{t("review_steps.next_market")}</Button>
-  ) : null;
+
+  return (
+    <>
+      <Button
+        loading={action.isPending}
+        onClick={() => {
+          if (needsConsent) setConfirming(true);
+          else void run(false).catch(() => undefined);
+        }}
+      >
+        {approving ? <Icon icon={appIcons.check} /> : null}
+        {label}
+      </Button>
+      <ConfirmSheet
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("review_steps.partial_title", { count: notMarked })}
+        description={t("review_steps.partial_text")}
+        confirmLabel={label}
+        cancelLabel={t("actions.cancel")}
+        onConfirm={() => run(true)}
+      />
+    </>
+  );
 }

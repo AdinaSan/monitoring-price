@@ -48,7 +48,7 @@ Dökon uçta qadamda tekşiriladi. Işi bor birinçi qadam oçiladi, istalgan qa
 2. **Izohsiz** — «Hammasini qabul qiliş (N)» qolgan tovarlarni birdaniga qabul qiladi. «Tovarlarni körsatiş» röyxatni oçadi: istalgan tovarni köriş va qaytariş mumkin.
 3. **Yakun** — neçtasi qabul qilingan, tuzatilgan, qaytarilgan va belgilanmagan. «Tasdiqlaşga yuboriş» tugmasi ham şu yerda. Tugma bölmasa, ekranda sababi yozilgan.
 
-**Operator barça tovarlarni belgilamagan.** U tugatmaguniça dökonni yuborib bölmaydi. Operator yiğişni yakunlagan va dökon unda yopilgan. Uni qayta oçiş uçun istalgan tovarni qaytaring va izohda qolganlarini belgilaşni sörang. Yiğiş tugagandan keyin tovarlarni belgilab bölmaydi.
+**Operator barça tovarlarni belgilamagan.** Dökonni baribir tasdiqlaşga yuboriş mumkin: «Yakun» qadamida tizim tasdiq söraydi. Belgilanmagan tovarlar indeks va eksportga kirmaydi, qolganlari kiradi. Operator oxiriga yetkazişini xohlasangiz — unga istalgan tovarni qaytaring va izohda qolganlarini belgilaşni sörang.
 
 Tovarni bosing (kartoçkada — «Batafsil»), uning tarixi va raqobatçilar aksiyalarini körasiz. Öşa yerda «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» yoki «Rahmat» ham bor.
 

@@ -16,6 +16,9 @@ import {
 } from "./review-rules";
 import { seedReviewMarkets, type MockReviewMarket } from "./review-seed";
 
+/** Остались ли товары, которые оператор не отметил: для них нужно согласие офиса (Q-68). */
+const hasNotMarked = (market: MockReviewMarket) => rowCounts(market).not_marked > 0;
+
 type ReviewHandlers = Pick<
   AdminApi,
   | "listReviewStores"
@@ -233,18 +236,19 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
       });
       return { results };
     },
-    sendToApproval: async (taskId, version) => {
+    sendToApproval: async (taskId, version, acceptNotMarked) => {
       await ctx.pause();
       const userRecord = user("review.edit");
       const target = market(taskId, userRecord);
       if (target.version !== version) throw conflict("task_version");
       const block = sendBlock(target);
       if (block !== null) throw conflict(block);
+      if (hasNotMarked(target) && acceptNotMarked !== true) throw conflict("rows_not_marked");
       target.sentAt = new Date(ctx.now()).toISOString();
       target.sentBy = { id: userRecord.id, full_name: userRecord.full_name };
       target.version += 1;
     },
-    approveStore: async (taskId, version) => {
+    approveStore: async (taskId, version, acceptNotMarked) => {
       await ctx.pause();
       const userRecord = user("review.approve");
       const target = market(taskId, userRecord);
@@ -256,6 +260,7 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
       }
       if (block !== null) throw conflict(block);
       if (target.sentAt === null) {
+        if (hasNotMarked(target) && acceptNotMarked !== true) throw conflict("rows_not_marked");
         target.sentAt = new Date(ctx.now()).toISOString();
         target.sentBy = { id: userRecord.id, full_name: userRecord.full_name };
       }

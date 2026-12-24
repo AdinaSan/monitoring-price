@@ -154,22 +154,46 @@ describe("«Проверка» по шагам: итог", () => {
     expect(button(APPROVE)).toBeNull();
   });
 
-  it("78 товаров не отмечены: причина, что сделать, список свёрнут и кнопки нет", async () => {
+  it("78 товаров не отмечены: список свёрнут, сначала — свои шаги, кнопки передачи пока нет", async () => {
     const user = await openMarket("m.tursunova", UNFINISHED);
     await user.click(step("result"));
-    expect(
-      screen.getByText(new RegExp(`^${t("review_steps.out_not_marked", { count: 78 })}`)),
-    ).toBeInTheDocument();
+    expect(screen.getByText(t("review_steps.out_remarks", { count: 1 }))).toBeInTheDocument();
     expect(button(SEND)).toBeNull();
     expect(screen.queryByText(t("row_status.not_marked"))).toBeNull();
     await user.click(
       screen.getByRole("button", { name: t("review_steps.not_marked_show", { count: 78 }) }),
     );
     expect(screen.getAllByText(t("row_status.not_marked"))).toHaveLength(78);
-    // «Выбрать товар для возврата» открывает список шага 2.
-    await user.click(screen.getByRole("button", { name: t("review_steps.pick_to_return") }));
-    expect(step("clean")).toHaveAttribute("aria-current", "step");
-    expect(screen.getAllByText(t("row_status.entered"))).toHaveLength(22);
+  });
+
+  it("маркет с неотмеченными товарами передаётся после подтверждения (Q-68)", async () => {
+    const user = await openMarket("m.tursunova", UNFINISHED);
+    const api = currentTestAdminApi();
+    const sent = vi.spyOn(api, "sendToApproval");
+    // Шаг 1: единственное замечание; шаг 2: принять остальные.
+    await user.click(screen.getByRole("button", { name: t("review_screen.price_ok") }));
+    await user.click(step("clean"));
+    await user.click(
+      screen.getByRole("button", { name: t("review_steps.accept_all", { count: 22 }) }),
+    );
+    await waitFor(() =>
+      expect(screen.getAllByText(t("review_steps.clean_accepted", { count: 22 }))).not.toHaveLength(
+        0,
+      ),
+    );
+    await user.click(step("result"));
+    expect(
+      await screen.findByText(t("review_steps.ready_partial_send", { count: 78 })),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: SEND }));
+    // Без согласия ничего не уходит: сначала вопрос.
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveTextContent(t("review_steps.partial_title", { count: 78 }));
+    expect(sent).not.toHaveBeenCalled();
+    await user.click(within(dialog).getByRole("button", { name: SEND }));
+    expect(await screen.findByText(/^Передал\(а\) Малика/)).toBeInTheDocument();
+    expect(sent).toHaveBeenCalledWith(expect.any(String), expect.any(Number), true);
   });
 
   it("утверждённый маркет — только факты: ни решений, ни «Принять все»", async () => {

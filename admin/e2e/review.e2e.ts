@@ -71,22 +71,30 @@ test.describe("Проверка по шагам (AD-15.01)", () => {
     await expectStep(page, t, "remarks");
   });
 
-  test("менеджер: решил всё своё, но товар не отмечен — причина написана, кнопки нет (Q-51)", async ({
+  test("менеджер: товар не отмечен — маркет передаётся после подтверждения (Q-68)", async ({
     page,
   }) => {
     const t = await signIn(page, ACCOUNTS.manager);
     await openMarket(page, t, MANAGER_MARKET);
     await reviewRows(page, t);
-    await expect(page.getByText(t("review_steps.out_not_marked", { count: 1 }))).toBeVisible();
+    await expect(page.getByText(t("review_steps.ready_partial_send", { count: 1 }))).toBeVisible();
+    await button(page, t("review_screen.send_to_approval")).click();
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText(t("review_steps.partial_title", { count: 1 }));
+    await dialog.getByRole("button", { name: t("review_screen.send_to_approval") }).click();
+    await expect(page.getByText(t("review_screen.sent_done")).first()).toBeVisible();
     await expect(button(page, t("review_screen.send_to_approval"))).toHaveCount(0);
   });
 
-  test("78 неотмеченных — одна свёрнутая строка на «Итоге»", async ({ page }) => {
+  test("78 неотмеченных — одна свёрнутая строка на «Итоге»; сначала свои шаги", async ({
+    page,
+  }) => {
     const t = await signIn(page, ACCOUNTS.manager);
     await openMarket(page, t, REVIEW_MARKET.unfinished);
     await expect(page.getByText(t("row_status.not_marked"), { exact: true })).toHaveCount(0);
     await reviewStep(page, t, "result").click();
-    await expect(page.getByText(t("review_steps.out_not_marked", { count: 78 }))).toBeVisible();
+    await expect(page.getByText(t("review_steps.out_remarks", { count: 1 }))).toBeVisible();
+    await expect(button(page, t("review_screen.send_to_approval"))).toHaveCount(0);
     await expect(page.getByText(t("row_status.not_marked"), { exact: true })).toHaveCount(0);
     await button(page, t("review_steps.not_marked_show", { count: 78 })).click();
     await expect(page.getByText(t("row_status.not_marked"), { exact: true })).toHaveCount(78);

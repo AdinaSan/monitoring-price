@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { MarketStatus } from '../../common/enums';
+import { MarketStatus, RowStatus } from '../../common/enums';
 import { DomainException } from '../../common/errors/domain.exception';
 import { ErrorCode } from '../../common/errors/error-code.enum';
 import { DomainEventBus } from '../../common/events/domain-event-bus';
@@ -9,10 +9,15 @@ import type { DbExecutor } from '../../database/database.types';
 import { RegionScope } from '../access/region-scope';
 import { taskChanged } from '../app-rows/domain/collection-events';
 import { PiService } from '../pi/pi.service';
-import { approveBlock, sendBlock } from './domain/market-rules';
+import {
+  approveBlock,
+  needsNotMarkedConsent,
+  type RowCounts,
+  sendBlock,
+} from './domain/market-rules';
 import { BulkAcceptService } from './bulk-accept.service';
 import type { BulkAccept, BulkAcceptResult } from './dto/review-actions.dto';
-import { ApproveBlock } from './review.enums';
+import { ApproveBlock, SendBlock } from './review.enums';
 import {
   type ReviewTask,
   ReviewWritesRepository,
@@ -23,6 +28,16 @@ import { type Reviewer, TASK_VERSION_REASON } from './row-review.service';
  * Маркет в проверке (BE-5.05, BE-5.06): «Принять выбранные», передача на утверждение,
  * утверждение по принципу четырёх глаз со снимком PI волны (Q-02, Q-48).
  */
+/** 409 `rows_not_marked`, если остались неотмеченные SKU, а офис не подтвердил, что знает об этом. */
+function assertNotMarkedConsent(counts: RowCounts, accepted: boolean): void {
+  if (needsNotMarkedConsent(counts) && !accepted) {
+    throw new DomainException(ErrorCode.CONFLICT, {
+      reason: SendBlock.RowsNotMarked,
+      not_marked: counts[RowStatus.NotMarked],
+    });
+  }
+}
+
 @Injectable()
 export class MarketReviewService {
   constructor(
@@ -45,13 +60,16 @@ export class MarketReviewService {
     taskId: string,
     version: number,
     reviewer: Reviewer,
+    acceptNotMarked = false,
   ): Promise<void> {
     const events = await this.writes.transaction(async (tx) => {
       const task = await this.lockTask(tx, taskId, version, reviewer.scope);
-      const block = sendBlock(task, await this.writes.rowCounts(tx, taskId));
+      const counts = await this.writes.rowCounts(tx, taskId);
+      const block = sendBlock(task, counts);
       if (block !== null) {
         throw new DomainException(ErrorCode.CONFLICT, { reason: block });
       }
+      assertNotMarkedConsent(counts, acceptNotMarked);
       const now = this.clock.now();
       await this.writes.setTask(
         tx,
@@ -69,23 +87,23 @@ export class MarketReviewService {
     taskId: string,
     version: number,
     approver: Reviewer,
+    acceptNotMarked = false,
   ): Promise<void> {
     const { events, waveId } = await this.writes.transaction(async (tx) => {
       const task = await this.lockTask(tx, taskId, version, approver.scope);
       // Суперадмин утверждает собранный маркет без отдельной передачи (Q-62): те же условия,
-      // что у передачи — все строки отмечены, нет доработок и непринятых «Внимание».
+      // что у передачи — нет доработок и непринятых «Внимание», согласие на неотмеченные SKU.
       const direct =
         approver.fourEyesExempt === true &&
         task.sentToApprovalAt === null &&
         task.status !== MarketStatus.Approved;
       if (direct) {
-        const notReady = sendBlock(
-          task,
-          await this.writes.rowCounts(tx, taskId),
-        );
+        const counts = await this.writes.rowCounts(tx, taskId);
+        const notReady = sendBlock(task, counts);
         if (notReady !== null) {
           throw new DomainException(ErrorCode.CONFLICT, { reason: notReady });
         }
+        assertNotMarkedConsent(counts, acceptNotMarked);
       }
       const block = direct
         ? null

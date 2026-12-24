@@ -38800,7 +38800,7 @@
     },
     "/api/v1/admin/review/stores/{id}/send-to-approval": {
       "post": {
-        "description": "Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.\n\n- Нужно: маркет «Собрано» и цель выполнена полностью — все SKU отмечены, нет строк «На доработке» и непринятых «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).\n- `version` маркета устарела — 409 `CONFLICT` (`task_version`).",
+        "description": "Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.\n\n- Нужно: маркет «Собрано», нет строк «На доработке» и непринятых «Внимание». Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).\n- Оператор мог отметить не все SKU (завершил маркет раньше или сбор закрылся сам). Такой маркет передать можно (решение заказчика 25.12.2026, Q-68), но только с явным согласием `accept_not_marked = true`: неотмеченные SKU не войдут в индекс и выгрузку. Без согласия — 409 `CONFLICT` (`details.reason = rows_not_marked`, `details.not_marked` — число строк). Маркет без единой отмеченной строки не передаётся (`send_block = rows_not_marked`).\n- `version` маркета устарела — 409 `CONFLICT` (`task_version`).",
         "operationId": "reviewStoresSend",
         "parameters": [
           {
@@ -39040,7 +39040,7 @@
     },
     "/api/v1/admin/review/stores/{id}/approve": {
       "post": {
-        "description": "Утвердить маркет (право `review.approve`): статус «Утверждено», данные идут в экспорт и официальный PI.\n\n- Принцип четырёх глаз (ТЗ §2): утверждающий не принимал, не правил и не возвращал строки маркета и не передавал его — иначе 403 `FORBIDDEN` (`details.reason = four_eyes`); суперадмина это тоже касается.\n- Суперадмина правило четырёх глаз не касается: он может утвердить маркет, который сам проверял, и без отдельной передачи на утверждение — если маркет к ней готов (`send_block = null`); иначе 409 с причиной из `send_block` (решение заказчика 24.12.2026, Q-62).\n- Маркет не передан — 409 (`not_sent`), уже утверждён — 409 (`already_approved`), `version` устарела — 409 (`task_version`).\n- Побочные эффекты: SSE `task.changed`; снимок PI волны пересчитывается по действующей формуле (`pi_snapshots`, Q-02, Q-48).",
+        "description": "Утвердить маркет (право `review.approve`): статус «Утверждено», данные идут в экспорт и официальный PI.\n\n- Принцип четырёх глаз (ТЗ §2): утверждающий не принимал, не правил и не возвращал строки маркета и не передавал его — иначе 403 `FORBIDDEN` (`details.reason = four_eyes`); суперадмина это тоже касается.\n- Суперадмина правило четырёх глаз не касается: он может утвердить маркет, который сам проверял, и без отдельной передачи на утверждение — если маркет к ней готов (`send_block = null`; если остались неотмеченные SKU — с `accept_not_marked = true`, как при передаче); иначе 409 с причиной из `send_block` (решение заказчика 24.12.2026, Q-62).\n- Маркет не передан — 409 (`not_sent`), уже утверждён — 409 (`already_approved`), `version` устарела — 409 (`task_version`).\n- Побочные эффекты: SSE `task.changed`; снимок PI волны пересчитывается по действующей формуле (`pi_snapshots`, Q-02, Q-48).",
         "operationId": "reviewStoresApprove",
         "parameters": [
           {
@@ -77230,7 +77230,7 @@
           },
           "send_block": {
             "nullable": true,
-            "description": "Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).",
+            "description": "Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`; `rows_not_marked` — в маркете не отмечена ни одна строка). Неотмеченные SKU при остальных отмеченных передаче не мешают, но нужен `accept_not_marked` (см. `rows.not_marked`).",
             "example": null,
             "type": "string",
             "enum": [
@@ -77616,6 +77616,11 @@
             "maximum": 9007199254740991,
             "description": "Версия маркета (`ReviewStore.version`). Устарела — 409 `CONFLICT` (`details.reason = task_version`): маркет уже изменил кто-то другой.",
             "example": 7
+          },
+          "accept_not_marked": {
+            "description": "Согласие офиса передать или утвердить маркет, в котором оператор отметил не все SKU: неотмеченные не войдут в индекс и выгрузку. Нужно, только когда такие строки есть (`rows.not_marked > 0`); без него — 409 `CONFLICT` (`details.reason = rows_not_marked`, `details.not_marked` — сколько строк).",
+            "example": true,
+            "type": "boolean"
           }
         },
         "required": [

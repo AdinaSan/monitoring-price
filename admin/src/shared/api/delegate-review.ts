@@ -11,7 +11,9 @@ export function delegateReview(resolve: ResolveApi): ReviewApi {
     returnRow: async (rowId, body) => (await resolve()).returnRow(rowId, body),
     thankRow: async (rowId, body) => (await resolve()).thankRow(rowId, body),
     acceptRows: async (body) => (await resolve()).acceptRows(body),
-    sendToApproval: async (taskId, version) => (await resolve()).sendToApproval(taskId, version),
-    approveStore: async (taskId, version) => (await resolve()).approveStore(taskId, version),
+    sendToApproval: async (taskId, version, acceptNotMarked) =>
+      (await resolve()).sendToApproval(taskId, version, acceptNotMarked),
+    approveStore: async (taskId, version, acceptNotMarked) =>
+      (await resolve()).approveStore(taskId, version, acceptNotMarked),
   };
 }

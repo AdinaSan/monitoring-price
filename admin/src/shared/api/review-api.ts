@@ -29,7 +29,7 @@ export interface ReviewApi {
   /** `POST /admin/rows/accept-bulk`: итог по каждой строке. */
   acceptRows: (body: BulkAcceptRequest) => Promise<BulkAcceptResult>;
   /** `POST /admin/review/stores/{id}/send-to-approval` (204): 409 с `details.reason`. */
-  sendToApproval: (taskId: string, version: number) => Promise<void>;
+  sendToApproval: (taskId: string, version: number, acceptNotMarked?: boolean) => Promise<void>;
   /** `POST /admin/review/stores/{id}/approve` (204): 403 `four_eyes`, 409 с `details.reason`. */
-  approveStore: (taskId: string, version: number) => Promise<void>;
+  approveStore: (taskId: string, version: number, acceptNotMarked?: boolean) => Promise<void>;
 }

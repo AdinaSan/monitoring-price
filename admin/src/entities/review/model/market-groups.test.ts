@@ -50,9 +50,12 @@ describe("строка о маркете в списке", () => {
   it("на проверке — сколько замечаний и строк без них, затем неотмеченные или «всё проверено»", () => {
     const open = store("collected", null, { attention: 1, entered: 20, actual: 2, not_marked: 78 });
     expect(marketNote(open)).toEqual({ kind: "rows", remarks: 1, clean: 22 });
-    expect(marketNote(store("collected", null, { not_marked: 3 }))).toEqual({
+    // Отмечена часть товаров и всё отмеченное принято — маркет можно передать без остальных (Q-68).
+    expect(marketNote(store("collected", null, { not_marked: 3 }))).toEqual({ kind: "checked" });
+    // Не отмечено ничего — ждём оператора.
+    expect(marketNote(store("collected", null, { not_marked: 10 }))).toEqual({
       kind: "not_marked",
-      count: 3,
+      count: 10,
     });
     expect(marketNote(store("collected", null, { office_checked: 10 }))).toEqual({
       kind: "checked",

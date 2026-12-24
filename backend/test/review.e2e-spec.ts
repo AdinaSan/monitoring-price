@@ -106,17 +106,11 @@ describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
         ),
       );
 
-  it('a market with unmarked SKU cannot be sent: the target is not met (Q-51)', async () => {
+  it('unmarked SKU no longer block the market by themselves (Q-68)', async () => {
     const item = await store();
-    expect(item.send_block).toBe('rows_not_marked');
-    await post(manager, `${REVIEW}/${taskId}/send-to-approval`, {
-      version: item.version,
-    }).expect(HttpStatus.CONFLICT);
+    expect(item.rows.not_marked).toBeGreaterThan(0);
+    expect(item.send_block).not.toBe('rows_not_marked');
     await markRemainingActual();
-  });
-
-  afterAll(async () => {
-    await ctx.close();
   });
 
   it('lists the collected market with row counts and the deviation from the last price', async () => {
@@ -247,10 +241,41 @@ describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
     expect((await store()).status).toBe(MarketStatus.Collected);
   });
 
+  it('a market with unmarked SKU is sent only with the office consent (Q-68)', async () => {
+    const { db } = ctx.database;
+    const [row] = await db
+      .select({ id: taskRows.id, status: taskRows.status })
+      .from(taskRows)
+      .where(
+        and(eq(taskRows.taskId, taskId), eq(taskRows.status, RowStatus.Actual)),
+      )
+      .limit(1);
+    if (!row) throw new Error('No row to unmark');
+    await db
+      .update(taskRows)
+      .set({ status: RowStatus.NotMarked })
+      .where(eq(taskRows.id, row.id));
+    const item = await store();
+    expect(item.send_block).toBeNull();
+    expect(item.rows.not_marked).toBe(1);
+    const refused = await post(
+      manager,
+      `${REVIEW}/${taskId}/send-to-approval`,
+      {
+        version: item.version,
+      },
+    ).expect(HttpStatus.CONFLICT);
+    expect(refused.body).toMatchObject({
+      details: { reason: 'rows_not_marked', not_marked: 1 },
+    });
+    expect((await store()).send_block).toBeNull();
+  });
+
   it('sends to approval; rows are then frozen; thanks still works', async () => {
     const { version } = await store();
     await post(manager, `${REVIEW}/${taskId}/send-to-approval`, {
       version,
+      accept_not_marked: true,
     }).expect(HttpStatus.NO_CONTENT);
     const kefir = await rowBy(RowStatus.OfficeChecked, 9_100);
     const frozen = await post(manager, `${ROWS}/${kefir.id}/return`, {

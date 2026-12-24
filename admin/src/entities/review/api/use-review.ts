@@ -117,11 +117,18 @@ export function useAcceptRows() {
   });
 }
 
+/** Передать или утвердить маркет; `acceptNotMarked` — офис согласен, что часть товаров не отмечена. */
+interface FinalAction {
+  taskId: string;
+  version: number;
+  acceptNotMarked?: boolean;
+}
+
 export function useSendToApproval() {
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: ({ taskId, version }: { taskId: string; version: number }) =>
-      adminApi.sendToApproval(taskId, version),
+    mutationFn: ({ taskId, version, acceptNotMarked }: FinalAction) =>
+      adminApi.sendToApproval(taskId, version, acceptNotMarked),
     onSettled: refresh,
   });
 }
@@ -129,8 +136,8 @@ export function useSendToApproval() {
 export function useApproveStore() {
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: ({ taskId, version }: { taskId: string; version: number }) =>
-      adminApi.approveStore(taskId, version),
+    mutationFn: ({ taskId, version, acceptNotMarked }: FinalAction) =>
+      adminApi.approveStore(taskId, version, acceptNotMarked),
     onSettled: refresh,
   });
 }

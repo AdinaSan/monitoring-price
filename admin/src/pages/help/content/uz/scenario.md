@@ -89,6 +89,6 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Dökonni tasdiqla
 | Yiğişga vaqt yetmayapti           | Savat sahifasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»                                                    |
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi                                                 |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan                                          |
-| «Tasdiqlaşga yuboriş» tugmasi yöq | Sababi «Yakun» qadamida yozilgan: izohlar, operatordagi yoki belgilanmagan tovarlar qolgan                                  |
+| «Tasdiqlaşga yuboriş» tugmasi yöq | Sababi «Yakun» qadamida yozilgan: izohlar yoki operatordagi tovarlar qolgan                                                 |
 | PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                                                             |
 | PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan                                                    |

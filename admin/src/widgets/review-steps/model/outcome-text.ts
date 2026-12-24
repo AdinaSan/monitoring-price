@@ -7,11 +7,14 @@ export function outcomeText(outcome: ReviewOutcome, store: ReviewStore, t: TFunc
   const name = store.sent_to_approval_by?.full_name ?? "";
   switch (outcome.kind) {
     case "approve":
-      return store.sent_to_approval_at === null
-        ? t("review_screen.hint_ready_approve")
-        : t("review_steps.approve_ready", { name });
+      if (store.sent_to_approval_at !== null) return t("review_steps.approve_ready", { name });
+      return store.rows.not_marked > 0
+        ? t("review_steps.ready_partial_approve", { count: store.rows.not_marked })
+        : t("review_screen.hint_ready_approve");
     case "send":
-      return t("review_screen.hint_ready");
+      return store.rows.not_marked > 0
+        ? t("review_steps.ready_partial_send", { count: store.rows.not_marked })
+        : t("review_screen.hint_ready");
     case "approved":
       return t("review_steps.approved_text");
     case "sent":

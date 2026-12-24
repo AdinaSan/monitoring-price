@@ -99,8 +99,17 @@ export const BulkAcceptSchema = z
 export type BulkAccept = z.infer<typeof BulkAcceptSchema>;
 
 export const TaskVersionSchema = z
-  .object({ version: TaskVersion })
+  .object({
+    version: TaskVersion,
+    accept_not_marked: z.boolean().optional().meta({
+      description:
+        'Согласие офиса передать или утвердить маркет, в котором оператор отметил не все SKU: неотмеченные не войдут в индекс и выгрузку. Нужно, только когда такие строки есть (`rows.not_marked > 0`); без него — 409 `CONFLICT` (`details.reason = rows_not_marked`, `details.not_marked` — сколько строк).',
+      example: true,
+    }),
+  })
   .meta({ id: 'ReviewTaskVersionRequest' });
+
+export type TaskVersionRequest = z.infer<typeof TaskVersionSchema>;
 
 export const ReviewRowStateSchema = z
   .object({

@@ -3306,7 +3306,8 @@ export interface paths {
          * Передать на утверждение
          * @description Передать маркет на утверждение (право `review.edit`). После этого строки не принимаются и не возвращаются.
          *
-         *     - Нужно: маркет «Собрано» и цель выполнена полностью — все SKU отмечены, нет строк «На доработке» и непринятых «Внимание» (Q-51). Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).
+         *     - Нужно: маркет «Собрано», нет строк «На доработке» и непринятых «Внимание». Иначе 409 `CONFLICT` (`details.reason`: `not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`).
+         *     - Оператор мог отметить не все SKU (завершил маркет раньше или сбор закрылся сам). Такой маркет передать можно (решение заказчика 25.12.2026, Q-68), но только с явным согласием `accept_not_marked = true`: неотмеченные SKU не войдут в индекс и выгрузку. Без согласия — 409 `CONFLICT` (`details.reason = rows_not_marked`, `details.not_marked` — число строк). Маркет без единой отмеченной строки не передаётся (`send_block = rows_not_marked`).
          *     - `version` маркета устарела — 409 `CONFLICT` (`task_version`).
          */
         post: operations["reviewStoresSend"];
@@ -3330,7 +3331,7 @@ export interface paths {
          * @description Утвердить маркет (право `review.approve`): статус «Утверждено», данные идут в экспорт и официальный PI.
          *
          *     - Принцип четырёх глаз (ТЗ §2): утверждающий не принимал, не правил и не возвращал строки маркета и не передавал его — иначе 403 `FORBIDDEN` (`details.reason = four_eyes`); суперадмина это тоже касается.
-         *     - Суперадмина правило четырёх глаз не касается: он может утвердить маркет, который сам проверял, и без отдельной передачи на утверждение — если маркет к ней готов (`send_block = null`); иначе 409 с причиной из `send_block` (решение заказчика 24.12.2026, Q-62).
+         *     - Суперадмина правило четырёх глаз не касается: он может утвердить маркет, который сам проверял, и без отдельной передачи на утверждение — если маркет к ней готов (`send_block = null`; если остались неотмеченные SKU — с `accept_not_marked = true`, как при передаче); иначе 409 с причиной из `send_block` (решение заказчика 24.12.2026, Q-62).
          *     - Маркет не передан — 409 (`not_sent`), уже утверждён — 409 (`already_approved`), `version` устарела — 409 (`task_version`).
          *     - Побочные эффекты: SSE `task.changed`; снимок PI волны пересчитывается по действующей формуле (`pi_snapshots`, Q-02, Q-48).
          */
@@ -12232,7 +12233,7 @@ export interface components {
                 office_checked: number;
             };
             /**
-             * @description Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_not_marked`, `rows_in_rework`, `rows_need_attention`).
+             * @description Почему нельзя передать на утверждение; null — можно (`not_collected`, `already_sent`, `rows_in_rework`, `rows_need_attention`; `rows_not_marked` — в маркете не отмечена ни одна строка). Неотмеченные SKU при остальных отмеченных передаче не мешают, но нужен `accept_not_marked` (см. `rows.not_marked`).
              * @example null
              * @enum {string|null}
              */
@@ -12438,6 +12439,11 @@ export interface components {
              * @example 7
              */
             version: number;
+            /**
+             * @description Согласие офиса передать или утвердить маркет, в котором оператор отметил не все SKU: неотмеченные не войдут в индекс и выгрузку. Нужно, только когда такие строки есть (`rows.not_marked > 0`); без него — 409 `CONFLICT` (`details.reason = rows_not_marked`, `details.not_marked` — сколько строк).
+             * @example true
+             */
+            accept_not_marked?: boolean;
         };
         BulkAcceptRequest: {
             /** @description Выбранные строки, до 500; можно из разных маркетов. */

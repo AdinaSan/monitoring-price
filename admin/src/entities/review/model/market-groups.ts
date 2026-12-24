@@ -64,5 +64,8 @@ export function marketNote(store: StoreState & Pick<ReviewStore, "rows">): Marke
   }
   const clean = rows.entered + rows.actual;
   if (rows.attention + clean > 0) return { kind: "rows", remarks: rows.attention, clean };
-  return rows.not_marked > 0 ? { kind: "not_marked", count: rows.not_marked } : { kind: "checked" };
+  // Не отмечено ничего — ждём оператора; отмечена часть — маркет можно передать без остальных (Q-68).
+  return rows.not_marked > 0 && rows.not_marked === rows.total
+    ? { kind: "not_marked", count: rows.not_marked }
+    : { kind: "checked" };
 }

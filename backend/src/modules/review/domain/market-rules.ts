@@ -71,9 +71,18 @@ export function statusAfterAccept(
     : status;
 }
 
+/** Сколько строк оператор отметил (любой статус, кроме «Не отмечено»). */
+export function markedCount(counts: RowCounts): number {
+  return Object.values(RowStatus)
+    .filter((status) => status !== RowStatus.NotMarked)
+    .reduce((sum, status) => sum + counts[status], 0);
+}
+
 /**
- * Передать на утверждение (Q-51): маркет собран и цель выполнена полностью — все SKU отмечены,
- * нет строк на доработке и непринятых «Внимание».
+ * Передать на утверждение: маркет собран, нет строк на доработке и непринятых «Внимание».
+ * Неотмеченные SKU передаче не мешают (решение заказчика 25.12.2026, Q-68): оператор мог
+ * завершить маркет, отметив не всё, — собранные цены не должны пропадать. Офис подтверждает это
+ * явно (`needsNotMarkedConsent`). Маркет без единой отмеченной строки передать нельзя.
  */
 export function sendBlock(
   market: ReviewMarket,
@@ -81,10 +90,20 @@ export function sendBlock(
 ): SendBlock | null {
   if (market.sentToApprovalAt !== null) return SendBlock.AlreadySent;
   if (market.status !== MarketStatus.Collected) return SendBlock.NotCollected;
-  if (counts[RowStatus.NotMarked] > 0) return SendBlock.RowsNotMarked;
+  if (counts[RowStatus.NotMarked] > 0 && markedCount(counts) === 0) {
+    return SendBlock.RowsNotMarked;
+  }
   if (counts[RowStatus.Rework] > 0) return SendBlock.RowsInRework;
   if (counts[RowStatus.Attention] > 0) return SendBlock.RowsNeedAttention;
   return null;
+}
+
+/**
+ * Нужно ли явное согласие офиса: в маркете остались неотмеченные SKU, они не войдут в индекс
+ * и выгрузку. Без согласия передача и утверждение в один шаг отклоняются (409 `rows_not_marked`).
+ */
+export function needsNotMarkedConsent(counts: RowCounts): boolean {
+  return counts[RowStatus.NotMarked] > 0;
 }
 
 /**

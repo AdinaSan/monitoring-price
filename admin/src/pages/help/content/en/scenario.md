@@ -89,6 +89,6 @@ The approver opens the store from «Waiting for approval» and clicks «Approve 
 | Not enough time to collect                            | Basket page → «Basket collections» → «Change the end date» of the running collection                             |
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                                    |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them               |
-| There is no «Send for approval» button                | The «Result» step says why: remarks, items with the operator or not marked items are left                        |
+| There is no «Send for approval» button                | The «Result» step says why: remarks or items with the operator are left                                          |
 | PI is empty                                           | The collection is not approved yet — turn on «Draft»                                                             |
 | PI has fewer products than the basket                 | Products not found at the competitor are not counted. See «N of M found» next to it                              |

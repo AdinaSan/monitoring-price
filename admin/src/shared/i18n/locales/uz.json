@@ -1776,7 +1776,20 @@
     "note_not_started": "hali boşlanmagan",
     "note_sent": "tasdiqni kutmoqda",
     "note_approved": "tasdiqlandi",
-    "note_not_collected": "yiğilmadi"
+    "note_not_collected": "yiğilmadi",
+    "ready_partial_send_one": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz topşiriş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_send_few": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz topşiriş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_send_many": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz topşiriş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_send_other": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz topşiriş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_approve_one": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz tasdiqlaş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_approve_few": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz tasdiqlaş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_approve_many": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz tasdiqlaş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "ready_partial_approve_other": "Operator {{count}} ta mahsulotni belgilamagan. Dökonni ularsiz tasdiqlaş mumkin: indeks va eksportga faqat belgilangan mahsulotlar kiradi.",
+    "partial_title_one": "{{count}} ta mahsulot belgilanmagan",
+    "partial_title_few": "{{count}} ta mahsulot belgilanmagan",
+    "partial_title_many": "{{count}} ta mahsulot belgilanmagan",
+    "partial_title_other": "{{count}} ta mahsulot belgilanmagan",
+    "partial_text": "Ularning narxlari indeks va eksportga kirmaydi. Dökonning qolgan narxlari kiradi."
   },
   "export_screen": {
     "wave": "Yiğiş",

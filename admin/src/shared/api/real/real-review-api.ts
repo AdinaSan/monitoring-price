@@ -3,6 +3,10 @@ import { requireData } from "../client";
 import type { ReviewApi } from "../review-api";
 
 /** «Проверка» поверх сгенерированного клиента. */
+/** Тело передачи и утверждения: согласие на неотмеченные товары уходит, только когда оно дано. */
+const consentBody = (version: number, acceptNotMarked?: boolean) =>
+  acceptNotMarked === true ? { version, accept_not_marked: true } : { version };
+
 export function createRealReviewApi(api: ApiClient): ReviewApi {
   const path = (id: string) => ({ params: { path: { id } } });
   return {
@@ -24,16 +28,16 @@ export function createRealReviewApi(api: ApiClient): ReviewApi {
       requireData(await api.POST("/api/v1/admin/rows/{id}/thanks", { ...path(rowId), body })),
     acceptRows: async (body) =>
       requireData(await api.POST("/api/v1/admin/rows/accept-bulk", { body })),
-    sendToApproval: async (taskId, version) => {
+    sendToApproval: async (taskId, version, acceptNotMarked) => {
       await api.POST("/api/v1/admin/review/stores/{id}/send-to-approval", {
         ...path(taskId),
-        body: { version },
+        body: consentBody(version, acceptNotMarked),
       });
     },
-    approveStore: async (taskId, version) => {
+    approveStore: async (taskId, version, acceptNotMarked) => {
       await api.POST("/api/v1/admin/review/stores/{id}/approve", {
         ...path(taskId),
-        body: { version },
+        body: consentBody(version, acceptNotMarked),
       });
     },
   };

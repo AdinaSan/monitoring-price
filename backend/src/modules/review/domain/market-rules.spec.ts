@@ -4,11 +4,13 @@ import {
   acceptBlock,
   approveBlock,
   EMPTY_ROW_COUNTS,
-  type ReviewMarket,
+  markedCount,
+  needsNotMarkedConsent,
   returnBlock,
   sendBlock,
   statusAfterAccept,
   statusAfterReturn,
+  type ReviewMarket,
 } from './market-rules';
 
 const SENT_AT = new Date('2026-12-16T10:00:00Z');
@@ -54,9 +56,21 @@ describe('review rules (BE-5.03, BE-5.05, BE-5.06)', () => {
     );
   });
 
-  it('send to approval needs every SKU marked (Q-51)', () => {
+  it('unmarked SKU do not block sending, but need the office consent (Q-68)', () => {
+    const partly = {
+      ...EMPTY_ROW_COUNTS,
+      [RowStatus.NotMarked]: 78,
+      [RowStatus.OfficeChecked]: 23,
+    };
+    expect(sendBlock(collected, partly)).toBeNull();
+    expect(needsNotMarkedConsent(partly)).toBe(true);
+    expect(needsNotMarkedConsent(EMPTY_ROW_COUNTS)).toBe(false);
+    expect(markedCount(partly)).toBe(23);
+  });
+
+  it('a market with no marked row at all cannot be sent', () => {
     expect(
-      sendBlock(collected, { ...EMPTY_ROW_COUNTS, [RowStatus.NotMarked]: 1 }),
+      sendBlock(collected, { ...EMPTY_ROW_COUNTS, [RowStatus.NotMarked]: 5 }),
     ).toBe(SendBlock.RowsNotMarked);
   });
 

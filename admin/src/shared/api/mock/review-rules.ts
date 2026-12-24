@@ -39,7 +39,8 @@ export function sendBlock(market: MockReviewMarket): SendBlock | null {
   const counts = rowCounts(market);
   if (market.sentAt !== null) return "already_sent";
   if (market.status !== "collected") return "not_collected";
-  if (counts.not_marked > 0) return "rows_not_marked";
+  // Неотмеченные товары передаче не мешают (Q-68); блок — только если не отмечено ничего.
+  if (counts.not_marked > 0 && counts.not_marked === market.rows.length) return "rows_not_marked";
   if (counts.rework > 0) return "rows_in_rework";
   return counts.attention > 0 ? "rows_need_attention" : null;
 }

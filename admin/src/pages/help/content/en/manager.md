@@ -48,7 +48,7 @@ A store is reviewed in three steps. The first step with work opens, and you can 
 2. **Without remarks** — «Accept all (N)» accepts the other items at once. «Show items» opens the list: you can look at any item and return it.
 3. **Result** — how many items are accepted, fixed, returned and not marked. The «Send for approval» button is here too. If it is missing, the screen says why.
 
-**The operator has not marked every item.** The store cannot be sent until they finish. The operator has already finished the collection, so the store is closed for them. To open it again, return any item and ask in the comment to mark the rest. Once the collection is over, items can no longer be marked.
+**The operator has not marked every item.** You can still send the store for approval: the «Result» step asks you to confirm. Items that are not marked do not go into the index or the export; the rest do. If you want the operator to finish, return any item to them and ask in the comment to mark the rest.
 
 Click an item (on a card — «Details») to see its history and competitors' promotions. There you can also «Accept with correction», «Return for rework» or say «Thank you».
 

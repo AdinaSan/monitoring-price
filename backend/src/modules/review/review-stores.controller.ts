@@ -22,7 +22,10 @@ import { CurrentAdmin } from '../access/decorators/current-admin.decorator';
 import { RequirePermissions } from '../access/decorators/require-permissions.decorator';
 import { Permission } from '../access/permission.enum';
 import { TaskIdSchema } from '../locks/admin-locks.controller';
-import { TaskVersionSchema } from './dto/review-actions.dto';
+import {
+  type TaskVersionRequest,
+  TaskVersionSchema,
+} from './dto/review-actions.dto';
 import {
   type ReviewRow,
   ReviewRowListSchema,
@@ -96,14 +99,19 @@ export class ReviewStoresController {
   @ApiStandardErrors(ErrorCode.NOT_FOUND, ErrorCode.CONFLICT)
   send(
     @Param('id', { schema: TaskIdSchema }) id: string,
-    @Body({ schema: TaskVersionSchema }) body: { version: number },
+    @Body({ schema: TaskVersionSchema }) body: TaskVersionRequest,
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<void> {
-    return this.markets.sendToApproval(id, body.version, {
-      actorId: admin.userId,
-      scope: admin.regionScope,
-      fourEyesExempt: admin.role === UserRole.Super,
-    });
+    return this.markets.sendToApproval(
+      id,
+      body.version,
+      {
+        actorId: admin.userId,
+        scope: admin.regionScope,
+        fourEyesExempt: admin.role === UserRole.Super,
+      },
+      body.accept_not_marked === true,
+    );
   }
 
   @Post(':id/approve')
@@ -117,13 +125,18 @@ export class ReviewStoresController {
   @ApiStandardErrors(ErrorCode.NOT_FOUND, ErrorCode.CONFLICT)
   approve(
     @Param('id', { schema: TaskIdSchema }) id: string,
-    @Body({ schema: TaskVersionSchema }) body: { version: number },
+    @Body({ schema: TaskVersionSchema }) body: TaskVersionRequest,
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<void> {
-    return this.markets.approve(id, body.version, {
-      actorId: admin.userId,
-      scope: admin.regionScope,
-      fourEyesExempt: admin.role === UserRole.Super,
-    });
+    return this.markets.approve(
+      id,
+      body.version,
+      {
+        actorId: admin.userId,
+        scope: admin.regionScope,
+        fourEyesExempt: admin.role === UserRole.Super,
+      },
+      body.accept_not_marked === true,
+    );
   }
 }
