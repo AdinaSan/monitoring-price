@@ -1,5 +1,6 @@
 import { formatDelta, formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import type { TopRisersWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { categoryLabel } from "../../model/labels";
@@ -21,7 +22,7 @@ export function TopRisersView({ data }: { data: TopRisersWidget }) {
         label={t("widgets.top_risers.title")}
         items={data.items.map((item) => ({
           key: item.sku.id,
-          label: item.sku.name,
+          label: <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>,
           meta: `${categoryLabel(item.category, locale, t("widgets.view.no_category"))} · ${money(item.previous_price)} → ${money(item.current_price)}`,
           value:
             item.change_percent === null

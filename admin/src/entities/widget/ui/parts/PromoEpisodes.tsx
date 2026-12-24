@@ -1,6 +1,7 @@
 import { formatDate, formatDelta, formatNumber } from "@pm/i18n";
 import { StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { CompetitorLink } from "@/entities/link";
 import type { PromoEpisode } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { localizedName } from "../../model/labels";
@@ -29,7 +30,9 @@ export function PromoEpisodes({ items }: { items: readonly PromoEpisode[] }) {
           className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 py-2 @md:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,8rem)] @md:items-center"
         >
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-body-strong">{episode.chain.name}</span>
+            <span className="break-words text-body-strong">
+              <CompetitorLink name={episode.chain.name} />
+            </span>
             <span className="text-label text-text-secondary tnum">
               {t("widgets.view.range", {
                 min: formatDate(episode.first_week.starts_at, locale),

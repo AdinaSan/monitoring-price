@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { DashboardMatrix } from "@/shared/api";
-import { reviewPath } from "@/shared/config/routes";
+import { basketPath, reviewPath } from "@/shared/config/routes";
 import { i18n } from "@/shared/i18n";
 import { wavePeriod } from "@/shared/lib/format-values";
 import { currentTestAdminApi } from "@/test/api-double";
@@ -70,7 +70,14 @@ describe("Матрица покрытия: две волны корзины в �
       within(table)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
-    ).toEqual([reviewPath(FIRST.id, "task-1"), reviewPath(SECOND.id, "task-2")]);
+    ).toEqual([
+      basketPath(BASKET.id),
+      basketPath(BASKET.id),
+      // Название маркета — в первый сбор недели, статусы — каждый в свой.
+      reviewPath(FIRST.id, "task-1"),
+      reviewPath(FIRST.id, "task-1"),
+      reviewPath(SECOND.id, "task-2"),
+    ]);
     expect(errors).not.toHaveBeenCalled();
     errors.mockRestore();
   });

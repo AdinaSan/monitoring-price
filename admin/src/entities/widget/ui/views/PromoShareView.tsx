@@ -1,5 +1,6 @@
 import { formatPercent } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { CompetitorLink } from "@/entities/link";
 import type { PromoShareWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
@@ -27,7 +28,7 @@ export function PromoShareView({ data }: { data: PromoShareWidget }) {
         label={t("widgets.promo_share.title")}
         items={data.chains.map((item) => ({
           key: item.chain.id,
-          label: item.chain.name,
+          label: <CompetitorLink name={item.chain.name} />,
           meta: t("widgets.view.promo_total", { promo: item.promo_rows, rows: item.rows }),
           value: percent(item.share_percent),
           ratio: ratioOf(item.share_percent, shares),

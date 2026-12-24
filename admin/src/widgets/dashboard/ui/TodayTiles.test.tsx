@@ -92,7 +92,9 @@ describe("Плитки «Что нужно сделать сегодня»", () 
       "r.saidov",
       dashboardNow({ collections: [nowCollection({ tasks: { not_started: 6 } })] }),
     );
-    expect(screen.getByText(i18n.t("dashboard_screen.tile_nothing_collected"))).toBeInTheDocument();
+    // Так говорят обе плитки: «Ждут проверки» и «Требуют внимания».
+    expect(screen.getAllByText(i18n.t("dashboard_screen.tile_nothing_collected"))).toHaveLength(2);
+    expect(screen.queryByText(i18n.t("dashboard_screen.tile_attention_none"))).toBeNull();
     expect(screen.queryByText(i18n.t("dashboard_screen.tile_review_none"))).toBeNull();
   });
 });

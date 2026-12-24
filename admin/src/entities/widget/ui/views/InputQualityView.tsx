@@ -1,5 +1,6 @@
 import { formatNumber, formatPercent } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { OperatorLink } from "@/entities/link";
 import type { InputQualityWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
@@ -43,7 +44,7 @@ export function InputQualityView({ data }: { data: InputQualityWidget }) {
         label={t("widgets.view.errors")}
         items={data.operators.map((item) => ({
           key: item.operator.id,
-          label: item.operator.full_name,
+          label: <OperatorLink operator={item.operator} />,
           meta: `${t("widgets.view.with_warnings")}: ${percent(item.warning_percent)}`,
           value: percent(item.error_percent),
           ratio: ratioOf(item.error_percent, errors),

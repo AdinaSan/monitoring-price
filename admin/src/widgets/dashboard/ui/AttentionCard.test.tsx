@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { DashboardAttention, DashboardAttentionRow } from "@/shared/api";
-import { reviewPath } from "@/shared/config/routes";
+import { reviewPath, skuPath } from "@/shared/config/routes";
 import { i18n } from "@/shared/i18n";
 import { currentTestAdminApi } from "@/test/api-double";
 import { dashboardNow, nowCollection } from "@/test/dashboard-now";
@@ -48,7 +48,20 @@ describe("Карточка «Требуют внимания»", () => {
   it("открывает вкладку, где есть что смотреть; строка ведёт на свой маркет", async () => {
     const load = await show({ ...EMPTY, rows: { total: 1, items: [ROW] } });
     expect(await screen.findByText(ROW.sku.name)).toBeInTheDocument();
-    expect(screen.getByRole("link")).toHaveAttribute("href", reviewPath("wave-1", "task-1"));
+    const market = `${ROW.store.chain_name} · ${ROW.store.name}`;
+    const review = reviewPath("wave-1", "task-1");
+    expect(screen.getByRole("link", { name: market })).toHaveAttribute("href", review);
+    expect(
+      screen.getByRole("link", {
+        name: i18n.t("dashboard_screen.attention_review_aria", {
+          name: `${ROW.sku.name}, ${market}`,
+        }),
+      }),
+    ).toHaveAttribute("href", review);
+    expect(screen.getByRole("link", { name: ROW.sku.name })).toHaveAttribute(
+      "href",
+      skuPath(ROW.sku.id),
+    );
     expect(load).toHaveBeenCalledWith(expect.objectContaining({ current: "true" }));
   });
 

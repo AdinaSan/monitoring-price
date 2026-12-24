@@ -75,4 +75,21 @@ test.describe("Дашборд (AD-5.06)", () => {
     await page.goto("/");
     await expect(page.getByText(t("dashboard_screen.empty_title")).first()).toBeVisible();
   });
+
+  test("имена на дашборде ведут на свои экраны: оператор, корзина, товар", async ({ page }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/");
+    const live = page.getByRole("listitem").filter({
+      has: page.getByRole("button", { name: t("dashboard_screen.unlock"), exact: true }),
+    });
+    const operator = live.first().getByRole("link").first();
+    const name = await operator.innerText();
+    await operator.click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+
+    await page.goto("/");
+    await openAnalytics(page, t);
+    await page.getByRole("link", { name: "KVI", exact: true }).first().click();
+    await expect(page).toHaveURL(/\/settings\/baskets\/[\w-]+/);
+  });
 });

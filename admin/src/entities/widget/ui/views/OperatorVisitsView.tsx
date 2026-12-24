@@ -1,6 +1,7 @@
 import { formatDuration, formatNumber } from "@pm/i18n";
 import { GroupList, GroupListItem } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { CompetitorLink } from "@/entities/link";
 import type { OperatorVisitsWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { localizedName } from "../../model/labels";
@@ -25,7 +26,11 @@ export function OperatorVisitsView({ data }: { data: OperatorVisitsWidget }) {
         label={t("widgets.operator_visits.title")}
         items={data.stores.map((item) => ({
           key: item.store.id,
-          label: `${item.chain.name} · ${item.store.name}`,
+          label: (
+            <>
+              {item.chain.name} · <CompetitorLink name={item.store.name} />
+            </>
+          ),
           meta: t("widgets.view.visit_line", {
             operators: item.operators,
             time: time(item.minutes),

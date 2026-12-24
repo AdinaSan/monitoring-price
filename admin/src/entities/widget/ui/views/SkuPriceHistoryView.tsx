@@ -1,5 +1,6 @@
 import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { CompetitorLink, SkuLink } from "@/entities/link";
 import type { SkuPriceHistoryWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { DeltaTag } from "../parts/KpiRow";
@@ -18,7 +19,9 @@ export function SkuPriceHistoryView({ data }: { data: SkuPriceHistoryWidget }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <span className="truncate text-body-strong">{data.sku.name}</span>
+        <span className="break-words text-body-strong">
+          <SkuLink skuId={data.sku.id}>{data.sku.name}</SkuLink>
+        </span>
         {lead ? (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-app-title tnum">
@@ -43,7 +46,7 @@ export function SkuPriceHistoryView({ data }: { data: SkuPriceHistoryWidget }) {
       <SeriesLegend
         items={series.map((item) => ({
           key: item.chain.id,
-          name: item.chain.name,
+          name: <CompetitorLink name={item.chain.name} />,
           value: money(item.last_price),
         }))}
       />

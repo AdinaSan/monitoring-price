@@ -2,6 +2,7 @@ import { formatNumber } from "@pm/i18n";
 import { Card, CardHeader, CardTitle, cn, Segment } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BasketLink } from "@/entities/link";
 import type { DashboardSummary } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { seriesBaskets, seriesClass } from "../model/basket-series";
@@ -59,7 +60,7 @@ export function CollectionCard({ summary, className }: CollectionCardProps) {
           {baskets.map((basket, index) => (
             <li key={basket.id} className="flex items-center gap-2">
               <i aria-hidden className={cn("size-3 rounded-tag", seriesClass(index))} />
-              {basket.code}
+              <BasketLink basketId={basket.id}>{basket.code}</BasketLink>
             </li>
           ))}
         </ul>

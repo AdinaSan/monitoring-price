@@ -1,5 +1,6 @@
 import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { BasketLink } from "@/entities/link";
 import type { BasketCostWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { SeriesChart } from "../parts/SeriesChart";
@@ -34,7 +35,7 @@ export function BasketCostView({ data }: { data: BasketCostWidget }) {
           const value = last(costs(item.points));
           return {
             key: item.basket.id,
-            name: item.basket.name,
+            name: <BasketLink basketId={item.basket.id}>{item.basket.name}</BasketLink>,
             value: value === null ? "—" : formatPrice(value, locale),
           };
         })}

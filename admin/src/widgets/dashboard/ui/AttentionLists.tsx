@@ -2,6 +2,7 @@ import { formatDelta, formatPrice } from "@pm/i18n";
 import { Button, GroupList, StatusTag, type StatusTagStatus } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { BasketLink, MarketReviewLink, OperatorLink, SkuLink } from "@/entities/link";
 import type {
   AttentionMarketKind,
   DashboardAttentionMarket,
@@ -19,6 +20,7 @@ const KIND_TAG: Readonly<Record<AttentionMarketKind, StatusTagStatus>> = {
   stuck: "in-progress",
 };
 
+const SEPARATOR = " · ";
 const DEVIATION_DIGITS = 1;
 
 interface ReviewLinkProps {
@@ -55,12 +57,19 @@ export function AttentionMarkets({ items }: { items: readonly DashboardAttention
         >
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-body-strong break-words">
-              {market.store.chain_name} · {market.store.name}
+              <MarketReviewLink waveId={market.wave_id} taskId={market.task_id}>
+                {market.store.chain_name} · {market.store.name}
+              </MarketReviewLink>
             </span>
             <span className="text-label text-text-secondary">
-              {market.basket.code}
+              <BasketLink basketId={market.basket.id}>{market.basket.code}</BasketLink>
               {` · ${wavePeriod(market.wave_starts_at, market.wave_ends_at, locale)}`}
-              {market.operator ? ` · ${market.operator.full_name}` : ""}
+              {market.operator ? (
+                <>
+                  {SEPARATOR}
+                  <OperatorLink operator={market.operator} />
+                </>
+              ) : null}
             </span>
             <span className="flex flex-wrap gap-1.5">
               {market.kinds.map((kind) => (
@@ -99,9 +108,13 @@ export function AttentionRows({ items }: { items: readonly DashboardAttentionRow
             className="flex flex-wrap items-start justify-between gap-3 border-b border-border p-4 last:border-b-0"
           >
             <div className="flex min-w-0 flex-col gap-1">
-              <span className="text-body-strong break-words">{row.sku.name}</span>
+              <span className="text-body-strong break-words">
+                <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
+              </span>
               <span className="text-label text-text-secondary">
-                {row.store.chain_name} · {row.store.name}
+                <MarketReviewLink waveId={row.wave_id} taskId={row.task_id}>
+                  {row.store.chain_name} · {row.store.name}
+                </MarketReviewLink>
               </span>
               {change ? (
                 <span className="text-label tnum">

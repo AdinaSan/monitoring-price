@@ -60,13 +60,15 @@ function ReviewTile({ now, canApprove }: { now: DashboardNow; canApprove: boolea
 function AttentionTile({ now }: { now: DashboardNow }) {
   const { t } = useTranslation();
   const { rows, first } = now.attention;
+  const none =
+    collectedTotals(now).collected > 0
+      ? t("dashboard_screen.tile_attention_none")
+      : t("dashboard_screen.tile_nothing_collected");
   return (
     <ActionTile
       title={t("dashboard_screen.attention_title")}
       value={rows}
-      text={t(
-        rows > 0 ? "dashboard_screen.tile_attention_text" : "dashboard_screen.tile_attention_none",
-      )}
+      text={rows > 0 ? t("dashboard_screen.tile_attention_text") : none}
       action={{ label: t("dashboard_screen.tile_attention_action"), target: first }}
     />
   );

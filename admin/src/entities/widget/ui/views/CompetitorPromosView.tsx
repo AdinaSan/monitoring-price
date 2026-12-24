@@ -1,5 +1,6 @@
 import { formatNumber, formatPercent } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import type { CompetitorPromosWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { KpiRow } from "../parts/KpiRow";
@@ -19,8 +20,8 @@ export function CompetitorPromosView({ data }: { data: CompetitorPromosWidget })
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <span className="truncate text-body-strong">
-          {data.sku.name} · SAP {data.sku.code}
+        <span className="break-words text-body-strong">
+          <SkuLink skuId={data.sku.id}>{data.sku.name}</SkuLink> · SAP {data.sku.code}
         </span>
         <span className="text-label text-text-secondary">
           {t("widgets.view.promo_frequency", {
