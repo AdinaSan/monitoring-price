@@ -4,6 +4,7 @@ import { RealtimeStatusContext } from "@/shared/lib/sse";
 import { AppHeader } from "@/widgets/app-header";
 import { useAdminEvents } from "../realtime/use-admin-events";
 import { OfflineBanner } from "./OfflineBanner";
+import { useHelpPreload } from "./use-help-preload";
 
 /**
  * Каркас закрытой зоны: выбранный регион для всех экранов, шапка и область контента на фоне страницы.
@@ -11,6 +12,7 @@ import { OfflineBanner } from "./OfflineBanner";
  */
 export function AppLayout() {
   const realtime = useAdminEvents();
+  useHelpPreload();
   return (
     <RealtimeStatusContext value={realtime}>
       <RegionProvider>

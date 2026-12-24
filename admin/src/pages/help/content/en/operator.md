@@ -14,7 +14,7 @@ The link is valid for 72 hours and works only once. If the bot says the link has
 
 At the top — stores assigned to you; below — «Choose yourself» if the office allows it. Tap «Start» (or «Continue») — the store is held for you.
 
-![My tasks](/help/img/en/operator-1-tasks.jpg)
+![My tasks](/help/img/en/operator-1-tasks.webp)
 
 - You can hold only one store at a time.
 - After 3 hours without activity the store is released automatically; the bot reminds you 15 minutes before. Entered prices are kept.
@@ -23,7 +23,7 @@ At the top — stores assigned to you; below — «Choose yourself» if the offi
 
 Search by name or SAP code and filters «All», «Not marked», «Attention», «Needs rework».
 
-![Product list](/help/img/en/operator-2-list.jpg)
+![Product list](/help/img/en/operator-2-list.webp)
 
 - Price unchanged — tap «Up to date» right in the row.
 - For a whole category — «Mark other N as up to date».
@@ -31,7 +31,7 @@ Search by name or SAP code and filters «All», «Not marked», «Attention», �
 
 ## 4. Product card
 
-![Product card](/help/img/en/operator-3-card.jpg)
+![Product card](/help/img/en/operator-3-card.webp)
 
 1. «Availability»: «In stock», «Out of stock» or «Substitute».
 2. «Shelf price» and «Regular price». If the shelf price is lower, the system detects a promotion.
@@ -43,19 +43,19 @@ Search by name or SAP code and filters «All», «Not marked», «Attention», �
 
 If our product is missing but a similar one is on the shelf — choose «Substitute» and enter the brand, the pack size on the shelf with its unit (g, kg, ml, l, pcs) and a description. The price is converted to our pack size: e.g. 900 g for 29,900 → 33,222 sum per 1 kg.
 
-![Substitute](/help/img/en/operator-4-analog.jpg)
+![Substitute](/help/img/en/operator-4-analog.webp)
 
 ## 6. Promotion
 
 Tap «Promo on the tag», choose the mechanic and, if shown, the end date from the tag.
 
-![Promotion](/help/img/en/operator-5-promo.jpg)
+![Promotion](/help/img/en/operator-5-promo.webp)
 
 ## 7. «Check the price» warning
 
 If the price differs from the previous one by more than 30% or looks like an extra zero, a warning appears. Re-check the tag and take a photo of it.
 
-![Warning](/help/img/en/operator-6-warning.jpg)
+![Warning](/help/img/en/operator-6-warning.webp)
 
 ## 8. Photos
 
@@ -65,13 +65,13 @@ If the price differs from the previous one by more than 30% or looks like an ext
 
 «Finish» shows a summary: marked, photos, warnings, not marked. You can finish with unmarked rows — the office sees them. No need to wait for the office review: the summary arrives in the chat and you can take the next store.
 
-![Finish collection](/help/img/en/operator-7-finish.jpg)
+![Finish collection](/help/img/en/operator-7-finish.webp)
 
 ## 10. Rework
 
 If the office returns a row, the bot sends the reason and comment, and the task shows «Fix». Correct the row and save — it goes back to the office. A row marked «Checked by office» cannot be changed.
 
-![Rework](/help/img/en/operator-8-rework.jpg)
+![Rework](/help/img/en/operator-8-rework.webp)
 
 ## 11. No connection
 
@@ -85,7 +85,7 @@ Keep working: prices are saved on the phone, «Not sent: N» shows at the top. E
 4. «Not found» → pick the task SKU the product resembles and tap «Link as substitute». In later waves this barcode will be found as a substitute in stores of the same chain and region. You can link only while you hold the store.
 5. The scanner needs internet. Without a connection, search the list by name, SAP code or barcode.
 
-![Scanner: barcode not found](/help/img/en/operator-9-scan.jpg)
+![Scanner: barcode not found](/help/img/en/operator-9-scan.webp)
 
 ## If something goes wrong
 

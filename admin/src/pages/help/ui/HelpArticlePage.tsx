@@ -1,9 +1,9 @@
 import { appIcons, Button, Icon, Skeleton } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Navigate, useParams } from "react-router";
+import { useParams } from "react-router";
 import { useLocale } from "@/shared/i18n";
 import { helpPath } from "@/shared/config/routes";
-import { QueryErrorState } from "@/shared/ui";
+import { QueryErrorState, Redirect } from "@/shared/ui";
 import { useArticle } from "../model/article-content";
 import { DEFAULT_HELP_SLUG, helpPdfUrl, isHelpSlug, type HelpSlug } from "../model/articles";
 import { ArticleMarkdown } from "./ArticleMarkdown";
@@ -11,7 +11,7 @@ import { ArticleMarkdown } from "./ArticleMarkdown";
 /** Статья «Обучения» на языке интерфейса и кнопка «Скачать PDF» — тот же текст файлом для пересылки. */
 export function HelpArticlePage() {
   const { slug } = useParams();
-  if (!isHelpSlug(slug)) return <Navigate to={helpPath(DEFAULT_HELP_SLUG)} replace />;
+  if (!isHelpSlug(slug)) return <Redirect to={helpPath(DEFAULT_HELP_SLUG)} />;
   return <Article slug={slug} />;
 }
 

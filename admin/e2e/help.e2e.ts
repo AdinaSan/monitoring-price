@@ -12,12 +12,15 @@ test("из шапки открывается «Обучение», статья 
     .first()
     .click();
   const menu = page.getByRole("navigation", { name: t("help.title") });
-  if (isMobile) {
-    await expect(menu).toBeVisible();
-    await menu.getByRole("link", { name: new RegExp(t("help.articles.operator")) }).click();
-  } else {
-    await page.goto("/help/operator");
+  await expect(menu).toBeVisible();
+  if (!isMobile) {
+    // На десктопе сразу открывается первая статья: пустой раздел — ошибка.
+    await expect(page).toHaveURL(/\/help\/start/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: t("help.articles.start") }),
+    ).toBeVisible();
   }
+  await menu.getByRole("link", { name: new RegExp(t("help.articles.operator")) }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: t("help.articles.operator") }),
   ).toBeVisible();

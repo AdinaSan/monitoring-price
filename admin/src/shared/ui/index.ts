@@ -1,5 +1,6 @@
 export { PageTitle, type PageTitleSize } from "./PageTitle";
 export { BackLink } from "./BackLink";
+export { Redirect } from "./Redirect";
 export { QueryErrorState } from "./QueryErrorState";
 export { RowsSkeleton } from "./RowsSkeleton";
 export { PasswordField } from "./PasswordField";

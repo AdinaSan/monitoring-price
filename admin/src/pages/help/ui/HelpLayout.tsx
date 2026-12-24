@@ -1,9 +1,9 @@
 import { useIsCompact } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Navigate, Outlet, useMatch } from "react-router";
+import { Outlet, useMatch } from "react-router";
 import { helpPath, ROUTES } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
-import { BackLink } from "@/shared/ui";
+import { BackLink, Redirect } from "@/shared/ui";
 import { usePrefetchArticles } from "../model/article-content";
 import { DEFAULT_HELP_SLUG } from "../model/articles";
 import { HelpMenu } from "./HelpMenu";
@@ -27,7 +27,7 @@ export function HelpLayout() {
       </div>
     );
   }
-  if (atIndex) return <Navigate to={helpPath(DEFAULT_HELP_SLUG)} replace />;
+  if (atIndex) return <Redirect to={helpPath(DEFAULT_HELP_SLUG)} />;
   return (
     <div className="grid grid-cols-[15rem_minmax(0,1fr)] items-start gap-6 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-8 print:block">
       <aside className="sticky top-6 print:hidden">

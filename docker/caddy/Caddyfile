@@ -88,6 +88,13 @@
 			}
 		}
 	}
+	# Скриншоты «Обучения»: имена без хеша, поэтому показываем сохранённую копию сразу, а свежую браузер
+	# догружает в фоне.
+	handle /help/img/* {
+		root * {args[0]}
+		header Cache-Control "public, max-age=300, stale-while-revalidate=2592000"
+		file_server
+	}
 	handle {
 		root * {args[0]}
 		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://{$API_DOMAIN}; font-src 'self' data:; connect-src 'self' https://{$API_DOMAIN} {$SENTRY_CSP_ORIGIN:}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors {args[1]}"

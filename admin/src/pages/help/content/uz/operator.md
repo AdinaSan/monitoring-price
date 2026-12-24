@@ -14,7 +14,7 @@ Havola 72 soat va faqat bir marta amal qiladi. Bot havola işlamayotganini yoki 
 
 Yuqorida — sizga biriktirilgan dökonlar; pastda — ofis ruxsat bergan bölsa, «Özingiz tanlaşingiz mumkin». «Boşlaş» (yoki «Davom etiş») ni bosing — dökon sizga biriktiriladi.
 
-![Mening topşiriqlarim](/help/img/uz/operator-1-tasks.jpg)
+![Mening topşiriqlarim](/help/img/uz/operator-1-tasks.webp)
 
 - Sizda bir vaqtda faqat bitta dökon bölişi mumkin.
 - 3 soat harakat bölmasa, dökon özi böşaydi; 15 daqiqa oldin bot eslatadi. Kiritilgan narxlar yöqolmaydi.
@@ -23,7 +23,7 @@ Yuqorida — sizga biriktirilgan dökonlar; pastda — ofis ruxsat bergan bölsa
 
 Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrlari bor.
 
-![Tovarlar röyxati](/help/img/uz/operator-2-list.jpg)
+![Tovarlar röyxati](/help/img/uz/operator-2-list.webp)
 
 - Narx özgarmagan — qatorning özida «Dolzarb» ni bosing.
 - Butun kategoriya uçun — «Qolgan N tasi — dolzarb».
@@ -31,7 +31,7 @@ Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrl
 
 ## 4. Tovar kartoçkasi
 
-![Tovar kartoçkasi](/help/img/uz/operator-3-card.jpg)
+![Tovar kartoçkasi](/help/img/uz/operator-3-card.webp)
 
 1. «Mavjudligi»: «Bor», «Mavjud emas» yoki «Analog».
 2. «Javondagi narx» va «Odatiy narx». Javonda arzonroq bölsa, tizim aksiya ekanini özi tuşunadi.
@@ -43,19 +43,19 @@ Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrl
 
 Bizning tovar yöq, lekin öxşaşi bor bölsa — «Analog» ni tanlang va brendi, javondagi qadoği (g, kg, ml, l, dona) va tavsifini kiriting. Narx özi bizning qadoqqa qayta hisoblanadi: masalan, 900 g 29 900 → 1 kg uçun 33 222 söm.
 
-![Analog](/help/img/uz/operator-4-analog.jpg)
+![Analog](/help/img/uz/operator-4-analog.webp)
 
 ## 6. Aksiya
 
 «Yorliqda aksiya bor» ni bosing, mexanikani tanlang va bölsa, yorliqdagi muddatni kiriting.
 
-![Aksiya](/help/img/uz/operator-5-promo.jpg)
+![Aksiya](/help/img/uz/operator-5-promo.webp)
 
 ## 7. «Narxni tekşiring» ogohlantirişi
 
 Narx oldingisidan 30% dan köp farq qilsa yoki ortiqça nolga öxşasa, ogohlantiriş çiqadi. Yorliqni qayta tekşiring va suratga oling.
 
-![Ogohlantiriş](/help/img/uz/operator-6-warning.jpg)
+![Ogohlantiriş](/help/img/uz/operator-6-warning.webp)
 
 ## 8. Rasm
 
@@ -65,13 +65,13 @@ Röyxat pastidagi «Rasm» — kamera yoki galereya. Bitta rasmda bir neçta tov
 
 «Yakunlaş» xulosani körsatadi: belgilangan, rasmlar, ogohlantirişlar, belgilanmagan. Belgilanmagan qatorlar bilan ham yakunlaş mumkin. Ofis tekşiruvini kutiş şart emas: xulosa çatga keladi, keyingi dökonni oliş mumkin.
 
-![Yiğişni yakunlaş](/help/img/uz/operator-7-finish.jpg)
+![Yiğişni yakunlaş](/help/img/uz/operator-7-finish.webp)
 
 ## 10. Qayta işlaş
 
 Ofis qatorni qaytarsa, bot sabab va izohni yuboradi, topşiriqda «Tuzatiş» tugmasi böladi. Qatorni tuzating va saqlang — u yana ofisga ketadi. «Ofis tekşirdi» holatidagi qatorni özgartirib bölmaydi.
 
-![Qayta işlaş](/help/img/uz/operator-8-rework.jpg)
+![Qayta işlaş](/help/img/uz/operator-8-rework.webp)
 
 ## 11. Aloqa yöq
 
@@ -85,7 +85,7 @@ Işni davom ettiring: narxlar telefonda saqlanadi, yuqorida «Yuborilmagan: N» 
 4. «Topilmadi» → röyxatdan tovar öxşaydigan topşiriq SKUsini tanlang va «Analog sifatida boğlaş»ni bosing. Keyingi davrlarda bu ştrix-kod şu tarmoq va hududning dökonlarida analog sifatida topiladi. Boğlaş faqat dökon sizda band bölganda mumkin.
 5. Skanerga internet kerak. Aloqa yöq bölsa, tovarni röyxatdan nomi, SAP yoki ştrix-kodi böyiça qidiring.
 
-![Skaner: ştrix-kod topilmadi](/help/img/uz/operator-9-scan.jpg)
+![Skaner: ştrix-kod topilmadi](/help/img/uz/operator-9-scan.webp)
 
 ## Muammo bölsa
 

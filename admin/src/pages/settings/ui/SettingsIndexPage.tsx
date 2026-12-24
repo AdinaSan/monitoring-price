@@ -1,8 +1,7 @@
 import { useIsCompact } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Navigate } from "react-router";
 import { ROUTES } from "@/shared/config/routes";
-import { PageTitle } from "@/shared/ui";
+import { PageTitle, Redirect } from "@/shared/ui";
 import { SettingsSectionList, useSettingsSections } from "@/widgets/settings-nav";
 
 /**
@@ -14,8 +13,8 @@ export function SettingsIndexPage() {
   const isCompact = useIsCompact();
   const sections = useSettingsSections();
   const first = sections[0];
-  if (!first) return <Navigate to={ROUTES.noAccess} replace />;
-  if (!isCompact) return <Navigate to={first.route} replace />;
+  if (!first) return <Redirect to={ROUTES.noAccess} />;
+  if (!isCompact) return <Redirect to={first.route} />;
   return (
     <section className="flex flex-col gap-4">
       <PageTitle size="sub">{t("sections.settings")}</PageTitle>

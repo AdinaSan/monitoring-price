@@ -7,6 +7,12 @@ import { PageTitle } from "@/shared/ui";
 /** Внутренняя ссылка на раздел админки (`/settings/roles`) — переход без перезагрузки. */
 const INTERNAL_LINK = /^\/(?!\/)/;
 
+/**
+ * Размер скриншотов статей (`help:screenshots`, экран 390×780 с двойной плотностью). Браузер заранее
+ * оставляет под картинку место: текст не прыгает, а снимки ниже экрана грузятся только при прокрутке.
+ */
+const SCREENSHOT_SIZE = { width: 780, height: 1560 } as const;
+
 /** Разметка статьи в стилях дизайн-системы: заголовки, списки, таблицы, скриншоты, ссылки. */
 const COMPONENTS: Components = {
   h1: ({ children }) => <PageTitle size="sub">{children}</PageTitle>,
@@ -48,7 +54,8 @@ const COMPONENTS: Components = {
       src={typeof src === "string" ? src : undefined}
       alt={alt ?? ""}
       loading="lazy"
-      className="w-full max-w-sm rounded-card border border-border print:w-1/2 print:break-inside-avoid"
+      {...SCREENSHOT_SIZE}
+      className="h-auto w-full max-w-sm rounded-card border border-border print:w-1/2 print:break-inside-avoid"
     />
   ),
   table: ({ children }) => (

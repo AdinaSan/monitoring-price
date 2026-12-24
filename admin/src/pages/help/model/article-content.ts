@@ -1,7 +1,7 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DEFAULT_LOCALE, type Locale } from "@pm/i18n";
 import { useEffect } from "react";
-import { HELP_SLUGS, type HelpSlug } from "./articles";
+import { DEFAULT_HELP_SLUG, HELP_SLUGS, type HelpSlug } from "./articles";
 
 /** Тексты статей лежат в сборке (`?raw`): каждый язык и статья — свой ленивый чанк. */
 const CONTENT = import.meta.glob<string>("../content/*/*.md", {
@@ -41,4 +41,9 @@ export function usePrefetchArticles(locale: Locale): void {
       queryClient.query(articleQuery(locale, slug)).catch(() => undefined);
     }
   }, [queryClient, locale]);
+}
+
+/** Первая статья раздела заранее: вместе с кодом страницы её грузит каркас админки в фоне. */
+export async function preloadDefaultArticle(locale: Locale): Promise<void> {
+  await loadArticle(locale, DEFAULT_HELP_SLUG);
 }

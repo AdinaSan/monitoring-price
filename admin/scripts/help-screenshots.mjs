@@ -2,9 +2,13 @@
  * Скриншоты Mini App для статьи «Инструкция оператору» (раздел «Обучение» админки).
  * Нужен запущенный Mini App на моках: VITE_API_MOCK=true bun run --cwd web-app dev --port 5174.
  * Запуск из admin/: node scripts/help-screenshots.mjs public/help/img
+ * Снимки сохраняются в WebP (вдвое легче JPEG) — нужна утилита cwebp: brew install webp.
  */
+import { execFileSync } from "node:child_process";
+import { rmSync } from "node:fs";
 import { chromium } from "@playwright/test";
 const OUT = process.argv[2];
+const WEBP_QUALITY = "75";
 const BASE = "http://localhost:5174";
 /** Верный EAN-13, которого нет в фикстурах мока. */
 const UNKNOWN_EAN = "4006381333931";
@@ -61,11 +65,19 @@ for (const lang of Object.keys(L)) {
   const shot = async (name) => {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(500);
-    await page.screenshot({
-      path: `${OUT}/${lang}/operator-${name}.jpg`,
-      type: "jpeg",
-      quality: 82,
-    });
+    const file = `${OUT}/${lang}/operator-${name}`;
+    await page.screenshot({ path: `${file}.png` });
+    execFileSync("cwebp", [
+      "-quiet",
+      "-q",
+      WEBP_QUALITY,
+      "-m",
+      "6",
+      `${file}.png`,
+      "-o",
+      `${file}.webp`,
+    ]);
+    rmSync(`${file}.png`);
   };
   const rows = () => page.locator('[data-slot="sku-row"]');
   const back = async () => {
