@@ -35,7 +35,7 @@ export const OperatorPhoneSchema = z
   })
   .meta({
     description:
-      'Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN`.',
+      'Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN` (`details.reason` — кто занял номер).',
     example: '+998 90 123 45 67',
   });
 
@@ -62,11 +62,16 @@ export const CreateOperatorRequestSchema = z
     phone: OperatorPhoneSchema,
     region_ids: OperatorRegionIdsSchema.default([]),
     all_regions: OperatorAllRegionsSchema.default(false),
+    restore_archived: z.boolean().default(false).meta({
+      description:
+        'Если номер у оператора из архива — вернуть его вместо отказа: та же запись (история и статистика сохраняются), имя и регионы — из запроса, новая ссылка. `false` — 409 `OPERATOR_PHONE_TAKEN` с `details.reason = archived_operator`, чтобы офис подтвердил возврат. Номер свободен — флаг ни на что не влияет.',
+      example: false,
+    }),
   })
   .meta({
     id: 'CreateOperatorRequest',
     description:
-      'Новый оператор: создаётся со статусом `invited` и ссылкой-приглашением.',
+      'Новый оператор (или возврат из архива): статус `invited` и ссылка-приглашение.',
   });
 
 export type CreateOperatorRequest = z.infer<typeof CreateOperatorRequestSchema>;

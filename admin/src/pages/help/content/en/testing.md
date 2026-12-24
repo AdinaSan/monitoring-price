@@ -43,17 +43,18 @@ Dashboard widgets show the price on the tag, without promo rules. That is why ju
 
 ## What the system must refuse
 
-| Try this                                                    | What should happen                                   |
-| ----------------------------------------------------------- | ---------------------------------------------------- |
-| Operator: «In stock» without a price                        | An error; the row is not saved                       |
-| Operator: an extra zero in the price                        | A warning and the «Attention» status                 |
-| Operator: open the invitation link again from another phone | The bot says the link no longer works                |
-| Manager: send a store with an «Attention» row for approval  | Refused until the row is reviewed                    |
-| Manager or approver: approve what they reviewed themselves  | Refused: review and approval need two people         |
-| Two managers edit the same row                              | The second one sees that the row has changed         |
-| Manager: open another region                                | «No access rights»                                   |
-| Upload a file with an error in one row                      | The file is not loaded; the error points to the cell |
-| Enter a wrong password five times                           | Sign-in is locked for 15 minutes                     |
+| Try this                                                    | What should happen                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| Operator: «In stock» without a price                        | An error; the row is not saved                                |
+| Operator: an extra zero in the price                        | A warning and the «Attention» status                          |
+| Operator: open the invitation link again from another phone | The bot says the link no longer works                         |
+| Add an operator with an archived number                     | The system offers to bring them back; no duplicate is created |
+| Manager: send a store with an «Attention» row for approval  | Refused until the row is reviewed                             |
+| Manager or approver: approve what they reviewed themselves  | Refused: review and approval need two people                  |
+| Two managers edit the same row                              | The second one sees that the row has changed                  |
+| Manager: open another region                                | «No access rights»                                            |
+| Upload a file with an error in one row                      | The file is not loaded; the error points to the cell          |
+| Enter a wrong password five times                           | Sign-in is locked for 15 minutes                              |
 
 ## Manual checks
 

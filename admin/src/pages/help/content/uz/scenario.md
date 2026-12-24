@@ -50,11 +50,12 @@ Davr boşlanişidan oldin tekşiring:
 - **«Hozir dökonlarda»** — hozir kim qayerda;
 - **eʼtibor talab qiladigan dökonlar** — muddati ötgan, yiğilmagan, qayta işlaşda.
 
-| Nimani körasiz                       | Nima qiliş kerak                                                      |
-| ------------------------------------ | --------------------------------------------------------------------- |
-| «Boşlanmagan», muddat yaqin          | Operatorga qönğiroq qiling yoki dökonni şu davr uçun boşqasiga bering |
-| «Jarayonda», operator yöqolib qolgan | «Bandni olib taşlaş» — narxlar saqlanadi, dökonni boşqasi oladi       |
-| «Yiğilmadi»                          | Muddat ötdi, heç kim olmadi. Keyingi davrda yiğiladi                  |
+| Nimani körasiz                              | Nima qiliş kerak                                                       |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| «Boşlanmagan», muddat yaqin                 | Operatorga qönğiroq qiling yoki dökonni şu davr uçun boşqasiga bering  |
+| «Jarayonda», operator yöqolib qolgan        | «Bandni olib taşlaş» — narxlar saqlanadi, dökonni boşqasi oladi        |
+| Operator kasal bölib qoldi yoki işdan ketdi | «Arxivga ötkaziş» va dökonlarini boşqasiga tayinlaş: narxlar saqlanadi |
+| «Yiğilmadi»                                 | Muddat ötdi, heç kim olmadi. Keyingi davrda yiğiladi                   |
 
 ## 4-qadam. Narxlarni tekşiriş
 

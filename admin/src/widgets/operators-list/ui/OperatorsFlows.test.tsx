@@ -70,11 +70,40 @@ describe("Приглашение оператора по ссылке", () => {
     const user = userEvent.setup();
     const form = await fillCreateForm(user, "901110001");
     await user.click(within(form).getByRole("button", { name: i18n.t("operators.create_submit") }));
-    expect(await within(form).findByText(i18n.t("operators.err_phone_taken"))).toBeInTheDocument();
+    expect(
+      await within(form).findByText(i18n.t("operators.err_phone_operator", { name: AZIZ })),
+    ).toBeInTheDocument();
     expect(within(form).getByLabelText(i18n.t("operators.phone"))).toHaveAttribute(
       "aria-invalid",
       "true",
     );
+  });
+
+  it("номер оператора из архива: форма предлагает вернуть его и выдаёт новую ссылку", async () => {
+    await signIn("r.saidov");
+    renderOperators(`/operators?region=${TASHKENT_ID}`);
+    const [archived] = (await currentTestAdminApi().listOperators({ status: "disabled" })).items;
+    if (!archived) throw new Error("В моке нет оператора в архиве");
+    const user = userEvent.setup();
+    const form = await fillCreateForm(user, archived.phone.replace("+998", ""));
+    await user.click(within(form).getByRole("button", { name: i18n.t("operators.create_submit") }));
+    expect(
+      await within(form).findByText(
+        i18n.t("operators.archived_title", { name: archived.full_name }),
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(form).getByRole("button", { name: i18n.t("operators.action_restore") }),
+    );
+
+    expect(
+      await screen.findByRole("dialog", { name: i18n.t("operators.link_title") }),
+    ).toHaveTextContent(NEW_NAME);
+    expect(await currentTestAdminApi().getOperator(archived.id)).toMatchObject({
+      full_name: NEW_NAME,
+      status: "invited",
+    });
   });
 
   it("бот не настроен (503): понятное сообщение над формой", async () => {
@@ -142,7 +171,7 @@ describe("Действия над доступом", () => {
     ).toBeInTheDocument();
   });
 
-  it("отвязка: окно объясняет последствия, после подтверждения оператор уходит из «Активных»", async () => {
+  it("в архив: окно объясняет последствия, после подтверждения оператор уходит из «Активных»", async () => {
     await signIn("r.saidov");
     renderOperators();
     const user = userEvent.setup();
@@ -152,8 +181,8 @@ describe("Действия над доступом", () => {
       await screen.findByRole("menuitem", { name: i18n.t("operators.action_unlink") }),
     );
     const confirm = await screen.findByRole("alertdialog");
-    expect(confirm).toHaveTextContent(/сеансы завершатся, текущий маркет освободится/);
-    expect(confirm).toHaveTextContent(/данные сохранятся/);
+    expect(confirm).toHaveTextContent(/не закончил, освободятся/);
+    expect(confirm).toHaveTextContent(/история сохранятся/);
     await user.click(
       within(confirm).getByRole("button", { name: i18n.t("operators.unlink_confirm") }),
     );
@@ -164,7 +193,7 @@ describe("Действия над доступом", () => {
     );
   });
 
-  it("восстановление отвязанного: новая ссылка в окне", async () => {
+  it("возврат из архива: новая ссылка в окне", async () => {
     await signIn("r.saidov");
     renderOperators();
     const user = userEvent.setup();

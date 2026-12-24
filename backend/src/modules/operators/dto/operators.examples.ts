@@ -83,3 +83,9 @@ export const STATE_CONFLICT_EXAMPLE = {
   status: UserStatus.Active,
   allowed: [UserStatus.Invited],
 };
+
+export const PHONE_TAKEN_EXAMPLE = {
+  field: 'phone',
+  reason: 'archived_operator',
+  operator: { id: OPERATOR_EXAMPLE.id, full_name: OPERATOR_EXAMPLE.full_name },
+};

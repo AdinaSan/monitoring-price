@@ -15,6 +15,7 @@ import {
   waves,
 } from '../../database/schema';
 import type { RegionScope } from '../access/region-scope';
+import { TAKEABLE_STATUSES } from '../locks/locks.constants';
 
 export type UserRow = typeof users.$inferSelect;
 export type TaskRow = typeof tasks.$inferSelect;
@@ -153,8 +154,9 @@ export class AssignmentsRepository {
   }
 
   /**
-   * Переносит постоянное закрепление на «Не начатые» задания маркета в активных волнах —
-   * только свободные и назначенные постоянно (разовые назначения не трогаются).
+   * Переносит постоянное закрепление на задания маркета в активных волнах: «Не начатые» —
+   * свободные и назначенные постоянно (разовые назначения не трогаются), а также начатые, но
+   * свободные (прежний оператор в архиве).
    * Возвращает задания, у которых оператор действительно сменился.
    */
   async applyToActiveWaves(
@@ -176,7 +178,13 @@ export class AssignmentsRepository {
         and(
           eq(tasks.storeId, storeId),
           sql`${tasks.operatorId} is distinct from ${operatorId}`,
-          eq(tasks.status, MarketStatus.NotStarted),
+          or(
+            eq(tasks.status, MarketStatus.NotStarted),
+            and(
+              isNull(tasks.operatorId),
+              inArray(tasks.status, [...TAKEABLE_STATUSES]),
+            ),
+          ),
           inArray(tasks.waveId, activeWaves),
           or(
             isNull(tasks.assignmentKind),

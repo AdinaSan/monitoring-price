@@ -4,6 +4,7 @@ import {
   type PutStoreAssignmentRequest,
   type StoreAssignmentChange,
   type TaskAssignment,
+  type WaveTask,
   type WaveTasksQuery,
 } from "@/shared/api";
 
@@ -43,18 +44,24 @@ export function useWaveTasks(waveId: string, query: WaveTasksQuery) {
   });
 }
 
-/** Свободные «Не начатые» задания волны в регионах оператора: по запросу на регион. */
+/** Какие свободные маркеты можно отдать оператору: начатые — после ушедшего в архив, цены сохранены. */
+const ASSIGNABLE_STATUSES: readonly WaveTask["status"][] = ["not_started", "in_progress", "rework"];
+
+/** Свободные не собранные задания волны в регионах оператора: по запросу на регион. */
 export function useFreeWaveTasks(waveId: string, regionIds: readonly string[]) {
   return useQueries({
     queries: regionIds.map((regionId) => {
-      const query = { region_id: regionId, unassigned: "true", status: "not_started" } as const;
+      const query = { region_id: regionId, unassigned: "true" } as const;
       return {
         queryKey: assignmentKeys.waveTasks(waveId, query),
         queryFn: () =>
           adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
       };
     }),
-    combine: (results) => results.flatMap((result) => result.data?.items ?? []),
+    combine: (results) =>
+      results
+        .flatMap((result) => result.data?.items ?? [])
+        .filter((task) => ASSIGNABLE_STATUSES.includes(task.status)),
   });
 }
 

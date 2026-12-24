@@ -29,8 +29,11 @@ export function operatorFormSchema(t: TFunction) {
 
 export type OperatorFormValues = z.infer<ReturnType<typeof operatorFormSchema>>;
 
+/** Поля оператора — общие для создания и изменения. */
+export type OperatorFormBody = Required<Omit<CreateOperatorRequest, "restore_archived">>;
+
 /** Значения формы → тело запроса создания или изменения. */
-export function operatorFormBody(values: OperatorFormValues): Required<CreateOperatorRequest> {
+export function operatorFormBody(values: OperatorFormValues): OperatorFormBody {
   return {
     full_name: values.full_name.trim(),
     phone: toE164(values.phone),

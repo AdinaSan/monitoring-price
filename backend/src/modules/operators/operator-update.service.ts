@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { AccessEventType } from '../../common/enums';
-import { DomainException } from '../../common/errors/domain.exception';
-import { ErrorCode } from '../../common/errors/error-code.enum';
 import type { ActorContext } from '../../common/http/actor-context';
 import { Clock } from '../../common/time/clock';
 import type { DbExecutor } from '../../database/database.types';
-import { uniqueViolationConstraint } from '../../database/pg-errors';
 import { AccessJournalService } from '../access-journal/access-journal.service';
 import type { RegionScope } from '../access/region-scope';
 import { diffFields } from '../audit/audit-diff';
@@ -15,15 +12,16 @@ import { resolveOperatorRegions } from './domain/operator-regions';
 import type { Operator } from './dto/operator.dto';
 import type { UpdateOperatorRequest } from './dto/operator-requests.dto';
 import { OperatorChanges } from './operator-changes';
+import { OperatorPhoneService } from './operator-phone.service';
 import { OperatorRegionTasksRepository } from './operator-region-tasks.repository';
 import {
   type OperatorRecord,
   OperatorsRepository,
 } from './operators.repository';
-import { OperatorsService, PHONE_UNIQUE_INDEX } from './operators.service';
+import { OperatorsService } from './operators.service';
 
 /** Что меняет офис в карточке оператора (и что пишется в аудит). */
-interface OperatorState extends Record<string, unknown> {
+export interface OperatorState extends Record<string, unknown> {
   full_name: string;
   phone: string;
   all_regions: boolean;
@@ -53,6 +51,7 @@ export class OperatorUpdateService {
   constructor(
     private readonly repository: OperatorsRepository,
     private readonly operators: OperatorsService,
+    private readonly phones: OperatorPhoneService,
     private readonly changes: OperatorChanges,
     private readonly regionTasks: OperatorRegionTasksRepository,
     private readonly invitations: InvitationsService,
@@ -68,7 +67,7 @@ export class OperatorUpdateService {
   ): Promise<Operator> {
     if (request.phone !== undefined) {
       await this.operators.require(id, scope);
-      await this.operators.assertPhoneFree(request.phone, id);
+      await this.phones.assertFree(request.phone, scope, id);
     }
     const active = await this.operators.activeRegionIds();
     try {
@@ -81,19 +80,13 @@ export class OperatorUpdateService {
         ),
       );
     } catch (error: unknown) {
-      if (uniqueViolationConstraint(error) === PHONE_UNIQUE_INDEX) {
-        throw new DomainException(
-          ErrorCode.OPERATOR_PHONE_TAKEN,
-          { field: 'phone' },
-          { cause: error },
-        );
-      }
-      throw error;
+      throw this.phones.raceError(error);
     }
     return this.operators.get(id, scope);
   }
 
-  private async apply(
+  /** Записать новое состояние (внутри транзакции вызывающего); без отличий — ничего. */
+  async apply(
     record: OperatorRecord,
     after: OperatorState,
     actor: ActorContext,

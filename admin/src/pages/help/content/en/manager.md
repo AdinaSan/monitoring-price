@@ -7,9 +7,20 @@ The manager runs the wave in their regions: invites operators, follows the colle
 1. [Operators](/operators) → «Add operator»: full name, phone (+998 and 9 digits — the operator's Telegram number), one or more regions. Later «Edit» in the row menu changes the name, phone and regions.
 2. «Create and get link». The link is shown once, works once and is valid for 72 hours — send it to the operator.
 3. Before signing in the operator is under «Not activated», after — «Active».
-4. Row menu: «Reissue link», «Revoke link», «Unlink Telegram» (the operator gets a message, data is kept), «Restore access».
+4. Row menu: «Reissue link», «Revoke link», «Move to archive».
 
 You can send the operator the [operator guide](/help/operator) as a PDF.
+
+## An operator left or came back
+
+An operator cannot be deleted for good: the price history depends on them. Use the archive instead.
+
+- **Move to archive** (row menu). Access to the bot and Mini App closes at once and the operator gets a message. Stores they have not finished become free — assign them to someone else; entered prices are kept.
+- **Bring back** — in either of two ways:
+  - the «Archive» tab → row menu → «Return from archive»;
+  - «Add operator» with the same number → the system recognises them and offers «Return from archive». The name and regions come from the form.
+- Then send the operator the new link: the old one does not work. Stores assigned to them come back if nobody has taken them yet.
+- **The phone number changed** — use «Edit» for a working operator. The number now belongs to someone else — first change the number of the archived operator.
 
 ## Assign stores
 

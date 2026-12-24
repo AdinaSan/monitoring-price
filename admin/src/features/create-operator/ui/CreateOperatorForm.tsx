@@ -9,7 +9,10 @@ interface CreateOperatorFormProps {
   onCreated: (issued: OperatorWithInvitation) => void;
 }
 
-/** Новый оператор; регион по умолчанию — выбранный в шапке. */
+/**
+ * Новый оператор; регион по умолчанию — выбранный в шапке. Номер у оператора из архива — форма
+ * предложит вернуть его: та же запись с историей, новая ссылка.
+ */
 export function CreateOperatorForm({ id, mutation, onCreated }: CreateOperatorFormProps) {
   const { regionId } = useRegion();
   return (
@@ -21,7 +24,12 @@ export function CreateOperatorForm({ id, mutation, onCreated }: CreateOperatorFo
         region_ids: regionId ? [regionId] : [],
         all_regions: false,
       }}
-      onSubmit={(body, onError) => mutation.mutate(body, { onSuccess: onCreated, onError })}
+      onSubmit={(body, onError) =>
+        mutation.mutate({ ...body, restore_archived: false }, { onSuccess: onCreated, onError })
+      }
+      onRestore={(body, onError) =>
+        mutation.mutate({ ...body, restore_archived: true }, { onSuccess: onCreated, onError })
+      }
     />
   );
 }

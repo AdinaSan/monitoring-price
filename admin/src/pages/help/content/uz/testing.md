@@ -43,17 +43,18 @@ Boşqaruv paneli vidjetlari narx yorliğidagi narxni aksiya qoidalarisiz körsat
 
 ## Tizim ruxsat bermasligi kerak bölgan holatlar
 
-| Sinab köring                                                    | Nima bölişi kerak                                       |
-| --------------------------------------------------------------- | ------------------------------------------------------- |
-| Operator: narxsiz «Bor»                                         | Xato, qator saqlanmaydi                                 |
-| Operator: narxda ortiqça nol                                    | Ogohlantiriş va «Diqqat» holati                         |
-| Operator: taklif havolasini boşqa telefondan ikkinçi marta oçiş | Bot havola endi amal qilmasligini aytadi                |
-| Menejer: «Diqqat» qatori bor dökonni tasdiqlaşga yuboriş        | Qator tekşirilmagunça rad etiladi                       |
-| Menejer yoki tasdiqlovçi: özi tekşirganini tasdiqlaş            | Rad etiladi: tekşiruvçi va tasdiqlovçi boşqa-boşqa odam |
-| Ikki menejer bitta qatorni tuzatadi                             | Ikkinçisi qator özgartirilganini köradi                 |
-| Menejer: boşqa hududni oçiş                                     | «Ruxsat yöq»                                            |
-| Bitta qatorida xatosi bor faylni yuklaş                         | Fayl yuklanmaydi, xato katak böyiça körsatiladi         |
-| Parolni beş marta notöğri kiritiş                               | Kiriş 15 daqiqaga yopiladi                              |
+| Sinab köring                                                    | Nima bölişi kerak                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| Operator: narxsiz «Bor»                                         | Xato, qator saqlanmaydi                                        |
+| Operator: narxda ortiqça nol                                    | Ogohlantiriş va «Diqqat» holati                                |
+| Operator: taklif havolasini boşqa telefondan ikkinçi marta oçiş | Bot havola endi amal qilmasligini aytadi                       |
+| Arxivdagi raqam bilan operator qöşiş                            | Tizim uni qaytarişni taklif qiladi, ikkinçi yozuv yaratilmaydi |
+| Menejer: «Diqqat» qatori bor dökonni tasdiqlaşga yuboriş        | Qator tekşirilmagunça rad etiladi                              |
+| Menejer yoki tasdiqlovçi: özi tekşirganini tasdiqlaş            | Rad etiladi: tekşiruvçi va tasdiqlovçi boşqa-boşqa odam        |
+| Ikki menejer bitta qatorni tuzatadi                             | Ikkinçisi qator özgartirilganini köradi                        |
+| Menejer: boşqa hududni oçiş                                     | «Ruxsat yöq»                                                   |
+| Bitta qatorida xatosi bor faylni yuklaş                         | Fayl yuklanmaydi, xato katak böyiça körsatiladi                |
+| Parolni beş marta notöğri kiritiş                               | Kiriş 15 daqiqaga yopiladi                                     |
 
 ## Qölda tekşiriladigan narsalar
 

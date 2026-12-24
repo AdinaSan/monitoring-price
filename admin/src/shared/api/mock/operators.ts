@@ -3,13 +3,13 @@ import type { Operator } from "../types";
 import type { MockContext } from "./context";
 import {
   botUnavailableError,
+  claimPhone,
   findOperator,
   issueInvitation,
   logEvent,
   matchesQuery,
   MOCK_BOT_UNAVAILABLE_PHONE_SUFFIX,
   normalizePhone,
-  phoneTakenError,
   requireOperatorsPermission,
   revokeActiveInvitation,
   stateConflictError,
@@ -17,6 +17,7 @@ import {
 } from "./operators-helpers";
 import { MOCK_LOCK_TIMEOUT_MINUTES } from "./dashboard-lists";
 import { operatorActivity } from "./operator-activity";
+import type { MockOperatorRecord } from "./operators-seed";
 import type { MonitoringWorld } from "./monitoring-types";
 import { resolveMockRegions } from "./operator-regions";
 import { validationError } from "./staff-validation";
@@ -49,6 +50,14 @@ function paginate<T>(items: readonly T[], page: number, pageSize: number) {
   };
 }
 
+/** Возврат из архива: новая ссылка и две записи журнала. */
+function restoreAccess(ctx: MockContext, record: MockOperatorRecord) {
+  const issued = issueInvitation(ctx, record);
+  logEvent(ctx, record, "access_restored");
+  logEvent(ctx, record, "invite_created");
+  return issued;
+}
+
 /**
  * Операторы (`/admin/operators…`): список с фильтрами, карточка, журнал доступа, создание со ссылкой,
  * перевыпуск, отзыв ссылки, отвязка и восстановление. Права `operators.view` / `operators.manage`
@@ -56,13 +65,6 @@ function paginate<T>(items: readonly T[], page: number, pageSize: number) {
  * 503 (телефон на `0503`), 403 чужой регион.
  */
 export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld): OperatorHandlers {
-  const assertPhoneFree = (phone: string, exceptId?: string) => {
-    const taken = ctx.operators.some(
-      ({ operator }) =>
-        operator.phone === phone && operator.status !== "disabled" && operator.id !== exceptId,
-    );
-    if (taken) throw phoneTakenError();
-  };
   return {
     listOperators: async (query) => {
       await ctx.pause();
@@ -100,8 +102,12 @@ export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld)
       }
       const phone = normalizePhone(body.phone);
       const regions = resolveMockRegions(ctx, body);
-      assertPhoneFree(phone);
+      const archived = claimPhone(ctx, phone, { restoreArchived: body.restore_archived });
       if (phone.endsWith(MOCK_BOT_UNAVAILABLE_PHONE_SUFFIX)) throw botUnavailableError();
+      if (archived) {
+        archived.operator = { ...archived.operator, ...regions, full_name: fullName };
+        return restoreAccess(ctx, archived);
+      }
       const now = new Date(ctx.now()).toISOString();
       const operator: Operator = {
         id: ctx.nextId(),
@@ -129,7 +135,7 @@ export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld)
       const record = findOperator(ctx, id);
       const regions = resolveMockRegions(ctx, body, record.operator);
       const phone = body.phone === undefined ? record.operator.phone : normalizePhone(body.phone);
-      assertPhoneFree(phone, id);
+      claimPhone(ctx, phone, { exceptId: id });
       record.operator = {
         ...record.operator,
         ...regions,
@@ -185,10 +191,7 @@ export function createOperatorHandlers(ctx: MockContext, world: MonitoringWorld)
       if (record.operator.status !== "disabled") {
         throw stateConflictError(record.operator.status, ["disabled"]);
       }
-      const issued = issueInvitation(ctx, record);
-      logEvent(ctx, record, "access_restored");
-      logEvent(ctx, record, "invite_created");
-      return issued;
+      return restoreAccess(ctx, record);
     },
   };
 }

@@ -2,6 +2,7 @@ import { ErrorCode } from '../../../common/errors/error-code.enum';
 import { RegionScope } from '../../access/region-scope';
 import {
   type OperatorRegionsInput,
+  regionsOfReturned,
   resolveOperatorRegions,
 } from './operator-regions';
 
@@ -70,5 +71,38 @@ describe('resolveOperatorRegions', () => {
         }),
       ),
     ).toEqual(['tashkent']);
+  });
+});
+
+describe('regionsOfReturned', () => {
+  const tashkentOnly = RegionScope.assigned(['tashkent']);
+
+  it('takes the form regions; foreign ones stay with the operator', () => {
+    const base = {
+      ...input({ requested: ['tashkent'] }),
+      currentAllRegions: false,
+    };
+    expect(
+      regionsOfReturned({ ...base, current: ['samarkand', 'archived'] }),
+    ).toEqual({ allRegions: false, regionIds: ['tashkent'] });
+    expect(
+      regionsOfReturned({
+        ...base,
+        current: ['samarkand', 'archived'],
+        scope: tashkentOnly,
+      }),
+    ).toEqual({ allRegions: false, regionIds: ['tashkent', 'samarkand'] });
+  });
+
+  it('«all regions» is dropped only by someone who sees all of them', () => {
+    const base = {
+      ...input({ requested: ['tashkent'], current: ACTIVE }),
+      currentAllRegions: true,
+    };
+    expect(regionsOfReturned(base).allRegions).toBe(false);
+    expect(regionsOfReturned({ ...base, scope: tashkentOnly })).toEqual({
+      allRegions: true,
+      regionIds: ACTIVE,
+    });
   });
 });

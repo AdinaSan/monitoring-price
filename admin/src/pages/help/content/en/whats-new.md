@@ -2,6 +2,13 @@
 
 Changes by date — newest first.
 
+## 24 December 2026
+
+- **An operator can be archived and brought back** — «Move to archive» instead of «Unlink Telegram», «Return from archive» instead of «Restore access». Details — [Manager](/help/manager).
+- **Adding an operator with their old number** — the system used to refuse; now it offers to return them from the archive with their history.
+- **A clear reason when a number is taken** — which operator has it, or that it belongs to an office team member.
+- **Stores of an archived operator become free** — both not started and started: assign them to someone else; entered prices are kept.
+
 ## 23 December 2026
 
 - **Operators in «Settings → Roles»** — the «Operator» role in «Add team member» and a tab with all operators.

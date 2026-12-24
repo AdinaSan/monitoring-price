@@ -31,7 +31,7 @@ export interface ActivationState {
   /** По этой (уже погашенной) ссылке с этого аккаунта уже был «номер не совпал» — повтор запроса. */
   mismatchAlreadyRecorded: boolean;
   /** Другой неархивный пользователь, к которому уже привязан этот Telegram-аккаунт. */
-  telegramHolder: { status: UserStatus } | undefined;
+  telegramHolder: { id: string; status: UserStatus } | undefined;
 }
 
 export enum ActivationDecisionKind {
@@ -46,7 +46,14 @@ export enum ActivationDecisionKind {
 }
 
 export type ActivationDecision =
-  | { kind: ActivationDecisionKind.Activate }
+  | {
+      kind: ActivationDecisionKind.Activate;
+      /**
+       * Оператор в архиве, у которого надо снять этот Telegram: офис завёл человека заново
+       * (например, с новым номером), и доступ он получает по новой записи.
+       */
+      releaseTelegramFrom: string | null;
+    }
   | { kind: ActivationDecisionKind.AlreadyActivated }
   | {
       kind: ActivationDecisionKind.PhoneMismatch;
@@ -112,10 +119,12 @@ export function decideActivation(state: ActivationState): ActivationDecision {
   if (state.phone === null || state.phone !== invitation.phone) {
     return mismatch(true);
   }
-  if (state.telegramHolder) {
-    return state.telegramHolder.status === UserStatus.Disabled
-      ? { kind: ActivationDecisionKind.Revoked }
-      : mismatch(true, true);
+  const holder = state.telegramHolder;
+  if (holder && holder.status !== UserStatus.Disabled) {
+    return mismatch(true, true);
   }
-  return { kind: ActivationDecisionKind.Activate };
+  return {
+    kind: ActivationDecisionKind.Activate,
+    releaseTelegramFrom: holder?.id ?? null,
+  };
 }

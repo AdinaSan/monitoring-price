@@ -2,6 +2,13 @@
 
 Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
+## 2026-yil 24-dekabr
+
+- **Operatorni arxivga ötkaziş va qaytariş mumkin** — «Telegramni ajratiş» örniga «Arxivga ötkaziş», «Ruxsatni qaytariş» örniga «Arxivdan qaytariş». Batafsil — [Menejer](/help/manager).
+- **Operatorni avvalgi raqami bilan qöşiş** — avval tizim rad etardi, endi uni tarixi bilan arxivdan qaytarişni taklif qiladi.
+- **Raqam band bölsa, sababi tuşunarli** — qaysi operatorda ekani yoki ofis xodimida ekani körsatiladi.
+- **Arxivdagi operatorning dökonlari böşaydi** — boşlanmagani ham, boşlangani ham: ularni boşqasiga tayinlaş mumkin, kiritilgan narxlar saqlanadi.
+
 ## 2026-yil 23-dekabr
 
 - **Operatorlar «Sozlamalar → Rollar»da** — «Xodim qöşiş» oynasida «Operator» roli va barça operatorlar bölimi.

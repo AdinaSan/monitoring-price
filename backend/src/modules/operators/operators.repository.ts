@@ -101,10 +101,13 @@ export class OperatorsRepository {
     return record;
   }
 
-  /** Занят ли номер другим неархивным пользователем (любой роли). */
-  async isPhoneTaken(phone: string, exceptUserId?: string): Promise<boolean> {
-    const [row] = await this.db
-      .select({ id: users.id })
+  /** Неархивный пользователь любой роли с этим номером и его регионы. */
+  async findByPhone(
+    phone: string,
+    exceptUserId?: string,
+  ): Promise<OperatorRecord | undefined> {
+    const rows = await this.db
+      .select()
       .from(users)
       .where(
         and(
@@ -114,7 +117,8 @@ export class OperatorsRepository {
         ),
       )
       .limit(1);
-    return row !== undefined;
+    const [record] = await this.withRegions(rows, this.db);
+    return record;
   }
 
   async insert(

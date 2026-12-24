@@ -115,6 +115,12 @@ export class BotActivationService {
     switch (decision.kind) {
       case ActivationDecisionKind.Activate:
         if (!found) return;
+        if (decision.releaseTelegramFrom !== null) {
+          await this.repository.releaseTelegram(
+            decision.releaseTelegramFrom,
+            tx,
+          );
+        }
         await this.repository.activate(
           found.user.id,
           request.telegram_id,

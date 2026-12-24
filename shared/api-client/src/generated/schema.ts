@@ -614,13 +614,14 @@ export interface paths {
         get: operations["operatorsList"];
         put?: never;
         /**
-         * Создать оператора
+         * Добавить оператора
          * @description Создаёт оператора со статусом `invited` и сразу выдаёт ссылку-приглашение (Q-34: оператор есть в списке до входа, ему можно назначать маркеты).
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
-         *     - Телефон нормализуется к E.164; занят другим пользователем — 409 `OPERATOR_PHONE_TAKEN`. Регионов может быть несколько, но только из зоны видимости; пустой список без `all_regions` — 422.
+         *     - **Номер у оператора из архива**: без флага — 409 `OPERATOR_PHONE_TAKEN` (`details.reason = archived_operator`, `details.operator`); с `restore_archived = true` эта же запись возвращается из архива: имя и регионы из запроса, новая ссылка, история и статистика на месте. Чужие для менеджера регионы остаются за оператором.
+         *     - Телефон нормализуется к E.164; занят другим пользователем — 409 `OPERATOR_PHONE_TAKEN` (кто занял — `details.reason`). Регионов может быть несколько, но только из зоны видимости; пустой список без `all_regions` — 422.
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
-         *     - Побочные эффекты: журнал доступа `invite_created`, аудит (`users`, `create`).
+         *     - Побочные эффекты: журнал доступа `invite_created`, аудит (`users`, `create`); при возврате — как у `POST …/{id}/restore` и `PATCH …/{id}`.
          */
         post: operations["operatorsCreate"];
         delete?: never;
@@ -749,14 +750,15 @@ export interface paths {
         put?: never;
         /**
          * Отвязать оператора
-         * @description Отвязка оператора («Отвязать Telegram»): доступ к боту и Mini App закрывается сразу, данные сохраняются.
+         * @description Отправляет оператора в архив («Убрать в архив»): доступ к боту и Mini App закрывается сразу, данные сохраняются. Удаления операторов нет — на них держится история цен.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
          *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Статус → `disabled`; все сессии Mini App гаснут (Mini App получит 403 `OPERATOR_REVOKED`), бот отвечает «доступ отключён офисом»; действующая ссылка гаснет.
          *     - Активный маркет освобождается: блокировка закрывается с причиной `operator_disabled`, внесённые строки остаются.
+         *     - Его маркеты идущих волн в статусах «Не начат», «В работе», «На доработке» становятся свободными: их видят операторы региона, «Не начат» можно назначить другому. Постоянные закрепления сохраняются, но в новых волнах, пока он в архиве, маркет свободен.
          *     - Привязка к Telegram сохраняется, чтобы бот узнавал отключённого оператора. Идемпотентен: повтор для отвязанного ничего не меняет.
-         *     - Побочные эффекты: журнал `access_disabled` (`details.sessions_revoked`, `details.released_task_id`), аудит `disable`.
+         *     - Побочные эффекты: журнал `access_disabled` (`details.sessions_revoked`, `details.released_task_id`, `details.freed_tasks`), аудит `disable`, SSE `task.released` и `task.changed`.
          */
         post: operations["operatorAccessRevoke"];
         delete?: never;
@@ -776,11 +778,12 @@ export interface paths {
         put?: never;
         /**
          * Восстановить доступ оператора
-         * @description Возвращает доступ отвязанному оператору — только через новое приглашение: статус → `invited`, привязка к Telegram снимается, выдаётся новая ссылка. Оператор входит через бота заново, номер сверяется снова.
+         * @description Возвращает оператора из архива («Вернуть из архива») — только через новое приглашение: статус → `invited`, привязка к Telegram снимается, выдаётся новая ссылка. Оператор входит через бота заново, номер сверяется снова.
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
          *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Только для статуса `disabled`, иначе 409 `OPERATOR_STATE_CONFLICT`.
+         *     - Постоянно закреплённые за ним маркеты идущих волн снова назначаются ему, если они «Не начат» и ещё свободны.
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
          *     - Побочные эффекты: журнал `access_restored` и `invite_created`, аудит `enable`.
          */
@@ -885,6 +888,31 @@ export interface paths {
          * @description Пользователь снова написал боту (`/start`) — снять отметку «бот заблокирован», уведомления снова идут. Повтор безопасен; 404 — аккаунт не привязан.
          */
         delete: operations["botBlockedUnblock"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/tasks/{id}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Снять блокировку маркета
+         * @description Освобождает маркет, взятый оператором: дашборд «Сейчас в маркетах» → «Снять блокировку» (ТЗ §5, §7 правило 1).
+         *
+         *     - Кто вызывает: менеджер своих регионов и суперадмин (`operators.manage`). Маркет чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Данные оператора сохраняются; маркет «В работе» без единой отмеченной строки возвращается в «Не начат», взятый в режиме свободного выбора — снова свободен.
+         *     - Нет активной блокировки (уже освобождён, истёк) — 204 без изменений: повтор безопасен.
+         *     - Побочные эффекты: блокировка закрывается с причиной `unlocked_by_office` и автором, запись в аудит (`task_locks`, `unlock`); SSE `task.released` (`reason = unlocked_by_office`) офису региона, держателю и операторам региона (если маркет свободный), `task.changed` — если изменился статус.
+         */
+        post: operations["adminLocksUnlock"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4703,31 +4731,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/tasks/{id}/unlock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Снять блокировку маркета
-         * @description Освобождает маркет, взятый оператором: дашборд «Сейчас в маркетах» → «Снять блокировку» (ТЗ §5, §7 правило 1).
-         *
-         *     - Кто вызывает: менеджер своих регионов и суперадмин (`operators.manage`). Маркет чужого региона — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
-         *     - Данные оператора сохраняются; маркет «В работе» без единой отмеченной строки возвращается в «Не начат», взятый в режиме свободного выбора — снова свободен.
-         *     - Нет активной блокировки (уже освобождён, истёк) — 204 без изменений: повтор безопасен.
-         *     - Побочные эффекты: блокировка закрывается с причиной `unlocked_by_office` и автором, запись в аудит (`task_locks`, `unlock`); SSE `task.released` (`reason = unlocked_by_office`) офису региона, держателю и операторам региона (если маркет свободный), `task.changed` — если изменился статус.
-         */
-        post: operations["adminLocksUnlock"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/app/tasks": {
         parameters: {
             query?: never;
@@ -4741,7 +4744,7 @@ export interface paths {
          *
          *     - Кто вызывает: оператор в Mini App (Bearer-сессия).
          *     - `assigned` — задания, назначенные мне (постоянно, разово или взятые мной в режиме свободного выбора), всех статусов; волна активна и её срок не наступил.
-         *     - `free` — только при включённом параметре `free_store_choice_enabled`: маркеты без назначения в регионах оператора, статусы «Не начат» и «В работе» (с сохранёнными данными предыдущего оператора).
+         *     - `free` — только при включённом параметре `free_store_choice_enabled`: маркеты без назначения в регионах оператора, статусы «Не начат», «В работе» и «На доработке» (с сохранёнными данными предыдущего оператора).
          *     - `lock` — активная блокировка; истёкшая (наступил `expires_at`) считается снятой. Чужая — с именем держателя без контактов (`busy`).
          *     - `progress` считается одним агрегатом по строкам; `action` — кнопка карточки.
          *     - Сортировка: мой активный маркет, «На доработке», «Не начат», остальные; внутри — по сроку волны, затем по названию маркета.
@@ -6117,7 +6120,7 @@ export interface components {
              */
             updated_at: string;
         };
-        /** @description Новый оператор: создаётся со статусом `invited` и ссылкой-приглашением. */
+        /** @description Новый оператор (или возврат из архива): статус `invited` и ссылка-приглашение. */
         CreateOperatorRequest: {
             /**
              * @description ФИО оператора, до 200 символов.
@@ -6125,7 +6128,7 @@ export interface components {
              */
             full_name: string;
             /**
-             * @description Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN`.
+             * @description Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN` (`details.reason` — кто занял номер).
              * @example +998 90 123 45 67
              */
             phone: string;
@@ -6142,6 +6145,12 @@ export interface components {
              * @example false
              */
             all_regions: boolean;
+            /**
+             * @description Если номер у оператора из архива — вернуть его вместо отказа: та же запись (история и статистика сохраняются), имя и регионы — из запроса, новая ссылка. `false` — 409 `OPERATOR_PHONE_TAKEN` с `details.reason = archived_operator`, чтобы офис подтвердил возврат. Номер свободен — флаг ни на что не влияет.
+             * @default false
+             * @example false
+             */
+            restore_archived: boolean;
         };
         /** @description Оператор и только что выданная ссылка-приглашение. */
         OperatorWithInvitation: {
@@ -6182,7 +6191,7 @@ export interface components {
              */
             full_name?: string;
             /**
-             * @description Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN`.
+             * @description Телефон оператора — с ним бот сверит номер из Telegram. Принимается в любом привычном виде (`+998 90 123-45-67`, `998901234567`, `90 123 45 67` — без кода страны считается узбекским) и сохраняется в E.164. Уникален среди операторов и сотрудников — иначе 409 `OPERATOR_PHONE_TAKEN` (`details.reason` — кто занял номер).
              * @example +998 90 123 45 67
              */
             phone?: string;
@@ -18742,7 +18751,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Оператор создан; `invitation.link` — ссылка-приглашение (показывается один раз). */
+            /** @description Оператор создан или возвращён из архива; `invitation.link` — ссылка-приглашение (показывается один раз). */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -18827,7 +18836,7 @@ export interface operations {
             /**
              * @description `INVITATION_ALREADY_ACTIVE` — На этот номер уже есть действующее приглашение (гонка параллельных запросов). `details.field = phone`.
              *
-             *     `OPERATOR_PHONE_TAKEN` — Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`.
+             *     `OPERATOR_PHONE_TAKEN` — Номер занят. `details.field = phone`, `details.reason`: `archived_operator` — оператор в архиве (его можно вернуть: повтор создания с `restore_archived = true` или `POST …/{id}/restore`); `operator` — другой работающий или приглашённый оператор; `other_region` — оператор чужого региона (имя не раскрывается); `staff` — сотрудник офиса. Для первых двух — `details.operator` (`id`, `full_name`). При гонке двух запросов `reason` может отсутствовать.
              */
             409: {
                 headers: {
@@ -19080,7 +19089,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `OPERATOR_PHONE_TAKEN` — Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`. */
+            /** @description `OPERATOR_PHONE_TAKEN` — Номер занят. `details.field = phone`, `details.reason`: `archived_operator` — оператор в архиве (его можно вернуть: повтор создания с `restore_archived = true` или `POST …/{id}/restore`); `operator` — другой работающий или приглашённый оператор; `other_region` — оператор чужого региона (имя не раскрывается); `staff` — сотрудник офиса. Для первых двух — `details.operator` (`id`, `full_name`). При гонке двух запросов `reason` может отсутствовать. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -20109,6 +20118,89 @@ export interface operations {
             };
             /** @description `UNAUTHORIZED` — Нет заголовка `X-Internal-Token` или токен не совпал с INTERNAL_API_TOKEN (сравнение за постоянное время). Токен не настроен на сервере — тоже 401. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    adminLocksUnlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id задания (маркет × корзина в волне). */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Блокировка снята или её не было. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -38774,89 +38866,6 @@ export interface operations {
             };
             /** @description `SERVICE_UNAVAILABLE` — Очереди не запущены: `details.reason` — `redis_unavailable` или `disabled`. */
             503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    adminLocksUnlock: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Id задания (маркет × корзина в волне). */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Блокировка снята или её не было. */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
-             *
-             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /**
-             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
-             *
-             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
-            500: {
                 headers: {
                     [name: string]: unknown;
                 };

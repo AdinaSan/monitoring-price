@@ -10,6 +10,7 @@ export {
   invalidCredentialsDetailsSchema,
   lockedDetailsSchema,
   passwordPolicyDetailsSchema,
+  phoneTakenDetailsSchema,
   userExistsDetailsSchema,
   validationDetailsSchema,
   type AccessDeniedDetails,

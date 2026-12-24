@@ -50,3 +50,30 @@ export function resolveOperatorRegions(input: OperatorRegionsInput): string[] {
   });
   return [...requested];
 }
+
+export interface ReturnedRegionsInput extends OperatorRegionsInput {
+  /** Был ли у оператора признак «Все регионы» до архива. */
+  currentAllRegions: boolean;
+}
+
+/**
+ * Регионы оператора, которого возвращают из архива через «Добавить оператора». Берутся регионы
+ * из формы (`requested` уже проверен), но чужие для менеджера регионы и «Все регионы» остаются
+ * за оператором: форма их не показывает, и менеджер не должен снять их незаметно для себя.
+ */
+export function regionsOfReturned(input: ReturnedRegionsInput): {
+  allRegions: boolean;
+  regionIds: string[];
+} {
+  const { requested, current, active, scope } = input;
+  if (input.allRegions || (input.currentAllRegions && !scope.allRegions)) {
+    return { allRegions: true, regionIds: [...active] };
+  }
+  const foreign = current.filter(
+    (id) => active.includes(id) && !scope.includes(id),
+  );
+  return {
+    allRegions: false,
+    regionIds: [...new Set([...requested, ...foreign])],
+  };
+}

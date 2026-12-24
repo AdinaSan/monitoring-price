@@ -14,9 +14,18 @@ function useRefreshOperators() {
   return () => queryClient.invalidateQueries({ queryKey: operatorKeys.all });
 }
 
-/** Создать оператора и получить ссылку (`POST /admin/operators`); ссылка видна только в этом ответе. */
+/** Архив и возврат меняют ещё и маркеты волн: устаревают назначения, волна, дашборд. */
+function useRefreshEverything() {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries();
+}
+
+/**
+ * Создать оператора и получить ссылку (`POST /admin/operators`); ссылка видна только в этом ответе.
+ * С `restore_archived` — вернуть оператора из архива.
+ */
 export function useCreateOperator() {
-  const refresh = useRefreshOperators();
+  const refresh = useRefreshEverything();
   return useMutation<OperatorWithInvitation, Error, CreateOperatorRequest>({
     mutationFn: (body) => adminApi.createOperator(body),
     onSuccess: refresh,
@@ -53,18 +62,18 @@ export function useRevokeInvitation() {
   });
 }
 
-/** Отвязать Telegram: доступ закрыт, маркет освобождён, данные сохранены (`POST …/revoke`). */
+/** В архив: доступ закрыт, не доделанные маркеты свободны, данные сохранены (`POST …/revoke`). */
 export function useRevokeOperatorAccess() {
-  const refresh = useRefreshOperators();
+  const refresh = useRefreshEverything();
   return useMutation<Operator, Error, string>({
     mutationFn: (id) => adminApi.revokeOperatorAccess(id),
     onSuccess: refresh,
   });
 }
 
-/** Вернуть доступ отвязанному: новая ссылка (`POST …/restore`). */
+/** Вернуть из архива: новая ссылка (`POST …/restore`). */
 export function useRestoreOperatorAccess() {
-  const refresh = useRefreshOperators();
+  const refresh = useRefreshEverything();
   return useMutation<OperatorWithInvitation, Error, string>({
     mutationFn: (id) => adminApi.restoreOperatorAccess(id),
     onSuccess: refresh,

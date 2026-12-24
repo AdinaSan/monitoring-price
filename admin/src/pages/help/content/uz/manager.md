@@ -7,9 +7,20 @@ Menejer öz hududlarida davrni boşqaradi: operatorlarni taklif qiladi, yiğişn
 1. [Operatorlar](/operators) → «Operator qöşiş»: FISh, telefon (+998 va 9 raqam — operatorning Telegram raqami), bitta yoki bir neçta hudud. Keyin qator menyusidagi «Özgartiriş» ism, telefon va hududlarni özgartiradi.
 2. «Yaratiş va havolani oliş». Havola bir marta körsatiladi, bir martalik va 72 soat amal qiladi — operatorga yuboring.
 3. Kirgunça operator «Faollaştirmagan»da, keyin — «Faol»da.
-4. Qator menyusida: «Havolani qayta beriş», «Havolani bekor qiliş», «Telegramni ajratiş» (operatorga xabar boradi, maʼlumotlar saqlanadi), «Ruxsatni qaytariş».
+4. Qator menyusida: «Havolani qayta beriş», «Havolani bekor qiliş», «Arxivga ötkaziş».
 
 Operatorga [operator uçun körsatma](/help/operator)ni PDF sifatida yuboriş mumkin.
+
+## Operator ketdi yoki qaytdi
+
+Operatorni butunlay öçirib bölmaydi: narxlar tarixi unga boğliq. Buning örniga — arxiv.
+
+- **Arxivga ötkaziş** (qator menyusi). Bot va Mini Appga ruxsat darhol yopiladi, operatorga xabar boradi. U tugatmagan dökonlar böşaydi — ularni boşqasiga tayinlang, kiritilgan narxlar saqlanadi.
+- **Qaytariş** — ikki usuldan biri bilan:
+  - «Arxiv» bölimi → qator menyusi → «Arxivdan qaytariş»;
+  - öşa raqam bilan «Operator qöşiş» → tizim uni taniydi va «Arxivdan qaytariş»ni taklif qiladi. Ism va hududlar şakldan olinadi.
+- Qaytargandan keyin operatorga yangi havolani yuboring: eskisi işlamaydi. Unga biriktirilgan dökonlar, agar ularni hali heç kim olmagan bölsa, qaytadi.
+- **Telefon raqami özgargan bölsa** — işlayotgan operatorda «Özgartiriş»ni bosing. Raqam boşqa odamga ötgan bölsa — avval arxivdagi operatorning raqamini özgartiring.
 
 ## Dökonlarni biriktiriş
 

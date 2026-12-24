@@ -43,6 +43,12 @@ export const passwordPolicyDetailsSchema = z.object({
 });
 export type PasswordPolicyDetails = z.infer<typeof passwordPolicyDetailsSchema>;
 
+/** 409 `OPERATOR_PHONE_TAKEN`: у кого номер. `reason` нет при гонке, `operator` — только для видимых операторов. */
+export const phoneTakenDetailsSchema = z.object({
+  reason: z.enum(["archived_operator", "operator", "other_region", "staff"]).optional(),
+  operator: z.object({ id: z.string(), full_name: z.string() }).optional(),
+});
+
 /** 422 `VALIDATION_FAILED`: ошибки по полям (`path` — через точку). */
 export const validationDetailsSchema = z.object({
   fields: z.array(z.object({ path: z.string(), code: z.string(), message: z.string() })),

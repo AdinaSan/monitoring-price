@@ -50,11 +50,12 @@ Open the [dashboard](/):
 - **«In stores now»** — who is where right now;
 - **stores that need attention** — overdue, not collected, in rework.
 
-| What you see                           | What to do                                                                    |
-| -------------------------------------- | ----------------------------------------------------------------------------- |
-| «Not started» and the deadline is near | Call the operator or assign the store to someone else for this wave           |
-| «In progress» but the operator is gone | «Release lock» — entered prices are kept, another operator can take the store |
-| «Not collected»                        | The deadline passed and nobody took it. It will be collected in the next wave |
+| What you see                           | What to do                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| «Not started» and the deadline is near | Call the operator or assign the store to someone else for this wave                |
+| «In progress» but the operator is gone | «Release lock» — entered prices are kept, another operator can take the store      |
+| The operator is ill or has left        | «Move to archive» and assign their stores to someone else: entered prices are kept |
+| «Not collected»                        | The deadline passed and nobody took it. It will be collected in the next wave      |
 
 ## Step 4. Review prices
 

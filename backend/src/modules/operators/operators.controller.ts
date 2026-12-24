@@ -51,7 +51,8 @@ import {
   OPERATOR_PAGE_EXAMPLE,
   OPERATOR_WITH_INVITATION_EXAMPLE,
 } from './dto/operators.examples';
-import { ApiBotLinkUnavailable } from './operators.api-docs';
+import { OperatorCreateService } from './operator-create.service';
+import { ApiBotLinkUnavailable, ApiPhoneTaken } from './operators.api-docs';
 import { OperatorUpdateService } from './operator-update.service';
 import { OPERATORS_DOCS } from './operators.docs';
 import { OperatorsService } from './operators.service';
@@ -60,6 +61,7 @@ import { OperatorsService } from './operators.service';
 export class OperatorsController {
   constructor(
     private readonly operators: OperatorsService,
+    private readonly creation: OperatorCreateService,
     private readonly updates: OperatorUpdateService,
   ) {}
 
@@ -101,20 +103,16 @@ export class OperatorsController {
   @Post()
   @RequirePermissions(Permission.OperatorsManage)
   @ApiOperation({
-    summary: 'Создать оператора',
+    summary: 'Добавить оператора',
     description: OPERATORS_DOCS.create,
   })
   @ApiCreatedResponse({
     description:
-      'Оператор создан; `invitation.link` — ссылка-приглашение (показывается один раз).',
+      'Оператор создан или возвращён из архива; `invitation.link` — ссылка-приглашение (показывается один раз).',
     standardSchema: OperatorWithInvitationSchema,
     example: OPERATOR_WITH_INVITATION_EXAMPLE,
   })
-  @ApiErrorResponse(ErrorCode.OPERATOR_PHONE_TAKEN, {
-    description:
-      'Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`.',
-    details: { field: 'phone' },
-  })
+  @ApiPhoneTaken()
   @ApiErrorResponse(ErrorCode.INVITATION_ALREADY_ACTIVE, {
     description:
       'На этот номер уже есть действующее приглашение (гонка параллельных запросов). `details.field = phone`.',
@@ -127,7 +125,7 @@ export class OperatorsController {
     @CurrentAdmin() admin: AdminPrincipal,
     @Actor() actor: ActorContext,
   ): Promise<OperatorWithInvitation> {
-    return this.operators.create(body, admin.regionScope, actor);
+    return this.creation.create(body, admin.regionScope, actor);
   }
 
   @Patch(':id')
@@ -141,11 +139,7 @@ export class OperatorsController {
     standardSchema: OperatorSchema,
     example: OPERATOR_EXAMPLE,
   })
-  @ApiErrorResponse(ErrorCode.OPERATOR_PHONE_TAKEN, {
-    description:
-      'Телефон уже есть у другого оператора или сотрудника (среди неархивных). `details.field = phone`.',
-    details: { field: 'phone' },
-  })
+  @ApiPhoneTaken()
   @ApiStandardErrors(ErrorCode.NOT_FOUND)
   update(
     @Param('id', { schema: OperatorIdParamSchema }) id: string,

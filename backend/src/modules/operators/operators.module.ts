@@ -3,6 +3,7 @@ import { BotOutboxModule } from '../bot-outbox/bot-outbox.module';
 import { AccessJournalModule } from '../access-journal/access-journal.module';
 import { AppAuthModule } from '../app-auth/app-auth.module';
 import { InvitationsModule } from '../invitations/invitations.module';
+import { LocksModule } from '../locks/locks.module';
 import { RegionsModule } from '../regions/regions.module';
 import { WaveWeeksModule } from '../wave-weeks/wave-weeks.module';
 import { OperatorActivityRepository } from './operator-activity.repository';
@@ -13,10 +14,13 @@ import { OperatorStatsService } from './operator-stats.service';
 import { OperatorAccessController } from './operator-access.controller';
 import { OperatorAccessService } from './operator-access.service';
 import { OperatorChanges } from './operator-changes';
+import { OperatorCreateService } from './operator-create.service';
+import { OperatorPhoneService } from './operator-phone.service';
 import { OperatorRegionTasksRepository } from './operator-region-tasks.repository';
 import { OperatorUpdateService } from './operator-update.service';
 import { OperatorUnlinkService } from './operator-unlink.service';
 import { OperatorTaskLocksRepository } from './operator-task-locks.repository';
+import { OperatorWaveTasksRepository } from './operator-wave-tasks.repository';
 import { OperatorsController } from './operators.controller';
 import { OperatorsRepository } from './operators.repository';
 import { OperatorsService } from './operators.service';
@@ -31,6 +35,7 @@ import { OperatorsService } from './operators.service';
     AppAuthModule,
     BotOutboxModule,
     InvitationsModule,
+    LocksModule,
     RegionsModule,
     WaveWeeksModule,
   ],
@@ -45,6 +50,9 @@ import { OperatorsService } from './operators.service';
     OperatorAccessService,
     OperatorUnlinkService,
     OperatorChanges,
+    OperatorCreateService,
+    OperatorPhoneService,
+    OperatorWaveTasksRepository,
     OperatorRegionTasksRepository,
     OperatorUpdateService,
     OperatorTaskLocksRepository,

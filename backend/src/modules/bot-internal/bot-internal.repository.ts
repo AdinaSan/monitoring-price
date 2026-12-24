@@ -37,7 +37,7 @@ export class BotInternalRepository {
     executor: DbExecutor,
   ) {
     const [row] = await executor
-      .select({ status: users.status })
+      .select({ id: users.id, status: users.status })
       .from(users)
       .where(
         and(
@@ -47,6 +47,14 @@ export class BotInternalRepository {
         ),
       );
     return row;
+  }
+
+  /** Снять Telegram с записи оператора из архива: аккаунт переходит к новой записи. */
+  async releaseTelegram(userId: string, executor: DbExecutor): Promise<void> {
+    await executor
+      .update(users)
+      .set({ telegramId: null, updatedBy: null })
+      .where(eq(users.id, userId));
   }
 
   async activate(

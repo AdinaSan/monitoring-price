@@ -74,17 +74,38 @@ export function normalizePhone(raw: string): string {
   throw validationError([{ path: "phone", code: "invalid_phone", message: "invalid_phone" }]);
 }
 
-export function phoneTakenError() {
+function phoneTakenError(details: Record<string, unknown>) {
   return mockError(
     HTTP.conflict,
     "OPERATOR_PHONE_TAKEN",
     {
-      ru: "Этот номер уже есть у другого оператора или сотрудника.",
-      uz: "Bu raqam boşqa operator yoki xodimda allaqaçon bor.",
-      en: "This phone number already belongs to another operator or team member.",
+      ru: "Этот номер телефона уже есть в системе.",
+      uz: "Bu telefon raqami tizimda allaqaçon mavjud.",
+      en: "This phone number is already in the system.",
     },
-    { field: "phone" },
+    { field: "phone", ...details },
   );
+}
+
+/**
+ * Номер занят — 409 с причиной, как на бэкенде: чужой регион без имени, архив, другой оператор.
+ * `restoreArchived` — вернуть запись оператора из архива вместо отказа; свободен — `undefined`.
+ */
+export function claimPhone(
+  ctx: MockContext,
+  phone: string,
+  { exceptId, restoreArchived = false }: { exceptId?: string; restoreArchived?: boolean } = {},
+): MockOperatorRecord | undefined {
+  const holder = ctx.operators.find(
+    ({ operator }) => operator.phone === phone && operator.id !== exceptId,
+  );
+  if (!holder) return undefined;
+  const { id, full_name, status } = holder.operator;
+  if (!worksInScope(ctx, holder.operator)) throw phoneTakenError({ reason: "other_region" });
+  if (status !== "disabled")
+    throw phoneTakenError({ reason: "operator", operator: { id, full_name } });
+  if (restoreArchived) return holder;
+  throw phoneTakenError({ reason: "archived_operator", operator: { id, full_name } });
 }
 
 export function stateConflictError(status: Operator["status"], allowed: readonly string[]) {

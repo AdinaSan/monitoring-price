@@ -140,7 +140,7 @@ export const AppTaskListSchema = z
     }),
     free: z.array(AppTaskSchema).meta({
       description:
-        'Свободные маркеты активных волн моих регионов («Не начат», «В работе» без назначения); пусто, если `free_store_choice_enabled` выключен.',
+        'Свободные маркеты активных волн моих регионов («Не начат», «В работе», «На доработке» без назначения); пусто, если `free_store_choice_enabled` выключен.',
     }),
     lock_duration_minutes: z.int().positive().meta({
       description:

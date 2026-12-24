@@ -47,6 +47,7 @@ describe('decideActivation', () => {
   it('activates when the link is live and the phone matches', () => {
     expect(decideActivation(state())).toEqual({
       kind: ActivationDecisionKind.Activate,
+      releaseTelegramFrom: null,
     });
   });
 
@@ -167,17 +168,25 @@ describe('decideActivation', () => {
   it('refuses an account already bound to another operator', () => {
     expect(
       decideActivation(
-        state({ telegramHolder: { status: UserStatus.Active } }),
+        state({ telegramHolder: { id: 'other', status: UserStatus.Active } }),
       ),
     ).toEqual({
       kind: ActivationDecisionKind.PhoneMismatch,
       record: true,
       telegramInUse: true,
     });
+  });
+
+  it('takes the account over from an archived operator: the office re-added the person', () => {
     expect(
       decideActivation(
-        state({ telegramHolder: { status: UserStatus.Disabled } }),
+        state({
+          telegramHolder: { id: 'archived', status: UserStatus.Disabled },
+        }),
       ),
-    ).toEqual({ kind: ActivationDecisionKind.Revoked });
+    ).toEqual({
+      kind: ActivationDecisionKind.Activate,
+      releaseTelegramFrom: 'archived',
+    });
   });
 });

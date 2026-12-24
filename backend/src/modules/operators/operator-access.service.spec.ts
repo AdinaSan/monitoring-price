@@ -4,6 +4,7 @@ import {
   AccessEventType,
   BotOutboxType,
   LockReleaseReason,
+  MarketStatus,
   UserRole,
   UserStatus,
 } from '../../common/enums';
@@ -24,6 +25,7 @@ import { OperatorChanges } from './operator-changes';
 import { BotOutboxRepository } from '../bot-outbox/bot-outbox.repository';
 import { OperatorUnlinkService } from './operator-unlink.service';
 import { OperatorTaskLocksRepository } from './operator-task-locks.repository';
+import { OperatorWaveTasksRepository } from './operator-wave-tasks.repository';
 import {
   type OperatorRecord,
   OperatorsRepository,
@@ -103,6 +105,19 @@ async function setup(status: UserStatus) {
         }),
       ),
     },
+    waveTasks: {
+      releaseUnfinished: jest.fn(() =>
+        Promise.resolve([
+          {
+            id: 'task-1',
+            waveId: 'wave-1',
+            regionId: 'region-1',
+            status: MarketStatus.NotStarted,
+          },
+        ]),
+      ),
+      reclaimPermanent: jest.fn(() => Promise.resolve([])),
+    },
     journal: { record: jest.fn(() => Promise.resolve()) },
     audit: { record: jest.fn(() => Promise.resolve()) },
     events: { publish: jest.fn(() => Promise.resolve()) },
@@ -118,6 +133,7 @@ async function setup(status: UserStatus) {
       { provide: InvitationsService, useValue: mocks.invitations },
       { provide: AppSessionsService, useValue: mocks.appSessions },
       { provide: OperatorTaskLocksRepository, useValue: mocks.locks },
+      { provide: OperatorWaveTasksRepository, useValue: mocks.waveTasks },
       { provide: AccessJournalService, useValue: mocks.journal },
       { provide: AuditService, useValue: mocks.audit },
       { provide: DomainEventBus, useValue: mocks.events },
@@ -179,6 +195,7 @@ describe('OperatorAccessService and OperatorUnlinkService', () => {
           sessions_revoked: 2,
           invitations_revoked: ['inv-old'],
           released_task_id: 'task-1',
+          freed_tasks: 1,
         },
       },
       TX,
@@ -205,6 +222,13 @@ describe('OperatorAccessService and OperatorUnlinkService', () => {
       reason: LockReleaseReason.OperatorDisabled,
       occurredAt: clock.now().toISOString(),
     });
+    expect(mocks.events.publish).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: DomainEventType.TaskChanged,
+        taskId: 'task-1',
+        status: MarketStatus.NotStarted,
+      }),
+    );
   });
 
   it('revoke is idempotent for an already disabled operator', async () => {

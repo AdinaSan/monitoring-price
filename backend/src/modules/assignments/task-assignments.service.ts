@@ -6,6 +6,7 @@ import type { ActorContext } from '../../common/http/actor-context';
 import type { RegionScope } from '../access/region-scope';
 import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
+import { TAKEABLE_STATUSES } from '../locks/locks.constants';
 import type { TaskAssignment } from './dto/assignment.dto';
 import { AssignmentsRepository, type TaskRow } from './assignments.repository';
 import { AssignmentNotifier } from './assignment-notifier';
@@ -16,6 +17,17 @@ import { assertEligibleOperator } from './operator-eligibility';
  * закрепление только в этой волне. Менять можно, пока волна активна и маркет «Не начат»:
  * взятый в работу маркет заблокирован за оператором (ТЗ §7, правило 1).
  */
+/**
+ * «Не начат» — всегда; начатый или возвращённый на доработку — только если он свободен
+ * (оператор ушёл в архив или освободил маркет): внесённые цены остаются, доделает другой.
+ */
+function canReassign(task: Pick<TaskRow, 'status' | 'operatorId'>): boolean {
+  return (
+    task.status === MarketStatus.NotStarted ||
+    (task.operatorId === null && TAKEABLE_STATUSES.includes(task.status))
+  );
+}
+
 @Injectable()
 export class TaskAssignmentsService {
   constructor(
@@ -44,7 +56,7 @@ export class TaskAssignmentsService {
       if (locked.waveStatus === WaveStatus.Closed) {
         throw new DomainException(ErrorCode.WAVE_CLOSED);
       }
-      if (locked.task.status !== MarketStatus.NotStarted) {
+      if (!canReassign(locked.task)) {
         throw new DomainException(ErrorCode.TASK_ASSIGNMENT_CONFLICT, {
           status: locked.task.status,
           allowed: [MarketStatus.NotStarted],
