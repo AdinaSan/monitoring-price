@@ -28,6 +28,8 @@ export interface ChainRow {
   id: string;
   name: string;
   kind: ChainKind;
+  /** «В филиалах разные цены»: каждый маркет сети — основной. */
+  pricesDiffer: boolean;
   archivedAt: string | null;
 }
 export interface StoreRow {
@@ -105,6 +107,7 @@ export function viewChain(state: LocationState, row: ChainRow): Chain {
     id: row.id,
     name: row.name,
     kind: row.kind,
+    prices_differ: row.pricesDiffer,
     archived_at: row.archivedAt,
     stores_count: activeStoresIn(state, (s) => s.chainId === row.id),
   };

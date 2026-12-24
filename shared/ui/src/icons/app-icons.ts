@@ -36,6 +36,7 @@ import {
   Lock,
   LogOut,
   Mail,
+  MapPin,
   Menu,
   MessageSquare,
   Minus,
@@ -95,6 +96,7 @@ export const appIcons = {
   photoAdd: ImagePlus,
   camera: Camera,
   store: Store,
+  location: MapPin,
   basket: ShoppingBasket,
   promo: Tag,
   // Действия

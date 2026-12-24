@@ -9068,12 +9068,12 @@ export interface components {
              *     - `competitor_not_found` — Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся / «{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi / Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded
              *     - `competitor_archived` — Конкурент «{name}» в архиве — сначала верните его из архива / «{name}» raqobatçisi arxivda — avval uni arxivdan qaytaring / Competitor “{name}” is archived — restore it first
              *     - `competitor_kind_mismatch` — «{header}»: у конкурента «{name}» другой вид — {expected} / «{header}»: «{name}» raqobatçisining turi boşqa — {expected} / “{header}”: competitor “{name}” has another type — {expected}
-             *     - `city_not_found` — Города «{name}» нет в справочнике — добавьте его в «Регионы и города» / «{name}» şahri maʼlumotnomada yöq — uni «Hududlar va şaharlar» bölimida qöşing / City “{name}” is not in the directory — add it in “Regions and cities”
-             *     - `city_ambiguous` — Город «{name}» есть в нескольких регионах ({regions}) — добавьте этот маркет вручную / «{name}» şahri bir neça hududda bor ({regions}) — bu marketni qölda qöşing / City “{name}” exists in several regions ({regions}) — add this store manually
+             *     - `city_not_found` — Города «{name}» нет в справочнике — добавьте его в «Регионы и города» / «{name}» şahri maʼlumotnomada yöq — uni «Viloyatlar va şaharlar» bölimida qöşing / City “{name}” is not in the directory — add it in “Regions and cities”
+             *     - `city_ambiguous` — Город «{name}» есть в нескольких регионах ({regions}) — добавьте этот маркет вручную / «{name}» şahri bir neça viloyatda bor ({regions}) — bu dökonni qölda qöşing / City “{name}” exists in several regions ({regions}) — add this store manually
              *     - `our_store_not_found` — Нашего магазина {code} нет среди действующих / {code} dökonimiz faol dökonlar orasida yöq / Our store {code} is not among the active stores
-             *     - `our_store_other_region` — Наш магазин {code} в другом регионе ({region}) / {code} dökonimiz boşqa hududda ({region}) / Our store {code} is in another region ({region})
-             *     - `store_duplicate_in_file` — Маркет «{name}» повторяется (также в строке {first_row}) / «{name}» marketi takrorlangan ({first_row}-qatorda ham) / Store “{name}” is repeated (also in row {first_row})
-             *     - `store_archived` — Маркет «{name}» уже есть, но в архиве — загрузка его не вернёт / «{name}» marketi bor, lekin arxivda — yuklaş uni qaytarmaydi / Store “{name}” exists but is archived — the upload will not restore it
+             *     - `our_store_other_region` — Наш магазин {code} в другом регионе ({region}) / {code} dökonimiz boşqa viloyatda ({region}) / Our store {code} is in another region ({region})
+             *     - `store_duplicate_in_file` — Маркет «{name}» повторяется (также в строке {first_row}) / «{name}» dökoni takrorlangan ({first_row}-qatorda ham) / Store “{name}” is repeated (also in row {first_row})
+             *     - `store_archived` — Маркет «{name}» уже есть, но в архиве — загрузка его не вернёт / «{name}» dökoni bor, lekin arxivda — yuklaş uni qaytarmaydi / Store “{name}” exists but is archived — the upload will not restore it
              * @example sku_not_found
              * @enum {string}
              */

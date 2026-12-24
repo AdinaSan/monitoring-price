@@ -115,15 +115,15 @@ const UZ: Catalog = {
   [C.CompetitorKindMismatch]:
     '«{header}»: «{name}» raqobatçisining turi boşqa — {expected}',
   [C.CityNotFound]:
-    '«{name}» şahri maʼlumotnomada yöq — uni «Hududlar va şaharlar» bölimida qöşing',
+    '«{name}» şahri maʼlumotnomada yöq — uni «Viloyatlar va şaharlar» bölimida qöşing',
   [C.CityAmbiguous]:
-    '«{name}» şahri bir neça hududda bor ({regions}) — bu marketni qölda qöşing',
+    '«{name}» şahri bir neça viloyatda bor ({regions}) — bu dökonni qölda qöşing',
   [C.OurStoreNotFound]: '{code} dökonimiz faol dökonlar orasida yöq',
-  [C.OurStoreOtherRegion]: '{code} dökonimiz boşqa hududda ({region})',
+  [C.OurStoreOtherRegion]: '{code} dökonimiz boşqa viloyatda ({region})',
   [C.StoreDuplicateInFile]:
-    '«{name}» marketi takrorlangan ({first_row}-qatorda ham)',
+    '«{name}» dökoni takrorlangan ({first_row}-qatorda ham)',
   [C.StoreArchived]:
-    '«{name}» marketi bor, lekin arxivda — yuklaş uni qaytarmaydi',
+    '«{name}» dökoni bor, lekin arxivda — yuklaş uni qaytarmaydi',
 };
 
 const EN: Catalog = {

@@ -5,6 +5,7 @@ import type { ImportType } from "../model/template-columns";
 const DOWNLOADS: Readonly<Record<ImportType, () => Promise<DownloadedFile>>> = {
   sku: () => adminApi.downloadSkuImportTemplate(),
   basket: () => adminApi.downloadBasketImportTemplate(),
+  competitor: () => adminApi.downloadCompetitorsImportTemplate(),
   history: () => adminApi.downloadHistoryImportTemplate(),
 };
 

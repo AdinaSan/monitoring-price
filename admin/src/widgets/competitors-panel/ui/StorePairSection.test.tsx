@@ -2,14 +2,16 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { currentTestAdminApi } from "@/test/api-double";
+import { openCompetitor } from "@/test/competitors";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
 import { useMobileViewport } from "@/test/viewport";
-import { StoresPanel } from "./StoresPanel";
+import { CompetitorsPanel } from "./CompetitorsPanel";
 
 const BAZAAR = "Базар Чорсу";
 
 async function openPairSelect(user: ReturnType<typeof userEvent.setup>) {
+  await openCompetitor(user, BAZAAR);
   await user.click(await screen.findByRole("button", { name: BAZAAR }));
   const dialog = await screen.findByRole("dialog");
   const trigger = await within(dialog).findByRole("button", {
@@ -23,7 +25,7 @@ describe("Маркеты: пара «наш магазин — маркет»", 
   it("выбор нашего магазина ограничен регионом маркета: запрос с region_id, чужих магазинов нет в списке", async () => {
     useMobileViewport();
     const spy = vi.spyOn(currentTestAdminApi(), "listOurStores");
-    await renderSettingsScreen(<StoresPanel />);
+    await renderSettingsScreen(<CompetitorsPanel />);
     const user = userEvent.setup();
     await openPairSelect(user);
     const tashkent = (await currentTestAdminApi().listRegionsAdmin("active")).find(
@@ -44,7 +46,7 @@ describe("Маркеты: пара «наш магазин — маркет»", 
     useMobileViewport();
     const api = currentTestAdminApi();
     const pair = vi.spyOn(api, "pairStore");
-    await renderSettingsScreen(<StoresPanel />);
+    await renderSettingsScreen(<CompetitorsPanel />);
     const user = userEvent.setup();
     await openPairSelect(user);
     await user.click(await screen.findByRole("option", { name: /K112/ }));
@@ -62,10 +64,10 @@ describe("Маркеты: пара «наш магазин — маркет»", 
   });
 
   it("только просмотр: нет кнопки «Добавить» и меню, в карточке пара недоступна для изменения", async () => {
-    await renderSettingsScreen(<StoresPanel />, READ_ONLY_LOGIN);
+    await renderSettingsScreen(<CompetitorsPanel />, READ_ONLY_LOGIN);
     const user = userEvent.setup();
-    await screen.findByRole("button", { name: BAZAAR });
-    expect(screen.queryByRole("button", { name: t("locations.store_add") })).toBeNull();
+    await openCompetitor(user, BAZAAR);
+    expect(screen.queryByRole("button", { name: t("competitors.add") })).toBeNull();
     expect(
       screen.queryByRole("button", { name: new RegExp(t("settings_common.actions")) }),
     ).toBeNull();

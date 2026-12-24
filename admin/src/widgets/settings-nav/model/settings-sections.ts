@@ -14,7 +14,9 @@ export interface SettingsSection {
 const SECTION_META: Record<string, Omit<SettingsSection, "route">> = {
   [ROUTES.settingsBaskets]: { labelKey: "sections.settings_baskets", icon: appIcons.basket },
   [ROUTES.settingsSkus]: { labelKey: "sections.settings_skus", icon: appIcons.barcode },
-  [ROUTES.settingsLocations]: { labelKey: "sections.settings_locations", icon: appIcons.store },
+  [ROUTES.settingsCompetitors]: { labelKey: "sections.settings_competitors", icon: appIcons.store },
+  [ROUTES.settingsOurStores]: { labelKey: "sections.settings_our_stores", icon: appIcons.home },
+  [ROUTES.settingsRegions]: { labelKey: "sections.settings_regions", icon: appIcons.location },
   [ROUTES.settingsParameters]: {
     labelKey: "sections.settings_parameters",
     icon: appIcons.settings,

@@ -1,31 +1,30 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Banner, Field, Input, Segment, type SegmentOption } from "@pm/ui";
+import { Banner, ChoiceCheckbox, Field, Input, Segment, type SegmentOption } from "@pm/ui";
 import { useMemo } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import { useCreateChain, useUpdateChain } from "@/entities/location";
+import { useUpdateChain } from "@/entities/location";
 import { CHAIN_KINDS, type Chain, type ChainKind } from "@/shared/api";
 import { FormDialog } from "@/shared/ui";
 import { useFormSave } from "./use-form-save";
 
 const FORM_ID = "chain-form";
 const NAME_MAX = 120;
-const FIELDS = ["name", "kind"] as const;
+const FIELDS = ["name", "kind", "prices_differ"] as const;
 
 function isKind(value: string): value is ChainKind {
   return CHAIN_KINDS.some((kind) => kind === value);
 }
 
 interface ChainDialogProps {
-  chain: Chain | null;
+  chain: Chain;
   onClose: () => void;
 }
 
-/** Сеть или базар: название и вид (`chain` / `bazaar`). От вида зависит расчёт PI: базар сравнивается с парным нашим магазином. */
+/** Изменить конкурента: название, вид (`chain` / `bazaar`) и для сети — «в филиалах разные цены». От вида зависит расчёт PI: базар сравнивается с парным нашим магазином. */
 export function ChainDialog({ chain, onClose }: ChainDialogProps) {
   const { t } = useTranslation();
-  const create = useCreateChain();
   const update = useUpdateChain();
   const schema = useMemo(
     () =>
@@ -36,13 +35,18 @@ export function ChainDialog({ chain, onClose }: ChainDialogProps) {
           .min(1, t("locations.err_required"))
           .max(NAME_MAX, t("locations.err_too_long")),
         kind: z.enum(CHAIN_KINDS),
+        prices_differ: z.boolean(),
       }),
     [t],
   );
   type Values = z.infer<typeof schema>;
   const { register, control, handleSubmit, setError, formState } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: chain?.name ?? "", kind: chain?.kind ?? "chain" },
+    defaultValues: {
+      name: chain.name,
+      kind: chain.kind,
+      prices_differ: chain.prices_differ,
+    },
   });
   const { save, rootError } = useFormSave<Values, (typeof FIELDS)[number]>(
     {
@@ -53,6 +57,8 @@ export function ChainDialog({ chain, onClose }: ChainDialogProps) {
     setError,
     onClose,
   );
+  const [kind, pricesDiffer] = useWatch({ control, name: ["kind", "prices_differ"] });
+  const isChain = kind === "chain";
   const kinds: SegmentOption<ChainKind>[] = CHAIN_KINDS.map((kind) => ({
     value: kind,
     label: t(`locations.kind_${kind}`),
@@ -62,11 +68,11 @@ export function ChainDialog({ chain, onClose }: ChainDialogProps) {
     <FormDialog
       open
       onOpenChange={(open) => !open && onClose()}
-      title={chain ? t("locations.chain_edit") : t("locations.chain_create")}
+      title={t("locations.chain_edit")}
       description={t("locations.chain_description")}
       formId={FORM_ID}
       submitLabel={t("actions.save")}
-      pending={create.isPending || update.isPending}
+      pending={update.isPending}
     >
       <form
         id={FORM_ID}
@@ -74,9 +80,10 @@ export function ChainDialog({ chain, onClose }: ChainDialogProps) {
         onSubmit={(event) =>
           void handleSubmit((values) =>
             save(() =>
-              chain
-                ? update.mutateAsync({ id: chain.id, body: values })
-                : create.mutateAsync(values),
+              update.mutateAsync({
+                id: chain.id,
+                body: { ...values, prices_differ: isChain && values.prices_differ },
+              }),
             ),
           )(event)
         }
@@ -103,6 +110,28 @@ export function ChainDialog({ chain, onClose }: ChainDialogProps) {
           />
           <span className="text-label text-text-secondary">{t("locations.f_kind_hint")}</span>
         </div>
+        {isChain ? (
+          <div className="flex flex-col gap-2">
+            <Controller
+              control={control}
+              name="prices_differ"
+              render={({ field }) => (
+                <ChoiceCheckbox
+                  label={t("competitors.f_prices_differ")}
+                  checked={field.value}
+                  onCheckedChange={(checked) => field.onChange(checked === true)}
+                />
+              )}
+            />
+            {pricesDiffer === chain.prices_differ ? null : (
+              <p role="status" className="text-label text-text-secondary">
+                {pricesDiffer
+                  ? t("competitors.prices_differ_on")
+                  : t("competitors.prices_differ_off")}
+              </p>
+            )}
+          </div>
+        ) : null}
       </form>
     </FormDialog>
   );

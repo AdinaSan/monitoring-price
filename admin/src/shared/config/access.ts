@@ -17,6 +17,10 @@ export const ROUTE_PERMISSION = {
   [ROUTES.settingsBasketImport]: "settings.manage",
   [ROUTES.settingsSkus]: "settings.manage",
   [ROUTES.settingsSkusImport]: "settings.manage",
+  [ROUTES.settingsCompetitors]: "settings.manage",
+  [ROUTES.settingsCompetitorsImport]: "settings.manage",
+  [ROUTES.settingsOurStores]: "settings.manage",
+  [ROUTES.settingsRegions]: "settings.manage",
   [ROUTES.settingsLocations]: "settings.manage",
   [ROUTES.settingsParameters]: "settings.manage",
   [ROUTES.settingsMetrics]: "settings.manage",
@@ -36,20 +40,24 @@ export const SECTION_ORDER: readonly GuardedRoute[] = [
   ROUTES.indexes,
   ROUTES.settingsBaskets,
   ROUTES.settingsSkus,
-  ROUTES.settingsLocations,
+  ROUTES.settingsCompetitors,
+  ROUTES.settingsOurStores,
   ROUTES.settingsParameters,
   ROUTES.settingsMetrics,
   ROUTES.settingsBot,
   ROUTES.settingsRoles,
+  ROUTES.settingsRegions,
 ];
 
 /** Подразделы настроек в порядке меню; `/settings` ведёт на первый доступный. */
 export const SETTINGS_ROUTES: readonly GuardedRoute[] = [
   ROUTES.settingsBaskets,
   ROUTES.settingsSkus,
-  ROUTES.settingsLocations,
+  ROUTES.settingsCompetitors,
+  ROUTES.settingsOurStores,
   ROUTES.settingsParameters,
   ROUTES.settingsMetrics,
   ROUTES.settingsBot,
   ROUTES.settingsRoles,
+  ROUTES.settingsRegions,
 ];

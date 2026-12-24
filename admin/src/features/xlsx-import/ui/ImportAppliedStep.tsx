@@ -22,6 +22,14 @@ function describe(t: TFunction, view: ImportView): string {
       total: history.prices_total,
     });
   }
+  const competitors = view.competitors?.result;
+  if (competitors) {
+    return t("competitors.import_applied", {
+      competitors: competitors.competitors_created,
+      stores: competitors.stores_created,
+      unchanged: competitors.unchanged,
+    });
+  }
   const result = view.basket?.result;
   if (result) {
     return t("xlsx_import.applied_basket", {
@@ -48,10 +56,12 @@ const OPEN_LABEL = {
   sku: "xlsx_import.open_catalog",
   basket: "xlsx_import.open_basket",
   history: "xlsx_import.open_indexes",
+  competitor: "competitors.import_open",
 } as const satisfies Record<ImportKind["type"], string>;
 
 function openPath(kind: ImportKind): string {
   if (kind.type === "basket") return basketPath(kind.basketId);
+  if (kind.type === "competitor") return ROUTES.settingsCompetitors;
   return kind.type === "history" ? indexesHistoryPath : ROUTES.settingsSkus;
 }
 

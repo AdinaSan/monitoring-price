@@ -16,6 +16,11 @@ export const ROUTES = {
   settingsBasketImport: "/settings/baskets/:id/import",
   settingsSkus: "/settings/skus",
   settingsSkusImport: "/settings/skus/import",
+  settingsCompetitors: "/settings/competitors",
+  settingsCompetitorsImport: "/settings/competitors/import",
+  settingsOurStores: "/settings/our-stores",
+  settingsRegions: "/settings/regions",
+  /** Прежний экран «Маркеты и регионы»: перенаправляет на новые разделы по `?tab=`. */
   settingsLocations: "/settings/locations",
   settingsParameters: "/settings/parameters",
   settingsMetrics: "/settings/metrics",

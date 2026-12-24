@@ -1,6 +1,7 @@
 import { adminApi, type ImportReportRequest } from "@/shared/api";
 import {
   fromBasketSession,
+  fromCompetitorSession,
   fromHistorySession,
   fromSkuSession,
   type ImportKind,
@@ -9,7 +10,7 @@ import {
 
 /**
  * Поля формы загрузки: у версии корзины — «Действует с» и период продаж, у прошлой волны — корзина, регион
- * и дата старта волны (`validFrom`); у справочника SKU формы нет.
+ * и дата старта волны (`validFrom`); у справочника SKU и конкурентов формы нет.
  */
 export interface UploadFields {
   validFrom: string;
@@ -50,6 +51,15 @@ export function importAdapter(kind: ImportKind): ImportAdapter {
       get: async (id, request) => fromHistorySession(await adminApi.getHistoryImport(id, request)),
       apply: async (id) => fromHistorySession(await adminApi.applyHistoryImport(id)),
       discard: (id) => adminApi.discardHistoryImport(id),
+    };
+  }
+  if (kind.type === "competitor") {
+    return {
+      upload: async (file) => fromCompetitorSession(await adminApi.uploadCompetitorsImport(file)),
+      get: async (id, request) =>
+        fromCompetitorSession(await adminApi.getCompetitorsImport(id, request)),
+      apply: async (id) => fromCompetitorSession(await adminApi.applyCompetitorsImport(id)),
+      discard: (id) => adminApi.discardCompetitorsImport(id),
     };
   }
   const { basketId } = kind;

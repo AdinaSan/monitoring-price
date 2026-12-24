@@ -76,6 +76,20 @@ export const router = createBrowserRouter([
                   guarded(ROUTES.settingsSkusImport, () =>
                     import("@/pages/settings-skus").then((m) => m.SettingsSkusImportPage),
                   ),
+                  guarded(ROUTES.settingsCompetitors, () =>
+                    import("@/pages/settings-competitors").then((m) => m.SettingsCompetitorsPage),
+                  ),
+                  guarded(ROUTES.settingsCompetitorsImport, () =>
+                    import("@/pages/settings-competitors").then(
+                      (m) => m.SettingsCompetitorsImportPage,
+                    ),
+                  ),
+                  guarded(ROUTES.settingsOurStores, () =>
+                    import("@/pages/settings-our-stores").then((m) => m.SettingsOurStoresPage),
+                  ),
+                  guarded(ROUTES.settingsRegions, () =>
+                    import("@/pages/settings-regions").then((m) => m.SettingsRegionsPage),
+                  ),
                   guarded(ROUTES.settingsLocations, () =>
                     import("@/pages/settings-locations").then((m) => m.SettingsLocationsPage),
                   ),

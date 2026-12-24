@@ -2,6 +2,8 @@ import type {
   BasketImportResult,
   BasketImportRow,
   BasketImportSession,
+  CompetitorImportRow,
+  CompetitorImportSession,
   HistoryCompetitor,
   HistoryImportResult,
   HistoryImportSession,
@@ -21,9 +23,12 @@ import type {
   SkuImportSession,
 } from "@/shared/api";
 
-/** Что загружаем: справочник SKU, новую версию конкретной корзины или прошлую волну из Excel. */
+/** Что загружаем: справочник SKU, новую версию конкретной корзины, прошлую волну или конкурентов с маркетами. */
 export type ImportKind =
-  { type: "sku" } | { type: "basket"; basketId: string } | { type: "history" };
+  | { type: "sku" }
+  | { type: "basket"; basketId: string }
+  | { type: "history" }
+  | { type: "competitor" };
 
 export interface ImportRowView {
   rowNumber: number;
@@ -35,6 +40,7 @@ export interface ImportRowView {
   basket: BasketImportRow["values"] | null;
   sku: SkuImportRow["values"] | null;
   history: HistoryImportValues | null;
+  competitor: CompetitorImportRow["values"] | null;
 }
 
 /** Прошлая волна: корзина, регион, неделя, найденные и ненайденные блоки конкурентов, итог применения. */
@@ -56,7 +62,10 @@ export interface BasketImportInfo {
   result: BasketImportResult | null;
 }
 
-/** Единый вид сессии загрузки для обоих видов: экран не знает, чей это файл. */
+/** Конкуренты: что создаст применение и итог после него. */
+export type CompetitorImportInfo = Pick<CompetitorImportSession, "plan" | "result">;
+
+/** Единый вид сессии загрузки для всех видов: экран не знает, чей это файл. */
 export interface ImportView {
   id: string;
   status: ImportStatus;
@@ -74,9 +83,14 @@ export interface ImportView {
   basket: BasketImportInfo | null;
   skuResult: SkuImportResult | null;
   history: HistoryImportInfo | null;
+  competitors: CompetitorImportInfo | null;
 }
 
-export function fromSkuSession(session: SkuImportSession): ImportView {
+type AnySession =
+  SkuImportSession | BasketImportSession | HistoryImportSession | CompetitorImportSession;
+
+/** Общая часть сессии: файл, счётчики, колонки, страница отчёта. */
+function commonOf(session: AnySession) {
   return {
     id: session.id,
     status: session.status,
@@ -90,6 +104,12 @@ export function fromSkuSession(session: SkuImportSession): ImportView {
     expiresAt: session.expires_at,
     filter: session.rows.filter,
     meta: session.rows.meta,
+  };
+}
+
+export function fromSkuSession(session: SkuImportSession): ImportView {
+  return {
+    ...commonOf(session),
     rows: session.rows.items.map((row) => ({
       rowNumber: row.row_number,
       key: row.key,
@@ -100,27 +120,18 @@ export function fromSkuSession(session: SkuImportSession): ImportView {
       basket: null,
       sku: row.values,
       history: null,
+      competitor: null,
     })),
     basket: null,
     skuResult: session.result,
     history: null,
+    competitors: null,
   };
 }
 
 export function fromBasketSession(session: BasketImportSession): ImportView {
   return {
-    id: session.id,
-    status: session.status,
-    canApply: session.can_apply,
-    fileName: session.file_name,
-    fileSize: session.file_size,
-    sheetName: session.sheet_name,
-    counts: session.counts,
-    columns: session.columns,
-    fileIssues: session.file_issues,
-    expiresAt: session.expires_at,
-    filter: session.rows.filter,
-    meta: session.rows.meta,
+    ...commonOf(session),
     rows: session.rows.items.map((row) => ({
       rowNumber: row.row_number,
       key: row.key,
@@ -131,6 +142,7 @@ export function fromBasketSession(session: BasketImportSession): ImportView {
       basket: row.values,
       sku: null,
       history: null,
+      competitor: null,
     })),
     basket: {
       validFrom: session.valid_from,
@@ -141,23 +153,13 @@ export function fromBasketSession(session: BasketImportSession): ImportView {
     },
     skuResult: null,
     history: null,
+    competitors: null,
   };
 }
 
 export function fromHistorySession(session: HistoryImportSession): ImportView {
   return {
-    id: session.id,
-    status: session.status,
-    canApply: session.can_apply,
-    fileName: session.file_name,
-    fileSize: session.file_size,
-    sheetName: session.sheet_name,
-    counts: session.counts,
-    columns: session.columns,
-    fileIssues: session.file_issues,
-    expiresAt: session.expires_at,
-    filter: session.rows.filter,
-    meta: session.rows.meta,
+    ...commonOf(session),
     rows: session.rows.items.map((row) => ({
       rowNumber: row.row_number,
       key: row.key,
@@ -168,6 +170,7 @@ export function fromHistorySession(session: HistoryImportSession): ImportView {
       basket: null,
       sku: null,
       history: row.values,
+      competitor: null,
     })),
     basket: null,
     skuResult: null,
@@ -180,5 +183,28 @@ export function fromHistorySession(session: HistoryImportSession): ImportView {
       unknownCompetitors: session.unknown_competitors,
       result: session.result,
     },
+    competitors: null,
+  };
+}
+
+export function fromCompetitorSession(session: CompetitorImportSession): ImportView {
+  return {
+    ...commonOf(session),
+    rows: session.rows.items.map((row) => ({
+      rowNumber: row.row_number,
+      key: null,
+      title: [row.values.competitor, row.values.store].filter(Boolean).join(" · "),
+      action: row.action,
+      status: row.status,
+      issues: row.issues,
+      basket: null,
+      sku: null,
+      history: null,
+      competitor: row.values,
+    })),
+    basket: null,
+    skuResult: null,
+    history: null,
+    competitors: { plan: session.plan, result: session.result },
   };
 }

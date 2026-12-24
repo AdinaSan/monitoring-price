@@ -9,6 +9,7 @@ const KVI_ID = seedId(31, 1);
 const IMPORT_PAGES = [
   { path: ROUTES.settingsSkusImport, file: "sku-import-template.xlsx" },
   { path: basketImportPath(KVI_ID), file: "basket-version-template.xlsx" },
+  { path: ROUTES.settingsCompetitorsImport, file: "competitors-template.xlsx" },
   { path: ROUTES.indexesHistoryImport, file: "history-wave-template.xlsx" },
 ] as const;
 const NARROW = { width: 360, height: 800 } as const;

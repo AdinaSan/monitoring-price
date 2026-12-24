@@ -4,6 +4,7 @@ import { env } from "@/shared/config/env";
 import { delegateCatalog, delegateLocations, delegateSettings } from "./delegate";
 import { delegateBasketSetup, delegateBaskets, delegateImports } from "./delegate-baskets";
 import { delegateAssignments } from "./delegate-assignments";
+import { delegateCompetitors } from "./delegate-competitors";
 import { delegateMetrics } from "./delegate-metrics";
 import { delegateReview } from "./delegate-review";
 import { delegateExports } from "./delegate-exports";
@@ -49,6 +50,7 @@ export const adminApi: AdminApi = {
   restoreOperatorAccess: async (id) => (await implementation).restoreOperatorAccess(id),
   ...delegateCatalog(() => implementation),
   ...delegateLocations(() => implementation),
+  ...delegateCompetitors(() => implementation),
   ...delegateSettings(() => implementation),
   ...delegateMetrics(() => implementation),
   ...delegateBaskets(() => implementation),

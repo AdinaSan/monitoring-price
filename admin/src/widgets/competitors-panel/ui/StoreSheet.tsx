@@ -5,16 +5,26 @@ import { useCanManageSettings } from "@/entities/session";
 import { useLocale } from "@/shared/i18n";
 import { MetaParts, QueryErrorState } from "@/shared/ui";
 import { StoreRoleSection } from "@/features/edit-store-role";
+import type { StoreSection } from "../model/dialog-state";
 import { BoundBasketList } from "./BoundBasketList";
 import { StorePairSection } from "./StorePairSection";
 
 interface StoreSheetProps {
   storeId: string;
+  /** У сети разные цены в филиалах: роли нет, каждый маркет проверяется. */
+  pricesDiffer: boolean;
+  /** Раздел, к которому прокрутить карточку после загрузки. */
+  section?: StoreSection;
   onClose: () => void;
 }
 
+/** Прокрутка к разделу при появлении: пункт меню «Пара» или «Роль» открывает карточку на нужном месте. */
+function scrollIntoView(element: HTMLElement | null): void {
+  element?.scrollIntoView({ block: "start" });
+}
+
 /** Карточка маркета: адрес, привязанные корзины и пара с нашим магазином. Окно на десктопе, шторка на телефоне. */
-export function StoreSheet({ storeId, onClose }: StoreSheetProps) {
+export function StoreSheet({ storeId, pricesDiffer, section, onClose }: StoreSheetProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const canManage = useCanManageSettings();
@@ -40,16 +50,24 @@ export function StoreSheet({ storeId, onClose }: StoreSheetProps) {
             <BoundBasketList baskets={detail.baskets} />
           )}
         </section>
-        <StorePairSection
-          key={`${detail.id}-${detail.our_store?.id ?? "none"}`}
-          store={detail}
-          canManage={canManage}
-        />
-        <StoreRoleSection
-          key={`${detail.id}-${detail.role}-${detail.reserve_mode ?? "none"}`}
-          store={detail}
-          canManage={canManage}
-        />
+        <div ref={section === "pair" ? scrollIntoView : undefined}>
+          <StorePairSection
+            key={`${detail.id}-${detail.our_store?.id ?? "none"}`}
+            store={detail}
+            canManage={canManage}
+          />
+        </div>
+        <div ref={section === "role" ? scrollIntoView : undefined}>
+          {pricesDiffer ? (
+            <p className="text-body text-text-secondary">{t("competitors.role_separate")}</p>
+          ) : (
+            <StoreRoleSection
+              key={`${detail.id}-${detail.role}-${detail.reserve_mode ?? "none"}`}
+              store={detail}
+              canManage={canManage}
+            />
+          )}
+        </div>
       </div>
     );
   }
