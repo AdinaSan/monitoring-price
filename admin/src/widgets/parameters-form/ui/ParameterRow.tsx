@@ -1,10 +1,9 @@
 import { Button, toast } from "@pm/ui";
-import type { TFunction } from "i18next";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   mapParameterError,
-  parameterDescription,
+  parameterHint,
   parameterLabel,
   parseParameterInput,
   toInputText,
@@ -12,6 +11,7 @@ import {
 } from "@/entities/system-setting";
 import type { SystemParameter } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { HeadingHint } from "@/shared/ui";
 import { ParameterControl } from "./ParameterControl";
 
 interface ParameterRowProps {
@@ -19,28 +19,24 @@ interface ParameterRowProps {
   canManage: boolean;
 }
 
-function rangeHint(parameter: SystemParameter, t: TFunction): string | null {
-  if (parameter.min === null || parameter.max === null) return null;
-  return t("params.range", { min: parameter.min, max: parameter.max });
-}
-
 /**
- * Один параметр: название на языке интерфейса, описание, значение с единицей и границами.
- * Сохраняется отдельно от остальных; ошибка сервера `PARAMETER_VALUE_INVALID` раскладывается по `details.reason`.
- * Переключатель сохраняется сразу.
+ * Один параметр: название простыми словами и значение с единицей; зачем он и какие границы — в окошке у
+ * названия. «Сохранить» появляется, когда значение изменили; переключатель сохраняется сразу.
+ * Ошибка сервера `PARAMETER_VALUE_INVALID` раскладывается по `details.reason`.
  */
 export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const update = useUpdateParameter();
-  const hintId = useId();
   const original = toInputText(parameter.value);
   const [text, setText] = useState(original);
   const [error, setError] = useState<string | null>(null);
-  const label = parameterLabel(parameter, locale);
+  const label = parameterLabel(parameter, t);
   const dirty = text !== original;
   const isSwitch = parameter.value_type === "boolean";
-  const unit = parameter.unit ? t(`params.unit_${parameter.unit}`) : null;
+  // «шт.» ничего не добавляет: что считаем, сказано в названии.
+  const unit =
+    parameter.unit && parameter.unit !== "count" ? t(`params.unit_${parameter.unit}`) : null;
 
   const save = async (nextText: string) => {
     const parsed = parseParameterInput(parameter, nextText, t);
@@ -70,37 +66,36 @@ export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
   };
 
   return (
-    <div className="flex flex-col gap-2 border-b border-border py-4 last:border-b-0">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (dirty) void save(text);
+      }}
+      className="flex flex-col gap-2 border-b border-border py-3 first:pt-0 last:border-b-0 last:pb-0"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-56">
-          <p className="text-body-strong break-words">{label}</p>
-          <p id={hintId} className="text-label text-text-secondary">
-            {parameterDescription(parameter, locale)}
-            {rangeHint(parameter, t) ? ` · ${rangeHint(parameter, t)}` : ""}
-          </p>
+          <HeadingHint title={label} heading={<p className="text-body break-words">{label}</p>}>
+            <p>{parameterHint(parameter, t)}</p>
+            {parameter.min !== null && parameter.max !== null ? (
+              <p>{t("params.range", { min: parameter.min, max: parameter.max })}</p>
+            ) : null}
+          </HeadingHint>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2">
-            <div className={isSwitch ? "" : "w-40"}>
-              <ParameterControl
-                parameter={parameter}
-                text={text}
-                label={label}
-                describedBy={hintId}
-                invalid={error !== null}
-                disabled={!canManage || update.isPending}
-                onChange={change}
-              />
-            </div>
-            {/* Слот единицы одной ширины во всех строках: поля и «Сохранить» стоят ровной колонкой. */}
-            {isSwitch ? null : <span className="w-12 text-body text-text-secondary">{unit}</span>}
+        <div className="flex items-center gap-2">
+          <div className={isSwitch ? "" : parameter.value_type === "string" ? "w-56" : "w-32"}>
+            <ParameterControl
+              parameter={parameter}
+              text={text}
+              label={label}
+              invalid={error !== null}
+              disabled={!canManage || update.isPending}
+              onChange={change}
+            />
           </div>
-          {canManage && !isSwitch ? (
-            <Button disabled={!dirty} loading={update.isPending} onClick={() => void save(text)}>
-              {t("settings_common.save")}
-              <span className="sr-only"> {label}</span>
-            </Button>
-          ) : null}
+          {/* Слот единицы одной ширины: поля стоят ровной колонкой. */}
+          {isSwitch ? null : <span className="w-10 text-body text-text-secondary">{unit}</span>}
         </div>
       </div>
       {error ? (
@@ -108,11 +103,17 @@ export function ParameterRow({ parameter, canManage }: ParameterRowProps) {
           {error}
         </p>
       ) : null}
-      {canManage && !parameter.is_default ? (
-        <Button variant="link" className="self-start" onClick={reset}>
+      {canManage && !isSwitch && dirty ? (
+        <Button type="submit" className="self-end max-sm:w-full" loading={update.isPending}>
+          {t("settings_common.save")}
+          <span className="sr-only"> {label}</span>
+        </Button>
+      ) : null}
+      {canManage && !isSwitch && !dirty && !parameter.is_default ? (
+        <Button variant="link" className="self-end" onClick={reset}>
           {t("params.reset_default", { value: toInputText(parameter.default_value) })}
         </Button>
       ) : null}
-    </div>
+    </form>
   );
 }

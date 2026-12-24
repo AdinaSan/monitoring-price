@@ -7,6 +7,7 @@ import { useCreateExport, useExportPreview } from "@/entities/export";
 import { regionName, useRegions } from "@/entities/region";
 import { describeError, type Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { ExpandRow } from "@/shared/ui";
 import { fileAnswer, pricesAnswer } from "../model/answers";
 import {
   ALL_REGIONS,
@@ -16,7 +17,6 @@ import {
   type ExportFormValues,
 } from "../model/export-schema";
 import { ExportResult } from "./ExportResult";
-import { ExportStep } from "./ExportStep";
 import { FileFields } from "./FileFields";
 import { PricesFields } from "./PricesFields";
 
@@ -79,10 +79,10 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
     >
       <Card className="py-1 md:py-2">
         <ol>
-          <ExportStep
+          <ExpandRow
             number={1}
             {...step("wave")}
-            answer={wave ? waveLabel(wave) : noWaves ? t("export_screen.no_waves") : "…"}
+            summary={wave ? waveLabel(wave) : noWaves ? t("export_screen.no_waves") : "…"}
           >
             <Controller
               control={control}
@@ -99,18 +99,18 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
                 />
               )}
             />
-          </ExportStep>
-          <ExportStep
+          </ExpandRow>
+          <ExpandRow
             number={2}
             {...step("prices")}
-            answer={pricesAnswer(values, region ? regionName(region, locale) : null, t)}
+            summary={pricesAnswer(values, region ? regionName(region, locale) : null, t)}
           >
             <p className="text-body text-text-secondary">{t("export_screen.scope_hint")}</p>
             <PricesFields control={control} />
-          </ExportStep>
-          <ExportStep number={3} {...step("file")} answer={fileAnswer(values, t)}>
+          </ExpandRow>
+          <ExpandRow number={3} {...step("file")} summary={fileAnswer(values, t)}>
             <FileFields control={control} linkTtlDays={preview?.temporary_link_ttl_days} />
-          </ExportStep>
+          </ExpandRow>
         </ol>
       </Card>
       <ExportResult

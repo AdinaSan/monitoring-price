@@ -21,12 +21,12 @@ You do not create every task by hand. Set up the basket once and choose who coll
 
 Start with the first way: choose operators in the basket and the stores are split automatically. The others are for exceptions.
 
-| Way                          | When                                                  | Where                                                                             |
-| ---------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Who checks» → «Edit»                               |
-| **Assign a market**          | The operator always visits this store                 | Operator profile → «Permanent markets» → «Assign a market»                        |
-| **Assign to the collection** | One-off replacement: sick leave, holiday, a new store | Operator profile → «One-time collection assignments» → «Assign to the collection» |
-| **Operators choose**         | Many stores and you do not want to assign them        | [Parameters](/settings/parameters) → «Free store choice»                          |
+| Way                          | When                                                  | Where                                                                                 |
+| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Who checks» → «Edit»                                   |
+| **Assign a market**          | The operator always visits this store                 | Operator profile → «Permanent markets» → «Assign a market»                            |
+| **Assign to the collection** | One-off replacement: sick leave, holiday, a new store | Operator profile → «One-time collection assignments» → «Assign to the collection»     |
+| **Operators choose**         | Many stores and you do not want to assign them        | [Parameters](/settings/parameters) → «Operators can take stores not assigned to them» |
 
 Who gets a store when there are several operators:
 

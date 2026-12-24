@@ -18,3 +18,5 @@ export { InfoHint } from "./InfoHint";
 export { TermHint, type HintTerm } from "./TermHint";
 export { TurnoverHint } from "./TurnoverHint";
 export { FilterBar, type FilterChip } from "./FilterBar";
+export { ExpandRow } from "./ExpandRow";
+export { MoreFields } from "./MoreFields";

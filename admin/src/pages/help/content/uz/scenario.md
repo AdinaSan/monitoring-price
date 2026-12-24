@@ -21,12 +21,12 @@ Har bir topşiriqni qölda yaratiş kerak emas. Savatni bir marta sozlab, uni ki
 
 Birinçi usuldan boşlang: savatda operatorlarni tanlang — dökonlar özi bölinadi. Qolganlari istisnolar uçun.
 
-| Usul                      | Qaçon kerak                                            | Qayerda                                                                        |
-| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                    |
-| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                    |
-| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş» |
-| **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Dökonlarni erkin tanlaş»                |
+| Usul                      | Qaçon kerak                                            | Qayerda                                                                                           |
+| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                                       |
+| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                                       |
+| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş»                    |
+| **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Operatorlar özlariga tayinlanmagan dökonlarni oliş mumkin» |
 
 Operatorlar bir neçta bölsa, dökon kimga beriladi:
 

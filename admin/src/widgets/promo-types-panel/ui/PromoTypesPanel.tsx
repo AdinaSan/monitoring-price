@@ -74,12 +74,12 @@ export function PromoTypesPanel() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-80">
           <HeadingHint
-            title={t("promo_types.foot_title")}
+            title={t("promo_types.title")}
             heading={<h2 className="text-section-title">{t("promo_types.title")}</h2>}
           >
+            <p>{t("promo_types.lead")}</p>
             <p>{t("promo_types.foot")}</p>
           </HeadingHint>
-          <p className="text-body text-text-secondary">{t("promo_types.lead")}</p>
         </div>
         {addButton}
       </div>

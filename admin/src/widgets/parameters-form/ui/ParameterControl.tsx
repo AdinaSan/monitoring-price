@@ -6,7 +6,6 @@ interface ParameterControlProps {
   parameter: SystemParameter;
   text: string;
   label: string;
-  describedBy: string;
   invalid: boolean;
   disabled: boolean;
   onChange: (text: string) => void;
@@ -17,7 +16,6 @@ export function ParameterControl({
   parameter,
   text,
   label,
-  describedBy,
   invalid,
   disabled,
   onChange,
@@ -35,7 +33,6 @@ export function ParameterControl({
   }
   const common = {
     "aria-label": label,
-    "aria-describedby": describedBy,
     "aria-invalid": invalid || undefined,
     disabled,
     value: text,
