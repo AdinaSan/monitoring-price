@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { basketImportPath, basketPath } from "../src/shared/config/routes";
+import { basketImportPath, basketPath, ROUTES } from "../src/shared/config/routes";
 import { openAnalytics } from "./support/dashboard";
 import { ACCOUNTS, signIn } from "./support/session";
 
@@ -37,6 +37,7 @@ const PAGES = [
   "/indexes/history/import",
   "/profile",
   "/settings/baskets",
+  ROUTES.settingsBasketNew,
   basketPath(KVI_BASKET_ID),
   basketImportPath(KVI_BASKET_ID),
   "/settings/skus",
@@ -142,6 +143,48 @@ test("360 px: дашборд с раскрытыми «Графиками и в�
   expect(offenders).toEqual([]);
   expect(pageOverflow).toBeLessThanOrEqual(TOLERANCE_PX);
 });
+
+for (const width of [360, 1280] as const) {
+  test(`${String(width)} px: шаги мастера корзины и редакторы её страницы без прокрутки вбок`, async ({
+    page,
+  }) => {
+    desktopOnly();
+    await page.setViewportSize({ width, height: HEIGHT });
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    const problems: string[] = [];
+    const check = async (name: string) => {
+      await page.waitForLoadState("networkidle");
+      const { pageOverflow, offenders } = await overflowOf(page, TOLERANCE_PX);
+      if (pageOverflow > TOLERANCE_PX || offenders.length > 0) {
+        problems.push(`${name}: +${String(pageOverflow)}px; ${offenders.join("; ")}`);
+      }
+    };
+    await page.goto(ROUTES.settingsBasketNew);
+    await page.getByRole("button", { name: t("basket_wizard.set_own") }).click();
+    await page
+      .getByRole("button", { name: /^Показать: / })
+      .first()
+      .click();
+    const steps = page.getByRole("navigation", { name: t("basket_wizard.steps_label") });
+    for (const step of ["what", "where", "who", "when"] as const) {
+      await steps.getByRole("button", { name: t(`basket_wizard.step_${step}`) }).click();
+      if (step === "where") await page.getByRole("checkbox", { name: /^Сеть А/ }).click();
+      await check(step);
+      // Кнопки шага на телефоне остаются на экране при любой длине списка.
+      const action = step === "when" ? t("basket_wizard.launch") : t("basket_wizard.next");
+      if (width <= SHEET_MAX_WIDTH) {
+        await expect(page.getByRole("button", { name: action, exact: true })).toBeInViewport();
+      }
+    }
+    await page.goto(basketPath(KVI_BASKET_ID));
+    for (const part of ["where", "who", "when"] as const) {
+      const title = t(`basket_wizard.title_${part}`);
+      await page.getByRole("button", { name: `${t("basket_wizard.edit")}: ${title}` }).click();
+      await check(`страница, ${part}`);
+    }
+    expect(problems).toEqual([]);
+  });
+}
 
 for (const width of [360, 1440] as const) {
   test(`${String(width)} px: диалог — ${width <= SHEET_MAX_WIDTH ? "шторка снизу" : "окно"}`, async ({

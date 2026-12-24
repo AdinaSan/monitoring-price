@@ -22,6 +22,7 @@ import { chunk } from "@/shared/lib/chunk";
 export const catalogKeys = {
   categories: ["catalog", "categories"] as const,
   categoryList: (query: CategoriesQuery) => ["catalog", "categories", query] as const,
+  allCategories: ["catalog", "categories", "all"] as const,
   skus: ["catalog", "skus"] as const,
   sets: ["catalog", "sets"] as const,
   skuList: (query: SkusQuery) => ["catalog", "skus", query] as const,

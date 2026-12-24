@@ -20,4 +20,5 @@ export {
   setOptions,
   type SkuSetFilterValue,
 } from "./model/set-options";
+export { loadSkusByIds, useAllCategories, useLoadCategorySkus } from "./api/use-sku-selection";
 export { categoryName, formatPack } from "./model/catalog-labels";

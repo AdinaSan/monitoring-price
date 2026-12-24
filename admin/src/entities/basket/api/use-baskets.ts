@@ -3,7 +3,6 @@ import {
   adminApi,
   type Basket,
   type BasketsQuery,
-  type CreateBasketRequest,
   type PutBasketScheduleRequest,
   type UpdateBasketRequest,
 } from "@/shared/api";
@@ -50,14 +49,6 @@ export function useBasketOwners(enabled: boolean) {
 function useInvalidate() {
   const client = useQueryClient();
   return () => client.invalidateQueries({ queryKey: basketKeys.all });
-}
-
-export function useCreateBasket() {
-  const invalidate = useInvalidate();
-  return useMutation<Basket, Error, CreateBasketRequest>({
-    mutationFn: (body) => adminApi.createBasket(body),
-    onSuccess: invalidate,
-  });
 }
 
 export function useUpdateBasket(id: string) {

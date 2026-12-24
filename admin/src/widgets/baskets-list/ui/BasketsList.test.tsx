@@ -1,6 +1,6 @@
-import { screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { ROUTES } from "@/shared/config/routes";
 import { currentTestAdminApi } from "@/test/api-double";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
@@ -25,27 +25,24 @@ describe("Список корзин", () => {
     expect(link.getAttribute("href")).toMatch(/\/settings\/baskets\//);
   });
 
-  it("создание: код проверяется, дубликат кода подсвечивает поле", async () => {
+  it("тип, состояние и источник состава; «Создать корзину» ведёт в мастер", async () => {
     await renderSettingsScreen(<BasketsList />);
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: t("baskets.add") }));
-    const dialog = await screen.findByRole("dialog");
-    await user.type(await screen.findByLabelText(t("baskets.f_code")), "kvi");
-    await user.type(screen.getByLabelText(t("baskets.f_name")), "Тест");
-    await user.click(screen.getByRole("button", { name: t("baskets.create_submit") }));
-    expect(await screen.findByText(t("baskets.err_code"))).toBeInTheDocument();
-    await user.clear(screen.getByLabelText(t("baskets.f_code")));
-    await user.type(screen.getByLabelText(t("baskets.f_code")), "KVI");
-    await user.click(screen.getByRole("button", { name: t("baskets.create_submit") }));
-    expect(await screen.findByText(t("baskets.code_taken"))).toBeInTheDocument();
-    expect(dialog).toBeInTheDocument();
+    const draft = await screen.findByRole("row", { name: /First Price/ });
+    expect(within(draft).getByText(t("basket_wizard.kind_regular"))).toBeInTheDocument();
+    expect(within(draft).getByText(t("basket_wizard.state_draft"))).toBeInTheDocument();
+    expect(within(draft).getByText(t("basket_wizard.source_none"))).toBeInTheDocument();
+    const launched = screen.getByRole("row", { name: /KVI — ключевые/ });
+    expect(within(launched).getByText(t("basket_wizard.state_launched"))).toBeInTheDocument();
+    expect(within(launched).getByText(t("basket_wizard.source_file"))).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: t("baskets.add") })).toHaveAttribute(
+      "href",
+      ROUTES.settingsBasketNew,
+    );
   });
 
   it("только просмотр: нет кнопки создания", async () => {
     await renderSettingsScreen(<BasketsList />, READ_ONLY_LOGIN);
     await screen.findByText("KVI — ключевые товары");
-    await waitFor(() =>
-      expect(screen.queryByRole("button", { name: t("baskets.add") })).toBeNull(),
-    );
+    expect(screen.queryByRole("link", { name: t("baskets.add") })).toBeNull();
   });
 });

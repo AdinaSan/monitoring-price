@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { BasketTerms } from "@/entities/basket";
 import type { BasketListProps } from "./basket-list-props";
 import { basketPath } from "@/shared/config/routes";
-import { BasketStatus, FrequencyCell, NextWaveCell, VersionCell } from "./BasketCells";
+import { BasketStatus, NextWaveCell, VersionCell } from "./BasketCells";
 
 /** Карточки корзин (телефон): вся карточка — ссылка на страницу корзины, зона нажатия ≥ 44 px. */
 export function BasketCards({ baskets, nextWaves }: BasketListProps) {
@@ -23,7 +24,7 @@ export function BasketCards({ baskets, nextWaves }: BasketListProps) {
               <BasketStatus basket={basket} />
             </div>
             <div className="text-body">
-              <FrequencyCell basket={basket} />
+              <BasketTerms basket={basket} />
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-label text-text-secondary">
               <span>

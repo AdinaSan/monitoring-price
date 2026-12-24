@@ -90,7 +90,7 @@ export function StoresSection({ basket, canEdit }: StoresSectionProps) {
         emptyAction={
           canEdit && noStoresAtAll ? (
             <Button asChild variant="secondary">
-              <Link to={ROUTES.settingsLocations}>{t("baskets.stores_none_action")}</Link>
+              <Link to={ROUTES.settingsCompetitors}>{t("baskets.stores_none_action")}</Link>
             </Button>
           ) : null
         }

@@ -6,6 +6,7 @@ import {
   type BasketStoreSelection,
   type BasketStoresChange,
 } from "../types";
+import { basketOwner } from "./basket-owner";
 import { basketArchivedError, basketCodeTakenError } from "./basket-errors";
 import { assignableOperators } from "./basket-operators";
 import { mockSchedule } from "./basket-schedule";
@@ -143,6 +144,8 @@ export function createBasketHandlers(
         row.name = body.name.trim();
       }
       if (body.description !== undefined) row.description = body.description;
+      if (body.kind !== undefined) row.kind = body.kind;
+      if (body.owner_id !== undefined) row.owner = basketOwner(ctx, body.owner_id);
       return touch(row);
     },
     archiveBasket: async (id) => {

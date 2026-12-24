@@ -9,6 +9,7 @@ import {
   sourceOf,
 } from "./basket-composition";
 import { basketArchivedError } from "./basket-errors";
+import { basketOwner } from "./basket-owner";
 import { assignableOperators } from "./basket-operators";
 import { mockSchedule } from "./basket-schedule";
 import type { BasketsState, MockBasket } from "./baskets-state";
@@ -93,6 +94,11 @@ export function createBasketSetupHandlers(
           { path: "schedule.frequency", code: "custom", message: "once_required" },
         ]);
       }
+      if (body.composition.composition === "list" && !body.composition.sku_ids?.length) {
+        throw validationError([
+          { path: "composition.sku_ids", code: "custom", message: "required" },
+        ]);
+      }
       assertSkus(body.composition.sku_ids);
       const active = locations.stores.filter((store) => store.archivedAt === null);
       const byPlaces = (body.places ?? []).flatMap((place) =>
@@ -113,7 +119,7 @@ export function createBasketSetupHandlers(
         setCode: body.composition.set_code ?? null,
         skuIds: body.composition.sku_ids ?? [],
         description: body.description ?? null,
-        owner: null,
+        owner: basketOwner(ctx, body.owner_id),
         operatorIds: assignableOperators(ctx, body.operator_ids ?? []),
         schedule: body.schedule ? mockSchedule(body.schedule) : null,
         competitorChainIds: [

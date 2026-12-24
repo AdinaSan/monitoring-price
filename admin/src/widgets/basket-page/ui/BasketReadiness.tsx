@@ -1,33 +1,18 @@
-import { appIcons, Card, CardDescription, CardHeader, CardTitle, Icon } from "@pm/ui";
+import { appIcons, Button, Card, CardDescription, CardHeader, CardTitle, Icon } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import type { Basket } from "@/shared/api";
-import { basketImportPath } from "@/shared/config/routes";
-import { SECTION_ID } from "../model/sections";
+import { readinessSteps, type Part } from "../model/readiness";
 
-const LINK_CLASS = "inline-flex min-h-tap items-center text-body-strong underline";
+interface BasketReadinessProps {
+  basket: Basket;
+  /** Открыть часть корзины, где это заполняют. */
+  onOpen: (part: Part) => void;
+}
 
 /** Что ещё не настроено у корзины; всё готово — блока нет. */
-export function BasketReadiness({ basket }: { basket: Basket }) {
+export function BasketReadiness({ basket, onOpen }: BasketReadinessProps) {
   const { t } = useTranslation();
-  // Сети привязанных маркетов не в конкурентах: волну создать не из чего, хотя маркеты есть.
-  const missingChains =
-    basket.collectable_stores_count === 0 && basket.uncollected_chains.length > 0;
-  const steps = [
-    { id: "version", done: basket.active_version !== null, to: basketImportPath(basket.id) },
-    {
-      id: "competitors",
-      done: basket.competitors_count > 0 && !missingChains,
-      anchor: SECTION_ID.competitors,
-    },
-    {
-      id: "stores",
-      done: basket.collectable_stores_count > 0 || missingChains,
-      anchor: SECTION_ID.stores,
-    },
-    { id: "operators", done: basket.operators.length > 0, anchor: SECTION_ID.operators },
-    { id: "schedule", done: basket.schedule?.is_active === true, anchor: SECTION_ID.schedule },
-  ] as const;
+  const steps = readinessSteps(basket);
   if (steps.every((step) => step.done)) return null;
 
   return (
@@ -52,14 +37,10 @@ export function BasketReadiness({ basket }: { basket: Basket }) {
                 {t(`baskets.ready_${step.id}`)}
                 <span className="sr-only"> — {t("baskets.ready_done")}</span>
               </span>
-            ) : "to" in step ? (
-              <Link to={step.to} className={LINK_CLASS}>
-                {t(`baskets.ready_${step.id}`)}
-              </Link>
             ) : (
-              <a href={`#${step.anchor}`} className={LINK_CLASS}>
+              <Button variant="link" onClick={() => onOpen(step.part)}>
                 {t(`baskets.ready_${step.id}`)}
-              </a>
+              </Button>
             )}
           </li>
         ))}

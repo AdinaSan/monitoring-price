@@ -1,9 +1,11 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { MOCK_PASSWORD } from "@/shared/api/mock/seed";
+import { currentTestAdminApi } from "@/test/api-double";
 import { ARCHIVED_ID, FIRST_PRICE_ID, KVI_ID } from "@/test/basket-ids";
 import { WithBasket } from "@/test/baskets";
-import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
+import { READ_ONLY_LOGIN, renderSettingsScreen, SUPER_LOGIN } from "@/test/settings";
 import { tr as t } from "@/test/translate";
 import { BasketPage } from "./BasketPage";
 
@@ -11,44 +13,87 @@ const screenOf = (id: string) => (
   <WithBasket id={id}>{(basket) => <BasketPage basket={basket} />}</WithBasket>
 );
 
+const DATES = {
+  frequency: "week",
+  start_date: "2026-12-14",
+  end_date: "2026-12-16",
+} as const;
+
+type Part = "what" | "where" | "who" | "when";
+const titleOf = (part: Part) => t(`basket_wizard.title_${part}`);
+const card = (part: Part) => screen.getByRole("region", { name: titleOf(part) });
+const partButton = (action: "edit" | "show" | "hide", part: Part) =>
+  screen.getByRole("button", { name: `${t(`basket_wizard.${action}`)}: ${titleOf(part)}` });
+
 describe("Страница корзины", () => {
-  it("суперадмин видит все разделы, правило «со следующей волны» и действия записи", async () => {
+  it("четыре карточки со сводкой; «Изменить» раскрывает редактор своей части", async () => {
     await renderSettingsScreen(screenOf(KVI_ID));
+    const user = userEvent.setup();
     expect(
       await screen.findByRole("heading", { name: "KVI — ключевые товары" }),
     ).toBeInTheDocument();
-    for (const key of [
-      "baskets.schedule_title",
-      "baskets.operators_title",
-      "baskets.competitors_title",
-      "baskets.stores_title",
-      "baskets.versions_title",
-      "baskets.waves_title",
-    ] as const) {
-      expect(screen.getByRole("region", { name: t(key) })).toBeInTheDocument();
-    }
+    expect(screen.getByText(t("basket_wizard.state_launched"))).toBeInTheDocument();
+    expect(within(card("what")).getByText(/Файл корзины/)).toBeInTheDocument();
+    await waitFor(() => expect(card("where")).toHaveTextContent(/маркет.*Сеть А/));
+    expect(within(card("who")).getByText(/Азиз Каримов/)).toBeInTheDocument();
+    expect(within(card("when")).getByText(/Каждую неделю/)).toBeInTheDocument();
     expect(screen.getAllByText(t("baskets.rule_next_wave")).length).toBeGreaterThan(0);
     expect(screen.queryByRole("region", { name: t("baskets.ready_title") })).toBeNull();
-    expect(
-      screen.getAllByRole("link", { name: t("baskets.upload_version") }).length,
-    ).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: t("baskets.stores_bind") })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: t("baskets.stores_title") })).toBeNull();
+
+    await user.click(partButton("edit", "where"));
+    for (const key of ["baskets.competitors_title", "baskets.stores_title"] as const) {
+      expect(screen.getByRole("region", { name: t(key) })).toBeInTheDocument();
+    }
+    await user.click(partButton("edit", "when"));
+    expect(screen.getByRole("region", { name: t("baskets.schedule_title") })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: t("baskets.stores_title") })).toBeNull();
+    await user.click(partButton("hide", "when"));
+    expect(screen.queryByRole("region", { name: t("baskets.schedule_title") })).toBeNull();
   });
 
-  it("незаполненная корзина: список того, что осталось, ведёт к разделам; у готовой его нет", async () => {
+  it("незаполненная корзина: список того, что осталось, открывает нужную часть", async () => {
     await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
+    const user = userEvent.setup();
     const list = await screen.findByRole("region", { name: t("baskets.ready_title") });
-    expect(within(list).getByRole("link", { name: t("baskets.ready_operators") })).toHaveAttribute(
-      "href",
-      "#basket-operators",
-    );
-    expect(within(list).getAllByRole("link")).toHaveLength(5);
+    expect(within(list).getAllByRole("button")).toHaveLength(5);
+    await user.click(within(list).getByRole("button", { name: t("baskets.ready_operators") }));
+    expect(screen.getByRole("region", { name: t("baskets.operators_title") })).toBeInTheDocument();
+    await user.click(within(list).getByRole("button", { name: t("baskets.ready_version") }));
+    expect(
+      await screen.findByRole("dialog", { name: t("basket_wizard.change_goods") }),
+    ).toBeInTheDocument();
+  });
+
+  it("черновик: «Запустить» выключена с причиной, заполненный — запускается", async () => {
+    await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
+    const banner = await screen.findByRole("region", { name: t("basket_wizard.state_draft") });
+    expect(within(banner).getByRole("button", { name: t("basket_wizard.launch") })).toBeDisabled();
+    expect(within(banner).getByText(/выбрать товары.*задать сроки/)).toBeInTheDocument();
+  });
+
+  it("выключенные сроки заполненной корзины — черновик, запуск включает расписание", async () => {
+    await currentTestAdminApi().login({
+      login: SUPER_LOGIN,
+      password: MOCK_PASSWORD,
+      remember: false,
+    });
+    await currentTestAdminApi().putBasketSchedule(KVI_ID, { ...DATES, is_active: false });
+    const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
+    await renderSettingsScreen(screenOf(KVI_ID));
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: t("basket_wizard.launch") }));
+    await waitFor(() => expect(spy).toHaveBeenCalledWith(KVI_ID, { ...DATES, is_active: true }));
+    expect(await screen.findByText(t("basket_wizard.state_launched"))).toBeInTheDocument();
+    expect(screen.queryByText(t("basket_wizard.draft_title"))).toBeNull();
   });
 
   it("без settings.manage — только просмотр: нет кнопок записи и загрузки версии", async () => {
     await renderSettingsScreen(screenOf(KVI_ID), READ_ONLY_LOGIN);
     await screen.findByRole("heading", { name: "KVI — ключевые товары" });
     expect(screen.getByText(t("baskets.read_only"))).toBeInTheDocument();
+    await userEvent.click(partButton("show", "where"));
+    expect(screen.getByRole("region", { name: t("baskets.stores_title") })).toBeInTheDocument();
     for (const key of [
       "baskets.stores_bind",
       "baskets.competitor_add",

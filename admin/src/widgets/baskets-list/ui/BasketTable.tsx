@@ -1,9 +1,10 @@
 import { Table, TableBody, TableCard, TableCell, TableHead, TableHeader, TableRow } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { BasketTerms } from "@/entities/basket";
 import type { BasketListProps } from "./basket-list-props";
 import { basketPath } from "@/shared/config/routes";
-import { BasketStatus, FrequencyCell, NextWaveCell, VersionCell } from "./BasketCells";
+import { BasketStatus, NextWaveCell, VersionCell } from "./BasketCells";
 
 /** Таблица корзин (десктоп): код и название ведут на страницу корзины. */
 export function BasketTable({ baskets, nextWaves }: BasketListProps) {
@@ -34,7 +35,7 @@ export function BasketTable({ baskets, nextWaves }: BasketListProps) {
                 </Link>
               </TableCell>
               <TableCell>
-                <FrequencyCell basket={basket} />
+                <BasketTerms basket={basket} />
               </TableCell>
               <TableCell>
                 <NextWaveCell next={nextWaves.get(basket.id)} />

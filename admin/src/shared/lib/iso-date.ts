@@ -52,6 +52,17 @@ export function isoWeekday(date: string): number {
   return parse(date).getUTCDay() || 7;
 }
 
+const WEEK_DAYS = 7;
+const THURSDAY = 4;
+const YEAR_LENGTH = 4;
+
+/** Номер ISO-недели: неделя принадлежит году своего четверга. */
+export function isoWeekNumber(date: string): number {
+  const thursday = addDays(date, THURSDAY - isoWeekday(date));
+  const newYear = `${thursday.slice(0, YEAR_LENGTH)}-01-01`;
+  return Math.floor(daysBetween(newYear, thursday) / WEEK_DAYS) + 1;
+}
+
 /** `Date` в локальных полях → `YYYY-MM-DD` (значение выбора дат календарём). */
 export function fromLocalDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");

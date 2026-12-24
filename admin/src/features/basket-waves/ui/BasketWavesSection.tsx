@@ -37,6 +37,10 @@ function WaveRow({ wave, canReschedule }: { wave: Wave; canReschedule: boolean }
       <ProgressBar
         value={wave.counts.approved}
         max={wave.counts.total}
+        aria-label={t("baskets.wave_progress", {
+          approved: wave.counts.approved,
+          total: wave.counts.total,
+        })}
         label={t("baskets.wave_progress", {
           approved: wave.counts.approved,
           total: wave.counts.total,

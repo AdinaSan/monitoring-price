@@ -14,6 +14,7 @@ import {
   datesOf,
   datesToRequest,
   isWeekdaySchedule,
+  scheduleToRequest,
   useSaveSchedule,
   waveDatesErrors,
   WaveDatesFields,
@@ -23,6 +24,9 @@ import {
 import { describeError, type Basket, type PutBasketScheduleRequest } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { NextWavePreview } from "./NextWavePreview";
+
+/** Разовая корзина не повторяется. */
+const ONCE = ["once"] as const;
 
 interface ScheduleSectionProps {
   basket: Basket;
@@ -48,12 +52,7 @@ export function ScheduleSection({ basket, canEdit }: ScheduleSectionProps) {
   /** У старого расписания без новых дат меняется только выключатель. */
   const request = (): PutBasketScheduleRequest | null => {
     if (byWeekday && dates.start === "" && dates.repeat === schedule.frequency) {
-      return {
-        frequency: schedule.frequency,
-        start_weekday: schedule.start_weekday,
-        collection_days: schedule.collection_days,
-        is_active: active,
-      };
+      return scheduleToRequest(schedule, active);
     }
     const found = waveDatesErrors(dates, t);
     setErrors(found);
@@ -98,6 +97,7 @@ export function ScheduleSection({ basket, canEdit }: ScheduleSectionProps) {
           }}
           errors={errors}
           disabled={!canEdit}
+          repeats={basket.kind === "once" ? ONCE : undefined}
         />
         <label className="flex min-h-tap items-center justify-between gap-3">
           <span className="flex flex-col">

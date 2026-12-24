@@ -10,6 +10,7 @@ export {
   useUpdateRegion,
 } from "./api/use-regions-cities";
 export { useChains, useChainsByIds, useSetChainArchived, useUpdateChain } from "./api/use-chains";
+export { useActiveCompetitors, useActiveOurStores } from "./api/use-active-places";
 export { useAddCompetitorStores, useCompetitors, useCreateCompetitor } from "./api/use-competitors";
 export {
   useCreateStore,

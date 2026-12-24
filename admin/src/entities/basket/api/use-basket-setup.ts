@@ -5,6 +5,7 @@ import {
   type BasketCompositionRequest,
   type BasketCompositionState,
   type SetupBasketRequest,
+  type SkuCodesFileResult,
 } from "@/shared/api";
 import { basketKeys } from "./basket-keys";
 
@@ -39,15 +40,6 @@ export function useBasketComposition(id: string, enabled = true) {
   });
 }
 
-/** Свой список SKU корзины в порядке выбора. */
-export function useBasketChosenSkus(id: string, enabled: boolean) {
-  return useQuery({
-    queryKey: basketKeys.chosenSkus(id),
-    queryFn: () => adminApi.listBasketChosenSkus(id),
-    enabled,
-  });
-}
-
 /** Сменить источник состава или собрать версию сейчас (без `source`). */
 export function useChangeComposition(id: string) {
   const client = useQueryClient();
@@ -57,5 +49,12 @@ export function useChangeComposition(id: string) {
         ? adminApi.refreshBasketComposition(id)
         : adminApi.putBasketComposition(id, source),
     onSuccess: () => client.invalidateQueries({ queryKey: basketKeys.all }),
+  });
+}
+
+/** SKU по кодам из xlsx с одной колонкой «Сап код»; на сервере ничего не сохраняется. */
+export function useReadSkuCodesFile() {
+  return useMutation<SkuCodesFileResult, Error, File>({
+    mutationFn: (file) => adminApi.readSkuCodesFile(file),
   });
 }

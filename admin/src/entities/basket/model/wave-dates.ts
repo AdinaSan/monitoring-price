@@ -65,3 +65,18 @@ export function datesToRequest(dates: WaveDates, active: boolean): PutBasketSche
     is_active: active,
   };
 }
+
+/** Действующие сроки корзины как запрос: меняется только выключатель (и у старого расписания по дню недели). */
+export function scheduleToRequest(
+  schedule: BasketSchedule,
+  active: boolean,
+): PutBasketScheduleRequest {
+  return isWeekdaySchedule(schedule)
+    ? {
+        frequency: schedule.frequency,
+        start_weekday: schedule.start_weekday,
+        collection_days: schedule.collection_days,
+        is_active: active,
+      }
+    : datesToRequest(datesOf(schedule), active);
+}

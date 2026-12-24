@@ -1,10 +1,11 @@
 import { appIcons, Button, Icon, ResponsiveSelect, useIsMobile, type SelectOption } from "@pm/ui";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { useBaskets, useNextWaves } from "@/entities/basket";
 import { useCanManageSettings } from "@/entities/session";
-import { BasketDialog } from "@/features/edit-basket";
 import type { ArchiveFilter } from "@/shared/api";
+import { ROUTES } from "@/shared/config/routes";
 import { ListPagination, ListState, SearchField } from "@/shared/ui";
 import { useBasketFilters } from "../model/use-basket-filters";
 import { BasketCards } from "./BasketCards";
@@ -19,7 +20,6 @@ export function BasketsList() {
   const canManage = useCanManageSettings();
   const { filters, query, update, reset, setPage, isFiltered } = useBasketFilters();
   const baskets = useBaskets(query);
-  const [creating, setCreating] = useState(false);
   const basketIds = useMemo(
     () => (baskets.data?.items ?? []).map((item) => item.id),
     [baskets.data],
@@ -34,9 +34,11 @@ export function BasketsList() {
     label: t(`settings_common.archive_${value}`),
   }));
   const addButton = canManage ? (
-    <Button onClick={() => setCreating(true)}>
-      <Icon icon={appIcons.add} />
-      {t("baskets.add")}
+    <Button asChild>
+      <Link to={ROUTES.settingsBasketNew}>
+        <Icon icon={appIcons.add} />
+        {t("baskets.add")}
+      </Link>
     </Button>
   ) : null;
   const List = isMobile ? BasketCards : BasketTable;
@@ -86,7 +88,6 @@ export function BasketsList() {
           </div>
         )}
       </ListState>
-      <BasketDialog basket={null} open={creating} onOpenChange={setCreating} />
     </section>
   );
 }

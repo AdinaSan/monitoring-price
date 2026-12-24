@@ -72,10 +72,12 @@ function VersionRow({ version, onOpen }: { version: BasketVersion; onOpen: () =>
 interface BasketVersionsProps {
   basket: Basket;
   canManage: boolean;
+  /** Своё пояснение под заголовком (история состава из справочника). */
+  lead?: string;
 }
 
 /** Версии корзины: статус, дата начала, период продаж, состав, кто и когда; сравнение двух версий; «Загрузить новую версию». */
-export function BasketVersions({ basket, canManage }: BasketVersionsProps) {
+export function BasketVersions({ basket, canManage, lead }: BasketVersionsProps) {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const versions = useBasketVersions(basket.id, page);
@@ -100,7 +102,7 @@ export function BasketVersions({ basket, canManage }: BasketVersionsProps) {
             </Link>
           </Button>
         ) : null}
-        <CardDescription>{t("baskets.versions_lead")}</CardDescription>
+        <CardDescription>{lead ?? t("baskets.versions_lead")}</CardDescription>
       </CardHeader>
       <ListState
         isPending={versions.isPending}

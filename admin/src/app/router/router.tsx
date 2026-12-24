@@ -62,6 +62,17 @@ export const router = createBrowserRouter([
                   guarded(ROUTES.settingsBaskets, () =>
                     import("@/pages/settings-baskets").then((m) => m.SettingsBasketsPage),
                   ),
+                  {
+                    // Запись настроек: то же право, что у списка корзин.
+                    element: (
+                      <RequirePermission permission={ROUTE_PERMISSION[ROUTES.settingsBaskets]} />
+                    ),
+                    children: [
+                      lazyPage(ROUTES.settingsBasketNew, () =>
+                        import("@/pages/settings-basket-new").then((m) => m.SettingsBasketNewPage),
+                      ),
+                    ],
+                  },
                   guarded(ROUTES.settingsBasket, () =>
                     import("@/pages/settings-basket").then((m) => m.SettingsBasketPage),
                   ),

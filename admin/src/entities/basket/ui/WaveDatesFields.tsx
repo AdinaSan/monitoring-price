@@ -1,28 +1,30 @@
 import { ResponsiveSelect } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { FREQUENCIES } from "@/shared/api";
+import { FREQUENCIES, type Frequency } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { shortDate } from "@/shared/lib/format-values";
-import { isoWeekday, todayInTashkent } from "@/shared/lib/iso-date";
-import {
-  lastAllowedEnd,
-  waveLength,
-  withStart,
-  type WaveDates,
-  type WaveDatesErrors,
-} from "../model/wave-dates";
+import { isoWeekday } from "@/shared/lib/iso-date";
+import { waveLength, type WaveDates, type WaveDatesErrors } from "../model/wave-dates";
 import { weekdayKey } from "../model/weekday";
-import { DateField } from "./DateField";
+import { WaveDateRange } from "./WaveDateRange";
 
 interface WaveDatesFieldsProps {
   value: WaveDates;
   onChange: (value: WaveDates) => void;
   errors?: WaveDatesErrors;
   disabled?: boolean;
+  /** Доступные повторы; один — выбирать нечего, поле скрыто (разовая корзина). */
+  repeats?: readonly Frequency[];
 }
 
 /** Сроки волны: начало, окончание (последний день сбора) и повтор; под полями — итог обычными словами. */
-export function WaveDatesFields({ value, onChange, errors, disabled }: WaveDatesFieldsProps) {
+export function WaveDatesFields({
+  value,
+  onChange,
+  errors,
+  disabled,
+  repeats = FREQUENCIES,
+}: WaveDatesFieldsProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const { start, end, repeat } = value;
@@ -44,37 +46,21 @@ export function WaveDatesFields({ value, onChange, errors, disabled }: WaveDates
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-4 md:grid-cols-2">
-        <DateField
-          label={t("baskets.f_start")}
-          placeholder={t("baskets.pick_date")}
-          value={start}
-          onChange={(next) => onChange(withStart(value, next))}
-          min={todayInTashkent()}
-          error={errors?.start}
-          disabled={disabled}
-        />
-        <DateField
-          label={t("baskets.f_end")}
-          placeholder={t("baskets.pick_date")}
-          value={end}
-          onChange={(next) => onChange({ ...value, end: next })}
-          min={start === "" ? todayInTashkent() : start}
-          max={start === "" ? undefined : lastAllowedEnd(start, repeat)}
-          error={errors?.end}
-          disabled={disabled}
-        />
-      </div>
+      <WaveDateRange value={value} onChange={onChange} errors={errors} disabled={disabled} />
       <div className="flex flex-col gap-2">
-        <span className="text-label text-text-secondary">{t("baskets.f_repeat")}</span>
-        <ResponsiveSelect
-          title={t("baskets.f_repeat")}
-          placeholder={t("baskets.f_repeat")}
-          disabled={disabled}
-          value={repeat}
-          onValueChange={(next) => onChange({ ...value, repeat: next })}
-          options={FREQUENCIES.map((item) => ({ value: item, label: t(`baskets.freq_${item}`) }))}
-        />
+        {repeats.length > 1 ? (
+          <>
+            <span className="text-label text-text-secondary">{t("baskets.f_repeat")}</span>
+            <ResponsiveSelect
+              title={t("baskets.f_repeat")}
+              placeholder={t("baskets.f_repeat")}
+              disabled={disabled}
+              value={repeat}
+              onValueChange={(next) => onChange({ ...value, repeat: next })}
+              options={repeats.map((item) => ({ value: item, label: t(`baskets.freq_${item}`) }))}
+            />
+          </>
+        ) : null}
         <span className="text-label text-text-secondary" aria-live="polite">
           {summary}
         </span>

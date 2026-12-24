@@ -12,6 +12,8 @@ export const ROUTES = {
   operator: "/operators/:id",
   settings: "/settings",
   settingsBaskets: "/settings/baskets",
+  /** Мастер «Что → Где → Кто → Когда». */
+  settingsBasketNew: "/settings/baskets/new",
   settingsBasket: "/settings/baskets/:id",
   settingsBasketImport: "/settings/baskets/:id/import",
   settingsSkus: "/settings/skus",

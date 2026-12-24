@@ -1,22 +1,37 @@
-import { appIcons, Banner, Button, Icon, ResponsiveMenu, IconButton, type MenuEntry } from "@pm/ui";
+import {
+  appIcons,
+  Banner,
+  Button,
+  cn,
+  Icon,
+  ResponsiveMenu,
+  IconButton,
+  type MenuEntry,
+} from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { useSetBasketArchived } from "@/entities/basket";
+import {
+  BasketKindTag,
+  BasketStateTag,
+  repeatTerms,
+  useSetBasketArchived,
+} from "@/entities/basket";
 import { BasketDialog } from "@/features/edit-basket";
 import type { Basket } from "@/shared/api";
 import { basketImportPath, ROUTES } from "@/shared/config/routes";
-import { ArchivedTag, BackLink, ConfirmAction, PageTitle } from "@/shared/ui";
+import { BackLink, ConfirmAction, PageTitle } from "@/shared/ui";
 
 interface BasketHeaderProps {
   basket: Basket;
   canManage: boolean;
 }
 
-/** Шапка корзины: название и код, «Загрузить новую версию», меню (изменить, архив / вернуть), плашки про архив и правило «со следующей волны». */
+/** Шапка корзины: название, код, тип, состояние и повтор; «Загрузить новую версию» у корзины из файла; меню (изменить, архив / вернуть). */
 export function BasketHeader({ basket, canManage }: BasketHeaderProps) {
   const { t } = useTranslation();
   const archived = basket.archived_at !== null;
+  const withUpload = canManage && !archived && basket.composition === "file";
   const setArchived = useSetBasketArchived();
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -42,12 +57,16 @@ export function BasketHeader({ basket, canManage }: BasketHeaderProps) {
   return (
     <header className="flex flex-col gap-4">
       <BackLink to={ROUTES.settingsBaskets}>{t("baskets.back")}</BackLink>
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className={cn("flex items-start justify-between gap-3", withUpload && "flex-wrap")}>
         <div className="flex min-w-0 flex-col gap-2">
           <PageTitle size="sub">{basket.name}</PageTitle>
           <div className="flex flex-wrap items-center gap-2 text-body text-text-secondary">
             <span className="tnum">{basket.code}</span>
-            {archived ? <ArchivedTag /> : null}
+            <BasketKindTag basket={basket} />
+            <BasketStateTag basket={basket} />
+            {basket.schedule ? (
+              <span>{repeatTerms(basket.kind, basket.schedule.frequency, t)}</span>
+            ) : null}
           </div>
           {basket.description ? (
             <p className="max-w-prose text-body text-text-secondary">{basket.description}</p>
@@ -55,14 +74,14 @@ export function BasketHeader({ basket, canManage }: BasketHeaderProps) {
         </div>
         {canManage ? (
           <div className="flex items-center gap-2">
-            {archived ? null : (
+            {withUpload ? (
               <Button asChild>
                 <Link to={basketImportPath(basket.id)}>
                   <Icon icon={appIcons.upload} />
                   {t("baskets.upload_version")}
                 </Link>
               </Button>
-            )}
+            ) : null}
             <ResponsiveMenu
               title={basket.name}
               aria-label={`${t("settings_common.actions")}: ${basket.name}`}
