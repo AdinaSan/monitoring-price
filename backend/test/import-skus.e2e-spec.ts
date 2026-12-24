@@ -74,6 +74,7 @@ describe('SKU catalog import from xlsx (BE-2.04, e2e, PGlite)', () => {
       'Бренд',
       'Категория товара (группа товаров)',
       'Спецификация',
+      'Набор',
     ]);
     expect(sheets[2]?.rows[1]).toEqual(['101010102', 'Вода', null]);
   });

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { ImportKind, PackUnit } from '../../common/enums';
+import { ImportKind, PackUnit, SkuSet } from '../../common/enums';
+import { SkuSetSchema } from '../skus/dto/sku-fields.schemas';
 import type { ImportSpec } from '../imports/import-spec';
 
 /** Разобранные значения строки файла справочника (хранятся в отчёте и идут в запись). */
@@ -48,6 +49,15 @@ export const SkuImportValuesSchema = z
       .int()
       .nullable()
       .meta({ description: 'Номер категории (колонка «КМ»).', example: 1 }),
+    sets: z
+      .array(SkuSetSchema)
+      .nullable()
+      .default(null)
+      .meta({
+        description:
+          'Наборы из колонки «Набор» — заменят текущие целиком; `null` — колонки нет или ячейка пуста: наборы не меняются.',
+        example: [SkuSet.Kvi, SkuSet.Top],
+      }),
   })
   .meta({
     id: 'SkuImportValues',
@@ -78,13 +88,42 @@ export const SkuImportResultSchema = z
 
 export type SkuImportResult = z.infer<typeof SkuImportResultSchema>;
 
+const count = (description: string, example: number) =>
+  z.int().min(0).meta({ description, example });
+
+export const SkuSetChangeSchema = z
+  .object({
+    set: SkuSetSchema,
+    added: count(
+      'Сколько SKU добавится в набор (в том числе новых в справочнике).',
+      12,
+    ),
+    removed: count(
+      'Сколько SKU уйдёт из набора: в колонке «Набор» указаны другие.',
+      3,
+    ),
+    kept: count('Сколько SKU файла были в наборе и останутся.', 85),
+  })
+  .meta({
+    id: 'SkuSetChange',
+    description:
+      'Как загрузка изменит состав набора: «KVI: добавится 12, уйдёт 3».',
+  });
+
+/** Данные сессии: изменения наборов; `null` — колонки «Набор» в файле нет (или старая сессия). */
+export const SkuImportDetailsSchema = z
+  .object({ set_changes: z.array(SkuSetChangeSchema).nullable() })
+  .nullable();
+
+export type SkuImportDetails = z.infer<typeof SkuImportDetailsSchema>;
+
 export const SKU_IMPORT_SPEC: ImportSpec<
   SkuImportValues,
-  null,
+  SkuImportDetails,
   SkuImportResult
 > = {
   kind: ImportKind.SkuCatalog,
   values: SkuImportValuesSchema,
-  details: z.null(),
+  details: SkuImportDetailsSchema,
   result: SkuImportResultSchema,
 };

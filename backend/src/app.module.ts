@@ -22,6 +22,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { SkusModule } from './modules/skus/skus.module';
 import { SkuImportModule } from './modules/sku-import/sku-import.module';
+import { SkuPricingModule } from './modules/sku-pricing/sku-pricing.module';
 import { PromoTypesModule } from './modules/promo-types/promo-types.module';
 import { BotStatusModule } from './modules/bot-status/bot-status.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
@@ -98,6 +99,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     CategoriesModule,
     SkusModule,
     SkuImportModule,
+    SkuPricingModule,
     PromoTypesModule,
     NotificationTemplatesModule,
     BotStatusModule,

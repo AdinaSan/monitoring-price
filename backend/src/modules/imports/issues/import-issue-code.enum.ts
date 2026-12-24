@@ -30,6 +30,9 @@ export enum ImportIssueCode {
   ManualSku = 'manual_sku',
   CategoryNotFound = 'category_not_found',
   CategoryArchived = 'category_archived',
+  /** «Цены и продажи»: кода магазина Korzinka нет в справочнике «Наши магазины». */
+  OurStoreNotFound = 'our_store_not_found',
+  OurStoreArchived = 'our_store_archived',
   // Предупреждения строки
   PurchasePriceMissing = 'purchase_price_missing',
   SalesVolumeZero = 'sales_volume_zero',

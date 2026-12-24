@@ -1,4 +1,4 @@
-import { PackUnit } from '../../common/enums';
+import { PackUnit, SkuSet } from '../../common/enums';
 import type { ImportColumn } from '../imports/columns/import-column';
 
 /** Колонки шаблона справочника SKU; ключи совпадают с полями `SkuRowInput`. */
@@ -13,13 +13,14 @@ export enum SkuImportColumn {
   Spec = 'spec',
   Ean = 'ean',
   KmNumber = 'km_number',
+  Sets = 'sets',
 }
 
 const C = SkuImportColumn;
 
 /**
- * Колонки шаблона — ровно те, что есть в выгрузке отдела (ответ заказчика 23.12.2026): порядок и
- * названия как в эталоне upd.xlsx. «КМ» — номер категории: в эталоне один номер — одна категория.
+ * Колонки шаблона — те, что есть в выгрузке отдела (ответ заказчика 23.12.2026): порядок и
+ * названия как в эталоне upd.xlsx; последней добавлен «Набор» (Q-61). «КМ» — номер категории: в эталоне один номер — одна категория.
  */
 export const SKU_TEMPLATE_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
   {
@@ -52,6 +53,13 @@ export const SKU_TEMPLATE_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
     key: C.Spec,
     header: 'Спецификация',
     aliases: ['Что искать (спецификация)', 'Что искать', 'Spec'],
+    required: false,
+  },
+  {
+    // Q-61: по набору собирается состав регулярных корзин. Не путать с источником карточки.
+    key: C.Sets,
+    header: 'Набор',
+    aliases: ['Наборы', 'Set', 'Sets', 'Töplam', 'Töplamlar'],
     required: false,
   },
 ];
@@ -91,7 +99,7 @@ export const SKU_IMPORT_COLUMNS: readonly ImportColumn<SkuImportColumn>[] = [
 ];
 
 /** Ширина колонок шаблона, символов. */
-export const SKU_TEMPLATE_COLUMN_WIDTHS = [6, 18, 48, 18, 38, 44];
+export const SKU_TEMPLATE_COLUMN_WIDTHS = [6, 18, 48, 18, 38, 44, 22];
 
 /** Написания единиц фасовки в файле (нижний регистр) → единица. */
 export const PACK_UNIT_ALIASES: Readonly<Record<string, PackUnit>> = {
@@ -107,4 +115,12 @@ export const PACK_UNIT_ALIASES: Readonly<Record<string, PackUnit>> = {
   pcs: PackUnit.Piece,
   pc: PackUnit.Piece,
   шт: PackUnit.Piece,
+};
+
+/** Что можно писать в колонке «Набор» — для отчёта и инструкции. */
+export const SKU_SET_LABELS: Readonly<Record<SkuSet, string>> = {
+  [SkuSet.Kvi]: 'KVI',
+  [SkuSet.Skvi]: 'SKVI',
+  [SkuSet.Top]: 'TOP',
+  [SkuSet.FirstPrice]: 'First Price',
 };

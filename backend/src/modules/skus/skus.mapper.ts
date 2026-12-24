@@ -1,4 +1,5 @@
 import type { Sku } from './dto/sku.dto';
+import { sortSkuSets } from './sku-sets';
 import type { SkuRow } from './skus.repository';
 
 /** Поля SKU, изменения которых попадают в diff аудита. */
@@ -11,6 +12,7 @@ export const SKU_AUDITED_FIELDS = [
   'spec',
   'ean',
   'km_number',
+  'sets',
 ] as const;
 
 export function toSku(row: SkuRow): Sku {
@@ -34,6 +36,7 @@ export function toSku(row: SkuRow): Sku {
     spec: row.spec,
     ean: row.ean,
     km_number: row.kmNumber,
+    sets: sortSkuSets(row.sets),
     baskets_count: row.basketsCount,
     archived_at: row.archivedAt?.toISOString() ?? null,
     created_at: row.createdAt.toISOString(),
@@ -52,5 +55,6 @@ export function skuAuditState(sku: Sku) {
     spec: sku.spec,
     ean: sku.ean,
     km_number: sku.km_number,
+    sets: sku.sets,
   };
 }

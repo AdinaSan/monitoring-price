@@ -32,6 +32,8 @@ const RU: Catalog = {
   [C.ManualSku]: 'SKU {code} добавлен вручную — загрузкой не меняется',
   [C.CategoryNotFound]: 'Категории {code} нет в справочнике',
   [C.CategoryArchived]: 'Категория {code} в архиве',
+  [C.OurStoreNotFound]: 'Магазина {code} нет в списке «Наши магазины»',
+  [C.OurStoreArchived]: 'Магазин {code} в архиве — восстановите его',
   [C.PurchasePriceMissing]: 'Нет закупочной цены — сохранится пустой',
   [C.SalesVolumeZero]: 'Объём продаж 0 — SKU не повлияет на PI',
   [C.PriceChangeOverThreshold]:
@@ -76,6 +78,8 @@ const UZ: Catalog = {
   [C.ManualSku]: 'SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi',
   [C.CategoryNotFound]: '{code} kategoriyasi maʼlumotnomada yöq',
   [C.CategoryArchived]: '{code} kategoriyasi arxivda',
+  [C.OurStoreNotFound]: '{code} dökoni «Bizning dökonlar» röyxatida yöq',
+  [C.OurStoreArchived]: '{code} dökoni arxivda — uni tiklang',
   [C.PurchasePriceMissing]: 'Xarid narxi yöq — böş saqlanadi',
   [C.SalesVolumeZero]: 'Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi',
   [C.PriceChangeOverThreshold]:
@@ -121,6 +125,8 @@ const EN: Catalog = {
   [C.ManualSku]: 'SKU {code} was added manually — uploads do not change it',
   [C.CategoryNotFound]: 'Category {code} is not in the catalogue',
   [C.CategoryArchived]: 'Category {code} is archived',
+  [C.OurStoreNotFound]: 'Store {code} is not in the “Our stores” list',
+  [C.OurStoreArchived]: 'Store {code} is archived — restore it',
   [C.PurchasePriceMissing]: 'No purchase price — it will be stored empty',
   [C.SalesVolumeZero]: 'Sales volume is 0 — the SKU will not affect PI',
   [C.PriceChangeOverThreshold]:

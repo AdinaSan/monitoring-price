@@ -7,9 +7,12 @@ import {
 import { type PreparedSkuRow, SkuRowAction } from './sku-bulk.types';
 import { categoryNameKey } from './sku-categories';
 import { isExactMatchMarker } from './sku-rules';
+import { sameSkuSets, type SkuSetsChange } from './sku-sets';
 import type { NewSku, SkuRow, SkuValues } from './skus.repository';
 
 /** Чистые функции разбора строки загрузки SKU и сравнения с текущей карточкой. */
+
+const NO_SETS: SkuSetsChange = { before: [], after: [] };
 
 export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
   const result = SkuRowInputSchema.safeParse(input);
@@ -22,6 +25,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
         errors: [],
         newCategory: null,
         packMissing: false,
+        sets: NO_SETS,
       },
       row: result.data,
       categoryId: null,
@@ -43,6 +47,7 @@ export function parseSkuRow(input: SkuRowInput, index: number): PreparedSkuRow {
       errors,
       newCategory: null,
       packMissing: false,
+      sets: NO_SETS,
     },
     row: null,
     categoryId: null,
@@ -77,7 +82,8 @@ export function actionFor(
     next.packUnit === current.packUnit &&
     next.spec === current.spec &&
     next.ean === current.ean &&
-    next.kmNumber === current.kmNumber;
+    next.kmNumber === current.kmNumber &&
+    sameSkuSets(next.sets, current.sets);
   return same ? SkuRowAction.Unchanged : SkuRowAction.Update;
 }
 
@@ -96,6 +102,7 @@ export function toSkuValues(
     spec: specOf(row.spec, current?.spec ?? null),
     ean: row.ean ?? current?.ean ?? null,
     kmNumber: row.km_number ?? current?.kmNumber ?? null,
+    sets: row.sets ?? current?.sets ?? [],
   };
 }
 

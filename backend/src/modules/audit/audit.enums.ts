@@ -12,6 +12,10 @@ export enum AuditEntity {
   // catalog
   Categories = 'categories',
   Skus = 'skus',
+  /** Цены SKU в наших магазинах — одни на все корзины (Q-61). */
+  SkuStorePrices = 'sku_store_prices',
+  /** Продажи и закуп SKU по сети (Q-61). */
+  SkuSales = 'sku_sales',
   PromoTypes = 'promo_types',
   SystemParameters = 'system_parameters',
   // waves

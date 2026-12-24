@@ -1878,6 +1878,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/skus/sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Наборы SKU: сводка
+         * @description Сводка по наборам SKU (KVI, SKVI, TOP, First Price) — для мастера корзины и шапки справочника.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU».
+         *     - Считаются только действующие SKU; SKU из двух наборов учитывается в каждом.
+         *     - `without_price_count` — нет цены ни в одном действующем магазине Korzinka (файл «Цены и продажи», лист «Цены»); `without_sales_count` — нет объёма продаж (лист «Продажи»): такие SKU не войдут в расчёт индекса.
+         *     - Порядок наборов постоянный; пустой набор возвращается с нулями.
+         */
+        get: operations["skuSetsOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/skus": {
         parameters: {
             query?: never;
@@ -1891,7 +1916,7 @@ export interface paths {
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU».
          *     - Поиск `q` — по наименованию, коду (SAP или `M-…`) и штрихкоду, подстрока без учёта регистра.
-         *     - Фильтры: категория, группа PI, источник (`manual` — вкладка «Ручные»), `has_ean=false` — «Без штрихкода», архив (по умолчанию только действующие).
+         *     - Фильтры: категория, группа PI, источник (`manual` — вкладка «Ручные»), `has_ean=false` — «Без штрихкода», набор `set` (`none` — без набора), архив (по умолчанию только действующие).
          *     - Сортировка: `sort` (`name`, `code`, `created_at`, `updated_at`) и `order`; по умолчанию по наименованию.
          *     - Число корзин, в которые входит SKU, появится вместе с корзинами (BE-2.05+).
          */
@@ -1936,10 +1961,10 @@ export interface paths {
         head?: never;
         /**
          * Изменить SKU
-         * @description Меняет наименование, категорию, бренд, фасовку, спецификацию, штрихкод и КМ. Код и источник не меняются.
+         * @description Меняет наименование, категорию, бренд, фасовку, спецификацию, штрихкод, КМ и наборы. Код и источник не меняются.
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU».
-         *     - Переданные поля заменяются, `null` очищает необязательное поле. Фасовка проверяется по итоговой паре.
+         *     - Переданные поля заменяются, `null` очищает необязательное поле. Фасовка проверяется по итоговой паре. Наборы `sets` заменяются списком целиком, `[]` убирает SKU из всех наборов; регулярные корзины изменятся со следующего сбора.
          *     - Архивный SKU изменить нельзя — 409 `CATALOG_ITEM_ARCHIVED`.
          *     - Для SKU из SAP при синхронизации (этап 2) значения из SAP перезапишут ручные правки.
          *     - Побочные эффекты: запись в аудит (`skus`, `update`) с diff; без изменений ничего не пишется.
@@ -2009,6 +2034,7 @@ export interface paths {
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Справочник SKU → Загрузить файл».
          *     - Колонки шаблона (как в выгрузке отдела): «КМ» (`km_number` — номер категории), «Сап код»* (`code`), «Наименование SKU»* (`name`), «Бренд» (`brand`), «Категория товара (группа товаров)» (`category_name`), «Спецификация» (`spec`: с чем сравнивать; «Товар к товару» — тип совпадения, а не подсказка: не записывается, ранее записанное очищается). * — обязательные. Прежние названия («Код SAP», «Наименование», «Категория», «Что искать») тоже узнаются.
          *     - Категория: по названию, новая создаётся при применении (предупреждение `category_created`) и получает номер из «КМ»; если названия нет — по номеру «КМ».
+         *     - «Набор» (`sets`) — KVI, SKVI, TOP, First Price без учёта регистра, несколько через запятую или точку с запятой (`FIRST_PRICE` тоже узнаётся). Указанные наборы заменяют текущие целиком; пустая ячейка и отсутствие колонки наборы не меняют (убрать SKU из всех наборов можно в карточке). Неизвестное значение — ошибка ячейки `invalid_value`.
          *     - Необязательные дополнительные колонки: «Штрихкод EAN» (`ean`), «Фасовка, количество» (`pack_qty`), «Фасовка, единица» (`pack_unit`: g, kg, ml, l, pcs или г, кг, мл, л, шт), «Код категории SAP» (`category_sap_code`, главнее названия). Нет колонок фасовки — она берётся из наименования: «1,5л», «900г», «500гр ± 20гр», «вес» = 1 кг; не распознана и нет в карточке — предупреждение `pack_not_recognized`.
          *     - Колонки узнаются по заголовку (без учёта регистра и «ё»), порядок не важен; вместо заголовка можно написать ключ (`code`, `name`…). Лишние колонки игнорируются и перечисляются в `columns.ignored`.
          *     - Строки в ячейках, похожие на формулу (`=`, `+`, `-`, `@`), записаны текстом с апострофом.
@@ -2039,6 +2065,7 @@ export interface paths {
          *     - Берётся первый лист, где есть колонки «Код SAP» и «Наименование» (до 20-й строки); строки под заголовком, где все колонки шаблона пусты, пропускаются.
          *     - Каждая строка: `create` — новый SKU (источник `xlsx`), `update` — изменится, `unchanged` — совпадает с карточкой, `invalid` — ошибки. Пустая ячейка у существующего SKU поле не меняет.
          *     - Ошибки строки: обязательное пусто, не число, фасовка без пары, неверный EAN, длина, код SAP с недопустимыми символами, дубль кода в файле (`first_row`), категории нет или она в архиве, SKU в архиве (восстановите в справочнике), ручной `M-…`.
+         *     - `set_changes` — как изменится состав каждого набора («KVI: добавится 12, уйдёт 3»), по строкам без ошибок; `null` — колонки «Набор» нет.
          *     - Числа — как в Excel: «1 234,5», «1234.5».
          *
          *     **Как устроена загрузка** (одинаково для справочника SKU и версий корзины):
@@ -2103,10 +2130,269 @@ export interface paths {
          *     - Справочник проверяется заново в момент записи: если после проверки что-то изменилось (категорию архивировали, SKU стал ручным…) и появились ошибки — 409 `IMPORT_OUTDATED`, загрузите файл снова.
          *     - Идемпотентно: повтор (и параллельный запрос) возвращает ту же сессию со статусом `applied` и `result`.
          *     - Просроченная (24 ч) — 410 `IMPORT_EXPIRED`, отменённая — 410 `IMPORT_DISCARDED`.
-         *     - Побочные эффекты: аудит (`skus`, `import`, счётчики created/updated/unchanged). Корзины и волны не меняются.
+         *     - Побочные эффекты: аудит (`skus`, `import`, счётчики created/updated/unchanged и изменения наборов). Текущие сборы не меняются: новый состав наборов — со следующего сбора.
          */
         post: operations["skuImportApply"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Шаблон «Цены и продажи»
+         * @description Шаблон xlsx «Цены и продажи» — один файл на все корзины: листы «Цены» и «Продажи» (заголовки, обязательные — со `*`), «Пример. Цены», «Пример. Продажи», «Наши магазины» (действующие коды) и «Инструкция».
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Наши магазины → Загрузить цены и продажи».
+         *     - «Цены»: «Код магазина»*, «Сап код»*, «Розн цена Korzinka»*, «Цена без промо Korzinka», «Период действия промо (вкл-но)» — одна строка: магазин + SKU.
+         *     - «Продажи»: «Сап код»*, «Объём продаж»*, «Закупочная цена» — одна строка: SKU.
+         */
+        get: operations["skuPricingImportDownloadTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Проверить файл «Цены и продажи»
+         * @description Проверяет файл «Цены и продажи» и создаёт загрузку-черновик с отчётом по строкам. **Ничего не записывает.**
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Наши магазины → Загрузить цены и продажи».
+         *     - В файле могут быть оба листа или один. Лист ищется по имени («Цены», «Продажи»), иначе по обязательным колонкам; листы «Пример…» не читаются. Лист с нужным именем без обязательных колонок — 422 `IMPORT_FILE_INVALID`; лист только с заголовком считается отсутствующим.
+         *     - Ошибки ячеек: пустая обязательная, не число, цена не больше 0 или не целая, кода магазина нет (`our_store_not_found`) или он в архиве (`our_store_archived`), SKU нет (`sku_not_found`) или в архиве (`sku_archived`), повтор пары «магазин + SKU» или SKU (`duplicate_in_file`). Неизвестные коды ещё и списком: `unknown_store_codes`, `unknown_sku_codes`.
+         *     - Предупреждения (не мешают применить), как в файле корзины: цена без акции ниже цены полки, цена изменилась больше порога, объём 0, нет закупа, период продаж из заголовка или не указан.
+         *     - Код магазина — без учёта регистра и пробелов; русская «К» принимается.
+         *     - Лист «Цены»: пустые или отсутствующие «Цена без промо» и «Период промо» записываются пустыми. Лист «Продажи»: пустой закуп (или 0) очищает значение, а без колонки «Закупочная цена» прежний закуп остаётся (`keeps_purchase`).
+         *     - `row_number` — номер строки на своём листе (`values.sheet`).
+         *
+         *     **Как устроена загрузка** (одинаково для справочника SKU и версий корзины):
+         *     1. `POST …/imports` — файл проверяется целиком и построчно; ничего не записывается. Ответ — сессия загрузки (`draft`) со сводкой, сопоставлением колонок и первой страницей отчёта.
+         *     2. `GET …/imports/{importId}` — страницы отчёта (`page`, `page_size`, `filter=errors` — только строки с ошибками). Сессия живёт 24 ч.
+         *     3. `POST …/imports/{importId}/apply` — запись одной транзакцией, только если ошибок нет (`can_apply = true`), иначе 409 `IMPORT_HAS_ERRORS`. Повтор безопасен: вернётся та же применённая сессия.
+         *     4. `DELETE …/imports/{importId}` — отмена; отчёт удаляется.
+         *
+         *     Файл целиком не принимается — 422 `IMPORT_FILE_INVALID`, причина в `details.reason`; больше 10 МБ — 413 `PAYLOAD_TOO_LARGE` (`details.reason = file_too_large`).
+         *     Замечания по строкам — `code` + `params` (тексты RU/UZ/EN — в описании схемы `ImportIssue`), с колонкой и адресом ячейки.
+         */
+        post: operations["skuPricingImportUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Отчёт загрузки цен и продаж
+         * @description Повторное чтение сессии: сводка и страница отчёта. Отменённая — 410 `IMPORT_DISCARDED`, просроченная — 410 `IMPORT_EXPIRED`; чужого вида или другой корзины — 404.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Наши магазины → Загрузить цены и продажи».
+         */
+        get: operations["skuPricingImportGet"];
+        put?: never;
+        post?: never;
+        /**
+         * Отменить загрузку цен и продаж
+         * @description Отменяет непримененную загрузку: статус `discarded`, отчёт удаляется. Повтор и отмена просроченной безопасны (204).
+         *     - Применённую отменить нельзя — 409 `IMPORT_ALREADY_APPLIED`.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Наши магазины → Загрузить цены и продажи».
+         */
+        delete: operations["skuPricingImportDiscard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/imports/{importId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Применить цены и продажи
+         * @description Записывает цены и продажи одной транзакцией. **Файл с ошибками не применяется** — 409 `IMPORT_HAS_ERRORS`.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Наши магазины → Загрузить цены и продажи».
+         *     - Цены и SKU, которых нет в файле, **не удаляются**. Тот же файл повторно ничего не меняет (`unchanged`).
+         *     - SKU или магазин ушли в архив после проверки — 409 `IMPORT_OUTDATED` (`details.reason`: `sku_archived`, `store_archived`).
+         *     - Идемпотентно: повтор возвращает ту же применённую сессию.
+         *     - Побочные эффекты: аудит (`sku_store_prices` и `sku_sales`, `import`, счётчики). Начатые сборы не меняются.
+         */
+        post: operations["skuPricingImportApply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Состояние цен и продаж
+         * @description Когда последний раз обновлялись цены и продажи и чего не хватает SKU, входящим в наборы.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - Без цены — нет цены ни в одном действующем магазине; без продаж — нет строки продаж. По каждому набору отдельно — `GET /admin/skus/sets`.
+         */
+        get: operations["skuPricingStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Продажи SKU
+         * @description Продажи и закупочные цены SKU по всей сети, постранично; `has_sales=false` — действующие SKU без объёма продаж.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - `sales_volume` и `purchase_price` — коммерческая тайна: без права `purchase_price.view` полей в ответе нет, в Mini App они не передаются.
+         */
+        get: operations["skuPricingListSales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sku-pricing/sales/{skuId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Продажи одного SKU
+         * @description Продажи одного SKU — для карточки в справочнике. Продаж нет — 200 с `null` в значениях; нет SKU — 404.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - `sales_volume` и `purchase_price` — коммерческая тайна: без права `purchase_price.view` полей в ответе нет, в Mini App они не передаются.
+         */
+        get: operations["skuPricingGetSales"];
+        /**
+         * Сохранить продажи SKU
+         * @description Сохраняет продажи одного SKU: объём и период заменяются, закуп — если передан.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - `sales_volume` и `purchase_price` — коммерческая тайна: без права `purchase_price.view` полей в ответе нет, в Mini App они не передаются.
+         *     - Период — две даты вместе, конец не раньше начала. SKU в архиве — 409 `CATALOG_ITEM_ARCHIVED`.
+         *     - Идемпотентно. Побочные эффекты: аудит (`sku_sales`, `create`/`update`).
+         */
+        put: operations["skuPricingSaveSales"];
+        post?: never;
+        /**
+         * Удалить продажи SKU
+         * @description Удаляет объём продаж и закуп SKU (SKU перестаёт влиять на PI новых сборов). Нет продаж — 404 `NOT_FOUND`.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - Побочные эффекты: аудит (`sku_sales`, `delete`) с прежними значениями.
+         */
+        delete: operations["skuPricingRemoveSales"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/our-stores/{id}/sku-prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Цены магазина для всех корзин
+         * @description Цены SKU в одном нашем магазине, постранично; `has_price=false` — действующие SKU **без цены** в этом магазине.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - Это цены **для всех корзин**. Цены из файла отдельной корзины — `GET /admin/our-stores/{id}/prices`.
+         *     - Поиск — по коду и наименованию; `set` — только SKU набора. Архивные SKU не показываются.
+         *     - Чужой регион — 403 `FORBIDDEN` (`region_not_allowed`), нет магазина — 404.
+         */
+        get: operations["skuStorePricesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/our-stores/{id}/sku-prices/{skuId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Сохранить цену SKU в магазине
+         * @description Сохраняет цену одного SKU в магазине: создаёт или заменяет целиком.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - Это цены **для всех корзин**. Цены из файла отдельной корзины — `GET /admin/our-stores/{id}/prices`.
+         *     - Правила: цены — целые сум больше 0; `regular_price` не меньше `price` (иначе 422 `VALIDATION_FAILED`). Магазин в архиве — 422 `LOCATION_ARCHIVED`, SKU в архиве — 409 `CATALOG_ITEM_ARCHIVED`.
+         *     - Идемпотентно: повтор с теми же значениями ничего не меняет.
+         *     - Побочные эффекты: аудит (`sku_store_prices`, `create`/`update`). Уже начатые сборы не меняются.
+         */
+        put: operations["skuStorePricesSave"];
+        post?: never;
+        /**
+         * Удалить цену SKU в магазине
+         * @description Удаляет цену SKU в магазине. Нет такой цены — 404 `NOT_FOUND`.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экраны «Наши магазины» и «Справочник SKU».
+         *     - Побочные эффекты: аудит (`sku_store_prices`, `delete`) с прежними значениями.
+         */
+        delete: operations["skuStorePricesRemove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -8165,12 +8451,53 @@ export interface components {
             /** @description Группа PI; `null` — очистить. */
             product_group?: components["schemas"]["ProductGroup"] | null;
         };
+        /** @description Наборы SKU: сколько товаров и скольким не хватает цены или продаж. */
+        SkuSetsOverview: {
+            /** @description Все наборы в постоянном порядке: KVI, SKVI, TOP, First Price. */
+            items: components["schemas"]["SkuSetSummary"][];
+            /**
+             * @description Действующих SKU, которые не входят ни в один набор.
+             * @example 1240
+             */
+            without_set_count: number;
+        };
+        /** @description Сводка по набору SKU. */
+        SkuSetSummary: {
+            set: components["schemas"]["SkuSet"];
+            /**
+             * @description Действующих SKU в наборе.
+             * @example 97
+             */
+            skus_count: number;
+            /**
+             * @description Из них без цены ни в одном действующем магазине Korzinka.
+             * @example 4
+             */
+            without_price_count: number;
+            /**
+             * @description Из них без объёма продаж.
+             * @example 2
+             */
+            without_sales_count: number;
+        };
+        /**
+         * @description Набор SKU — метка, по которой собирается состав регулярных корзин (Q-61): `kvi` — KVI, `skvi` — SKVI, `top` — TOP, `first_price` — First Price. Не путать с источником карточки `source`.
+         * @example kvi
+         * @enum {string}
+         */
+        SkuSet: "kvi" | "skvi" | "top" | "first_price";
         /**
          * @description Источник карточки: `sap` — синхронизация с SAP (этап 2), `xlsx` — загрузка справочника, `manual` — добавлена вручную (код `M-NNNNNN`).
          * @example xlsx
          * @enum {string}
          */
         SkuSource: "sap" | "xlsx" | "manual";
+        /**
+         * @description Фильтр по набору: `kvi`, `skvi`, `top`, `first_price` — SKU, входящие в этот набор (в том числе вместе с другими); `none` — SKU без набора.
+         * @example kvi
+         * @enum {string}
+         */
+        SkuSetFilter: "kvi" | "skvi" | "top" | "first_price" | "none";
         /** @description Постраничный список. */
         SkuPage: {
             /** @description Элементы текущей страницы. */
@@ -8225,6 +8552,14 @@ export interface components {
              * @example 3
              */
             km_number: number | null;
+            /**
+             * @description Наборы, в которые входит SKU (по ним собирается состав регулярных корзин); пустой список — ни в одном.
+             * @example [
+             *       "kvi",
+             *       "first_price"
+             *     ]
+             */
+            sets: components["schemas"]["SkuSet"][];
             /**
              * @description В скольких действующих (не архивных) корзинах SKU состоит в активной версии; `0` — ни в одной.
              * @example 2
@@ -8322,6 +8657,14 @@ export interface components {
              * @example 3
              */
             km_number: number | null;
+            /**
+             * @description Наборы, в которые входит SKU: `kvi`, `skvi`, `top`, `first_price`; можно несколько. Список заменяется целиком, пустой — ни в одном наборе. Повторы убираются.
+             * @example [
+             *       "kvi",
+             *       "first_price"
+             *     ]
+             */
+            sets?: components["schemas"]["SkuSet"][];
         };
         /** @description Изменения SKU: переданные поля заменяются, `null` очищает необязательное поле. Код и источник не меняются. Фасовка проверяется по итоговой паре «количество + единица». */
         UpdateSkuRequest: {
@@ -8362,6 +8705,14 @@ export interface components {
              * @example 3
              */
             km_number?: number | null;
+            /**
+             * @description Наборы, в которые входит SKU: `kvi`, `skvi`, `top`, `first_price`; можно несколько. Список заменяется целиком, пустой — ни в одном наборе. Повторы убираются.
+             * @example [
+             *       "kvi",
+             *       "first_price"
+             *     ]
+             */
+            sets?: components["schemas"]["SkuSet"][];
         };
         /** @description Загрузка справочника SKU: сводка проверки файла и отчёт по строкам (что создастся, изменится, что с ошибками). */
         SkuImportSession: {
@@ -8372,11 +8723,11 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `sku_pricing` — «Цены и продажи».
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -8430,6 +8781,8 @@ export interface components {
              * @example null
              */
             applied_at: string | null;
+            /** @description Как изменятся наборы SKU при применении — по строке на каждый набор (KVI, SKVI, TOP, First Price); считаются только строки без ошибок. Состав регулярных корзин изменится со следующего сбора. `null` — колонки «Набор» в файле нет: наборы не меняются. */
+            set_changes: components["schemas"]["SkuSetChange"][] | null;
             /** @description Итог применения; `null` — ещё не применена. */
             result: components["schemas"]["SkuImportResult"] | null;
             /** @description Отчёт по строкам, постранично (query `page`, `page_size`, `filter`). */
@@ -8561,6 +8914,8 @@ export interface components {
              *     - `manual_sku` — SKU {code} добавлен вручную — загрузкой не меняется / SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi / SKU {code} was added manually — uploads do not change it
              *     - `category_not_found` — Категории {code} нет в справочнике / {code} kategoriyasi maʼlumotnomada yöq / Category {code} is not in the catalogue
              *     - `category_archived` — Категория {code} в архиве / {code} kategoriyasi arxivda / Category {code} is archived
+             *     - `our_store_not_found` — Магазина {code} нет в списке «Наши магазины» / {code} dökoni «Bizning dökonlar» röyxatida yöq / Store {code} is not in the “Our stores” list
+             *     - `our_store_archived` — Магазин {code} в архиве — восстановите его / {code} dökoni arxivda — uni tiklang / Store {code} is archived — restore it
              *     - `purchase_price_missing` — Нет закупочной цены — сохранится пустой / Xarid narxi yöq — böş saqlanadi / No purchase price — it will be stored empty
              *     - `sales_volume_zero` — Объём продаж 0 — SKU не повлияет на PI / Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi / Sales volume is 0 — the SKU will not affect PI
              *     - `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold
@@ -8576,7 +8931,7 @@ export interface components {
              * @example sku_not_found
              * @enum {string}
              */
-            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing" | "sku_skipped" | "competitor_not_found";
+            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "our_store_not_found" | "our_store_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing" | "sku_skipped" | "competitor_not_found";
             /**
              * @description Ключ колонки шаблона (`code`, `our_price`, `sales_volume`…); `null` — замечание ко всей строке или файлу.
              * @example sap_code
@@ -8601,6 +8956,25 @@ export interface components {
             params: {
                 [key: string]: string | number | (null);
             };
+        };
+        /** @description Как загрузка изменит состав набора: «KVI: добавится 12, уйдёт 3». */
+        SkuSetChange: {
+            set: components["schemas"]["SkuSet"];
+            /**
+             * @description Сколько SKU добавится в набор (в том числе новых в справочнике).
+             * @example 12
+             */
+            added: number;
+            /**
+             * @description Сколько SKU уйдёт из набора: в колонке «Набор» указаны другие.
+             * @example 3
+             */
+            removed: number;
+            /**
+             * @description Сколько SKU файла были в наборе и останутся.
+             * @example 85
+             */
+            kept: number;
         };
         /** @description Итог применения загрузки справочника. */
         SkuImportResult: {
@@ -8706,6 +9080,564 @@ export interface components {
              * @example 1
              */
             km_number: number | null;
+            /**
+             * @description Наборы из колонки «Набор» — заменят текущие целиком; `null` — колонки нет или ячейка пуста: наборы не меняются.
+             * @default null
+             * @example [
+             *       "kvi",
+             *       "top"
+             *     ]
+             */
+            sets: components["schemas"]["SkuSet"][] | null;
+        };
+        /** @description Загрузка «Цен и продаж»: сводка по листам и отчёт по строкам. `counts` — по обоим листам; `columns` и `header_row` — первого найденного листа, по каждому листу — `sheets`. */
+        SkuPricingImportSession: {
+            /**
+             * Format: uuid
+             * @description Id загрузки.
+             * @example 01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b
+             */
+            id: string;
+            /**
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `sku_pricing` — «Цены и продажи».
+             * @example basket_version
+             * @enum {string}
+             */
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
+            /**
+             * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
+             * @example draft
+             * @enum {string}
+             */
+            status: "draft" | "applied" | "discarded" | "expired";
+            /**
+             * @description `true` — статус `draft` и ошибок нет: кнопка «Применить» активна.
+             * @example false
+             */
+            can_apply: boolean;
+            /**
+             * @description Имя файла.
+             * @example KVI 04.11.2026.xlsx
+             */
+            file_name: string;
+            /**
+             * @description Размер файла, байт.
+             * @example 48213
+             */
+            file_size: number;
+            /**
+             * @description Лист, с которого взяты данные.
+             * @example KVI
+             */
+            sheet_name: string;
+            /**
+             * @description Номер строки заголовка на листе.
+             * @example 1
+             */
+            header_row: number;
+            counts: components["schemas"]["ImportCounts"];
+            columns: components["schemas"]["ImportColumns"];
+            /** @description Предупреждения ко всему файлу: нет необязательной колонки, период продаж из заголовка или не указан. */
+            file_issues: components["schemas"]["ImportIssue"][];
+            /**
+             * Format: date-time
+             * @description Когда загружен.
+             * @example 2026-12-07T09:15:00.000Z
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description До какого момента можно применить (24 ч от загрузки). Позже — 410 `IMPORT_EXPIRED`, отчёт по строкам удаляется.
+             * @example 2026-12-08T09:15:00.000Z
+             */
+            expires_at: string;
+            /**
+             * Format: date-time
+             * @description Когда применён; `null` — не применён.
+             * @example null
+             */
+            applied_at: string | null;
+            /** @description Листы, найденные в файле (один или два). Чего нет в файле — не меняется. */
+            sheets: components["schemas"]["PricingSheetReport"][];
+            /** @description Период объёма продаж: из формы, иначе из заголовка колонки; `null` — листа «Продажи» нет. */
+            sales_period: components["schemas"]["SalesPeriod"] | null;
+            /**
+             * @description `true` — колонки «Закупочная цена» на листе «Продажи» нет: записанный закуп останется прежним.
+             * @example false
+             */
+            keeps_purchase: boolean;
+            /**
+             * @description Коды магазинов, которых нет в «Наших магазинах» (до 100, без повторов).
+             * @example [
+             *       "K999"
+             *     ]
+             */
+            unknown_store_codes: string[];
+            /**
+             * @description Коды SAP, которых нет в справочнике SKU (до 100, без повторов).
+             * @example [
+             *       "101099999-00001"
+             *     ]
+             */
+            unknown_sku_codes: string[];
+            /** @description Итог применения; `null` — ещё не применена. */
+            result: components["schemas"]["SkuPricingImportResult"] | null;
+            /** @description Отчёт по строкам, постранично (query `page`, `page_size`, `filter`). */
+            rows: {
+                /**
+                 * @description Применённый фильтр строк.
+                 * @example all
+                 * @enum {string}
+                 */
+                filter: "all" | "errors" | "warnings";
+                /** @description Строки отчёта текущей страницы. */
+                items: components["schemas"]["SkuPricingImportRow"][];
+                meta: components["schemas"]["PaginationMeta"];
+            };
+        };
+        /** @description Сводка по одному листу файла. */
+        PricingSheetReport: {
+            sheet: components["schemas"]["PricingSheet"];
+            /**
+             * @description Имя листа в файле.
+             * @example Цены
+             */
+            sheet_name: string;
+            /**
+             * @description Строка заголовка на листе.
+             * @example 1
+             */
+            header_row: number;
+            /**
+             * @description Строк с данными.
+             * @example 1240
+             */
+            rows_total: number;
+            /**
+             * @description Строк с ошибками.
+             * @example 2
+             */
+            rows_with_errors: number;
+            /**
+             * @description Строк «новое».
+             * @example 40
+             */
+            create: number;
+            /**
+             * @description Строк «изменится».
+             * @example 310
+             */
+            update: number;
+            /**
+             * @description Строк «без изменений».
+             * @example 888
+             */
+            unchanged: number;
+            columns: components["schemas"]["ImportColumns"];
+        };
+        /**
+         * @description Лист файла «Цены и продажи»: `prices` — «Цены» (магазин + SKU), `sales` — «Продажи» (SKU).
+         * @example prices
+         * @enum {string}
+         */
+        PricingSheet: "prices" | "sales";
+        /** @description Период объёма продаж версии (Q-26). */
+        SalesPeriod: {
+            /**
+             * Format: date
+             * @description Начало периода.
+             * @example 2026-09-12
+             */
+            from: string | null;
+            /**
+             * Format: date
+             * @description Конец периода.
+             * @example 2026-09-22
+             */
+            to: string | null;
+            /**
+             * @description `form` — из полей формы, `file_header` — из заголовка колонки объёма; `null` — не указан.
+             * @example file_header
+             * @enum {string|null}
+             */
+            source: "form" | "file_header" | null;
+            /**
+             * @description Заголовок колонки объёма в файле.
+             * @example Объём продаж 12.09 - 22.09
+             */
+            header: string | null;
+        };
+        /** @description Итог применения «Цен и продаж». */
+        SkuPricingImportResult: {
+            /** @description Записано цен; `null` — листа «Цены» в файле не было. */
+            prices: {
+                /**
+                 * @description Создано.
+                 * @example 40
+                 */
+                created: number;
+                /**
+                 * @description Изменено.
+                 * @example 310
+                 */
+                updated: number;
+                /**
+                 * @description Без изменений.
+                 * @example 890
+                 */
+                unchanged: number;
+            } | null;
+            /** @description Записано строк продаж; `null` — листа «Продажи» в файле не было. */
+            sales: {
+                /**
+                 * @description Создано.
+                 * @example 40
+                 */
+                created: number;
+                /**
+                 * @description Изменено.
+                 * @example 310
+                 */
+                updated: number;
+                /**
+                 * @description Без изменений.
+                 * @example 890
+                 */
+                unchanged: number;
+            } | null;
+        };
+        /** @description Строка отчёта проверки файла. */
+        SkuPricingImportRow: {
+            /**
+             * @description Номер строки на листе Excel — как видит пользователь.
+             * @example 88
+             */
+            row_number: number;
+            /**
+             * @description Код SAP строки; `null` — ячейка пуста.
+             * @example 101010102-00005
+             */
+            key: string | null;
+            /**
+             * @description Что произойдёт при применении: `create` — новое, `update` — изменится, `unchanged` — без изменений, `invalid` — есть ошибки.
+             * @example update
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "invalid";
+            /**
+             * @description `error` — есть ошибки, `warning` — только предупреждения, `ok` — замечаний нет.
+             * @example ok
+             * @enum {string}
+             */
+            status: "ok" | "warning" | "error";
+            /** @description Ошибки и предупреждения строки по колонкам, в порядке колонок. */
+            issues: components["schemas"]["ImportIssue"][];
+            values: components["schemas"]["SkuPricingImportValues"];
+        };
+        /** @description Строка файла «Цены и продажи» после разбора. */
+        SkuPricingImportValues: {
+            sheet: components["schemas"]["PricingSheet"];
+            /**
+             * @description Номер строки на листе Excel.
+             * @example 88
+             */
+            sheet_row: number;
+            /**
+             * Format: uuid
+             * @description Наш магазин; `null` — код не найден или строка листа «Продажи».
+             * @example null
+             */
+            our_store_id: string | null;
+            /**
+             * @description Код магазина из файла (приведён к виду `K097`).
+             * @example K097
+             */
+            store_code: string | null;
+            /**
+             * @description Название магазина в справочнике.
+             * @example Korzinka Чиланзар
+             */
+            store_name: string | null;
+            /**
+             * Format: uuid
+             * @description SKU справочника; `null` — код не найден.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81
+             */
+            sku_id: string | null;
+            /**
+             * @description Код SAP из файла.
+             * @example 101010102-00005
+             */
+            sku_code: string | null;
+            /**
+             * @description Наименование SKU в справочнике.
+             * @example Hydrolife_Вода Eco без газа 1,5л
+             */
+            sku_name: string | null;
+            /**
+             * @description Лист «Цены»: цена на полке, сум; `null` — лист «Продажи».
+             * @example 4790
+             */
+            price: number | null;
+            /**
+             * @description Лист «Цены»: цена без акции, сум.
+             * @example null
+             */
+            regular_price: number | null;
+            /**
+             * Format: date
+             * @description Лист «Цены»: последний день акции; `null` — нет (пусто или 9999-12-31).
+             * @example null
+             */
+            promo_until: string | null;
+            /**
+             * @description Лист «Продажи»: объём продаж, шт/кг. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example null
+             */
+            sales_volume?: number | null;
+            /**
+             * @description Лист «Продажи»: закупочная цена, сум; 0 и пусто → `null`. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example null
+             */
+            purchase_price?: number | null;
+            /** @description Что записано сейчас; `null` — значения ещё нет. */
+            previous: {
+                /**
+                 * @description Лист «Цены»: цена на полке, сум; `null` — лист «Продажи».
+                 * @example 4790
+                 */
+                price: number | null;
+                /**
+                 * @description Лист «Цены»: цена без акции, сум.
+                 * @example null
+                 */
+                regular_price: number | null;
+                /**
+                 * Format: date
+                 * @description Лист «Цены»: последний день акции; `null` — нет (пусто или 9999-12-31).
+                 * @example null
+                 */
+                promo_until: string | null;
+                /**
+                 * @description Лист «Продажи»: объём продаж, шт/кг. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+                 * @example null
+                 */
+                sales_volume?: number | null;
+                /**
+                 * @description Лист «Продажи»: закупочная цена, сум; 0 и пусто → `null`. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+                 * @example null
+                 */
+                purchase_price?: number | null;
+            } | null;
+        };
+        /** @description Состояние «Цен и продаж»: свежесть и чего не хватает SKU из наборов. */
+        SkuPricingStatus: {
+            /**
+             * Format: date-time
+             * @description Когда последний раз менялась хотя бы одна цена (файлом или вручную); `null` — цен ещё нет. Повторная загрузка того же файла дату не меняет.
+             * @example 2026-12-24T09:30:00.000Z
+             */
+            prices_updated_at: string | null;
+            /**
+             * @description Сколько цен записано (магазин + SKU).
+             * @example 1240
+             */
+            prices_count: number;
+            /**
+             * Format: date-time
+             * @description Когда последний раз менялся объём продаж или закуп; `null` — продаж ещё нет.
+             * @example 2026-12-24T09:30:00.000Z
+             */
+            sales_updated_at: string | null;
+            /**
+             * @description У скольких SKU есть объём продаж.
+             * @example 210
+             */
+            sales_count: number;
+            /**
+             * @description Действующих SKU хотя бы в одном наборе.
+             * @example 215
+             */
+            skus_with_set_count: number;
+            /**
+             * @description Из них без цены ни в одном действующем магазине Korzinka.
+             * @example 6
+             */
+            without_price_count: number;
+            /**
+             * @description Из них без объёма продаж.
+             * @example 5
+             */
+            without_sales_count: number;
+        };
+        /** @description Постраничный список. */
+        SkuSalesPage: {
+            /** @description Элементы текущей страницы. */
+            items: components["schemas"]["SkuSales"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Продажи и закупочная цена SKU по сети Korzinka — одни на все корзины (файл «Цены и продажи», лист «Продажи»). */
+        SkuSales: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81
+             */
+            sku_id: string;
+            /**
+             * @description Код SKU (SAP или `M-…`).
+             * @example 101010102-00005
+             */
+            sku_code: string;
+            /**
+             * @description Наименование SKU.
+             * @example Hydrolife_Вода Eco без газа 1,5л
+             */
+            sku_name: string;
+            /**
+             * @description Наборы SKU; пустой список — ни в одном.
+             * @example [
+             *       "kvi",
+             *       "top"
+             *     ]
+             */
+            sets: components["schemas"]["SkuSet"][];
+            /**
+             * @description Объём продаж за период по всей сети, в единицах продажи (шт или кг) — вес SKU в PI; `null` — не загружен. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example 70452
+             */
+            sales_volume?: number | null;
+            /**
+             * @description Закупочная цена за единицу, сум (до 4 знаков); `null` — не указана. Только для админки с правом `purchase_price.view`; без права поле отсутствует в ответе. В Mini App не передаётся никогда.
+             * @example 4172.5
+             */
+            purchase_price?: number | null;
+            /**
+             * Format: date
+             * @description Начало периода продаж (`YYYY-MM-DD`); `null` — не указан.
+             * @example 2026-12-12
+             */
+            period_from: string | null;
+            /**
+             * Format: date
+             * @description Конец периода продаж включительно (`YYYY-MM-DD`); `null` — не указан.
+             * @example 2026-12-22
+             */
+            period_to: string | null;
+            /**
+             * Format: date-time
+             * @description Когда изменено (ISO 8601); `null` — значения ещё нет.
+             * @example 2026-12-24T09:30:00.000Z
+             */
+            updated_at: string | null;
+        };
+        /** @description Продажи SKU: объём и период заменяются (идемпотентно). */
+        SaveSkuSalesRequest: {
+            /**
+             * @description Объём продаж за период, шт или кг (до 3 знаков); 0 — SKU не влияет на PI.
+             * @example 70452
+             */
+            sales_volume: number;
+            /**
+             * @description Закупочная цена за единицу, сум (до 4 знаков). Не передана — не меняется; `null` — очистить.
+             * @example 4172.5
+             */
+            purchase_price?: number | null;
+            /**
+             * Format: date
+             * @description Начало периода продаж; `null` или не передано — не указан.
+             * @default null
+             * @example 2026-12-12
+             */
+            period_from: string | null;
+            /**
+             * Format: date
+             * @description Конец периода продаж; задаётся вместе с началом, не раньше его.
+             * @default null
+             * @example 2026-12-22
+             */
+            period_to: string | null;
+        };
+        /** @description Постраничный список. */
+        SkuStorePricePage: {
+            /** @description Элементы текущей страницы. */
+            items: components["schemas"]["SkuStorePrice"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Цена SKU в нашем магазине — одна на все корзины (файл «Цены и продажи»). Не путать с `OurStorePrice` — ценой из файла отдельной корзины. */
+        SkuStorePrice: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81
+             */
+            sku_id: string;
+            /**
+             * @description Код SKU (SAP или `M-…`).
+             * @example 101010102-00005
+             */
+            sku_code: string;
+            /**
+             * @description Наименование SKU.
+             * @example Hydrolife_Вода Eco без газа 1,5л
+             */
+            sku_name: string;
+            /**
+             * @description Наборы SKU; пустой список — ни в одном.
+             * @example [
+             *       "kvi",
+             *       "top"
+             *     ]
+             */
+            sets: components["schemas"]["SkuSet"][];
+            /**
+             * @description Цена на полке магазина за единицу продажи, сум (целое), с нашей акцией, если она идёт; `null` — цены в этом магазине нет.
+             * @example 4790
+             */
+            price: number | null;
+            /**
+             * @description Цена без акции, сум (целое); `null` — не указана.
+             * @example 5490
+             */
+            regular_price: number | null;
+            /**
+             * @description Идёт наша акция: `regular_price` задана и больше `price`.
+             * @example true
+             */
+            is_promo: boolean;
+            /**
+             * Format: date
+             * @description Последний день нашей акции включительно (`YYYY-MM-DD`); `null` — не указан.
+             * @example 2026-12-31
+             */
+            promo_until: string | null;
+            /**
+             * Format: date-time
+             * @description Когда изменено (ISO 8601); `null` — значения ещё нет.
+             * @example 2026-12-24T09:30:00.000Z
+             */
+            updated_at: string | null;
+        };
+        /** @description Цена SKU в нашем магазине: значения заменяются целиком (идемпотентно). */
+        SaveSkuStorePriceRequest: {
+            /**
+             * @description Цена на полке, сум (целое, больше 0).
+             * @example 4790
+             */
+            price: number;
+            /**
+             * @description Цена без акции, сум (целое); не меньше `price`. `null` или не передана — нет.
+             * @default null
+             * @example 5490
+             */
+            regular_price: number | null;
+            /**
+             * Format: date
+             * @description Последний день акции включительно (`YYYY-MM-DD`); `null` или не передан — нет.
+             * @default null
+             * @example 2026-12-31
+             */
+            promo_until: string | null;
         };
         /** @description Типы промо. */
         PromoTypeList: {
@@ -10119,11 +11051,11 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `sku_pricing` — «Цены и продажи».
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -15000,11 +15932,11 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `sku_pricing` — «Цены и продажи».
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -15138,32 +16070,6 @@ export interface components {
                 items: components["schemas"]["BasketImportRow"][];
                 meta: components["schemas"]["PaginationMeta"];
             };
-        };
-        /** @description Период объёма продаж версии (Q-26). */
-        SalesPeriod: {
-            /**
-             * Format: date
-             * @description Начало периода.
-             * @example 2026-09-12
-             */
-            from: string | null;
-            /**
-             * Format: date
-             * @description Конец периода.
-             * @example 2026-09-22
-             */
-            to: string | null;
-            /**
-             * @description `form` — из полей формы, `file_header` — из заголовка колонки объёма; `null` — не указан.
-             * @example file_header
-             * @enum {string|null}
-             */
-            source: "form" | "file_header" | null;
-            /**
-             * @description Заголовок колонки объёма в файле.
-             * @example Объём продаж 12.09 - 22.09
-             */
-            header: string | null;
         };
         /** @description Итог применения: новая активная версия. */
         BasketImportResult: {
@@ -16541,7 +17447,7 @@ export interface operations {
                 /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
                 page_size?: number;
                 /** @description Сущность (имя таблицы): `users` — сотрудники, `sessions` — сеансы. */
-                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates" | "metrics" | "history_waves";
+                entity?: "users" | "sessions" | "regions" | "cities" | "chains" | "stores" | "our_stores" | "our_store_prices" | "categories" | "skus" | "sku_store_prices" | "sku_sales" | "promo_types" | "system_parameters" | "baskets" | "basket_schedules" | "basket_versions" | "waves" | "tasks" | "store_assignments" | "queue_jobs" | "task_locks" | "notification_templates" | "metrics" | "history_waves";
                 /** @description Идентификатор конкретного объекта сущности. */
                 entity_id?: string;
                 /** @description Кто совершил действие (id сотрудника). */
@@ -25825,6 +26731,110 @@ export interface operations {
             };
         };
     };
+    skuSetsOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сводка по каждому набору. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "set": "kvi",
+                     *           "skus_count": 97,
+                     *           "without_price_count": 4,
+                     *           "without_sales_count": 2
+                     *         },
+                     *         {
+                     *           "set": "skvi",
+                     *           "skus_count": 40,
+                     *           "without_price_count": 0,
+                     *           "without_sales_count": 0
+                     *         },
+                     *         {
+                     *           "set": "top",
+                     *           "skus_count": 100,
+                     *           "without_price_count": 1,
+                     *           "without_sales_count": 0
+                     *         },
+                     *         {
+                     *           "set": "first_price",
+                     *           "skus_count": 60,
+                     *           "without_price_count": 3,
+                     *           "without_sales_count": 5
+                     *         }
+                     *       ],
+                     *       "without_set_count": 1240
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuSetsOverview"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     skusList: {
         parameters: {
             query?: {
@@ -25840,6 +26850,8 @@ export interface operations {
                 product_group?: components["schemas"]["ProductGroup"];
                 /** @description Фильтр по источнику (вкладка «Ручные» — `manual`). */
                 source?: components["schemas"]["SkuSource"];
+                /** @description Набор SKU: `kvi`, `skvi`, `top`, `first_price` — входящие в набор; `none` — без набора. */
+                set?: components["schemas"]["SkuSetFilter"];
                 /** @description `false` — только без штрихкода (вкладка «Без штрихкода»), `true` — только со штрихкодом. */
                 has_ean?: string;
                 /** @description `true` — только SKU, состоящие хотя бы в одной действующей (не архивной) корзине в её активной версии; `false` — только не входящие ни в одну корзину. */
@@ -25885,6 +26897,10 @@ export interface operations {
                      *           "spec": null,
                      *           "ean": "4780012345011",
                      *           "km_number": 3,
+                     *           "sets": [
+                     *             "kvi",
+                     *             "first_price"
+                     *           ],
                      *           "baskets_count": 2,
                      *           "archived_at": null,
                      *           "created_at": "2026-11-02T06:00:00.000Z",
@@ -25994,6 +27010,10 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "sets": [
+                     *         "kvi",
+                     *         "first_price"
+                     *       ],
                      *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
@@ -26094,6 +27114,10 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "sets": [
+                     *         "kvi",
+                     *         "first_price"
+                     *       ],
                      *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
@@ -26207,6 +27231,10 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "sets": [
+                     *         "kvi",
+                     *         "first_price"
+                     *       ],
                      *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
@@ -26325,6 +27353,10 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "sets": [
+                     *         "kvi",
+                     *         "first_price"
+                     *       ],
                      *       "baskets_count": 2,
                      *       "archived_at": "2026-12-06T10:00:00.000Z",
                      *       "created_at": "2026-11-02T06:00:00.000Z",
@@ -26434,6 +27466,10 @@ export interface operations {
                      *       "spec": null,
                      *       "ean": "4780012345011",
                      *       "km_number": 3,
+                     *       "sets": [
+                     *         "kvi",
+                     *         "first_price"
+                     *       ],
                      *       "baskets_count": 2,
                      *       "archived_at": null,
                      *       "created_at": "2026-11-02T06:00:00.000Z",
@@ -26648,6 +27684,32 @@ export interface operations {
                      *       "created_at": "2026-12-07T09:15:00.000Z",
                      *       "expires_at": "2026-12-08T09:15:00.000Z",
                      *       "applied_at": null,
+                     *       "set_changes": [
+                     *         {
+                     *           "set": "kvi",
+                     *           "added": 12,
+                     *           "removed": 3,
+                     *           "kept": 85
+                     *         },
+                     *         {
+                     *           "set": "skvi",
+                     *           "added": 0,
+                     *           "removed": 0,
+                     *           "kept": 40
+                     *         },
+                     *         {
+                     *           "set": "top",
+                     *           "added": 5,
+                     *           "removed": 0,
+                     *           "kept": 95
+                     *         },
+                     *         {
+                     *           "set": "first_price",
+                     *           "added": 0,
+                     *           "removed": 1,
+                     *           "kept": 59
+                     *         }
+                     *       ],
                      *       "result": null,
                      *       "rows": {
                      *         "filter": "errors",
@@ -26678,7 +27740,10 @@ export interface operations {
                      *               "pack_unit": "l",
                      *               "spec": null,
                      *               "ean": null,
-                     *               "km_number": 2
+                     *               "km_number": 2,
+                     *               "sets": [
+                     *                 "kvi"
+                     *               ]
                      *             }
                      *           }
                      *         ],
@@ -26845,6 +27910,32 @@ export interface operations {
                      *       "created_at": "2026-12-07T09:15:00.000Z",
                      *       "expires_at": "2026-12-08T09:15:00.000Z",
                      *       "applied_at": null,
+                     *       "set_changes": [
+                     *         {
+                     *           "set": "kvi",
+                     *           "added": 12,
+                     *           "removed": 3,
+                     *           "kept": 85
+                     *         },
+                     *         {
+                     *           "set": "skvi",
+                     *           "added": 0,
+                     *           "removed": 0,
+                     *           "kept": 40
+                     *         },
+                     *         {
+                     *           "set": "top",
+                     *           "added": 5,
+                     *           "removed": 0,
+                     *           "kept": 95
+                     *         },
+                     *         {
+                     *           "set": "first_price",
+                     *           "added": 0,
+                     *           "removed": 1,
+                     *           "kept": 59
+                     *         }
+                     *       ],
                      *       "result": null,
                      *       "rows": {
                      *         "filter": "errors",
@@ -26875,7 +27966,10 @@ export interface operations {
                      *               "pack_unit": "l",
                      *               "spec": null,
                      *               "ean": null,
-                     *               "km_number": 2
+                     *               "km_number": 2,
+                     *               "sets": [
+                     *                 "kvi"
+                     *               ]
                      *             }
                      *           }
                      *         ],
@@ -27129,6 +28223,32 @@ export interface operations {
                      *       "created_at": "2026-12-07T09:15:00.000Z",
                      *       "expires_at": "2026-12-08T09:15:00.000Z",
                      *       "applied_at": null,
+                     *       "set_changes": [
+                     *         {
+                     *           "set": "kvi",
+                     *           "added": 12,
+                     *           "removed": 3,
+                     *           "kept": 85
+                     *         },
+                     *         {
+                     *           "set": "skvi",
+                     *           "added": 0,
+                     *           "removed": 0,
+                     *           "kept": 40
+                     *         },
+                     *         {
+                     *           "set": "top",
+                     *           "added": 5,
+                     *           "removed": 0,
+                     *           "kept": 95
+                     *         },
+                     *         {
+                     *           "set": "first_price",
+                     *           "added": 0,
+                     *           "removed": 1,
+                     *           "kept": 59
+                     *         }
+                     *       ],
                      *       "result": null,
                      *       "rows": {
                      *         "filter": "errors",
@@ -27159,7 +28279,10 @@ export interface operations {
                      *               "pack_unit": "l",
                      *               "spec": null,
                      *               "ean": null,
-                     *               "km_number": 2
+                     *               "km_number": 2,
+                     *               "sets": [
+                     *                 "kvi"
+                     *               ]
                      *             }
                      *           }
                      *         ],
@@ -27229,6 +28352,1755 @@ export interface operations {
              *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
              */
             410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingImportDownloadTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл `prices-and-sales-template.xlsx`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingImportUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`.
+                     */
+                    file: string;
+                    /**
+                     * Format: date
+                     * @description Начало периода объёма продаж (лист «Продажи»). Не задано — из заголовка колонки («Объём продаж 12.09 - 22.09»), если он там есть.
+                     * @example 2026-12-12
+                     */
+                    sales_period_from?: string;
+                    /**
+                     * Format: date
+                     * @description Конец периода объёма продаж включительно; задаётся вместе с началом, не раньше его.
+                     * @example 2026-12-22
+                     */
+                    sales_period_to?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Файл проверен, загрузка создана (`draft`). */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "sku_pricing",
+                     *       "status": "draft",
+                     *       "can_apply": false,
+                     *       "file_name": "Цены и продажи 24.12.2026.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Цены",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 1,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 1,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 1
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "store_code",
+                     *             "letter": "A",
+                     *             "header": "Код магазина*"
+                     *           },
+                     *           {
+                     *             "key": "sap_code",
+                     *             "letter": "B",
+                     *             "header": "Сап код*"
+                     *           },
+                     *           {
+                     *             "key": "our_price",
+                     *             "letter": "C",
+                     *             "header": "Розн цена Korzinka*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "sheets": [
+                     *         {
+                     *           "sheet": "prices",
+                     *           "sheet_name": "Цены",
+                     *           "header_row": 1,
+                     *           "rows_total": 99,
+                     *           "rows_with_errors": 1,
+                     *           "create": 4,
+                     *           "update": 7,
+                     *           "unchanged": 87,
+                     *           "columns": {
+                     *             "mapped": [
+                     *               {
+                     *                 "key": "store_code",
+                     *                 "letter": "A",
+                     *                 "header": "Код магазина*"
+                     *               },
+                     *               {
+                     *                 "key": "sap_code",
+                     *                 "letter": "B",
+                     *                 "header": "Сап код*"
+                     *               },
+                     *               {
+                     *                 "key": "our_price",
+                     *                 "letter": "C",
+                     *                 "header": "Розн цена Korzinka*"
+                     *               }
+                     *             ],
+                     *             "ignored": [],
+                     *             "missing": [
+                     *               "our_regular_price",
+                     *               "our_promo_until"
+                     *             ]
+                     *           }
+                     *         }
+                     *       ],
+                     *       "sales_period": {
+                     *         "from": "2026-12-12",
+                     *         "to": "2026-12-22",
+                     *         "source": "form",
+                     *         "header": "Объём продаж"
+                     *       },
+                     *       "keeps_purchase": false,
+                     *       "unknown_store_codes": [
+                     *         "K999"
+                     *       ],
+                     *       "unknown_sku_codes": [],
+                     *       "result": null,
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 88,
+                     *             "key": "101099999-00001",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "our_store_not_found",
+                     *                 "column": "store_code",
+                     *                 "header": "Код магазина*",
+                     *                 "cell": "A88",
+                     *                 "params": {
+                     *                   "code": "K999"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "sheet": "prices",
+                     *               "sheet_row": 88,
+                     *               "our_store_id": null,
+                     *               "store_code": "K999",
+                     *               "store_name": null,
+                     *               "sku_id": null,
+                     *               "sku_code": "101099999-00001",
+                     *               "sku_name": null,
+                     *               "price": 4790,
+                     *               "regular_price": null,
+                     *               "promo_until": null,
+                     *               "sales_volume": null,
+                     *               "purchase_price": null,
+                     *               "previous": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuPricingImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: "file_too_large", max_bytes }`. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:
+             *     - `file_missing` — нет файла в поле `file`;
+             *     - `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;
+             *     - `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;
+             *     - `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);
+             *     - `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;
+             *     - `duplicate_columns` — колонка шаблона дважды: `details.columns`;
+             *     - `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingImportGet: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Какие строки отчёта вернуть: `all` — все, `errors` — только с ошибками (вкладка «Ошибки»), `warnings` — с предупреждениями. */
+                filter?: "all" | "errors" | "warnings";
+            };
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сводка и страница отчёта. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "sku_pricing",
+                     *       "status": "draft",
+                     *       "can_apply": false,
+                     *       "file_name": "Цены и продажи 24.12.2026.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Цены",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 1,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 1,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 1
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "store_code",
+                     *             "letter": "A",
+                     *             "header": "Код магазина*"
+                     *           },
+                     *           {
+                     *             "key": "sap_code",
+                     *             "letter": "B",
+                     *             "header": "Сап код*"
+                     *           },
+                     *           {
+                     *             "key": "our_price",
+                     *             "letter": "C",
+                     *             "header": "Розн цена Korzinka*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "sheets": [
+                     *         {
+                     *           "sheet": "prices",
+                     *           "sheet_name": "Цены",
+                     *           "header_row": 1,
+                     *           "rows_total": 99,
+                     *           "rows_with_errors": 1,
+                     *           "create": 4,
+                     *           "update": 7,
+                     *           "unchanged": 87,
+                     *           "columns": {
+                     *             "mapped": [
+                     *               {
+                     *                 "key": "store_code",
+                     *                 "letter": "A",
+                     *                 "header": "Код магазина*"
+                     *               },
+                     *               {
+                     *                 "key": "sap_code",
+                     *                 "letter": "B",
+                     *                 "header": "Сап код*"
+                     *               },
+                     *               {
+                     *                 "key": "our_price",
+                     *                 "letter": "C",
+                     *                 "header": "Розн цена Korzinka*"
+                     *               }
+                     *             ],
+                     *             "ignored": [],
+                     *             "missing": [
+                     *               "our_regular_price",
+                     *               "our_promo_until"
+                     *             ]
+                     *           }
+                     *         }
+                     *       ],
+                     *       "sales_period": {
+                     *         "from": "2026-12-12",
+                     *         "to": "2026-12-22",
+                     *         "source": "form",
+                     *         "header": "Объём продаж"
+                     *       },
+                     *       "keeps_purchase": false,
+                     *       "unknown_store_codes": [
+                     *         "K999"
+                     *       ],
+                     *       "unknown_sku_codes": [],
+                     *       "result": null,
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 88,
+                     *             "key": "101099999-00001",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "our_store_not_found",
+                     *                 "column": "store_code",
+                     *                 "header": "Код магазина*",
+                     *                 "cell": "A88",
+                     *                 "params": {
+                     *                   "code": "K999"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "sheet": "prices",
+                     *               "sheet_row": 88,
+                     *               "our_store_id": null,
+                     *               "store_code": "K999",
+                     *               "store_name": null,
+                     *               "sku_id": null,
+                     *               "sku_code": "101099999-00001",
+                     *               "sku_name": null,
+                     *               "price": 4790,
+                     *               "regular_price": null,
+                     *               "promo_until": null,
+                     *               "sales_volume": null,
+                     *               "purchase_price": null,
+                     *               "previous": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuPricingImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingImportDiscard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Загрузка отменена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `IMPORT_ALREADY_APPLIED` — Загрузка уже применена — отменить её нельзя. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingImportApply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Применено (`applied`, `result`). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "sku_pricing",
+                     *       "status": "applied",
+                     *       "can_apply": false,
+                     *       "file_name": "Цены и продажи 24.12.2026.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Цены",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 0,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 0,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 0
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "store_code",
+                     *             "letter": "A",
+                     *             "header": "Код магазина*"
+                     *           },
+                     *           {
+                     *             "key": "sap_code",
+                     *             "letter": "B",
+                     *             "header": "Сап код*"
+                     *           },
+                     *           {
+                     *             "key": "our_price",
+                     *             "letter": "C",
+                     *             "header": "Розн цена Korzinka*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "sheets": [
+                     *         {
+                     *           "sheet": "prices",
+                     *           "sheet_name": "Цены",
+                     *           "header_row": 1,
+                     *           "rows_total": 99,
+                     *           "rows_with_errors": 1,
+                     *           "create": 4,
+                     *           "update": 7,
+                     *           "unchanged": 87,
+                     *           "columns": {
+                     *             "mapped": [
+                     *               {
+                     *                 "key": "store_code",
+                     *                 "letter": "A",
+                     *                 "header": "Код магазина*"
+                     *               },
+                     *               {
+                     *                 "key": "sap_code",
+                     *                 "letter": "B",
+                     *                 "header": "Сап код*"
+                     *               },
+                     *               {
+                     *                 "key": "our_price",
+                     *                 "letter": "C",
+                     *                 "header": "Розн цена Korzinka*"
+                     *               }
+                     *             ],
+                     *             "ignored": [],
+                     *             "missing": [
+                     *               "our_regular_price",
+                     *               "our_promo_until"
+                     *             ]
+                     *           }
+                     *         }
+                     *       ],
+                     *       "sales_period": {
+                     *         "from": "2026-12-12",
+                     *         "to": "2026-12-22",
+                     *         "source": "form",
+                     *         "header": "Объём продаж"
+                     *       },
+                     *       "keeps_purchase": false,
+                     *       "unknown_store_codes": [],
+                     *       "unknown_sku_codes": [],
+                     *       "result": {
+                     *         "prices": {
+                     *           "created": 4,
+                     *           "updated": 7,
+                     *           "unchanged": 88
+                     *         },
+                     *         "sales": null
+                     *       },
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 88,
+                     *             "key": "101099999-00001",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "our_store_not_found",
+                     *                 "column": "store_code",
+                     *                 "header": "Код магазина*",
+                     *                 "cell": "A88",
+                     *                 "params": {
+                     *                   "code": "K999"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "sheet": "prices",
+                     *               "sheet_row": 88,
+                     *               "our_store_id": null,
+                     *               "store_code": "K999",
+                     *               "store_name": null,
+                     *               "sku_id": null,
+                     *               "sku_code": "101099999-00001",
+                     *               "sku_name": null,
+                     *               "price": 4790,
+                     *               "regular_price": null,
+                     *               "promo_until": null,
+                     *               "sales_volume": null,
+                     *               "purchase_price": null,
+                     *               "previous": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuPricingImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_HAS_ERRORS` — В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется.
+             *
+             *     `IMPORT_OUTDATED` — Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Даты обновления и чего не хватает. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "prices_updated_at": "2026-12-24T09:30:00.000Z",
+                     *       "prices_count": 1240,
+                     *       "sales_updated_at": "2026-12-24T09:30:00.000Z",
+                     *       "sales_count": 210,
+                     *       "skus_with_set_count": 215,
+                     *       "without_price_count": 6,
+                     *       "without_sales_count": 5
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuPricingStatus"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingListSales: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Поиск по коду и наименованию SKU. */
+                q?: string;
+                /** @description Только SKU этого набора; `none` — без набора. */
+                set?: components["schemas"]["SkuSetFilter"];
+                /** @description `true` (по умолчанию) — SKU, у которых есть объём продаж; `false` — действующие SKU без него. */
+                has_sales?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Страница продаж. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "sku_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81",
+                     *           "sku_code": "101010102-00005",
+                     *           "sku_name": "Hydrolife_Вода Eco без газа 1,5л",
+                     *           "sets": [
+                     *             "kvi",
+                     *             "top"
+                     *           ],
+                     *           "sales_volume": 70452,
+                     *           "purchase_price": 4172.5,
+                     *           "period_from": "2026-12-12",
+                     *           "period_to": "2026-12-22",
+                     *           "updated_at": "2026-12-24T09:30:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "page": 1,
+                     *         "page_size": 20,
+                     *         "total": 1,
+                     *         "total_pages": 1
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuSalesPage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingGetSales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id SKU. */
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Продажи SKU. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sku_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81",
+                     *       "sku_code": "101010102-00005",
+                     *       "sku_name": "Hydrolife_Вода Eco без газа 1,5л",
+                     *       "sets": [
+                     *         "kvi",
+                     *         "top"
+                     *       ],
+                     *       "sales_volume": 70452,
+                     *       "purchase_price": 4172.5,
+                     *       "period_from": "2026-12-12",
+                     *       "period_to": "2026-12-22",
+                     *       "updated_at": "2026-12-24T09:30:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuSales"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingSaveSales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id SKU. */
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSkuSalesRequest"];
+            };
+        };
+        responses: {
+            /** @description Продажи сохранены. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sku_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81",
+                     *       "sku_code": "101010102-00005",
+                     *       "sku_name": "Hydrolife_Вода Eco без газа 1,5л",
+                     *       "sets": [
+                     *         "kvi",
+                     *         "top"
+                     *       ],
+                     *       "sales_volume": 70452,
+                     *       "purchase_price": 4172.5,
+                     *       "period_from": "2026-12-12",
+                     *       "period_to": "2026-12-22",
+                     *       "updated_at": "2026-12-24T09:30:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuSales"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CATALOG_ITEM_ARCHIVED` — SKU в архиве — сначала восстановите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuPricingRemoveSales: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id SKU. */
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Продажи удалены. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuStorePricesList: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Поиск по коду и наименованию SKU. */
+                q?: string;
+                /** @description Только SKU этого набора; `none` — без набора. */
+                set?: components["schemas"]["SkuSetFilter"];
+                /** @description `true` (по умолчанию) — SKU, у которых в этом магазине есть цена; `false` — «Без цены»: действующие SKU (или SKU набора `set`), у которых её нет. */
+                has_price?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Id нашего магазина. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Страница SKU с ценами (или без цены). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "sku_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81",
+                     *           "sku_code": "101010102-00005",
+                     *           "sku_name": "Hydrolife_Вода Eco без газа 1,5л",
+                     *           "sets": [
+                     *             "kvi",
+                     *             "top"
+                     *           ],
+                     *           "price": 4790,
+                     *           "regular_price": 5490,
+                     *           "is_promo": true,
+                     *           "promo_until": "2026-12-31",
+                     *           "updated_at": "2026-12-24T09:30:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "page": 1,
+                     *         "page_size": 20,
+                     *         "total": 1,
+                     *         "total_pages": 1
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuStorePricePage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuStorePricesSave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id нашего магазина. */
+                id: string;
+                /** @description Id SKU. */
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSkuStorePriceRequest"];
+            };
+        };
+        responses: {
+            /** @description Цена сохранена. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sku_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a81",
+                     *       "sku_code": "101010102-00005",
+                     *       "sku_name": "Hydrolife_Вода Eco без газа 1,5л",
+                     *       "sets": [
+                     *         "kvi",
+                     *         "top"
+                     *       ],
+                     *       "price": 4790,
+                     *       "regular_price": 5490,
+                     *       "is_promo": true,
+                     *       "promo_until": "2026-12-31",
+                     *       "updated_at": "2026-12-24T09:30:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SkuStorePrice"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `CATALOG_ITEM_ARCHIVED` — SKU в архиве — сначала восстановите. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `LOCATION_ARCHIVED` — Магазин в архиве.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    skuStorePricesRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id нашего магазина. */
+                id: string;
+                /** @description Id SKU. */
+                skuId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Цена удалена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

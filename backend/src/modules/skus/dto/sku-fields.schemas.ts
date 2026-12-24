@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { PackUnit } from '../../../common/enums';
+import { PackUnit, SkuSet } from '../../../common/enums';
 import { isValidEan } from '../sku-rules';
+import { sortSkuSets } from '../sku-sets';
 import { SKU_LIMITS } from '../skus.constants';
 
 /** Поля SKU, общие для ручного создания, изменения и пакетной загрузки. */
@@ -60,4 +61,22 @@ export const SkuKmNumberSchema = z
     description:
       'Номер категории (колонка «КМ» в Excel): в выгрузке отдела один номер — одна категория.',
     example: 3,
+  });
+
+export const SkuSetSchema = z.enum(SkuSet).meta({
+  id: 'SkuSet',
+  description:
+    'Набор SKU — метка, по которой собирается состав регулярных корзин (Q-61): `kvi` — KVI, `skvi` — SKVI, `top` — TOP, `first_price` — First Price. Не путать с источником карточки `source`.',
+  example: SkuSet.Kvi,
+});
+
+/** Наборы на входе: повторы убираются, порядок — как в enum. */
+export const SkuSetsInputSchema = z
+  .array(SkuSetSchema)
+  .max(SKU_LIMITS.SETS_INPUT_MAX)
+  .transform(sortSkuSets)
+  .meta({
+    description:
+      'Наборы, в которые входит SKU: `kvi`, `skvi`, `top`, `first_price`; можно несколько. Список заменяется целиком, пустой — ни в одном наборе. Повторы убираются.',
+    example: [SkuSet.Kvi, SkuSet.FirstPrice],
   });

@@ -59,7 +59,7 @@ export function importSessionSchema<
         .meta({ description: 'Id загрузки.', example: IMPORT_EXAMPLE.id }),
       kind: z.enum(ImportKind).meta({
         description:
-          '`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.',
+          '`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `sku_pricing` — «Цены и продажи».',
         example: ImportKind.BasketVersion,
       }),
       status: z.enum(ImportStatus).meta({

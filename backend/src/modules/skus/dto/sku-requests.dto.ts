@@ -13,6 +13,7 @@ import {
   SkuKmNumberSchema,
   SkuNameSchema,
   SkuPackQtySchema,
+  SkuSetsInputSchema,
   SkuSpecSchema,
 } from './sku-fields.schemas';
 
@@ -32,6 +33,23 @@ export enum SortOrder {
   Asc = 'asc',
   Desc = 'desc',
 }
+
+/** Фильтр справочника по набору: один из наборов или «без набора». */
+export enum SkuSetFilter {
+  Kvi = 'kvi',
+  Skvi = 'skvi',
+  Top = 'top',
+  FirstPrice = 'first_price',
+  /** SKU, которые не входят ни в один набор. */
+  None = 'none',
+}
+
+export const SkuSetFilterSchema = z.enum(SkuSetFilter).meta({
+  id: 'SkuSetFilter',
+  description:
+    'Фильтр по набору: `kvi`, `skvi`, `top`, `first_price` — SKU, входящие в этот набор (в том числе вместе с другими); `none` — SKU без набора.',
+  example: SkuSetFilter.Kvi,
+});
 
 export const ListSkusQuerySchema = PaginationQuerySchema.extend({
   q: z
@@ -53,6 +71,10 @@ export const ListSkusQuerySchema = PaginationQuerySchema.extend({
   }),
   source: SkuSourceSchema.optional().meta({
     description: 'Фильтр по источнику (вкладка «Ручные» — `manual`).',
+  }),
+  set: SkuSetFilterSchema.optional().meta({
+    description:
+      'Набор SKU: `kvi`, `skvi`, `top`, `first_price` — входящие в набор; `none` — без набора.',
   }),
   has_ean: z.stringbool().optional().meta({
     description:
@@ -106,6 +128,7 @@ export const CreateSkuRequestSchema = z
     spec: optionalFields.spec.default(null),
     ean: optionalFields.ean.default(null),
     km_number: optionalFields.km_number.default(null),
+    sets: SkuSetsInputSchema.default([]),
   })
   .refine((value) => isPackConsistent(value.pack_qty, value.pack_unit), {
     error: PACK_MESSAGE,
@@ -129,6 +152,7 @@ export const UpdateSkuRequestSchema = z
     spec: optionalFields.spec.optional(),
     ean: optionalFields.ean.optional(),
     km_number: optionalFields.km_number.optional(),
+    sets: SkuSetsInputSchema.optional(),
   })
   .meta({
     id: 'UpdateSkuRequest',

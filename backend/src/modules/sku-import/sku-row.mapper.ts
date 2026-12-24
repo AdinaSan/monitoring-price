@@ -14,6 +14,7 @@ import type { DataRow, ImportTable } from '../imports/columns/import-table';
 import { ImportIssueCode } from '../imports/issues/import-issue-code.enum';
 import { type ImportIssue, importIssue } from '../imports/issues/import-issue';
 import { PACK_UNIT_ALIASES, SkuImportColumn as C } from './sku-import.columns';
+import { readSkuSets } from './sku-sets.parser';
 import type { SkuImportValues } from './sku-import.kind';
 
 /** Строка файла справочника после разбора ячеек. */
@@ -67,6 +68,7 @@ const READERS: Readers = {
       integer: true,
       max: SKU_LIMITS.KM_NUMBER_MAX,
     }),
+  [C.Sets]: readSkuSets,
 };
 
 const REQUIRED: ReadonlySet<C> = new Set([C.Code, C.Name]);
@@ -111,6 +113,7 @@ export function mapSkuRow(
     spec: read(C.Spec),
     ean: read(C.Ean),
     km_number: read(C.KmNumber),
+    sets: read(C.Sets),
   };
   return {
     rowNumber: row.rowNumber,
@@ -149,5 +152,6 @@ export function toSkuRowInput(values: SkuImportValues): SkuRowInput {
     spec: values.spec,
     ean: values.ean,
     km_number: values.km_number,
+    sets: values.sets,
   };
 }

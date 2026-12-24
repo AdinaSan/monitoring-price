@@ -42,6 +42,7 @@ describe('SKU file rows', () => {
       spec: null,
       ean: '4006381333931',
       km_number: 2,
+      sets: null,
     });
   });
 
