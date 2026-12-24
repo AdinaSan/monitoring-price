@@ -12,7 +12,7 @@ import {
   WaveIdQuery,
 } from './index-common.dto';
 
-/** Сколько волн в тренде по умолчанию и максимум. */
+/** Сколько недель в тренде по умолчанию и максимум. */
 export const TREND_WAVES = { default: 12, max: 52 } as const;
 /** Сколько SKU с наибольшим вкладом по умолчанию и максимум. */
 export const TOP_CONTRIBUTIONS = { default: 20, max: 200 } as const;
@@ -32,7 +32,7 @@ export const TrendQuerySchema = z.object({
     .max(TREND_WAVES.max)
     .default(TREND_WAVES.default)
     .meta({
-      description: `Сколько последних волн (недель): от 1 до ${String(TREND_WAVES.max)}, по умолчанию ${String(TREND_WAVES.default)}.`,
+      description: `Сколько последних недель со сборами (не самих сборов): от 1 до ${String(TREND_WAVES.max)}, по умолчанию ${String(TREND_WAVES.default)}.`,
       example: TREND_WAVES.default,
     }),
   ...IndexFilterQuery,
@@ -45,7 +45,8 @@ export const TrendPointSchema = z
     iso_year: z.int().meta({ description: 'ISO-год недели.', example: 2026 }),
     number: z.int().meta({ description: 'Номер волны.', example: 45 }),
     starts_at: z.iso.datetime({ offset: true }).meta({
-      description: 'Старт волны (самый ранний из волн недели).',
+      description:
+        'Старт собранной волны точки; недели из Excel — самый ранний из загруженных.',
       example: '2026-11-02T00:00:00+05:00',
     }),
     source: z.enum(WaveSource).meta({
@@ -55,7 +56,7 @@ export const TrendPointSchema = z
     }),
     wave_ids: z.array(z.uuid()).meta({
       description:
-        'Волны точки: собранная или загруженные из Excel по регионам (для перехода к PI волны).',
+        'Волны точки: одна собранная (сборов за неделю несколько — последний по старту, где есть цены; цен нет — последний начатый) и загруженные из Excel по регионам. Для перехода к PI волны.',
       example: [EXAMPLE.wave],
     }),
   })

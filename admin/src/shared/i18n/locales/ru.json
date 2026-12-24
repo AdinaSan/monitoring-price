@@ -1848,6 +1848,7 @@
     "unapproved_text": "В официальный PI вошли только утверждённые маркеты ({{baskets}}). Черновик считает по всем внесённым ценам.",
     "show_draft": "Показать черновик",
     "no_wave": "За эту неделю сборов нет.",
+    "shown_collection": "За эту неделю у корзины несколько сборов. Показан: {{collection}}",
     "meaning_cheaper": "дешевле на {{percent}}%",
     "meaning_pricier": "дороже на {{percent}}%",
     "meaning_parity": "паритет",

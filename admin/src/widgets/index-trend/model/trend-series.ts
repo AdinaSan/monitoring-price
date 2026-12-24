@@ -19,6 +19,8 @@ export interface TrendSeries {
 }
 
 export interface TrendDatum {
+  /** Неделя точки `2026-49`: подпись «В49» на стыке лет может повториться. */
+  key: string;
   label: string;
   number: number;
   imported: boolean;
@@ -49,6 +51,7 @@ export function trendSeries(
       values[line.key] = item?.pi ?? null;
     }
     return {
+      key: `${String(point.iso_year)}-${String(point.number)}`,
       label: weekLabel(point.number),
       number: point.number,
       imported: point.source === "imported",

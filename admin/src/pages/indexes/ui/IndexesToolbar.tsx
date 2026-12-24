@@ -2,6 +2,8 @@ import { ResponsiveSelect, Segment, Switch, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import type { IndexLabels } from "@/entities/price-index";
 import { RecalculatePiButton } from "@/features/recalculate-pi";
+import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 import { WEEK_LATEST, weekValue } from "../model/index-params";
 import type { IndexPageState } from "../model/use-index-page";
 
@@ -15,7 +17,13 @@ interface IndexesToolbarProps {
 /** Выбор недели и корзины, «Официальный / Черновик», «Только точные совпадения» и «Пересчитать». */
 export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
   const { t } = useTranslation();
-  const { params, update, weeks, basketIds, basketId, wave, indexes } = page;
+  const { locale } = useLocale();
+  const { params, update, weeks, basketIds, basketId, wave, indexes, severalCollections } = page;
+  /** «KVI · 7–9 дек» — когда за неделю у корзины несколько сборов. */
+  const shownCollection =
+    severalCollections && wave?.ends_at
+      ? `${labels.basketCode(wave.basket_id)} · ${wavePeriod(wave.starts_at, wave.ends_at, locale)}`
+      : null;
   const weekOptions: SelectOption[] = [
     { value: WEEK_LATEST, label: t("indexes.week_latest") },
     ...weeks.weeks.map((week) => ({
@@ -69,13 +77,21 @@ export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
         <div className="md:ml-auto">
           <RecalculatePiButton
             waveId={wave.id}
-            waveLabel={t("indexes.wave_label", {
-              basket: labels.basket(wave.basket_id),
-              number: wave.number,
-            })}
+            waveLabel={
+              shownCollection ??
+              t("indexes.wave_label", {
+                basket: labels.basket(wave.basket_id),
+                number: wave.number,
+              })
+            }
             formulaVersion={indexes.data?.formula_version ?? null}
           />
         </div>
+      ) : null}
+      {shownCollection ? (
+        <p className="text-label text-text-secondary md:basis-full">
+          {t("indexes.shown_collection", { collection: shownCollection })}
+        </p>
       ) : null}
     </div>
   );

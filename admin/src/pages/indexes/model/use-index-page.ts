@@ -5,14 +5,35 @@ import type { IndexWave } from "@/shared/api";
 import { parseWeek, readParams, writeParams, type IndexParams, type WeekKey } from "./index-params";
 import { useIndexWeeks } from "./use-index-weeks";
 
-/** Волна корзины недели: у загруженных из Excel их несколько (по регионам) — берём регион фильтра или первую. */
+/**
+ * Волна корзины недели — та же, по которой бэкенд посчитал таблицу (`shown_wave_ids`): собранная одна,
+ * а у загруженных из Excel их несколько (по регионам) — берём регион фильтра или первую.
+ */
 export function pickWave(
   waves: readonly IndexWave[],
+  shownIds: readonly string[],
   basketId: string | null,
   regionId: string | undefined,
 ): IndexWave | null {
-  const ofBasket = waves.filter((wave) => wave.basket_id === basketId);
-  return ofBasket.find((wave) => wave.region_id === regionId) ?? ofBasket[0] ?? null;
+  const ofBasket = waves.filter(
+    (wave) => wave.basket_id === basketId && shownIds.includes(wave.id),
+  );
+  return (
+    ofBasket.find((wave) => wave.source === "collected") ??
+    ofBasket.find((wave) => wave.region_id === regionId) ??
+    ofBasket[0] ??
+    null
+  );
+}
+
+/** За неделю у корзины несколько собранных сборов: надо подписать, какой показан. */
+export function hasSeveralCollections(
+  waves: readonly IndexWave[],
+  basketId: string | null,
+): boolean {
+  return (
+    waves.filter((wave) => wave.basket_id === basketId && wave.source === "collected").length > 1
+  );
 }
 
 /** Корзины недели в порядке ответа API. */
@@ -53,7 +74,8 @@ export function useIndexPage() {
     shownWeek,
     basketIds,
     basketId,
-    wave: pickWave(waves, basketId, regionId),
+    wave: pickWave(waves, indexes.data?.shown_wave_ids ?? [], basketId, regionId),
+    severalCollections: hasSeveralCollections(waves, basketId),
   };
 }
 

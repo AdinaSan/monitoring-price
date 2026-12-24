@@ -88,6 +88,11 @@ export const IndexWaveSchema = z
       description: 'Старт волны.',
       example: '2026-11-02T00:00:00+05:00',
     }),
+    ends_at: z.iso.datetime({ offset: true }).nullable().meta({
+      description:
+        'Срок сбора — полночь после последнего дня; null у загруженной из Excel.',
+      example: '2026-11-05T00:00:00+05:00',
+    }),
     region_id: z.uuid().nullable().meta({
       description: 'Регион загруженной волны; null у собранной (все регионы).',
       example: null,
@@ -140,6 +145,7 @@ export function toWaveDto(wave: {
   isoYear: number;
   number: number;
   startsAt: Date;
+  endsAt: Date | null;
   regionId: string | null;
 }): z.infer<typeof IndexWaveSchema> {
   return {
@@ -149,6 +155,7 @@ export function toWaveDto(wave: {
     iso_year: wave.isoYear,
     number: wave.number,
     starts_at: wave.startsAt.toISOString(),
+    ends_at: wave.endsAt?.toISOString() ?? null,
     region_id: wave.regionId,
   };
 }

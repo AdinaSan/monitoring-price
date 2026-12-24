@@ -1848,6 +1848,7 @@
     "unapproved_text": "Rasmiy PIga faqat tasdiqlangan dökonlar kirdi ({{baskets}}). Qoralama barça kiritilgan narxlar böyiça hisoblaydi.",
     "show_draft": "Qoralamani körsatiş",
     "no_wave": "Bu haftada yiğişlar yöq.",
+    "shown_collection": "Bu haftada savatning bir neçta yiğişi bor. Körsatilgani: {{collection}}",
     "meaning_cheaper": "{{percent}}% arzonroq",
     "meaning_pricier": "{{percent}}% qimmatroq",
     "meaning_parity": "paritet",

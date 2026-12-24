@@ -13,6 +13,8 @@ const BASKETS_PAGE = 100;
 export interface IndexLabels {
   chain: (id: string | null) => string;
   basket: (id: string) => string;
+  /** Короткий код корзины: «KVI». */
+  basketCode: (id: string) => string;
   category: (id: string | null) => string;
   region: (id: string | null) => string;
   km: (number: number | null) => string;
@@ -40,6 +42,7 @@ export function useIndexLabels(
     const chainNames = new Map(chains.map((chain) => [chain.id, chain.name]));
     const categoryNames = new Map(categories.map((item) => [item.id, categoryName(item, locale)]));
     const basketNames = new Map((baskets.data?.items ?? []).map((item) => [item.id, item.name]));
+    const basketCodes = new Map((baskets.data?.items ?? []).map((item) => [item.id, item.code]));
     const regionNames = new Map(
       (regions.data ?? []).map((region) => [region.id, regionName(region, locale)]),
     );
@@ -47,6 +50,7 @@ export function useIndexLabels(
     return {
       chain: (id) => (id === null ? unknown : (chainNames.get(id) ?? unknown)),
       basket: (id) => basketNames.get(id) ?? unknown,
+      basketCode: (id) => basketCodes.get(id) ?? unknown,
       category: (id) =>
         id === null ? t("indexes.no_category") : (categoryNames.get(id) ?? unknown),
       region: (id) => (id === null ? t("header.all_regions") : (regionNames.get(id) ?? unknown)),

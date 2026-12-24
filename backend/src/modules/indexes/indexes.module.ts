@@ -8,6 +8,7 @@ import { IndexRowsService } from './index-rows.service';
 import { IndexSkusRepository } from './index-skus.repository';
 import { IndexTrendsService } from './index-trends.service';
 import { IndexWavesRepository } from './index-waves.repository';
+import { IndexWeeksService } from './index-weeks.service';
 import { IndexesController } from './indexes.controller';
 import { IndexesService } from './indexes.service';
 import { MarketMedianService } from './market-median.service';
@@ -21,6 +22,7 @@ import { MarketMedianService } from './market-median.service';
   controllers: [IndexesController, IndexAnalyticsController],
   providers: [
     IndexRowsService,
+    IndexWeeksService,
     IndexWavesRepository,
     IndexSkusRepository,
     IndexesService,

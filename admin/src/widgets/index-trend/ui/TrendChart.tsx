@@ -95,7 +95,7 @@ export function TrendChart({ series, data, labels }: TrendChartProps) {
           </thead>
           <tbody>
             {data.map((point) => (
-              <tr key={point.label}>
+              <tr key={point.key}>
                 <th scope="row">{point.label}</th>
                 {series.map((line) => (
                   <td key={line.key}>{formatPi(point.values[line.key] ?? null, locale)}</td>

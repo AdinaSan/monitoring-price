@@ -53,6 +53,7 @@ describe("тренд PI: серии и деления оси", () => {
     const { series, data } = trendSeries(trend, (n) => `В${String(n)}`);
     expect(series.map((line) => line.chainId)).toEqual(["a", "b"]);
     expect(data.map((point) => point.label)).toEqual(["В47", "В48"]);
+    expect(data.map((point) => point.key)).toEqual(["2026-47", "2026-48"]);
     expect(data[0]).toMatchObject({ imported: true, values: { s0: 0.93, s1: null } });
     expect(data[1]?.values).toEqual({ s0: 0.91, s1: 1.07 });
   });

@@ -5,6 +5,7 @@ import { WaveWeeksService } from '../wave-weeks/wave-weeks.service';
 import { comparisonFormulas, indexFormulas } from './domain/index-metrics';
 import { comparisonItems, indexItems } from './domain/index-items';
 import type { IndexWave } from './domain/index-wave';
+import { shownWave } from './domain/week-candidates';
 import {
   type CategoryReportDto,
   type CategoryReportQuery,
@@ -21,6 +22,7 @@ import {
 import { appliedOf, formulaOf, optionsOf, valuesOf } from './index-response';
 import { IndexRowsService } from './index-rows.service';
 import { IndexWavesRepository } from './index-waves.repository';
+import { IndexWeeksService } from './index-weeks.service';
 
 const SLICE_DIMENSIONS: Readonly<
   Record<IndexSlice, readonly SliceDimension[]>
@@ -48,6 +50,7 @@ export class IndexesService {
     private readonly source: IndexRowsService,
     private readonly waves: IndexWavesRepository,
     private readonly weeks: WaveWeeksService,
+    private readonly weekRows: IndexWeeksService,
   ) {}
 
   async report(query: IndexQuery, scope: RegionScope): Promise<IndexReportDto> {
@@ -97,7 +100,14 @@ export class IndexesService {
     const metrics = await this.source.activeMetrics();
     const head = { ...appliedOf(options), ...formulaOf(metrics) };
     if (week === null) {
-      return { iso_year: null, number: null, ...head, waves: [], items: [] };
+      return {
+        iso_year: null,
+        number: null,
+        ...head,
+        waves: [],
+        shown_wave_ids: [],
+        items: [],
+      };
     }
     const collected = await Promise.all(
       week.waves.map((wave) => this.waves.find(wave.id)),
@@ -110,9 +120,17 @@ export class IndexesService {
       ...collected.flatMap((wave) => (wave === undefined ? [] : [wave])),
       ...imported,
     ];
-    const items = [];
+    const items: BasketIndexesDto['items'] = [];
+    const shownIds: string[] = [];
     for (const [basketId, members] of groupByBasket(waves)) {
-      const { rows } = await this.source.rows(members, options, scope, metrics);
+      const { rows, waves: used } = await this.weekRows.rows(
+        members,
+        options,
+        scope,
+        metrics,
+      );
+      shownIds.push(...used.map((wave) => wave.id));
+      const shown = shownWave(used);
       for (const item of indexItems(
         rows,
         [SliceDimension.Chain],
@@ -121,6 +139,9 @@ export class IndexesService {
         items.push({
           basket_id: basketId,
           chain_id: item.chainId,
+          wave_id: shown?.id ?? null,
+          starts_at: shown?.startsAt.toISOString() ?? null,
+          ends_at: shown?.endsAt?.toISOString() ?? null,
           ...valuesOf(item),
         });
       }
@@ -130,6 +151,7 @@ export class IndexesService {
       number: week.number,
       ...head,
       waves: waves.map(toWaveDto),
+      shown_wave_ids: shownIds,
       items,
     };
   }

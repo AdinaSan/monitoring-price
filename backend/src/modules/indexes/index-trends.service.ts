@@ -7,7 +7,8 @@ import { SliceDimension } from '../pi/domain/metric-slices';
 import { contributions } from './domain/contribution';
 import { indexFormulas } from './domain/index-metrics';
 import { indexItems } from './domain/index-items';
-import { type IndexWave, WaveSource } from './domain/index-wave';
+import type { IndexWave } from './domain/index-wave';
+import { shownWave } from './domain/week-candidates';
 import { toWaveDto } from './dto/index-common.dto';
 import type {
   ContributionQuery,
@@ -19,10 +20,11 @@ import { IndexSkusRepository, skuRefOf } from './index-skus.repository';
 import { appliedOf, formulaOf, optionsOf, valuesOf } from './index-response';
 import { IndexRowsService } from './index-rows.service';
 import { IndexWavesRepository } from './index-waves.repository';
+import { IndexWeeksService } from './index-weeks.service';
 
 /**
  * Тренды PI по волнам и SKU с наибольшим вкладом (BE-11.04). Точка тренда — неделя корзины:
- * собранная волна или прошлые волны из Excel (по регионам), чтобы история не начиналась с нуля.
+ * собранная волна (из нескольких за неделю — одна, `IndexWeeksService`) или прошлые волны из Excel (по регионам), чтобы история не начиналась с нуля.
  */
 @Injectable()
 export class IndexTrendsService {
@@ -31,6 +33,7 @@ export class IndexTrendsService {
     private readonly waves: IndexWavesRepository,
     private readonly history: HistoryWavesRepository,
     private readonly skus: IndexSkusRepository,
+    private readonly weekRows: IndexWeeksService,
   ) {}
 
   async trend(query: TrendQuery, scope: RegionScope): Promise<TrendDto> {
@@ -53,11 +56,16 @@ export class IndexTrendsService {
     );
     const metrics = await this.source.activeMetrics();
     const items: TrendDto['items'] = [];
-    const points = weeks.map(pointOf);
-    for (const [index, members] of weeks.entries()) {
-      const point = points[index];
-      if (point === undefined) continue;
-      const { rows } = await this.source.rows(members, options, scope, metrics);
+    const points: TrendDto['points'] = [];
+    for (const members of weeks) {
+      const { rows, waves } = await this.weekRows.rows(
+        members,
+        options,
+        scope,
+        metrics,
+      );
+      const point = pointOf(waves);
+      points.push(point);
       const chainRows =
         query.chain_id === undefined
           ? rows
@@ -142,16 +150,16 @@ function lastWeeks(waves: readonly IndexWave[], limit: number): IndexWave[][] {
 }
 
 function pointOf(members: readonly IndexWave[]): TrendDto['points'][number] {
-  const first = members.reduce((earliest, wave) =>
-    wave.startsAt < earliest.startsAt ? wave : earliest,
-  );
+  const first =
+    shownWave(members) ??
+    members.reduce((earliest, wave) =>
+      wave.startsAt < earliest.startsAt ? wave : earliest,
+    );
   return {
     iso_year: first.isoYear,
     number: first.number,
     starts_at: first.startsAt.toISOString(),
-    source: members.some((wave) => wave.source === WaveSource.Collected)
-      ? WaveSource.Collected
-      : WaveSource.Imported,
+    source: first.source,
     wave_ids: members.map((wave) => wave.id),
   };
 }

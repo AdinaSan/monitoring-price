@@ -1848,6 +1848,7 @@
     "unapproved_text": "The official PI only includes approved stores ({{baskets}}). The draft uses every price entered.",
     "show_draft": "Show draft",
     "no_wave": "There are no collections this week.",
+    "shown_collection": "This basket has several collections this week. Shown: {{collection}}",
     "meaning_cheaper": "{{percent}}% cheaper",
     "meaning_pricier": "{{percent}}% pricier",
     "meaning_parity": "parity",

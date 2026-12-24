@@ -106,6 +106,20 @@ export const BasketIndexItemSchema = z
       .uuid()
       .nullable()
       .meta({ description: 'Сеть (конкурент).', example: EXAMPLE.chain }),
+    wave_id: z.uuid().nullable().meta({
+      description:
+        'Сбор, по которому посчитано значение. У корзины несколько сборов за неделю — последний по старту, где есть цены (`official=true` — в утверждённых маркетах, `false` — любые внесённые); цен нет ни в одном — последний начатый. null — неделя из нескольких загруженных из Excel сборов (по одному на регион): значение по всем.',
+      example: EXAMPLE.wave,
+    }),
+    starts_at: z.iso.datetime({ offset: true }).nullable().meta({
+      description: 'Старт сбора `wave_id`; null — `wave_id` не задан.',
+      example: '2026-11-02T00:00:00+05:00',
+    }),
+    ends_at: z.iso.datetime({ offset: true }).nullable().meta({
+      description:
+        'Срок сбора `wave_id` — полночь после последнего дня; null — `wave_id` не задан или сбор загружен из Excel.',
+      example: '2026-11-05T00:00:00+05:00',
+    }),
     ...IndexValueFields,
   })
   .meta({ id: 'BasketIndexItem', description: 'PI сети по корзине.' });
@@ -124,7 +138,12 @@ export const BasketIndexesSchema = z
     ...FormulaFields,
     waves: z.array(IndexWaveSchema).meta({
       description:
-        'Волны недели по корзинам: собранная или загруженные из Excel (по одной на регион).',
+        'Все видимые волны недели по корзинам: собранные (у корзины может быть несколько) и загруженные из Excel (по одной на регион).',
+    }),
+    shown_wave_ids: z.array(z.uuid()).meta({
+      description:
+        'Какие волны из `waves` вошли в `items`: по каждой корзине одна собранная (правило — в `wave_id` элемента) и все загруженные из Excel. Есть и тогда, когда у корзины нет ни одного элемента в `items`.',
+      example: [EXAMPLE.wave],
     }),
     items: z.array(BasketIndexItemSchema).meta({
       description:

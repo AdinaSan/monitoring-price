@@ -27,16 +27,30 @@ export class IndexWavesRepository {
     return imported === undefined ? undefined : toImported(imported);
   }
 
-  /** Последние `limit` собранных волн корзины с заданиями в видимых регионах, новые сверху. */
+  /** Собранные волны корзины за последние `weeks` недель со сборами в видимых регионах, новые сверху. */
   async collectedOfBasket(
     basketId: string,
     filter: WaveFilter,
-    limit: number,
+    weeks: number,
   ): Promise<IndexWave[]> {
+    const ofBasket = and(eq(waves.basketId, basketId), this.visible(filter));
+    const lastWeeks = this.db
+      .selectDistinct({ isoYear: waves.isoYear, number: waves.number })
+      .from(waves)
+      .where(ofBasket)
+      .orderBy(desc(waves.isoYear), desc(waves.number))
+      .limit(weeks)
+      .as('last_weeks');
     const rows = await this.collected()
-      .where(and(eq(waves.basketId, basketId), this.visible(filter)))
-      .orderBy(desc(waves.startsAt), desc(waves.id))
-      .limit(limit);
+      .innerJoin(
+        lastWeeks,
+        and(
+          eq(lastWeeks.isoYear, waves.isoYear),
+          eq(lastWeeks.number, waves.number),
+        ),
+      )
+      .where(ofBasket)
+      .orderBy(desc(waves.startsAt), desc(waves.id));
     return rows.map(toCollected);
   }
 
@@ -74,6 +88,7 @@ export class IndexWavesRepository {
         isoYear: waves.isoYear,
         number: waves.number,
         startsAt: waves.startsAt,
+        endsAt: waves.endsAt,
       })
       .from(waves)
       .$dynamic();
@@ -125,10 +140,10 @@ interface WaveRow {
   startsAt: Date;
 }
 
-function toCollected(row: WaveRow): IndexWave {
+function toCollected(row: WaveRow & { endsAt: Date }): IndexWave {
   return { ...row, source: WaveSource.Collected, regionId: null };
 }
 
 function toImported(row: WaveRow & { regionId: string }): IndexWave {
-  return { ...row, source: WaveSource.Imported };
+  return { ...row, source: WaveSource.Imported, endsAt: null };
 }

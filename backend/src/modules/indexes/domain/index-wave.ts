@@ -11,6 +11,8 @@ export interface IndexWave {
   isoYear: number;
   number: number;
   startsAt: Date;
+  /** Срок сбора; у загруженной из Excel — null (в файле его нет). */
+  endsAt: Date | null;
   source: WaveSource;
   /** Регион загруженной волны; у собранной — null (все регионы). */
   regionId: string | null;

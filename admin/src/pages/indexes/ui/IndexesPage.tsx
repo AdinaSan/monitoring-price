@@ -38,7 +38,7 @@ export function IndexesPage() {
         <Banner variant="info" title={t("indexes.unapproved_title")}>
           <span className="flex flex-col items-start gap-2">
             {t("indexes.unapproved_text", {
-              baskets: unapproved.map((item) => item.basket.name).join(", "),
+              baskets: [...new Set(unapproved.map((item) => item.basket.name))].join(", "),
             })}
             <Button variant="link" onClick={() => update({ draft: true })}>
               {t("indexes.show_draft")}

@@ -5,6 +5,7 @@ import type { RegionScope } from '../access/region-scope';
 import { historyPiRow } from '../history-import/domain/history-pi-rows';
 import { HistoryWavesRepository } from '../history-import/history-waves.repository';
 import { MetricsService } from '../metrics/metrics.service';
+import { FormulaField } from '../metrics/formula';
 import { withMarketMedian } from '../pi/domain/metric-slices';
 import type { PiRow } from '../pi/domain/pi-rows';
 import { PiService } from '../pi/pi.service';
@@ -29,6 +30,11 @@ export interface IndexRows {
   rows: PiRow[];
   /** Строк с ценой в 2+ раза от нашей, ждущих проверки офиса (в PI не вошли). */
   pendingCheck: number;
+  /**
+   * Есть ли в собранных волнах цена, вошедшая в PI (в запрошенном режиме, регионе и зоне
+   * видимости). Фильтр «только точные» не влияет: он не должен менять выбранный сбор.
+   */
+  hasCollectedPrices: boolean;
 }
 
 /**
@@ -80,15 +86,16 @@ export class IndexRowsService {
         .filter((wave) => wave.source === WaveSource.Imported)
         .map((wave) => wave.id),
     );
+    const inRegion = (row: PiRow) =>
+      options.regionId === undefined || row.regionId === options.regionId;
+    const collectedRows = collected.flat().filter(inRegion);
     const all = [
-      ...collected.flat(),
+      ...collectedRows,
       ...imported
         .filter((row) => scope.includes(row.regionId))
-        .map(historyPiRow),
-    ].filter(
-      (row) =>
-        options.regionId === undefined || row.regionId === options.regionId,
-    );
+        .map(historyPiRow)
+        .filter(inRegion),
+    ];
     const filtered = options.exactOnly ? exactMatchesOnly(all) : all;
     return {
       rows: withMarketMedian(
@@ -96,6 +103,9 @@ export class IndexRowsService {
         metricOf(metrics, IndexMetric.MarketMedian).formula,
       ),
       pendingCheck: all.filter((row) => row.pendingCheck).length,
+      hasCollectedPrices: collectedRows.some(
+        (row) => row.values[FormulaField.Found] === true,
+      ),
     };
   }
 }

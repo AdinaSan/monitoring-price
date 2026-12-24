@@ -12,6 +12,7 @@ import {
   visibleWaves,
   type IndexesWorld,
 } from "./indexes-world";
+import { representWeek } from "./indexes-week";
 import { byWeekDesc } from "./iso-week";
 
 type IndexHandlers = Pick<
@@ -80,12 +81,23 @@ export function createIndexHandlers(world: IndexesWorld): IndexHandlers {
             )
         : [];
       const byBasket = groupBy(waves, (item) => item.wave.basket_id);
+      const shownIds: string[] = [];
       const items = [...byBasket.entries()].flatMap(([basketId, basketWaves]) => {
-        const rows = basketWaves.flatMap((item) => visibleRows(world, item, user, query.region_id));
+        const {
+          rows,
+          shown,
+          waves: used,
+        } = representWeek(basketWaves, mode, (item) =>
+          visibleRows(world, item, user, query.region_id),
+        );
+        shownIds.push(...used.map((item) => item.wave.id));
         return [...groupBy(rows, (row) => row.chainId).entries()].map(
           ([chainId, chainRows]): BasketIndexItem => ({
             basket_id: basketId,
             chain_id: chainId,
+            wave_id: shown?.wave.id ?? null,
+            starts_at: shown?.wave.starts_at ?? null,
+            ends_at: shown?.wave.ends_at ?? null,
             ...coverage(chainRows, mode),
           }),
         );
@@ -98,6 +110,7 @@ export function createIndexHandlers(world: IndexesWorld): IndexHandlers {
         region_id: query.region_id ?? null,
         ...PI_FORMULA,
         waves: waves.map((item) => item.wave),
+        shown_wave_ids: shownIds,
         items,
       };
     },
@@ -174,20 +187,21 @@ export function createIndexHandlers(world: IndexesWorld): IndexHandlers {
       const points: TrendPoint[] = [];
       const items: TrendItem[] = [];
       for (const weekWaves of weeks) {
-        const first = weekWaves[0];
+        const week = representWeek(weekWaves, mode, (item) =>
+          visibleRows(world, item, user, query.region_id),
+        );
+        const first = week.shown ?? week.waves[0];
         if (!first) continue;
-        const collected = weekWaves.find((item) => item.wave.source === "collected");
-        const used = collected ? [collected] : weekWaves;
         points.push({
           iso_year: first.wave.iso_year,
           number: first.wave.number,
           starts_at: first.wave.starts_at,
-          source: collected ? "collected" : "imported",
-          wave_ids: used.map((item) => item.wave.id),
+          source: first.wave.source,
+          wave_ids: week.waves.map((item) => item.wave.id),
         });
-        const rows = used
-          .flatMap((item) => visibleRows(world, item, user, query.region_id))
-          .filter((row) => query.chain_id === undefined || row.chainId === query.chain_id);
+        const rows = week.rows.filter(
+          (row) => query.chain_id === undefined || row.chainId === query.chain_id,
+        );
         for (const [chainId, chainRows] of groupBy(rows, (row) => row.chainId)) {
           items.push({
             iso_year: first.wave.iso_year,

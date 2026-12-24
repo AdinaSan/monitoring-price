@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseWeek, readParams, WEEK_LATEST, writeParams } from "./index-params";
-import { basketsOf, pickWave } from "./use-index-page";
+import { basketsOf, hasSeveralCollections, pickWave } from "./use-index-page";
 import type { IndexWave } from "@/shared/api";
 
 describe("параметры экрана «Индексы» в адресе", () => {
@@ -42,20 +42,31 @@ const wave = (id: string, basketId: string, regionId: string | null): IndexWave 
   iso_year: 2026,
   number: 49,
   starts_at: "2026-11-30T00:00:00+05:00",
+  ends_at: regionId === null ? "2026-12-03T00:00:00+05:00" : null,
   region_id: regionId,
 });
 
 describe("волна выбранной корзины", () => {
   const waves = [wave("w1", "kvi", null), wave("w2", "fp", "tash"), wave("w3", "fp", "sam")];
+  const all = waves.map((item) => item.id);
 
   it("корзины недели — в порядке ответа, без повторов", () => {
     expect(basketsOf(waves)).toEqual(["kvi", "fp"]);
   });
 
   it("у загруженных из Excel берётся волна региона фильтра, иначе первая", () => {
-    expect(pickWave(waves, "fp", "sam")?.id).toBe("w3");
-    expect(pickWave(waves, "fp", undefined)?.id).toBe("w2");
-    expect(pickWave(waves, "kvi", "sam")?.id).toBe("w1");
-    expect(pickWave(waves, null, undefined)).toBeNull();
+    expect(pickWave(waves, all, "fp", "sam")?.id).toBe("w3");
+    expect(pickWave(waves, all, "fp", undefined)?.id).toBe("w2");
+    expect(pickWave(waves, all, "kvi", "sam")?.id).toBe("w1");
+    expect(pickWave(waves, all, null, undefined)).toBeNull();
+  });
+
+  it("несколько сборов за неделю — тот, по которому посчитана таблица, а не первый в списке", () => {
+    const twice = [wave("early", "kvi", null), wave("late", "kvi", null), ...waves.slice(1)];
+    expect(pickWave(twice, ["late", "w2", "w3"], "kvi", undefined)?.id).toBe("late");
+    expect(pickWave(twice, ["early", "w2", "w3"], "kvi", "sam")?.id).toBe("early");
+    expect(hasSeveralCollections(twice, "kvi")).toBe(true);
+    expect(hasSeveralCollections(twice, "fp")).toBe(false);
+    expect(hasSeveralCollections(waves, "kvi")).toBe(false);
   });
 });
