@@ -1,3 +1,4 @@
+import { catalogSkuAt } from "./catalog-seed";
 import { seedId } from "./common";
 import type {
   MockMarketStatus,
@@ -8,7 +9,6 @@ import type {
   MockRowWarning,
 } from "./monitoring-types";
 
-const K_SKU = 63;
 const K_ROW = 72;
 const K_PHOTO = 73;
 const PERCENT = 100;
@@ -21,19 +21,22 @@ const HOUR_MINUTES = 60;
 const SHELF_PHOTO_ROWS = [1, 2] as const;
 const TASHKENT_OFFSET = "+05:00";
 
-/** SKU мока: название и прошлая цена, сум (как в `review-seed`). */
-export const MOCK_SKUS: readonly { name: string; price: number }[] = [
-  { name: "Молоко 2,5% 0,9 л", price: 14_900 },
-  { name: "Кефир 1% 0,9 л", price: 12_000 },
-  { name: "Сметана 20% 400 г", price: 18_900 },
-  { name: "Масло подсолнечное 1 л", price: 22_900 },
-  { name: "Сахар-песок 1 кг", price: 13_500 },
-  { name: "Рис девзира 1 кг", price: 32_000 },
-  { name: "Яйца С1, 10 шт", price: 16_500 },
-  { name: "Хлеб «Бородинский»", price: 6_500 },
-  { name: "Чай чёрный 100 пак.", price: 24_500 },
-  { name: "Вода без газа 1,5 л", price: 4_790 },
+/** SKU мира мока — из справочника (место в `seedSkus`, с 1), чтобы ссылка на товар открывала его карточку. */
+const SKU_PRICES: readonly (readonly [place: number, price: number])[] = [
+  [1, 14_900],
+  [2, 12_000],
+  [3, 18_900],
+  [12, 22_900],
+  [6, 13_500],
+  [9, 32_000],
+  [17, 16_500],
+  [4, 6_500],
+  [20, 24_500],
+  [18, 4_790],
 ];
+
+export const MOCK_SKUS: readonly { id: string; code: string; name: string; price: number }[] =
+  SKU_PRICES.map(([place, price]) => ({ ...catalogSkuAt(place), price }));
 
 /** Мелкие отклонения цены по маркетам, %; крупные («Внимание») — в `SPIKES`. */
 const DRIFT = [0, 2, -3, 4, 0, 6, -5, 1, 0] as const;
@@ -113,8 +116,8 @@ export function buildRows(plan: RowsPlan): MockRow[] {
     const stamp = `${addDays(plan.firstDay, offset)}T${String(hour).padStart(2, "0")}:${String(minutes % HOUR_MINUTES).padStart(2, "0")}:00${TASHKENT_OFFSET}`;
     return {
       id: seedId(K_ROW, plan.taskKey * 100 + index),
-      skuId: seedId(K_SKU, index),
-      skuCode: `101010102-${String(index + 1).padStart(5, "0")}`,
+      skuId: sku.id,
+      skuCode: sku.code,
       skuName: sku.name,
       status: rowStatus(plan.status, index, marked, warnings, price === sku.price),
       shelfPrice: marked ? price : null,

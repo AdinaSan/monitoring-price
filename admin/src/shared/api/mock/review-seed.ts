@@ -4,7 +4,10 @@ import type {
   ReviewRowStatus,
   RowHistoryItem,
 } from "../types-review";
+import { catalogSkuAt } from "./catalog-seed";
 import { MOCK_NOW_ISO, seedId } from "./common";
+import { mockOperatorId } from "./operators-seed";
+import { photoDataUri } from "./photo-art";
 import { MOCK_REGIONS } from "./seed";
 
 /** Маркет в проверке в памяти мока (поля как у сервера, плюс кто проверял — для «четырёх глаз»). */
@@ -29,25 +32,24 @@ export interface MockReviewMarket {
 }
 
 const K_TASK = 61;
+const K_REVIEW_PHOTO = 74;
 const K_ROW = 62;
-const K_SKU = 63;
 const K_STORE = 64;
-const K_OPERATOR = 65;
 const TASHKENT = MOCK_REGIONS[0]?.id ?? "";
 const SAMARKAND = MOCK_REGIONS[1]?.id ?? "";
 
-/** SKU мока: название, прошлая и текущая цена (null — не отмечено), статус, предупреждения. */
-const ROWS: readonly [string, number | null, number | null, ReviewRowStatus, boolean][] = [
-  ["Молоко 2,5% 0,9 л", 14_500, 14_900, "entered", false],
-  ["Кефир 1% 0,9 л", 12_000, 12_000, "actual", false],
-  ["Сметана 20% 400 г", 18_900, 32_900, "attention", true],
-  ["Хлеб «Бородинский»", 6_500, 6_500, "office_checked", false],
-  ["Масло сливочное 82% 180 г", 27_000, 129_000, "attention", true],
-  ["Сахар 1 кг", 12_900, 13_200, "entered", false],
-  ["Рис девзира 1 кг", 31_000, null, "not_marked", false],
-  ["Чай чёрный 100 пак.", 24_500, 24_500, "actual", false],
-  ["Вода без газа 1,5 л", 4_790, 4_990, "entered", false],
-  ["Fairy 450 мл", 21_900, 23_400, "rework", false],
+/** SKU мока: место в справочнике (с 1), прошлая и текущая цена (null — не отмечено), статус, предупреждения. */
+const ROWS: readonly [number, number | null, number | null, ReviewRowStatus, boolean][] = [
+  [1, 14_500, 14_900, "entered", false],
+  [2, 12_000, 12_000, "actual", false],
+  [3, 18_900, 32_900, "attention", true],
+  [4, 6_500, 6_500, "office_checked", false],
+  [5, 27_000, 129_000, "attention", true],
+  [6, 12_900, 13_200, "entered", false],
+  [9, 31_000, null, "not_marked", false],
+  [20, 24_500, 24_500, "actual", false],
+  [18, 4_790, 4_990, "entered", false],
+  [22, 21_900, 23_400, "rework", false],
 ];
 
 /** Маркеты: магазин, сеть, регион, статус, передан ли на утверждение, все ли SKU отмечены (Q-51). */
@@ -66,13 +68,28 @@ const OUR_PRICE_FACTOR = 1.04;
 /** Строка, которую оператор не отметил в «неполном» маркете («Рис девзира»). */
 const UNMARKED_INDEX = 6;
 
-const OPERATORS = ["Дилноза Юсупова", "Азиз Каримов", "Шахзод Рахимов"];
+/** Операторы сида (`operators-seed`): ссылка с имени открывает профиль. */
+const OPERATORS = [
+  { id: mockOperatorId(1), full_name: "Дилноза Юсупова" },
+  { id: mockOperatorId(0), full_name: "Азиз Каримов" },
+  { id: mockOperatorId(2), full_name: "Шахзод Рахимов" },
+];
 /** Малика Турсунова (менеджер мока, `m.tursunova`): она проверяла и передала «отправленные» маркеты. */
 export const MOCK_REVIEWER_ID = "0194a1b2-7c3d-7e8f-9a0b-000000000004";
 
+/** Фото ценника отмеченной строки: одна картинка и как миниатюра, и как оригинал. */
+function seedPhoto(
+  market: number,
+  index: number,
+  price: number | null,
+): ReviewRow["photos"][number] {
+  const uri = photoDataUri(market + index, price);
+  return { id: seedId(K_REVIEW_PHOTO, market * 100 + index), url: uri, thumb_url: uri };
+}
+
 function row(market: number, index: number, statusOverride?: ReviewRowStatus): ReviewRow {
-  const [name, previous, price, status, warning] = ROWS[index] ??
-    ROWS[0] ?? ["", null, null, "not_marked", false];
+  const [place, previous, price, status, warning] = ROWS[index] ??
+    ROWS[0] ?? [1, null, null, "not_marked", false];
   const finalStatus = statusOverride ?? status;
   const marked = finalStatus !== "not_marked";
   return {
@@ -80,9 +97,7 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
     version: 2,
     status: finalStatus,
     sku: {
-      id: seedId(K_SKU, index),
-      code: `101010102-${String(index + 1).padStart(5, "0")}`,
-      name,
+      ...catalogSkuAt(place),
       pack_qty: null,
       pack_unit: null,
     },
@@ -107,7 +122,7 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
       marked && previous !== null && price !== null
         ? Math.round(((price - previous) / previous) * 1000) / 10
         : null,
-    photos: [],
+    photos: marked ? [seedPhoto(market, index, price ?? previous)] : [],
     entered_at: marked ? MOCK_NOW_ISO : null,
     reviewed_at: finalStatus === "office_checked" ? MOCK_NOW_ISO : null,
   };
@@ -135,10 +150,7 @@ export function seedReviewMarkets(waveId: string, waveIndex: number): MockReview
       kind: "chain",
       regionId,
       status,
-      operator: {
-        id: seedId(K_OPERATOR, n % OPERATORS.length),
-        full_name: OPERATORS[n % OPERATORS.length] ?? "",
-      },
+      operator: OPERATORS[n % OPERATORS.length] ?? null,
       collectedAt: status === "in_progress" ? null : MOCK_NOW_ISO,
       sentAt: sent ? MOCK_NOW_ISO : null,
       sentBy: sent ? { id: MOCK_REVIEWER_ID, full_name: "Малика Турсунова" } : null,

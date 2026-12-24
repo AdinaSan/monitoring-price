@@ -441,7 +441,7 @@
     "unit_l": "l",
     "unit_pcs": "dona",
     "empty_title": "Maʼlumotnoma hozirça böş",
-    "empty_text": "Tovarlar SAPdan keladi; SAP kodisiz tovarni qölda qöşiş mumkin.",
+    "empty_text": "Maʼlumotnomani xlsx fayl bilan yuklang yoki tovarni qölda qöşing.",
     "foot": "Spetsifikatsiyani brendsiz tovarlar (meva, tuxum, yorma) uçun kategoriya menejeri töldiradi: operator raqobatçida nimaga qaraşi kerak. Ştrixkodsiz tovarni skaner topa olmaydi — operator uni nom böyiça qidirib tanlaydi.",
     "create_title": "SKUni qölda qöşiş",
     "create_description": "SAP kodisiz tovarlar uçun: bozor tovari yoki faqat raqobatçidagi tovar. M-… kodini server beradi.",
@@ -680,7 +680,9 @@
     "prices_tab_priced": "Narxli",
     "prices_tab_missing": "Narxsiz",
     "prices_missing_empty_title": "Barça pozitsiyalarda narx bor",
-    "prices_missing_empty_text": "Dökon narxi hali berilmagan savat pozitsiyalari şu yerda köriladi."
+    "prices_missing_empty_text": "Dökon narxi hali berilmagan savat pozitsiyalari şu yerda köriladi.",
+    "no_our_store": "Bu hududda hali bizning dökonimiz yöq, soliştiradigan narsa yöq. Avval uni «Bizning dökonlar»ga qöşing, keyin şu yerga qayting.",
+    "open_our_stores": "«Bizning dökonlar»ni oçiş"
   },
   "params": {
     "tab_parameters": "Parametrlar",
@@ -1341,7 +1343,14 @@
     "not_eligible_not_operator": "Faqat operatorni biriktiriş mumkin.",
     "not_eligible_disabled": "Operator öçirilgan — biriktirib bölmaydi.",
     "not_eligible_other_region": "Dökon boşqa hududda — şu hudud operatorini biriktiring.",
-    "kind_basket": "Savat operatori"
+    "kind_basket": "Savat operatori",
+    "permanent_hint": "Bu dökonlar operatorga har bir yangi yiğişda beriladi.",
+    "one_time_hint": "Faqat bitta joriy yiğiş uçun. Bir martalik biriktiriş doimiysidan ustun va keyingi yiğişga ötmaydi.",
+    "none_all_assigned": "Qöşadigan dökon yöq: hududlaridagi barça dökonlar unga biriktirilgan.",
+    "none_in_region": "Operator hududlarida hali raqobatçi dökonlari yöq. Ular «Sozlamalar → Raqobatçilar»da qöşiladi.",
+    "none_free": "Böş dökonlar yöq: bu yiğişda hududlaridagi barça dökonlar boşlangan yoki biriktirilgan.",
+    "disabled_title": "Biriktirişlar mavjud emas",
+    "disabled_text": "Operator arxivda, şuning uçun unga dökonlar biriktirilmaydi. Dökon biriktiriş uçun avval uning kiriş huquqini tiklang."
   },
   "bot_settings": {
     "about": "Bot haqida",
@@ -1660,7 +1669,11 @@
     "our_price_none": "yöq",
     "bulk_accepted": "Qabul qilingan qatorlar: {{count}}",
     "approve_market": "Dökonni tasdiqlaş",
-    "hint_ready_approve": "Barça qatorlar tekşirildi. Dökonni tasdiqlang: narxlar indeks va eksportga kiradi."
+    "hint_ready_approve": "Barça qatorlar tekşirildi. Dökonni tasdiqlang: narxlar indeks va eksportga kiradi.",
+    "open_photos_one": "{{count}} ta rasmni oçiş: {{name}}",
+    "open_photos_few": "{{count}} ta rasmni oçiş: {{name}}",
+    "open_photos_many": "{{count}} ta rasmni oçiş: {{name}}",
+    "open_photos_other": "{{count}} ta rasmni oçiş: {{name}}"
   },
   "export_screen": {
     "wave": "Yiğiş",
@@ -1705,7 +1718,18 @@
     "revoke_done": "Havolalar öçirildi",
     "empty_title": "Hozirça eksportlar yöq",
     "empty_text": "Yiğişni tanlab, xlsx yarating — fayl şu yerda paydo böladi.",
-    "failed_note": "Fayl yiğilmadi — «Qayta urinib köriş» tugmasini bosing. Xato takrorlansa, qöllab-quvvatlaşga xabar bering."
+    "failed_note": "Fayl yiğilmadi — «Qayta urinib köriş» tugmasini bosing. Xato takrorlansa, qöllab-quvvatlaşga xabar bering.",
+    "ready_approved": "Tasdiqlangan dökonlar: {{total}} tadan {{approved}} tasi. Faylga faqat ular kiradi.",
+    "ready_draft": "Narxi bor dökonlar: {{total}} tadan {{filled}} tasi. Faylga barça kiritilgan narxlar kiradi.",
+    "empty_approved": "Tasdiqlangan dökonlar: {{total}} tadan 0 tasi — fayl böş bölardi. «Tekşiruv»da dökonlarni tasdiqlang yoki «Barçasi, qoralama sifatida»ni tanlang.",
+    "empty_draft": "Operatorlar hali birorta narx kiritmagan — yuklab oladigan narsa yöq. Birinçi narxlarni kuting yoki boşqa yiğişni tanlang.",
+    "empty_markets": "Bu yiğişda tanlangan hudud dökonlari yöq. Boşqa hudud yoki yiğişni tanlang.",
+    "open_review": "«Tekşiruv»ni oçiş",
+    "error_reason": "Sababi: {{message}}",
+    "photo_temporary_ttl_one": "Fayl yaratilgandan keyin {{count}} kun kirmasdan oçiladi; oldinroq öçiriş mumkin",
+    "photo_temporary_ttl_few": "Fayl yaratilgandan keyin {{count}} kun kirmasdan oçiladi; oldinroq öçiriş mumkin",
+    "photo_temporary_ttl_many": "Fayl yaratilgandan keyin {{count}} kun kirmasdan oçiladi; oldinroq öçiriş mumkin",
+    "photo_temporary_ttl_other": "Fayl yaratilgandan keyin {{count}} kun kirmasdan oçiladi; oldinroq öçiriş mumkin"
   },
   "dashboard_screen": {
     "wave_label": "{{number}}-hafta · {{period}}",
@@ -1801,7 +1825,16 @@
     "checked_today": "qator bugun belgilandi",
     "rows_hint": "Qator — bitta dökondagi bitta mahsulot. Operator narxni kiritsa yoki mahsulot yöqligini körsatsa, u belgilangan hisoblanadi.",
     "tasks_hint": "Topşiriq — bitta yiğişdagi bitta dökon. Dökon ikkita yiğişda qatnaşsa, topşiriq ikkita böladi.",
-    "no_week": "Hali yiğişlar bölmagan, körsatişga maʼlumot yöq."
+    "no_week": "Hali yiğişlar bölmagan, körsatişga maʼlumot yöq.",
+    "setup_title": "Yiğiş boşlanişi uçun sozlaşni yakunlang",
+    "setup_baskets": "Hali savatlar yöq. Savat yarating: qaysi tovarlarni, qaysi raqobatçilarda va qaçon tekşiriş kerak.",
+    "setup_version": "«{{basket}}» savatida tovarlar yöq. Uning faylini yuklang yoki SKU töplamini tanlang.",
+    "setup_competitors": "«{{basket}}» savatida raqobatçilar tanlanmagan.",
+    "setup_stores": "«{{basket}}» savatida narx yiğiladigan dökonlar yöq.",
+    "setup_schedule": "«{{basket}}» savatida yiğiş jadvali yoqilmagan.",
+    "setup_open_baskets": "Savat yaratiş",
+    "setup_open_basket": "Savatni oçiş",
+    "setup_ask": "Buni superadmin sozlaydi — undan şu qadamni yakunlaşni sörang."
   },
   "photos_screen": {
     "view_label": "Körinis",
@@ -1960,10 +1993,10 @@
     "chain_title": "Raqobatçi",
     "by_chain_title": "Raqobatçilar va savatlar böyiça PI · {{number}}-hafta",
     "by_chain_title_empty": "Raqobatçilar va savatlar böyiça PI",
-    "by_chain_legend": "Har bir PI ostida qamrov: savatdagi neçta SKU raqobatçida topilgan; çegara yöq. «—» — raqobatçi savatga kirmaydi.",
+    "by_chain_legend": "Har bir PI ostida qamrov: savatdagi neçta SKU raqobatçida topilgan; çegara yöq. «—» — raqobatçi savatga kirmaydi. «tasdiqlanmagan» — raqobatçi savatda bor, lekin PI hali hisoblanmagan: birorta dökoni tasdiqlanmagan.",
     "not_in_basket": "Raqobatçi savatga kirmaydi",
     "empty_title": "Hozirça indekslar yöq",
-    "empty_text": "Yiğişda narxlar kiritilganda yoki ötgan yiğiş Exceldan yuklanganda PI paydo böladi.",
+    "empty_text": "Yiğiş ötib, «Tekşiruv»da kamida bitta dökon tasdiqlanganda PI paydo böladi. Ötgan yiğişlarni Exceldan yuklaş mumkin.",
     "col_chain": "Raqobatçi",
     "col_sku": "SKU",
     "col_region": "Hudud",
@@ -2000,7 +2033,7 @@
     "report_note": "PI guruh içida xuddi şu formula böyiça hisoblanadi. «Teng» — faqat narx töliq mos kelganda.",
     "compare_line": "arzonroq {{cheaper}} · qimmatroq {{pricier}} · teng {{equal}}",
     "pending_check_one": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi.",
-    "pending_check_other": "Narxi bizdan 2+ barobar farq qiladigan qatorlar ofis tekşiruvini kutmoqda va PIga kirmadi: {{count}}.",
+    "pending_check_other": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi.",
     "median_title": "SKU böyiça bozor medianasi",
     "median_search": "SKU kodi yoki nomi böyiça qidiriş",
     "median_only": "Faqat medianali",
@@ -2048,7 +2081,11 @@
     "rule_median_text": "Kamida 3 raqobatçidan, bozorlar ham kiradi. Medianaga PI — xuddi şu formula böyiça.",
     "read_lt": "Korzinka arzon: 0,91 — bizning savat raqobatçi savatining 91% iga teng",
     "read_eq": "narxlar teng",
-    "read_gt": "Korzinka raqobatçidan qimmat"
+    "read_gt": "Korzinka raqobatçidan qimmat",
+    "awaiting_mark": "tasdiqlanmagan",
+    "awaiting_aria": "PI hali hisoblanmagan: raqobatçining tasdiqlangan dökonlari yöq",
+    "pending_check_few": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi.",
+    "pending_check_many": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi."
   },
   "widgets": {
     "section_title": "Mening vidjetlarim",
@@ -2515,5 +2552,24 @@
     "guide_store_code": "dökonimiz kodi, masalan K097",
     "guide_sap_code": "SKU maʼlumotnomasidagi tovar kodi",
     "guide_purchase_price": "xarid narxi, söm; ustun bölmasa, avvalgi qiymatlar qoladi"
+  },
+  "hints": {
+    "open": "«{{term}}» nimani anglatadi",
+    "pi_title": "PI — narx indeksi",
+    "pi_text": "Savat narxlarini bizda va raqobatçida soliştiradi: tovarni qança köp sotsak, u şunça kuçli taʼsir qiladi. 1,00 — narxlar teng, 0,91 — biz 9% arzonmiz, 1,08 — 8% qimmatmiz.",
+    "anchor_title": "Tayanç dökon",
+    "anchor_text": "Hudud raqobatçilari narxi soliştiriladigan bizning dökon — agar dökonning öz juftligi bölmasa. U savatda har bir hudud uçun alohida tanlanadi.",
+    "version_title": "Savat versiyasi",
+    "version_text": "Savat tarkibi, bizning narxlar va sotuv hajmi bitta sana uçun. Yiğiş özi boşlangan versiyani eslab qoladi, şuning uçun yangi versiya ötgan yiğişlarni özgartirmaydi.",
+    "draft_title": "Qoralama",
+    "draft_text": "Dökon hali tekşirilmagan bölsa ham, barça kiritilgan narxlarni hisoblaydi. Hisobotlar uçun «Rasmiy»ni oling: unda faqat tasdiqlangan dökonlar bor.",
+    "exact_title": "Faqat aniq mosliklar",
+    "exact_text": "Analoglarni olib taşlaydi — raqobatçida bizning tovar bölmaganda operator kiritgan öxşaş tovarlar. PIda faqat aynan öşa tovarlar qoladi.",
+    "median_title": "Mediana",
+    "median_text": "Örtadagi narx: raqobatçilarning yarmida arzonroq, yarmida qimmatroq. Bitta juda baland yoki past narx uni örtaça narxdan farqli ravişda deyarli siljitmaydi.",
+    "how_title": "Qanday hisoblanadi",
+    "how_volume": "Sotuv hajmi — dökonlarimiz qança tovar sotgani. U «Narxlar va sotuvlar» faylidan, savat öz fayli bilan yuklangan bölsa — savat faylidan olinadi.",
+    "how_turnover": "Aylanma = narx × sotuv hajmi. Raqobatçi uçun uning narxi va bizning hajm olinadi: xuddi şu xaridlar unda qança turardi.",
+    "how_index": "PI = bizning aylanma ÷ raqobatçi narxlaridagi aylanma. Faqat raqobatçida topilgan tovarlar hisoblanadi."
   }
 }

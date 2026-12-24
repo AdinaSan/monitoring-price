@@ -1,6 +1,8 @@
 import { cn } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import {
+  ChainName,
   deviationTone,
   formatContribution,
   formatDeviation,
@@ -24,9 +26,11 @@ export function ContributionsCards({ items, labels, withVolume }: ContributionsV
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-body-strong break-words">{item.sku.name}</p>
+              <p className="text-body-strong break-words">
+                <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>
+              </p>
               <p className="text-label text-text-secondary">
-                {labels.chain(item.chain_id)} · {labels.region(item.region_id)}
+                <ChainName id={item.chain_id} labels={labels} /> · {labels.region(item.region_id)}
               </p>
             </div>
             <span

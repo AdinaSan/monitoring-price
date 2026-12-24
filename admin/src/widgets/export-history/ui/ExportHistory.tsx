@@ -12,7 +12,7 @@ import { ExportTable } from "./ExportTable";
 type ExportHistoryProps = Omit<ParamsContext, "t">;
 
 /** «История выгрузок»: свои выгрузки (у суперадмина — все), новые первыми; пока собирается — опрос. */
-export function ExportHistory({ waveLabel, regionLabel }: ExportHistoryProps) {
+export function ExportHistory({ waveLabel, basketOf, regionLabel }: ExportHistoryProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const jobs = useExports();
@@ -36,7 +36,14 @@ export function ExportHistory({ waveLabel, regionLabel }: ExportHistoryProps) {
         emptyText={t("export_screen.empty_text")}
         emptyAction={null}
       >
-        {(items) => <List jobs={items} params={params} onRevoke={setRevoking} />}
+        {(items) => (
+          <List
+            jobs={items}
+            params={params}
+            basketOf={(job) => basketOf(job.wave_id)}
+            onRevoke={setRevoking}
+          />
+        )}
       </ListState>
       <ConfirmAction
         open={revoking !== null}

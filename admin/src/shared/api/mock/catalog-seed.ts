@@ -121,3 +121,12 @@ export function seedSkus(categories: readonly Category[]): Sku[] {
   }
   return skus;
 }
+
+const CATALOG = seedSkus(seedCategories());
+
+/** Id, код и название SKU справочника по его месту (с 1) — для миров мока, которые ссылаются на товар. */
+export function catalogSkuAt(place: number): Pick<Sku, "id" | "code" | "name"> {
+  const sku = CATALOG[place - 1];
+  if (!sku) throw new Error(`В справочнике мока нет SKU №${String(place)}`);
+  return { id: sku.id, code: sku.code, name: sku.name };
+}

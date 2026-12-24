@@ -101,4 +101,24 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await expect(page.getByText(t("indexes.history_deleted"))).toBeVisible();
     await expect(loaded).toHaveCount(0);
   });
+
+  test("сеть ведёт к своему конкуренту; «Как считается» и подсказка объясняют PI", async ({
+    page,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/indexes");
+    await page.getByRole("button", { name: t("hints.how_title") }).click();
+    await expect(page.getByText(t("hints.how_volume"))).toBeVisible();
+
+    await page
+      .getByRole("button", { name: t("hints.open", { term: t("hints.draft_title") }) })
+      .click();
+    await expect(page.getByRole("dialog").getByText(t("hints.draft_text"))).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    const chain = page.getByRole("link", { name: "Сеть А", exact: true }).first();
+    await chain.click();
+    await expect(page).toHaveURL(/\/settings\/competitors\?/);
+    await expect(page.getByRole("button", { name: /^Сеть А/, expanded: true })).toBeVisible();
+  });
 });

@@ -2,6 +2,7 @@ export {
   exportKeys,
   useCreateExport,
   useDownloadExport,
+  useExportPreview,
   useExports,
   useRetryExport,
   useRevokeExportLinks,

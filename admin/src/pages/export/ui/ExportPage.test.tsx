@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { RequireAuth } from "@/app/router/guards";
 import type { ExportStatus } from "@/shared/api";
+import { reviewPath } from "@/shared/config/routes";
 import { i18n } from "@/shared/i18n";
 import { currentTestAdminApi } from "@/test/api-double";
 import { renderRoutes } from "@/test/render";
@@ -99,5 +100,42 @@ describe("ExportPage: выгрузка xlsx (AD-5.08)", () => {
     const [blob, fileName] = vi.mocked(saveBlob).mock.calls[0] ?? [];
     expect(blob).toBeInstanceOf(Blob);
     expect(fileName).toMatch(/\.xlsx$/);
+  });
+
+  it("говорит, сколько маркетов утверждено; пустую выгрузку не даёт начать и объясняет почему", async () => {
+    await signIn("r.saidov");
+    const preview = vi.spyOn(currentTestAdminApi(), "previewExport").mockResolvedValue({
+      markets_total: 6,
+      markets_approved: 0,
+      markets_with_prices: 4,
+      temporary_link_ttl_days: 30,
+    });
+    renderExport();
+    const user = userEvent.setup();
+    const button = await screen.findByRole("button", { name: i18n.t("export_screen.generate") });
+    await waitFor(() => expect(button).toBeDisabled());
+    expect(button).toHaveAccessibleDescription(
+      i18n.t("export_screen.empty_approved", { total: "6" }),
+    );
+    expect(screen.getByRole("link", { name: i18n.t("export_screen.open_review") })).toHaveAttribute(
+      "href",
+      reviewPath(preview.mock.calls.at(-1)?.[0].wave_id ?? ""),
+    );
+
+    await user.click(screen.getByRole("radio", { name: i18n.t("export_screen.scope_draft") }));
+    expect(button).toBeEnabled();
+    expect(button).toHaveAccessibleDescription(
+      i18n.t("export_screen.ready_draft", { filled: "4", total: "6" }),
+    );
+    expect(
+      screen.getByText(i18n.t("export_screen.photo_temporary_ttl", { count: 30 })),
+    ).toBeInTheDocument();
+  });
+
+  it("причина ошибки написана в строке, а не в подсказке при наведении", async () => {
+    await signIn("r.saidov");
+    renderExport();
+    const failed = await rowWithStatus("failed");
+    expect(within(failed).getByText(/^Причина: Выгружать нечего/)).toBeVisible();
   });
 });

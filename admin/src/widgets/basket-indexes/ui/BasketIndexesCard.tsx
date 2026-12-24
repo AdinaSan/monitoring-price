@@ -2,7 +2,7 @@ import { appIcons, Card, CardHeader, CardTitle, EmptyState, useIsMobile } from "
 import { useTranslation } from "react-i18next";
 import { SourceTag, useIndexLabels } from "@/entities/price-index";
 import type { BasketIndexes } from "@/shared/api";
-import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
+import { QueryErrorState, RowsSkeleton, TermHint, TurnoverHint } from "@/shared/ui";
 import { indexMatrix } from "../model/index-matrix";
 import { BasketIndexesCards } from "./BasketIndexesCards";
 import { BasketIndexesTable } from "./BasketIndexesTable";
@@ -25,7 +25,9 @@ export function BasketIndexesCard({
 }: BasketIndexesCardProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
-  const labels = useIndexLabels(data?.items.map((item) => item.chain_id) ?? []);
+  const labels = useIndexLabels(
+    data ? [...data.items, ...data.awaiting_approval].map((item) => item.chain_id) : [],
+  );
   const View = isMobile ? BasketIndexesCards : BasketIndexesTable;
 
   let body;
@@ -47,15 +49,19 @@ export function BasketIndexesCard({
   return (
     <Card aria-labelledby="indexes-by-chain">
       <CardHeader>
-        <CardTitle id="indexes-by-chain">
-          {data?.number
-            ? t("indexes.by_chain_title", { number: data.number })
-            : t("indexes.by_chain_title_empty")}
-        </CardTitle>
+        <div className="flex min-w-0 items-center gap-1">
+          <CardTitle id="indexes-by-chain">
+            {data?.number
+              ? t("indexes.by_chain_title", { number: data.number })
+              : t("indexes.by_chain_title_empty")}
+          </CardTitle>
+          <TermHint term="pi" />
+        </div>
         {draft ? <SourceTag kind="draft" /> : null}
       </CardHeader>
       {body}
       <p className="text-label text-text-secondary">{t("indexes.by_chain_legend")}</p>
+      <TurnoverHint />
     </Card>
   );
 }

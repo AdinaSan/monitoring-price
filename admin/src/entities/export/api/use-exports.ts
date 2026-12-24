@@ -1,9 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminApi, EXPORT_PENDING, type CreateExportRequest, type ExportJob } from "@/shared/api";
+import {
+  adminApi,
+  EXPORT_PENDING,
+  type CreateExportRequest,
+  type ExportJob,
+  type ExportPreviewQuery,
+} from "@/shared/api";
 import { saveBlob } from "@/shared/lib/download";
 
 export const exportKeys = {
   all: ["exports"] as const,
+  preview: (query: ExportPreviewQuery) => ["exports", "preview", query] as const,
 };
 
 /** Как часто перечитывать историю, пока хоть одна выгрузка в очереди или собирается. */
@@ -19,6 +26,15 @@ export function useExports() {
     queryKey: exportKeys.all,
     queryFn: () => adminApi.listExports(),
     refetchInterval: (query) => (hasPending(query.state.data) ? PENDING_POLL_MS : false),
+  });
+}
+
+/** Что попадёт в файл до его создания (`GET /admin/exports/preview`); без сбора не спрашиваем. */
+export function useExportPreview(query: ExportPreviewQuery) {
+  return useQuery({
+    queryKey: exportKeys.preview(query),
+    queryFn: () => adminApi.previewExport(query),
+    enabled: query.wave_id !== "",
   });
 }
 

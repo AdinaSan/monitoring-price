@@ -1,8 +1,9 @@
 import { Table, TableBody, TableCard, TableCell, TableHead, TableHeader, TableRow } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { PiValue, SourceTag, type IndexLabels } from "@/entities/price-index";
-import { EMPTY_VALUE } from "@/shared/lib/format-values";
+import { BasketLink } from "@/entities/link";
+import { ChainName, SourceTag, type IndexLabels } from "@/entities/price-index";
 import type { MatrixColumn, MatrixRow } from "../model/index-matrix";
+import { MatrixCellValue } from "./MatrixCellValue";
 
 export interface MatrixViewProps {
   columns: readonly MatrixColumn[];
@@ -22,7 +23,9 @@ export function BasketIndexesTable({ columns, rows, labels }: MatrixViewProps) {
             {columns.map((column) => (
               <TableHead key={column.basketId} numeric>
                 <span className="flex flex-col items-end gap-1">
-                  {labels.basket(column.basketId)}
+                  <BasketLink basketId={column.basketId}>
+                    {labels.basket(column.basketId)}
+                  </BasketLink>
                   {column.imported ? <SourceTag kind="imported" /> : null}
                 </span>
               </TableHead>
@@ -32,21 +35,12 @@ export function BasketIndexesTable({ columns, rows, labels }: MatrixViewProps) {
         <TableBody>
           {rows.map((row) => (
             <TableRow key={row.chainId ?? ""}>
-              <TableCell className="text-body-strong">{labels.chain(row.chainId)}</TableCell>
+              <TableCell className="text-body-strong">
+                <ChainName id={row.chainId} labels={labels} />
+              </TableCell>
               {row.cells.map((cell, index) => (
                 <TableCell key={columns[index]?.basketId ?? index} numeric className="align-top">
-                  {cell ? (
-                    <PiValue
-                      pi={cell.pi}
-                      found={cell.found}
-                      total={cell.total}
-                      analogShare={cell.analog_share}
-                    />
-                  ) : (
-                    <span className="text-text-secondary" aria-label={t("indexes.not_in_basket")}>
-                      {EMPTY_VALUE}
-                    </span>
-                  )}
+                  <MatrixCellValue cell={cell} />
                 </TableCell>
               ))}
             </TableRow>

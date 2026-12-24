@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { BasketLink } from "@/entities/link";
 import type { IndexLabels } from "@/entities/price-index";
 import type { HistoryWave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
@@ -75,7 +76,9 @@ export function HistoryWavesTable({ waves, labels, onDelete }: HistoryViewProps)
                   {shortDate(wave.starts_at, locale)}
                 </span>
               </TableCell>
-              <TableCell>{labels.basket(wave.basket_id)}</TableCell>
+              <TableCell>
+                <BasketLink basketId={wave.basket_id}>{labels.basket(wave.basket_id)}</BasketLink>
+              </TableCell>
               <TableCell>{labels.region(wave.region_id)}</TableCell>
               <TableCell className="max-w-64 break-words">{wave.file_name}</TableCell>
               <TableCell className="whitespace-nowrap tnum">
@@ -106,7 +109,8 @@ export function HistoryWavesCards({ waves, labels, onDelete }: HistoryViewProps)
           className="flex flex-col gap-2 rounded-card border border-border bg-surface-1 p-4"
         >
           <p className="text-body-strong">
-            {t("indexes.wave_number", { number: wave.number })} · {labels.basket(wave.basket_id)}
+            {t("indexes.wave_number", { number: wave.number })} ·{" "}
+            <BasketLink basketId={wave.basket_id}>{labels.basket(wave.basket_id)}</BasketLink>
           </p>
           <p className="text-label text-text-secondary">
             {labels.region(wave.region_id)} · {shortDate(wave.starts_at, locale)}

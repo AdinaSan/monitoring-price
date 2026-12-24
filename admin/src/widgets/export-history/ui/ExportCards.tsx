@@ -2,12 +2,13 @@ import { Card } from "@pm/ui";
 import { ExportStatusTag } from "@/entities/export";
 import { dateTime } from "@/shared/lib/format-values";
 import { useLocale } from "@/shared/i18n";
+import { ExportBasket } from "./ExportBasket";
 import { ExportJobActions } from "./ExportJobActions";
 import { ExportJobNote } from "./ExportJobNote";
 import type { ExportListProps } from "./ExportTable";
 
 /** История выгрузок на телефоне: карточки вместо таблицы. */
-export function ExportCards({ jobs, params, onRevoke }: ExportListProps) {
+export function ExportCards({ jobs, params, basketOf, onRevoke }: ExportListProps) {
   const { locale } = useLocale();
   return (
     <ul className="flex flex-col gap-3">
@@ -22,6 +23,7 @@ export function ExportCards({ jobs, params, onRevoke }: ExportListProps) {
               <ExportStatusTag status={job.status} />
             </div>
             <p className="text-body break-words">{params(job)}</p>
+            <ExportBasket basket={basketOf(job)} />
             <ExportJobNote job={job} />
             <ExportJobActions job={job} onRevoke={onRevoke} />
           </Card>

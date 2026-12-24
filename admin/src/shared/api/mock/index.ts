@@ -138,7 +138,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createAssignmentHandlers(ctx, baskets, locations),
     ...createNotificationHandlers(ctx),
     ...createReviewHandlers(ctx, baskets),
-    ...createExportHandlers(ctx, baskets),
+    ...createExportHandlers(ctx, baskets, world),
     ...createDashboardHandlers(ctx, world),
     ...createPhotoHandlers(ctx, world),
     ...createIndexesMock(ctx, baskets, locations),

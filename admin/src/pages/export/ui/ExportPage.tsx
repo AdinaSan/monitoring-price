@@ -24,6 +24,7 @@ export function ExportPage() {
     const wave = waveList.find((item) => item.id === waveId);
     return wave ? label(wave) : "";
   };
+  const basketOf = (waveId: string) => waveList.find((item) => item.id === waveId)?.basket ?? null;
   const regionLabel = (regionId: string) => {
     const region = regions.data?.find((item) => item.id === regionId);
     return region ? regionName(region, locale) : "";
@@ -36,7 +37,7 @@ export function ExportPage() {
         <QueryErrorState error={waves.error} onRetry={() => void waves.refetch()} />
       ) : null}
       <CreateExportForm waves={waveList} wavesPending={waves.isPending} waveLabel={label} />
-      <ExportHistory waveLabel={waveLabel} regionLabel={regionLabel} />
+      <ExportHistory waveLabel={waveLabel} basketOf={basketOf} regionLabel={regionLabel} />
     </div>
   );
 }

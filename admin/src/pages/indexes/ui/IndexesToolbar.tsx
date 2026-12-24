@@ -5,6 +5,7 @@ import { RecalculatePiButton } from "@/features/recalculate-pi";
 import { useLocale } from "@/shared/i18n";
 import { wavePeriod } from "@/shared/lib/format-values";
 import { WEEK_LATEST, weekValue } from "../model/index-params";
+import { TermHint } from "@/shared/ui";
 import type { IndexPageState } from "../model/use-index-page";
 
 type Mode = "official" | "draft";
@@ -61,18 +62,24 @@ export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
           onValueChange={(basket) => update({ basket })}
         />
       ) : null}
-      <Segment
-        aria-label={t("indexes.mode_title")}
-        layout="block"
-        className="md:inline-flex"
-        options={modes}
-        value={params.draft ? "draft" : "official"}
-        onValueChange={(mode) => update({ draft: mode === "draft" })}
-      />
-      <label className="flex min-h-tap items-center gap-2 text-body">
-        <Switch checked={params.exact} onCheckedChange={(exact) => update({ exact })} />
-        {t("indexes.exact_only")}
-      </label>
+      <div className="flex items-center gap-1">
+        <Segment
+          aria-label={t("indexes.mode_title")}
+          layout="block"
+          className="min-w-0 flex-1 md:inline-flex"
+          options={modes}
+          value={params.draft ? "draft" : "official"}
+          onValueChange={(mode) => update({ draft: mode === "draft" })}
+        />
+        <TermHint term="draft" />
+      </div>
+      <div className="flex items-center gap-1">
+        <label className="flex min-h-tap items-center gap-2 text-body">
+          <Switch checked={params.exact} onCheckedChange={(exact) => update({ exact })} />
+          {t("indexes.exact_only")}
+        </label>
+        <TermHint term="exact" />
+      </div>
       {wave?.source === "collected" ? (
         <div className="md:ml-auto">
           <RecalculatePiButton

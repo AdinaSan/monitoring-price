@@ -1,5 +1,6 @@
 import { appIcons, Icon } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { TermHint } from "@/shared/ui";
 
 /** Правила расчёта PI (Q-41) — по порядку карточек. */
 const RULES = [
@@ -43,7 +44,11 @@ export function IndexMethodCard({ formula, version }: IndexMethodCardProps) {
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {RULES.map((rule) => (
             <li key={rule} className="flex flex-col gap-1 rounded-card bg-surface-2 px-3 py-3">
-              <b className="text-body-strong">{t(`indexes.rule_${rule}`)}</b>
+              <div className="flex items-center justify-between gap-1">
+                <b className="text-body-strong">{t(`indexes.rule_${rule}`)}</b>
+                {rule === "our" ? <TermHint term="anchor" /> : null}
+                {rule === "weight" ? <TermHint term="version" /> : null}
+              </div>
               <span className="text-label text-text-secondary">
                 {t(`indexes.rule_${rule}_text`)}
               </span>

@@ -28,3 +28,4 @@ export { useIndexLabels, type IndexLabels } from "./model/use-index-labels";
 export { PiValue } from "./ui/PiValue";
 export { SourceTag } from "./ui/SourceTag";
 export { ALL_CHAINS, ChainSelect } from "./ui/ChainSelect";
+export { ChainName } from "./ui/ChainName";

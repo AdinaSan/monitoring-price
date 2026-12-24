@@ -12,6 +12,8 @@ const BASKETS_PAGE = 100;
 /** Подписи строк индексов: API отдаёт id сетей, корзин, категорий и регионов, а экран показывает названия. */
 export interface IndexLabels {
   chain: (id: string | null) => string;
+  /** Известно ли название сети: только тогда по нему можно искать в «Конкурентах». */
+  hasChain: (id: string | null) => boolean;
   basket: (id: string) => string;
   /** Короткий код корзины: «KVI». */
   basketCode: (id: string) => string;
@@ -49,6 +51,7 @@ export function useIndexLabels(
     const unknown = t("indexes.unknown");
     return {
       chain: (id) => (id === null ? unknown : (chainNames.get(id) ?? unknown)),
+      hasChain: (id) => id !== null && chainNames.has(id),
       basket: (id) => basketNames.get(id) ?? unknown,
       basketCode: (id) => basketCodes.get(id) ?? unknown,
       category: (id) =>

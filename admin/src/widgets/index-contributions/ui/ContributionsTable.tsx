@@ -9,7 +9,9 @@ import {
   TableRow,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import {
+  ChainName,
   deviationTone,
   formatContribution,
   formatDeviation,
@@ -51,11 +53,15 @@ export function ContributionsTable({ items, labels, withVolume }: ContributionsV
           {items.map((item) => (
             <TableRow key={`${item.sku.id}-${item.chain_id}-${item.region_id}`}>
               <TableCell className="max-w-72">
-                <span className="block text-body-strong break-words">{item.sku.name}</span>
+                <span className="block text-body-strong break-words">
+                  <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>
+                </span>
                 <span className="block text-label text-text-secondary tnum">{item.sku.code}</span>
               </TableCell>
               <TableCell>
-                <span className="block">{labels.chain(item.chain_id)}</span>
+                <span className="block">
+                  <ChainName id={item.chain_id} labels={labels} />
+                </span>
                 <span className="block text-label text-text-secondary">
                   {labels.region(item.region_id)}
                 </span>

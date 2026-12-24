@@ -1,5 +1,12 @@
 import type { AdminApi } from "../admin-api";
-import type { BasketIndexItem, IndexItem, IndexSlice, TrendItem, TrendPoint } from "../types";
+import type {
+  BasketIndexAwaiting,
+  BasketIndexItem,
+  IndexItem,
+  IndexSlice,
+  TrendItem,
+  TrendPoint,
+} from "../types";
 import { coverage, groupBy, pendingCount, priceCompare } from "./indexes-calc";
 import type { IndexRow, MockIndexWave } from "./indexes-state";
 import {
@@ -82,15 +89,24 @@ export function createIndexHandlers(world: IndexesWorld): IndexHandlers {
         : [];
       const byBasket = groupBy(waves, (item) => item.wave.basket_id);
       const shownIds: string[] = [];
+      const awaiting: BasketIndexAwaiting[] = [];
       const items = [...byBasket.entries()].flatMap(([basketId, basketWaves]) => {
         const {
-          rows,
+          rows: weekRows,
           shown,
           waves: used,
         } = representWeek(basketWaves, mode, (item) =>
           visibleRows(world, item, user, query.region_id),
         );
         shownIds.push(...used.map((item) => item.wave.id));
+        // Официальный PI видит только утверждённые маркеты: сеть без них — в `awaiting_approval`.
+        const rows = mode.official ? weekRows.filter((row) => row.approved) : weekRows;
+        const counted = new Set(rows.map((row) => row.chainId));
+        for (const [chainId, chainRows] of groupBy(weekRows, (row) => row.chainId)) {
+          if (counted.has(chainId)) continue;
+          const markets = new Set(chainRows.map((row) => row.regionId)).size;
+          awaiting.push({ basket_id: basketId, chain_id: chainId, markets });
+        }
         return [...groupBy(rows, (row) => row.chainId).entries()].map(
           ([chainId, chainRows]): BasketIndexItem => ({
             basket_id: basketId,
@@ -112,6 +128,7 @@ export function createIndexHandlers(world: IndexesWorld): IndexHandlers {
         waves: waves.map((item) => item.wave),
         shown_wave_ids: shownIds,
         items,
+        awaiting_approval: awaiting,
       };
     },
     getIndexReport: async (query) => {

@@ -63,3 +63,13 @@ export const indexesHistoryPath = `${ROUTES.indexes}?tab=history`;
 
 /** Статья раздела «Обучение». */
 export const helpPath = (slug: string): string => `${ROUTES.help}/${slug}`;
+
+/** Параметр адреса справочника SKU: открыть карточку этого товара. */
+export const SKU_PARAM = "sku";
+export const skuPath = (id: string): string =>
+  `${ROUTES.settingsSkus}?${new URLSearchParams({ [SKU_PARAM]: id }).toString()}`;
+
+/** Параметр адреса «Конкурентов»: начальный поиск — по названию сети, базара или маркета. */
+export const COMPETITOR_PARAM = "q";
+export const competitorPath = (name: string): string =>
+  `${ROUTES.settingsCompetitors}?${new URLSearchParams({ [COMPETITOR_PARAM]: name }).toString()}`;

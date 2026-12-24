@@ -441,7 +441,7 @@
     "unit_l": "l",
     "unit_pcs": "pcs",
     "empty_title": "The catalogue is empty",
-    "empty_text": "Products come from SAP; a product without a SAP code can be added manually.",
+    "empty_text": "Upload the catalogue as an xlsx file or add an item manually.",
     "foot": "The category manager fills in the specification for products without a brand (fruit, eggs, cereals): what the operator should look for at a competitor. The scanner cannot find a product without a barcode — the operator picks it by name.",
     "create_title": "Add SKU manually",
     "create_description": "For products without a SAP code: a bazaar product or one that only a competitor sells. The server assigns the M-… code.",
@@ -680,7 +680,9 @@
     "prices_tab_priced": "With price",
     "prices_tab_missing": "Without price",
     "prices_missing_empty_title": "Every item has a price",
-    "prices_missing_empty_text": "Basket items that have no store price yet appear here."
+    "prices_missing_empty_text": "Basket items that have no store price yet appear here.",
+    "no_our_store": "We have no store in this region yet, so there is nothing to compare with. Add one in Our stores first, then come back here.",
+    "open_our_stores": "Open Our stores"
   },
   "params": {
     "tab_parameters": "Parameters",
@@ -1341,7 +1343,14 @@
     "not_eligible_not_operator": "Only an operator can be assigned.",
     "not_eligible_disabled": "The operator is disabled and cannot be assigned.",
     "not_eligible_other_region": "The market is in another region — assign an operator of that region.",
-    "kind_basket": "Basket operator"
+    "kind_basket": "Basket operator",
+    "permanent_hint": "The operator gets these markets in every new collection.",
+    "one_time_hint": "For one current collection only. It overrides the permanent assignment and does not carry over to the next collection.",
+    "none_all_assigned": "Nothing to add: all markets of the operator’s regions are already assigned to them.",
+    "none_in_region": "The operator’s regions have no competitor markets yet. They are added in Settings → Competitors.",
+    "none_free": "No free markets: every market of the operator’s regions in this collection is already started or assigned.",
+    "disabled_title": "Assignments are unavailable",
+    "disabled_text": "The operator is in the archive, so no markets are assigned to them. Restore their access first to assign markets."
   },
   "bot_settings": {
     "about": "About the bot",
@@ -1660,7 +1669,11 @@
     "our_price_none": "none",
     "bulk_accepted": "Rows accepted: {{count}}",
     "approve_market": "Approve the store",
-    "hint_ready_approve": "All rows are checked. Approve the store: its prices will go to the index and the export."
+    "hint_ready_approve": "All rows are checked. Approve the store: its prices will go to the index and the export.",
+    "open_photos_one": "Open {{count}} photo: {{name}}",
+    "open_photos_few": "Open {{count}} photos: {{name}}",
+    "open_photos_many": "Open {{count}} photos: {{name}}",
+    "open_photos_other": "Open {{count}} photos: {{name}}"
   },
   "export_screen": {
     "wave": "Collection",
@@ -1705,7 +1718,18 @@
     "revoke_done": "Links revoked",
     "empty_title": "No exports yet",
     "empty_text": "Choose a collection and generate an xlsx — the file will appear here.",
-    "failed_note": "The file couldn’t be built — press “Retry”. If it fails again, contact support."
+    "failed_note": "The file couldn’t be built — press “Retry”. If it fails again, contact support.",
+    "ready_approved": "Stores approved: {{approved}} of {{total}}. Only they go into the file.",
+    "ready_draft": "Stores with prices: {{filled}} of {{total}}. Every price entered goes into the file.",
+    "empty_approved": "Stores approved: 0 of {{total}} — the file would be empty. Approve stores in Review or choose “All, as a draft”.",
+    "empty_draft": "Operators have not entered any prices yet, so there is nothing to export. Wait for the first prices or choose another collection.",
+    "empty_markets": "This collection has no stores in the chosen region. Choose another region or collection.",
+    "open_review": "Open Review",
+    "error_reason": "Reason: {{message}}",
+    "photo_temporary_ttl_one": "Open without signing in for {{count}} day after the file is created; can be revoked early",
+    "photo_temporary_ttl_few": "Open without signing in for {{count}} days after the file is created; can be revoked early",
+    "photo_temporary_ttl_many": "Open without signing in for {{count}} days after the file is created; can be revoked early",
+    "photo_temporary_ttl_other": "Open without signing in for {{count}} days after the file is created; can be revoked early"
   },
   "dashboard_screen": {
     "wave_label": "Week {{number}} · {{period}}",
@@ -1801,7 +1825,16 @@
     "checked_today": "rows marked today",
     "rows_hint": "A row is one product in one store. It is marked once the operator enters a price or reports the product is missing.",
     "tasks_hint": "A task is one store in one collection. A store that takes part in two collections has two tasks.",
-    "no_week": "There have been no collections yet, so there is nothing to show."
+    "no_week": "There have been no collections yet, so there is nothing to show.",
+    "setup_title": "Finish the setup to start a collection",
+    "setup_baskets": "There are no baskets yet. Create one: which items to check, at which competitors and when.",
+    "setup_version": "Basket “{{basket}}” has no items. Upload its file or choose an SKU set.",
+    "setup_competitors": "Basket “{{basket}}” has no competitors selected.",
+    "setup_stores": "Basket “{{basket}}” has no stores to collect prices in.",
+    "setup_schedule": "Basket “{{basket}}” has no collection schedule turned on.",
+    "setup_open_baskets": "Create a basket",
+    "setup_open_basket": "Open the basket",
+    "setup_ask": "A superadmin sets this up — ask them to finish this step."
   },
   "photos_screen": {
     "view_label": "View",
@@ -1960,10 +1993,10 @@
     "chain_title": "Competitor",
     "by_chain_title": "PI by competitor and basket · week {{number}}",
     "by_chain_title_empty": "PI by competitor and basket",
-    "by_chain_legend": "Under each PI is its coverage: how many basket SKUs were found at the competitor; there is no threshold. “—” means the competitor is not in the basket.",
+    "by_chain_legend": "Under each PI is its coverage: how many basket SKUs were found at the competitor; there is no threshold. “—” means the competitor is not in the basket. “not approved” means the competitor is in the basket, but its PI is not calculated yet: none of its stores is approved.",
     "not_in_basket": "The competitor is not in the basket",
     "empty_title": "No indexes yet",
-    "empty_text": "The PI appears once prices are entered in a collection or a past collection is loaded from Excel.",
+    "empty_text": "The PI appears after a collection runs and at least one store is approved in Review. Past collections can be loaded from Excel.",
     "col_chain": "Competitor",
     "col_sku": "SKU",
     "col_region": "Region",
@@ -2048,7 +2081,11 @@
     "rule_median_text": "Needs at least 3 competitors, bazaars included. The PI to median uses the same formula.",
     "read_lt": "Korzinka is cheaper: 0.91 means our basket costs 91% of the competitor’s",
     "read_eq": "prices are equal",
-    "read_gt": "Korzinka is pricier than the competitor"
+    "read_gt": "Korzinka is pricier than the competitor",
+    "awaiting_mark": "not approved",
+    "awaiting_aria": "PI is not calculated yet: the competitor has no approved stores",
+    "pending_check_few": "{{count}} rows priced 2+ times away from ours are waiting for an office check and are not in the PI.",
+    "pending_check_many": "{{count}} rows priced 2+ times away from ours are waiting for an office check and are not in the PI."
   },
   "widgets": {
     "section_title": "My widgets",
@@ -2515,5 +2552,24 @@
     "guide_store_code": "our store code, for example K097",
     "guide_sap_code": "product code from the SKU catalogue",
     "guide_purchase_price": "purchase price, UZS; without the column the recorded values stay"
+  },
+  "hints": {
+    "open": "What “{{term}}” means",
+    "pi_title": "PI — price index",
+    "pi_text": "Compares basket prices at our stores and at a competitor: the more we sell of an item, the more it counts. 1.00 means equal prices, 0.91 means we are 9% cheaper, 1.08 means 8% pricier.",
+    "anchor_title": "Anchor store",
+    "anchor_text": "Our store whose prices the region’s competitors are compared with when a store has no paired store of its own. It is chosen in the basket, separately for each region.",
+    "version_title": "Basket version",
+    "version_text": "The basket items, our prices and sales volume on one date. A collection keeps the version it started with, so a new version does not change past collections.",
+    "draft_title": "Draft",
+    "draft_text": "Counts every price entered, even if the store is not reviewed yet. Use “Official” for reports: it only includes approved stores.",
+    "exact_title": "Exact matches only",
+    "exact_text": "Removes substitutes — similar items the operator entered when the competitor did not have ours. Only the same items stay in the PI.",
+    "median_title": "Median",
+    "median_text": "The price in the middle: half of the competitors are cheaper, half are pricier. Unlike the average, one very high or low price hardly moves it.",
+    "how_title": "How it is calculated",
+    "how_volume": "Sales volume is how much of the item our stores sold. It comes from the “Prices and sales” file or, if the basket was loaded from its own file, from the basket file.",
+    "how_turnover": "Turnover = price × sales volume. For a competitor we take its price and our volume: what the same purchases would cost there.",
+    "how_index": "PI = our turnover ÷ turnover at the competitor’s prices. Only items found at the competitor count."
   }
 }
