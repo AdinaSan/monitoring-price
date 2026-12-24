@@ -34,6 +34,17 @@ export enum ProductGroup {
   Fresh = 'fresh',
 }
 
+/**
+ * Набор, в который входит SKU (Q-61): метка в справочнике, по которой собирается состав регулярной
+ * корзины. Один SKU может входить в несколько наборов.
+ */
+export enum SkuSet {
+  Kvi = 'kvi',
+  Skvi = 'skvi',
+  Top = 'top',
+  FirstPrice = 'first_price',
+}
+
 /** Источник карточки SKU (ТЗ, раздел 9). */
 export enum SkuSource {
   /** Синхронизация с SAP (этап 2). */

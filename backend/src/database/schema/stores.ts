@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  boolean,
   check,
   index,
   pgTable,
@@ -23,6 +24,11 @@ export const chains = pgTable(
     ...archivableColumns(),
     name: text().notNull(),
     kind: chainKindEnum().notNull(),
+    /**
+     * В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе»
+     * не действует, каждый маркет сети собирается и выбирается в корзину отдельно.
+     */
+    pricesDiffer: boolean().notNull().default(false),
   },
   (t) => [
     uniqueIndex('chains_name_active_uq')

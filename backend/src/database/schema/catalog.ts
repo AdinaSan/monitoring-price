@@ -13,7 +13,12 @@ import { SkuSource } from '../../common/enums';
 import { quantity } from './columns.helpers';
 import { MANUAL_SKU_CODE_PREFIX, sqlText } from './constraints';
 import { archivableColumns } from './entity-columns';
-import { packUnitEnum, productGroupEnum, skuSourceEnum } from './enums';
+import {
+  packUnitEnum,
+  productGroupEnum,
+  skuSetEnum,
+  skuSourceEnum,
+} from './enums';
 
 /**
  * Категории товаров (ТЗ, раздел 9): код SAP, название, группа для разрезов PI.
@@ -60,11 +65,17 @@ export const skus = pgTable(
     ean: text(),
     /** Номер категории (колонка «КМ» в Excel, ответ заказчика 23.12.2026). */
     kmNumber: integer(),
+    /** Наборы SKU (колонка «Набор»: KVI, SKVI, TOP, First Price) — состав регулярных корзин (Q-61). */
+    sets: skuSetEnum()
+      .array()
+      .notNull()
+      .default(sql`'{}'`),
   },
   (t) => [
     uniqueIndex('skus_code_uq').on(t.code),
     index('skus_category_idx').on(t.categoryId),
     index('skus_ean_idx').on(t.ean),
+    index('skus_sets_idx').using('gin', t.sets),
     check(
       'skus_manual_code_chk',
       sql`(${t.source} = ${sqlText(SkuSource.Manual)}) = (${t.code} like ${sqlText(`${MANUAL_SKU_CODE_PREFIX}%`)})`,

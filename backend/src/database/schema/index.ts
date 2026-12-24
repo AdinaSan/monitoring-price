@@ -16,6 +16,7 @@ export * from './audit';
 // Справочники
 export * from './stores';
 export * from './catalog';
+export * from './sku-pricing';
 export * from './promo';
 
 // Корзины и волны

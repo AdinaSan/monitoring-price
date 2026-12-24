@@ -3,7 +3,9 @@ import { Locale } from '../../common/constants/locale.constants';
 import {
   AccessEventType,
   AssignmentKind,
+  BasketComposition,
   BasketFrequency,
+  BasketKind,
   BasketVersionStatus,
   ChainKind,
   ChangeSource,
@@ -30,6 +32,7 @@ import {
   RowStatus,
   RowWarning,
   SessionKind,
+  SkuSet,
   SkuSource,
   SystemParameterType,
   UserRole,
@@ -66,11 +69,17 @@ export const storeRoleEnum = pgEnum('store_role', StoreRole);
 export const reserveModeEnum = pgEnum('reserve_mode', ReserveMode);
 export const productGroupEnum = pgEnum('product_group', ProductGroup);
 export const skuSourceEnum = pgEnum('sku_source', SkuSource);
+export const skuSetEnum = pgEnum('sku_set', SkuSet);
 export const packUnitEnum = pgEnum('pack_unit', PackUnit);
 export const promoIndexRuleEnum = pgEnum('promo_index_rule', PromoIndexRule);
 export const promoInputFieldEnum = pgEnum('promo_input_field', PromoInputField);
 
 export const basketFrequencyEnum = pgEnum('basket_frequency', BasketFrequency);
+export const basketKindEnum = pgEnum('basket_kind', BasketKind);
+export const basketCompositionEnum = pgEnum(
+  'basket_composition',
+  BasketComposition,
+);
 export const basketVersionStatusEnum = pgEnum(
   'basket_version_status',
   BasketVersionStatus,

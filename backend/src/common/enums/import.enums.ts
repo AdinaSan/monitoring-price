@@ -11,6 +11,10 @@ export enum ImportKind {
   BasketVersion = 'basket_version',
   /** Прошлая волна из Excel в формате upd.xlsx — история для трендов PI (BE-11.04). */
   HistoryWave = 'history_wave',
+  /** Конкуренты и их маркеты одним файлом: сеть или базар, город, маркет, адрес (Q-61). */
+  Competitors = 'competitors',
+  /** «Цены и продажи»: цены Korzinka по магазинам и объём продаж SKU, один файл на все корзины (Q-61). */
+  SkuPricing = 'sku_pricing',
 }
 
 /** Состояние сессии загрузки. */

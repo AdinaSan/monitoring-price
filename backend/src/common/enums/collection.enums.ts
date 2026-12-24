@@ -3,6 +3,23 @@
  * Значения совпадают с Postgres-enum в src/database/schema/enums.ts.
  */
 
+/** Тип корзины (Q-61): регулярная собирается по расписанию, разовая — один раз по запросу. */
+export enum BasketKind {
+  Regular = 'regular',
+  Once = 'once',
+}
+
+/**
+ * Откуда берётся состав корзины (Q-61): `file` — xlsx корзины (версии загружаются вручную);
+ * `set` — все SKU справочника с меткой набора; `list` — SKU, выбранные в админке. Для `set` и
+ * `list` версия корзины собирается системой из справочника и файла «Цены и продажи».
+ */
+export enum BasketComposition {
+  File = 'file',
+  Set = 'set',
+  List = 'list',
+}
+
 /** Повтор волн корзины (ТЗ, раздел 9: неделя, 2 недели, месяц; `once` — одна волна по датам). */
 export enum BasketFrequency {
   Once = 'once',

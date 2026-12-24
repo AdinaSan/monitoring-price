@@ -10,11 +10,21 @@ import {
   text,
   uuid,
 } from 'drizzle-orm/pg-core';
-import { BasketFrequency } from '../../common/enums';
+import {
+  BasketComposition,
+  BasketFrequency,
+  BasketKind,
+} from '../../common/enums';
 import { createdAt } from './columns.helpers';
 import { ISO_WEEKDAY, sqlNumber, sqlText } from './constraints';
 import { archivableColumns, baseColumns, userRef } from './entity-columns';
-import { basketFrequencyEnum } from './enums';
+import { skus } from './catalog';
+import {
+  basketCompositionEnum,
+  basketFrequencyEnum,
+  basketKindEnum,
+  skuSetEnum,
+} from './enums';
 import { regions } from './regions';
 import { chains, ourStores, stores } from './stores';
 import { users } from './users';
@@ -23,15 +33,50 @@ import { users } from './users';
  * Корзины мониторинга (ТЗ, раздел 9): KVI, SKVI, First Price. Не привязаны к региону (Q-18).
  * Состав и данные Korzinka — в версиях (basket_versions).
  */
-export const baskets = pgTable('baskets', {
-  ...archivableColumns(),
-  /** Стабильный код (`KVI`, `SKVI`, `FIRST_PRICE`) — для импорта и выгрузок. */
-  code: text().notNull().unique('baskets_code_uq'),
-  name: text().notNull(),
-  description: text(),
-  /** Ответственный за корзину сотрудник офиса. */
-  ownerId: userRef('set null'),
-});
+export const baskets = pgTable(
+  'baskets',
+  {
+    ...archivableColumns(),
+    /** Стабильный код — для импорта и выгрузок; при создании в админке генерируется сам (Q-61). */
+    code: text().notNull().unique('baskets_code_uq'),
+    name: text().notNull(),
+    description: text(),
+    /** Ответственный за корзину сотрудник офиса. */
+    ownerId: userRef('set null'),
+    /** Регулярная или разовая (Q-61). */
+    kind: basketKindEnum().notNull().default(BasketKind.Regular),
+    /** Откуда берётся состав: файл корзины, набор SKU или выбранный список. */
+    composition: basketCompositionEnum()
+      .notNull()
+      .default(BasketComposition.File),
+    /** Набор SKU для `composition = set`. */
+    setCode: skuSetEnum(),
+  },
+  (t) => [
+    check(
+      'baskets_set_code_chk',
+      sql`(${t.composition} = ${sqlText(BasketComposition.Set)}) = (${t.setCode} is not null)`,
+    ),
+  ],
+);
+
+/** SKU, выбранные в корзину вручную (`composition = list`); порядок — как выбирали. */
+export const basketSkus = pgTable(
+  'basket_skus',
+  {
+    basketId: uuid()
+      .notNull()
+      .references(() => baskets.id, { onDelete: 'cascade' }),
+    skuId: uuid()
+      .notNull()
+      .references(() => skus.id, { onDelete: 'restrict' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.basketId, t.skuId] }),
+    index('basket_skus_sku_idx').on(t.skuId),
+  ],
+);
 
 /**
  * Расписание корзины (ТЗ, раздел 9: basket_schedule; BE-2.06, BE-2.14). Одно на корзину.
