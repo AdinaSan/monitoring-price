@@ -2,6 +2,7 @@ import type { ApiClient } from "@pm/api-client";
 import type { AdminApi } from "../admin-api";
 import { requireData } from "../client";
 import { createRealAssignmentsApi } from "./real-assignments-api";
+import { createRealBasketSetupApi } from "./real-basket-setup-api";
 import { createRealBasketsApi } from "./real-baskets-api";
 import { createRealCatalogApi } from "./real-catalog-api";
 import { createRealImportsApi } from "./real-imports-api";
@@ -92,6 +93,7 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
     ...createRealSettingsApi(api),
     ...createRealMetricsApi(api),
     ...createRealBasketsApi(api),
+    ...createRealBasketSetupApi(api),
     ...createRealImportsApi(api),
     ...createRealAssignmentsApi(api),
     ...createRealNotificationsApi(api),

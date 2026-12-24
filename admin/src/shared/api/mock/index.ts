@@ -2,6 +2,8 @@ import type { AdminApi } from "../admin-api";
 import { createAssignmentHandlers } from "./assignments";
 import { createBasketHandlers } from "./baskets";
 import { createBasketOperatorHandlers } from "./basket-operators";
+import { createBasketSetupHandlers } from "./basket-setup";
+import { seedCompositionCatalog } from "./composition-catalog";
 import { createVersionHandlers } from "./basket-versions";
 import { seedBaskets } from "./baskets-seed";
 import { createImportHandlers } from "./imports";
@@ -110,6 +112,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createMetricHandlers(ctx, baskets, locations),
     ...createBasketHandlers(ctx, baskets, locations),
     ...createBasketOperatorHandlers(ctx, baskets, locations),
+    ...createBasketSetupHandlers(ctx, baskets, locations, seedCompositionCatalog()),
     ...createVersionHandlers(ctx, baskets, locations),
     ...createImportHandlers(ctx, baskets),
     ...createRegionStoreHandlers(ctx, baskets, locations),

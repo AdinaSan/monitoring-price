@@ -27,6 +27,9 @@ import type {
 
 type SkuRef = Pick<DesiredSku, 'skuId' | 'skuCode' | 'skuName'>;
 
+/** Кодов в одном запросе. */
+const CODES_CHUNK = 1_000;
+
 const SKU_REF = { skuId: skus.id, skuCode: skus.code, skuName: skus.name };
 
 /** Чтение справочника и «Цен и продаж» для сборки состава корзины. */
@@ -111,6 +114,30 @@ export class CompositionRepository {
       .from(skus)
       .where(and(isNull(skus.archivedAt), inArray(skus.id, [...ids])));
     return rows.map((row) => row.id);
+  }
+
+  /** SKU справочника по кодам SAP (вместе с архивными). */
+  async skusByCodes(codes: readonly string[]) {
+    const found: {
+      id: string;
+      code: string;
+      name: string;
+      archivedAt: Date | null;
+    }[] = [];
+    for (let start = 0; start < codes.length; start += CODES_CHUNK) {
+      found.push(
+        ...(await this.db
+          .select({
+            id: skus.id,
+            code: skus.code,
+            name: skus.name,
+            archivedAt: skus.archivedAt,
+          })
+          .from(skus)
+          .where(inArray(skus.code, codes.slice(start, start + CODES_CHUNK)))),
+      );
+    }
+    return found;
   }
 
   /** Действующие SKU набора, по названию. */

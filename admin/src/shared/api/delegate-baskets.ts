@@ -1,3 +1,4 @@
+import type { BasketSetupApi } from "./basket-setup-api";
 import type { BasketsApi } from "./baskets-api";
 import type { ResolveApi } from "./delegate";
 import type { ImportsApi } from "./imports-api";
@@ -61,5 +62,18 @@ export function delegateImports(resolve: ResolveApi): ImportsApi {
       (await resolve()).discardBasketImport(basketId, importId),
     importRegionPrices: async (basketId, versionId, file, ourStoreId) =>
       (await resolve()).importRegionPrices(basketId, versionId, file, ourStoreId),
+  };
+}
+
+/** Делегат мастера корзины и состава из справочника. */
+export function delegateBasketSetup(resolve: ResolveApi): BasketSetupApi {
+  return {
+    setupBasket: async (body) => (await resolve()).setupBasket(body),
+    previewComposition: async (body) => (await resolve()).previewComposition(body),
+    readSkuCodesFile: async (file) => (await resolve()).readSkuCodesFile(file),
+    getBasketComposition: async (id) => (await resolve()).getBasketComposition(id),
+    putBasketComposition: async (id, body) => (await resolve()).putBasketComposition(id, body),
+    refreshBasketComposition: async (id) => (await resolve()).refreshBasketComposition(id),
+    listBasketChosenSkus: async (id) => (await resolve()).listBasketChosenSkus(id),
   };
 }

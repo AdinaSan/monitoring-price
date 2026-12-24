@@ -43655,6 +43655,249 @@
         ]
       }
     },
+    "/api/v1/admin/baskets/composition/skus-file": {
+      "post": {
+        "description": "Читает xlsx с одной колонкой «Сап код» (подойдёт и файл корзины — берётся только эта колонка) и возвращает найденные SKU справочника, чтобы мастер отметил их в своём списке. Ничего не сохраняет. Коды, которых нет в справочнике или которые в архиве, перечислены отдельно. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionSkusFile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Файл xlsx со списком товаров.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Найденные SKU и коды, которых нет в справочнике.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkuCodesFileResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: \"file_too_large\", max_bytes }`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "PAYLOAD_TOO_LARGE": {
+                    "summary": "PAYLOAD_TOO_LARGE",
+                    "value": {
+                      "code": "PAYLOAD_TOO_LARGE",
+                      "message_ru": "Слишком большой объём данных в запросе.",
+                      "message_uz": "Sörovdagi maʼlumotlar hajmi juda katta.",
+                      "message_en": "The request payload is too large.",
+                      "details": {
+                        "reason": "file_too_large",
+                        "max_bytes": 10485760
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:\n- `file_missing` — нет файла в поле `file`;\n- `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;\n- `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;\n- `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);\n- `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;\n- `duplicate_columns` — колонка шаблона дважды: `details.columns`;\n- `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "IMPORT_FILE_INVALID": {
+                    "summary": "IMPORT_FILE_INVALID",
+                    "value": {
+                      "code": "IMPORT_FILE_INVALID",
+                      "message_ru": "Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки.",
+                      "message_uz": "Fayl mos emas: şablon böyiça .xlsx kerak. Sababi — xato tafsilotlarida.",
+                      "message_en": "The file is not suitable: an .xlsx following the template is required. See the error details for the reason.",
+                      "details": {
+                        "reason": "missing_columns",
+                        "missing": [
+                          "sap_code"
+                        ],
+                        "expected_headers": [
+                          "Сап код"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Прочитать список товаров из файла",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/baskets/{id}/composition": {
       "get": {
         "description": "Откуда берётся состав и чем будущий состав отличается от действующей версии. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
@@ -75259,6 +75502,118 @@
         "additionalProperties": false,
         "description": "Что получится, если собрать состав корзины сейчас."
       },
+      "SkuCodesFileResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BasketChosenSku"
+            },
+            "description": "Действующие SKU справочника, найденные по кодам файла, в порядке файла (не больше 5000)."
+          },
+          "unknown_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Коды из файла, которых нет в справочнике SKU (первые 100). Такие товары сначала добавляют в справочник.",
+            "example": [
+              "999001"
+            ]
+          },
+          "unknown_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько всего кодов не найдено.",
+            "example": 1
+          },
+          "archived_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Коды SKU, которые в архиве справочника (первые 100).",
+            "example": []
+          },
+          "archived_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько всего кодов в архиве.",
+            "example": 0
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько строк повторяли уже встреченный код (учтён один раз).",
+            "example": 0
+          },
+          "unreadable": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько ячеек с кодом не удалось прочитать (формула с ошибкой и т. п.).",
+            "example": 0
+          },
+          "over_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько найденных SKU не вошло в ответ из-за предела 5000.",
+            "example": 0
+          }
+        },
+        "required": [
+          "items",
+          "unknown_codes",
+          "unknown_count",
+          "archived_codes",
+          "archived_count",
+          "duplicates",
+          "unreadable",
+          "over_limit"
+        ],
+        "additionalProperties": false,
+        "description": "Разбор файла со списком товаров корзины. Ничего не сохраняется: найденные SKU мастер отмечает в списке."
+      },
+      "BasketChosenSku": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id SKU.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01"
+          },
+          "code": {
+            "type": "string",
+            "description": "SAP-код.",
+            "example": "100234"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название.",
+            "example": "Молоко Nestle 3,2% 1 л"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "`true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.",
+            "example": false
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "archived"
+        ],
+        "additionalProperties": false,
+        "description": "SKU из своего списка корзины."
+      },
       "BasketCompositionState": {
         "type": "object",
         "properties": {
@@ -75341,41 +75696,6 @@
         ],
         "additionalProperties": false,
         "description": "Свой список SKU корзины в порядке выбора (до 5000); пустой, если состав не по списку."
-      },
-      "BasketChosenSku": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "description": "Id SKU.",
-            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01"
-          },
-          "code": {
-            "type": "string",
-            "description": "SAP-код.",
-            "example": "100234"
-          },
-          "name": {
-            "type": "string",
-            "description": "Название.",
-            "example": "Молоко Nestle 3,2% 1 л"
-          },
-          "archived": {
-            "type": "boolean",
-            "description": "`true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.",
-            "example": false
-          }
-        },
-        "required": [
-          "id",
-          "code",
-          "name",
-          "archived"
-        ],
-        "additionalProperties": false,
-        "description": "SKU из своего списка корзины."
       },
       "BasketPage": {
         "type": "object",

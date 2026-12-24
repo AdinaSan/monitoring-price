@@ -3913,6 +3913,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/baskets/composition/skus-file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Прочитать список товаров из файла
+         * @description Читает xlsx с одной колонкой «Сап код» (подойдёт и файл корзины — берётся только эта колонка) и возвращает найденные SKU справочника, чтобы мастер отметил их в своём списке. Ничего не сохраняет. Коды, которых нет в справочнике или которые в архиве, перечислены отдельно. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        post: operations["compositionSkusFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets/{id}/composition": {
         parameters: {
             query?: never;
@@ -14199,6 +14219,72 @@ export interface components {
              */
             without_sales: number;
         };
+        /** @description Разбор файла со списком товаров корзины. Ничего не сохраняется: найденные SKU мастер отмечает в списке. */
+        SkuCodesFileResult: {
+            /** @description Действующие SKU справочника, найденные по кодам файла, в порядке файла (не больше 5000). */
+            items: components["schemas"]["BasketChosenSku"][];
+            /**
+             * @description Коды из файла, которых нет в справочнике SKU (первые 100). Такие товары сначала добавляют в справочник.
+             * @example [
+             *       "999001"
+             *     ]
+             */
+            unknown_codes: string[];
+            /**
+             * @description Сколько всего кодов не найдено.
+             * @example 1
+             */
+            unknown_count: number;
+            /**
+             * @description Коды SKU, которые в архиве справочника (первые 100).
+             * @example []
+             */
+            archived_codes: string[];
+            /**
+             * @description Сколько всего кодов в архиве.
+             * @example 0
+             */
+            archived_count: number;
+            /**
+             * @description Сколько строк повторяли уже встреченный код (учтён один раз).
+             * @example 0
+             */
+            duplicates: number;
+            /**
+             * @description Сколько ячеек с кодом не удалось прочитать (формула с ошибкой и т. п.).
+             * @example 0
+             */
+            unreadable: number;
+            /**
+             * @description Сколько найденных SKU не вошло в ответ из-за предела 5000.
+             * @example 0
+             */
+            over_limit: number;
+        };
+        /** @description SKU из своего списка корзины. */
+        BasketChosenSku: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01
+             */
+            id: string;
+            /**
+             * @description SAP-код.
+             * @example 100234
+             */
+            code: string;
+            /**
+             * @description Название.
+             * @example Молоко Nestle 3,2% 1 л
+             */
+            name: string;
+            /**
+             * @description `true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.
+             * @example false
+             */
+            archived: boolean;
+        };
         /** @description Источник состава корзины и его отличие от действующей версии. */
         BasketCompositionState: {
             composition: components["schemas"]["BasketCompositionKind"];
@@ -14229,30 +14315,6 @@ export interface components {
         BasketChosenSkuList: {
             /** @description Выбранные SKU в порядке выбора. */
             items: components["schemas"]["BasketChosenSku"][];
-        };
-        /** @description SKU из своего списка корзины. */
-        BasketChosenSku: {
-            /**
-             * Format: uuid
-             * @description Id SKU.
-             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01
-             */
-            id: string;
-            /**
-             * @description SAP-код.
-             * @example 100234
-             */
-            code: string;
-            /**
-             * @description Название.
-             * @example Молоко Nestle 3,2% 1 л
-             */
-            name: string;
-            /**
-             * @description `true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.
-             * @example false
-             */
-            archived: boolean;
         };
         /** @description Постраничный список. */
         BasketPage: {
@@ -34975,6 +35037,110 @@ export interface operations {
                 };
             };
             /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compositionSkusFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Файл xlsx со списком товаров. */
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Найденные SKU и коды, которых нет в справочнике. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkuCodesFileResult"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: "file_too_large", max_bytes }`. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:
+             *     - `file_missing` — нет файла в поле `file`;
+             *     - `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;
+             *     - `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;
+             *     - `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);
+             *     - `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;
+             *     - `duplicate_columns` — колонка шаблона дважды: `details.columns`;
+             *     - `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.
+             */
             422: {
                 headers: {
                     [name: string]: unknown;

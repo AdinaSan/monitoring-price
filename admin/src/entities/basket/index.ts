@@ -48,3 +48,10 @@ export {
 export { DateField } from "./ui/DateField";
 export { WaveDatesFields } from "./ui/WaveDatesFields";
 export { weekdayKey } from "./model/weekday";
+export {
+  useBasketChosenSkus,
+  useBasketComposition,
+  useChangeComposition,
+  useCompositionPreview,
+  useSetupBasket,
+} from "./api/use-basket-setup";

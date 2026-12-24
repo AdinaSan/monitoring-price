@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  UploadedFile,
 } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { z } from 'zod';
@@ -20,6 +21,11 @@ import { ApiTag } from '../../common/swagger/api-tags';
 import { Actor } from '../access/decorators/current-admin.decorator';
 import { RequirePermissions } from '../access/decorators/require-permissions.decorator';
 import { Permission } from '../access/permission.enum';
+import {
+  ApiXlsxFileBody,
+  ApiXlsxUpload,
+} from '../imports/upload/api-xlsx-upload.decorator';
+import type { UploadedXlsxFile } from '../imports/upload/uploaded-file';
 import { CompositionActionsService } from './composition-actions.service';
 import {
   type BasketChosenSkuList,
@@ -31,6 +37,11 @@ import {
   COMPOSITION_STATE_EXAMPLE,
   CompositionCountsSchema,
 } from './dto/composition.dto';
+import {
+  type SkuCodesFileResult,
+  SkuCodesFileResultSchema,
+} from './dto/sku-codes-file.dto';
+import { SkuCodesFileService } from './sku-codes-file.service';
 
 const BasketIdSchema = z.uuid().meta({
   description: 'Id корзины.',
@@ -48,10 +59,14 @@ const RULE =
 const WHO = 'Кто вызывает: суперадмин (`settings.manage`), экран корзины.';
 
 /** Состав корзины по набору или списку (Q-61). */
+// Все маршруты без параметра (`composition/…`) объявлены раньше `:id/…`.
 @AdminController('baskets', ApiTag.AdminBaskets)
 @RequirePermissions(Permission.SettingsManage)
 export class CompositionController {
-  constructor(private readonly actions: CompositionActionsService) {}
+  constructor(
+    private readonly actions: CompositionActionsService,
+    private readonly codesFile: SkuCodesFileService,
+  ) {}
 
   @Post('composition/preview')
   @HttpCode(HttpStatus.OK)
@@ -74,6 +89,30 @@ export class CompositionController {
     body: BasketCompositionRequest,
   ) {
     return this.actions.preview(body);
+  }
+
+  @Post('composition/skus-file')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Прочитать список товаров из файла',
+    description: `Читает xlsx с одной колонкой «Сап код» (подойдёт и файл корзины — берётся только эта колонка) и возвращает найденные SKU справочника, чтобы мастер отметил их в своём списке. Ничего не сохраняет. Коды, которых нет в справочнике или которые в архиве, перечислены отдельно. ${WHO}`,
+  })
+  @ApiXlsxUpload({
+    missingColumnsExample: {
+      missing: ['sap_code'],
+      expected_headers: ['Сап код'],
+    },
+  })
+  @ApiXlsxFileBody('Файл xlsx со списком товаров.')
+  @ApiOkResponse({
+    description: 'Найденные SKU и коды, которых нет в справочнике.',
+    standardSchema: SkuCodesFileResultSchema,
+  })
+  @ApiStandardErrors()
+  skusFile(
+    @UploadedFile() file: UploadedXlsxFile | undefined,
+  ): Promise<SkuCodesFileResult> {
+    return this.codesFile.read(file);
   }
 
   @Get(':id/composition')

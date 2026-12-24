@@ -32,6 +32,7 @@ import {
 } from '../src/modules/baskets/dto/basket-links.dto';
 import { BasketSchema } from '../src/modules/baskets/dto/basket.dto';
 import { BasketRegionStoreListSchema } from '../src/modules/baskets/region-stores/region-store.dto';
+import { SkuCodesFileResultSchema } from '../src/modules/basket-composition/dto/sku-codes-file.dto';
 import { LOGINS } from './fixtures/admin-fixtures';
 import { type AdminClient, adminClient } from './utils/admin-client';
 import {
@@ -40,7 +41,9 @@ import {
   type DbTestApp,
   loginAs,
 } from './utils/create-db-test-app';
+import { uploadFile } from './utils/multipart';
 import { errorOf } from './utils/operator-access';
+import { xlsxOf } from './utils/xlsx-files';
 
 describe('Basket wizard: what, where, who, when in one request (e2e, PGlite)', () => {
   let ctx: DbTestApp;
@@ -164,6 +167,43 @@ describe('Basket wizard: what, where, who, when in one request (e2e, PGlite)', (
       set_code: SkuSet.Kvi,
     });
     expect(denied.status).toBe(HttpStatus.FORBIDDEN);
+  });
+
+  it('reads a list of goods from a file with one SAP code column', async () => {
+    const content = await xlsxOf([
+      ['Сап код'],
+      ['100000'],
+      [100002],
+      ['100000'],
+      ['999001'],
+    ]);
+    const cookie = await loginAs(ctx.app, LOGINS.superadmin);
+    const read = await uploadFile(
+      ctx.app,
+      cookie,
+      '/baskets/composition/skus-file',
+      { content, name: 'spisok.xlsx' },
+    );
+    expect(read.status).toBe(HttpStatus.OK);
+    const result = SkuCodesFileResultSchema.parse(read.body);
+    expect(result.items.map((item) => item.id)).toEqual([
+      ids.skus[0],
+      ids.skus[2],
+    ]);
+    expect(result).toMatchObject({
+      unknown_codes: ['999001'],
+      unknown_count: 1,
+      archived_count: 0,
+      duplicates: 1,
+    });
+    const wrong = await uploadFile(
+      ctx.app,
+      cookie,
+      '/baskets/composition/skus-file',
+      { content: await xlsxOf([['Название'], ['Молоко']]), name: 'x.xlsx' },
+    );
+    expect(wrong.status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
+    expect(errorOf(wrong.body).code).toBe(ErrorCode.IMPORT_FILE_INVALID);
   });
 
   it('creates a basket from a set with competitors, stores, reference store, operators and dates', async () => {

@@ -19,6 +19,7 @@ import type {
   UsersQuery,
 } from "./types";
 import type { AssignmentsApi } from "./assignments-api";
+import type { BasketSetupApi } from "./basket-setup-api";
 import type { BasketsApi } from "./baskets-api";
 import type { CatalogApi } from "./catalog-api";
 import type { ImportsApi } from "./imports-api";
@@ -46,6 +47,7 @@ export interface AdminApi
     SettingsApi,
     MetricsApi,
     BasketsApi,
+    BasketSetupApi,
     ImportsApi,
     AssignmentsApi,
     NotificationsApi,

@@ -2,7 +2,7 @@ import type { AdminApi } from "./admin-api";
 import { apiClient, sessionClient } from "./client";
 import { env } from "@/shared/config/env";
 import { delegateCatalog, delegateLocations, delegateSettings } from "./delegate";
-import { delegateBaskets, delegateImports } from "./delegate-baskets";
+import { delegateBasketSetup, delegateBaskets, delegateImports } from "./delegate-baskets";
 import { delegateAssignments } from "./delegate-assignments";
 import { delegateMetrics } from "./delegate-metrics";
 import { delegateReview } from "./delegate-review";
@@ -52,6 +52,7 @@ export const adminApi: AdminApi = {
   ...delegateSettings(() => implementation),
   ...delegateMetrics(() => implementation),
   ...delegateBaskets(() => implementation),
+  ...delegateBasketSetup(() => implementation),
   ...delegateImports(() => implementation),
   ...delegateAssignments(() => implementation),
   ...delegateNotifications(() => implementation),
