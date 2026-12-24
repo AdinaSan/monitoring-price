@@ -19,7 +19,6 @@ import {
   isSkuField,
   NO_CATEGORY,
   NO_UNIT,
-  SKU_BRAND_MAX,
   SKU_NAME_MAX,
   SKU_SPEC_MAX,
   skuSchema,
@@ -28,6 +27,7 @@ import {
   type SkuFormValues,
 } from "../model/sku-schema";
 import { searchKeywords } from "@/shared/lib/search-keywords";
+import { SkuExtraFields } from "./SkuExtraFields";
 
 const CATEGORY_PAGE_SIZE = 100;
 
@@ -38,7 +38,7 @@ interface SkuFormProps {
   onSubmit: (body: CreateSkuRequest) => Promise<void>;
 }
 
-/** Форма SKU: наименование, категория, наборы, фасовка, спецификация «что искать», EAN, бренд, номер КМ. */
+/** Форма SKU: наименование, категория, наборы, фасовка, спецификация «что искать»; штрихкод, бренд и номер КМ — по ссылке. */
 export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -168,15 +168,7 @@ export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
       >
         <Textarea maxLength={SKU_SPEC_MAX} rows={3} {...register("spec")} />
       </Field>
-      <Field label={t("catalog.f_ean")} hint={t("catalog.f_ean_hint")} error={errors.ean?.message}>
-        <Input inputMode="numeric" autoComplete="off" {...register("ean")} />
-      </Field>
-      <Field label={t("catalog.f_brand")} error={errors.brand?.message}>
-        <Input maxLength={SKU_BRAND_MAX} autoComplete="off" {...register("brand")} />
-      </Field>
-      <Field label={t("catalog.f_km")} error={errors.km_number?.message}>
-        <Input inputMode="numeric" autoComplete="off" {...register("km_number")} />
-      </Field>
+      <SkuExtraFields form={{ register, formState }} />
     </form>
   );
 }

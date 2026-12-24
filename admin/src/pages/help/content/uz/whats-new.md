@@ -10,6 +10,7 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **SKU töplamlari** — KVI, SKVI, TOP, First Price maʼlumotnomada, faylda va savatlarda.
 - **Narxlar va sotuvlar bitta faylda** barça savatlar uçun — «Bizning dökonlar»dan.
 - **«Eksport» uçta savolda** — qaysi yiğiş uçun, qaysi narxlar, faylda nima böladi. Javoblar oldindan tanlangan, oddiy fayl bitta tugma bilan tayyorlanadi. Batafsil — [Menejer](/help/manager).
+- **«SKU maʼlumotnomasi» soddaroq** — körinib turadigani qidiruv va kategoriya, qolgani «Filtrlar»da; tovar nomini bossangiz, kartoçkasi oçiladi.
 - **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
 - **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
 - **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.

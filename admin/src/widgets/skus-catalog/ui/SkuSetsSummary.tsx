@@ -13,7 +13,7 @@ export function SkuSetsSummary({ value, onChange }: SkuSetsSummaryProps) {
   const { data } = useSkuSets();
   if (!data) return null;
   return (
-    <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label={t("sku_sets.summary")}>
+    <ul className="grid grid-cols-2 gap-2 @3xl:grid-cols-4" aria-label={t("sku_sets.summary")}>
       {data.items.map((item) => {
         const active = value === item.set;
         const gaps = [
@@ -35,7 +35,7 @@ export function SkuSetsSummary({ value, onChange }: SkuSetsSummaryProps) {
                 active ? "bg-surface-2" : "bg-surface-1 hover:bg-surface-2",
               )}
             >
-              <span className="flex w-full items-baseline justify-between gap-2">
+              <span className="flex w-full flex-wrap items-baseline justify-between gap-x-2">
                 <span className="text-body-strong">{t(`sku_sets.name_${item.set}`)}</span>
                 <span className="text-label text-text-secondary tnum">
                   {t("sku_sets.skus", { count: item.skus_count })}

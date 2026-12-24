@@ -13,6 +13,7 @@ export const ANY = "any";
 /** Порядок сортировки одним значением списка: «поле:направление». */
 export const SKU_SORTS = ["name:asc", "name:desc", "code:asc", "updated_at:desc"] as const;
 export type SkuSort = (typeof SKU_SORTS)[number];
+export const DEFAULT_SKU_SORT: SkuSort = "name:asc";
 
 export interface SkuFilterValues {
   q: string;
@@ -27,7 +28,7 @@ export interface SkuFilterValues {
   sort: SkuSort;
 }
 
-const INITIAL: SkuFilterValues = {
+export const INITIAL_SKU_FILTERS: SkuFilterValues = {
   q: "",
   categoryId: ANY,
   group: ANY,
@@ -36,7 +37,7 @@ const INITIAL: SkuFilterValues = {
   noEan: false,
   inBaskets: false,
   archive: "active",
-  sort: "name:asc",
+  sort: DEFAULT_SKU_SORT,
 };
 
 function parseSort(sort: SkuSort): Pick<SkusQuery, "sort" | "order"> {
@@ -50,7 +51,7 @@ function parseSort(sort: SkuSort): Pick<SkusQuery, "sort" | "order"> {
 
 /** Фильтры, сортировка и страница каталога SKU → параметры `GET /admin/skus`; смена фильтра сбрасывает страницу. */
 export function useSkuFilters() {
-  const [filters, setFilters] = useState<SkuFilterValues>(INITIAL);
+  const [filters, setFilters] = useState<SkuFilterValues>(INITIAL_SKU_FILTERS);
   const [page, setPage] = useState(1);
   const debouncedQ = useDebouncedValue(filters.q.trim(), SEARCH_DEBOUNCE_MS);
 
@@ -76,11 +77,11 @@ export function useSkuFilters() {
     setPage(1);
   };
   const reset = () => {
-    setFilters(INITIAL);
+    setFilters(INITIAL_SKU_FILTERS);
     setPage(1);
   };
   const isFiltered =
-    JSON.stringify({ ...filters, sort: 0 }) !== JSON.stringify({ ...INITIAL, sort: 0 });
+    JSON.stringify({ ...filters, sort: 0 }) !== JSON.stringify({ ...INITIAL_SKU_FILTERS, sort: 0 });
 
   return { filters, query, update, reset, setPage, isFiltered };
 }

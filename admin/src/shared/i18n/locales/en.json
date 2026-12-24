@@ -397,15 +397,11 @@
   },
   "catalog": {
     "lead": "One list of products that baskets are built from. Operators only see SKUs in their baskets, and the scanner looks products up by the barcode in this catalogue.",
-    "add_manual": "Add SKU manually",
+    "add_manual": "Add SKU",
     "categories_button": "Categories",
-    "upload_xlsx": "Upload xlsx",
+    "upload_xlsx": "Upload Excel",
     "search_label": "Search the catalogue",
     "search_placeholder": "Name, SAP or M-… code, barcode",
-    "view_label": "Quick filter",
-    "view_all": "All",
-    "view_no_ean": "No barcode",
-    "view_manual": "Manual",
     "filter_source": "Source",
     "filter_group": "PI group",
     "filter_archive": "Archive",
@@ -425,7 +421,6 @@
     "sort_code_asc": "By code",
     "sort_updated_at_desc": "Recently changed",
     "col_code": "Code",
-    "col_name": "Name",
     "col_category": "Category",
     "col_brand": "Brand",
     "col_pack": "Pack",
@@ -443,7 +438,7 @@
     "empty_title": "The catalogue is empty",
     "empty_text": "Upload the catalogue as an xlsx file or add an item manually.",
     "foot": "The category manager fills in the specification for products without a brand (fruit, eggs, cereals): what the operator should look for at a competitor. The scanner cannot find a product without a barcode — the operator picks it by name.",
-    "create_title": "Add SKU manually",
+    "create_title": "Add an SKU manually",
     "create_description": "For products without a SAP code: a bazaar product or one that only a competitor sells. The server assigns the M-… code.",
     "create_submit": "Add",
     "edit_title": "Edit SKU",
@@ -504,8 +499,12 @@
     "cat_sap": "Category number (KM)",
     "cat_group": "PI group",
     "cat_group_hint": "The PI price index is calculated by group.",
-    "view_in_baskets": "In baskets",
-    "col_baskets": "Baskets"
+    "col_baskets": "Baskets",
+    "only_no_ean": "Only without a barcode",
+    "only_in_baskets": "Only in baskets",
+    "sort_chip": "Order: {{name}}",
+    "more_fields": "Barcode, brand, category number",
+    "col_product": "Item"
   },
   "locations": {
     "tab_markets": "Stores",
@@ -2755,5 +2754,13 @@
   },
   "charts": {
     "single_point": "One collection so far — the chart will appear after the second one"
+  },
+  "filters": {
+    "open": "Filters",
+    "open_count": "Filters: {{n}}",
+    "active": "Chosen filters",
+    "remove": "Remove filter “{{name}}”",
+    "reset": "Clear all",
+    "done": "Show"
   }
 }

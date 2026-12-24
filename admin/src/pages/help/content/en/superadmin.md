@@ -40,7 +40,7 @@ To add many stores at once — «Upload Excel». Columns: «Конкурент\*
 
 ## 2. SKU directory
 
-[SKU directory](/settings/skus) → «Upload xlsx». Your usual export works: «КМ» (category number), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Only the code and the name are required.
+[SKU directory](/settings/skus) → «Upload Excel». Your usual export works: «КМ» (category number), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Only the code and the name are required.
 
 - the category is taken by name; a new one is created on apply and gets its number from «КМ»; if there is no name, it is found by number;
 - the pack size is read from the name («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
@@ -49,12 +49,14 @@ To add many stores at once — «Upload Excel». Columns: «Конкурент\*
 
 The report shows errors (they block the upload) and warnings (they do not). Click «Apply».
 
+To find an item use the search and the category above the list. The rest (no barcode, source, PI group, archive, order) is in «Filters»; chosen filters show as labels, and the cross removes one.
+
 ### Sets
 
 A set is a label on a product: KVI, SKVI, TOP or First Price. A product can be in several sets.
 
-- At the top of the directory there are set cards: how many products each set has and how many lack a price or sales. The list has a «Set» column and filter.
-- To change the sets of one product — row menu → «Edit» → sets.
+- At the top of the directory there are set cards: how many products each set has and how many lack a price or sales. Press a card to see only that set in the list.
+- To change the sets of one product — press the product name → sets.
 - To change many — the «Набор» column in the directory file (several sets separated by commas). Before applying, the report shows how many products each set gains and loses.
 - An empty «Набор» cell does not change the product's sets.
 

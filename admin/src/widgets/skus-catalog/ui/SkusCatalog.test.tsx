@@ -9,7 +9,7 @@ import { SkusCatalog } from "./SkusCatalog";
 const FIRST_SKU = "Вода питьевая негазированная 1,5 л";
 
 describe("Справочник SKU: фильтры → параметры запроса", () => {
-  it("вкладка «Без штрихкода», источник и архив уходят в GET /admin/skus; сброс возвращает исходный запрос", async () => {
+  it("«Фильтры»: выбранное уходит в GET /admin/skus и видно метками, метка снимает один фильтр", async () => {
     const spy = vi.spyOn(currentTestAdminApi(), "listSkus");
     await renderSettingsScreen(<SkusCatalog />);
     const user = userEvent.setup();
@@ -17,13 +17,32 @@ describe("Справочник SKU: фильтры → параметры зап
     expect(spy).toHaveBeenLastCalledWith(
       expect.objectContaining({ page: 1, archive: "active", sort: "name", order: "asc" }),
     );
+    expect(screen.queryByRole("combobox", { name: new RegExp(t("sku_sets.label")) })).toBeNull();
 
-    await user.click(screen.getByRole("radio", { name: t("catalog.view_no_ean") }));
+    await user.click(screen.getByRole("button", { name: t("filters.open") }));
+    await user.click(screen.getByRole("checkbox", { name: t("catalog.only_no_ean") }));
     await waitFor(() =>
       expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ has_ean: "false" })),
     );
+    await user.click(
+      screen.getByRole("combobox", { name: new RegExp(t("catalog.filter_source")) }),
+    );
+    await user.click(await screen.findByRole("option", { name: t("catalog.source_manual") }));
+    await waitFor(() =>
+      expect(spy).toHaveBeenLastCalledWith(
+        expect.objectContaining({ has_ean: "false", source: "manual" }),
+      ),
+    );
+    expect(
+      screen.getByRole("button", { name: t("filters.open_count", { n: 2 }) }),
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("radio", { name: t("catalog.view_manual") }));
+    const chips = screen.getByRole("list", { name: t("filters.active") });
+    await user.click(
+      within(chips).getByRole("button", {
+        name: t("filters.remove", { name: t("catalog.only_no_ean") }),
+      }),
+    );
     await waitFor(() => {
       const last = spy.mock.calls.at(-1)?.[0];
       expect(last).toMatchObject({ source: "manual" });
@@ -35,6 +54,12 @@ describe("Справочник SKU: фильтры → параметры зап
       expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ q: "рис" })),
     );
     expect(await screen.findByText("Рис девзира 1 кг")).toBeInTheDocument();
+  });
+
+  it("название товара открывает его карточку", async () => {
+    await renderSettingsScreen(<SkusCatalog />);
+    await userEvent.setup().click(await screen.findByRole("button", { name: FIRST_SKU }));
+    expect(await screen.findByRole("dialog", { name: t("catalog.edit_title") })).toBeVisible();
   });
 
   it("поиск без совпадений — «Ничего не найдено» со сбросом фильтров", async () => {
@@ -54,6 +79,7 @@ describe("Ручной SKU", () => {
     await user.click(await screen.findByRole("button", { name: t("catalog.add_manual") }));
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText(t("catalog.f_pack_qty")), "500");
+    await user.click(within(dialog).getByRole("button", { name: t("catalog.more_fields") }));
     await user.type(within(dialog).getByLabelText(t("catalog.f_ean")), "123");
     await user.click(within(dialog).getByRole("button", { name: t("catalog.create_submit") }));
     expect(await within(dialog).findByText(t("catalog.err_name_required"))).toBeInTheDocument();
@@ -67,6 +93,7 @@ describe("Ручной SKU", () => {
     await user.click(await screen.findByRole("button", { name: t("catalog.add_manual") }));
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText(t("catalog.f_name")), "Тест-товар");
+    await user.click(within(dialog).getByRole("button", { name: t("catalog.more_fields") }));
     await user.type(within(dialog).getByLabelText(t("catalog.f_ean")), "4780000000000");
     await user.click(within(dialog).getByRole("button", { name: t("catalog.create_submit") }));
     expect(await within(dialog).findByText(t("catalog.invalid_ean"))).toBeInTheDocument();

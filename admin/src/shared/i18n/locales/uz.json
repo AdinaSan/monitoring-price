@@ -397,15 +397,11 @@
   },
   "catalog": {
     "lead": "Savatlar yiğiladigan yagona tovarlar röyxati. Operatorlar faqat savatlardagi SKUlarni köradi, skaner esa tovarni şu maʼlumotnomadagi ştrixkod böyiça topadi.",
-    "add_manual": "SKUni qölda qöşiş",
+    "add_manual": "SKU qöşiş",
     "categories_button": "Kategoriyalar",
-    "upload_xlsx": "xlsx yuklaş",
+    "upload_xlsx": "Excel yuklaş",
     "search_label": "Maʼlumotnomadan qidiriş",
     "search_placeholder": "Nomi, SAP yoki M-… kodi, ştrixkod",
-    "view_label": "Tezkor filtr",
-    "view_all": "Hammasi",
-    "view_no_ean": "Ştrixkodsiz",
-    "view_manual": "Qölda",
     "filter_source": "Manba",
     "filter_group": "PI guruhi",
     "filter_archive": "Arxiv",
@@ -425,7 +421,6 @@
     "sort_code_asc": "Kod böyiça",
     "sort_updated_at_desc": "Yaqinda özgargan",
     "col_code": "Kod",
-    "col_name": "Nomi",
     "col_category": "Kategoriya",
     "col_brand": "Brend",
     "col_pack": "Qadoq",
@@ -504,8 +499,12 @@
     "cat_sap": "Kategoriya raqami (KM)",
     "cat_group": "PI guruhi",
     "cat_group_hint": "PI narx indeksi guruh böyiça hisoblanadi.",
-    "view_in_baskets": "Savatlarda",
-    "col_baskets": "Savatlar"
+    "col_baskets": "Savatlar",
+    "only_no_ean": "Faqat ştrixkodsizlar",
+    "only_in_baskets": "Faqat savatlardagilar",
+    "sort_chip": "Tartib: {{name}}",
+    "more_fields": "Ştrixkod, brend, kategoriya raqami",
+    "col_product": "Tovar"
   },
   "locations": {
     "tab_markets": "Dökonlar",
@@ -2755,5 +2754,13 @@
   },
   "charts": {
     "single_point": "Hozirça bitta yiğiş — grafik ikkinçisidan keyin paydo böladi"
+  },
+  "filters": {
+    "open": "Filtrlar",
+    "open_count": "Filtrlar: {{n}}",
+    "active": "Tanlangan filtrlar",
+    "remove": "«{{name}}» filtrini olib taşlaş",
+    "reset": "Hammasini tozalaş",
+    "done": "Körsatiş"
   }
 }

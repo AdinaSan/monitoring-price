@@ -397,15 +397,11 @@
   },
   "catalog": {
     "lead": "Единый список товаров, из которого собираются корзины. Операторы видят только SKU из корзин, а сканер ищет товар по штрихкоду из этого справочника.",
-    "add_manual": "Добавить SKU вручную",
+    "add_manual": "Добавить SKU",
     "categories_button": "Категории",
-    "upload_xlsx": "Загрузить xlsx",
+    "upload_xlsx": "Загрузить Excel",
     "search_label": "Поиск по справочнику",
     "search_placeholder": "Название, код SAP или M-…, штрихкод",
-    "view_label": "Быстрый фильтр",
-    "view_all": "Все",
-    "view_no_ean": "Без штрихкода",
-    "view_manual": "Ручные",
     "filter_source": "Источник",
     "filter_group": "Группа PI",
     "filter_archive": "Архив",
@@ -425,7 +421,6 @@
     "sort_code_asc": "По коду",
     "sort_updated_at_desc": "Недавно изменённые",
     "col_code": "Код",
-    "col_name": "Наименование",
     "col_category": "Категория",
     "col_brand": "Бренд",
     "col_pack": "Фасовка",
@@ -504,8 +499,12 @@
     "cat_sap": "Номер категории (КМ)",
     "cat_group": "Группа PI",
     "cat_group_hint": "По группе считается индекс цен PI.",
-    "view_in_baskets": "В корзинах",
-    "col_baskets": "Корзины"
+    "col_baskets": "Корзины",
+    "only_no_ean": "Только без штрихкода",
+    "only_in_baskets": "Только из корзин",
+    "sort_chip": "Порядок: {{name}}",
+    "more_fields": "Штрихкод, бренд, номер категории",
+    "col_product": "Товар"
   },
   "locations": {
     "tab_markets": "Маркеты",
@@ -2755,5 +2754,13 @@
   },
   "charts": {
     "single_point": "Пока один сбор — график появится после второго"
+  },
+  "filters": {
+    "open": "Фильтры",
+    "open_count": "Фильтры: {{n}}",
+    "active": "Выбранные фильтры",
+    "remove": "Убрать фильтр «{{name}}»",
+    "reset": "Сбросить всё",
+    "done": "Показать"
   }
 }

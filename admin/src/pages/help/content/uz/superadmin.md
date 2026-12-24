@@ -40,7 +40,7 @@ Köp dökonni birdaniga qöşiş — «Excel yuklaş». Ustunlar: «Конкур
 
 ## 2. SKU maʼlumotnomasi
 
-[SKU maʼlumotnomasi](/settings/skus) → «xlsx yuklaş». Odatdagi eksportingiz mos keladi: «КМ» (kategoriya raqami), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Faqat kod va nom majburiy.
+[SKU maʼlumotnomasi](/settings/skus) → «Excel yuklaş». Odatdagi eksportingiz mos keladi: «КМ» (kategoriya raqami), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Faqat kod va nom majburiy.
 
 - kategoriya nomi böyiça olinadi, yangisi qöllaşda yaratiladi va raqamini «КМ»dan oladi; nomi bölmasa — raqami böyiça topiladi;
 - qadoq nomdan olinadi («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
@@ -49,12 +49,14 @@ Köp dökonni birdaniga qöşiş — «Excel yuklaş». Ustunlar: «Конкур
 
 Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) körinadi. «Qöllaş»ni bosing.
 
+Tovarni topiş — röyxat ustidagi qidiruv va kategoriya. Qolganlari (ştrixkodsiz, manba, PI guruhi, arxiv, tartib) — «Filtrlar»da; tanlangan filtrlar yorliq bölib körinadi, xoç bittasini olib taşlaydi.
+
 ### Töplamlar
 
 Töplam — tovar yorliği: KVI, SKVI, TOP yoki First Price. Bitta tovar bir neçta töplamda bölişi mumkin.
 
-- Maʼlumotnoma tepasida töplam kartoçkalari bor: har birida neçta tovar va neçtasida narx yoki sotuv yetişmaydi. Röyxatda «Töplam» ustuni va filtri bor.
-- Bitta tovarning töplamini özgartiriş — qator menyusi → «Özgartiriş» → töplamlar.
+- Maʼlumotnoma tepasida töplam kartoçkalari bor: har birida neçta tovar va neçtasida narx yoki sotuv yetişmaydi. Kartoçkani bosing — röyxatda faqat şu töplam qoladi.
+- Bitta tovarning töplamini özgartiriş — tovar nomini bosing → töplamlar.
 - Köp tovarda özgartiriş — maʼlumotnoma faylidagi «Набор» ustuni (bir neçta töplam vergul bilan). Qöllaşdan oldin hisobot har bir töplamga neçta tovar qöşiliş va neçtasi çiqişini körsatadi.
 - Böş «Набор» katagi tovar töplamlarini özgartirmaydi.
 

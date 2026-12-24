@@ -17,3 +17,4 @@ export { HeadingHint } from "./HeadingHint";
 export { InfoHint } from "./InfoHint";
 export { TermHint, type HintTerm } from "./TermHint";
 export { TurnoverHint } from "./TurnoverHint";
+export { FilterBar, type FilterChip } from "./FilterBar";
