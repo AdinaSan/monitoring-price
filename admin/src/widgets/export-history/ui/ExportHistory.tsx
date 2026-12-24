@@ -1,24 +1,31 @@
-import { appIcons, useIsMobile } from "@pm/ui";
+import { appIcons, Button, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useExports, useRevokeExportLinks } from "@/entities/export";
 import type { ExportJob } from "@/shared/api";
 import { ConfirmAction, ListState } from "@/shared/ui";
-import type { ParamsContext } from "../model/export-params";
-import { exportParams } from "../model/export-params";
+import { exportParams, type ParamsContext } from "../model/export-params";
 import { ExportCards } from "./ExportCards";
 import { ExportTable } from "./ExportTable";
 
+/** Сколько последних выгрузок видно сразу. */
+const RECENT_COUNT = 5;
+
 type ExportHistoryProps = Omit<ParamsContext, "t">;
 
-/** «История выгрузок»: свои выгрузки (у суперадмина — все), новые первыми; пока собирается — опрос. */
+/** «История выгрузок»: свои выгрузки (у суперадмина — все), новые первыми, ранние — по кнопке; пока собирается — опрос. */
 export function ExportHistory({ waveLabel, basketOf, regionLabel }: ExportHistoryProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const jobs = useExports();
   const revoke = useRevokeExportLinks();
   const [revoking, setRevoking] = useState<ExportJob | null>(null);
-  const params = (job: ExportJob) => exportParams(job, { t, waveLabel, regionLabel });
+  const [showAll, setShowAll] = useState(false);
+  const subject = (job: ExportJob) => ({
+    collection: waveLabel(job.wave_id),
+    basket: basketOf(job.wave_id),
+    params: exportParams(job, { t, regionLabel }),
+  });
   const List = isMobile ? ExportCards : ExportTable;
 
   return (
@@ -37,12 +44,18 @@ export function ExportHistory({ waveLabel, basketOf, regionLabel }: ExportHistor
         emptyAction={null}
       >
         {(items) => (
-          <List
-            jobs={items}
-            params={params}
-            basketOf={(job) => basketOf(job.wave_id)}
-            onRevoke={setRevoking}
-          />
+          <>
+            <List
+              jobs={showAll ? items : items.slice(0, RECENT_COUNT)}
+              subject={subject}
+              onRevoke={setRevoking}
+            />
+            {!showAll && items.length > RECENT_COUNT ? (
+              <Button variant="link" className="self-start" onClick={() => setShowAll(true)}>
+                {t("export_screen.show_older", { n: items.length - RECENT_COUNT })}
+              </Button>
+            ) : null}
+          </>
         )}
       </ListState>
       <ConfirmAction

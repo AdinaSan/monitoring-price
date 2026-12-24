@@ -9,6 +9,7 @@ Changes by date — newest first.
 - **A competitor with all its stores** is added in one form or from Excel; you see which store the operator visits.
 - **SKU sets** — KVI, SKVI, TOP, First Price in the directory, the file and baskets.
 - **Prices and sales in one file** for all baskets — from «Our stores».
+- **«Export» in three questions** — which collection, which prices, what goes into the file. The answers are already chosen, so a regular file takes one button. Details — [Manager](/help/manager).
 - **Clearer widgets** — «What it’s for» and an example in the catalogue; chosen filters on the dashboard and the reason when there is no data.
 - **The superadmin approves a store in one step** — «Approve the store», even if they reviewed it themselves.
 - **New «Review»** — rows without remarks are accepted with one «Accept without remarks» button. Rows with remarks are shown as cards: the reason, the previous price and our price.

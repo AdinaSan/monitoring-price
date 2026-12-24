@@ -2,21 +2,20 @@ import { Table, TableBody, TableCard, TableCell, TableHead, TableHeader, TableRo
 import { useTranslation } from "react-i18next";
 import { ExportStatusTag } from "@/entities/export";
 import type { ExportJob } from "@/shared/api";
-import { dateTime } from "@/shared/lib/format-values";
 import { useLocale } from "@/shared/i18n";
-import { ExportBasket, type ExportBasketProps } from "./ExportBasket";
+import { dateTime } from "@/shared/lib/format-values";
 import { ExportJobActions } from "./ExportJobActions";
 import { ExportJobNote } from "./ExportJobNote";
+import { ExportSubject, type ExportSubjectProps } from "./ExportSubject";
 
 export interface ExportListProps {
   jobs: readonly ExportJob[];
-  params: (job: ExportJob) => string;
-  basketOf: (job: ExportJob) => ExportBasketProps["basket"];
+  subject: (job: ExportJob) => ExportSubjectProps;
   onRevoke: (job: ExportJob) => void;
 }
 
-/** История выгрузок на широком экране: дата, параметры, автор, статус, действия. */
-export function ExportTable({ jobs, params, basketOf, onRevoke }: ExportListProps) {
+/** История выгрузок на широком экране: что выгружено, когда и кем, статус, действия. */
+export function ExportTable({ jobs, subject, onRevoke }: ExportListProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   return (
@@ -24,9 +23,8 @@ export function ExportTable({ jobs, params, basketOf, onRevoke }: ExportListProp
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>{t("export_screen.col_date")}</TableHead>
-            <TableHead>{t("export_screen.col_params")}</TableHead>
-            <TableHead>{t("export_screen.col_who")}</TableHead>
+            <TableHead>{t("export_screen.col_what")}</TableHead>
+            <TableHead>{t("export_screen.col_when")}</TableHead>
             <TableHead>{t("export_screen.col_status")}</TableHead>
             <TableHead>
               <span className="sr-only">{t("export_screen.col_actions")}</span>
@@ -36,17 +34,17 @@ export function ExportTable({ jobs, params, basketOf, onRevoke }: ExportListProp
         <TableBody>
           {jobs.map((job) => (
             <TableRow key={job.id}>
-              <TableCell className="whitespace-nowrap tnum">
-                {dateTime(job.created_at, locale)}
-              </TableCell>
               <TableCell className="max-w-md">
-                <span className="block break-words">{params(job)}</span>
-                <ExportBasket basket={basketOf(job)} />
-                {job.file_name ? (
-                  <span className="block text-label text-text-secondary">{job.file_name}</span>
-                ) : null}
+                <ExportSubject {...subject(job)} />
               </TableCell>
-              <TableCell>{job.created_by.full_name}</TableCell>
+              <TableCell>
+                <span className="block whitespace-nowrap tnum">
+                  {dateTime(job.created_at, locale)}
+                </span>
+                <span className="block text-label text-text-secondary">
+                  {job.created_by.full_name}
+                </span>
+              </TableCell>
               <TableCell>
                 <div className="flex flex-col items-start gap-1">
                   <ExportStatusTag status={job.status} />

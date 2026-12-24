@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { RequireAuth } from "@/app/router/guards";
 import type { ExportStatus } from "@/shared/api";
@@ -31,15 +31,24 @@ async function rowWithStatus(status: ExportStatus) {
   return row;
 }
 
+/** Раскрывает вопрос выгрузки: виден всегда один. */
+async function openStep(user: UserEvent, step: "wave" | "prices" | "file") {
+  await user.click(
+    screen.getByRole("button", { name: new RegExp(i18n.t(`export_screen.step_${step}`)) }),
+  );
+}
+
 describe("ExportPage: выгрузка xlsx (AD-5.08)", () => {
-  it("«Сформировать xlsx» ставит выгрузку в очередь с параметрами формы; она появляется в истории", async () => {
+  it("«Сформировать файл» ставит выгрузку в очередь с параметрами формы; она появляется в истории", async () => {
     await signIn("r.saidov");
     const create = vi.spyOn(currentTestAdminApi(), "createExport");
     renderExport();
     const user = userEvent.setup();
     await rowWithStatus("completed");
 
+    await openStep(user, "prices");
     await user.click(screen.getByRole("radio", { name: i18n.t("export_screen.scope_draft") }));
+    await openStep(user, "file");
     await user.click(screen.getByRole("checkbox", { name: /Сводка/ }));
     await user.click(screen.getByRole("radio", { name: /Временные ссылки/ }));
     await user.click(screen.getByRole("button", { name: i18n.t("export_screen.generate") }));
@@ -54,6 +63,31 @@ describe("ExportPage: выгрузка xlsx (AD-5.08)", () => {
     const queued = await rowWithStatus("queued");
     expect(queued).toHaveTextContent(i18n.t("export_screen.scope_draft"));
     expect(queued).not.toHaveTextContent(i18n.t("export_screen.sheet_summary"));
+  });
+
+  it("раскрыт один вопрос; ответы видны и в свёрнутых строках", async () => {
+    await signIn("r.saidov");
+    renderExport();
+    const user = userEvent.setup();
+    await rowWithStatus("completed");
+    const step = (id: "wave" | "prices" | "file") =>
+      screen.getByRole("button", { name: new RegExp(i18n.t(`export_screen.step_${id}`)) });
+    expect(step("wave")).toHaveAttribute("aria-expanded", "true");
+    expect(step("prices")).toHaveTextContent(i18n.t("export_screen.all_regions"));
+    await openStep(user, "file");
+    expect(step("wave")).toHaveAttribute("aria-expanded", "false");
+    expect(step("file")).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("сборов ещё не было: кнопка недоступна и сказано почему", async () => {
+    await signIn("r.saidov");
+    vi.spyOn(currentTestAdminApi(), "listWaves").mockResolvedValue({
+      items: [],
+      meta: { page: 1, page_size: 100, total: 0, total_pages: 0 },
+    });
+    renderExport();
+    expect(await screen.findByText(i18n.t("export_screen.empty_waves"))).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: i18n.t("export_screen.generate") })).toBeDisabled();
   });
 
   it("упавшую выгрузку можно повторить", async () => {
@@ -114,19 +148,20 @@ describe("ExportPage: выгрузка xlsx (AD-5.08)", () => {
     const user = userEvent.setup();
     const button = await screen.findByRole("button", { name: i18n.t("export_screen.generate") });
     await waitFor(() => expect(button).toBeDisabled());
-    expect(button).toHaveAccessibleDescription(
-      i18n.t("export_screen.empty_approved", { total: "6" }),
-    );
+    expect(button).toHaveAccessibleDescription(i18n.t("export_screen.empty_approved"));
     expect(screen.getByRole("link", { name: i18n.t("export_screen.open_review") })).toHaveAttribute(
       "href",
       reviewPath(preview.mock.calls.at(-1)?.[0].wave_id ?? ""),
     );
 
-    await user.click(screen.getByRole("radio", { name: i18n.t("export_screen.scope_draft") }));
+    await user.click(screen.getByRole("button", { name: i18n.t("export_screen.take_draft") }));
     expect(button).toBeEnabled();
-    expect(button).toHaveAccessibleDescription(
-      i18n.t("export_screen.ready_draft", { filled: "4", total: "6" }),
-    );
+    expect(button).toHaveAccessibleDescription(i18n.t("export_screen.ready_draft"));
+    expect(screen.getByText("4 из 6 маркетов")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: new RegExp(i18n.t("export_screen.step_prices")) }),
+    ).toHaveTextContent(i18n.t("export_screen.scope_draft"));
+    await openStep(user, "file");
     expect(
       screen.getByText(i18n.t("export_screen.photo_temporary_ttl", { count: 30 })),
     ).toBeInTheDocument();
