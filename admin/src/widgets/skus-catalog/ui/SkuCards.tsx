@@ -1,6 +1,6 @@
 import { Card, StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { formatPack } from "@/entities/catalog";
+import { formatPack, SkuSetTags } from "@/entities/catalog";
 import { ArchivedTag } from "@/shared/ui";
 import { SkuRowMenu } from "./SkuRowMenu";
 import type { SkuListProps } from "./sku-list-props";
@@ -20,6 +20,7 @@ export function SkuCards({ skus, canManage, onAction }: SkuListProps) {
               </div>
               {canManage ? <SkuRowMenu sku={sku} onAction={onAction} /> : null}
             </div>
+            <SkuSetTags sets={sku.sets} />
             <div className="flex flex-wrap gap-2">
               <StatusTag status="unchecked" icon={false}>
                 {t(`catalog.source_${sku.source}`)}

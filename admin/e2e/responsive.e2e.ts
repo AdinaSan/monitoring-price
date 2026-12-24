@@ -42,6 +42,8 @@ const PAGES = [
   "/settings/skus",
   "/settings/skus/import",
   "/settings/locations",
+  "/settings/locations?tab=ours",
+  "/settings/locations/prices-import",
   "/settings/parameters",
   "/settings/metrics",
   "/settings/bot",

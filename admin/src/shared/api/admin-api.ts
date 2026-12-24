@@ -31,6 +31,7 @@ import type { OperatorProfileApi } from "./operator-profile-api";
 import type { PhotosApi } from "./photos-api";
 import type { NotificationsApi } from "./notifications-api";
 import type { SettingsApi } from "./settings-api";
+import type { SkuPricingApi } from "./sku-pricing-api";
 import type { IndexesApi } from "./indexes-api";
 import type { WidgetsApi } from "./widgets-api";
 
@@ -55,6 +56,7 @@ export interface AdminApi
     PhotosApi,
     OperatorProfileApi,
     IndexesApi,
+    SkuPricingApi,
     WidgetsApi {
   /** `POST /admin/auth/login`: 200 → `Me`; 401/403/422/429 — `ApiError`. */
   login: (request: LoginRequest) => Promise<Me>;

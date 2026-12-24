@@ -1,10 +1,11 @@
 import type { AdminApi } from "../admin-api";
 import type { Category, Sku } from "../types";
 import { assertValidSku } from "./catalog-validation";
-import { seedCategories, seedSkus } from "./catalog-seed";
+import type { CatalogState } from "./catalog-state";
 import { matchesArchive, matchesText, MOCK_NOW_ISO, paginate } from "./common";
 import { requireSuper, requireUser, type MockContext } from "./context";
 import { notFoundError } from "./errors";
+import { matchesSet } from "./sku-pricing";
 import { catalogItemArchivedError, categoryHasSkusError } from "./settings-errors";
 import { validationError } from "./staff-validation";
 
@@ -25,9 +26,10 @@ type CatalogHandlers = Pick<
 const MANUAL_CODE_WIDTH = 6;
 
 /** Справочник SKU и категории (`/admin/categories`, `/admin/skus`): фильтры, M-коды, EAN, архив. */
-export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
-  const categories = seedCategories();
-  const skus = seedSkus(categories);
+export function createCatalogHandlers(
+  ctx: MockContext,
+  { categories, skus }: CatalogState,
+): CatalogHandlers {
   let manualCounter = 0;
 
   const findCategory = (id: string): Category => {
@@ -119,6 +121,7 @@ export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
         .filter(
           (item) => !query.product_group || item.category?.product_group === query.product_group,
         )
+        .filter((item) => matchesSet(item, query.set))
         .filter((item) => !query.source || item.source === query.source)
         .filter((item) => !query.ids || query.ids.split(",").includes(item.id))
         .filter(
@@ -152,6 +155,7 @@ export function createCatalogHandlers(ctx: MockContext): CatalogHandlers {
         spec: body.spec,
         ean: body.ean,
         km_number: body.km_number,
+        sets: body.sets ?? [],
         baskets_count: 0,
         archived_at: null,
         created_at: MOCK_NOW_ISO,

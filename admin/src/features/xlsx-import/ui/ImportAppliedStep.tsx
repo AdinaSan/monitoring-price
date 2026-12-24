@@ -2,7 +2,7 @@ import { appIcons, Button, EmptyState } from "@pm/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { basketPath, indexesHistoryPath, ROUTES } from "@/shared/config/routes";
+import { basketPath, indexesHistoryPath, ourStoresTabPath, ROUTES } from "@/shared/config/routes";
 import type { ImportKind, ImportView } from "../model/import-view";
 
 interface ImportAppliedStepProps {
@@ -21,6 +21,15 @@ function describe(t: TFunction, view: ImportView): string {
       found: history.prices_found,
       total: history.prices_total,
     });
+  }
+  const pricing = view.pricing?.result;
+  if (pricing) {
+    return [
+      pricing.prices ? t("sku_pricing.applied_prices", { ...pricing.prices }) : null,
+      pricing.sales ? t("sku_pricing.applied_sales", { ...pricing.sales }) : null,
+    ]
+      .filter((part) => part !== null)
+      .join(" ");
   }
   const result = view.basket?.result;
   if (result) {
@@ -48,10 +57,12 @@ const OPEN_LABEL = {
   sku: "xlsx_import.open_catalog",
   basket: "xlsx_import.open_basket",
   history: "xlsx_import.open_indexes",
+  pricing: "sku_pricing.back",
 } as const satisfies Record<ImportKind["type"], string>;
 
 function openPath(kind: ImportKind): string {
   if (kind.type === "basket") return basketPath(kind.basketId);
+  if (kind.type === "pricing") return ourStoresTabPath;
   return kind.type === "history" ? indexesHistoryPath : ROUTES.settingsSkus;
 }
 

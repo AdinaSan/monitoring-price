@@ -5,6 +5,7 @@ import { createRealAssignmentsApi } from "./real-assignments-api";
 import { createRealBasketsApi } from "./real-baskets-api";
 import { createRealCatalogApi } from "./real-catalog-api";
 import { createRealImportsApi } from "./real-imports-api";
+import { createRealSkuPricingApi } from "./real-sku-pricing-api";
 import { createRealLocationsApi } from "./real-locations-api";
 import { createRealMetricsApi } from "./real-metrics-api";
 import { createRealReviewApi } from "./real-review-api";
@@ -93,6 +94,7 @@ export function createRealAdminApi({ session, api }: RealApiClients): AdminApi {
     ...createRealMetricsApi(api),
     ...createRealBasketsApi(api),
     ...createRealImportsApi(api),
+    ...createRealSkuPricingApi(api),
     ...createRealAssignmentsApi(api),
     ...createRealNotificationsApi(api),
     ...createRealReviewApi(api),

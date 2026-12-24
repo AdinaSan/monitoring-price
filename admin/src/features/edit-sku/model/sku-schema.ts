@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
-import { PACK_UNITS, type CreateSkuRequest, type Sku } from "@/shared/api";
+import { PACK_UNITS, SKU_SETS, type CreateSkuRequest, type Sku } from "@/shared/api";
 
 export const SKU_NAME_MAX = 200;
 export const SKU_BRAND_MAX = 100;
@@ -34,6 +34,7 @@ export function skuSchema(t: TFunction) {
         .string()
         .trim()
         .refine((value) => value === "" || INTEGER.test(value), t("catalog.err_km_number")),
+      sets: z.array(z.enum(SKU_SETS)),
     })
     .superRefine((value, ctx) => {
       const hasQty = value.pack_qty !== "";
@@ -61,6 +62,7 @@ export const SKU_FIELDS = [
   "ean",
   "brand",
   "km_number",
+  "sets",
 ] as const satisfies readonly (keyof SkuFormValues)[];
 export type SkuField = (typeof SKU_FIELDS)[number];
 
@@ -77,6 +79,7 @@ export const EMPTY_SKU_VALUES: SkuFormValues = {
   ean: "",
   brand: "",
   km_number: "",
+  sets: [],
 };
 
 export function skuToValues(sku: Sku): SkuFormValues {
@@ -89,6 +92,7 @@ export function skuToValues(sku: Sku): SkuFormValues {
     ean: sku.ean ?? "",
     brand: sku.brand ?? "",
     km_number: sku.km_number === null ? "" : String(sku.km_number),
+    sets: sku.sets,
   };
 }
 
@@ -111,5 +115,6 @@ export function valuesToRequest(values: SkuFormValues): CreateSkuRequest {
     spec: orNull(values.spec),
     ean: orNull(values.ean),
     km_number: values.km_number === "" ? null : Number(values.km_number),
+    sets: values.sets,
   };
 }

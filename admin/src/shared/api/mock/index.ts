@@ -8,6 +8,10 @@ import { createImportHandlers } from "./imports";
 import { createAuthHandlers, SESSION_STORAGE_KEY } from "./auth";
 import type { MockContext, MockStorage } from "./context";
 import { createCatalogHandlers } from "./catalog";
+import { seedCatalog } from "./catalog-state";
+import { createSkuPricingHandlers } from "./sku-pricing";
+import { createSkuPricingImportHandlers } from "./sku-pricing-imports";
+import { seedSkuPricing } from "./sku-pricing-state";
 import { createDirectoryHandlers } from "./directory";
 import { createLocationHandlers } from "./locations";
 import { seedLocations } from "./locations-seed";
@@ -63,7 +67,7 @@ function readStoredLogin(storage: MockStorage | null): string | null {
 }
 
 /**
- * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список с активностью, приглашения, отвязка, журнал доступа, маркеты, статистика и календарь визитов), справочник SKU и категории, регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (сроки, операторы, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма, дашборд (волна, матрица, «Требуют внимания», блокировки), фото (лента, коллаж SKU), каталог и данные виджетов, раскладка дашборда и история промо.
+ * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список с активностью, приглашения, отвязка, журнал доступа, маркеты, статистика и календарь визитов), справочник SKU и категории, наборы, «Цены и продажи», регионы/города/сети/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (сроки, операторы, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма, дашборд (волна, матрица, «Требуют внимания», блокировки), фото (лента, коллаж SKU), каталог и данные виджетов, раскладка дашборда и история промо.
  * Журнал аудита (`/admin/audit`) не мокается: экрана для него пока нет. Данные сбрасываются перезагрузкой вкладки,
  * кроме признака «вошёл» (localStorage).
  */
@@ -91,6 +95,8 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
   if (restored?.user.status === "active") startSession(ctx, restored.user.id);
 
   const locations = seedLocations();
+  const catalog = seedCatalog();
+  const pricing = seedSkuPricing(catalog, locations);
   const baskets = seedBaskets();
   const world = seedMonitoring(baskets, ctx.operators, ctx.now());
 
@@ -101,7 +107,9 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createStaffHandlers(ctx),
     ...createOperatorHandlers(ctx, world),
     ...createOperatorProfileHandlers(ctx, world),
-    ...createCatalogHandlers(ctx),
+    ...createCatalogHandlers(ctx, catalog),
+    ...createSkuPricingHandlers(ctx, catalog, locations, pricing),
+    ...createSkuPricingImportHandlers(ctx, catalog, locations, pricing),
     ...createLocationHandlers(ctx, locations),
     ...createStoreHandlers(ctx, locations),
     ...createOurStoreHandlers(ctx, locations),

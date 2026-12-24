@@ -22,6 +22,8 @@ const PAGES = [
   "/settings/baskets",
   "/settings/skus",
   "/settings/locations",
+  "/settings/locations?tab=ours",
+  "/settings/locations/prices-import",
   "/settings/parameters",
   "/settings/metrics",
   "/settings/bot",

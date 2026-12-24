@@ -37,7 +37,7 @@ export function useUploadImport(kind: ImportKind) {
   });
 }
 
-/** Применение: после успеха обновляются справочники, корзины и версии. */
+/** Применение: после успеха обновляются справочники, корзины, версии, цены и продажи. */
 export function useApplyImport(kind: ImportKind) {
   const client = useQueryClient();
   const adapter = useMemo(() => importAdapter(kind), [kind]);
@@ -47,6 +47,7 @@ export function useApplyImport(kind: ImportKind) {
       void client.invalidateQueries({ queryKey: ["baskets"] });
       void client.invalidateQueries({ queryKey: ["catalog"] });
       void client.invalidateQueries({ queryKey: ["indexes"] });
+      void client.invalidateQueries({ queryKey: ["sku-pricing"] });
     },
   });
 }

@@ -5,6 +5,7 @@ import { describeError } from "@/shared/api";
 import { currentTestAdminApi } from "@/test/api-double";
 import { renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
+import { FILE_NAMES } from "../model/file-names";
 import { templateColumns, type ImportType } from "../model/template-columns";
 import { ImportFileGuide } from "./ImportFileGuide";
 
@@ -29,6 +30,24 @@ function catchDownload() {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("«Цены и продажи»: колонки по листам", () => {
+  it("два списка — «Цены» и «Продажи», шаблон своего вида", async () => {
+    const { names } = catchDownload();
+    await renderSettingsScreen(<ImportFileGuide type="pricing" />);
+    const guide = await screen.findByTestId("import-file-guide");
+    const count = (name: string) =>
+      within(
+        within(guide).getByRole("list", { name: t("sku_pricing.sheet", { name }) }),
+      ).getAllByRole("listitem").length;
+    expect(count(FILE_NAMES.prices_sheet)).toBe(5);
+    expect(count(FILE_NAMES.sales_sheet)).toBe(3);
+    await userEvent
+      .setup()
+      .click(within(guide).getByRole("button", { name: t("xlsx_import.template") }));
+    await waitFor(() => expect(names).toEqual(["prices-and-sales-template.xlsx"]));
+  });
 });
 
 describe("«Какой файл нужен»: колонки и шаблон каждого вида загрузки", () => {

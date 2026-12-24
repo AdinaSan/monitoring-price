@@ -23,6 +23,7 @@ export function createRealCatalogApi(api: ApiClient): CatalogApi {
       ),
     listSkus: async (query) =>
       requireData(await api.GET("/api/v1/admin/skus", { params: { query } })),
+    getSkuSets: async () => requireData(await api.GET("/api/v1/admin/skus/sets")),
     createSku: async (body) => requireData(await api.POST("/api/v1/admin/skus", { body })),
     updateSku: async (id, body) =>
       requireData(await api.PATCH("/api/v1/admin/skus/{id}", { params: { path: { id } }, body })),

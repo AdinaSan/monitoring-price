@@ -1,10 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Banner, Field, Input, ResponsiveSelect, Textarea, type SelectOption } from "@pm/ui";
+import {
+  Banner,
+  Field,
+  Input,
+  ResponsiveMultiSelect,
+  ResponsiveSelect,
+  Textarea,
+  type SelectOption,
+} from "@pm/ui";
 import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { categoryName, useCategories } from "@/entities/catalog";
-import { mapFormError, PACK_UNITS, type CreateSkuRequest, type Sku } from "@/shared/api";
+import { categoryName, setOptions, useCategories } from "@/entities/catalog";
+import { mapFormError, PACK_UNITS, SKU_SETS, type CreateSkuRequest, type Sku } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import {
   EMPTY_SKU_VALUES,
@@ -30,7 +38,7 @@ interface SkuFormProps {
   onSubmit: (body: CreateSkuRequest) => Promise<void>;
 }
 
-/** Форма SKU: наименование, категория, фасовка, спецификация «что искать», EAN, бренд, номер КМ. */
+/** Форма SKU: наименование, категория, наборы, фасовка, спецификация «что искать», EAN, бренд, номер КМ. */
 export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -63,7 +71,8 @@ export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
     } catch (error) {
       const mapped = mapFormError(error, locale, {
         isField: isSkuField,
-        invalid: (field) => t(`catalog.invalid_${field}`),
+        invalid: (field) =>
+          field === "sets" ? t("sku_sets.invalid") : t(`catalog.invalid_${field}`),
       });
       for (const [field, message] of Object.entries(mapped.fields)) {
         if (isSkuField(field)) setError(field, { type: "server", message });
@@ -103,6 +112,29 @@ export function SkuForm({ id, sku, onSubmit }: SkuFormProps) {
         {errors.category_id ? (
           <span className="text-label text-brand-red">{errors.category_id.message}</span>
         ) : null}
+      </div>
+      <div className="flex flex-col gap-2">
+        <span className="text-label text-text-secondary">{t("sku_sets.f_sets")}</span>
+        <Controller
+          control={control}
+          name="sets"
+          render={({ field }) => (
+            <ResponsiveMultiSelect
+              title={t("sku_sets.f_sets")}
+              placeholder={t("sku_sets.none")}
+              options={setOptions(t)}
+              value={field.value}
+              onValueChange={field.onChange}
+              invalid={errors.sets !== undefined}
+              maxChips={SKU_SETS.length}
+            />
+          )}
+        />
+        {errors.sets ? (
+          <span className="text-label text-brand-red">{errors.sets.message}</span>
+        ) : (
+          <span className="text-label text-text-secondary">{t("sku_sets.f_sets_hint")}</span>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("catalog.f_pack_qty")} error={errors.pack_qty?.message}>

@@ -14,6 +14,7 @@ import { CategoryFilter } from "./CategoryFilter";
 import { SkuCards } from "./SkuCards";
 import { SkuFilters } from "./SkuFilters";
 import type { SkuAction } from "./SkuRowMenu";
+import { SkuSetsSummary } from "./SkuSetsSummary";
 import { SkuTable } from "./SkuTable";
 
 interface Active {
@@ -57,6 +58,9 @@ export function SkusCatalog() {
           <Link to={ROUTES.settingsSkusImport}>{t("catalog.upload_xlsx")}</Link>
         </Button>
       </div>
+      {canManage ? (
+        <SkuSetsSummary value={filters.set} onChange={(set) => update({ set })} />
+      ) : null}
       {/* Колонка категорий — только на очень широком экране: рядом с меню настроек иначе сжимает таблицу. */}
       <div className="grid items-start gap-4 2xl:grid-cols-[14rem_minmax(0,1fr)]">
         <div className="hidden 2xl:block">

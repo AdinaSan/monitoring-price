@@ -1,6 +1,7 @@
 import { ResponsiveSelect, Segment, type SegmentOption, type SelectOption } from "@pm/ui";
 import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
+import { parseSetFilter, setFilterOptions } from "@/entities/catalog";
 import { PRODUCT_GROUPS, SKU_SOURCES, type ArchiveFilter } from "@/shared/api";
 import { SearchField } from "@/shared/ui";
 import { ANY, SKU_SORTS, type SkuFilterValues, type SkuSort } from "../model/use-sku-filters";
@@ -37,7 +38,7 @@ function isArchive(value: string): value is ArchiveFilter {
   return ARCHIVE_VALUES.some((item) => item === value);
 }
 
-/** Поиск, быстрые вкладки (все / без штрихкода / ручные), источник, группа PI, архив и сортировка (Settings, каталог). */
+/** Поиск, быстрые вкладки (все / без штрихкода / ручные), набор, источник, группа PI, архив и сортировка (Settings, каталог). */
 export function SkuFilters({ values, onChange }: SkuFiltersProps) {
   const { t } = useTranslation();
   const views: SegmentOption<QuickView>[] = [
@@ -86,7 +87,14 @@ export function SkuFilters({ values, onChange }: SkuFiltersProps) {
           onValueChange={(next) => isQuickView(next) && pickView(next)}
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ResponsiveSelect
+          title={t("sku_sets.label")}
+          placeholder={t("sku_sets.any")}
+          options={setFilterOptions(t)}
+          value={values.set}
+          onValueChange={(next) => onChange({ set: parseSetFilter(next) })}
+        />
         <ResponsiveSelect
           title={t("catalog.filter_source")}
           placeholder={t("catalog.source_any")}

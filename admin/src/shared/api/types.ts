@@ -11,6 +11,7 @@ export * from "./types-photos";
 export * from "./types-widgets";
 export * from "./types-operator-profile";
 export * from "./types-indexes";
+export * from "./types-sku-pricing";
 
 type Schemas = components["schemas"];
 

@@ -79,6 +79,11 @@ export const router = createBrowserRouter([
                   guarded(ROUTES.settingsLocations, () =>
                     import("@/pages/settings-locations").then((m) => m.SettingsLocationsPage),
                   ),
+                  guarded(ROUTES.settingsSkuPricingImport, () =>
+                    import("@/pages/settings-sku-pricing-import").then(
+                      (m) => m.SettingsSkuPricingImportPage,
+                    ),
+                  ),
                   guarded(ROUTES.settingsParameters, () =>
                     import("@/pages/settings-parameters").then((m) => m.SettingsParametersPage),
                   ),

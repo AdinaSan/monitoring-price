@@ -26,7 +26,8 @@ export interface PriceValidation {
 
 const INTEGER = /^\d+$/;
 
-function parse(value: string): number | null {
+/** Целые сумы больше нуля (пробелы — разделители тысяч); иначе `null`. */
+export function parsePrice(value: string): number | null {
   const digits = value.replace(/\s/g, "");
   if (!INTEGER.test(digits)) return null;
   const parsed = Number(digits);
@@ -53,8 +54,8 @@ export function validatePriceEdits(edits: PriceEdits, t: TFunction): PriceValida
   const errors: Record<string, PriceRowErrors> = {};
   const items: OurStorePriceInput[] = [];
   for (const [id, edit] of Object.entries(edits)) {
-    const price = parse(edit.price);
-    const regular = edit.regular.trim() === "" ? price : parse(edit.regular);
+    const price = parsePrice(edit.price);
+    const regular = edit.regular.trim() === "" ? price : parsePrice(edit.regular);
     const row: PriceRowErrors = {};
     if (price === null) row.price = t("locations.err_price_int");
     if (regular === null) row.regular = t("locations.err_price_int");
