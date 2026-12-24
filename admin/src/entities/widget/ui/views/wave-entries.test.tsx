@@ -35,6 +35,7 @@ const share = { tasks, collected_percent: 0, approved_percent: 0 };
 
 const coverage = (baskets: typeof entries): WaveCoverageWidget => ({
   type: "wave_coverage",
+  empty_reason: null,
   wave,
   ...share,
   stores: 1,
@@ -43,6 +44,7 @@ const coverage = (baskets: typeof entries): WaveCoverageWidget => ({
 
 const comparison: RegionComparisonWidget = {
   type: "region_comparison",
+  empty_reason: null,
   wave,
   baskets: entries.map((entry) => ({
     ...entry,

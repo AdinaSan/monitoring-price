@@ -2,7 +2,7 @@ import { formatNumber, formatPercent } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
 import type { CompetitorPromosWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { KpiRow, WidgetNote } from "../parts/KpiRow";
+import { KpiRow } from "../parts/KpiRow";
 import { PromoEpisodes } from "../parts/PromoEpisodes";
 import { PromoGrid } from "../parts/PromoGrid";
 
@@ -12,7 +12,6 @@ const INTERVAL_DIGITS = 1;
 export function CompetitorPromosView({ data }: { data: CompetitorPromosWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.weeks.length === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const { summary } = data;
   const interval = summary.average_interval_weeks;
   const discount = summary.average_discount_percent;

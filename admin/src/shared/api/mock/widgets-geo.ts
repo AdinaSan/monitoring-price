@@ -14,7 +14,15 @@ import {
   weekAxis,
   type WidgetSources,
 } from "./widgets-refs";
-import { averageOf, isPriced, isPromoRow, waveEntry, waveScope, widgetUser } from "./widgets-scope";
+import {
+  averageOf,
+  emptyReason,
+  isPriced,
+  isPromoRow,
+  waveEntry,
+  waveScope,
+  widgetUser,
+} from "./widgets-scope";
 import { skuTimeline } from "./widgets-timeline";
 
 const DEFAULT_WEEKS = 12;
@@ -35,6 +43,10 @@ export function buildRegionComparison(
   const scope = waveScope(ctx, sources, { ...filters, region_id: undefined });
   return {
     type: "region_comparison",
+    empty_reason: emptyReason(
+      scope,
+      scope.tasks.some((task) => task.rows.some(isPriced)),
+    ),
     wave: scope.wave,
     baskets: scope.waves.map((wave) => {
       const tasks = scope.tasks.filter((task) => task.waveId === wave.id);
@@ -126,6 +138,7 @@ export function buildChainPrices(
     .sort((a, b) => a - b);
   return {
     type: "sku_chain_prices",
+    empty_reason: emptyReason(scope, chains.length > 0),
     sku: { id: sku.id, code: sku.code, name: sku.name },
     wave: scope.wave,
     chains: chains.sort((a, b) => (b.price ?? 0) - (a.price ?? 0)),
@@ -147,6 +160,7 @@ export function buildBasketCost(
   );
   return {
     type: "basket_cost",
+    empty_reason: axis.length > 0 && baskets.length > 0 ? null : "no_collections",
     weeks: axis,
     baskets: baskets.map((basket, basketIndex) => {
       const random = randomFrom(hashOf(`${basket.id}:${filters.region_id ?? "all"}`));

@@ -4,7 +4,6 @@ import type { PromoShareWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
-import { WidgetNote } from "../parts/KpiRow";
 
 const PERCENT_DIGITS = 1;
 
@@ -12,8 +11,6 @@ const PERCENT_DIGITS = 1;
 export function PromoShareView({ data }: { data: PromoShareWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
-  if (data.total.rows === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const percent = (value: number | null) =>
     value === null ? "—" : formatPercent(value, locale, value % 1 === 0 ? 0 : PERCENT_DIGITS);
   const shares = data.chains.map((item) => item.share_percent);

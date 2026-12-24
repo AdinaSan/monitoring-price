@@ -4,15 +4,12 @@ import type { SkuChainPricesWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
-import { WidgetNote } from "../parts/KpiRow";
 
 /** «Цена SKU по сетям»: средняя цена в каждой сети и на базарах, разброс по маркетам и медиана. */
 export function SkuChainPricesView({ data }: { data: SkuChainPricesWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
   const priced = data.chains.filter((item) => item.price !== null);
-  if (priced.length === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const prices = priced.map((item) => item.price);
   const money = (value: number | null) => (value === null ? "—" : formatPrice(value, locale));
 

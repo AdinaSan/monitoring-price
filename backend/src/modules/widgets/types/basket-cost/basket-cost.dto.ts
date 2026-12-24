@@ -5,7 +5,11 @@ import {
 } from '../../../analytics/dto/period.dto';
 import { BasketRefSchema } from '../../../dashboard/dto/dashboard-common.dto';
 import { RegionFilterField } from '../../../wave-weeks/dto/wave-week.dto';
-import { priceField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  priceField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import { BasketFilterField } from '../../dto/widget-query.dto';
 import { WidgetType } from '../../widget.enums';
 
@@ -50,6 +54,7 @@ const BasketCostSeriesSchema = z
 export const BasketCostWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.BasketCost),
+    empty_reason: EmptyReasonField,
     weeks: z.array(WeekRefSchema).meta({
       description: 'Ось X — недели (волны) периода по возрастанию.',
     }),

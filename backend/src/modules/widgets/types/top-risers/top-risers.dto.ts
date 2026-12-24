@@ -9,6 +9,7 @@ import {
   priceField,
   WidgetWaveField,
   widgetTypeField,
+  EmptyReasonField,
 } from '../../dto/widget-common.dto';
 import {
   CompareField,
@@ -69,6 +70,7 @@ const TopRiserSchema = z
 export const TopRisersWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.TopRisers),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     compare: ComparisonField,
     items: z.array(TopRiserSchema).meta({

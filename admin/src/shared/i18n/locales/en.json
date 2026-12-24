@@ -2098,7 +2098,7 @@
     "filter": {
       "region_id": "Region",
       "basket_id": "Basket",
-      "sku_id": "SKU",
+      "sku_id": "Product",
       "chain_id": "Chain",
       "category_id": "Category",
       "wave": "Collection",
@@ -2127,20 +2127,15 @@
       "quality": "Fewest errors"
     },
     "sku": {
-      "pick": "Choose SKU",
-      "change": "Change SKU",
-      "title": "Choose SKU",
+      "pick": "Choose product",
+      "change": "Change product",
+      "title": "Choose product",
       "search": "Name or SAP code",
       "basket": "Basket",
       "none": "Nothing found",
-      "no_baskets": "No baskets with an active version — SKUs are picked from a basket’s items.",
-      "chosen": "SKU selected",
-      "required": "Choose an SKU — the widget can’t be shown without it"
-    },
-    "state": {
-      "wave_empty": "The collection hasn’t started yet",
-      "no_data": "No data for the selected period",
-      "needs_sku": "Choose an SKU in the widget settings"
+      "no_baskets": "No baskets with products — a product is picked from a basket’s items.",
+      "chosen": "Product selected",
+      "required": "Choose a product — the widget can’t be shown without it"
     },
     "view": {
       "chart_price": "“{{sku}}” price by week and chain",
@@ -2191,51 +2186,152 @@
     },
     "sku_price_history": {
       "title": "SKU price history",
-      "description": "How one product’s price changed by week and chain"
+      "description": "Shows how one product’s price changed across chains",
+      "caption": "Product price by week",
+      "example": "1 l of milk over the last 12 weeks in Tashkent"
     },
     "sku_chain_prices": {
       "title": "SKU price by chain",
-      "description": "One item — current prices across chains and bazaars"
+      "description": "Shows where one product is more or less expensive now",
+      "caption": "Current product price by chain",
+      "example": "1 kg of sugar this week at Makro, Havas and bazaars"
     },
     "top_risers": {
       "title": "Biggest price increases",
-      "description": "Top SKUs by price growth vs last collection or month"
+      "description": "Shows which products went up in price the most",
+      "caption": "What went up the most",
+      "example": "10 products that went up since the previous collection"
     },
     "basket_cost": {
       "title": "Basket cost",
-      "description": "Total cost of KVI / SKVI / First Price baskets by collection"
+      "description": "Shows what the whole basket costs and how that changes",
+      "caption": "Basket cost by week",
+      "example": "The KVI basket in Samarkand over 26 weeks"
     },
     "category_prices": {
       "title": "Prices by category",
-      "description": "Average price change: fruit, dairy, groceries…"
+      "description": "Shows which categories are getting more expensive fastest",
+      "caption": "Price change by category",
+      "example": "Dairy went up 4% in a month"
     },
     "promo_share": {
       "title": "Promo share",
-      "description": "How many items were on promotion, by chain"
+      "description": "Shows which chains have more products on promo",
+      "caption": "Share of products on promo",
+      "example": "How many products are on promo at Makro and Havas this week"
     },
     "competitor_promos": {
       "title": "Competitor promos by SKU",
-      "description": "When an item was on promo in each chain, by week — e.g. Coca-Cola in KVI at Havas"
+      "description": "Shows when and how often competitors had a product on promo",
+      "caption": "Competitor promos for a product",
+      "example": "Coca-Cola 1.5 l: promos at Havas over 12 weeks"
     },
     "region_comparison": {
       "title": "Region comparison",
-      "description": "Basket cost in Tashkent, Samarkand, Fergana"
+      "description": "Shows in which region the basket costs more",
+      "caption": "Basket cost by region",
+      "example": "Tashkent vs Fergana: where the same basket costs more"
     },
     "wave_coverage": {
       "title": "Collection progress",
-      "description": "How many stores are collected and approved"
+      "description": "Shows how many stores are already collected and approved",
+      "caption": "How many stores are collected",
+      "example": "14 of 21 stores collected, 9 approved"
     },
     "operator_rating": {
       "title": "Operator ranking",
-      "description": "Who collected how much, how fast and how accurately"
+      "description": "Shows which operators collected more, faster and more accurately",
+      "caption": "Who collects how",
+      "example": "Top 10 by products checked in a collection"
     },
     "operator_visits": {
       "title": "Where they collected",
-      "description": "Operator visits by store and region"
+      "description": "Shows which stores and regions operators visited",
+      "caption": "Where operators have been",
+      "example": "The most visited stores in Tashkent"
     },
     "input_quality": {
       "title": "Input quality",
-      "description": "Returns for rework and input errors by operator"
+      "description": "Shows which operators have more errors and returns",
+      "caption": "Operator errors and returns",
+      "example": "Whose rows are sent back for rework most often"
+    },
+    "card": {
+      "purpose": "What it’s for",
+      "choices": "You can choose",
+      "example": "Example",
+      "required_choice": "{{label}} — required"
+    },
+    "hint": {
+      "sku_id": "A product from a basket",
+      "region_id": "“Same as header” is the region chosen at the top of the page",
+      "wave": "Dates of the collection to show",
+      "weeks": "How many weeks of changes to show",
+      "compare": "Which earlier prices to compare with",
+      "limit": "How many rows the list has",
+      "sort": "The list is ordered by this metric"
+    },
+    "line": {
+      "latest": "latest collection",
+      "compare": {
+        "previous_wave": "vs previous collection",
+        "month": "vs a month ago"
+      },
+      "sort": {
+        "rows": "by products checked",
+        "stores": "by stores",
+        "speed": "by speed",
+        "quality": "by accuracy"
+      },
+      "weeks_one": "{{count}} week",
+      "weeks_few": "{{count}} weeks",
+      "weeks_many": "{{count}} weeks",
+      "weeks_other": "{{count}} weeks"
+    },
+    "empty": {
+      "action": "Open settings",
+      "needs_sku": {
+        "title": "No product chosen",
+        "hint": "The widget can’t show prices without it.",
+        "hint_here": "Choose it in the settings below.",
+        "action": "Choose a product"
+      },
+      "no_collections": {
+        "title": "No collections match these filters",
+        "hint": "Choose another collection, basket or region."
+      },
+      "no_prices": {
+        "title": "Prices for this period aren’t entered yet",
+        "hint": "They appear once operators start entering prices."
+      },
+      "no_selection_data": {
+        "title": "No prices match these filters",
+        "hint": "Choose another product, chain or category."
+      },
+      "no_earlier_collection": {
+        "title": "Two collections with prices are needed, there is one",
+        "hint": "The comparison appears after the next collection."
+      },
+      "no_month_collection": {
+        "title": "No collection with prices a month ago",
+        "hint": "Compare with the previous collection instead."
+      },
+      "no_common_prices": {
+        "title": "Nothing to compare",
+        "hint": "The two collections share no products in the same stores."
+      },
+      "no_price_rise": {
+        "title": "No products went up",
+        "hint": "Prices didn’t rise. Try comparing with another time."
+      },
+      "no_visits": {
+        "title": "Operators haven’t started collecting yet",
+        "hint": "Data appears after the first store visits."
+      },
+      "no_access": {
+        "title": "No access to this region",
+        "hint": "Choose your own region in the settings."
+      }
     }
   },
   "competitors": {

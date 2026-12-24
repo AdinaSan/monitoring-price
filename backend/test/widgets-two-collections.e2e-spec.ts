@@ -3,9 +3,11 @@ import { and, eq } from 'drizzle-orm';
 import { RowAvailability, RowStatus } from '../src/common/enums';
 import { taskRows, tasks, waves } from '../src/database/schema';
 import { BasketCostWidgetSchema } from '../src/modules/widgets/types/basket-cost/basket-cost.dto';
+import { PromoShareWidgetSchema } from '../src/modules/widgets/types/promo-share/promo-share.dto';
 import { RegionComparisonWidgetSchema } from '../src/modules/widgets/types/region-comparison/region-comparison.dto';
 import { TopRisersWidgetSchema } from '../src/modules/widgets/types/top-risers/top-risers.dto';
 import { WaveCoverageWidgetSchema } from '../src/modules/widgets/types/wave-coverage/wave-coverage.dto';
+import { WidgetEmptyReason } from '../src/modules/widgets/widget.enums';
 import { LOGINS } from './fixtures/admin-fixtures';
 import {
   seedWidgetsFixture,
@@ -147,6 +149,13 @@ describe('Widgets: two collections of a basket in one week (e2e, PGlite)', () =>
     expect(coverage.baskets.map((item) => item.wave_id)).toEqual([
       second.waveId,
     ]);
+  });
+
+  it('says that a fresh collection has no prices yet', async () => {
+    const share = PromoShareWidgetSchema.parse(
+      await body(`promo_share?wave_id=${second.waveId}`),
+    );
+    expect(share.empty_reason).toBe(WidgetEmptyReason.NoPrices);
   });
 
   it('compares one collection of the week with the previous week', async () => {

@@ -5,7 +5,7 @@ import type { WaveCoverageWidget } from "@/shared/api";
 import { TASK_STATUS_ORDER, TASK_TAG } from "@/entities/dashboard";
 import { useLocale } from "@/shared/i18n";
 import { waveCaptions } from "../../model/wave-captions";
-import { KpiRow, WidgetNote } from "../parts/KpiRow";
+import { KpiRow } from "../parts/KpiRow";
 
 const PERCENT_DIGITS = 1;
 
@@ -13,11 +13,8 @@ const PERCENT_DIGITS = 1;
 export function WaveCoverageView({ data }: { data: WaveCoverageWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
-  if (data.tasks.total === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const percent = (value: number | null) =>
     value === null ? "—" : formatPercent(value, locale, value % 1 === 0 ? 0 : PERCENT_DIGITS);
-
   const captionOf = waveCaptions(data.baskets, locale);
 
   return (

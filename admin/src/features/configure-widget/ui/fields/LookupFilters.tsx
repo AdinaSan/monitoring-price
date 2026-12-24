@@ -37,6 +37,7 @@ export function RegionFilter({ value, onChange }: FilterFieldProps) {
   return (
     <SelectFilter
       label={t("widgets.filter.region_id")}
+      hint={t("widgets.hint.region_id")}
       options={options}
       searchable
       value={value.region_id ?? UNSET}
@@ -136,6 +137,7 @@ export function WaveFilter({ value, onChange }: FilterFieldProps) {
   return (
     <SelectFilter
       label={t("widgets.filter.wave")}
+      hint={t("widgets.hint.wave")}
       options={options}
       value={current}
       onChange={select}

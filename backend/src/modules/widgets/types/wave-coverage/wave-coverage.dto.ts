@@ -5,7 +5,11 @@ import {
 } from '../../../dashboard/dto/dashboard-common.dto';
 import { WaveStatusCountsSchema } from '../../../waves/dto/wave.dto';
 import { WaveEntryFields } from '../../dto/wave-entry.dto';
-import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  WidgetWaveField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import {
   WaveScopeFields,
   withWaveRefinements,
@@ -40,6 +44,7 @@ const BasketCoverageSchema = z
 export const WaveCoverageWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.WaveCoverage),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     ...coverageFields,
     stores: z.int().min(0).meta({

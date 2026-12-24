@@ -8,7 +8,7 @@ import { PromoCell } from '../../../promo-history/domain/promo-grid';
 import { PromoEpisodeSchema } from '../../../promo-history/dto/promo-episode.dto';
 import { PromoHistoryFilterFields } from '../../../promo-history/dto/promo-history-query.dto';
 import { PromoSummarySchema } from '../../../promo-history/dto/promo-summary.dto';
-import { widgetTypeField } from '../../dto/widget-common.dto';
+import { widgetTypeField, EmptyReasonField } from '../../dto/widget-common.dto';
 import { LimitField } from '../../dto/widget-query.dto';
 import { WidgetType } from '../../widget.enums';
 
@@ -33,6 +33,7 @@ const PromoGridRowSchema = z
 export const CompetitorPromosWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.CompetitorPromos),
+    empty_reason: EmptyReasonField,
     sku: SkuRefSchema,
     weeks: z.array(WeekRefSchema).meta({
       description: 'Ось сетки — недели (волны) периода по возрастанию.',

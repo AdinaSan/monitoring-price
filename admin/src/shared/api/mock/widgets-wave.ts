@@ -11,6 +11,8 @@ import { MOCK_SKUS } from "./monitoring-rows";
 import { chainRef, monitoringSku, type WidgetSources } from "./widgets-refs";
 import {
   averageOf,
+  emptyReason,
+  emptyUnless,
   isPriced,
   isPromoRow,
   percent,
@@ -42,6 +44,7 @@ export function buildCoverage(
   };
   return {
     type: "wave_coverage",
+    empty_reason: emptyUnless(scope, scope.tasks.length > 0, "no_collections"),
     wave: scope.wave,
     ...share(scope.tasks),
     stores: new Set(scope.tasks.map((task) => task.store.id)).size,
@@ -66,10 +69,12 @@ export function buildPromoShare(
     const promo = rows.filter(isPromoRow).length;
     return { rows: rows.length, promo_rows: promo, share_percent: percent(promo, rows.length) };
   };
+  const total = tally(scope.tasks);
   return {
     type: "promo_share",
+    empty_reason: emptyReason(scope, total.rows > 0),
     wave: scope.wave,
-    total: tally(scope.tasks),
+    total,
     chains: names.map((name) => {
       const tasks = scope.tasks.filter((task) => task.store.chain_name === name);
       const kind = tasks[0]?.store.kind ?? "chain";
@@ -126,8 +131,10 @@ export function buildTopRisers(
     )
     .sort((a, b) => (b.item.change ?? -Infinity) - (a.item.change ?? -Infinity))
     .slice(0, filters.limit ?? DEFAULT_LIMIT);
+  const rising = items.filter(({ item }) => (item.change ?? 0) > 0).length > 0;
   return {
     type: "top_risers",
+    empty_reason: emptyReason(scope, items.length > 0) ?? (rising ? null : "no_price_rise"),
     wave: scope.wave,
     compare,
     items: items.flatMap(({ item, sku }) =>
@@ -162,6 +169,7 @@ export function buildCategoryPrices(
   const ids = [...new Set(changes.map(({ category }) => category?.id ?? null))];
   return {
     type: "category_prices",
+    empty_reason: emptyReason(scope, changes.length > 0),
     wave: scope.wave,
     compare,
     categories: ids

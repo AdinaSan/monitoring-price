@@ -10,6 +10,7 @@ import type { PeriodWave } from '../../../analytics/wave-periods.repository';
 import { BasketCostRepository } from '../../common/basket-cost.repository';
 import { basketCosts } from '../../domain/basket-cost';
 import { representativeWave } from '../../domain/representative-wave';
+import { EmptyReasonService } from '../../common/empty-reason.service';
 import { WidgetType } from '../../widget.enums';
 import type { BasketCostQuery, BasketCostWidgetData } from './basket-cost.dto';
 
@@ -22,6 +23,7 @@ export class BasketCostWidget {
   constructor(
     private readonly periods: WavePeriodsService,
     private readonly repository: BasketCostRepository,
+    private readonly empty: EmptyReasonService,
   ) {}
 
   async load(
@@ -48,8 +50,14 @@ export class BasketCostWidget {
       medians.map((median) => ({ ...median, group: median.waveId })),
     );
     const withCost = new Set(costs.keys());
+    const emptyReason = await this.empty.of({
+      waveIds,
+      visibility: period.visibility,
+      hasData: withCost.size > 0,
+    });
     return {
       type: WidgetType.BasketCost,
+      empty_reason: emptyReason,
       weeks: period.weeks.map(toWeekRefDto),
       baskets: baskets.map((basket) => {
         const byWeek = new Map<string, PeriodWave[]>();

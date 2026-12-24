@@ -39,8 +39,3 @@ export function DeltaTag({ value }: { value: number | null }) {
     </StatusTag>
   );
 }
-
-/** Пустое состояние внутри виджета: короткая строка вместо данных. */
-export function WidgetNote({ children }: { children: ReactNode }) {
-  return <p className="py-6 text-center text-body text-text-secondary">{children}</p>;
-}

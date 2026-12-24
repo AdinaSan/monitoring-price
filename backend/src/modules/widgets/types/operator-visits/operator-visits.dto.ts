@@ -5,7 +5,11 @@ import {
   NamedRefSchema,
 } from '../../../analytics/dto/analytics-refs.dto';
 import { RegionSchema } from '../../../regions/dto/region.dto';
-import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  WidgetWaveField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import {
   LimitField,
   WaveScopeFields,
@@ -54,6 +58,7 @@ const RegionVisitsSchema = z
 export const OperatorVisitsWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.OperatorVisits),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     total_visits: count('Всего визитов в задания волны.', 27),
     regions: z.array(RegionVisitsSchema).meta({

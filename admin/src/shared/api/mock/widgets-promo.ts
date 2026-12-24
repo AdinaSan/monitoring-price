@@ -88,6 +88,8 @@ export function buildPriceHistory(
   const lines = skuTimeline(sources, sku, axis.length, chainNameOf(sources, filters.chain_id));
   return {
     type: "sku_price_history",
+    empty_reason:
+      axis.length === 0 ? "no_collections" : lines.length === 0 ? "no_selection_data" : null,
     sku: { id: sku.id, code: sku.code, name: sku.name },
     weeks: axis,
     series: lines.map((line) => {
@@ -118,6 +120,8 @@ export function buildCompetitorPromos(
   const episodes = episodesOf(lines, axis);
   return {
     type: "competitor_promos",
+    empty_reason:
+      axis.length === 0 ? "no_collections" : lines.length === 0 ? "no_selection_data" : null,
     sku: { id: sku.id, code: sku.code, name: sku.name },
     weeks: axis,
     grid: lines.map((line) => ({

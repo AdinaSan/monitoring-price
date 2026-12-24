@@ -20,6 +20,7 @@ import {
 import { visibleRegion } from '../../../wave-weeks/task-visibility';
 import { WidgetSkusRepository } from '../../common/widget-skus.repository';
 import { priceSeries } from '../../domain/price-series';
+import { EmptyReasonService } from '../../common/empty-reason.service';
 import { WidgetType } from '../../widget.enums';
 import type {
   SkuPriceHistoryQuery,
@@ -33,6 +34,7 @@ export class SkuPriceHistoryWidget {
     @Inject(DRIZZLE) private readonly db: Database,
     private readonly periods: WavePeriodsService,
     private readonly skus: WidgetSkusRepository,
+    private readonly empty: EmptyReasonService,
   ) {}
 
   async load(
@@ -85,8 +87,14 @@ export class SkuPriceHistoryWidget {
               waves.isoYear,
               waves.number,
             );
+    const emptyReason = await this.empty.of({
+      waveIds,
+      visibility: period.visibility,
+      hasData: rows.length > 0,
+    });
     return {
       type: WidgetType.SkuPriceHistory,
+      empty_reason: emptyReason,
       sku,
       weeks: period.weeks.map(toWeekRefDto),
       series: priceSeries(rows, period.weeks).map((series) => ({

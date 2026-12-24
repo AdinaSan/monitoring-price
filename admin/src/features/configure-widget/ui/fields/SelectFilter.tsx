@@ -3,6 +3,8 @@ import { useId } from "react";
 
 interface SelectFilterProps {
   label: string;
+  /** Короткое пояснение под полем, если по названию не понятно. */
+  hint?: string;
   options: readonly SelectOption[];
   value: string;
   onChange: (value: string) => void;
@@ -14,6 +16,7 @@ interface SelectFilterProps {
 /** Поле настройки виджета: подпись и выбор (Select на десктопе, шторка на телефоне). */
 export function SelectFilter({
   label,
+  hint,
   options,
   value,
   onChange,
@@ -21,6 +24,7 @@ export function SelectFilter({
   searchable,
 }: SelectFilterProps) {
   const id = useId();
+  const hintId = hint ? `${id}-hint` : undefined;
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-label text-text-secondary">
@@ -36,7 +40,13 @@ export function SelectFilter({
         disabled={disabled}
         searchable={searchable}
         className="w-full"
+        aria-describedby={hintId}
       />
+      {hint ? (
+        <span id={hintId} className="text-label text-text-secondary">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }

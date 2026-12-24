@@ -1,4 +1,4 @@
-import type { OfficeUser, WaveWeek, WidgetFilters } from "../types";
+import type { OfficeUser, WaveWeek, WidgetData, WidgetFilters } from "../types";
 import type { MockContext } from "./context";
 import {
   inScope,
@@ -85,4 +85,24 @@ export const isPromoRow = (row: MockRow) =>
 export function averageOf(values: readonly number[]): number | null {
   if (values.length === 0) return null;
   return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+type EmptyReason = NonNullable<WidgetData["empty_reason"]>;
+
+/** Причина пустого ценового виджета, как у бэкенда: нет сборов, нет цен или нет выбранного. */
+export function emptyReason(scope: WaveScope, hasData: boolean): EmptyReason | null {
+  if (hasData) return null;
+  if (scope.waves.length === 0) return "no_collections";
+  const priced = scope.tasks.some((task) => task.rows.some(isPriced));
+  return priced ? "no_selection_data" : "no_prices";
+}
+
+/** Причина там, где цены ни при чём: нет сборов или `otherwise`. */
+export function emptyUnless(
+  scope: WaveScope,
+  hasData: boolean,
+  otherwise: EmptyReason,
+): EmptyReason | null {
+  if (hasData) return null;
+  return scope.waves.length === 0 ? "no_collections" : otherwise;
 }

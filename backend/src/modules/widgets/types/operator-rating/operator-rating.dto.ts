@@ -3,7 +3,11 @@ import {
   PersonRefSchema,
   percentOf,
 } from '../../../dashboard/dto/dashboard-common.dto';
-import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  WidgetWaveField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import {
   LimitField,
   WaveScopeFields,
@@ -53,6 +57,7 @@ const OperatorScoreSchema = z
 export const OperatorRatingWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.OperatorRating),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     sort: z.enum(OperatorRatingSort).meta({
       description: 'Показатель, по которому отсортирован рейтинг.',

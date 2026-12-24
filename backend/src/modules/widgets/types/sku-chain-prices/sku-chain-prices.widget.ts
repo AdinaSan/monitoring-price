@@ -31,6 +31,7 @@ import {
 } from '../../common/widget-waves.service';
 import { WidgetSkusRepository } from '../../common/widget-skus.repository';
 import { PRICE_DECIMALS } from '../../domain/price-series';
+import { EmptyReasonService } from '../../common/empty-reason.service';
 import { WidgetType } from '../../widget.enums';
 import type {
   SkuChainPricesQuery,
@@ -44,6 +45,7 @@ export class SkuChainPricesWidget {
     @Inject(DRIZZLE) private readonly db: Database,
     private readonly waves: WidgetWavesService,
     private readonly skus: WidgetSkusRepository,
+    private readonly empty: EmptyReasonService,
   ) {}
 
   async load(
@@ -86,8 +88,14 @@ export class SkuChainPricesWidget {
             .groupBy(chains.id, chains.name, chains.kind)
             .orderBy(desc(price), chains.name);
     const round = (value: number) => roundTo(value, PRICE_DECIMALS);
+    const emptyReason = await this.empty.of({
+      waveIds,
+      visibility: selected.visibility,
+      hasData: rows.length > 0,
+    });
     return {
       type: WidgetType.SkuChainPrices,
+      empty_reason: emptyReason,
       sku,
       wave: selected.wave,
       chains: rows.map((row) => ({

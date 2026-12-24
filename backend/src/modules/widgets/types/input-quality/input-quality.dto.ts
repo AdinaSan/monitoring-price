@@ -3,7 +3,11 @@ import {
   PersonRefSchema,
   percentOf,
 } from '../../../dashboard/dto/dashboard-common.dto';
-import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  WidgetWaveField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import {
   LimitField,
   WaveScopeFields,
@@ -48,6 +52,7 @@ const OperatorQualitySchema = z
 export const InputQualityWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.InputQuality),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     total: InputQualityTotalSchema,
     operators: z.array(OperatorQualitySchema).meta({

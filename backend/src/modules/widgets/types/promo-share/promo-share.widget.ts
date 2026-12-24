@@ -12,6 +12,7 @@ import {
   waveIdsOf,
   WidgetWavesService,
 } from '../../common/widget-waves.service';
+import { EmptyReasonService } from '../../common/empty-reason.service';
 import { WidgetType } from '../../widget.enums';
 import type { PromoShareQuery, PromoShareWidgetData } from './promo-share.dto';
 
@@ -21,6 +22,7 @@ export class PromoShareWidget {
   constructor(
     @Inject(DRIZZLE) private readonly db: Database,
     private readonly waves: WidgetWavesService,
+    private readonly empty: EmptyReasonService,
   ) {}
 
   async load(
@@ -67,8 +69,14 @@ export class PromoShareWidget {
       }),
       { rows: 0, promoRows: 0 },
     );
+    const emptyReason = await this.empty.of({
+      waveIds,
+      visibility: selected.visibility,
+      hasData: total.rows > 0,
+    });
     return {
       type: WidgetType.PromoShare,
+      empty_reason: emptyReason,
       wave: selected.wave,
       total: share(total),
       chains: rows

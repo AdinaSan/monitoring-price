@@ -12,7 +12,8 @@ import {
   waveIdsOf,
   WidgetWavesService,
 } from '../../common/widget-waves.service';
-import { WidgetType } from '../../widget.enums';
+import { emptyUnless } from '../../domain/empty-reason';
+import { WidgetEmptyReason, WidgetType } from '../../widget.enums';
 import type {
   OperatorVisitsQuery,
   OperatorVisitsWidgetData,
@@ -78,6 +79,11 @@ export class OperatorVisitsWidget {
     const regions = await this.regions.findExisting([...byRegion.keys()]);
     return {
       type: WidgetType.OperatorVisits,
+      empty_reason: emptyUnless(
+        rows.length > 0,
+        selected.waves,
+        WidgetEmptyReason.NoVisits,
+      ),
       wave: selected.wave,
       total_visits: rows.reduce((total, row) => total + row.visits, 0),
       regions: regions

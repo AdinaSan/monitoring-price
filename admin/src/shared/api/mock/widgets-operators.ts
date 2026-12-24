@@ -8,7 +8,7 @@ import type { MockContext } from "./context";
 import type { MockPersonRef, MockRow, MockTask } from "./monitoring-types";
 import { MOCK_REGIONS } from "./seed";
 import { chainRef, hashOf, type WidgetSources } from "./widgets-refs";
-import { percent, waveScope } from "./widgets-scope";
+import { emptyUnless, percent, waveScope } from "./widgets-scope";
 
 const DEFAULT_LIMIT = 10;
 const MINUTE_MS = 60_000;
@@ -98,6 +98,7 @@ export function buildOperatorRating(
   }[sort];
   return {
     type: "operator_rating",
+    empty_reason: emptyUnless(scope, operators.length > 0, "no_visits"),
     wave: scope.wave,
     sort,
     operators: operators
@@ -133,6 +134,7 @@ export function buildOperatorVisits(
   const regionIds = [...new Set(tasks.map((task) => task.regionId))];
   return {
     type: "operator_visits",
+    empty_reason: emptyUnless(scope, tasks.length > 0, "no_visits"),
     wave: scope.wave,
     total_visits: tasks.length,
     regions: regionIds.flatMap((id) => {
@@ -165,6 +167,7 @@ export function buildInputQuality(
   const entries = tallies(scope.tasks);
   return {
     type: "input_quality",
+    empty_reason: emptyUnless(scope, entries.length > 0, "no_prices"),
     wave: scope.wave,
     total: quality(entries.flatMap((entry) => entry.rows)),
     operators: entries

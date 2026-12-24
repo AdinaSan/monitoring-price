@@ -4,6 +4,7 @@ import { PromoHistoryModule } from '../promo-history/promo-history.module';
 import { RegionsModule } from '../regions/regions.module';
 import { WaveWeeksModule } from '../wave-weeks/wave-weeks.module';
 import { BasketCostRepository } from './common/basket-cost.repository';
+import { EmptyReasonService } from './common/empty-reason.service';
 import { OperatorActivityRepository } from './common/operator-activity.repository';
 import { OperatorActivityService } from './common/operator-activity.service';
 import { PriceChangesRepository } from './common/price-changes.repository';
@@ -52,6 +53,7 @@ import { WaveCoverageWidget } from './types/wave-coverage/wave-coverage.widget';
   providers: [
     WidgetWavesService,
     PricedWavesRepository,
+    EmptyReasonService,
     WidgetSkusRepository,
     PriceChangesRepository,
     PriceChangesService,

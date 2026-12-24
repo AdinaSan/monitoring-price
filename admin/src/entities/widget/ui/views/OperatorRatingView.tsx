@@ -3,7 +3,6 @@ import { StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import type { OperatorRatingWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { WidgetNote } from "../parts/KpiRow";
 
 const SECONDS_PER_MINUTE = 60;
 /** Доля предупреждений, с которой она подсвечивается тегом «Внимание» (макет: больше 5%). */
@@ -15,12 +14,9 @@ const ROW_CLASS =
 export function OperatorRatingView({ data }: { data: OperatorRatingWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
-  if (data.operators.length === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-label text-text-secondary">{t(`widgets.sort.${data.sort}`)}</span>
       <div role="table" aria-label={t("widgets.operator_rating.title")} className="flex flex-col">
         <div
           role="row"

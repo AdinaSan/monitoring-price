@@ -2,7 +2,6 @@ import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
 import type { BasketCostWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { WidgetNote } from "../parts/KpiRow";
 import { SeriesChart } from "../parts/SeriesChart";
 import { thousandsTick, weekLabels } from "../parts/chart-style";
 import { SeriesLegend } from "../parts/SeriesLegend";
@@ -12,9 +11,6 @@ export function BasketCostView({ data }: { data: BasketCostWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const baskets = data.baskets.filter((item) => item.points.some((point) => point?.cost != null));
-  if (data.weeks.length === 0 || baskets.length === 0) {
-    return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
-  }
   const costs = (points: (typeof baskets)[number]["points"]) =>
     points.map((point) => point?.cost ?? null);
   const last = (values: readonly (number | null)[]) =>

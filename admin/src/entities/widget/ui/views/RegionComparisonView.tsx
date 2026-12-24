@@ -6,16 +6,12 @@ import { localizedName } from "../../model/labels";
 import { waveCaptions } from "../../model/wave-captions";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
-import { WidgetNote } from "../parts/KpiRow";
 
 /** «Сравнение регионов»: стоимость корзины по общим SKU в каждом регионе. */
 export function RegionComparisonView({ data }: { data: RegionComparisonWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
   const baskets = data.baskets.filter((item) => item.regions.length > 0);
-  if (baskets.length === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
-
   const captionOf = waveCaptions(data.baskets, locale);
 
   return (

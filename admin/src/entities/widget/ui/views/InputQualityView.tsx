@@ -4,7 +4,7 @@ import type { InputQualityWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
-import { KpiRow, WidgetNote } from "../parts/KpiRow";
+import { KpiRow } from "../parts/KpiRow";
 
 const PERCENT_DIGITS = 1;
 /** Доля ошибок, с которой полоса оператора подсвечивается цветом «Внимание» (макет: больше 5%). */
@@ -14,8 +14,6 @@ const ERROR_HIGHLIGHT_PERCENT = 5;
 export function InputQualityView({ data }: { data: InputQualityWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
-  if (data.total.rows === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const percent = (value: number | null) =>
     value === null ? "—" : formatPercent(value, locale, value % 1 === 0 ? 0 : PERCENT_DIGITS);
   const errors = data.operators.map((item) => item.error_percent);

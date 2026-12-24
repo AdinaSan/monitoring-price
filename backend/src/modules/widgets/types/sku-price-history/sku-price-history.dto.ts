@@ -12,6 +12,7 @@ import {
   changeField,
   priceField,
   widgetTypeField,
+  EmptyReasonField,
 } from '../../dto/widget-common.dto';
 import {
   BasketFilterField,
@@ -55,6 +56,7 @@ const SkuPriceSeriesSchema = z
 export const SkuPriceHistoryWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.SkuPriceHistory),
+    empty_reason: EmptyReasonField,
     sku: SkuRefSchema,
     weeks: z.array(WeekRefSchema).meta({
       description: 'Ось X — недели (волны) периода по возрастанию.',

@@ -15,6 +15,7 @@ import {
   periodWaveIds,
   WavePeriodsService,
 } from '../analytics/wave-periods.service';
+import type { WaveVisibility } from '../wave-weeks/wave-weeks.repository';
 import { formatLocalDate } from '../waves/schedule/local-date';
 import { localDateOf } from '../waves/schedule/time-zone';
 import { buildPromoEpisodes, type PromoEpisode } from './domain/promo-episodes';
@@ -38,6 +39,9 @@ export interface PromoHistoryFilter {
 export interface PromoAnalysis {
   sku: SkuRef;
   weeks: WeekRef[];
+  /** Сборы периода и видимость — чтобы объяснить, почему наблюдений нет. */
+  waveIds: string[];
+  visibility: WaveVisibility;
   observations: PromoObservation[];
   episodes: PromoEpisode[];
   frequency: PromoFrequency;
@@ -66,9 +70,10 @@ export class PromoHistoryService {
     );
     const sku = await this.repository.sku(filter.skuId);
     if (sku === undefined) throw new DomainException(ErrorCode.NOT_FOUND);
+    const waveIds = periodWaveIds(period);
     const observations = await this.repository.observations({
       skuId: filter.skuId,
-      waveIds: periodWaveIds(period),
+      waveIds,
       visibility: period.visibility,
       chainId: filter.chainId,
     });
@@ -79,6 +84,8 @@ export class PromoHistoryService {
     return {
       sku,
       weeks: period.weeks,
+      waveIds,
+      visibility: period.visibility,
       observations,
       episodes,
       frequency: promoFrequency(observations, episodes),

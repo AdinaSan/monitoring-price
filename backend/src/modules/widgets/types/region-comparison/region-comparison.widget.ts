@@ -8,6 +8,7 @@ import {
 } from '../../common/widget-waves.service';
 import { commonBasketCost } from '../../domain/basket-cost';
 import { waveEntry } from '../../dto/wave-entry.dto';
+import { EmptyReasonService } from '../../common/empty-reason.service';
 import { WidgetType } from '../../widget.enums';
 import type {
   RegionComparisonQuery,
@@ -21,6 +22,7 @@ export class RegionComparisonWidget {
     private readonly waves: WidgetWavesService,
     private readonly repository: BasketCostRepository,
     private readonly regions: RegionsService,
+    private readonly empty: EmptyReasonService,
   ) {}
 
   async load(
@@ -39,8 +41,14 @@ export class RegionComparisonWidget {
         ])
       ).map((region) => [region.id, region]),
     );
+    const emptyReason = await this.empty.of({
+      waveIds: waveIdsOf(selected),
+      visibility: selected.visibility,
+      hasData: medians.length > 0,
+    });
     return {
       type: WidgetType.RegionComparison,
+      empty_reason: emptyReason,
       wave: selected.wave,
       baskets: selected.waves.map((wave) => {
         const comparison = commonBasketCost(

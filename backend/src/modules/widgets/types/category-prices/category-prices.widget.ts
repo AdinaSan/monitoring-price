@@ -18,9 +18,13 @@ export class CategoryPricesWidget {
     query: CategoryPricesQuery,
     scope: RegionScope,
   ): Promise<CategoryPricesWidgetData> {
-    const { selected, changes } = await this.prices.changes(query, scope);
+    const { selected, changes, emptyReason } = await this.prices.changes(
+      query,
+      scope,
+    );
     return {
       type: WidgetType.CategoryPrices,
+      empty_reason: emptyReason,
       wave: selected.wave,
       compare: query.compare,
       categories: categoryChanges(changes).map((change) => ({

@@ -2,7 +2,8 @@ import { Injectable } from '@nestjs/common';
 import type { RegionScope } from '../../../access/region-scope';
 import { OperatorActivityService } from '../../common/operator-activity.service';
 import { rankOperators } from '../../domain/operator-activity';
-import { WidgetType } from '../../widget.enums';
+import { emptyUnless } from '../../domain/empty-reason';
+import { WidgetEmptyReason, WidgetType } from '../../widget.enums';
 import type {
   OperatorRatingQuery,
   OperatorRatingWidgetData,
@@ -20,6 +21,11 @@ export class OperatorRatingWidget {
     const { selected, activity } = await this.operators.activity(query, scope);
     return {
       type: WidgetType.OperatorRating,
+      empty_reason: emptyUnless(
+        activity.length > 0,
+        selected.waves,
+        WidgetEmptyReason.NoVisits,
+      ),
       wave: selected.wave,
       sort: query.sort,
       operators: rankOperators(activity, query.sort, query.limit).map(

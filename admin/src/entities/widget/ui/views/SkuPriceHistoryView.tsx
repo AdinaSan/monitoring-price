@@ -2,7 +2,7 @@ import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
 import type { SkuPriceHistoryWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { DeltaTag, WidgetNote } from "../parts/KpiRow";
+import { DeltaTag } from "../parts/KpiRow";
 import { SeriesChart } from "../parts/SeriesChart";
 import { thousandsTick, weekLabels } from "../parts/chart-style";
 import { SeriesLegend } from "../parts/SeriesLegend";
@@ -12,9 +12,6 @@ export function SkuPriceHistoryView({ data }: { data: SkuPriceHistoryWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const series = data.series.filter((item) => item.prices.some((price) => price !== null));
-  if (data.weeks.length === 0 || series.length === 0) {
-    return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
-  }
   const lead = series[0];
   const money = (value: number | null) => (value === null ? "—" : formatPrice(value, locale));
 

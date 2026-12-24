@@ -83,3 +83,21 @@ export enum OperatorRatingSort {
   /** Качественнее: меньше доля ошибок. */
   Quality = 'quality',
 }
+
+/** Почему у виджета нет данных (`empty_reason` ответа): админка показывает причину и следующий шаг. */
+export enum WidgetEmptyReason {
+  /** Нет сборов, подходящих под фильтры (или их ещё не было). */
+  NoCollections = 'no_collections',
+  /** Сборы есть, но цены в них ещё не внесены. */
+  NoPrices = 'no_prices',
+  /** Цены есть, но по выбранному товару, сети или категории — ничего. */
+  NoSelectionData = 'no_selection_data',
+  /** Не с чем сравнить: нет более раннего сбора той же корзины с ценами. */
+  NoEarlierCollection = 'no_earlier_collection',
+  /** В двух сборах нет ни одного товара с ценой в одном и том же маркете. */
+  NoCommonPrices = 'no_common_prices',
+  /** Сравнили, но ничего не подорожало. */
+  NoPriceRise = 'no_price_rise',
+  /** Операторы ещё не начинали собирать в маркетах. */
+  NoVisits = 'no_visits',
+}

@@ -13,7 +13,8 @@ import {
   WidgetWavesService,
 } from '../../common/widget-waves.service';
 import { waveEntry } from '../../dto/wave-entry.dto';
-import { WidgetType } from '../../widget.enums';
+import { emptyUnless } from '../../domain/empty-reason';
+import { WidgetEmptyReason, WidgetType } from '../../widget.enums';
 import type {
   WaveCoverageQuery,
   WaveCoverageWidgetData,
@@ -67,6 +68,11 @@ export class WaveCoverageWidget {
       );
     return {
       type: WidgetType.WaveCoverage,
+      empty_reason: emptyUnless(
+        countsOf().total > 0,
+        selected.waves,
+        WidgetEmptyReason.NoCollections,
+      ),
       wave: selected.wave,
       ...coverage(countsOf()),
       stores: stores?.value ?? 0,

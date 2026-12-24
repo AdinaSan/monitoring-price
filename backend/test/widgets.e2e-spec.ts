@@ -10,7 +10,11 @@ import { RegionComparisonWidgetSchema } from '../src/modules/widgets/types/regio
 import { SkuChainPricesWidgetSchema } from '../src/modules/widgets/types/sku-chain-prices/sku-chain-prices.dto';
 import { SkuPriceHistoryWidgetSchema } from '../src/modules/widgets/types/sku-price-history/sku-price-history.dto';
 import { TopRisersWidgetSchema } from '../src/modules/widgets/types/top-risers/top-risers.dto';
-import { WidgetType } from '../src/modules/widgets/widget.enums';
+import {
+  WidgetEmptyReason,
+  WidgetType,
+} from '../src/modules/widgets/widget.enums';
+import { OperatorVisitsWidgetSchema } from '../src/modules/widgets/types/operator-visits/operator-visits.dto';
 import { LOGINS } from './fixtures/admin-fixtures';
 import {
   seedWidgetsFixture,
@@ -125,6 +129,8 @@ describe('Widgets: catalog, prices, baskets (BE-7.04, e2e, PGlite)', () => {
       await body(superadmin, 'top_risers'),
     );
     expect(latest.items).toEqual([]);
+    expect(latest.empty_reason).toBe(WidgetEmptyReason.NoPriceRise);
+    expect(risers.empty_reason).toBeNull();
     const categories = CategoryPricesWidgetSchema.parse(
       await body(manager, 'category_prices?iso_year=2026&number=50'),
     );
@@ -188,6 +194,24 @@ describe('Widgets: catalog, prices, baskets (BE-7.04, e2e, PGlite)', () => {
       weeks_with_promo: 2,
       promotions: 1,
     });
+  });
+
+  it('says why a widget is empty', async () => {
+    const reason = async (path: string) =>
+      TopRisersWidgetSchema.parse(await body(superadmin, path)).empty_reason;
+    expect(await reason('top_risers?iso_year=2020&number=1')).toBe(
+      WidgetEmptyReason.NoCollections,
+    );
+    expect(await reason('top_risers?iso_year=2026&number=49')).toBe(
+      WidgetEmptyReason.NoEarlierCollection,
+    );
+    expect(
+      await reason('top_risers?iso_year=2026&number=50&compare=month'),
+    ).toBe(WidgetEmptyReason.NoEarlierCollection);
+    const visits = OperatorVisitsWidgetSchema.parse(
+      await body(superadmin, 'operator_visits?iso_year=2020&number=1'),
+    );
+    expect(visits.empty_reason).toBe(WidgetEmptyReason.NoCollections);
   });
 
   it('enforces the region scope, validates filters, 404 for unknown SKU or type', async () => {

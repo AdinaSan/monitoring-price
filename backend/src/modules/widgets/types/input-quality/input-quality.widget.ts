@@ -6,7 +6,8 @@ import {
   qualityTotals,
   type QualityTotals,
 } from '../../domain/operator-activity';
-import { WidgetType } from '../../widget.enums';
+import { emptyUnless } from '../../domain/empty-reason';
+import { WidgetEmptyReason, WidgetType } from '../../widget.enums';
 import type {
   InputQualityQuery,
   InputQualityWidgetData,
@@ -36,6 +37,11 @@ export class InputQualityWidget {
     const { selected, activity } = await this.operators.activity(query, scope);
     return {
       type: WidgetType.InputQuality,
+      empty_reason: emptyUnless(
+        qualityTotals(activity).rows > 0,
+        selected.waves,
+        WidgetEmptyReason.NoPrices,
+      ),
       wave: selected.wave,
       total: qualityDto(qualityTotals(activity)),
       operators: qualityRanking(activity, query.limit).map((item) => ({

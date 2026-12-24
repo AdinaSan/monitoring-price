@@ -6,6 +6,7 @@ import {
   priceField,
   WidgetWaveField,
   widgetTypeField,
+  EmptyReasonField,
 } from '../../dto/widget-common.dto';
 import {
   BasketFilterField,
@@ -58,6 +59,7 @@ const BasketRegionsSchema = z
 export const RegionComparisonWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.RegionComparison),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     baskets: z.array(BasketRegionsSchema).meta({
       description:

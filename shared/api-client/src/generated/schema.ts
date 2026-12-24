@@ -14932,6 +14932,12 @@ export interface components {
              * @enum {string}
              */
             type: "sku_price_history";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             sku: components["schemas"]["AnalyticsSku"];
             /** @description Ось X — недели (волны) периода по возрастанию. */
             weeks: components["schemas"]["AnalyticsWeek"][];
@@ -14983,6 +14989,12 @@ export interface components {
              * @enum {string}
              */
             type: "sku_chain_prices";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             sku: components["schemas"]["AnalyticsSku"];
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
@@ -15031,6 +15043,12 @@ export interface components {
              * @enum {string}
              */
             type: "top_risers";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             /**
@@ -15100,6 +15118,12 @@ export interface components {
              * @enum {string}
              */
             type: "competitor_promos";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             sku: components["schemas"]["AnalyticsSku"];
             /** @description Ось сетки — недели (волны) периода по возрастанию. */
             weeks: components["schemas"]["AnalyticsWeek"][];
@@ -15135,6 +15159,12 @@ export interface components {
              * @enum {string}
              */
             type: "basket_cost";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Ось X — недели (волны) периода по возрастанию. */
             weeks: components["schemas"]["AnalyticsWeek"][];
             /** @description Ряды по корзинам (по коду). */
@@ -15172,6 +15202,12 @@ export interface components {
              * @enum {string}
              */
             type: "category_prices";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             /**
@@ -15216,6 +15252,12 @@ export interface components {
              * @enum {string}
              */
             type: "promo_share";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             total: components["schemas"]["PromoShareTotal"];
@@ -15267,6 +15309,12 @@ export interface components {
              * @enum {string}
              */
             type: "region_comparison";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             /** @description Блоки по сборам недели (по коду корзины, затем по старту). У корзины с несколькими сборами в неделе — несколько блоков; ключ блока — `wave_id`. */
@@ -15328,6 +15376,12 @@ export interface components {
              * @enum {string}
              */
             type: "wave_coverage";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             tasks: components["schemas"]["WaveStatusCounts"];
@@ -15390,6 +15444,12 @@ export interface components {
              * @enum {string}
              */
             type: "operator_rating";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             /**
@@ -15443,6 +15503,12 @@ export interface components {
              * @enum {string}
              */
             type: "operator_visits";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             /**
@@ -15509,6 +15575,12 @@ export interface components {
              * @enum {string}
              */
             type: "input_quality";
+            /**
+             * @description Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.
+             * @example null
+             * @enum {string|null}
+             */
+            empty_reason: "no_collections" | "no_prices" | "no_selection_data" | "no_earlier_collection" | "no_common_prices" | "no_price_rise" | "no_visits" | null;
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
             total: components["schemas"]["InputQualityTotal"];

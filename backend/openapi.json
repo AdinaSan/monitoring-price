@@ -82136,6 +82136,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "sku_price_history"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "sku": {
             "$ref": "#/components/schemas/AnalyticsSku"
           },
@@ -82156,6 +82171,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "sku",
           "weeks",
           "series"
@@ -82238,6 +82254,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "sku_chain_prices"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "sku": {
             "$ref": "#/components/schemas/AnalyticsSku"
           },
@@ -82267,6 +82298,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "sku",
           "wave",
           "chains",
@@ -82339,6 +82371,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "top_risers"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -82367,6 +82414,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "compare",
           "items"
@@ -82476,6 +82524,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "competitor_promos"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "sku": {
             "$ref": "#/components/schemas/AnalyticsSku"
           },
@@ -82513,6 +82576,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "sku",
           "weeks",
           "grid",
@@ -82565,6 +82629,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "basket_cost"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "weeks": {
             "type": "array",
             "items": {
@@ -82582,6 +82661,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "weeks",
           "baskets"
         ],
@@ -82658,6 +82738,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "category_prices"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -82686,6 +82781,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "compare",
           "categories"
@@ -82754,6 +82850,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "promo_share"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -82776,6 +82887,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "total",
           "chains"
@@ -82866,6 +82978,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "region_comparison"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -82885,6 +83012,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "baskets"
         ],
@@ -82992,6 +83120,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "wave_coverage"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -83037,6 +83180,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "tasks",
           "collected_percent",
@@ -83117,6 +83261,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "operator_rating"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -83147,6 +83306,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "sort",
           "operators"
@@ -83229,6 +83389,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "operator_visits"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -83262,6 +83437,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "total_visits",
           "regions",
@@ -83372,6 +83548,21 @@
             "description": "Тип виджета — дискриминатор ответа.",
             "example": "input_quality"
           },
+          "empty_reason": {
+            "nullable": true,
+            "description": "Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.",
+            "example": null,
+            "type": "string",
+            "enum": [
+              "no_collections",
+              "no_prices",
+              "no_selection_data",
+              "no_earlier_collection",
+              "no_common_prices",
+              "no_price_rise",
+              "no_visits"
+            ]
+          },
           "wave": {
             "nullable": true,
             "description": "Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.",
@@ -83394,6 +83585,7 @@
         },
         "required": [
           "type",
+          "empty_reason",
           "wave",
           "total",
           "operators"

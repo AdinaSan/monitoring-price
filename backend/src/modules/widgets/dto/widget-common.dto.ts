@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ANALYTICS_EXAMPLE } from '../../analytics/dto/analytics-refs.dto';
 import { WaveWeekSchema } from '../../wave-weeks/dto/wave-week.dto';
-import type { WidgetType } from '../widget.enums';
+import { WidgetEmptyReason, type WidgetType } from '../widget.enums';
 
 /** Дискриминатор ответа: `type` — тип виджета (как в пути). */
 export const widgetTypeField = <T extends WidgetType>(type: T) =>
@@ -13,6 +13,12 @@ export const widgetTypeField = <T extends WidgetType>(type: T) =>
 export const WidgetWaveField = WaveWeekSchema.nullable().meta({
   description:
     'Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые.',
+});
+
+export const EmptyReasonField = z.enum(WidgetEmptyReason).nullable().meta({
+  description:
+    'Почему данных нет; `null` — данные есть. `no_collections` — нет сборов под фильтры; `no_prices` — сборы есть, цены ещё не внесены; `no_selection_data` — цены есть, но не по выбранному товару, сети или категории; `no_earlier_collection` — не с чем сравнить: нет более раннего сбора корзины с ценами (при `previous_wave` нужны два сбора, при `month` нет сбора месячной давности); `no_common_prices` — в двух сборах нет товаров с ценой в одном маркете; `no_price_rise` — ничего не подорожало; `no_visits` — операторы ещё не собирали. Чужой регион в фильтре — не причина, а 403.',
+  example: null,
 });
 
 export const CategoryRefSchema = z

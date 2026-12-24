@@ -1,7 +1,11 @@
 import { z } from 'zod';
 import { ChainRefSchema } from '../../../analytics/dto/analytics-refs.dto';
 import { percentOf } from '../../../dashboard/dto/dashboard-common.dto';
-import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
+import {
+  WidgetWaveField,
+  widgetTypeField,
+  EmptyReasonField,
+} from '../../dto/widget-common.dto';
 import {
   WaveScopeFields,
   withWaveRefinements,
@@ -37,6 +41,7 @@ const ChainPromoShareSchema = z
 export const PromoShareWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.PromoShare),
+    empty_reason: EmptyReasonField,
     wave: WidgetWaveField,
     total: PromoShareTotalSchema,
     chains: z.array(ChainPromoShareSchema).meta({

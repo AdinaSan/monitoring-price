@@ -12,6 +12,7 @@ import {
 import { WidgetSettingsDialog } from "@/features/configure-widget";
 import type { LayoutWidget, WidgetCatalogItem } from "@/shared/api";
 import type { LayoutEditor } from "../model/use-layout-editor";
+import { WidgetSummary } from "./WidgetSummary";
 import { WidgetToolbar } from "./WidgetToolbar";
 
 interface WidgetCardProps {
@@ -57,7 +58,8 @@ export function WidgetCard({ widget, item, index, count, editing, editor }: Widg
           />
         ) : null}
       </CardHeader>
-      <WidgetBody item={item} filters={filters} />
+      <WidgetSummary item={item} filters={filters} data={data} ready={ready} />
+      <WidgetBody item={item} filters={filters} onOpenSettings={() => setSettingsOpen(true)} />
       {settingsOpen ? (
         <WidgetSettingsDialog
           item={item}

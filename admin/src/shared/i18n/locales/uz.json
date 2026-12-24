@@ -2098,7 +2098,7 @@
     "filter": {
       "region_id": "Hudud",
       "basket_id": "Savat",
-      "sku_id": "SKU",
+      "sku_id": "Mahsulot",
       "chain_id": "Tarmoq",
       "category_id": "Kategoriya",
       "wave": "Yiğiş",
@@ -2127,20 +2127,15 @@
       "quality": "Kamroq xato"
     },
     "sku": {
-      "pick": "SKU tanlaş",
-      "change": "SKUni almaştiriş",
-      "title": "SKU tanlaş",
+      "pick": "Mahsulot tanlaş",
+      "change": "Mahsulotni almaştiriş",
+      "title": "Mahsulot tanlaş",
       "search": "Nomi yoki SAP kodi",
       "basket": "Savat",
       "none": "Heç narsa topilmadi",
-      "no_baskets": "Amaldagi versiyali savatlar yöq — SKU savat tarkibidan tanlanadi.",
-      "chosen": "SKU tanlandi",
-      "required": "SKU tanlang — usiz vidjetni körsatib bölmaydi"
-    },
-    "state": {
-      "wave_empty": "Yiğiş hali boşlanmadi",
-      "no_data": "Tanlangan davr uçun maʼlumot yöq",
-      "needs_sku": "Vidjet sozlamalarida SKU tanlang"
+      "no_baskets": "Mahsulotli savatlar yöq — mahsulot savat tarkibidan tanlanadi.",
+      "chosen": "Mahsulot tanlandi",
+      "required": "Mahsulot tanlang — usiz vidjetni körsatib bölmaydi"
     },
     "view": {
       "chart_price": "«{{sku}}» narxi haftalar va tarmoqlar böyiça",
@@ -2191,51 +2186,152 @@
     },
     "sku_price_history": {
       "title": "SKU narxi tarixi",
-      "description": "Bitta mahsulot narxi haftalar va tarmoqlar böyiça qanday özgargan"
+      "description": "Bitta mahsulot narxi turli tarmoqlarda qanday özgarganini körsatadi",
+      "caption": "Mahsulot narxi haftalar böyiça",
+      "example": "Toşkentda 1 l sut, soʼnggi 12 hafta"
     },
     "sku_chain_prices": {
       "title": "Tarmoqlar böyiça SKU narxi",
-      "description": "Bitta pozitsiya — tarmoqlar va bozorlardagi joriy narxlar"
+      "description": "Bitta mahsulot hozir qayerda qimmat, qayerda arzonligini körsatadi",
+      "caption": "Mahsulotning tarmoqlardagi joriy narxi",
+      "example": "1 kg şakar şu haftada Makro, Havas va bozorlarda"
     },
     "top_risers": {
       "title": "Eng köp qimmatlaganlar",
-      "description": "Oldingi yiğiş yoki oyga nisbatan narxi oşgan top SKU"
+      "description": "Qaysi mahsulotlar eng köp qimmatlaganini körsatadi",
+      "caption": "Nima eng köp qimmatladi",
+      "example": "Oldingi yiğişdan beri qimmatlagan 10 ta mahsulot"
     },
     "basket_cost": {
       "title": "Savat qiymati",
-      "description": "KVI / SKVI / First Price savati summasi yiğişlar böyiça"
+      "description": "Butun savat qança turişi va qanday özgarişini körsatadi",
+      "caption": "Savat qiymati haftalar böyiça",
+      "example": "Samarqandda KVI savati, 26 hafta"
     },
     "category_prices": {
       "title": "Kategoriyalar böyiça narxlar",
-      "description": "Örtaça narx ösişi: mevalar, sut mahsulotlari, baqqollik…"
+      "description": "Qaysi kategoriyalarda narxlar tezroq ösayotganini körsatadi",
+      "caption": "Kategoriyalar böyiça narx özgarişi",
+      "example": "Sut mahsulotlari bir oyda 4 % qimmatladi"
     },
     "promo_share": {
       "title": "Aksiya uluşi",
-      "description": "Tarmoqlar böyiça neçta pozitsiya aksiyada bölgan"
+      "description": "Qaysi tarmoqlarda aksiyadagi mahsulotlar köpligini körsatadi",
+      "caption": "Aksiyadagi mahsulotlar uluşi",
+      "example": "Şu haftada Makro va Havasda neçta mahsulot aksiyada"
     },
     "competitor_promos": {
       "title": "SKU böyiça raqobatçilar aksiyalari",
-      "description": "Mahsulot har bir tarmoqda qaçon aksiyada bölgani, haftalar böyiça — masalan, KVIdagi Coca-Cola Havasda"
+      "description": "Raqobatçilarda mahsulot qaçon va qançalik tez-tez aksiyada bölganini körsatadi",
+      "caption": "Raqobatçilarning mahsulotga aksiyalari",
+      "example": "Coca-Cola 1,5 l: Havasdagi aksiyalar, 12 hafta"
     },
     "region_comparison": {
       "title": "Hududlarni soliştiriş",
-      "description": "Toşkent, Samarqand, Farğonada savat qiymati"
+      "description": "Qaysi hududda savat qimmatroq turişini körsatadi",
+      "caption": "Savat qiymati hududlar böyiça",
+      "example": "Toşkent va Farğona: bir xil savat qayerda qimmat"
     },
     "wave_coverage": {
       "title": "Yiğiş borişi",
-      "description": "Neçta dökon yiğilgan va tasdiqlangan"
+      "description": "Neçta dökon yiğilgani va tasdiqlanganini körsatadi",
+      "caption": "Neçta dökon yiğilgan",
+      "example": "21 ta dökondan 14 tasi yiğildi, 9 tasi tasdiqlandi"
     },
     "operator_rating": {
       "title": "Operatorlar reytingi",
-      "description": "Kim qança yiğdi, qançalik tez va qanday sifatda"
+      "description": "Operatorlardan kim köproq, tezroq va aniqroq yiğganini körsatadi",
+      "caption": "Kim qanday yiğmoqda",
+      "example": "Yiğişda tekşirilgan mahsulotlar soni böyiça top-10"
     },
     "operator_visits": {
       "title": "Qayerda yiğişdi",
-      "description": "Operatorlar taşriflari dökonlar va hududlar böyiça"
+      "description": "Operatorlar qaysi dökon va hududlarda bölganini körsatadi",
+      "caption": "Operatorlar qayerda bölişdi",
+      "example": "Toşkentdagi eng köp taşrif buyurilgan dökonlar"
     },
     "input_quality": {
       "title": "Kiritiş sifati",
-      "description": "Operatorlar böyiça qayta işlaşga qaytarişlar va xatolar"
+      "description": "Qaysi operatorda xato va qaytarişlar köpligini körsatadi",
+      "caption": "Operatorlarning xato va qaytarişlari",
+      "example": "Kimning qatorlari köproq qayta işlaşga qaytariladi"
+    },
+    "card": {
+      "purpose": "Nima uçun",
+      "choices": "Tanlaş mumkin",
+      "example": "Misol",
+      "required_choice": "{{label}} — majburiy"
+    },
+    "hint": {
+      "sku_id": "Savat tarkibidagi mahsulot",
+      "region_id": "«Sarlavhadagidek» — sahifa tepasida tanlangan hudud",
+      "wave": "Qaysi yiğiş sanalari böyiça körsatiş",
+      "weeks": "Neça haftalik özgarişni körsatiş",
+      "compare": "Qaysi vaqtdagi narxlar bilan soliştiriş",
+      "limit": "Röyxatda neçta qator bölişi",
+      "sort": "Röyxat şu körsatkiç böyiça tuziladi"
+    },
+    "line": {
+      "latest": "soʼnggi yiğiş",
+      "compare": {
+        "previous_wave": "oldingi yiğişga nisbatan",
+        "month": "bir oy oldingi narxlarga nisbatan"
+      },
+      "sort": {
+        "rows": "mahsulotlar soni böyiça",
+        "stores": "dökonlar soni böyiça",
+        "speed": "tezlik böyiça",
+        "quality": "sifat böyiça"
+      },
+      "weeks_one": "{{count}} hafta",
+      "weeks_few": "{{count}} hafta",
+      "weeks_many": "{{count}} hafta",
+      "weeks_other": "{{count}} hafta"
+    },
+    "empty": {
+      "action": "Sozlamalarni oçiş",
+      "needs_sku": {
+        "title": "Mahsulot tanlanmagan",
+        "hint": "Usiz vidjet narxlarni körsatmaydi.",
+        "hint_here": "Uni pastdagi sozlamalarda tanlang.",
+        "action": "Mahsulotni tanlang"
+      },
+      "no_collections": {
+        "title": "Bu filtrlar böyiça yiğişlar yöq",
+        "hint": "Boşqa yiğiş, savat yoki hududni tanlang."
+      },
+      "no_prices": {
+        "title": "Bu davr uçun narxlar hali kiritilmagan",
+        "hint": "Operatorlar narx kiritişni boşlagaç paydo böladi."
+      },
+      "no_selection_data": {
+        "title": "Bu filtrlar böyiça narxlar yöq",
+        "hint": "Boşqa mahsulot, tarmoq yoki kategoriyani tanlang."
+      },
+      "no_earlier_collection": {
+        "title": "Narxli ikkita yiğiş kerak, hozir bitta",
+        "hint": "Soliştiruv keyingi yiğişdan söng paydo böladi."
+      },
+      "no_month_collection": {
+        "title": "Bir oy oldin narxli yiğiş yöq",
+        "hint": "Oldingi yiğiş bilan soliştirişni tanlang."
+      },
+      "no_common_prices": {
+        "title": "Soliştiradigan narsa yöq",
+        "hint": "Ikki yiğişda bir xil dökonlarda bir xil mahsulotlar yöq."
+      },
+      "no_price_rise": {
+        "title": "Qimmatlagan mahsulot yöq",
+        "hint": "Narxlar oşmagan. Boşqa vaqt bilan soliştirib köring."
+      },
+      "no_visits": {
+        "title": "Operatorlar hali yiğişni boşlamagan",
+        "hint": "Maʼlumotlar dökonlarga ilk taşriflardan söng paydo böladi."
+      },
+      "no_access": {
+        "title": "Bu hududga ruxsat yöq",
+        "hint": "Sozlamalarda öz hududingizni tanlang."
+      }
     }
   },
   "competitors": {

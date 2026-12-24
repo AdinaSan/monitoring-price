@@ -7,6 +7,7 @@ import {
   priceField,
   WidgetWaveField,
   widgetTypeField,
+  EmptyReasonField,
 } from '../../dto/widget-common.dto';
 import {
   SkuField,
@@ -44,6 +45,7 @@ const ChainPriceSchema = z
 export const SkuChainPricesWidgetSchema = z
   .object({
     type: widgetTypeField(WidgetType.SkuChainPrices),
+    empty_reason: EmptyReasonField,
     sku: SkuRefSchema,
     wave: WidgetWaveField,
     chains: z.array(ChainPriceSchema).meta({

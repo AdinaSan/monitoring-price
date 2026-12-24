@@ -35,3 +35,6 @@ export { MiniPreview } from "./ui/MiniPreview";
 export { WidgetBody } from "./ui/WidgetBody";
 export { WidgetView } from "./ui/WidgetView";
 export { PromoEpisodes } from "./ui/parts/PromoEpisodes";
+export { choiceList } from "./model/choices";
+export { filterLine, type FilterNames } from "./model/filter-line";
+export { DEFAULT_LIMIT, DEFAULT_WEEKS } from "./model/options";

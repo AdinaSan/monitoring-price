@@ -30,6 +30,9 @@ test.describe("Каталог виджетов и настраиваемый д�
       page.getByRole("heading", { level: 1, name: t("widgets.catalog_title") }),
     ).toBeVisible();
 
+    const card = page.getByRole("button", { name: t("widgets.sku_price_history.title") }).first();
+    await expect(card).toContainText(t("widgets.sku_price_history.description"));
+    await expect(card).toContainText(t("widgets.sku_price_history.example"));
     await openCatalogCard(page, t, "sku_price_history");
     const add = page.getByRole("button", { name: t("widgets.add_to_dashboard") });
     await add.click();
@@ -47,11 +50,41 @@ test.describe("Каталог виджетов и настраиваемый д�
     await expect(page).not.toHaveURL(/\/widgets/);
     const added = widget(page, t, "sku_price_history");
     await expect(added).toBeVisible();
-    await expect(added.getByText("Молоко 3,2% 1 л")).toBeVisible();
+    await expect(added.getByText(t("widgets.sku_price_history.caption"))).toBeVisible();
+    await expect(added.locator("[data-filter-line]")).toContainText("Молоко 3,2% 1 л");
+    await expect(added.locator("[data-filter-line]")).toContainText(
+      t("widgets.line.weeks", { count: 12 }),
+    );
     await expect(dashboardWidgets(page).last()).toHaveAttribute(
       "aria-label",
       t("widgets.sku_price_history.title"),
     );
+  });
+
+  test("пустой виджет объясняет причину и открывает настройки", async ({ page }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/");
+    await openAnalytics(page, t);
+    await page.getByRole("link", { name: t("common.add_widget") }).click();
+    await openCatalogCard(page, t, "sku_price_history");
+    await page.getByRole("searchbox", { name: t("widgets.sku.search") }).fill("Молоко");
+    await page
+      .getByRole("button", { name: /Молоко 3,2% 1 л/ })
+      .first()
+      .click();
+    // «Сеть А» этот товар не продаёт — виджет будет пустым.
+    await page.getByLabel(t("widgets.filter.chain_id"), { exact: true }).click();
+    await page.getByRole("option", { name: "Сеть А", exact: true }).click();
+    await page.getByRole("button", { name: t("widgets.add_to_dashboard") }).click();
+
+    const added = widget(page, t, "sku_price_history");
+    await expect(added.getByText(t("widgets.empty.no_selection_data.title"))).toBeVisible();
+    await expect(added.locator("[data-filter-line]")).toContainText("Сеть А");
+    // С клавиатуры: на телефоне кнопку может накрывать уведомление «Виджет добавлен».
+    await added.getByRole("button", { name: t("widgets.empty.action") }).press("Enter");
+    await expect(
+      page.getByRole("dialog").getByText(t("widgets.hint.weeks"), { exact: true }),
+    ).toBeVisible();
   });
 
   test("настроить: размер, порядок, убрать и сбросить", async ({ page, isMobile }) => {

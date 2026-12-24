@@ -6,7 +6,6 @@ import { useLocale } from "@/shared/i18n";
 import { localizedName } from "../../model/labels";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
-import { WidgetNote } from "../parts/KpiRow";
 
 const SECONDS_PER_MINUTE = 60;
 
@@ -14,8 +13,6 @@ const SECONDS_PER_MINUTE = 60;
 export function OperatorVisitsView({ data }: { data: OperatorVisitsWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  if (data.wave === null) return <WidgetNote>{t("widgets.state.wave_empty")}</WidgetNote>;
-  if (data.total_visits === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const visits = data.stores.map((item) => item.visits);
   const time = (minutes: number) => formatDuration(minutes * SECONDS_PER_MINUTE, locale);
 
