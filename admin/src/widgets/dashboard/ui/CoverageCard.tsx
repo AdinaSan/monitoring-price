@@ -11,6 +11,7 @@ import {
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { TASK_STATUS_ORDER, TASK_TAG } from "@/entities/dashboard";
+import { formatMetricValue } from "@/entities/metric";
 import { regionName } from "@/entities/region";
 import type { DashboardSummary } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
@@ -32,7 +33,6 @@ export function CoverageCard({
   const { locale } = useLocale();
   const { rows, tasks, price_coverage: coverage } = summary;
   const percent = summary.progress_percent;
-  const coverageValue = coverage?.value ?? null;
 
   return (
     <Card className={className}>
@@ -58,11 +58,11 @@ export function CoverageCard({
             total: formatNumber(rows.total, locale),
           })}
         />
-        {coverageValue === null ? null : (
+        {coverage?.value == null ? null : (
           <p className="text-body text-text-secondary">
             {t("dashboard_screen.price_coverage")}:{" "}
             <span className="text-body-strong text-ink tnum">
-              {formatPercent(coverageValue, locale, PERCENT_DIGITS)}
+              {formatMetricValue(coverage.value, coverage.format, coverage.decimals, locale, "")}
             </span>
           </p>
         )}

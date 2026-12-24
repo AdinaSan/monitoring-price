@@ -19,11 +19,31 @@ const DEFAULT_DATE_FORMAT: Intl.DateTimeFormatOptions = {
   year: "numeric",
 };
 
+/** Узбекские месяцы: в Chromium (Android) у Intl их нет, вместо «dek» выходит «M12». */
+const UZ_MONTHS_SHORT = [
+  "yan",
+  "fev",
+  "mar",
+  "apr",
+  "may",
+  "iyn",
+  "iyl",
+  "avg",
+  "sen",
+  "okt",
+  "noy",
+  "dek",
+] as const;
+
 /** Дата по умолчанию: «26 окт. 2026 г.» · «26-okt, 2026» · «Oct 26, 2026». Экран может передать свой формат. */
 export function formatDate(
   date: Date,
   locale: AppLocale,
   options: Intl.DateTimeFormatOptions = DEFAULT_DATE_FORMAT,
 ): string {
+  if (locale === "uz" && options === DEFAULT_DATE_FORMAT) {
+    const month = UZ_MONTHS_SHORT[date.getMonth()] ?? "";
+    return `${String(date.getDate())}-${month}, ${String(date.getFullYear())}`;
+  }
   return new Intl.DateTimeFormat(INTL_LOCALE_TAG[locale], options).format(date);
 }

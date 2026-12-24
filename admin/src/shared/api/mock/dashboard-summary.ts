@@ -23,6 +23,9 @@ const COVERAGE_METRIC = {
   version: 1,
 } as const;
 
+/** Доля 0…1: так сервер отдаёт метрики формата `percent`. */
+const shareOf = (part: number, total: number): number | null => (total === 0 ? null : part / total);
+
 export const percentOf = (part: number, total: number): number | null =>
   total === 0 ? null : Math.round((part / total) * PERCENT * DECIMAL_STEP) / DECIMAL_STEP;
 
@@ -74,7 +77,7 @@ function regionsProgress(tasks: readonly MockTask[]): DashboardRegionProgress[] 
         stores: new Set(own.map((task) => task.store.id)).size,
         rows,
         progress_percent: percentOf(rows.marked, rows.total),
-        price_coverage: percentOf(rows.marked, rows.total),
+        price_coverage: shareOf(rows.marked, rows.total),
       },
     ];
   });
@@ -131,7 +134,7 @@ export function buildSummary(
     stores: new Set(tasks.map((task) => task.store.id)).size,
     rows,
     progress_percent: percentOf(rows.marked, rows.total),
-    price_coverage: { ...COVERAGE_METRIC, value: percentOf(rows.marked, rows.total) },
+    price_coverage: { ...COVERAGE_METRIC, value: shareOf(rows.marked, rows.total) },
     regions: regionsProgress(tasks),
     collection: {
       checked_total: rows.marked,

@@ -1,18 +1,46 @@
-import type { ComponentProps } from "react";
+import { useEffect, type ComponentProps } from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 import { appIcons } from "../icons/app-icons";
 import { cn } from "../lib/cn";
 import { IconButton } from "./icon-button";
 
+const DRAWER_CONTENT_SELECTOR = '[data-slot="drawer-content"]';
+const TEXT_ENTRY_SELECTOR = "input, textarea, [contenteditable]";
+
 /**
- * Шторка снизу (vaul): ручка, свайп вниз для закрытия, фокус-ловушка, Esc.
- * Экраны обычно используют адаптивные обёртки (`ResponsiveDialog` и др.), а не Drawer напрямую.
+ * Убирает фокус с поля ввода под шторкой. vaul фокус в шторку не переносит, а кнопка на iPhone
+ * фокус не забирает: клавиатура оставалась открытой и закрывала шторку (календарь «Акция до»).
+ */
+function dismissKeyboard(): void {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || active.closest(DRAWER_CONTENT_SELECTOR)) return;
+  if (active.matches(TEXT_ENTRY_SELECTOR)) active.blur();
+}
+
+/**
+ * Шторка снизу (vaul): ручка, свайп вниз для закрытия, фокус-ловушка, Esc; при открытии убирает
+ * экранную клавиатуру. Экраны обычно используют адаптивные обёртки (`ResponsiveDialog` и др.).
  */
 export function Drawer({
   shouldScaleBackground = false,
+  open,
+  onOpenChange,
   ...props
 }: ComponentProps<typeof DrawerPrimitive.Root>) {
-  return <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />;
+  useEffect(() => {
+    if (open) dismissKeyboard();
+  }, [open]);
+  return (
+    <DrawerPrimitive.Root
+      shouldScaleBackground={shouldScaleBackground}
+      open={open}
+      onOpenChange={(next) => {
+        if (next) dismissKeyboard();
+        onOpenChange?.(next);
+      }}
+      {...props}
+    />
+  );
 }
 
 export const DrawerTrigger = DrawerPrimitive.Trigger;
