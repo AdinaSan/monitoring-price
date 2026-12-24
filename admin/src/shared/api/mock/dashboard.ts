@@ -3,6 +3,7 @@ import type { DashboardSummary } from "../types";
 import type { MockContext } from "./context";
 import { notFoundError } from "./errors";
 import { buildAttention, buildLive, buildMatrix, DEFAULT_ATTENTION_LIMIT } from "./dashboard-lists";
+import { buildNow, currentScope } from "./dashboard-now";
 import { buildSummary, countRows, countTasks } from "./dashboard-summary";
 import {
   inScope,
@@ -19,6 +20,7 @@ import type { MonitoringWorld } from "./monitoring-types";
 type DashboardHandlers = Pick<
   AdminApi,
   | "getDashboard"
+  | "getDashboardNow"
   | "getDashboardMatrix"
   | "getDashboardAttention"
   | "getDashboardLive"
@@ -72,6 +74,11 @@ export function createDashboardHandlers(
         ...buildSummary(found.tasks, found.waves, query.region_id ?? null),
       };
     },
+    getDashboardNow: async (query) => {
+      await ctx.pause();
+      const user = requireAccess(ctx, "dashboard.view");
+      return buildNow(currentScope(world, visibleTasks(world, user, query.region_id)), query);
+    },
     getDashboardMatrix: async (query) => {
       await ctx.pause();
       const found = week(query);
@@ -81,6 +88,12 @@ export function createDashboardHandlers(
     },
     getDashboardAttention: async (query) => {
       await ctx.pause();
+      const limit = query.limit ?? DEFAULT_ATTENTION_LIMIT;
+      if (query.current === "true") {
+        const user = requireAccess(ctx, "dashboard.view");
+        const { tasks, waves } = currentScope(world, visibleTasks(world, user, query.region_id));
+        return { wave: null, ...buildAttention(tasks, waves, limit) };
+      }
       const found = week(query);
       if (!found) {
         return {
@@ -95,7 +108,7 @@ export function createDashboardHandlers(
       }
       return {
         wave: found.wave,
-        ...buildAttention(found.tasks, found.waves, query.limit ?? DEFAULT_ATTENTION_LIMIT),
+        ...buildAttention(found.tasks, found.waves, limit),
       };
     },
     getDashboardLive: async (query) => {

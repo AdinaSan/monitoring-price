@@ -46,7 +46,7 @@ describe('Dashboard (BE-5.09, e2e, PGlite)', () => {
   });
 
   it('requires a session', async () => {
-    for (const path of ['', '/matrix', '/attention', '/live']) {
+    for (const path of ['', '/now', '/matrix', '/attention', '/live']) {
       await request(ctx.app.getHttpServer())
         .get(`${ADMIN_API}/dashboard${path}`)
         .expect(HttpStatus.UNAUTHORIZED);

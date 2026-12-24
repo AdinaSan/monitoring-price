@@ -9,6 +9,10 @@ export type DashboardMatrixRow = Schemas["DashboardMatrixRow"];
 export type DashboardAttention = Schemas["DashboardAttention"];
 export type DashboardAttentionRow = Schemas["DashboardAttentionRow"];
 export type DashboardAttentionMarket = Schemas["DashboardAttentionMarket"];
+/** «Что нужно сделать сегодня»: счётчики плиток и идущие сборы (`GET /admin/dashboard/now`). */
+export type DashboardNow = Schemas["DashboardNow"];
+export type DashboardNowTarget = Schemas["DashboardNowTarget"];
+export type DashboardNowCollection = Schemas["DashboardNowCollection"];
 export type DashboardLive = Schemas["DashboardLive"];
 export type DashboardLiveLock = Schemas["DashboardLiveLock"];
 export type DashboardCollectionDay = Schemas["DashboardCollectionDay"];
@@ -23,6 +27,7 @@ export type DashboardQuery = NonNullable<operations["dashboardSummary"]["paramet
 export type DashboardAttentionQuery = NonNullable<
   operations["dashboardAttention"]["parameters"]["query"]
 >;
+export type DashboardNowQuery = NonNullable<operations["dashboardNow"]["parameters"]["query"]>;
 export type DashboardLiveQuery = NonNullable<operations["dashboardLive"]["parameters"]["query"]>;
 
 export type AttentionMarketKind = DashboardAttentionMarket["kinds"][number];

@@ -3337,6 +3337,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/dashboard/now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Что сделать сегодня
+         * @description «Что нужно сделать сегодня и как идут сборы»: счётчики трёх плиток, куда ведут их кнопки, и список сборов. От выбора недели не зависит.
+         *
+         *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
+         *     - `region_id` — только один регион; вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - Какие сборы входят: все идущие (`active`) с заданиями в регионах пользователя и закрытые, где там остались маркеты в статусе `not_started`, `in_progress`, `rework` или `collected`. Закрытый сбор, где все маркеты `approved` или `not_collected` («Не собрано» — конечный статус), не входит. Задание — один маркет в одном сборе; маркет в двух сборах считается дважды.
+         *     - `to_review` — `collected` без передачи на утверждение (`sent_to_approval_at = null`), в том числе маркеты, где ещё есть неотмеченные строки или строки «Внимание» (передать их пока нельзя, но проверить нужно).
+         *     - `to_approve` — переданные на утверждение (`sent_to_approval_at` заполнен) и не `approved`.
+         *     - `attention.rows` — строки в статусе `attention`: предупреждение при вводе, по которому офис ещё не решил («Принять» → `office_checked`, «Вернуть» → `rework`). Считаются и в маркетах, где сбор ещё идёт.
+         *     - `collecting` — `not_started` + `in_progress` + `rework`; `not_collected` не считается: этот маркет уже никто не соберёт.
+         *     - Числа одинаковы для всех ролей; что показать главным, решает экран по правам `review.edit` и `review.approve`.
+         *     - `first` у каждой плитки — маркет для ссылки в «Проверку» (`/review?wave=…&market=…`).
+         */
+        get: operations["dashboardNow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/dashboard/matrix": {
         parameters: {
             query?: never;
@@ -3376,6 +3406,7 @@ export interface paths {
          *     - Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.
          *     - Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.
          *     - `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.
+         *     - `current=true` — вместо недели берутся те же сборы, что в `GET /admin/dashboard/now` (идущие и закрытые с незавершёнными маркетами); `wave` тогда `null`. Так `rows.total` совпадает с `attention.rows` плитки.
          *     - Строки: отклонение от прошлой проверенной цены (как в проверке), предупреждения, `version` для «Принять» (`POST /admin/rows/{id}/accept`) и «Вернуть» (`POST /admin/rows/{id}/return`) прямо с дашборда (право `review.edit`).
          *     - Маркеты: `overdue` — срок волны прошёл, маркет не утверждён (Q-08: проверка и утверждение после срока — с предупреждением на дашборде); `not_collected` — срок прошёл, маркет никто не взял; `rework` — есть строки на доработке; `stuck` — «В работе», но сейчас его никто не держит (оператор освободил маркет или блокировка истекла, сбор не завершён).
          *     - Списки ограничены `limit`, полные счётчики — `rows.total`, `markets.total`, `markets.by_kind`.
@@ -12162,6 +12193,143 @@ export interface components {
              */
             rows: number;
         };
+        /** @description Что нужно сделать сегодня и как идут сборы. */
+        DashboardNow: {
+            /**
+             * Format: date-time
+             * @description Время сервера, от которого посчитаны сроки.
+             * @example 2026-12-23T07:00:00.000Z
+             */
+            server_time: string;
+            /**
+             * Format: uuid
+             * @description Выбранный регион; `null` — все регионы пользователя.
+             * @example null
+             */
+            region_id: string | null;
+            /** @description «Ждут проверки»: работа менеджера (`review.edit`). */
+            to_review: {
+                /**
+                 * @description Маркеты в статусе `collected`, ещё не переданные на утверждение (`sent_to_approval_at = null`).
+                 * @example 3
+                 */
+                tasks: number;
+                /** @description Первый маркет, который ждёт проверки. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет. */
+                first: components["schemas"]["DashboardNowTarget"] | null;
+            };
+            /** @description «Ждут утверждения»: работа утверждающего (`review.approve`). */
+            to_approve: {
+                /**
+                 * @description Маркеты, переданные на утверждение (`sent_to_approval_at` заполнен) и ещё не `approved`. Правило четырёх глаз на число не влияет.
+                 * @example 1
+                 */
+                tasks: number;
+                /** @description Первый маркет, который ждёт утверждения. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет. */
+                first: components["schemas"]["DashboardNowTarget"] | null;
+            };
+            /** @description «Требуют внимания»: строки с замечанием. */
+            attention: {
+                /**
+                 * @description Строки со статусом `attention`: предупреждение при вводе, офис ещё не принял и не вернул строку. Маркет в любом статусе.
+                 * @example 6
+                 */
+                rows: number;
+                /**
+                 * @description В скольких маркетах есть такие строки.
+                 * @example 2
+                 */
+                tasks: number;
+                /** @description Первый маркет с такими строками: сначала ждущие проверки, затем остальные. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет. */
+                first: components["schemas"]["DashboardNowTarget"] | null;
+            };
+            /** @description «Ещё собирают». */
+            collecting: {
+                /**
+                 * @description Маркеты, которые операторы не закончили: `not_started` + `in_progress` + `rework`.
+                 * @example 5
+                 */
+                tasks: number;
+                /**
+                 * @description Из них `not_started`: никто не начал.
+                 * @example 1
+                 */
+                not_started: number;
+                /**
+                 * @description Из них `in_progress`: оператор собирает.
+                 * @example 3
+                 */
+                in_progress: number;
+                /**
+                 * @description Из них `rework`: возвращены оператору.
+                 * @example 1
+                 */
+                rework: number;
+                /**
+                 * @description Из них в сборах, последний день которых сегодня (`days_left = 0`).
+                 * @example 4
+                 */
+                due_today: number;
+                /**
+                 * @description Из них в сборах, срок которых прошёл или которые закрыты (`days_left = null`).
+                 * @example 0
+                 */
+                overdue: number;
+                /** @description Первый незаконченный маркет: сначала не начатые, затем на доработке и в работе. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет. */
+                first: components["schemas"]["DashboardNowTarget"] | null;
+            };
+            /** @description Сборы: все идущие и закрытые, где остались незавершённые маркеты. Ближайший срок первым. У одной корзины может быть несколько сборов. Пустой список — сейчас сборов нет. */
+            collections: components["schemas"]["DashboardNowCollection"][];
+        };
+        /** @description Куда ведёт кнопка плитки: `/review?wave=<wave_id>&market=<task_id>`. */
+        DashboardNowTarget: {
+            /**
+             * Format: uuid
+             * @description Сбор, который нужно открыть в «Проверке».
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * Format: uuid
+             * @description Задание (маркет в этом сборе).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
+             */
+            task_id: string;
+        };
+        /** @description Один сбор корзины, по которому сейчас есть работа. */
+        DashboardNowCollection: {
+            /**
+             * Format: uuid
+             * @description Id сбора.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: date-time
+             * @description Старт сбора.
+             * @example 2026-12-20T19:00:00.000Z
+             */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description Срок сбора: полночь после последнего дня (Asia/Tashkent). Вместе с `starts_at` различает сборы одной корзины.
+             * @example 2026-12-23T19:00:00.000Z
+             */
+            ends_at: string;
+            /**
+             * @description `active` — сбор идёт; `closed` — закрыт по сроку или досрочно, но в нём ещё есть незавершённые маркеты.
+             * @example active
+             * @enum {string}
+             */
+            status: "active" | "closed";
+            /**
+             * @description Дней до последнего дня сбора по Asia/Tashkent: 0 — последний день сегодня. `null` — срок прошёл или сбор закрыт досрочно (`status = closed`, а `ends_at` ещё впереди).
+             * @example 0
+             */
+            days_left: number | null;
+            /** @description Маркеты сбора в регионах пользователя по статусам. Собрано операторами = `collected` + `approved`. */
+            tasks: components["schemas"]["WaveStatusCounts"];
+        };
         /** @description «Матрица покрытия»: маркеты × волны корзин недели со статусом маркета в волне. */
         DashboardMatrix: {
             /** @description Выбранная неделя; колонки — `wave.waves[]`, по одной на волну (по коду корзины, затем по старту). `null` — волн нет. */
@@ -12236,7 +12404,7 @@ export interface components {
         };
         /** @description «Требуют внимания»: строки с предупреждениями и проблемные маркеты. */
         DashboardAttention: {
-            /** @description Выбранная волна; `null` — волн нет. */
+            /** @description Выбранная волна; `null` — волн нет или запрошено `current=true`. */
             wave: components["schemas"]["WaveWeek"] | null;
             /** @description Строки со статусом «Внимание». */
             rows: {
@@ -12301,6 +12469,12 @@ export interface components {
              * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
              */
             task_id: string;
+            /**
+             * Format: uuid
+             * @description Волна задания — для ссылки на маркет в «Проверке».
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
             /**
              * Format: uuid
              * @description Регион маркета.
@@ -32414,6 +32588,82 @@ export interface operations {
             };
         };
     };
+    dashboardNow: {
+        parameters: {
+            query?: {
+                /** @description Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы. */
+                region_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Счётчики и идущие сборы. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardNow"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     dashboardMatrix: {
         parameters: {
             query?: {
@@ -32518,6 +32768,8 @@ export interface operations {
                 region_id?: string;
                 /** @description Сколько строк и сколько маркетов вернуть (по отдельности): 1–100, по умолчанию 20. Полные счётчики — в `total`. */
                 limit?: number;
+                /** @description `true` — по всем сборам, где сейчас есть работа (как `GET /admin/dashboard/now`), а не по одной неделе. Нельзя вместе с `wave_id` и `iso_year`/`number`; `wave` в ответе — `null`. */
+                current?: "true" | "false";
             };
             header?: never;
             path?: never;

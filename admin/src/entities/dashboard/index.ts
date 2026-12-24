@@ -4,6 +4,7 @@ export {
   useDashboardAttention,
   useDashboardLive,
   useDashboardMatrix,
+  useDashboardNow,
   useUnlockTask,
 } from "./api/use-dashboard";
 export { TASK_STATUS_ORDER, TASK_TAG } from "./model/market-status";

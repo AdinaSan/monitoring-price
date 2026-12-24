@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openAnalytics } from "./support/dashboard";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Разделы админки для проверки доступности (AD-6.03): WCAG 2.2 A/AA через axe-core. */
@@ -39,6 +40,17 @@ function axe(page: Page) {
   return new AxeBuilder({ page }).withTags(WCAG_TAGS).exclude(DEV_OVERLAY);
 }
 
+async function violationsOf(page: Page): Promise<string[]> {
+  const { violations } = await axe(page).analyze();
+  return violations.map(
+    (item) =>
+      `${item.id}: ${item.help} → ${item.nodes
+        .slice(0, 3)
+        .map((node) => node.target.join(" "))
+        .join(" | ")}`,
+  );
+}
+
 test("страница входа без нарушений доступности", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("button").first()).toBeVisible();
@@ -52,14 +64,14 @@ for (const path of PAGES) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.waitForLoadState("networkidle");
-    const { violations } = await axe(page).analyze();
-    const found = violations.map(
-      (item) =>
-        `${item.id}: ${item.help} → ${item.nodes
-          .slice(0, 3)
-          .map((node) => node.target.join(" "))
-          .join(" | ")}`,
-    );
-    expect(found).toEqual([]);
+    expect(await violationsOf(page)).toEqual([]);
   });
 }
+
+test("/ с раскрытыми «Графиками и виджетами»: без нарушений доступности", async ({ page }) => {
+  const t = await signIn(page, ACCOUNTS.superadmin);
+  await page.goto("/");
+  await openAnalytics(page, t);
+  await page.waitForLoadState("networkidle");
+  expect(await violationsOf(page)).toEqual([]);
+});

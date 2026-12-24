@@ -4,6 +4,7 @@ import {
   WaveWeekQuerySchema,
   WaveWeekSchema,
 } from '../../wave-weeks/dto/wave-week.dto';
+import { booleanQuery } from '../../locations/shared/location-schemas';
 import { MarketAttentionKind } from '../domain/market-attention';
 import {
   BasketRefSchema,
@@ -27,7 +28,18 @@ export const DashboardAttentionQuerySchema = WaveWeekQuerySchema.safeExtend({
       description: `Сколько строк и сколько маркетов вернуть (по отдельности): 1–${String(ATTENTION_LIMIT.max)}, по умолчанию ${String(ATTENTION_LIMIT.default)}. Полные счётчики — в \`total\`.`,
       example: ATTENTION_LIMIT.default,
     }),
-});
+  current: booleanQuery(
+    '`true` — по всем сборам, где сейчас есть работа (как `GET /admin/dashboard/now`), а не по одной неделе. Нельзя вместе с `wave_id` и `iso_year`/`number`; `wave` в ответе — `null`.',
+  ),
+}).refine(
+  (query) =>
+    query.current !== true ||
+    (query.wave_id === undefined && query.iso_year === undefined),
+  {
+    error: 'current excludes wave_id, iso_year and number',
+    path: ['current'],
+  },
+);
 
 export type DashboardAttentionQuery = z.infer<
   typeof DashboardAttentionQuerySchema
@@ -46,6 +58,10 @@ export const AttentionRowSchema = z
     task_id: z.uuid().meta({
       description: 'Задание (маркет × корзина).',
       example: DASHBOARD_EXAMPLE.taskId,
+    }),
+    wave_id: z.uuid().meta({
+      description: 'Волна задания — для ссылки на маркет в «Проверке».',
+      example: DASHBOARD_EXAMPLE.waveId,
     }),
     region_id: z.uuid().meta({
       description: 'Регион маркета.',
@@ -155,7 +171,8 @@ export const AttentionMarketSchema = z
 export const DashboardAttentionSchema = z
   .object({
     wave: WaveWeekSchema.nullable().meta({
-      description: 'Выбранная волна; `null` — волн нет.',
+      description:
+        'Выбранная волна; `null` — волн нет или запрошено `current=true`.',
     }),
     rows: z
       .object({

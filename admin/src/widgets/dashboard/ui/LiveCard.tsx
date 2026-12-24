@@ -2,9 +2,11 @@ import { formatDuration } from "@pm/i18n";
 import { Avatar, Button, Card, CardHeader, CardTitle, TimerRing } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { useDashboardLive } from "@/entities/dashboard";
 import { useCanManageOperators } from "@/entities/operator";
-import type { DashboardLive, DashboardLiveLock, DashboardQuery } from "@/shared/api";
+import type { DashboardLive, DashboardLiveLock, DashboardLiveQuery } from "@/shared/api";
+import { reviewPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
 import { useNow } from "@/shared/lib/use-tick";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
@@ -57,14 +59,19 @@ function LiveRow({ lock, live, elapsedMs, canUnlock, onUnlock }: LiveRowProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const left = remainingOf(lock, live, elapsedMs);
+  const market = `${lock.store.chain_name} · ${lock.store.name} · ${lock.basket.code}`;
   return (
     <li className="flex items-center gap-3 rounded-card bg-surface-2 p-4">
       <Avatar name={lock.operator.full_name} />
       <div className="flex min-w-0 flex-1 flex-col items-start">
         <span className="text-body-strong break-words">{lock.operator.full_name}</span>
-        <span className="text-label break-words text-text-secondary">
-          {lock.store.chain_name} · {lock.store.name} · {lock.basket.code}
-        </span>
+        <Link
+          to={reviewPath(lock.wave.id, lock.task_id)}
+          aria-label={t("dashboard_screen.live_open_aria", { name: market })}
+          className="inline-flex min-h-tap items-center text-label break-words text-text-secondary underline underline-offset-3 hover:text-ink focus-visible:focus-ring"
+        >
+          {market}
+        </Link>
         {canUnlock ? (
           <Button variant="link" size="sm" onClick={() => onUnlock(lock)}>
             {t("dashboard_screen.unlock")}
@@ -84,13 +91,11 @@ function LiveRow({ lock, live, elapsedMs, canUnlock, onUnlock }: LiveRowProps) {
 }
 
 /** «Сейчас в маркетах» (Main): операторы под блокировкой, кольцо до автоосвобождения, «Снять блокировку». */
-export function LiveCard({ query, className }: { query: DashboardQuery; className?: string }) {
+export function LiveCard({ query, className }: { query: DashboardLiveQuery; className?: string }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const canUnlock = useCanManageOperators();
-  const { data, error, isPending, refetch, dataUpdatedAt } = useDashboardLive(
-    query.region_id ? { region_id: query.region_id } : {},
-  );
+  const { data, error, isPending, refetch, dataUpdatedAt } = useDashboardLive(query);
   const now = useNow(TICK_MS);
   const [target, setTarget] = useState<DashboardLiveLock | null>(null);
 
@@ -102,7 +107,7 @@ export function LiveCard({ query, className }: { query: DashboardQuery; classNam
   } else {
     const elapsedMs = Math.max(now - dataUpdatedAt, 0);
     body = (
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {data.items.map((lock) => (
           <LiveRow
             key={lock.task_id}

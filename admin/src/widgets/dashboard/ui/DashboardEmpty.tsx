@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { hasPermission, useSession } from "@/entities/session";
 import { ROUTES } from "@/shared/config/routes";
 
-/** «Волна ещё не началась» (States): видимых волн нет; ссылки на назначение заданий и корзины — по правам. */
+/** «Сейчас сборов нет» (States): нет ни идущих сборов, ни закрытых с незавершёнными маркетами; ссылки на назначение заданий и корзины — по правам. */
 export function DashboardEmpty() {
   const { t } = useTranslation();
   const session = useSession();

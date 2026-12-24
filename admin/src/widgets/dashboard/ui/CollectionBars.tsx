@@ -6,6 +6,8 @@ import { useLocale } from "@/shared/i18n";
 import { type SeriesBasket, seriesClass } from "../model/basket-series";
 
 const PERCENT = 100;
+/** Столбец не шире `thumb-lg` (64px): один день сбора не растягивается на всю карточку. */
+const BAR_CLASS = "w-full max-w-thumb-lg";
 
 interface CollectionBarsProps {
   days: readonly DashboardCollectionDay[];
@@ -32,7 +34,10 @@ export function CollectionBars({ days, baskets }: CollectionBarsProps) {
             className="flex h-full min-w-0 flex-col justify-end gap-1"
           >
             <div
-              className="flex min-h-0 flex-col-reverse justify-start gap-0.5"
+              className={cn(
+                "mx-auto flex min-h-0 flex-col-reverse justify-start gap-0.5",
+                BAR_CLASS,
+              )}
               style={{ height: percent(day.total, peak) }}
             >
               {day.by_basket.map((part) => {

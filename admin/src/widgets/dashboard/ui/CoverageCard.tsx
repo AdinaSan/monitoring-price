@@ -50,6 +50,7 @@ export function CoverageCard({
             {t("dashboard_screen.coverage_summary", { stores: summary.stores, tasks: tasks.total })}
           </span>
         </div>
+        <p className="text-label text-text-secondary">{t("dashboard_screen.tasks_hint")}</p>
         <ProgressBar
           value={percent ?? 0}
           aria-label={t("dashboard_screen.coverage_title")}

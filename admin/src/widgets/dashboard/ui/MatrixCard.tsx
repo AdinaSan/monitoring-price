@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { TASK_TAG, useDashboardMatrix } from "@/entities/dashboard";
 import type { DashboardMatrixRow, DashboardQuery } from "@/shared/api";
-import { ROUTES } from "@/shared/config/routes";
+import { reviewPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import { type WaveColumn, waveColumns } from "../model/wave-columns";
@@ -28,7 +28,7 @@ function MatrixCell({ row, column }: { row: DashboardMatrixRow; column: WaveColu
   const status = t(`market_status.${cell.status}`);
   return (
     <Link
-      to={ROUTES.review}
+      to={reviewPath(cell.wave_id, cell.task_id)}
       aria-label={t("dashboard_screen.matrix_cell", {
         store: row.store.name,
         basket: column.label,

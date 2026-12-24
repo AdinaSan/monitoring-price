@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { basketImportPath, basketPath } from "../src/shared/config/routes";
+import { openAnalytics } from "./support/dashboard";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /**
@@ -123,6 +124,20 @@ for (const width of WIDTHS) {
     expect(problems).toEqual([]);
   });
 }
+
+test("360 px: дашборд с раскрытыми «Графиками и виджетами» без горизонтальной прокрутки", async ({
+  page,
+}) => {
+  desktopOnly();
+  await page.setViewportSize({ width: 360, height: HEIGHT });
+  const t = await signIn(page, ACCOUNTS.superadmin);
+  await page.goto("/");
+  await openAnalytics(page, t);
+  await page.waitForLoadState("networkidle");
+  const { pageOverflow, offenders } = await overflowOf(page, TOLERANCE_PX);
+  expect(offenders).toEqual([]);
+  expect(pageOverflow).toBeLessThanOrEqual(TOLERANCE_PX);
+});
 
 for (const width of [360, 1440] as const) {
   test(`${String(width)} px: диалог — ${width <= SHEET_MAX_WIDTH ? "шторка снизу" : "окно"}`, async ({

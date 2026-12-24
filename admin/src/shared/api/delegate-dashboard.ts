@@ -6,6 +6,7 @@ import type { PhotosApi } from "./photos-api";
 /** Делегат дашборда. */
 export function delegateDashboard(resolve: ResolveApi): DashboardApi {
   return {
+    getDashboardNow: async (query) => (await resolve()).getDashboardNow(query),
     getDashboard: async (query) => (await resolve()).getDashboard(query),
     getDashboardMatrix: async (query) => (await resolve()).getDashboardMatrix(query),
     getDashboardAttention: async (query) => (await resolve()).getDashboardAttention(query),

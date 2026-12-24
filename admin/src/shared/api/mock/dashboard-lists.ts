@@ -22,7 +22,7 @@ function waveOf(waves: readonly MockWave[], task: MockTask): MockWave {
   return wave;
 }
 
-const basketRef = (wave: MockWave) => ({
+export const basketRef = (wave: MockWave) => ({
   id: wave.basket.id,
   code: wave.basket.code,
   name: wave.basket.name,
@@ -87,6 +87,7 @@ function attentionRows(task: MockTask): DashboardAttentionRow[] {
         id: row.id,
         version: task.version,
         task_id: task.id,
+        wave_id: task.waveId,
         region_id: task.regionId,
         status: row.status,
         warnings: row.warnings,

@@ -51,7 +51,10 @@ export function CollectionCard({ summary, className }: CollectionCardProps) {
           value={formatNumber(collection.checked_total, locale)}
           label={t("dashboard_screen.checked")}
         />
-        <Kpi value={formatNumber(collection.checked_today, locale)} label={t("dashboard.today")} />
+        <Kpi
+          value={formatNumber(collection.checked_today, locale)}
+          label={t("dashboard_screen.checked_today")}
+        />
         <ul className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-label">
           {baskets.map((basket, index) => (
             <li key={basket.id} className="flex items-center gap-2">
@@ -61,6 +64,7 @@ export function CollectionCard({ summary, className }: CollectionCardProps) {
           ))}
         </ul>
       </div>
+      <p className="text-label text-text-secondary">{t("dashboard_screen.rows_hint")}</p>
       {view === "days" ? (
         collection.days.length > 0 ? (
           <div className="flex min-h-56 flex-1 flex-col">

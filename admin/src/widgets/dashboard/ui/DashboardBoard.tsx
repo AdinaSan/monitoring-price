@@ -1,56 +1,55 @@
 import { Skeleton } from "@pm/ui";
-import { useDashboard } from "@/entities/dashboard";
+import { useTranslation } from "react-i18next";
+import { useDashboardNow } from "@/entities/dashboard";
+import { useRegion } from "@/entities/region";
+import type { DashboardNowQuery } from "@/shared/api";
 import { QueryErrorState } from "@/shared/ui";
-import { useDashboardScope } from "../model/use-dashboard-scope";
 import { AttentionCard } from "./AttentionCard";
-import { CollectionCard } from "./CollectionCard";
-import { CoverageCard } from "./CoverageCard";
 import { DashboardEmpty } from "./DashboardEmpty";
 import { DashboardHeader } from "./DashboardHeader";
 import { LiveCard } from "./LiveCard";
-import { MatrixCard } from "./MatrixCard";
+import { RunningCollections } from "./RunningCollections";
+import { TodayTiles } from "./TodayTiles";
 
 /**
- * «Дашборд» (Main, AD-5.06): ход последней (или выбранной) недели волн в регионе шапки — сбор по дням, покрытие,
- * матрица «маркет × корзина», «Требуют внимания» и «Сейчас в маркетах». Нет волн — «Волна ещё не началась».
- * Сетка 12 колонок с `lg`, ниже — одна колонка.
+ * Верх «Дашборда»: что нужно сделать сегодня (три плитки), «Сборы сейчас», «Требуют внимания» и
+ * «Сейчас в маркетах» — по всем текущим сборам региона шапки, без выбора недели.
  */
 export function DashboardBoard() {
-  const { query, weeks, selected, select } = useDashboardScope();
-  const { data, error, isPending, refetch } = useDashboard(query);
+  const { t } = useTranslation();
+  const { regionId } = useRegion();
+  const query: DashboardNowQuery = regionId ? { region_id: regionId } : {};
+  const { data, error, isPending, refetch } = useDashboardNow(query);
 
   let body;
   if (isPending) {
     body = (
-      <div role="status" className="grid gap-6 lg:grid-cols-12">
-        <Skeleton className="h-80 lg:col-span-8" />
-        <Skeleton className="h-80 lg:col-span-4" />
+      <div role="status" aria-label={t("common.loading")} className="grid gap-6 md:grid-cols-3">
+        <Skeleton className="h-64" />
+        <Skeleton className="h-64" />
+        <Skeleton className="h-64" />
       </div>
     );
   } else if (error) {
     body = <QueryErrorState error={error} onRetry={() => void refetch()} variant="block" />;
-  } else if (data.wave === null) {
+  } else if (data.collections.length === 0) {
     body = <DashboardEmpty />;
   } else {
     body = (
-      <div className="grid gap-6 lg:grid-cols-12">
-        <CollectionCard summary={data} className="lg:col-span-8" />
-        <CoverageCard summary={data} className="lg:col-span-4" />
-        <MatrixCard query={query} className="lg:col-span-7" />
-        <AttentionCard query={query} className="lg:col-span-5" />
-        <LiveCard query={query} className="lg:col-span-12" />
-      </div>
+      <>
+        <TodayTiles now={data} />
+        <RunningCollections now={data} />
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <AttentionCard query={query} now={data} />
+          <LiveCard query={query} />
+        </div>
+      </>
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <DashboardHeader
-        wave={data?.wave ?? null}
-        weeks={weeks}
-        selected={selected}
-        onSelectWeek={select}
-      />
+      <DashboardHeader />
       {body}
     </div>
   );

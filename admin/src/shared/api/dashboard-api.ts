@@ -4,12 +4,16 @@ import type {
   DashboardLive,
   DashboardLiveQuery,
   DashboardMatrix,
+  DashboardNow,
+  DashboardNowQuery,
   DashboardQuery,
   DashboardSummary,
 } from "./types-dashboard";
 
 /** Дашборд (`Admin · Dashboard`, право `dashboard.view`). */
 export interface DashboardApi {
+  /** `GET /admin/dashboard/now`: что сделать сегодня и идущие сборы; от выбора недели не зависит. */
+  getDashboardNow: (query: DashboardNowQuery) => Promise<DashboardNow>;
   /** `GET /admin/dashboard`: ход недели волн; `wave: null` — волн ещё нет («Волна ещё не началась»). */
   getDashboard: (query: DashboardQuery) => Promise<DashboardSummary>;
   /** `GET /admin/dashboard/matrix`: статусы заданий «маркет × корзина». */

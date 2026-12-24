@@ -7,7 +7,7 @@ import type {
   DashboardAttentionMarket,
   DashboardAttentionRow,
 } from "@/shared/api";
-import { ROUTES } from "@/shared/config/routes";
+import { reviewPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
 import { wavePeriod } from "@/shared/lib/format-values";
 
@@ -21,11 +21,23 @@ const KIND_TAG: Readonly<Record<AttentionMarketKind, StatusTagStatus>> = {
 
 const DEVIATION_DIGITS = 1;
 
-function ReviewLink() {
+interface ReviewLinkProps {
+  waveId: string;
+  taskId: string;
+  /** Что откроется — для скринридера: ссылки в списке подписаны одинаково. */
+  name: string;
+}
+
+function ReviewLink({ waveId, taskId, name }: ReviewLinkProps) {
   const { t } = useTranslation();
   return (
     <Button asChild variant="link" size="sm">
-      <Link to={ROUTES.review}>{t("dashboard_screen.attention_review")}</Link>
+      <Link
+        to={reviewPath(waveId, taskId)}
+        aria-label={t("dashboard_screen.attention_review_aria", { name })}
+      >
+        {t("dashboard_screen.attention_review")}
+      </Link>
     </Button>
   );
 }
@@ -58,7 +70,11 @@ export function AttentionMarkets({ items }: { items: readonly DashboardAttention
               ))}
             </span>
           </div>
-          <ReviewLink />
+          <ReviewLink
+            waveId={market.wave_id}
+            taskId={market.task_id}
+            name={`${market.store.chain_name} · ${market.store.name} · ${market.basket.code}`}
+          />
         </div>
       ))}
     </GroupList>
@@ -106,7 +122,11 @@ export function AttentionRows({ items }: { items: readonly DashboardAttentionRow
                 </span>
               ) : null}
             </div>
-            <ReviewLink />
+            <ReviewLink
+              waveId={row.wave_id}
+              taskId={row.task_id}
+              name={`${row.sku.name}, ${row.store.chain_name} · ${row.store.name}`}
+            />
           </div>
         );
       })}

@@ -6,11 +6,8 @@ import type { DashboardQuery } from "@/shared/api";
 /** Значение выбора «последняя неделя»: сервер сам берёт последнюю неделю с волнами в регионах. */
 export const WEEK_LATEST = "latest";
 
-/** Сколько строк и маркетов «Требуют внимания» запрашиваем (остальное — в «Проверке»). */
-export const ATTENTION_LIMIT = 6;
-
 /**
- * Неделя и регион дашборда: регион берётся из шапки, неделя — из выбора (по умолчанию последняя).
+ * Неделя и регион графиков дашборда: регион берётся из шапки, неделя — из выбора (по умолчанию последняя).
  * Запрос для всех блоков один, чтобы они не расходились по неделе.
  */
 export function useDashboardScope() {
@@ -29,5 +26,5 @@ export function useDashboardScope() {
   const select = (value: string) =>
     setWeek(weeks.find((item) => weekValue(item) === value) ?? null);
 
-  return { query, weeks, selected: week ? weekValue(week) : WEEK_LATEST, select, regionId };
+  return { query, weeks, selected: week ? weekValue(week) : WEEK_LATEST, select };
 }

@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { DashboardMatrix } from "@/shared/api";
+import { reviewPath } from "@/shared/config/routes";
 import { i18n } from "@/shared/i18n";
 import { wavePeriod } from "@/shared/lib/format-values";
 import { currentTestAdminApi } from "@/test/api-double";
@@ -65,6 +66,11 @@ describe("Матрица покрытия: две волны корзины в �
     const cells = within(table).getAllByRole("cell");
     expect(cells[1]).toHaveTextContent(i18n.t("market_status.approved"));
     expect(cells[2]).toHaveTextContent(i18n.t("market_status.rework"));
+    expect(
+      within(table)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([reviewPath(FIRST.id, "task-1"), reviewPath(SECOND.id, "task-2")]);
     expect(errors).not.toHaveBeenCalled();
     errors.mockRestore();
   });

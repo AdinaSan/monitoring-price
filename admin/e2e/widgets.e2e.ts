@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { TFunction } from "i18next";
+import { openAnalytics } from "./support/dashboard";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Виджеты дашборда в разделе «Мои виджеты» — в порядке раскладки. */
@@ -23,6 +24,7 @@ test.describe("Каталог виджетов и настраиваемый д�
   test("добавить виджет из каталога: без SKU нельзя, с SKU — на дашборд", async ({ page }) => {
     const t = await signIn(page, ACCOUNTS.superadmin);
     await page.goto("/");
+    await openAnalytics(page, t);
     await page.getByRole("link", { name: t("common.add_widget") }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: t("widgets.catalog_title") }),
@@ -55,6 +57,7 @@ test.describe("Каталог виджетов и настраиваемый д�
   test("настроить: размер, порядок, убрать и сбросить", async ({ page, isMobile }) => {
     const t = await signIn(page, ACCOUNTS.superadmin);
     await page.goto("/");
+    await openAnalytics(page, t);
     const coverage = widget(page, t, "wave_coverage");
     await expect(coverage).toHaveAttribute("data-size", "narrow");
     await page.getByRole("button", { name: t("widgets.customize") }).click();

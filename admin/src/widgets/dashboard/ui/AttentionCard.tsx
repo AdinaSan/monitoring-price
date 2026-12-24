@@ -1,25 +1,67 @@
 import { formatNumber } from "@pm/i18n";
-import { Card, CardHeader, CardTitle, CountBadge, Segment } from "@pm/ui";
+import { Card, CardDescription, CardHeader, CardTitle, Segment } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDashboardAttention } from "@/entities/dashboard";
-import type { DashboardQuery } from "@/shared/api";
+import type { DashboardAttention, DashboardNow, DashboardNowQuery } from "@/shared/api";
+import { DASHBOARD_ATTENTION_LIMIT } from "@/shared/config/dashboard";
 import { useLocale } from "@/shared/i18n";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
-import { ATTENTION_LIMIT } from "../model/use-dashboard-scope";
+import { collectedTotals } from "../model/deadline";
 import { AttentionMarkets, AttentionRows } from "./AttentionLists";
 
 type AttentionTab = "markets" | "rows";
 
-/** «Требуют внимания» (Main): маркеты (просрочен, не собран, на доработке, завис) и строки «Внимание». */
-export function AttentionCard({ query, className }: { query: DashboardQuery; className?: string }) {
+/** Пока вкладку не выбрали, открыта та, где есть что смотреть. */
+function defaultTab({ markets, rows }: DashboardAttention): AttentionTab {
+  return markets.total === 0 && rows.total > 0 ? "rows" : "markets";
+}
+
+/** Пустой список: замечаний нет совсем, нет только на этой вкладке или ещё ничего не собрано. */
+function EmptyText({
+  tab,
+  data,
+  now,
+}: {
+  tab: AttentionTab;
+  data: DashboardAttention;
+  now: DashboardNow;
+}) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const [tab, setTab] = useState<AttentionTab>("markets");
+  const { collected, total } = collectedTotals(now);
+  let text;
+  if (data.markets.total + data.rows.total > 0) text = t(`dashboard_screen.attention_${tab}_none`);
+  else if (collected === 0) text = t("dashboard_screen.attention_none_yet");
+  else {
+    text = t("dashboard_screen.attention_none", {
+      collected: formatNumber(collected, locale),
+      total: formatNumber(total, locale),
+    });
+  }
+  return <p className="py-8 text-center text-body text-text-secondary">{text}</p>;
+}
+
+interface AttentionCardProps {
+  query: DashboardNowQuery;
+  now: DashboardNow;
+  className?: string;
+}
+
+/**
+ * «Требуют внимания» (Main) по текущим сборам: маркеты (просрочен, не собран, на доработке, завис)
+ * и строки с замечанием — столько же, сколько в одноимённой плитке.
+ */
+export function AttentionCard({ query, now, className }: AttentionCardProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const [chosen, setChosen] = useState<AttentionTab | null>(null);
   const { data, error, isPending, refetch } = useDashboardAttention({
     ...query,
-    limit: ATTENTION_LIMIT,
+    current: "true",
+    limit: DASHBOARD_ATTENTION_LIMIT,
   });
+  const tab = chosen ?? (data ? defaultTab(data) : "markets");
 
   let body;
   if (isPending) body = <RowsSkeleton rows={3} />;
@@ -28,9 +70,7 @@ export function AttentionCard({ query, className }: { query: DashboardQuery; cla
     const group = tab === "markets" ? data.markets : data.rows;
     body =
       group.items.length === 0 ? (
-        <p className="py-8 text-center text-body text-text-secondary">
-          {t("dashboard_screen.attention_none")}
-        </p>
+        <EmptyText tab={tab} data={data} now={now} />
       ) : (
         <div className="flex flex-col gap-3">
           {tab === "markets" ? (
@@ -54,12 +94,12 @@ export function AttentionCard({ query, className }: { query: DashboardQuery; cla
     <Card className={className}>
       <CardHeader>
         <CardTitle>{t("dashboard_screen.attention_title")}</CardTitle>
-        {data ? <CountBadge>{data.markets.total + data.rows.total}</CountBadge> : null}
+        <CardDescription>{t("dashboard_screen.attention_hint")}</CardDescription>
       </CardHeader>
       <Segment<AttentionTab>
         aria-label={t("dashboard_screen.attention_title")}
         value={tab}
-        onValueChange={setTab}
+        onValueChange={setChosen}
         className="self-start"
         options={[
           {

@@ -7,6 +7,8 @@ import type { PhotosApi } from "../photos-api";
 /** Дашборд поверх сгенерированного клиента. */
 export function createRealDashboardApi(api: ApiClient): DashboardApi {
   return {
+    getDashboardNow: async (query) =>
+      requireData(await api.GET("/api/v1/admin/dashboard/now", { params: { query } })),
     getDashboard: async (query) =>
       requireData(await api.GET("/api/v1/admin/dashboard", { params: { query } })),
     getDashboardMatrix: async (query) =>

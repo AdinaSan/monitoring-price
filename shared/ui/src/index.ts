@@ -125,6 +125,7 @@ export {
   PopoverContent,
   PopoverTrigger,
 } from "./components/popover";
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/collapsible";
 export {
   DropdownMenu,
   DropdownMenuCheckboxItem,

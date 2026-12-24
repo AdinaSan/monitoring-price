@@ -37727,6 +37727,199 @@
         ]
       }
     },
+    "/api/v1/admin/dashboard/now": {
+      "get": {
+        "description": "«Что нужно сделать сегодня и как идут сборы»: счётчики трёх плиток, куда ведут их кнопки, и список сборов. От выбора недели не зависит.\n\n- Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.\n- `region_id` — только один регион; вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).\n- Какие сборы входят: все идущие (`active`) с заданиями в регионах пользователя и закрытые, где там остались маркеты в статусе `not_started`, `in_progress`, `rework` или `collected`. Закрытый сбор, где все маркеты `approved` или `not_collected` («Не собрано» — конечный статус), не входит. Задание — один маркет в одном сборе; маркет в двух сборах считается дважды.\n- `to_review` — `collected` без передачи на утверждение (`sent_to_approval_at = null`), в том числе маркеты, где ещё есть неотмеченные строки или строки «Внимание» (передать их пока нельзя, но проверить нужно).\n- `to_approve` — переданные на утверждение (`sent_to_approval_at` заполнен) и не `approved`.\n- `attention.rows` — строки в статусе `attention`: предупреждение при вводе, по которому офис ещё не решил («Принять» → `office_checked`, «Вернуть» → `rework`). Считаются и в маркетах, где сбор ещё идёт.\n- `collecting` — `not_started` + `in_progress` + `rework`; `not_collected` не считается: этот маркет уже никто не соберёт.\n- Числа одинаковы для всех ролей; что показать главным, решает экран по правам `review.edit` и `review.approve`.\n- `first` у каждой плитки — маркет для ссылки в «Проверку» (`/review?wave=…&market=…`).",
+        "operationId": "dashboardNow",
+        "parameters": [
+          {
+            "name": "region_id",
+            "required": false,
+            "in": "query",
+            "description": "Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы.",
+            "schema": {
+              "description": "Только этот регион. Регион вне зоны видимости менеджера или утверждающего — 403 `FORBIDDEN` (`details.reason = region_not_allowed`). Не задан — все свои регионы.",
+              "example": "0194a1b2-0000-7000-8000-000000000001",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Счётчики и идущие сборы.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardNow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Что сделать сегодня",
+        "tags": [
+          "Admin · Dashboard"
+        ],
+        "x-required-permissions": [
+          "dashboard.view"
+        ]
+      }
+    },
     "/api/v1/admin/dashboard/matrix": {
       "get": {
         "description": "«Матрица покрытия»: маркеты (строки) × корзины недели (колонки — `wave.waves[].basket`) со статусом маркета в волне, оператором и числом отмеченных строк.\n\n- Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.\n- Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.\n- `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.\n- Ячейки есть только там, где у маркета есть задание по корзине; маркеты — по сети и названию.",
@@ -37983,7 +38176,7 @@
     },
     "/api/v1/admin/dashboard/attention": {
       "get": {
-        "description": "«Требуют внимания»: строки со статусом «Внимание» (предупреждения при вводе) и проблемные маркеты.\n\n- Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.\n- Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.\n- `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.\n- Строки: отклонение от прошлой проверенной цены (как в проверке), предупреждения, `version` для «Принять» (`POST /admin/rows/{id}/accept`) и «Вернуть» (`POST /admin/rows/{id}/return`) прямо с дашборда (право `review.edit`).\n- Маркеты: `overdue` — срок волны прошёл, маркет не утверждён (Q-08: проверка и утверждение после срока — с предупреждением на дашборде); `not_collected` — срок прошёл, маркет никто не взял; `rework` — есть строки на доработке; `stuck` — «В работе», но сейчас его никто не держит (оператор освободил маркет или блокировка истекла, сбор не завершён).\n- Списки ограничены `limit`, полные счётчики — `rows.total`, `markets.total`, `markets.by_kind`.",
+        "description": "«Требуют внимания»: строки со статусом «Внимание» (предупреждения при вводе) и проблемные маркеты.\n\n- Кто вызывает: все офисные роли (`dashboard.view`). Менеджер и утверждающий видят только свои регионы; суперадмин — все.\n- Волна (Q-07): у каждой корзины своя волна, на дашборде они группируются по ISO-неделе старта. По умолчанию — неделя самой поздней видимой волны; `iso_year` + `number` — другая неделя; `wave_id` — одна волна одной корзины.\n- `region_id` вне своих регионов — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); `wave_id` без заданий в своих регионах — 403, несуществующий — 404. Видимых волн нет — 200 с `wave = null` и пустыми данными.\n- `current=true` — вместо недели берутся те же сборы, что в `GET /admin/dashboard/now` (идущие и закрытые с незавершёнными маркетами); `wave` тогда `null`. Так `rows.total` совпадает с `attention.rows` плитки.\n- Строки: отклонение от прошлой проверенной цены (как в проверке), предупреждения, `version` для «Принять» (`POST /admin/rows/{id}/accept`) и «Вернуть» (`POST /admin/rows/{id}/return`) прямо с дашборда (право `review.edit`).\n- Маркеты: `overdue` — срок волны прошёл, маркет не утверждён (Q-08: проверка и утверждение после срока — с предупреждением на дашборде); `not_collected` — срок прошёл, маркет никто не взял; `rework` — есть строки на доработке; `stuck` — «В работе», но сейчас его никто не держит (оператор освободил маркет или блокировка истекла, сбор не завершён).\n- Списки ограничены `limit`, полные счётчики — `rows.total`, `markets.total`, `markets.by_kind`.",
         "operationId": "dashboardAttention",
         "parameters": [
           {
@@ -38050,6 +38243,21 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 100
+            }
+          },
+          {
+            "name": "current",
+            "required": false,
+            "in": "query",
+            "description": "`true` — по всем сборам, где сейчас есть работа (как `GET /admin/dashboard/now`), а не по одной неделе. Нельзя вместе с `wave_id` и `iso_year`/`number`; `wave` в ответе — `null`.",
+            "schema": {
+              "description": "`true` — по всем сборам, где сейчас есть работа (как `GET /admin/dashboard/now`), а не по одной неделе. Нельзя вместе с `wave_id` и `iso_year`/`number`; `wave` в ответе — `null`.",
+              "example": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           }
         ],
@@ -69779,6 +69987,290 @@
         ],
         "additionalProperties": false
       },
+      "DashboardNow": {
+        "type": "object",
+        "properties": {
+          "server_time": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Время сервера, от которого посчитаны сроки.",
+            "example": "2026-12-23T07:00:00.000Z"
+          },
+          "region_id": {
+            "nullable": true,
+            "description": "Выбранный регион; `null` — все регионы пользователя.",
+            "example": null,
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "to_review": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Маркеты в статусе `collected`, ещё не переданные на утверждение (`sent_to_approval_at = null`).",
+                "example": 3
+              },
+              "first": {
+                "nullable": true,
+                "description": "Первый маркет, который ждёт проверки. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DashboardNowTarget"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "tasks",
+              "first"
+            ],
+            "additionalProperties": false,
+            "description": "«Ждут проверки»: работа менеджера (`review.edit`)."
+          },
+          "to_approve": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Маркеты, переданные на утверждение (`sent_to_approval_at` заполнен) и ещё не `approved`. Правило четырёх глаз на число не влияет.",
+                "example": 1
+              },
+              "first": {
+                "nullable": true,
+                "description": "Первый маркет, который ждёт утверждения. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DashboardNowTarget"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "tasks",
+              "first"
+            ],
+            "additionalProperties": false,
+            "description": "«Ждут утверждения»: работа утверждающего (`review.approve`)."
+          },
+          "attention": {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Строки со статусом `attention`: предупреждение при вводе, офис ещё не принял и не вернул строку. Маркет в любом статусе.",
+                "example": 6
+              },
+              "tasks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "В скольких маркетах есть такие строки.",
+                "example": 2
+              },
+              "first": {
+                "nullable": true,
+                "description": "Первый маркет с такими строками: сначала ждущие проверки, затем остальные. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DashboardNowTarget"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "rows",
+              "tasks",
+              "first"
+            ],
+            "additionalProperties": false,
+            "description": "«Требуют внимания»: строки с замечанием."
+          },
+          "collecting": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Маркеты, которые операторы не закончили: `not_started` + `in_progress` + `rework`.",
+                "example": 5
+              },
+              "not_started": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Из них `not_started`: никто не начал.",
+                "example": 1
+              },
+              "in_progress": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Из них `in_progress`: оператор собирает.",
+                "example": 3
+              },
+              "rework": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Из них `rework`: возвращены оператору.",
+                "example": 1
+              },
+              "due_today": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Из них в сборах, последний день которых сегодня (`days_left = 0`).",
+                "example": 4
+              },
+              "overdue": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Из них в сборах, срок которых прошёл или которые закрыты (`days_left = null`).",
+                "example": 0
+              },
+              "first": {
+                "nullable": true,
+                "description": "Первый незаконченный маркет: сначала не начатые, затем на доработке и в работе. Порядок: ближайший срок сбора, затем корзина, сеть и маркет; `null` — таких маркетов нет.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DashboardNowTarget"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "tasks",
+              "not_started",
+              "in_progress",
+              "rework",
+              "due_today",
+              "overdue",
+              "first"
+            ],
+            "additionalProperties": false,
+            "description": "«Ещё собирают»."
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardNowCollection"
+            },
+            "description": "Сборы: все идущие и закрытые, где остались незавершённые маркеты. Ближайший срок первым. У одной корзины может быть несколько сборов. Пустой список — сейчас сборов нет."
+          }
+        },
+        "required": [
+          "server_time",
+          "region_id",
+          "to_review",
+          "to_approve",
+          "attention",
+          "collecting",
+          "collections"
+        ],
+        "additionalProperties": false,
+        "description": "Что нужно сделать сегодня и как идут сборы."
+      },
+      "DashboardNowTarget": {
+        "type": "object",
+        "properties": {
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Сбор, который нужно открыть в «Проверке».",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          },
+          "task_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Задание (маркет в этом сборе).",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10"
+          }
+        },
+        "required": [
+          "wave_id",
+          "task_id"
+        ],
+        "additionalProperties": false,
+        "description": "Куда ведёт кнопка плитки: `/review?wave=<wave_id>&market=<task_id>`."
+      },
+      "DashboardNowCollection": {
+        "type": "object",
+        "properties": {
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id сбора.",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          },
+          "basket": {
+            "$ref": "#/components/schemas/DashboardBasketRef"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Старт сбора.",
+            "example": "2026-12-20T19:00:00.000Z"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Срок сбора: полночь после последнего дня (Asia/Tashkent). Вместе с `starts_at` различает сборы одной корзины.",
+            "example": "2026-12-23T19:00:00.000Z"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "closed"
+            ],
+            "description": "`active` — сбор идёт; `closed` — закрыт по сроку или досрочно, но в нём ещё есть незавершённые маркеты.",
+            "example": "active"
+          },
+          "days_left": {
+            "nullable": true,
+            "description": "Дней до последнего дня сбора по Asia/Tashkent: 0 — последний день сегодня. `null` — срок прошёл или сбор закрыт досрочно (`status = closed`, а `ends_at` ещё впереди).",
+            "example": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "tasks": {
+            "description": "Маркеты сбора в регионах пользователя по статусам. Собрано операторами = `collected` + `approved`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WaveStatusCounts"
+              }
+            ]
+          }
+        },
+        "required": [
+          "wave_id",
+          "basket",
+          "starts_at",
+          "ends_at",
+          "status",
+          "days_left",
+          "tasks"
+        ],
+        "additionalProperties": false,
+        "description": "Один сбор корзины, по которому сейчас есть работа."
+      },
       "DashboardMatrix": {
         "type": "object",
         "properties": {
@@ -69936,7 +70428,7 @@
         "properties": {
           "wave": {
             "nullable": true,
-            "description": "Выбранная волна; `null` — волн нет.",
+            "description": "Выбранная волна; `null` — волн нет или запрошено `current=true`.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/WaveWeek"
@@ -70069,6 +70561,13 @@
             "description": "Задание (маркет × корзина).",
             "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10"
           },
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Волна задания — для ссылки на маркет в «Проверке».",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          },
           "region_id": {
             "type": "string",
             "format": "uuid",
@@ -70182,6 +70681,7 @@
           "id",
           "version",
           "task_id",
+          "wave_id",
           "region_id",
           "status",
           "warnings",

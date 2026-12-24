@@ -4,6 +4,7 @@ import {
   adminApi,
   type DashboardAttentionQuery,
   type DashboardLiveQuery,
+  type DashboardNowQuery,
   type DashboardQuery,
 } from "@/shared/api";
 
@@ -12,11 +13,25 @@ export const dashboardKeys = {
   summary: (query: DashboardQuery) => ["dashboard", "summary", query] as const,
   matrix: (query: DashboardQuery) => ["dashboard", "matrix", query] as const,
   attention: (query: DashboardAttentionQuery) => ["dashboard", "attention", query] as const,
+  now: (query: DashboardNowQuery) => ["dashboard", "now", query] as const,
   live: (query: DashboardLiveQuery) => ["dashboard", "live", query] as const,
 };
 
 /** Как часто перечитывается «Сейчас в маркетах»: кольца таймера идут от времени сервера. */
 const LIVE_REFETCH_MS = 30_000;
+
+/**
+ * «Что нужно сделать сегодня» (`GET /admin/dashboard/now`): счётчики плиток и идущие сборы. При каждом
+ * открытии дашборда числа перечитываются: из «Проверки» сюда возвращаются после решений по маркетам.
+ */
+export function useDashboardNow(query: DashboardNowQuery) {
+  return useQuery({
+    queryKey: dashboardKeys.now(query),
+    queryFn: () => adminApi.getDashboardNow(query),
+    placeholderData: keepPreviousData,
+    refetchOnMount: "always",
+  });
+}
 
 /** Ход недели волн (`GET /admin/dashboard`, право `dashboard.view`); `wave: null` — волн ещё нет. */
 export function useDashboard(query: DashboardQuery) {
@@ -42,6 +57,7 @@ export function useDashboardAttention(query: DashboardAttentionQuery) {
     queryKey: dashboardKeys.attention(query),
     queryFn: () => adminApi.getDashboardAttention(query),
     placeholderData: keepPreviousData,
+    refetchOnMount: "always",
   });
 }
 

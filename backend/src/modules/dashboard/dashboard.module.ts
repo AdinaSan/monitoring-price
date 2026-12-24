@@ -8,6 +8,8 @@ import { DashboardAttentionRepository } from './dashboard-attention.repository';
 import { DashboardAttentionService } from './dashboard-attention.service';
 import { DashboardMarketsRepository } from './dashboard-markets.repository';
 import { DashboardMarketsService } from './dashboard-markets.service';
+import { DashboardNowRepository } from './dashboard-now.repository';
+import { DashboardNowService } from './dashboard-now.service';
 import { DashboardProgressRepository } from './dashboard-progress.repository';
 import { DashboardSummaryService } from './dashboard-summary.service';
 import { DashboardController } from './dashboard.controller';
@@ -30,9 +32,11 @@ import { PriceCoverageService } from './price-coverage.service';
     DashboardProgressRepository,
     DashboardMarketsRepository,
     DashboardAttentionRepository,
+    DashboardNowRepository,
     DashboardSummaryService,
     DashboardMarketsService,
     DashboardAttentionService,
+    DashboardNowService,
     PriceCoverageService,
   ],
 })

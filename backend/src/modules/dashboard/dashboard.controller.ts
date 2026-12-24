@@ -14,6 +14,7 @@ import {
 } from '../wave-weeks/dto/wave-week.dto';
 import { DashboardAttentionService } from './dashboard-attention.service';
 import { DashboardMarketsService } from './dashboard-markets.service';
+import { DashboardNowService } from './dashboard-now.service';
 import { DashboardSummaryService } from './dashboard-summary.service';
 import { DASHBOARD_DOCS } from './dashboard.docs';
 import {
@@ -33,6 +34,12 @@ import {
   DashboardMatrixSchema,
 } from './dto/dashboard-matrix.dto';
 import {
+  type DashboardNow,
+  type DashboardNowQuery,
+  DashboardNowQuerySchema,
+  DashboardNowSchema,
+} from './dto/dashboard-now.dto';
+import {
   type DashboardSummary,
   DashboardSummarySchema,
 } from './dto/dashboard-summary.dto';
@@ -45,6 +52,7 @@ export class DashboardController {
     private readonly summaries: DashboardSummaryService,
     private readonly markets: DashboardMarketsService,
     private readonly attentions: DashboardAttentionService,
+    private readonly current: DashboardNowService,
   ) {}
 
   @Get()
@@ -62,6 +70,23 @@ export class DashboardController {
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<DashboardSummary> {
     return this.summaries.summary(query, admin.regionScope);
+  }
+
+  @Get('now')
+  @ApiOperation({
+    summary: 'Что сделать сегодня',
+    description: DASHBOARD_DOCS.now,
+  })
+  @ApiOkResponse({
+    description: 'Счётчики и идущие сборы.',
+    standardSchema: DashboardNowSchema,
+  })
+  @ApiStandardErrors()
+  now(
+    @Query({ schema: DashboardNowQuerySchema }) query: DashboardNowQuery,
+    @CurrentAdmin() admin: AdminPrincipal,
+  ): Promise<DashboardNow> {
+    return this.current.now(query, admin.regionScope);
   }
 
   @Get('matrix')

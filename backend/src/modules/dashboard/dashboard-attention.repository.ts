@@ -65,6 +65,7 @@ export class DashboardAttentionRepository {
           id: taskRows.id,
           version: taskRows.version,
           taskId: taskRows.taskId,
+          waveId: tasks.waveId,
           regionId: tasks.regionId,
           status: taskRows.status,
           warnings: taskRows.warnings,

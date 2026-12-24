@@ -68,6 +68,8 @@ export interface MockTask {
   store: MockStoreRef;
   regionId: string;
   status: MockMarketStatus;
+  /** Когда менеджер передал маркет на утверждение; `null` — не передан. */
+  sentAt: string | null;
   operator: MockPersonRef | null;
   assignmentKind: "permanent" | "one_time" | "self_picked" | null;
   rows: MockRow[];

@@ -1,6 +1,6 @@
 import type { BasketsState } from "./baskets-state";
 import { MOCK_TODAY } from "./baskets-state";
-import { seedId } from "./common";
+import { MOCK_NOW_ISO, seedId } from "./common";
 import { buildPhotos, buildRows } from "./monitoring-rows";
 import type {
   MockLock,
@@ -16,7 +16,12 @@ import { MOCK_REGIONS } from "./seed";
 
 const K_STORE = 64;
 const K_TASK = 71;
-const K_EXTRA_WAVE = 34;
+/** Id задания в моке «Проверки» (`review-seed`): ссылка с дашборда открывает тот же маркет. */
+const K_REVIEW_TASK = 61;
+/** Место маркета в списке «Проверки» по индексу `STORES`; `null` — в моке «Проверки» его нет (Чорсу). */
+const REVIEW_PLACE: readonly (number | null)[] = [0, 1, 2, 3, null, 4, 5];
+/** Виртуальная волна SKVI: есть только на дашборде, в «Проверке» мока её нет. */
+const EXTRA_WAVE_ID = seedId(34, 249);
 const MINUTE_MS = 60_000;
 const ISO_YEAR = 2026;
 const CURRENT_NUMBER = 49;
@@ -37,6 +42,8 @@ interface TaskPlan {
   store: number;
   status: MockMarketStatus;
   marked?: number;
+  /** Проверен менеджером и передан на утверждение. */
+  sent?: boolean;
   /** Блокировка: сколько минут назад взят маркет и сколько назад была последняя активность. */
   lock?: readonly [number, number];
 }
@@ -60,7 +67,7 @@ const SKVI_CURRENT: readonly TaskPlan[] = [
 const KVI_PREVIOUS: readonly TaskPlan[] = [
   { store: 0, status: "approved" },
   { store: 1, status: "approved" },
-  { store: 2, status: "approved" },
+  { store: 2, status: "collected", sent: true },
   { store: 3, status: "not_collected" },
   { store: 4, status: "approved" },
   { store: 5, status: "approved" },
@@ -94,7 +101,7 @@ function worldWaves(baskets: BasketsState): MockWave[] {
   if (!skvi) return real;
   const current = real.find((wave) => wave.number === CURRENT_NUMBER);
   const extra: MockWave = {
-    id: seedId(K_EXTRA_WAVE, 249),
+    id: EXTRA_WAVE_ID,
     basket: { id: skvi.id, code: skvi.code, name: skvi.name },
     isoYear: ISO_YEAR,
     number: CURRENT_NUMBER,
@@ -132,6 +139,13 @@ function daysSpanOf(wave: MockWave): number {
   return Math.max(Math.floor((last - first) / (24 * 60 * MINUTE_MS)), 0) + 1;
 }
 
+function taskId(wave: MockWave, waveIndex: number, storeIndex: number): string {
+  const place = wave.id === EXTRA_WAVE_ID ? null : (REVIEW_PLACE[storeIndex] ?? null);
+  return place === null
+    ? seedId(K_TASK, waveIndex * 10 + storeIndex)
+    : seedId(K_REVIEW_TASK, waveIndex * 10 + place);
+}
+
 function buildTask(
   wave: MockWave,
   waveIndex: number,
@@ -147,7 +161,7 @@ function buildTask(
   const rows = buildRows({
     taskKey,
     storeIndex: plan.store,
-    status: plan.status,
+    status: plan.sent ? "approved" : plan.status,
     marked: plan.marked ?? 0,
     firstDay: dayOf(wave.startsAt),
     daysSpan: daysSpanOf(wave),
@@ -163,11 +177,12 @@ function buildTask(
         }
       : null;
   return {
-    id: seedId(K_TASK, taskKey),
+    id: taskId(wave, waveIndex, plan.store),
     waveId: wave.id,
     store: storeRef(plan.store),
     regionId,
     status: plan.status,
+    sentAt: plan.sent ? MOCK_NOW_ISO : null,
     operator,
     assignmentKind: plan.store % 3 === 0 ? "one_time" : "permanent",
     rows,

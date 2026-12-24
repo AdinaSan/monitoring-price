@@ -9,6 +9,7 @@ import {
   WaveWeeksService,
 } from '../wave-weeks/wave-weeks.service';
 import { DashboardAttentionRepository } from './dashboard-attention.repository';
+import { DashboardNowRepository } from './dashboard-now.repository';
 import { storeRef } from './dto/dashboard-common.dto';
 import {
   attentionRank,
@@ -29,6 +30,7 @@ export class DashboardAttentionService {
   constructor(
     private readonly weeks: WaveWeeksService,
     private readonly repository: DashboardAttentionRepository,
+    private readonly current: DashboardNowRepository,
     private readonly previous: PreviousPricesRepository,
     private readonly clock: Clock,
   ) {}
@@ -37,20 +39,8 @@ export class DashboardAttentionService {
     query: DashboardAttentionQuery,
     scope: RegionScope,
   ): Promise<DashboardAttention> {
-    const selection = await this.weeks.resolve(
-      {
-        waveId: query.wave_id,
-        isoYear: query.iso_year,
-        number: query.number,
-        regionId: query.region_id,
-      },
-      scope,
-    );
-    const waveIds = waveIdsOf(selection);
-    const visibility = selection?.visibility ?? {
-      scope,
-      regionId: query.region_id,
-    };
+    const { selection, waveIds } = await this.select(query, scope);
+    const visibility = { scope, regionId: query.region_id };
     const now = this.clock.now();
     const [rows, candidates] = await Promise.all([
       this.repository.rows(waveIds, visibility, query.limit),
@@ -80,6 +70,7 @@ export class DashboardAttentionService {
             id: row.id,
             version: row.version,
             task_id: row.taskId,
+            wave_id: row.waveId,
             region_id: row.regionId,
             status: row.status,
             warnings: [...row.warnings],
@@ -111,5 +102,27 @@ export class DashboardAttentionService {
         })),
       },
     };
+  }
+
+  /** Сборы выбранной недели или, с `current`, все сборы, где сейчас есть работа. */
+  private async select(query: DashboardAttentionQuery, scope: RegionScope) {
+    if (query.current === true) {
+      if (query.region_id !== undefined) scope.assertRegion(query.region_id);
+      const waves = await this.current.waves({
+        scope,
+        regionId: query.region_id,
+      });
+      return { selection: null, waveIds: waves.map((wave) => wave.id) };
+    }
+    const selection = await this.weeks.resolve(
+      {
+        waveId: query.wave_id,
+        isoYear: query.iso_year,
+        number: query.number,
+        regionId: query.region_id,
+      },
+      scope,
+    );
+    return { selection, waveIds: waveIdsOf(selection) };
   }
 }
