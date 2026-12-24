@@ -20,6 +20,8 @@ async function pick(page: Page, t: Translate, number: number, field: string, opt
   const name = new RegExp(`^${field}`);
   await box.getByRole("combobox", { name }).or(box.getByRole("button", { name })).click();
   await page.getByRole("option", { name: option, exact: true }).click();
+  // Следующий список открываем, когда этот закрылся: иначе на миг видны варианты обоих.
+  await expect(page.getByRole("option")).toHaveCount(0);
 }
 
 test("новый конкурент с двумя маркетами в городе: второй запасной, «Сделать основным» меняет их", async ({

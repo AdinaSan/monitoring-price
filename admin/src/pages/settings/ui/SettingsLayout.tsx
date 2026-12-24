@@ -19,19 +19,27 @@ export function SettingsLayout() {
   const isCompact = useIsCompact();
   const atSection = useMatch({ path: SETTINGS_SECTION, end: true }) !== null;
 
-  if (isCompact) {
-    return (
-      <div className="flex flex-col gap-4">
-        {atSection ? <BackLink to={ROUTES.settings}>{t("sections.settings")}</BackLink> : null}
-        <Outlet />
-      </div>
-    );
-  }
+  // Страница раздела стоит на одном месте дерева при любой ширине: поворот планшета
+  // или изменение окна не сбрасывает введённое (мастер корзины, формы).
   return (
-    <div className="grid grid-cols-[15rem_minmax(0,1fr)] items-start gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
-      <aside className="sticky top-6">
-        <SettingsMenu />
-      </aside>
+    <div
+      className={
+        isCompact
+          ? "flex flex-col gap-4"
+          : "grid grid-cols-[15rem_minmax(0,1fr)] items-start gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8"
+      }
+    >
+      {isCompact ? (
+        atSection ? (
+          <BackLink to={ROUTES.settings}>{t("sections.settings")}</BackLink>
+        ) : (
+          <span hidden />
+        )
+      ) : (
+        <aside className="sticky top-6">
+          <SettingsMenu />
+        </aside>
+      )}
       <div className="@container min-w-0">
         <Outlet />
       </div>

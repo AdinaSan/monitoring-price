@@ -585,7 +585,7 @@
     "pair_save": "Save pair",
     "pair_saved": "Pair saved.",
     "markets_none": "—",
-    "ours_lead": "Korzinka stores. Their prices per basket item are needed for bazaar PI: every bazaar has a paired store of ours.",
+    "ours_lead": "Korzinka stores. Competitor prices are compared with theirs: a bazaar has a paired store, chains use the reference store of the region.",
     "our_search": "Search by code, name, address",
     "our_add": "Add our store",
     "our_create": "New store of ours",
