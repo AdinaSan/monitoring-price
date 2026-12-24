@@ -34,6 +34,16 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 /** Профиль оператора. */
 export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 
+/** Параметры адреса «Проверки»: сбор и маркет (задание), чтобы ссылка открывала нужный маркет. */
+export const REVIEW_PARAM = { wave: "wave", market: "market" } as const;
+
+/** Адрес «Проверки» с открытым сбором и, если задан, маркетом (заданием) в нём. */
+export function reviewPath(waveId: string, taskId?: string): string {
+  const params = new URLSearchParams({ [REVIEW_PARAM.wave]: waveId });
+  if (taskId !== undefined) params.set(REVIEW_PARAM.market, taskId);
+  return `${ROUTES.review}?${params.toString()}`;
+}
+
 /** Операторы внутри «Настройки → Роли». */
 export const operatorsTabPath = `${ROUTES.settingsRoles}?tab=operators`;
 
