@@ -4,6 +4,7 @@ import { useReviewWaves } from "@/entities/review";
 import { CreateExportForm } from "@/features/create-export";
 import type { Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { collectionLabels } from "@/shared/lib/format-values";
 import { PageTitle, QueryErrorState } from "@/shared/ui";
 import { ExportHistory } from "@/widgets/export-history";
 
@@ -17,8 +18,8 @@ export function ExportPage() {
   const waves = useReviewWaves();
   const regions = useRegions();
   const waveList = waves.data?.items ?? [];
-  const label = (wave: Wave) =>
-    t("export_screen.wave_option", { basket: wave.basket.code, number: wave.number });
+  const labels = collectionLabels(waveList, locale);
+  const label = (wave: Wave) => labels.get(wave.id) ?? "";
   const waveLabel = (waveId: string) => {
     const wave = waveList.find((item) => item.id === waveId);
     return wave ? label(wave) : "";

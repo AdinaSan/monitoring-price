@@ -13,6 +13,8 @@ import { useReviewRows, useReviewStores, useReviewWaves } from "@/entities/revie
 import { hasPermission, useSession } from "@/entities/session";
 import { ReturnRowDialog } from "@/features/review-actions";
 import type { ReviewRow, ReviewRowFilter } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
+import { collectionLabels } from "@/shared/lib/format-values";
 import { PageTitle, QueryErrorState } from "@/shared/ui";
 import { MarketHeader } from "@/widgets/review-market-header";
 import { ReviewMarketList } from "@/widgets/review-markets";
@@ -25,6 +27,7 @@ import { ReviewRowsSection } from "./ReviewRowsSection";
  */
 export function ReviewPage() {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const me = useSession();
   const isMobile = useIsMobile();
   const waves = useReviewWaves();
@@ -35,6 +38,7 @@ export function ReviewPage() {
   const [returning, setReturning] = useState<ReviewRow | null>(null);
   const waveList = waves.data?.items ?? [];
   const currentWave = waveId ?? waveList[0]?.id ?? null;
+  const waveLabels = collectionLabels(waveList, locale);
   const stores = useReviewStores(currentWave);
   const store = stores.data?.find((item) => item.task_id === taskId) ?? null;
   const rows = useReviewRows(store?.task_id ?? null, filter);
@@ -58,10 +62,7 @@ export function ReviewPage() {
           placeholder={waves.isPending ? "…" : t("review_screen.no_waves")}
           options={waveList.map((wave) => ({
             value: wave.id,
-            label: t("review_screen.wave_option", {
-              basket: wave.basket.code,
-              number: wave.number,
-            }),
+            label: waveLabels.get(wave.id) ?? "",
           }))}
           value={currentWave ?? undefined}
           onValueChange={(value) => {
@@ -117,7 +118,7 @@ export function ReviewPage() {
               />
             ) : (
               <>
-                <MarketHeader store={store} />
+                <MarketHeader store={store} collection={waveLabels.get(currentWave ?? "") ?? ""} />
                 <ReviewRowsSection
                   key={store.task_id}
                   rows={rows.data ?? []}

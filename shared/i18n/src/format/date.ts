@@ -66,6 +66,12 @@ function dayMonth(parts: DateParts, locale: Locale): string {
   }
 }
 
+/** Time of day on a 24-hour clock: `14:05`. */
+export function formatTime(date: DateInput, timeZone: string = DEFAULT_TIME_ZONE): string {
+  const parts = partsOf(date, timeZone);
+  return `${parts.hour}:${parts.minute}`;
+}
+
 export function formatDate(
   date: DateInput,
   locale: Locale,

@@ -24,19 +24,16 @@ function WaveRow({ wave, canReschedule }: { wave: Wave; canReschedule: boolean }
   return (
     <li className="flex flex-col gap-2 py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-body-strong">
-          {t("baskets.wave_label", { number: wave.number, year: wave.iso_year })}
+        <span className="text-body-strong tnum">
+          {t("baskets.wave_period", {
+            period: wavePeriod(wave.starts_at, wave.ends_at, locale),
+            version: wave.basket_version.version,
+          })}
         </span>
         <StatusTag status={wave.status === "active" ? "in-progress" : "unchecked"} icon={false}>
           {t(`baskets.wave_${wave.status}`)}
         </StatusTag>
       </div>
-      <span className="text-label text-text-secondary">
-        {t("baskets.wave_period", {
-          period: wavePeriod(wave.starts_at, wave.ends_at, locale),
-          version: wave.basket_version.version,
-        })}
-      </span>
       <ProgressBar
         value={wave.counts.approved}
         max={wave.counts.total}

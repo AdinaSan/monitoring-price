@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { usePreviewMetric, usePreviewWaves } from "@/entities/metric";
 import { describeError, type MetricFormat, type MetricLevel } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { collectionLabels } from "@/shared/lib/format-values";
 import { QueryErrorState } from "@/shared/ui";
 import { usePreviewLookups } from "../model/use-preview-lookups";
 import { PreviewRows } from "./PreviewRows";
@@ -39,10 +40,11 @@ export function MetricPreviewPanel({
   useEffect(() => reset(), [formula, level, reset]);
 
   const items = waves.data?.items ?? [];
+  const labels = collectionLabels(items, locale);
   const waveId = picked ?? items[0]?.id ?? null;
   const options = items.map((wave) => ({
     value: wave.id,
-    label: t("metrics.wave_option", { number: wave.number, basket: wave.basket.code }),
+    label: labels.get(wave.id) ?? "",
     meta: String(wave.iso_year),
   }));
 

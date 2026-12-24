@@ -29,8 +29,8 @@ describe("previewLabel: разрез строки предпросмотра", (
     ]);
   });
 
-  it("все поля пустые — «Вся волна»", () => {
-    expect(previewLabel(none, lookups, tr)).toEqual({ title: "Вся волна", parts: [] });
+  it("все поля пустые — «Весь сбор»", () => {
+    expect(previewLabel(none, lookups, tr)).toEqual({ title: "Весь сбор", parts: [] });
   });
 
   it("названия нет в справочниках — хвост id вместо пустоты", () => {

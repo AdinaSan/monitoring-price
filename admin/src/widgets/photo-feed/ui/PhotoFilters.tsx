@@ -5,6 +5,8 @@ import { useOperatorList } from "@/entities/operator";
 import { usePhotos } from "@/entities/photo";
 import { useReviewStores, useReviewWaves } from "@/entities/review";
 import { hasPermission, useSession } from "@/entities/session";
+import { useLocale } from "@/shared/i18n";
+import { collectionLabels } from "@/shared/lib/format-values";
 import {
   FILTER_ANY,
   SKU_OPTIONS_PAGE_SIZE,
@@ -61,6 +63,7 @@ function Filter({
  */
 export function PhotoFilters({ view, waveId, values, regionId, onChange }: PhotoFiltersProps) {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const canSeeOperators = hasPermission(useSession(), "operators.view");
   const waves = useReviewWaves();
   const stores = useReviewStores(waveId || null);
@@ -79,11 +82,12 @@ export function PhotoFilters({ view, waveId, values, regionId, onChange }: Photo
   );
 
   const waveItems = useMemo(() => waves.data?.items ?? [], [waves.data]);
+  const waveLabels = collectionLabels(waveItems, locale);
   const waveOptions: SelectOption[] = [
     ...(view === "grid" ? [{ value: FILTER_ANY, label: t("photos_screen.all_waves") }] : []),
     ...waveItems.map((wave) => ({
       value: wave.id,
-      label: t("photos_screen.wave_option", { basket: wave.basket.code, number: wave.number }),
+      label: waveLabels.get(wave.id) ?? "",
     })),
   ];
   const baskets = [...new Map(waveItems.map((wave) => [wave.basket.id, wave.basket])).values()];

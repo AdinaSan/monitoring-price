@@ -29,7 +29,6 @@ export function NextWavePreview({ basketId }: { basketId: string }) {
       {data.start_date && data.starts_at && data.ends_at ? (
         <p className="text-body tnum">
           {t("baskets.next_line", {
-            number: data.number ?? 0,
             start: shortDate(data.start_date, locale),
             end: shortDate(lastCollectionMoment(data.ends_at), locale),
             days: data.collection_days ?? 0,

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DateField, useGenerateWave } from "@/entities/basket";
 import { COLLECTION_DAYS_MAX, type Basket, type GenerateWaveResult } from "@/shared/api";
+import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 import { addDays, todayInTashkent } from "@/shared/lib/iso-date";
 import { ConfirmAction } from "@/shared/ui";
 
@@ -14,6 +16,7 @@ function isGenerateResult(value: unknown): value is GenerateWaveResult {
 export function GenerateWaveButton({ basket }: { basket: Basket }) {
   const { t } = useTranslation();
   const generate = useGenerateWave(basket.id);
+  const { locale } = useLocale();
   const today = todayInTashkent();
   const [open, setOpen] = useState(false);
   const [endDate, setEndDate] = useState("");
@@ -31,7 +34,7 @@ export function GenerateWaveButton({ basket }: { basket: Basket }) {
   const message = (value: unknown) =>
     isGenerateResult(value) && !value.created
       ? t("baskets.generate_exists")
-      : t("baskets.generate_created", { number: isGenerateResult(value) ? value.wave.number : "" });
+      : t("baskets.generate_created");
 
   return (
     <div className="flex flex-col gap-3">
@@ -46,10 +49,10 @@ export function GenerateWaveButton({ basket }: { basket: Basket }) {
         >
           {result.created
             ? t("baskets.generate_created_text", {
-                number: result.wave.number,
+                period: wavePeriod(result.wave.starts_at, result.wave.ends_at, locale),
                 count: result.wave.counts.total,
               })
-            : t("baskets.generate_exists_text", { number: result.wave.number })}
+            : t("baskets.generate_exists_text")}
         </Banner>
       ) : null}
       <ConfirmAction

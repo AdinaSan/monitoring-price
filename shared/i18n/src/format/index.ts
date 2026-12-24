@@ -1,4 +1,4 @@
-export { formatDate, formatDateRange, type DateInput, type DateStyle } from "./date";
+export { formatDate, formatDateRange, formatTime, type DateInput, type DateStyle } from "./date";
 export {
   formatCount,
   formatDelta,

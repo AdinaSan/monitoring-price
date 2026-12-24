@@ -16,7 +16,7 @@ const screenOf = (id: string, canEdit = true) => (
 );
 const saveButton = () => screen.findByRole("button", { name: t("baskets.schedule_save") });
 
-describe("Сроки волны", () => {
+describe("Сроки сбора", () => {
   beforeEach(() => freezeToday("2026-12-07T06:00:00Z"));
   afterEach(() => vi.useRealTimers());
 
@@ -24,7 +24,7 @@ describe("Сроки волны", () => {
     const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
     await renderSettingsScreen(screenOf(KVI_ID));
     expect(await screen.findByText(t("baskets.weekday_title"))).toBeInTheDocument();
-    expect(await screen.findByText(/Волна №50/)).toBeInTheDocument();
+    expect(await screen.findByText(/^С .+ по .+ включительно \(дней/)).toBeInTheDocument();
     const user = userEvent.setup();
     await user.click(screen.getByRole("switch"));
     await user.click(await saveButton());
@@ -38,7 +38,7 @@ describe("Сроки волны", () => {
     );
   });
 
-  it("даты начала и окончания уходят в PUT /schedule, предпросмотр показывает волну по датам", async () => {
+  it("даты начала и окончания уходят в PUT /schedule, предпросмотр показывает сбор по датам", async () => {
     const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
     await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
     await saveButton();
@@ -46,7 +46,7 @@ describe("Сроки волны", () => {
     await pickDate(user, t("baskets.f_start"), "14 декабря");
     await pickDate(user, t("baskets.f_end"), "18 декабря");
     expect(
-      screen.getByText(/Сбор с 14 дек по 18 дек включительно, дней: 5\. Волна будет одна/),
+      screen.getByText(/Сбор с 14 дек по 18 дек включительно, дней: 5\. Сбор будет один/),
     ).toBeInTheDocument();
     await user.click(await saveButton());
     await waitFor(() =>
@@ -57,7 +57,7 @@ describe("Сроки волны", () => {
         is_active: true,
       }),
     );
-    expect(await screen.findByText(/Волна №51 · с 14 дек по 18 дек/)).toBeInTheDocument();
+    expect(await screen.findByText(/^С 14 дек по 18 дек включительно/)).toBeInTheDocument();
   });
 
   it("без даты начала запрос не уходит: ошибка у поля", async () => {
@@ -69,7 +69,7 @@ describe("Сроки волны", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it("корзина без сроков: предпросмотр сообщает, что мешает волне", async () => {
+  it("корзина без сроков: предпросмотр сообщает, что мешает сбору", async () => {
     await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
     expect(await screen.findByText(t("baskets.blocker_schedule_missing"))).toBeInTheDocument();
     expect(screen.getByText(t("baskets.blocker_no_active_version"))).toBeInTheDocument();

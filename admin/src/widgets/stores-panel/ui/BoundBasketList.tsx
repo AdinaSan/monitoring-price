@@ -34,8 +34,6 @@ export function BoundBasketList({ baskets }: { baskets: readonly BoundBasket[] }
             {wave ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-label text-text-secondary">
-                  {t("baskets.wave_label", { number: wave.number, year: wave.iso_year })}
-                  {" · "}
                   {wavePeriod(wave.starts_at, wave.ends_at, locale)}
                 </span>
                 {wave.task_status ? (

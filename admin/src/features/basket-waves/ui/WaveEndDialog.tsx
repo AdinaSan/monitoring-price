@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { DateField, useUpdateWave } from "@/entities/basket";
 import { COLLECTION_DAYS_MAX, describeError, type Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { lastCollectionMoment, shortDate } from "@/shared/lib/format-values";
+import { lastCollectionMoment, shortDate, wavePeriod } from "@/shared/lib/format-values";
 import { addDays, dayOfInstant, todayInTashkent } from "@/shared/lib/iso-date";
 import { FormDialog } from "@/shared/ui";
 
@@ -37,7 +37,9 @@ export function WaveEndDialog({ wave, onClose }: { wave: Wave; onClose: () => vo
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      title={t("baskets.wave_end_title", { number: wave.number })}
+      title={t("baskets.wave_end_title", {
+        period: wavePeriod(wave.starts_at, wave.ends_at, locale),
+      })}
       formId={FORM_ID}
       submitLabel={t("settings_common.save")}
       pending={update.isPending}

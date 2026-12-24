@@ -6,7 +6,7 @@ import { usePhotoCollage } from "@/entities/photo";
 import { fromCollage, PhotoViewer } from "@/features/photo-viewer";
 import type { CollageStore, PhotoCollage as Collage } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { dateTime, money } from "@/shared/lib/format-values";
+import { dateTime, money, wavePeriod } from "@/shared/lib/format-values";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
 
 const DEVIATION_DIGITS = 1;
@@ -88,7 +88,7 @@ function CollageBody({ collage }: { collage: Collage }) {
             {t("photos_screen.collage_meta", {
               code: collage.sku.code,
               basket: collage.wave.basket.code,
-              number: collage.wave.number,
+              period: wavePeriod(collage.wave.starts_at, collage.wave.ends_at, locale),
             })}
           </span>
           <h2 className="text-section-title break-words">{collage.sku.name}</h2>

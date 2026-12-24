@@ -25,7 +25,13 @@ const APPROVE_BLOCK_KEYS = {
 } as const;
 
 /** Шапка маркета (макеты Review, ReviewApprove): статус, оператор, передача на утверждение, утверждение. */
-export function MarketHeader({ store }: { store: ReviewStore }) {
+interface MarketHeaderProps {
+  store: ReviewStore;
+  /** Сбор маркета: «KVI · 28–30 дек». */
+  collection: string;
+}
+
+export function MarketHeader({ store, collection }: MarketHeaderProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const me = useSession();
@@ -53,7 +59,7 @@ export function MarketHeader({ store }: { store: ReviewStore }) {
       <p className="text-body text-text-secondary">
         <MetaParts
           parts={[
-            store.wave_number,
+            collection,
             store.operator?.full_name ?? t("review_screen.free_market"),
             t("review_screen.rows_checked", {
               done: store.rows.office_checked,

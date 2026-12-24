@@ -15,14 +15,14 @@ const screenOf = (id: string, canManage = true) => (
   </WithBasket>
 );
 
-describe("Волны корзины и «Создать волну сейчас»", () => {
-  it("показывает последние волны только для чтения", async () => {
+describe("Сборы корзины и «Запустить сбор сейчас»", () => {
+  it("показывает последние сборы только для чтения", async () => {
     await renderSettingsScreen(screenOf(KVI_ID));
-    expect(await screen.findByText("Волна №49 · 2026")).toBeInTheDocument();
-    expect(screen.getByText("Волна №48 · 2026")).toBeInTheDocument();
+    expect(await screen.findByText(/^30 ноя – 2 дек/)).toBeInTheDocument();
+    expect(screen.getByText(/^23–25 ноя/)).toBeInTheDocument();
   });
 
-  it("подтверждение объясняет идемпотентность; первый вызов создаёт волну, повторный — «волна уже есть»", async () => {
+  it("первый запуск создаёт сбор, мгновенный повтор — «сбор уже запущен», второго нет", async () => {
     const spy = vi.spyOn(currentTestAdminApi(), "generateWave");
     await renderSettingsScreen(screenOf(KVI_ID));
     const user = userEvent.setup();
@@ -31,14 +31,12 @@ describe("Волны корзины и «Создать волну сейчас�
     expect(within(dialog).getByText(t("baskets.generate_text"))).toBeInTheDocument();
     expect(spy).not.toHaveBeenCalled();
     await user.click(within(dialog).getByRole("button", { name: t("baskets.generate_confirm") }));
-    expect(await screen.findByText(/Волна №50 создана, заданий/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Сбор .+ запущен, заданий/)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: t("baskets.generate") }));
     dialog = await screen.findByRole("alertdialog");
     await user.click(within(dialog).getByRole("button", { name: t("baskets.generate_confirm") }));
-    expect(
-      await screen.findByText(t("baskets.generate_exists_text", { number: 50 })),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(t("baskets.generate_exists_text"))).toBeInTheDocument();
     expect(spy).toHaveBeenCalledTimes(2);
   });
 
@@ -52,7 +50,7 @@ describe("Волны корзины и «Создать волну сейчас�
     expect(screen.queryByText(/создана, заданий/)).toBeNull();
   });
 
-  it("срок идущей волны меняется: новый последний день сбора уходит в PATCH", async () => {
+  it("срок идущего сбора меняется: новый последний день сбора уходит в PATCH", async () => {
     freezeToday("2026-12-01T06:00:00Z");
     const spy = vi.spyOn(currentTestAdminApi(), "updateWave");
     await renderSettingsScreen(screenOf(KVI_ID));
@@ -69,9 +67,9 @@ describe("Волны корзины и «Создать волну сейчас�
     vi.useRealTimers();
   });
 
-  it("без права записи кнопки создания волны нет", async () => {
+  it("без права записи кнопки запуска сбора нет", async () => {
     await renderSettingsScreen(screenOf(KVI_ID, false), READ_ONLY_LOGIN);
-    await screen.findByText("Волна №49 · 2026");
+    await screen.findByText(/^30 ноя – 2 дек/);
     expect(screen.queryByRole("button", { name: t("baskets.generate") })).toBeNull();
   });
 });

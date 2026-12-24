@@ -9,6 +9,7 @@ import {
 } from "@/entities/assignment";
 import type { Operator, Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { collectionLabel } from "@/shared/lib/format-values";
 import { QueryErrorState } from "@/shared/ui";
 import { assignmentErrorText } from "../model/assignment-error";
 
@@ -41,9 +42,7 @@ function WaveTasksBlock({ wave, operator, canManage }: WaveTasksBlockProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <h4 className="text-label text-text-secondary">
-        {t("operator_markets.wave", { number: wave.number, basket: wave.basket.code })}
-      </h4>
+      <h4 className="text-label text-text-secondary">{collectionLabel(wave, locale)}</h4>
       {mine.data.items.length === 0 ? (
         <p className="text-body text-text-secondary">{t("operator_markets.no_tasks")}</p>
       ) : (

@@ -26,6 +26,7 @@ type VersionHandlers = Pick<
 const K_GENERATED_WAVE = 35;
 const FRESH_TASKS = 24;
 const GENERATED_DAYS = 3;
+const MANUAL_REPEAT_WINDOW_MS = 10_000;
 
 /** Последний день сбора включительно → момент закрытия: полночь следующего дня. */
 const endsAfter = (lastDay: string): string => `${addDays(lastDay, 1)}T00:00:00+05:00`;
@@ -101,14 +102,14 @@ export function createVersionHandlers(
       const active = activeVersion(row);
       if (!active) throw basketNoActiveVersionError();
       const preview = previewNextWave(row, locations);
-      const { year, week } = isoWeek(
-        new Date(
-          `${preview.start_date ?? new Date(ctx.now()).toISOString().slice(0, 10)}T00:00:00Z`,
-        ),
+      const startedAt = new Date(ctx.now()).toISOString();
+      const { year, week } = isoWeek(new Date(`${startedAt.slice(0, 10)}T00:00:00Z`));
+      // Как на сервере (Q-61): каждый запуск — новый сбор; повтор за 10 секунд возвращает уже созданный.
+      const repeated = row.waves.find(
+        (item) => Math.abs(ctx.now() - Date.parse(item.starts_at)) < MANUAL_REPEAT_WINDOW_MS,
       );
-      const existing = row.waves.find((item) => item.iso_year === year && item.number === week);
-      if (existing) {
-        return { created: false, wave: { ...existing, competitors: [] } };
+      if (repeated) {
+        return { created: false, wave: { ...repeated, competitors: [] } };
       }
       const wave: Wave = {
         id: seedId(K_GENERATED_WAVE, row.waves.length + 1),
@@ -116,7 +117,7 @@ export function createVersionHandlers(
         basket_version: { id: active.version.id, version: active.version.version },
         iso_year: year,
         number: week,
-        starts_at: preview.starts_at ?? new Date(ctx.now()).toISOString(),
+        starts_at: startedAt,
         ends_at: body.end_date
           ? endsAfter(body.end_date)
           : (preview.ends_at ?? new Date(ctx.now() + GENERATED_DAYS * 86_400_000).toISOString()),
