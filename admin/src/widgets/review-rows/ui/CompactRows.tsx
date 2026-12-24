@@ -1,0 +1,73 @@
+import { rowStatusLabelKey } from "@pm/i18n";
+import { appIcons, cn, Icon, StatusTag } from "@pm/ui";
+import { useTranslation } from "react-i18next";
+import { ROW_TAG } from "@/entities/review";
+import type { ReviewRow } from "@/shared/api";
+import { RowDelta, RowValue } from "./RowValue";
+
+export interface CompactRowsProps {
+  rows: readonly ReviewRow[];
+  selectedId: string | null;
+  onOpen: (rowId: string) => void;
+}
+
+/** Аналог: бренд и описание одной строкой. */
+function analogText(row: ReviewRow): string | null {
+  const parts = [row.analog_brand, row.analog_description].filter(
+    (part): part is string => part !== null && part !== "",
+  );
+  return row.availability === "analog" && parts.length > 0 ? parts.join(", ") : null;
+}
+
+/**
+ * Короткий список строк (без замечаний, на доработке, не отмеченные): товар, что внёс оператор,
+ * сравнение с прошлой ценой, число фото и статус. Строка открывает подробности.
+ */
+export function CompactRows({ rows, selectedId, onOpen }: CompactRowsProps) {
+  const { t } = useTranslation();
+  return (
+    <ul className="flex flex-col divide-y divide-border">
+      {rows.map((row) => {
+        const analog = analogText(row);
+        return (
+          <li key={row.id}>
+            <button
+              type="button"
+              aria-current={row.id === selectedId}
+              onClick={() => onOpen(row.id)}
+              className={cn(
+                "grid w-full min-h-tap grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2 text-left",
+                "hover:bg-surface-2 focus-visible:focus-ring-inset aria-[current=true]:bg-surface-2",
+                "sm:grid-cols-[minmax(0,1fr)_auto_4rem_9rem]",
+              )}
+            >
+              <span className="flex min-w-0 flex-col">
+                <span className="text-body-strong break-words">{row.sku.name}</span>
+                <span className="text-label text-text-secondary break-words">
+                  SAP {row.sku.code}
+                  {analog ? ` · ${t("review_screen.analog_note", { text: analog })}` : ""}
+                </span>
+              </span>
+              <span className="flex flex-col items-end">
+                {row.status === "not_marked" ? null : <RowValue row={row} />}
+                <RowDelta row={row} />
+              </span>
+              <span className="flex items-center gap-1 text-label text-text-secondary tnum max-sm:hidden">
+                <Icon icon={appIcons.photo} size="sm" />
+                <span className="sr-only">
+                  {t("review_screen.photos_count", { count: row.photos.length })}
+                </span>
+                <span aria-hidden>{row.photos.length}</span>
+              </span>
+              <span className="max-sm:col-span-2">
+                <StatusTag status={ROW_TAG[row.status]}>
+                  {t(rowStatusLabelKey(row.status))}
+                </StatusTag>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

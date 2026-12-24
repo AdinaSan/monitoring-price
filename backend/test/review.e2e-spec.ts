@@ -10,6 +10,7 @@ import {
 } from '../src/common/enums';
 import { ErrorCode } from '../src/common/errors/error-code.enum';
 import {
+  basketItems,
   botOutbox,
   rowEvents,
   taskRows,
@@ -36,6 +37,8 @@ import {
 const REVIEW = '/api/v1/admin/review/stores';
 const ROWS = '/api/v1/admin/rows';
 const OPERATOR_TELEGRAM_ID = 700_300_500;
+/** Цена Korzinka на кефир, сум: офис видит её рядом с ценой конкурента. */
+const OUR_KEFIR_PRICE = 9_500;
 
 describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
   let ctx: DbTestApp;
@@ -129,6 +132,20 @@ describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
       previous_price: 8_000,
       deviation_percent: 12.5,
     });
+    // Наша цена — та, с которой строка сравнивается: офис видит её рядом с ценой конкурента.
+    expect(kefir.our_price).toBeNull();
+    const { db } = ctx.database;
+    const [line] = await db
+      .select({ itemId: taskRows.basketItemId })
+      .from(taskRows)
+      .where(eq(taskRows.id, kefir.id));
+    await db
+      .update(basketItems)
+      .set({ ourPrice: OUR_KEFIR_PRICE })
+      .where(eq(basketItems.id, line?.itemId ?? ''));
+    expect((await rowBy(RowStatus.Entered, 9_000)).our_price).toBe(
+      OUR_KEFIR_PRICE,
+    );
   });
 
   it('accepts with a price fix (edit + accept in history); a stale version is 409', async () => {

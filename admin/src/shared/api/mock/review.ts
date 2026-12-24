@@ -111,6 +111,11 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
     raise(acceptBlock(target, row.status));
     const edited = body.shelf_price != null && body.shelf_price !== row.shelf_price;
     row.shelf_price = body.shelf_price ?? row.shelf_price;
+    // Как на сервере: отклонение считается от прошлой цены заново.
+    if (edited && row.previous_price !== null && row.shelf_price !== null) {
+      row.deviation_percent =
+        Math.round(((row.shelf_price - row.previous_price) / row.previous_price) * 1000) / 10;
+    }
     row.status = "office_checked";
     row.version += 1;
     row.reviewed_at = new Date(ctx.now()).toISOString();

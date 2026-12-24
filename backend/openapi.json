@@ -66949,6 +66949,14 @@
             },
             "description": "Предупреждения ввода."
           },
+          "our_price": {
+            "nullable": true,
+            "description": "Цена Korzinka, с которой сравнивается строка (ТЗ §6): парный магазин маркета → опорный магазин корзины в регионе → РЦ версии корзины; null — нашей цены нет. Только для офиса.",
+            "example": null,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "previous_price": {
             "nullable": true,
             "description": "Прошлая проверенная цена на полке, сум.",
@@ -67038,6 +67046,7 @@
           "analog_description",
           "comment",
           "warnings",
+          "our_price",
           "previous_price",
           "previous_collected_at",
           "deviation_percent",

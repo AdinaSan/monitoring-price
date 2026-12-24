@@ -23,6 +23,7 @@ import {
   waves,
 } from '../../database/schema';
 import type { RegionScope } from '../access/region-scope';
+import { OurPricesRepository } from '../app-rows/queries/our-prices.repository';
 import { EMPTY_ROW_COUNTS, type RowCounts } from './domain/market-rules';
 
 const operator = aliasedTable(users, 'operator');
@@ -31,7 +32,10 @@ const sender = aliasedTable(users, 'sender');
 /** Чтение для экрана «Проверка» (BE-5.01, BE-5.02). */
 @Injectable()
 export class ReviewQueriesRepository {
-  constructor(@Inject(DRIZZLE) private readonly db: Database) {}
+  constructor(
+    @Inject(DRIZZLE) private readonly db: Database,
+    private readonly ourPriceSource: OurPricesRepository,
+  ) {}
 
   stores(filter: {
     waveId: string;
@@ -90,6 +94,11 @@ export class ReviewQueriesRepository {
       .from(tasks)
       .where(eq(tasks.id, taskId));
     return task;
+  }
+
+  /** Цена Korzinka для каждой строки маркета — с ней сравнивается цена конкурента. */
+  ourPrices(taskId: string): Promise<Map<string, number | null>> {
+    return this.ourPriceSource.forTask(this.db, taskId);
   }
 
   rows(taskId: string) {

@@ -1,3 +1,1 @@
-export { ReviewRowCards } from "./ui/ReviewRowCards";
-export { ReviewRowsTable } from "./ui/ReviewRowsTable";
-export type { ReviewRowsProps } from "./ui/rows-props";
+export { ReviewSections, type ReviewSectionsProps } from "./ui/ReviewSections";

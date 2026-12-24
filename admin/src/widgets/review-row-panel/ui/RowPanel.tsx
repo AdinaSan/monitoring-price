@@ -48,6 +48,7 @@ export function RowPanel({ row, editable, onReturn }: RowPanelProps) {
       <GroupList>
         <GroupListItem title={t("review_screen.col_shelf")} value={money(row.shelf_price)} />
         <GroupListItem title={t("review_screen.col_last")} value={money(row.previous_price)} />
+        <GroupListItem title={t("review_screen.fact_our")} value={money(row.our_price)} />
         <GroupListItem title={t("review_screen.regular")} value={money(row.regular_price)} />
       </GroupList>
       {row.comment ? (

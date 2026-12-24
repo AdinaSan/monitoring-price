@@ -60,6 +60,9 @@ const MARKETS: readonly [string, string, string, ReviewMarketStatus, boolean, bo
   ["Сиаб", "Сеть Б", SAMARKAND, "collected", false, true],
 ];
 
+/** Насколько наша цена в моке выше прошлой цены конкурента. */
+const OUR_PRICE_FACTOR = 1.04;
+
 /** Строка, которую оператор не отметил в «неполном» маркете («Рис девзира»). */
 const UNMARKED_INDEX = 6;
 
@@ -96,6 +99,8 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
     analog_description: null,
     comment: warning ? "Ценник новый, цена выросла" : null,
     warnings: warning ? ["price_deviation"] : [],
+    // Наша цена — чуть выше прошлой цены конкурента: так в примере видно сравнение.
+    our_price: previous === null ? null : Math.round((previous * OUR_PRICE_FACTOR) / 10) * 10,
     previous_price: previous,
     previous_collected_at: previous === null ? null : "2026-11-25T10:00:00.000Z",
     deviation_percent:

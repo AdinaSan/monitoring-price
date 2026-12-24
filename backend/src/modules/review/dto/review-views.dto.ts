@@ -207,6 +207,9 @@ export const ReviewRowSchema = z
     warnings: z
       .array(z.enum(RowWarning))
       .meta({ description: 'Предупреждения ввода.' }),
+    our_price: Price(
+      'Цена Korzinka, с которой сравнивается строка (ТЗ §6): парный магазин маркета → опорный магазин корзины в регионе → РЦ версии корзины; null — нашей цены нет. Только для офиса.',
+    ),
     previous_price: Price('Прошлая проверенная цена на полке, сум.'),
     previous_collected_at: Iso('Когда собрана прошлая цена.'),
     deviation_percent: z.number().nullable().meta({

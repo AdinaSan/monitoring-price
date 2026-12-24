@@ -108,9 +108,10 @@ export class ReviewQueriesService {
       FILTERS[query.filter],
     );
     const ids = records.map(({ row }) => row.id);
-    const [previous, photos] = await Promise.all([
+    const [previous, photos, ourPrices] = await Promise.all([
       this.previous.forRows(ids),
       this.photos.forRows(ids),
+      this.queries.ourPrices(taskId),
     ]);
     return records.map((record) => {
       const { row } = record;
@@ -147,6 +148,7 @@ export class ReviewQueriesService {
         analog_description: row.analogDescription,
         comment: row.comment,
         warnings: [...row.warnings],
+        our_price: ourPrices.get(row.id) ?? null,
         previous_price: past?.shelfPrice ?? null,
         previous_collected_at: past?.collectedAt.toISOString() ?? null,
         deviation_percent: deviationPercent(row.shelfPrice, past?.shelfPrice),

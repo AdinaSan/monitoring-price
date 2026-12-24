@@ -8,67 +8,110 @@ const COMPLETE = "Сеть Б · Сиаб";
 const SENT = "Havas · Сергели";
 const ATTENTION_ROWS = ["Сметана 20% 400 г", "Масло сливочное 82% 180 г"];
 const RETURN_ROW = "Молоко 2,5% 0,9 л";
+const FIXED_PRICE = "19900";
 
 async function openMarket(page: Page, name: string) {
   await page.goto("/review");
-  await page.getByText(name, { exact: true }).first().click();
+  await page.getByRole("button", { name: new RegExp(`^${name}`) }).click();
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
 }
 
-async function openRow(page: Page, sku: string) {
-  await page.getByText(sku, { exact: true }).first().click();
+/** Карточка строки с замечанием. */
+function remark(page: Page, sku: string) {
+  return page.getByRole("article", { name: sku });
 }
 
-/** Кнопка действия строки: в панели справа (десктоп) или в шторке (телефон) — ищем последнюю видимую. */
-function rowAction(page: Page, name: string) {
-  return page.getByRole("button", { name, exact: true }).last();
+async function acceptClean(page: Page, t: TFunction) {
+  await page.getByRole("button", { name: /^Принять без замечаний/ }).click();
+  await expect(
+    page.getByText(t("review_screen.bulk_accepted", { count: 0 }).slice(0, -1)),
+  ).toBeVisible();
 }
 
-async function acceptRow(page: Page, t: TFunction, sku: string) {
-  await openRow(page, sku);
-  await rowAction(page, t("review_screen.accept")).click();
-  await expect(page.getByText(sku, { exact: true }).first()).toBeVisible();
-  await page.keyboard.press("Escape");
-}
+test.describe("Проверка и утверждение (AD-12.01)", () => {
+  test("строки без замечаний принимаются одной кнопкой; замечания — по одной, с причиной и нашей ценой", async ({
+    page,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await openMarket(page, COMPLETE);
+    await expect(page.getByText(/Потом посмотрите 2 строки с замечанием/)).toBeVisible();
+    await acceptClean(page, t);
+    await expect(page.getByText(/Осталось посмотреть 2 строки с замечанием/)).toBeVisible();
 
-test.describe("Проверка и утверждение (AD-6.01)", () => {
-  test("маркет с неотмеченными SKU нельзя передать (Q-51)", async ({ page }) => {
+    const first = remark(page, ATTENTION_ROWS[0] ?? "");
+    await expect(first.getByText(/Цена отличается от прошлой на/)).toBeVisible();
+    await expect(first.getByText(t("review_screen.fact_our"))).toBeVisible();
+    await first.getByRole("button", { name: t("review_screen.fix_price") }).click();
+    await first.getByLabel(t("review_screen.fix_price_label")).fill(FIXED_PRICE);
+    await first.getByRole("button", { name: t("actions.save") }).click();
+    await expect(first.getByText(t("review_screen.accepted_tag"))).toBeVisible();
+
+    await remark(page, ATTENTION_ROWS[1] ?? "")
+      .getByRole("button", { name: t("review_screen.price_ok") })
+      .click();
+    await page.getByRole("button", { name: t("review_screen.send_to_approval") }).click();
+    await expect(page.getByText(t("review_screen.sent_done"))).toBeVisible();
+  });
+
+  test("маркет с неотмеченными товарами нельзя передать, причина написана (Q-51)", async ({
+    page,
+  }) => {
     const t = await signIn(page, ACCOUNTS.superadmin);
     await openMarket(page, INCOMPLETE);
+    await acceptClean(page, t);
+    for (const sku of ATTENTION_ROWS) {
+      await remark(page, sku)
+        .getByRole("button", { name: t("review_screen.price_ok") })
+        .click();
+    }
     await expect(page.getByText(t("review_screen.block_rows_not_marked"))).toBeVisible();
     await expect(
       page.getByRole("button", { name: t("review_screen.send_to_approval") }),
-    ).toBeDisabled();
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: t("review_screen.section_not_marked") }),
+    ).toBeVisible();
   });
 
-  test("возврат строки с причиной и комментарием", async ({ page }) => {
+  test("возврат строки оператору с причиной и комментарием", async ({ page }) => {
     const t = await signIn(page, ACCOUNTS.superadmin);
     await openMarket(page, INCOMPLETE);
-    await openRow(page, RETURN_ROW);
-    await rowAction(page, t("review_screen.return")).click();
+    await page.getByRole("button", { name: new RegExp(`^${RETURN_ROW}`) }).click();
+    await page
+      .getByRole("button", { name: t("review_screen.return"), exact: true })
+      .last()
+      .click();
     const dialog = page.getByRole("dialog", { name: t("review_screen.return_title") });
     await dialog.getByRole("radio").first().check();
     await dialog.getByLabel(t("review_screen.comment")).fill("Сфотографируйте ценник целиком");
     await dialog.getByRole("button", { name: t("review.send_operator") }).click();
     await expect(dialog).toBeHidden();
+    // На телефоне подробности строки открыты шторкой поверх списка — закрываем её.
     await page.keyboard.press("Escape");
-    await page.getByRole("radio", { name: t("review_screen.filter_rework") }).click();
-    await expect(page.getByText(RETURN_ROW, { exact: true }).first()).toBeVisible();
+    await expect(
+      page
+        .getByRole("region", { name: t("review_screen.section_rework") })
+        .getByText(RETURN_ROW, { exact: true }),
+    ).toBeVisible();
   });
 
-  test("приняли «Внимание» — маркет передаётся на утверждение", async ({ page }) => {
-    const t = await signIn(page, ACCOUNTS.superadmin);
+  test("выбранный маркет остаётся в адресе и открывается после обновления страницы", async ({
+    page,
+  }) => {
+    await signIn(page, ACCOUNTS.superadmin);
     await openMarket(page, COMPLETE);
-    await expect(page.getByText(t("review_screen.block_rows_need_attention"))).toBeVisible();
-    for (const sku of ATTENTION_ROWS) await acceptRow(page, t, sku);
-    await page.getByRole("button", { name: t("review_screen.send_to_approval") }).click();
-    await expect(page.getByText(t("review_screen.sent_done"))).toBeVisible();
+    await expect(page).toHaveURL(/[?&]market=/);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: COMPLETE, exact: true })).toBeVisible();
   });
 
   test("утверждающий утверждает переданный маркет (четыре глаза)", async ({ page }) => {
     const t = await signIn(page, ACCOUNTS.approver);
     await openMarket(page, SENT);
     await page.getByRole("button", { name: t("review_screen.approve"), exact: true }).click();
-    await expect(page.getByText(t("review_screen.approved_done"))).toBeVisible();
+    await expect(page.getByText(t("review_screen.approved_done"), { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("status").filter({ hasText: t("review_screen.approved_note") }),
+    ).toBeVisible();
   });
 });

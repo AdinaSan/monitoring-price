@@ -10643,6 +10643,11 @@ export interface components {
             /** @description Предупреждения ввода. */
             warnings: ("price_deviation" | "extra_zero" | "our_price_gap")[];
             /**
+             * @description Цена Korzinka, с которой сравнивается строка (ТЗ §6): парный магазин маркета → опорный магазин корзины в регионе → РЦ версии корзины; null — нашей цены нет. Только для офиса.
+             * @example null
+             */
+            our_price: number | null;
+            /**
              * @description Прошлая проверенная цена на полке, сум.
              * @example null
              */

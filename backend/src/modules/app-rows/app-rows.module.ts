@@ -54,6 +54,7 @@ import { TaskLockRepository } from './writes/task-lock.repository';
   ],
   exports: [
     PreviousPricesRepository,
+    OurPricesRepository,
     RowPhotosView,
     TaskHeaderRepository,
     TaskLockRepository,

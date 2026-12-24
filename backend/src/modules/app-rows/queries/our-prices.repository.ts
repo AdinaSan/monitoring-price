@@ -16,14 +16,33 @@ const anchorPrices = aliasedTable(ourStorePrices, 'anchor_prices');
 /**
  * Цена Korzinka, с которой сравнивается цена строки (BE-4.12, BE-2.17; ТЗ §6 «Наша цена»):
  * парный зональный магазин маркета (K097, K083, K102 у базаров) → опорный магазин корзины
- * в регионе маркета → РЦ из версии корзины волны; берётся первая заданная цена. Только для
- * проверок на сервере — в API оператора не уходит.
+ * в регионе маркета → РЦ из версии корзины волны; берётся первая заданная цена. Для проверок
+ * на сервере и для «Проверки» офиса — в API оператора не уходит.
  */
 @Injectable()
 export class OurPricesRepository {
   async forRow(tx: DbExecutor, rowId: string): Promise<number | null> {
-    const [found] = await tx
+    const [found] = await this.prices(tx)
+      .where(eq(taskRows.id, rowId))
+      .limit(1);
+    return found === undefined ? null : firstPrice(found);
+  }
+
+  /** Цены Korzinka всех строк маркета (задания): для «Проверки» офиса, где наша цена видна рядом. */
+  async forTask(
+    executor: DbExecutor,
+    taskId: string,
+  ): Promise<Map<string, number | null>> {
+    const found = await this.prices(executor).where(
+      eq(taskRows.taskId, taskId),
+    );
+    return new Map(found.map((row) => [row.rowId, firstPrice(row)]));
+  }
+
+  private prices(executor: DbExecutor) {
+    return executor
       .select({
+        rowId: taskRows.id,
         basketPrice: basketItems.ourPrice,
         storePrice: ourStorePrices.price,
         anchorPrice: anchorPrices.price,
@@ -59,10 +78,17 @@ export class OurPricesRepository {
           eq(anchorPrices.basketItemId, basketItems.id),
           eq(anchorPrices.ourStoreId, basketRegionStores.ourStoreId),
         ),
-      )
-      .where(eq(taskRows.id, rowId))
-      .limit(1);
-    if (found === undefined) return null;
-    return found.storePrice ?? found.anchorPrice ?? found.basketPrice ?? null;
+      );
   }
+}
+
+interface PriceSources {
+  basketPrice: number | null;
+  storePrice: number | null;
+  anchorPrice: number | null;
+}
+
+/** Парный магазин маркета → опорный магазин региона → РЦ версии корзины. */
+function firstPrice(found: PriceSources): number | null {
+  return found.storePrice ?? found.anchorPrice ?? found.basketPrice ?? null;
 }
