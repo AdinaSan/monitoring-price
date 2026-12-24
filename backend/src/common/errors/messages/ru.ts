@@ -68,7 +68,7 @@ export const ERROR_MESSAGES_RU: Record<ErrorCode, string> = {
   BASKET_NO_ACTIVE_VERSION:
     'У корзины нет активной версии — волну создать нельзя.',
   BASKET_NOTHING_TO_COLLECT:
-    'В корзине нет конкурентов или маркетов для сбора.',
+    'Собирать нечего: к корзине не привязаны маркеты её конкурентов.',
   WAVE_CLOSED: 'Волна уже закрыта.',
   TASK_ASSIGNMENT_CONFLICT:
     'Назначение изменить нельзя: маркет уже взят в работу или собран.',

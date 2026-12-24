@@ -77,6 +77,18 @@ describe("права на разделы", () => {
     await screen.findByText("review-page");
     expect(screen.getByRole("navigation")).toHaveTextContent(i18n.t("nav.operators"));
     expect(screen.getByRole("navigation")).toHaveTextContent(i18n.t("nav.indexes"));
+    expect(screen.getByRole("navigation")).not.toHaveTextContent(
+      i18n.t("sections.settings_baskets"),
+    );
+  });
+
+  it("у суперадмина в шапке «Корзины», а «Операторы» — в настройках", async () => {
+    await signIn("r.saidov");
+    renderRoutes(routes, "/review");
+    await screen.findByText("review-page");
+    const nav = screen.getByRole("navigation");
+    expect(nav).toHaveTextContent(i18n.t("sections.settings_baskets"));
+    expect(nav).not.toHaveTextContent(i18n.t("nav.operators"));
   });
 
   it("закрытый раздел показывает «Нет прав доступа»", async () => {

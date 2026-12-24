@@ -13815,6 +13815,13 @@ export interface components {
              * @example 7
              */
             stores_count: number;
+            /**
+             * @description Маркетов, которые получат задание в начале волны: действующие, их сеть есть в конкурентах корзины (резервные «только недостающие» не считаются). `0` — волна не создастся.
+             * @example 7
+             */
+            collectable_stores_count: number;
+            /** @description Сети, чьи маркеты привязаны к корзине, но в волну не попадут: сети нет в конкурентах. Исправить — `POST /admin/baskets/{id}/competitors`. Пусто — таких нет. */
+            uncollected_chains: components["schemas"]["UncollectedChain"][];
             /** @description Операторы корзины по алфавиту (без архивных). Маркеты без закреплённого оператора делятся между ними поровну внутри их регионов. */
             operators: components["schemas"]["UserRef"][];
             /**
@@ -13933,6 +13940,25 @@ export interface components {
              * @example 346
              */
             items_count: number;
+        };
+        /** @description Сеть с привязанными маркетами, которой нет в конкурентах. */
+        UncollectedChain: {
+            /**
+             * Format: uuid
+             * @description Id сети.
+             * @example 0194a1b2-0000-7000-8000-000500000009
+             */
+            id: string;
+            /**
+             * @description Название сети.
+             * @example Сеть Б
+             */
+            name: string;
+            /**
+             * @description Сколько действующих маркетов сети привязано к корзине.
+             * @example 1
+             */
+            stores_count: number;
         };
         /** @description Кандидаты в ответственные за корзину. */
         BasketOwnerCandidateList: {
@@ -15184,10 +15210,10 @@ export interface components {
              */
             frequency: "once" | "week" | "two_weeks" | "month" | null;
             /**
-             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты). Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).
+             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты)., `nothing_to_collect` (ни у одного маркета нет сети среди конкурентов — см. `uncollected_chains` корзины). Пусто — волна будет создана в срок.
              * @example []
              */
-            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version" | "schedule_finished")[];
+            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version" | "schedule_finished" | "nothing_to_collect")[];
             /**
              * @description `true` — волна текущего периода ещё не создана и её срок не истёк: появится на ближайшем тике планировщика.
              * @example false
@@ -34293,6 +34319,8 @@ export interface operations {
                      *           },
                      *           "competitors_count": 7,
                      *           "stores_count": 7,
+                     *           "collectable_stores_count": 7,
+                     *           "uncollected_chains": [],
                      *           "operators": [
                      *             {
                      *               "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -34419,6 +34447,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -34638,6 +34668,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -34768,6 +34800,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -34903,6 +34937,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -35029,6 +35065,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -35159,6 +35197,8 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
                      *       "operators": [
                      *         {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -38640,7 +38680,7 @@ export interface operations {
              *
              *     `BASKET_NO_ACTIVE_VERSION` — У корзины нет активной версии — волну создать нельзя.
              *
-             *     `BASKET_NOTHING_TO_COLLECT` — В корзине нет конкурентов или маркетов для сбора.
+             *     `BASKET_NOTHING_TO_COLLECT` — Собирать нечего: к корзине не привязаны маркеты её конкурентов.
              */
             409: {
                 headers: {

@@ -22,7 +22,8 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 
 ## Where things are
 
-- Sections are in the header: [Dashboard](/), [Review](/review), [Photos](/photos), [Export](/export), [Operators](/operators), [Price index](/indexes). Which sections you see depends on your role.
+- Sections are in the header: [Dashboard](/), [Review](/review), [Photos](/photos), [Export](/export), [Baskets](/settings/baskets), [Price index](/indexes). Which sections you see depends on your role.
+- Operators — for the superadmin in «Settings → [Roles](/settings/roles?tab=operators)», for managers in the [Operators](/operators) section of the header.
 - The region you view — the selector in the header.
 - Interface language — RU · UZ · EN in the header.
 - «Help» — a button in the header and an item in the account menu at the top right. Profile and settings are in that menu too.

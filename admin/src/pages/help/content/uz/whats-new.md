@@ -8,6 +8,9 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **Davr muddatlari sanalar bilan** — hafta kuni örniga boşlanişi, tugaşi va takrorlaniş. Avvalgi jadvallar işlaşda davom etadi.
 - **Joriy davr muddatini özgartiriş mumkin** — «Savat davrlari» → «Muddatni özgartiriş».
 - **«Birinçi davrgaça nima qoldi»** — savatda hali töldirilmagan narsalar röyxati.
+- **Şaharlar tayyor** — barça hududlar böyiça 120 ta şahar, ularni qölda kiritiş şart emas.
+- **«Savatlar» — sarlavhada**. «Operatorlar» superadminda endi faqat «Sozlamalar → Rollar»da.
+- **Dökon davrga kirmasa, tizim aytadi** — tarmoği savat raqobatçilari orasida bölmaganda. Uni bitta tugma bilan qöşiş mumkin.
 - **Savatning har bir dökonini kim yiğişi körinadi** — şu yerda operatorni biriktiriş ham mumkin.
 - **Operatorni arxivga ötkaziş va qaytariş mumkin** — «Telegramni ajratiş» örniga «Arxivga ötkaziş», «Ruxsatni qaytariş» örniga «Arxivdan qaytariş». Batafsil — [Menejer](/help/manager).
 - **Operatorni avvalgi raqami bilan qöşiş** — avval tizim rad etardi, endi uni tarixi bilan arxivdan qaytarişni taklif qiladi.

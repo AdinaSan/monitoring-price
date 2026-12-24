@@ -28,6 +28,8 @@ export enum WaveBlocker {
   NoActiveVersion = 'no_active_version',
   /** Разовая волна уже создана или её даты прошли: нужны новые даты. */
   ScheduleFinished = 'schedule_finished',
+  /** Ни один маркет не даст задания: маркетов нет или их сетей нет в конкурентах корзины. */
+  NothingToCollect = 'nothing_to_collect',
 }
 
 export interface BasketPreview {
@@ -124,6 +126,9 @@ export class WavePlanner {
         blockers: [
           ...blockersOf(row),
           ...(finished ? [WaveBlocker.ScheduleFinished] : []),
+          ...(row.collectableStores === 0
+            ? [WaveBlocker.NothingToCollect]
+            : []),
         ],
         preview,
       };

@@ -1094,7 +1094,11 @@
     "wave_end_saved": "Collection runs through {{date}} inclusive.",
     "end_by_schedule": "As in the basket dates",
     "generate_end_hint": "The last day of collection. If not chosen, the length comes from the basket dates.",
-    "collector_one_of": "Collected by one of: {{names}}"
+    "collector_one_of": "Collected by one of: {{names}}",
+    "blocker_nothing_to_collect": "nothing to collect: no stores whose chain is a competitor of the basket",
+    "uncollected_text": "The stores are linked to the basket, but their chains are not among its competitors: {{names}}. Add them and the tasks will be created.",
+    "uncollected_title": "Some stores will not get into the wave",
+    "uncollected_add": "Add to competitors"
   },
   "xlsx_import": {
     "title_basket": "Upload a new basket version",

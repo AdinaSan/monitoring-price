@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { and, count, eq, isNull, or, sql } from 'drizzle-orm';
-import { AssignmentKind, ReserveMode, StoreRole } from '../../common/enums';
+import { and, count, eq, isNull, sql } from 'drizzle-orm';
+import { AssignmentKind } from '../../common/enums';
 import type { DbExecutor } from '../../database/database.types';
 import {
   basketItems,
@@ -15,6 +15,7 @@ import {
 } from '../../database/schema';
 import { insertSelect } from '../../database/insert-select';
 import { BasketOperatorsDistributor } from './basket-operators/basket-operators.distributor';
+import { collectedFromStart } from './collected-from-start';
 import { eligibleOperator } from './eligible-operator';
 
 /**
@@ -72,15 +73,7 @@ export class TaskGenerator {
         ),
       )
       .leftJoin(users, eligibleOperator(executor))
-      .where(
-        and(
-          eq(basketStores.basketId, wave.basketId),
-          or(
-            eq(stores.role, StoreRole.Primary),
-            eq(stores.reserveMode, ReserveMode.Full),
-          ),
-        ),
-      );
+      .where(and(eq(basketStores.basketId, wave.basketId), collectedFromStart));
     const columns = [
       tasks.waveId,
       tasks.storeId,

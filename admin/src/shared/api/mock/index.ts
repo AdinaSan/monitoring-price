@@ -110,7 +110,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createMetricHandlers(ctx, baskets, locations),
     ...createBasketHandlers(ctx, baskets, locations),
     ...createBasketOperatorHandlers(ctx, baskets, locations),
-    ...createVersionHandlers(ctx, baskets),
+    ...createVersionHandlers(ctx, baskets, locations),
     ...createImportHandlers(ctx, baskets),
     ...createRegionStoreHandlers(ctx, baskets, locations),
     ...createAssignmentHandlers(ctx, baskets, locations),

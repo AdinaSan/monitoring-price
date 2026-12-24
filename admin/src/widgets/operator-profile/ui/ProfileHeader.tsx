@@ -5,20 +5,21 @@ import { Link } from "react-router";
 import { OperatorAccessTag, useCanManageOperators } from "@/entities/operator";
 import { EditOperatorDialog } from "@/features/edit-operator";
 import type { Operator } from "@/shared/api";
-import { ROUTES } from "@/shared/config/routes";
+import { useOperatorsPath } from "@/entities/session";
 import { PageTitle } from "@/shared/ui";
 
 /** Шапка профиля (OperatorProfile): «назад к операторам», крупный аватар, ФИО, тег доступа и «Изменить». */
 export function ProfileHeader({ operator }: { operator: Operator }) {
   const { t } = useTranslation();
   const canManage = useCanManageOperators();
+  const operatorsPath = useOperatorsPath();
   const [editing, setEditing] = useState(false);
   return (
     <div className="flex flex-col gap-4">
       <div>
         <Button asChild variant="ghost" size="icon" shape="pill">
           <Link
-            to={ROUTES.operators}
+            to={operatorsPath}
             aria-label={t("operator_profile.back")}
             title={t("operator_profile.back")}
           >

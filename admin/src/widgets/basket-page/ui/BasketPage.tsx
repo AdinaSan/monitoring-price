@@ -4,7 +4,7 @@ import { useCanManageSettings } from "@/entities/session";
 import { BasketOperatorsSection } from "@/features/basket-operators";
 import { BasketWavesSection } from "@/features/basket-waves";
 import { ScheduleSection } from "@/features/edit-basket-schedule";
-import { CompetitorsSection } from "@/features/manage-basket-competitors";
+import { CompetitorsSection, UncollectedChains } from "@/features/manage-basket-competitors";
 import { StoresSection } from "@/features/manage-basket-stores";
 import { RegionStoresSection } from "@/features/manage-region-stores";
 import type { Basket } from "@/shared/api";
@@ -26,6 +26,7 @@ export function BasketPage({ basket }: { basket: Basket }) {
       <BasketHeader basket={basket} canManage={canManage} />
       {canEdit ? (
         <>
+          <UncollectedChains basket={basket} />
           <BasketReadiness basket={basket} />
           <Banner variant="info">{t("baskets.rule_next_wave")}</Banner>
         </>

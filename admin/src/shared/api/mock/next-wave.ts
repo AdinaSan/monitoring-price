@@ -6,7 +6,8 @@ import {
   type WaveBlocker,
 } from "../types";
 import { MOCK_TODAY, type MockBasket } from "./baskets-state";
-import { activeVersion } from "./baskets-views";
+import { activeVersion, basketCoverage } from "./baskets-views";
+import type { LocationState } from "./locations-state";
 
 const DAY_MS = 86_400_000;
 const WEEK_DAYS = 7;
@@ -64,18 +65,21 @@ function shiftMonths(date: string, months: number): string {
   return addDays(`${month}-01`, Math.min(day, daysInMonth(month)) - 1);
 }
 
-function blockersOf(row: MockBasket): WaveBlocker[] {
+function blockersOf(row: MockBasket, locations: LocationState): WaveBlocker[] {
   const blockers: WaveBlocker[] = [];
   if (row.archivedAt) blockers.push("basket_archived");
   if (!row.schedule) blockers.push("schedule_missing");
   else if (!row.schedule.is_active) blockers.push("schedule_inactive");
   if (!activeVersion(row)) blockers.push("no_active_version");
+  if (basketCoverage(row, locations).collectable_stores_count === 0) {
+    blockers.push("nothing_to_collect");
+  }
   return blockers;
 }
 
 /** Предпросмотр следующей волны по правилам Q-39: старт 00:00 Ташкента, две недели — от последней волны, месяц — первый день старта. */
-export function previewNextWave(row: MockBasket): NextWavePreview {
-  const blockers = blockersOf(row);
+export function previewNextWave(row: MockBasket, locations: LocationState): NextWavePreview {
+  const blockers = blockersOf(row, locations);
   const schedule = row.schedule;
   const empty: NextWavePreview = {
     basket_id: row.id,

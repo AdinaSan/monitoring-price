@@ -18,7 +18,7 @@ export const NextWavePreviewSchema = z
     }),
     blockers: z.array(z.enum(WaveBlocker)).meta({
       description:
-        'Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты). Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).',
+        'Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты)., `nothing_to_collect` (ни у одного маркета нет сети среди конкурентов — см. `uncollected_chains` корзины). Пусто — волна будет создана в срок.',
       example: [],
     }),
     due_now: z.boolean().meta({

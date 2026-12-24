@@ -4,11 +4,18 @@ import {
   ARGON2ID_HASH_PREFIX,
   verifyPassword,
 } from '../../common/security/password-hasher';
-import { promoTypes, regions, systemParameters, users } from '../schema';
+import {
+  cities,
+  promoTypes,
+  regions,
+  systemParameters,
+  users,
+} from '../schema';
 import {
   createMigratedTestDatabase,
   type MigratedTestDatabase,
 } from '../testing/pglite-database';
+import { CITY_SEEDS } from './data/cities.data';
 import { PROMO_TYPE_SEEDS } from './data/promo-types.data';
 import { REGION_SEEDS } from './data/regions.data';
 import { SYSTEM_PARAMETER_DEFAULTS } from './data/system-parameters.data';
@@ -56,6 +63,24 @@ describe('seeders (PGlite)', () => {
     expect(rows).toHaveLength(REGION_SEEDS.length);
     expect(rows[0]).toMatchObject({ code: 'UZ-TK', nameRu: 'г. Ташкент' });
     expect(rows.every((row) => row.nameUz && row.nameEn)).toBe(true);
+  });
+
+  it('seeds the cities of every region and keeps the ones changed by hand', async () => {
+    const seeds = Object.values(CITY_SEEDS).flat();
+    expect(Object.keys(CITY_SEEDS).sort()).toEqual(
+      REGION_SEEDS.map((region) => region.code).sort(),
+    );
+    // Узбекские названия — новая латиница: без апострофов и диграфов sh/ch.
+    expect(seeds.filter(([, uz]) => /sh|ch|['ʻʼ‘’]/iu.test(uz))).toEqual([]);
+    expect(await database.db.$count(cities)).toBe(seeds.length);
+
+    const archivedAt = new Date();
+    await database.db
+      .update(cities)
+      .set({ archivedAt })
+      .where(eq(cities.nameRu, 'Газли'));
+    await runAll();
+    expect(await database.db.$count(cities)).toBe(seeds.length);
   });
 
   it('seeds default promo types and system parameters', async () => {

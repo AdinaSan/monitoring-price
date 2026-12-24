@@ -17,7 +17,7 @@ The first step of every upload (SKU directory, new basket version, past wave) ha
 
 [Stores and regions](/settings/locations):
 
-1. «Regions and cities» — 14 regions are already there; add the cities you need.
+1. «Regions and cities» — 14 regions and 120 cities are already there. You can add a town or a new city.
 2. «Chains and bazaars» — competitor chains (type «Chain») and bazaars (type «Bazaar»).
 3. «Our stores» — Korzinka stores with a code (for example, K097). Prices can be entered for items that have none yet.
 4. «Stores» → «Add store»: chain, city, name, address. For a bazaar, set the pair — our store in the same region.
@@ -38,7 +38,7 @@ The report shows errors (they block the upload) and warnings (they do not). Clic
 
 1. «Upload new version» — the basket items from xlsx (the «Сап код», «Розн цена Korzinka» and «Объём продаж» columns are required; the header may include a period, e.g. «Объём продаж 12.09 - 22.09»).
 2. «Competitors» → «Add competitor».
-3. «Basket stores» → «Bind stores».
+3. «Basket stores» → «Bind stores». The store chain must be among the basket competitors. If it is not, «Some stores will not get into the wave» appears at the top — click «Add to competitors».
 4. «Basket operators» → «Assign operators». You can choose several: stores are split evenly within their regions. «Apply to current waves» also redistributes stores of the running wave that have not been started.
 5. «Wave dates» → start, end and repeat → «Save dates». The end is the last day of collection, inclusive. A basket has one wave per calendar week.
 6. To skip the wait — «Create wave now»; you can set the end date right away.

@@ -12,6 +12,7 @@ export {
 } from "./api/use-baskets";
 export {
   useAddCompetitor,
+  useAddCompetitors,
   useBasketCompetitors,
   useBasketStores,
   useBindStores,

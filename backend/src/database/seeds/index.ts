@@ -1,4 +1,5 @@
 import { NodeEnv } from '../../config/env.constants';
+import { citiesSeeder } from './cities.seeder';
 import { DEV_SEEDERS } from './dev';
 import { promoTypesSeeder } from './promo-types.seeder';
 import { regionsSeeder } from './regions.seeder';
@@ -9,6 +10,7 @@ import { systemParametersSeeder } from './system-parameters.seeder';
 /** Сидеры в порядке выполнения (справочники раньше зависимых сущностей). */
 export const SEEDERS: readonly Seeder[] = [
   regionsSeeder,
+  citiesSeeder,
   promoTypesSeeder,
   systemParametersSeeder,
   superadminSeeder,

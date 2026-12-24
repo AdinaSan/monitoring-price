@@ -10,10 +10,21 @@ const LINK_CLASS = "inline-flex min-h-tap items-center text-body-strong underlin
 /** Что ещё не настроено у корзины; всё готово — блока нет. */
 export function BasketReadiness({ basket }: { basket: Basket }) {
   const { t } = useTranslation();
+  // Сети привязанных маркетов не в конкурентах: волну создать не из чего, хотя маркеты есть.
+  const missingChains =
+    basket.collectable_stores_count === 0 && basket.uncollected_chains.length > 0;
   const steps = [
     { id: "version", done: basket.active_version !== null, to: basketImportPath(basket.id) },
-    { id: "competitors", done: basket.competitors_count > 0, anchor: SECTION_ID.competitors },
-    { id: "stores", done: basket.stores_count > 0, anchor: SECTION_ID.stores },
+    {
+      id: "competitors",
+      done: basket.competitors_count > 0 && !missingChains,
+      anchor: SECTION_ID.competitors,
+    },
+    {
+      id: "stores",
+      done: basket.collectable_stores_count > 0 || missingChains,
+      anchor: SECTION_ID.stores,
+    },
     { id: "operators", done: basket.operators.length > 0, anchor: SECTION_ID.operators },
     { id: "schedule", done: basket.schedule?.is_active === true, anchor: SECTION_ID.schedule },
   ] as const;

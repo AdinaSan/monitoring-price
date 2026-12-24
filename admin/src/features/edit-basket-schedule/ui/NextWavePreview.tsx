@@ -12,6 +12,7 @@ const BLOCKER_KEYS = {
   schedule_inactive: "baskets.blocker_schedule_inactive",
   no_active_version: "baskets.blocker_no_active_version",
   schedule_finished: "baskets.blocker_schedule_finished",
+  nothing_to_collect: "baskets.blocker_nothing_to_collect",
 } as const satisfies Record<WaveBlocker, string>;
 
 /** Предпросмотр следующей волны из API: номер, старт, срок сбора, причины, по которым волна не создастся. */

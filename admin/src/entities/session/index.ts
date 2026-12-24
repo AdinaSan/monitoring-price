@@ -7,4 +7,5 @@ export { SessionContext, useSession } from "./model/session-context";
 export { canOpenRoute, firstAllowedRoute, hasPermission } from "./model/permissions";
 export { ROLE_TAG_STATUS } from "./model/role-tag";
 export { useCanManageSettings } from "./model/use-can-manage-settings";
+export { useOperatorsPath } from "./model/use-operators-path";
 export { useCanViewPurchase } from "./model/use-can-view-purchase";

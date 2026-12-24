@@ -8,6 +8,9 @@ Changes by date — newest first.
 - **Wave dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
 - **You can change the end date of a running wave** — «Basket waves» → «Change the end date».
 - **«What is left before the first wave»** — a list of what is not filled in yet.
+- **Cities are already there** — 120 cities in all regions, no need to enter them by hand.
+- **«Baskets» is in the header**. For the superadmin, «Operators» is now only in «Settings → Roles».
+- **A hint when a store will not get into the wave** — if its chain is not among the basket competitors. Add it with one button.
 - **Every store of the basket shows who collects it** — and you can pin an operator there.
 - **An operator can be archived and brought back** — «Move to archive» instead of «Unlink Telegram», «Return from archive» instead of «Restore access». Details — [Manager](/help/manager).
 - **Adding an operator with their old number** — the system used to refuse; now it offers to return them from the archive with their history.

@@ -1,10 +1,30 @@
 import { z } from 'zod';
 import { paginatedResponseSchema } from '../../../common/dto/pagination.dto';
 import { BasketFrequency } from '../../../common/enums';
-import { BASKET_EXAMPLE } from './baskets.examples';
+import { BASKET_EXAMPLE, UNCOLLECTED_CHAIN_EXAMPLE } from './baskets.examples';
 
 const datetime = () => z.iso.datetime({ offset: true });
 const isoDate = () => z.iso.date();
+
+export const UncollectedChainSchema = z
+  .object({
+    id: z.uuid().meta({
+      description: 'Id сети.',
+      example: UNCOLLECTED_CHAIN_EXAMPLE.id,
+    }),
+    name: z.string().meta({
+      description: 'Название сети.',
+      example: UNCOLLECTED_CHAIN_EXAMPLE.name,
+    }),
+    stores_count: z.int().min(1).meta({
+      description: 'Сколько действующих маркетов сети привязано к корзине.',
+      example: UNCOLLECTED_CHAIN_EXAMPLE.stores_count,
+    }),
+  })
+  .meta({
+    id: 'UncollectedChain',
+    description: 'Сеть с привязанными маркетами, которой нет в конкурентах.',
+  });
 
 export const UserRefSchema = z
   .object({
@@ -132,6 +152,15 @@ export const BasketSchema = z
     stores_count: z.int().min(0).meta({
       description: 'Маркетов, привязанных к корзине.',
       example: 7,
+    }),
+    collectable_stores_count: z.int().min(0).meta({
+      description:
+        'Маркетов, которые получат задание в начале волны: действующие, их сеть есть в конкурентах корзины (резервные «только недостающие» не считаются). `0` — волна не создастся.',
+      example: 7,
+    }),
+    uncollected_chains: z.array(UncollectedChainSchema).meta({
+      description:
+        'Сети, чьи маркеты привязаны к корзине, но в волну не попадут: сети нет в конкурентах. Исправить — `POST /admin/baskets/{id}/competitors`. Пусто — таких нет.',
     }),
     operators: z.array(UserRefSchema).meta({
       description:

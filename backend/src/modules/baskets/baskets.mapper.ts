@@ -53,6 +53,12 @@ export function toBasket(
           },
     competitors_count: record.competitorsCount,
     stores_count: record.storesCount,
+    collectable_stores_count: record.coverage.collectableStores,
+    uncollected_chains: record.coverage.uncollectedChains.map((chain) => ({
+      id: chain.id,
+      name: chain.name,
+      stores_count: chain.storesCount,
+    })),
     operators: record.operators.map((operator) => ({
       id: operator.id,
       full_name: operator.fullName,

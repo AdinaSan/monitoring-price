@@ -9,6 +9,7 @@ import {
   baskets,
   waves,
 } from '../../../database/schema';
+import { basketCoverage } from '../../baskets/basket-coverage';
 import type { LastWave } from '../schedule/wave-window';
 
 export type ScheduleRow = typeof basketSchedules.$inferSelect;
@@ -21,6 +22,8 @@ export interface BasketPlanningRow {
   schedule: ScheduleRow | null;
   activeVersionId: string | null;
   lastWave: LastWave | null;
+  /** Маркетов, которые получат задание (правила TaskGenerator). */
+  collectableStores: number;
 }
 
 /** Чтение расписаний, активных версий и последних волн корзин для планировщика (BE-2.07). */
@@ -28,13 +31,13 @@ export interface BasketPlanningRow {
 export class WavePlanningRepository {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
-  /** Корзины с расписанием, активной версией и последней волной: все или только перечисленные (2 запроса). */
+  /** Корзины с расписанием, активной версией и последней волной: все или только перечисленные (3 запроса). */
   async candidates(
     basketIds?: readonly string[],
   ): Promise<BasketPlanningRow[]> {
     const byBasket = (column: typeof baskets.id | typeof waves.basketId) =>
       basketIds === undefined ? undefined : inArray(column, [...basketIds]);
-    const [rows, lastWaves] = await Promise.all([
+    const [rows, lastWaves, coverage] = await Promise.all([
       this.db
         .select({
           basketId: baskets.id,
@@ -55,6 +58,7 @@ export class WavePlanningRepository {
         .where(byBasket(baskets.id))
         .orderBy(baskets.code),
       this.lastWaves(byBasket(waves.basketId)),
+      basketCoverage(this.db, basketIds),
     ]);
     return rows.map((row) => ({
       basketId: row.basketId,
@@ -63,6 +67,7 @@ export class WavePlanningRepository {
       schedule: row.schedule,
       activeVersionId: row.activeVersionId,
       lastWave: lastWaves.get(row.basketId) ?? null,
+      collectableStores: coverage.get(row.basketId)?.collectableStores ?? 0,
     }));
   }
 

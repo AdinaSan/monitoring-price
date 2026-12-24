@@ -155,9 +155,13 @@ describe('Basket directory improvements (e2e, PGlite)', () => {
     );
     expect(items.map((item) => item.basket_id)).toEqual([first.id, kvi.id]);
     const byCode = new Map(items.map((item) => [item.basket_id, item]));
-    expect(byCode.get(kvi.id)?.blockers).toEqual([]);
+    // Маркет привязан, но его сети нет в конкурентах корзины — собирать нечего.
+    expect(byCode.get(kvi.id)?.blockers).toEqual(['nothing_to_collect']);
     expect(byCode.get(kvi.id)?.start_date ?? '').toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(byCode.get(first.id)?.blockers).toEqual(['schedule_missing']);
+    expect(byCode.get(first.id)?.blockers).toEqual([
+      'schedule_missing',
+      'nothing_to_collect',
+    ]);
 
     const one = await call(
       'get',

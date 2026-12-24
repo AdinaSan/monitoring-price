@@ -26,6 +26,11 @@ import {
 } from '../../database/schema';
 import { OFFICE_ROLES } from '../access/permission.enum';
 import { BasketArchiveFilter } from './baskets.constants';
+import {
+  basketCoverage,
+  EMPTY_COVERAGE,
+  type BasketCoverage,
+} from './basket-coverage';
 import { containsPattern } from './search-pattern';
 
 /** Действующий сотрудник офиса: роль офисная, учётная запись активна и не в архиве. */
@@ -56,10 +61,11 @@ export interface BasketRecord {
   itemsCount: number;
   competitorsCount: number;
   storesCount: number;
+  coverage: BasketCoverage;
   operators: { id: string; fullName: string }[];
 }
 
-type BasketQueryRow = Omit<BasketRecord, 'operators'>;
+type BasketQueryRow = Omit<BasketRecord, 'operators' | 'coverage'>;
 
 export interface BasketListFilter {
   archive: BasketArchiveFilter;
@@ -93,7 +99,7 @@ export class BasketsRepository {
       this.db.select({ value: count() }).from(baskets).where(where),
     ]);
     return {
-      rows: await this.withOperators(this.db, rows),
+      rows: await this.withDetails(this.db, rows),
       total: total?.value ?? 0,
     };
   }
@@ -106,7 +112,7 @@ export class BasketsRepository {
     if (row === undefined) {
       return undefined;
     }
-    const [record] = await this.withOperators(executor, [row]);
+    const [record] = await this.withDetails(executor, [row]);
     return record;
   }
 
@@ -202,14 +208,16 @@ export class BasketsRepository {
       );
   }
 
-  /** Добавляет операторов корзин одним запросом на всю страницу. */
-  private async withOperators(
+  /** Добавляет операторов и охват маркетов — по одному запросу на всю страницу. */
+  private async withDetails(
     executor: DbExecutor,
     rows: readonly BasketQueryRow[],
   ): Promise<BasketRecord[]> {
     if (rows.length === 0) {
       return [];
     }
+    const basketIds = rows.map((row) => row.basket.id);
+    const coverage = await basketCoverage(executor, basketIds);
     const operators = await executor
       .select({
         basketId: basketOperators.basketId,
@@ -220,10 +228,7 @@ export class BasketsRepository {
       .innerJoin(users, eq(users.id, basketOperators.operatorId))
       .where(
         and(
-          inArray(
-            basketOperators.basketId,
-            rows.map((row) => row.basket.id),
-          ),
+          inArray(basketOperators.basketId, basketIds),
           isNull(users.archivedAt),
         ),
       )
@@ -232,6 +237,7 @@ export class BasketsRepository {
     return rows.map((row) => ({
       ...row,
       itemsCount: row.version === null ? 0 : row.itemsCount,
+      coverage: coverage.get(row.basket.id) ?? EMPTY_COVERAGE,
       operators: byBasket.get(row.basket.id) ?? [],
     }));
   }

@@ -34,6 +34,9 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 /** Профиль оператора. */
 export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 
+/** Операторы внутри «Настройки → Роли». */
+export const operatorsTabPath = `${ROUTES.settingsRoles}?tab=operators`;
+
 /** Адрес корзины и экрана загрузки её версии. */
 export const basketPath = (id: string): string => `${ROUTES.settingsBaskets}/${id}`;
 export const basketImportPath = (id: string): string => `${basketPath(id)}/import`;

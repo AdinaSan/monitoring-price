@@ -24,6 +24,17 @@ export function useAddCompetitor(id: string) {
   });
 }
 
+/** Добавляет сразу несколько сетей; частичный успех тоже обновляет корзину. */
+export function useAddCompetitors(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (chainIds: readonly string[]) => {
+      for (const chainId of chainIds) await adminApi.addBasketCompetitor(id, chainId);
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: basketKeys.all }),
+  });
+}
+
 export function useRemoveCompetitor(id: string) {
   const client = useQueryClient();
   return useMutation({

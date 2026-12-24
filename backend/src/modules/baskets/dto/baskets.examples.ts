@@ -46,10 +46,19 @@ export const BASKET_RESPONSE_EXAMPLE = {
   },
   competitors_count: 7,
   stores_count: 7,
+  collectable_stores_count: 7,
+  uncollected_chains: [],
   operators: [BASKET_OPERATOR_EXAMPLE],
   archived_at: null,
   created_at: '2026-09-01T06:00:00.000Z',
   updated_at: '2026-12-01T09:00:00.000Z',
+} as const;
+
+/** Сеть, маркеты которой привязаны, но в конкуренты она не добавлена. */
+export const UNCOLLECTED_CHAIN_EXAMPLE = {
+  id: '0194a1b2-0000-7000-8000-000500000009',
+  name: 'Сеть Б',
+  stores_count: 1,
 } as const;
 
 export const BASKET_PAGE_EXAMPLE = {

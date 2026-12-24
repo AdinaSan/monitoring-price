@@ -17,7 +17,7 @@ Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi vers
 
 [Marketlar va hududlar](/settings/locations):
 
-1. «Viloyatlar va şaharlar» — 14 ta hudud tayyor, kerakli şaharlarni qöşing.
+1. «Viloyatlar va şaharlar» — 14 ta hudud va 120 ta şahar tayyor. Şaharça yoki yangi şaharni qöşiş mumkin.
 2. «Tarmoqlar va bozorlar» — raqobatçi tarmoqlar («Tarmoq» turi) va bozorlar («Bozor» turi).
 3. «Bizning dökonlar» — kodli Korzinka dökonlari (masalan, K097). Hali narxi yöq pozitsiyalarga narxni kiritiş mumkin.
 4. «Dökonlar» → «Dökon qöşiş»: tarmoq, şahar, nomi, manzili. Bozor uçun juftini — şu hududdagi bizning dökonni belgilang.
@@ -38,7 +38,7 @@ Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) kör
 
 1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan («Сап код», «Розн цена Korzinka» va «Объём продаж» ustunlari majburiy; sarlavhada davr bölişi mumkin, masalan «Объём продаж 12.09 - 22.09»).
 2. «Raqobatçilar» → «Raqobatçi qöşiş».
-3. «Savat dökonlari» → «Dökonlarni biriktiriş».
+3. «Savat dökonlari» → «Dökonlarni biriktiriş». Dökon tarmoği savat raqobatçilari orasida bölişi kerak. Bölmasa, yuqorida «Barça dökonlar ham davrga kirmaydi» yozuvi çiqadi — «Raqobatçilarga qöşiş»ni bosing.
 4. «Savat operatorlari» → «Operatorlarni tayinlaş». Bir neçtasini tanlaş mumkin: dökonlar ularning hududlari içida teng bölinadi. «Joriy davrlarga qöllaş» joriy davrning boşlanmagan dökonlarini ham qayta taqsimlaydi.
 5. «Davr muddatlari» → boşlanişi, tugaşi va takrorlaniş → «Muddatlarni saqlaş». Tugaşi — yiğişning oxirgi kuni, şu kun ham kiradi. Bir kalendar haftada savatning bitta davri böladi.
 6. Boşlanişini kutmaslik uçun — «Davrni hozir yaratiş»; tugaş sanasini darhol körsatiş mumkin.

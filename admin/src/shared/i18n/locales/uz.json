@@ -1094,7 +1094,11 @@
     "wave_end_saved": "Yiğiş {{date}} gaça davom etadi, şu kun ham kiradi.",
     "end_by_schedule": "Savat muddatlaridagidek",
     "generate_end_hint": "Yiğişning oxirgi kuni. Tanlanmasa — davomiylik savat muddatlaridan olinadi.",
-    "collector_one_of": "Kim yiğadi: operatorlardan biri — {{names}}"
+    "collector_one_of": "Kim yiğadi: operatorlardan biri — {{names}}",
+    "blocker_nothing_to_collect": "yiğadigan narsa yöq: tarmoği savat raqobatçilarida bor dökon yöq",
+    "uncollected_text": "Dökonlar savatga biriktirilgan, lekin tarmoqlar uning raqobatçilari orasida yöq: {{names}}. Ularni qöşing — topşiriqlar yaratiladi.",
+    "uncollected_title": "Barça dökonlar ham davrga kirmaydi",
+    "uncollected_add": "Raqobatçilarga qöşiş"
   },
   "xlsx_import": {
     "title_basket": "Savatning yangi versiyasini yuklaş",

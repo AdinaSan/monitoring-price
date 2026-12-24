@@ -1,3 +1,4 @@
+import type { LocationState } from "./locations-state";
 import { addDays } from "@/shared/lib/iso-date";
 import type { AdminApi } from "../admin-api";
 import type { Wave } from "../types";
@@ -30,7 +31,11 @@ const GENERATED_DAYS = 3;
 const endsAfter = (lastDay: string): string => `${addDays(lastDay, 1)}T00:00:00+05:00`;
 
 /** Версии корзины, сравнение, предпросмотр следующей волны и ручное создание волны. */
-export function createVersionHandlers(ctx: MockContext, state: BasketsState): VersionHandlers {
+export function createVersionHandlers(
+  ctx: MockContext,
+  state: BasketsState,
+  locations: LocationState,
+): VersionHandlers {
   const find = (id: string): MockBasket => {
     const found = state.baskets.find((item) => item.id === id);
     if (!found) throw notFoundError();
@@ -78,7 +83,7 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
     getNextWave: async (id) => {
       await ctx.pause();
       requireUser(ctx);
-      return previewNextWave(find(id));
+      return previewNextWave(find(id), locations);
     },
     listNextWaves: async (basketIds) => {
       await ctx.pause();
@@ -86,7 +91,7 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
       return state.baskets
         .filter((row) => basketIds.length === 0 || basketIds.includes(row.id))
         .sort((a, b) => a.code.localeCompare(b.code))
-        .map(previewNextWave);
+        .map((row) => previewNextWave(row, locations));
     },
     generateWave: async (id, body) => {
       await ctx.pause();
@@ -95,7 +100,7 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
       if (row.archivedAt !== null) throw basketArchivedError();
       const active = activeVersion(row);
       if (!active) throw basketNoActiveVersionError();
-      const preview = previewNextWave(row);
+      const preview = previewNextWave(row, locations);
       const { year, week } = isoWeek(
         new Date(
           `${preview.start_date ?? new Date(ctx.now()).toISOString().slice(0, 10)}T00:00:00Z`,

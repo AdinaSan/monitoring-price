@@ -174,6 +174,16 @@ describe('Admin baskets: CRUD, schedule, competitors, stores (e2e, PGlite)', () 
       region: { id: ctx.fixtures.regions.tashkent },
     });
 
+    // Havas привязан, но не конкурент: в волну не попадёт, корзина об этом говорит.
+    const partial = BasketSchema.parse(
+      (await superadmin.get(`/baskets/${basketId}`)).body,
+    );
+    expect(partial).toMatchObject({
+      stores_count: 3,
+      collectable_stores_count: 2,
+      uncollected_chains: [{ id: chainIds.havas, stores_count: 1 }],
+    });
+
     const unknown = await superadmin.post(`/baskets/${basketId}/stores`, {
       store_ids: [ctx.fixtures.users.manager],
     });
@@ -200,7 +210,12 @@ describe('Admin baskets: CRUD, schedule, competitors, stores (e2e, PGlite)', () 
     const basket = BasketSchema.parse(
       (await superadmin.get(`/baskets/${basketId}`)).body,
     );
-    expect(basket).toMatchObject({ competitors_count: 0, stores_count: 2 });
+    expect(basket).toMatchObject({
+      competitors_count: 0,
+      stores_count: 2,
+      collectable_stores_count: 0,
+      uncollected_chains: [{ id: chainIds.makro, stores_count: 2 }],
+    });
   });
 
   it('archives and restores; an archived basket is read-only', async () => {

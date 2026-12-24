@@ -28,6 +28,26 @@ function storesCount(row: MockBasket, state: LocationState): number {
   return row.storeIds.filter((id) => state.stores.some((s) => s.id === id && !s.archivedAt)).length;
 }
 
+/** Охват волны: сколько маркетов дадут задание и чьих сетей нет в конкурентах (как `basketCoverage` бэкенда). */
+export function basketCoverage(
+  row: MockBasket,
+  state: LocationState,
+): Pick<Basket, "collectable_stores_count" | "uncollected_chains"> {
+  const bound = state.stores.filter((s) => row.storeIds.includes(s.id) && !s.archivedAt);
+  const chains = state.chains.filter((chain) => !chain.archivedAt);
+  const storesOf = (chainId: string) => bound.filter((s) => s.chainId === chainId);
+  return {
+    collectable_stores_count: chains
+      .filter((chain) => row.competitorChainIds.includes(chain.id))
+      .flatMap((chain) => storesOf(chain.id))
+      .filter((s) => s.role === "primary" || s.reserveMode === "full").length,
+    uncollected_chains: chains
+      .filter((chain) => !row.competitorChainIds.includes(chain.id))
+      .map(({ id, name }) => ({ id, name, stores_count: storesOf(id).length }))
+      .filter((chain) => chain.stores_count > 0),
+  };
+}
+
 /** Действующие операторы корзины (отключённые маркеты не получают, но в списке остаются). */
 export function basketOperators(
   row: MockBasket,
@@ -67,6 +87,7 @@ export function viewBasket(
       : null,
     competitors_count: row.competitorChainIds.length,
     stores_count: storesCount(row, state),
+    ...basketCoverage(row, state),
     archived_at: row.archivedAt,
     created_at: row.createdAt,
     updated_at: row.updatedAt,

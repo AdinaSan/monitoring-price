@@ -70,7 +70,7 @@ export const ERROR_MESSAGES_UZ: Record<ErrorCode, string> = {
   BASKET_NO_ACTIVE_VERSION:
     'Savatning faol versiyasi yöq — tölqin yaratib bölmaydi.',
   BASKET_NOTHING_TO_COLLECT:
-    'Savatda yiğiş uçun raqobatçilar yoki marketlar yöq.',
+    'Yiğadigan narsa yöq: savatga raqobatçilarining dökonlari biriktirilmagan.',
   WAVE_CLOSED: 'Tölqin allaqaçon yopilgan.',
   TASK_ASSIGNMENT_CONFLICT:
     'Tayinlovni özgartirib bölmaydi: market allaqaçon işda yoki yiğilgan.',

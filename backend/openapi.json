@@ -43332,6 +43332,8 @@
                       },
                       "competitors_count": 7,
                       "stores_count": 7,
+                      "collectable_stores_count": 7,
+                      "uncollected_chains": [],
                       "operators": [
                         {
                           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -43566,6 +43568,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -44034,6 +44038,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -44296,6 +44302,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -44572,6 +44580,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -44826,6 +44836,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -45090,6 +45102,8 @@
                   },
                   "competitors_count": 7,
                   "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
                   "operators": [
                     {
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
@@ -52855,7 +52869,7 @@
             }
           },
           "409": {
-            "description": "`BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её.\n\n`BASKET_NO_ACTIVE_VERSION` — У корзины нет активной версии — волну создать нельзя.\n\n`BASKET_NOTHING_TO_COLLECT` — В корзине нет конкурентов или маркетов для сбора.",
+            "description": "`BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её.\n\n`BASKET_NO_ACTIVE_VERSION` — У корзины нет активной версии — волну создать нельзя.\n\n`BASKET_NOTHING_TO_COLLECT` — Собирать нечего: к корзине не привязаны маркеты её конкурентов.",
             "content": {
               "application/json": {
                 "schema": {
@@ -52886,9 +52900,9 @@
                     "summary": "BASKET_NOTHING_TO_COLLECT",
                     "value": {
                       "code": "BASKET_NOTHING_TO_COLLECT",
-                      "message_ru": "В корзине нет конкурентов или маркетов для сбора.",
-                      "message_uz": "Savatda yiğiş uçun raqobatçilar yoki marketlar yöq.",
-                      "message_en": "The basket has no competitors or stores to collect.",
+                      "message_ru": "Собирать нечего: к корзине не привязаны маркеты её конкурентов.",
+                      "message_uz": "Yiğadigan narsa yöq: savatga raqobatçilarining dökonlari biriktirilmagan.",
+                      "message_en": "Nothing to collect: no stores of the basket competitors are linked to the basket.",
                       "details": null
                     }
                   }
@@ -56706,7 +56720,7 @@
   },
   "info": {
     "title": "Korzinka Price Monitoring API",
-    "description": "REST API системы мониторинга цен Korzinka: Mini App оператора (Telegram), админка офиса и внутренний API бота.\n\nМашиночитаемый документ: `/api/docs/openapi.json` — по нему фронтенды генерируют типы и клиента.\n\n## Адреса и версии\n- Все маршруты: `/api/v<версия>/...`, текущая версия — `v1`.\n- `/api/v1/app/...` — Mini App, `/api/v1/admin/...` — админка, `/api/v1/health` — служебные.\n\n## Авторизация\n- **adminSession** — cookie-сессия админки после входа по логину и паролю.\n- **miniAppSession** — Bearer-токен Mini App, выдаётся после проверки подписи Telegram `initData`.\n- **serviceToken** — сервисный токен Telegram-бота в заголовке `X-Internal-Token`.\n\nПрава проверяются на сервере по роли и региону пользователя: у каждого метода админки в `x-required-permissions` — нужные права из матрицы (`GET /api/v1/admin/roles/matrix`), объект в чужом регионе — 403 `FORBIDDEN` с `details.reason = region_not_allowed`.\n\n**Cookie-сессия админки.** `POST /api/v1/admin/auth/login` ставит HttpOnly cookie `pm_admin_session` (SameSite=Lax, Secure в production); фронтенд шлёт запросы с `credentials: \"include\"`. Сессия продлевается при активности; без «Запомнить меня» гаснет после 12 ч бездействия, с ним — через 30 дней (параметры системы).\n\n**CSRF.** Изменяющие запросы админки (POST/PUT/PATCH/DELETE, включая вход) принимаются, только если `Origin` (или `Referer`) — адрес из CORS_ORIGINS или сам API; иначе 403 `ORIGIN_NOT_ALLOWED`.\n\n**Закупочная цена и оборот** (`purchase_price*`, `turnover*`, `sales_volume*`) приходят только в ответах админки и только с правом `purchase_price.view`; в Mini App — никогда.\n\n## Формат данных\n- JSON, имена полей — `snake_case`.\n- Дата и время — ISO 8601 со смещением (`2026-12-05T10:15:00+05:00`); бизнес-даты (волны, сроки промо) считаются в часовом поясе Asia/Tashkent.\n- Идентификаторы — UUID.\n- Единицы измерения (сум, г/кг, шт.) указаны в описании каждого поля.\n- Необязательное поле может отсутствовать; `null` допускается только там, где это явно указано (nullable).\n\n## Пагинация\nСписки принимают `page` (с 1) и `page_size` (по умолчанию 20, максимум 100) и возвращают `{ items, meta: { page, page_size, total, total_pages } }`.\n\n## Идемпотентность\nНебезопасные операции Mini App (сохранение строки, «Актуально», загрузка фото) требуют заголовок `Idempotency-Key` (UUID). Повтор запроса с тем же ключом возвращает сохранённый результат — офлайн-очередь может безопасно переотправлять изменения.\n\n## Трассировка\nКаждый ответ содержит заголовок `X-Request-Id`. Клиент может передать свой (до 128 символов: буквы, цифры, `_ . : -`), иначе сервер сгенерирует UUID. Указывайте его при обращении в поддержку.\n\n## Ошибки\nВсе ошибки возвращаются в едином формате `ErrorResponse`:\n`{ code, message_ru, message_uz, message_en, details }`. Ветвитесь по `code`; тексты готовы для показа пользователю.\nОшибки проверки входных данных — 422 `VALIDATION_FAILED` с `details.fields` по каждому полю.\n\n| Код | HTTP | Сообщение (RU) |\n| --- | --- | --- |\n| `BAD_REQUEST` | 400 | Некорректный запрос. |\n| `IDEMPOTENCY_KEY_MISSING` | 400 | Не передан заголовок Idempotency-Key. |\n| `UNAUTHORIZED` | 401 | Требуется вход в систему. |\n| `SESSION_EXPIRED` | 401 | Сессия истекла. Войдите снова. |\n| `TELEGRAM_INIT_DATA_INVALID` | 401 | Не удалось подтвердить вход через Telegram. Откройте приложение из бота заново. |\n| `AUTH_INVALID_CREDENTIALS` | 401 | Неверный логин или пароль. |\n| `FORBIDDEN` | 403 | Недостаточно прав для этого действия. |\n| `AUTH_ACCESS_DENIED` | 403 | Нет доступа к админке. Обратитесь к суперадмину. |\n| `ORIGIN_NOT_ALLOWED` | 403 | Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите. |\n| `OPERATOR_NOT_REGISTERED` | 403 | Вы ещё не вошли по ссылке-приглашению. Откройте ссылку от офиса в боте. |\n| `OPERATOR_REVOKED` | 403 | Доступ отключён офисом. Обратитесь к менеджеру. |\n| `NOT_FOUND` | 404 | Запрошенный объект не найден. |\n| `CONFLICT` | 409 | Конфликт данных. Обновите страницу и повторите. |\n| `TASK_LOCKED` | 409 | Маркет уже взят другим оператором. |\n| `ROW_VERSION_CONFLICT` | 409 | Строку уже изменил другой пользователь. Обновите данные и повторите. |\n| `IDEMPOTENCY_REQUEST_IN_PROGRESS` | 409 | Запрос с этим ключом идемпотентности ещё обрабатывается. |\n| `USER_ALREADY_EXISTS` | 409 | Сотрудник с таким логином или почтой уже есть. |\n| `LAST_SUPERADMIN` | 409 | Нельзя отключить или понизить последнего суперадмина. Сначала назначьте другого. |\n| `OPERATOR_PHONE_TAKEN` | 409 | Этот номер телефона уже есть в системе. |\n| `INVITATION_ALREADY_ACTIVE` | 409 | На этот номер уже есть действующее приглашение. Обновите страницу и повторите. |\n| `OPERATOR_STATE_CONFLICT` | 409 | Действие недоступно в текущем статусе оператора. Обновите страницу. |\n| `REGION_CODE_TAKEN` | 409 | Регион с таким кодом уже есть. |\n| `LOCATION_NAME_TAKEN` | 409 | Запись с таким названием или кодом уже есть. Измените значение. |\n| `LOCATION_IN_USE` | 409 | Нельзя архивировать: есть действующие связанные записи. Сначала архивируйте или перенесите их. |\n| `CATEGORY_HAS_SKUS` | 409 | Категорию нельзя архивировать: в ней есть действующие SKU. Перенесите или архивируйте их. |\n| `CATALOG_CODE_TAKEN` | 409 | Такой код уже занят. Укажите другой. |\n| `CATALOG_ITEM_ARCHIVED` | 409 | Запись в архиве. Сначала восстановите её. |\n| `CATALOG_ITEM_PROTECTED` | 409 | Это системный элемент, его нельзя удалить или архивировать. Его можно скрыть. |\n| `BASKET_CODE_TAKEN` | 409 | Корзина с таким кодом уже есть. |\n| `BASKET_ARCHIVED` | 409 | Корзина в архиве. Сначала восстановите её. |\n| `BASKET_NO_ACTIVE_VERSION` | 409 | У корзины нет активной версии — волну создать нельзя. |\n| `BASKET_NOTHING_TO_COLLECT` | 409 | В корзине нет конкурентов или маркетов для сбора. |\n| `WAVE_CLOSED` | 409 | Волна уже закрыта. |\n| `TASK_ASSIGNMENT_CONFLICT` | 409 | Назначение изменить нельзя: маркет уже взят в работу или собран. |\n| `QUEUE_JOB_NOT_FAILED` | 409 | Повторить можно только задачу с ошибкой. |\n| `ASSIGNMENT_OPERATOR_NOT_ELIGIBLE` | 422 | Этого оператора нельзя назначить на маркет: он отключён или работает в другом регионе. |\n| `IMPORT_HAS_ERRORS` | 409 | В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется. |\n| `IMPORT_ALREADY_APPLIED` | 409 | Загрузка уже применена — отменить её нельзя. |\n| `IMPORT_OUTDATED` | 409 | Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова. |\n| `IMPORT_EXPIRED` | 410 | Проверка файла устарела. Загрузите файл снова. |\n| `IMPORT_DISCARDED` | 410 | Загрузка отменена. Загрузите файл снова. |\n| `IMPORT_FILE_INVALID` | 422 | Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки. |\n| `GONE` | 410 | Ресурс больше недоступен. |\n| `INVITE_EXPIRED` | 410 | Ссылка-приглашение устарела. Запросите новую. |\n| `PAYLOAD_TOO_LARGE` | 413 | Слишком большой объём данных в запросе. |\n| `VALIDATION_FAILED` | 422 | Данные не прошли проверку. |\n| `IDEMPOTENCY_KEY_REUSED` | 422 | Ключ идемпотентности уже использован с другими данными. |\n| `PASSWORD_POLICY_VIOLATION` | 422 | Пароль не соответствует требованиям. |\n| `LOCATION_ARCHIVED` | 422 | Выбранный регион, город, сеть или магазин в архиве. Выберите действующий. |\n| `STORE_PAIR_REGION_MISMATCH` | 422 | Пара «наш магазин — маркет» возможна только внутри одного региона. |\n| `PARAMETER_VALUE_INVALID` | 422 | Значение параметра не подходит: проверьте тип и допустимый диапазон. |\n| `TOO_MANY_REQUESTS` | 429 | Слишком много запросов. Повторите позже. |\n| `AUTH_LOCKED` | 429 | Вход временно заблокирован после нескольких неудачных попыток. Попробуйте позже. |\n| `INTERNAL_ERROR` | 500 | Внутренняя ошибка сервера. Мы уже разбираемся. |\n| `SERVICE_UNAVAILABLE` | 503 | Сервис временно недоступен. Повторите позже. |\n| `OPERATOR_HAS_ACTIVE_TASK` | 409 | У вас уже есть маркет в работе. Сначала освободите его. |\n| `TASK_NOT_LOCKED_BY_YOU` | 409 | Маркет больше не закреплён за вами: блокировка истекла или снята. Данные сохранены — возьмите маркет снова. |\n| `TASK_NOT_AVAILABLE` | 403 | Этот маркет вам недоступен. |\n| `ROW_LOCKED_BY_OFFICE` | 409 | Строка уже проверена офисом — изменить её нельзя. Если цена изменилась, офис вернёт строку на доработку. |\n| `PHOTO_FILE_INVALID` | 422 | Файл не похож на фото. Сфотографируйте ценник ещё раз. |\n| `PHOTO_LINK_INVALID` | 403 | Ссылка на фото устарела. Обновите экран. |\n| `METRIC_FORMULA_INVALID` | 422 | Формула с ошибкой. Исправьте выделенное место. |\n| `METRIC_CODE_TAKEN` | 409 | Метрика с таким кодом уже есть. Выберите другой код. |\n",
+    "description": "REST API системы мониторинга цен Korzinka: Mini App оператора (Telegram), админка офиса и внутренний API бота.\n\nМашиночитаемый документ: `/api/docs/openapi.json` — по нему фронтенды генерируют типы и клиента.\n\n## Адреса и версии\n- Все маршруты: `/api/v<версия>/...`, текущая версия — `v1`.\n- `/api/v1/app/...` — Mini App, `/api/v1/admin/...` — админка, `/api/v1/health` — служебные.\n\n## Авторизация\n- **adminSession** — cookie-сессия админки после входа по логину и паролю.\n- **miniAppSession** — Bearer-токен Mini App, выдаётся после проверки подписи Telegram `initData`.\n- **serviceToken** — сервисный токен Telegram-бота в заголовке `X-Internal-Token`.\n\nПрава проверяются на сервере по роли и региону пользователя: у каждого метода админки в `x-required-permissions` — нужные права из матрицы (`GET /api/v1/admin/roles/matrix`), объект в чужом регионе — 403 `FORBIDDEN` с `details.reason = region_not_allowed`.\n\n**Cookie-сессия админки.** `POST /api/v1/admin/auth/login` ставит HttpOnly cookie `pm_admin_session` (SameSite=Lax, Secure в production); фронтенд шлёт запросы с `credentials: \"include\"`. Сессия продлевается при активности; без «Запомнить меня» гаснет после 12 ч бездействия, с ним — через 30 дней (параметры системы).\n\n**CSRF.** Изменяющие запросы админки (POST/PUT/PATCH/DELETE, включая вход) принимаются, только если `Origin` (или `Referer`) — адрес из CORS_ORIGINS или сам API; иначе 403 `ORIGIN_NOT_ALLOWED`.\n\n**Закупочная цена и оборот** (`purchase_price*`, `turnover*`, `sales_volume*`) приходят только в ответах админки и только с правом `purchase_price.view`; в Mini App — никогда.\n\n## Формат данных\n- JSON, имена полей — `snake_case`.\n- Дата и время — ISO 8601 со смещением (`2026-12-05T10:15:00+05:00`); бизнес-даты (волны, сроки промо) считаются в часовом поясе Asia/Tashkent.\n- Идентификаторы — UUID.\n- Единицы измерения (сум, г/кг, шт.) указаны в описании каждого поля.\n- Необязательное поле может отсутствовать; `null` допускается только там, где это явно указано (nullable).\n\n## Пагинация\nСписки принимают `page` (с 1) и `page_size` (по умолчанию 20, максимум 100) и возвращают `{ items, meta: { page, page_size, total, total_pages } }`.\n\n## Идемпотентность\nНебезопасные операции Mini App (сохранение строки, «Актуально», загрузка фото) требуют заголовок `Idempotency-Key` (UUID). Повтор запроса с тем же ключом возвращает сохранённый результат — офлайн-очередь может безопасно переотправлять изменения.\n\n## Трассировка\nКаждый ответ содержит заголовок `X-Request-Id`. Клиент может передать свой (до 128 символов: буквы, цифры, `_ . : -`), иначе сервер сгенерирует UUID. Указывайте его при обращении в поддержку.\n\n## Ошибки\nВсе ошибки возвращаются в едином формате `ErrorResponse`:\n`{ code, message_ru, message_uz, message_en, details }`. Ветвитесь по `code`; тексты готовы для показа пользователю.\nОшибки проверки входных данных — 422 `VALIDATION_FAILED` с `details.fields` по каждому полю.\n\n| Код | HTTP | Сообщение (RU) |\n| --- | --- | --- |\n| `BAD_REQUEST` | 400 | Некорректный запрос. |\n| `IDEMPOTENCY_KEY_MISSING` | 400 | Не передан заголовок Idempotency-Key. |\n| `UNAUTHORIZED` | 401 | Требуется вход в систему. |\n| `SESSION_EXPIRED` | 401 | Сессия истекла. Войдите снова. |\n| `TELEGRAM_INIT_DATA_INVALID` | 401 | Не удалось подтвердить вход через Telegram. Откройте приложение из бота заново. |\n| `AUTH_INVALID_CREDENTIALS` | 401 | Неверный логин или пароль. |\n| `FORBIDDEN` | 403 | Недостаточно прав для этого действия. |\n| `AUTH_ACCESS_DENIED` | 403 | Нет доступа к админке. Обратитесь к суперадмину. |\n| `ORIGIN_NOT_ALLOWED` | 403 | Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите. |\n| `OPERATOR_NOT_REGISTERED` | 403 | Вы ещё не вошли по ссылке-приглашению. Откройте ссылку от офиса в боте. |\n| `OPERATOR_REVOKED` | 403 | Доступ отключён офисом. Обратитесь к менеджеру. |\n| `NOT_FOUND` | 404 | Запрошенный объект не найден. |\n| `CONFLICT` | 409 | Конфликт данных. Обновите страницу и повторите. |\n| `TASK_LOCKED` | 409 | Маркет уже взят другим оператором. |\n| `ROW_VERSION_CONFLICT` | 409 | Строку уже изменил другой пользователь. Обновите данные и повторите. |\n| `IDEMPOTENCY_REQUEST_IN_PROGRESS` | 409 | Запрос с этим ключом идемпотентности ещё обрабатывается. |\n| `USER_ALREADY_EXISTS` | 409 | Сотрудник с таким логином или почтой уже есть. |\n| `LAST_SUPERADMIN` | 409 | Нельзя отключить или понизить последнего суперадмина. Сначала назначьте другого. |\n| `OPERATOR_PHONE_TAKEN` | 409 | Этот номер телефона уже есть в системе. |\n| `INVITATION_ALREADY_ACTIVE` | 409 | На этот номер уже есть действующее приглашение. Обновите страницу и повторите. |\n| `OPERATOR_STATE_CONFLICT` | 409 | Действие недоступно в текущем статусе оператора. Обновите страницу. |\n| `REGION_CODE_TAKEN` | 409 | Регион с таким кодом уже есть. |\n| `LOCATION_NAME_TAKEN` | 409 | Запись с таким названием или кодом уже есть. Измените значение. |\n| `LOCATION_IN_USE` | 409 | Нельзя архивировать: есть действующие связанные записи. Сначала архивируйте или перенесите их. |\n| `CATEGORY_HAS_SKUS` | 409 | Категорию нельзя архивировать: в ней есть действующие SKU. Перенесите или архивируйте их. |\n| `CATALOG_CODE_TAKEN` | 409 | Такой код уже занят. Укажите другой. |\n| `CATALOG_ITEM_ARCHIVED` | 409 | Запись в архиве. Сначала восстановите её. |\n| `CATALOG_ITEM_PROTECTED` | 409 | Это системный элемент, его нельзя удалить или архивировать. Его можно скрыть. |\n| `BASKET_CODE_TAKEN` | 409 | Корзина с таким кодом уже есть. |\n| `BASKET_ARCHIVED` | 409 | Корзина в архиве. Сначала восстановите её. |\n| `BASKET_NO_ACTIVE_VERSION` | 409 | У корзины нет активной версии — волну создать нельзя. |\n| `BASKET_NOTHING_TO_COLLECT` | 409 | Собирать нечего: к корзине не привязаны маркеты её конкурентов. |\n| `WAVE_CLOSED` | 409 | Волна уже закрыта. |\n| `TASK_ASSIGNMENT_CONFLICT` | 409 | Назначение изменить нельзя: маркет уже взят в работу или собран. |\n| `QUEUE_JOB_NOT_FAILED` | 409 | Повторить можно только задачу с ошибкой. |\n| `ASSIGNMENT_OPERATOR_NOT_ELIGIBLE` | 422 | Этого оператора нельзя назначить на маркет: он отключён или работает в другом регионе. |\n| `IMPORT_HAS_ERRORS` | 409 | В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется. |\n| `IMPORT_ALREADY_APPLIED` | 409 | Загрузка уже применена — отменить её нельзя. |\n| `IMPORT_OUTDATED` | 409 | Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова. |\n| `IMPORT_EXPIRED` | 410 | Проверка файла устарела. Загрузите файл снова. |\n| `IMPORT_DISCARDED` | 410 | Загрузка отменена. Загрузите файл снова. |\n| `IMPORT_FILE_INVALID` | 422 | Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки. |\n| `GONE` | 410 | Ресурс больше недоступен. |\n| `INVITE_EXPIRED` | 410 | Ссылка-приглашение устарела. Запросите новую. |\n| `PAYLOAD_TOO_LARGE` | 413 | Слишком большой объём данных в запросе. |\n| `VALIDATION_FAILED` | 422 | Данные не прошли проверку. |\n| `IDEMPOTENCY_KEY_REUSED` | 422 | Ключ идемпотентности уже использован с другими данными. |\n| `PASSWORD_POLICY_VIOLATION` | 422 | Пароль не соответствует требованиям. |\n| `LOCATION_ARCHIVED` | 422 | Выбранный регион, город, сеть или магазин в архиве. Выберите действующий. |\n| `STORE_PAIR_REGION_MISMATCH` | 422 | Пара «наш магазин — маркет» возможна только внутри одного региона. |\n| `PARAMETER_VALUE_INVALID` | 422 | Значение параметра не подходит: проверьте тип и допустимый диапазон. |\n| `TOO_MANY_REQUESTS` | 429 | Слишком много запросов. Повторите позже. |\n| `AUTH_LOCKED` | 429 | Вход временно заблокирован после нескольких неудачных попыток. Попробуйте позже. |\n| `INTERNAL_ERROR` | 500 | Внутренняя ошибка сервера. Мы уже разбираемся. |\n| `SERVICE_UNAVAILABLE` | 503 | Сервис временно недоступен. Повторите позже. |\n| `OPERATOR_HAS_ACTIVE_TASK` | 409 | У вас уже есть маркет в работе. Сначала освободите его. |\n| `TASK_NOT_LOCKED_BY_YOU` | 409 | Маркет больше не закреплён за вами: блокировка истекла или снята. Данные сохранены — возьмите маркет снова. |\n| `TASK_NOT_AVAILABLE` | 403 | Этот маркет вам недоступен. |\n| `ROW_LOCKED_BY_OFFICE` | 409 | Строка уже проверена офисом — изменить её нельзя. Если цена изменилась, офис вернёт строку на доработку. |\n| `PHOTO_FILE_INVALID` | 422 | Файл не похож на фото. Сфотографируйте ценник ещё раз. |\n| `PHOTO_LINK_INVALID` | 403 | Ссылка на фото устарела. Обновите экран. |\n| `METRIC_FORMULA_INVALID` | 422 | Формула с ошибкой. Исправьте выделенное место. |\n| `METRIC_CODE_TAKEN` | 409 | Метрика с таким кодом уже есть. Выберите другой код. |\n",
     "version": "1.0.0",
     "contact": {}
   },
@@ -73113,6 +73127,20 @@
             "description": "Маркетов, привязанных к корзине.",
             "example": 7
           },
+          "collectable_stores_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Маркетов, которые получат задание в начале волны: действующие, их сеть есть в конкурентах корзины (резервные «только недостающие» не считаются). `0` — волна не создастся.",
+            "example": 7
+          },
+          "uncollected_chains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UncollectedChain"
+            },
+            "description": "Сети, чьи маркеты привязаны к корзине, но в волну не попадут: сети нет в конкурентах. Исправить — `POST /admin/baskets/{id}/competitors`. Пусто — таких нет."
+          },
           "operators": {
             "type": "array",
             "items": {
@@ -73153,6 +73181,8 @@
           "active_version",
           "competitors_count",
           "stores_count",
+          "collectable_stores_count",
+          "uncollected_chains",
           "operators",
           "archived_at",
           "created_at",
@@ -73323,6 +73353,37 @@
         ],
         "additionalProperties": false,
         "description": "Активная версия корзины: из неё следующая волна возьмёт состав и веса SKU."
+      },
+      "UncollectedChain": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id сети.",
+            "example": "0194a1b2-0000-7000-8000-000500000009"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название сети.",
+            "example": "Сеть Б"
+          },
+          "stores_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Сколько действующих маркетов сети привязано к корзине.",
+            "example": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "stores_count"
+        ],
+        "additionalProperties": false,
+        "description": "Сеть с привязанными маркетами, которой нет в конкурентах."
       },
       "BasketOwnerCandidateList": {
         "type": "object",
@@ -75636,10 +75697,11 @@
                 "schedule_missing",
                 "schedule_inactive",
                 "no_active_version",
-                "schedule_finished"
+                "schedule_finished",
+                "nothing_to_collect"
               ]
             },
-            "description": "Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты). Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).",
+            "description": "Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты)., `nothing_to_collect` (ни у одного маркета нет сети среди конкурентов — см. `uncollected_chains` корзины). Пусто — волна будет создана в срок.",
             "example": []
           },
           "due_now": {

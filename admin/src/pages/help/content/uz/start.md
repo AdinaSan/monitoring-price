@@ -22,7 +22,8 @@ Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar n
 
 ## Nima qayerda
 
-- Bölimlar — sarlavhada: [Boşqaruv paneli](/), [Tekşiruv](/review), [Rasmlar](/photos), [Eksport](/export), [Operatorlar](/operators), [Indekslar](/indexes). Qaysi bölimlar körinişi rolga boğliq.
+- Bölimlar — sarlavhada: [Boşqaruv paneli](/), [Tekşiruv](/review), [Rasmlar](/photos), [Eksport](/export), [Savatlar](/settings/baskets), [Indekslar](/indexes). Qaysi bölimlar körinişi rolga boğliq.
+- Operatorlar — superadminda «Sozlamalar → [Rollar](/settings/roles?tab=operators)»da, menejerda sarlavhadagi [Operatorlar](/operators) bölimida.
 - Körilayotgan hudud — sarlavhadagi tanlagiç.
 - Interfeys tili — sarlavhada RU · UZ · EN.
 - «Öqitiş» — sarlavhadagi tugma va yuqori öng burçakdagi hisob menyusidagi band. Profil va sozlamalar ham şu menyuda.

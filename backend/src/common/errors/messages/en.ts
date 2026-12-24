@@ -71,7 +71,7 @@ export const ERROR_MESSAGES_EN: Record<ErrorCode, string> = {
   BASKET_NO_ACTIVE_VERSION:
     'The basket has no active version, so a wave cannot be created.',
   BASKET_NOTHING_TO_COLLECT:
-    'The basket has no competitors or stores to collect.',
+    'Nothing to collect: no stores of the basket competitors are linked to the basket.',
   WAVE_CLOSED: 'The wave is already closed.',
   TASK_ASSIGNMENT_CONFLICT:
     'The assignment cannot be changed: the store is already in progress or collected.',
