@@ -43437,6 +43437,1180 @@
         ]
       }
     },
+    "/api/v1/admin/baskets/composition/preview": {
+      "post": {
+        "description": "Считает состав для набора или списка до создания корзины: сколько SKU войдёт, у скольких нет цены Korzinka и объёма продаж. Ничего не сохраняет. Для `file` возвращает нули. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionPreview",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketCompositionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Счётчики будущего состава.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompositionCounts"
+                },
+                "example": {
+                  "skus": 248,
+                  "without_price": 3,
+                  "without_sales": 5
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — В списке есть неизвестный или архивный SKU.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": {
+                        "field": "sku_ids"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Что войдёт в корзину",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/baskets/{id}/composition": {
+      "get": {
+        "description": "Откуда берётся состав и чем будущий состав отличается от действующей версии. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionState",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Id корзины.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id корзины.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Источник состава и что изменится в следующем сборе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketCompositionState"
+                },
+                "example": {
+                  "composition": "set",
+                  "set_code": "kvi",
+                  "counts": {
+                    "skus": 248,
+                    "without_price": 3,
+                    "without_sales": 5
+                  },
+                  "pending": {
+                    "added": 2,
+                    "removed": 1,
+                    "values_changed": true
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Источник состава корзины",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      },
+      "put": {
+        "description": "Задаёт набор, свой список или файл и сразу собирает версию (для `file` действующая версия остаётся, новую даёт загрузка файла). Пишется в аудит корзины и версий. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionChange",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Id корзины.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id корзины.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketCompositionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Источник состава и что изменится в следующем сборе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketCompositionState"
+                },
+                "example": {
+                  "composition": "set",
+                  "set_code": "kvi",
+                  "counts": {
+                    "skus": 248,
+                    "without_price": 3,
+                    "without_sales": 5
+                  },
+                  "pending": {
+                    "added": 2,
+                    "removed": 1,
+                    "values_changed": true
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Нет корзины, либо в списке есть неизвестный или архивный SKU (`details.field = sku_ids`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": {
+                        "field": "sku_ids"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "BASKET_ARCHIVED": {
+                    "summary": "BASKET_ARCHIVED",
+                    "value": {
+                      "code": "BASKET_ARCHIVED",
+                      "message_ru": "Корзина в архиве. Сначала восстановите её.",
+                      "message_uz": "Savat arxivda. Avval uni tiklang.",
+                      "message_en": "The basket is archived. Restore it first.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Сменить источник состава",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/baskets/{id}/composition/refresh": {
+      "post": {
+        "description": "Собирает новую версию из справочника, не дожидаясь сбора. Если ничего не изменилось или состав из файла — версия остаётся прежней. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionRefresh",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Id корзины.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id корзины.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Источник состава и что изменится в следующем сборе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketCompositionState"
+                },
+                "example": {
+                  "composition": "set",
+                  "set_code": "kvi",
+                  "counts": {
+                    "skus": 248,
+                    "without_price": 3,
+                    "without_sales": 5
+                  },
+                  "pending": {
+                    "added": 2,
+                    "removed": 1,
+                    "values_changed": true
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "BASKET_ARCHIVED": {
+                    "summary": "BASKET_ARCHIVED",
+                    "value": {
+                      "code": "BASKET_ARCHIVED",
+                      "message_ru": "Корзина в архиве. Сначала восстановите её.",
+                      "message_uz": "Savat arxivda. Avval uni tiklang.",
+                      "message_en": "The basket is archived. Restore it first.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Обновить состав сейчас",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/baskets/{id}/composition/skus": {
+      "get": {
+        "description": "SKU, выбранные в корзину вручную, в порядке выбора — для правки списка. Кто вызывает: суперадмин (`settings.manage`), экран корзины.",
+        "operationId": "compositionChosenSkus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Id корзины.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id корзины.",
+              "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Выбранные SKU.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketChosenSkuList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Свой список SKU корзины",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
     "/api/v1/admin/baskets": {
       "get": {
         "description": "Постраничный список корзин с расписанием, активной версией и счётчиками конкурентов и маркетов.\n\n- Кто вызывает: все офисные роли (`dashboard.view`) — списки корзин нужны фильтрам волн, проверки и экспорта.\n- Сортировка по коду. По умолчанию только действующие (`archive=active`).",
@@ -43515,6 +44689,9 @@
                       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                       "code": "KVI",
                       "name": "KVI",
+                      "kind": "regular",
+                      "composition": "set",
+                      "set_code": "kvi",
                       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                       "owner": {
                         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -43751,6 +44928,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -44221,6 +45401,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -44446,7 +45629,7 @@
         ]
       },
       "patch": {
-        "description": "Меняет название, описание или ответственного. Код не меняется.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».\n- Корзина в архиве не меняется — 409 `BASKET_ARCHIVED` (сначала `POST …/restore`). Нет корзины — 404 `NOT_FOUND`.\n- Побочные эффекты: запись в журнал аудита (`baskets`).",
+        "description": "Меняет название, описание, ответственного или тип (постоянная/разовая). Код не меняется.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».\n- Корзина в архиве не меняется — 409 `BASKET_ARCHIVED` (сначала `POST …/restore`). Нет корзины — 404 `NOT_FOUND`.\n- Побочные эффекты: запись в журнал аудита (`baskets`).",
         "operationId": "basketsUpdate",
         "parameters": [
           {
@@ -44485,6 +45668,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -44763,6 +45949,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -45019,6 +46208,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -45285,6 +46477,9 @@
                   "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                   "code": "KVI",
                   "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
                   "description": "Ключевые товары, по которым покупатель сравнивает цены",
                   "owner": {
                     "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -48255,6 +49450,297 @@
           }
         ],
         "summary": "Снять опорный магазин региона",
+        "tags": [
+          "Admin · Settings · Baskets"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/baskets/setup": {
+      "post": {
+        "description": "Создаёт корзину из мастера «Что, где, кто, когда» одним запросом и одной транзакцией: корзина, состав, конкуренты и маркеты, опорные магазины, операторы, сроки сборов.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».\n- **Код** получается из названия сам: латиница в верхнем регистре, кириллица транслитерируется; занят — добавляется номер (`KVI_2`). После создания не меняется.\n- **Что** (`composition`): набор справочника или свой список — версия корзины собирается сразу из справочника и файла «Цены и продажи» и пересобирается перед каждым сбором; `file` — корзина создаётся без состава, файл загружается следом.\n- **Где** (`places`, `store_ids`): сети по регионам привязывают все действующие маркеты сети в регионе (в индекс идёт основной, запасные — на случай, если основной недоступен); отдельные маркеты — для базаров и сетей с разными ценами в филиалах. Все затронутые сети и базары становятся конкурентами корзины. `region_stores` — опорные магазины Korzinka.\n- **Кто** (`operator_ids`) и **когда** (`schedule`): как в `POST /admin/baskets`. `schedule.is_active = false` — черновик: сборы не начнутся, пока расписание не включат. Разовая корзина (`kind = once`) принимает только повтор `once` — иначе 422 `once_required`.\n- Любая ошибка (неизвестная сеть, регион, маркет, SKU, оператор; опорный магазин из другого региона) — ничего не создаётся.\n- Побочные эффекты: запись в журнал аудита (`baskets`).",
+        "operationId": "basketSetupSetup",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupBasketRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Корзина создана.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Basket"
+                },
+                "example": {
+                  "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
+                  "code": "KVI",
+                  "name": "KVI",
+                  "kind": "regular",
+                  "composition": "set",
+                  "set_code": "kvi",
+                  "description": "Ключевые товары, по которым покупатель сравнивает цены",
+                  "owner": {
+                    "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
+                    "full_name": "Рустам Саидов"
+                  },
+                  "schedule": {
+                    "frequency": "week",
+                    "start_date": "2026-12-28",
+                    "end_date": "2026-12-30",
+                    "start_weekday": 1,
+                    "collection_days": 3,
+                    "collection_days_default": 3,
+                    "is_active": true,
+                    "updated_at": "2026-12-01T09:00:00.000Z"
+                  },
+                  "active_version": {
+                    "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c02",
+                    "version": 2,
+                    "valid_from": "2026-11-04",
+                    "sales_period_from": "2026-10-25",
+                    "sales_period_to": "2026-11-03",
+                    "items_count": 346
+                  },
+                  "competitors_count": 7,
+                  "stores_count": 7,
+                  "collectable_stores_count": 7,
+                  "uncollected_chains": [],
+                  "operators": [
+                    {
+                      "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                      "full_name": "Дилноза Юсупова"
+                    }
+                  ],
+                  "archived_at": null,
+                  "created_at": "2026-09-01T06:00:00.000Z",
+                  "updated_at": "2026-12-01T09:00:00.000Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Не найдены: ответственный (`details.field = owner_id`), оператор (`operator_ids`), сеть (`places`), регион (`region_id`), маркет (`store_ids`), SKU (`sku_ids`) или наш магазин (`region_stores`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": {
+                        "field": "store_ids"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`BASKET_CODE_TAKEN` — Корзину с таким же названием создали в тот же момент — повторите запрос.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "BASKET_CODE_TAKEN": {
+                    "summary": "BASKET_CODE_TAKEN",
+                    "value": {
+                      "code": "BASKET_CODE_TAKEN",
+                      "message_ru": "Корзина с таким кодом уже есть.",
+                      "message_uz": "Bunday kodli savat allaqaçon mavjud.",
+                      "message_en": "A basket with this code already exists.",
+                      "details": {
+                        "field": "name"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`STORE_PAIR_REGION_MISMATCH` — Опорный магазин Korzinka в другом регионе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "STORE_PAIR_REGION_MISMATCH": {
+                    "summary": "STORE_PAIR_REGION_MISMATCH",
+                    "value": {
+                      "code": "STORE_PAIR_REGION_MISMATCH",
+                      "message_ru": "Пара «наш магазин — маркет» возможна только внутри одного региона.",
+                      "message_uz": "“Bizning dökon — raqobatçi dökoni” juftligi faqat bitta hudud içida mumkin.",
+                      "message_en": "An our-store / competitor-store pair is only possible within one region.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Создать корзину из мастера",
         "tags": [
           "Admin · Settings · Baskets"
         ],
@@ -63073,7 +64559,9 @@
             "enum": [
               "sku_catalog",
               "basket_version",
-              "history_wave"
+              "history_wave",
+              "competitors",
+              "sku_pricing"
             ],
             "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
             "example": "basket_version"
@@ -66171,7 +67659,9 @@
             "enum": [
               "sku_catalog",
               "basket_version",
-              "history_wave"
+              "history_wave",
+              "competitors",
+              "sku_pricing"
             ],
             "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
             "example": "basket_version"
@@ -73682,6 +75172,211 @@
         ],
         "description": "Новая раскладка дашборда текущего пользователя (заменяет прежнюю целиком)."
       },
+      "BasketCompositionRequest": {
+        "type": "object",
+        "properties": {
+          "composition": {
+            "$ref": "#/components/schemas/BasketCompositionKind"
+          },
+          "set_code": {
+            "description": "Набор справочника. Обязателен для `set`, иначе не передаётся.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SkuSet"
+              }
+            ]
+          },
+          "sku_ids": {
+            "description": "Свой список SKU в порядке выбора (до 5000, повторы отбрасываются). Обязателен для `list`, иначе не передаётся. Неизвестный или архивный id — 404 `NOT_FOUND` (`details.field = sku_ids`).",
+            "example": [
+              "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01"
+            ],
+            "maxItems": 5000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        },
+        "required": [
+          "composition"
+        ],
+        "description": "Откуда брать состав корзины. Ошибки полей: `set_required`, `skus_required`, `not_applicable`."
+      },
+      "BasketCompositionKind": {
+        "type": "string",
+        "enum": [
+          "file",
+          "set",
+          "list"
+        ],
+        "description": "Откуда берётся состав корзины: `set` — все действующие SKU набора справочника (KVI, SKVI, TOP, First Price), состав обновляется сам; `list` — свой список SKU; `file` — файл корзины xlsx (`POST /admin/baskets/{id}/versions/import`).",
+        "example": "set"
+      },
+      "SkuSet": {
+        "type": "string",
+        "enum": [
+          "kvi",
+          "skvi",
+          "top",
+          "first_price"
+        ],
+        "description": "Набор SKU в справочнике: `kvi`, `skvi`, `top`, `first_price`. Один SKU может входить в несколько наборов.",
+        "example": "kvi"
+      },
+      "CompositionCounts": {
+        "type": "object",
+        "properties": {
+          "skus": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "SKU войдёт в корзину (архивные не считаются).",
+            "example": 248
+          },
+          "without_price": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Из них без цены Korzinka ни в одном нашем магазине (нет в файле «Цены и продажи»). Цену у конкурента соберут, но в индекс цен такой SKU не войдёт.",
+            "example": 3
+          },
+          "without_sales": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Из них без объёма продаж. Вес SKU в индексе — оборот, без продаж он нулевой.",
+            "example": 5
+          }
+        },
+        "required": [
+          "skus",
+          "without_price",
+          "without_sales"
+        ],
+        "additionalProperties": false,
+        "description": "Что получится, если собрать состав корзины сейчас."
+      },
+      "BasketCompositionState": {
+        "type": "object",
+        "properties": {
+          "composition": {
+            "$ref": "#/components/schemas/BasketCompositionKind"
+          },
+          "set_code": {
+            "nullable": true,
+            "description": "Набор справочника; `null`, если состав не по набору.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SkuSet"
+              }
+            ]
+          },
+          "counts": {
+            "nullable": true,
+            "description": "Состав на сейчас; `null` для состава из файла.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CompositionCounts"
+              }
+            ]
+          },
+          "pending": {
+            "nullable": true,
+            "description": "Что изменится в следующем сборе; `null` для состава из файла.",
+            "type": "object",
+            "properties": {
+              "added": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "SKU добавится по сравнению с действующей версией.",
+                "example": 2
+              },
+              "removed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "SKU уйдёт (сняли с набора, архив).",
+                "example": 1
+              },
+              "values_changed": {
+                "type": "boolean",
+                "description": "`true` — состав, цены Korzinka или продажи отличаются от действующей версии: перед следующим сбором соберётся новая версия. Собрать сразу — `POST …/composition/refresh`.",
+                "example": true
+              }
+            },
+            "required": [
+              "added",
+              "removed",
+              "values_changed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "composition",
+          "set_code",
+          "counts",
+          "pending"
+        ],
+        "additionalProperties": false,
+        "description": "Источник состава корзины и его отличие от действующей версии."
+      },
+      "BasketChosenSkuList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BasketChosenSku"
+            },
+            "description": "Выбранные SKU в порядке выбора."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Свой список SKU корзины в порядке выбора (до 5000); пустой, если состав не по списку."
+      },
+      "BasketChosenSku": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id SKU.",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01"
+          },
+          "code": {
+            "type": "string",
+            "description": "SAP-код.",
+            "example": "100234"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название.",
+            "example": "Молоко Nestle 3,2% 1 л"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "`true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.",
+            "example": false
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "archived"
+        ],
+        "additionalProperties": false,
+        "description": "SKU из своего списка корзины."
+      },
       "BasketPage": {
         "type": "object",
         "properties": {
@@ -73722,6 +75417,21 @@
             "type": "string",
             "description": "Название.",
             "example": "KVI"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BasketKind"
+          },
+          "composition": {
+            "$ref": "#/components/schemas/BasketCompositionKind"
+          },
+          "set_code": {
+            "nullable": true,
+            "description": "Набор справочника, из которого собирается состав; `null`, если состав не по набору.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SkuSet"
+              }
+            ]
           },
           "description": {
             "nullable": true,
@@ -73818,6 +75528,9 @@
           "id",
           "code",
           "name",
+          "kind",
+          "composition",
+          "set_code",
           "description",
           "owner",
           "schedule",
@@ -73833,6 +75546,15 @@
         ],
         "additionalProperties": false,
         "description": "Корзина мониторинга (ТЗ §5, §9). Не привязана к региону (Q-18) — к маркетам."
+      },
+      "BasketKind": {
+        "type": "string",
+        "enum": [
+          "regular",
+          "once"
+        ],
+        "description": "`regular` — постоянная корзина, сборы повторяются; `once` — разовая (акция, проверка): один сбор, повтор только `once`.",
+        "example": "regular"
       },
       "UserRef": {
         "type": "object",
@@ -74209,6 +75931,14 @@
             "nullable": true,
             "type": "string",
             "maxLength": 1000
+          },
+          "kind": {
+            "description": "Постоянная или разовая. Действует на следующие сборы; расписание не меняет.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BasketKind"
+              }
+            ]
           },
           "owner_id": {
             "description": "Новый ответственный; `null` — снять.",
@@ -74722,6 +76452,149 @@
         "required": [
           "our_store_id"
         ]
+      },
+      "SetupBasketRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Название, до 120 символов. Код корзины получается из названия сам (латиница, при совпадении — с номером).",
+            "example": "KVI"
+          },
+          "description": {
+            "description": "Описание.",
+            "example": "Ключевые товары",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "owner_id": {
+            "description": "Ответственный — действующий сотрудник офиса; иначе 404 `NOT_FOUND` (`details.field = owner_id`).",
+            "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "kind": {
+            "default": "regular",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BasketKind"
+              }
+            ]
+          },
+          "composition": {
+            "description": "Шаг «Что»: набор справочника, свой список или файл. Для набора и списка версия корзины собирается сразу; для файла корзина создаётся без состава — файл загружается следом (`POST /admin/baskets/{id}/versions/import`), до этого сборы не начинаются.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BasketCompositionRequest"
+              }
+            ]
+          },
+          "places": {
+            "description": "Шаг «Где», сети по регионам. Сеть становится конкурентом корзины.",
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chain_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Сеть-конкурент (действующая).",
+                  "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c03"
+                },
+                "region_ids": {
+                  "description": "Регионы, где сравниваемся с этой сетью: привязываются все действующие маркеты сети в регионе — основной и запасные.",
+                  "example": [
+                    "0194a1b2-0000-7000-8000-000000000002"
+                  ],
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                }
+              },
+              "required": [
+                "chain_id",
+                "region_ids"
+              ]
+            }
+          },
+          "store_ids": {
+            "description": "Шаг «Где», отдельные маркеты: базары и филиалы сетей с разными ценами (до 500). Их сети и базары становятся конкурентами корзины. Неизвестный или архивный id — 404 `NOT_FOUND` (`details.field = store_ids`).",
+            "example": [
+              "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c04"
+            ],
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "region_stores": {
+            "default": [],
+            "description": "Опорные магазины Korzinka по регионам: с их ценами сравниваются маркеты региона без парного магазина. Магазин из другого региона — 422 `STORE_PAIR_REGION_MISMATCH`.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Регион.",
+                  "example": "0194a1b2-0000-7000-8000-000000000002"
+                },
+                "our_store_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Наш магазин этого региона (действующий).",
+                  "example": "0194a1b2-0000-7000-8000-0000000000e1"
+                }
+              },
+              "required": [
+                "region_id",
+                "our_store_id"
+              ]
+            }
+          },
+          "operator_ids": {
+            "description": "Шаг «Кто»: операторы корзины. Маркеты без закреплённого оператора делятся между ними внутри их регионов.",
+            "example": [
+              "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b"
+            ],
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "schedule": {
+            "description": "Шаг «Когда»: даты первого сбора и повтор. `is_active = false` — сохранить черновик: сборы не начнутся, пока расписание не включат. Не передано — сроки задаются позже.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PutBasketScheduleRequest"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "composition"
+        ],
+        "description": "Корзина целиком из мастера «Что, где, кто, когда». Всё сохраняется вместе: ошибка в любой части — ничего не создаётся."
       },
       "BasketVersionPage": {
         "type": "object",
@@ -75399,7 +77272,9 @@
             "enum": [
               "sku_catalog",
               "basket_version",
-              "history_wave"
+              "history_wave",
+              "competitors",
+              "sku_pricing"
             ],
             "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
             "example": "basket_version"

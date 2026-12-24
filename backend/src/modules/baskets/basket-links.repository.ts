@@ -166,6 +166,16 @@ export class BasketLinksRepository {
     return rows.map((row) => row.id);
   }
 
+  /** Сети и базары перечисленных маркетов. */
+  async chainIdsOfStores(storeIds: readonly string[]): Promise<string[]> {
+    if (storeIds.length === 0) return [];
+    const rows = await this.db
+      .selectDistinct({ chainId: stores.chainId })
+      .from(stores)
+      .where(inArray(stores.id, [...storeIds]));
+    return rows.map((row) => row.chainId);
+  }
+
   /** Привязывает неархивные маркеты по фильтру; возвращает число новых привязок. */
   async bindStores(
     tx: DbExecutor,

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { PaginationQuerySchema } from '../../../common/dto/pagination.dto';
 import { BASKET_LIMITS, BasketArchiveFilter } from '../baskets.constants';
 import { PutBasketScheduleRequestSchema } from './basket-schedule-request.dto';
+import { BasketKindSchema } from './basket.dto';
 import { BASKET_EXAMPLE, BASKET_OPERATOR_EXAMPLE } from './baskets.examples';
 
 export const BasketIdParamSchema = z.uuid().meta({
@@ -71,6 +72,10 @@ export const UpdateBasketRequestSchema = z
     description: DescriptionSchema.nullable().optional().meta({
       description: 'Новое описание; `null` — очистить.',
       example: null,
+    }),
+    kind: BasketKindSchema.optional().meta({
+      description:
+        'Постоянная или разовая. Действует на следующие сборы; расписание не меняет.',
     }),
     owner_id: z.uuid().nullable().optional().meta({
       description: 'Новый ответственный; `null` — снять.',

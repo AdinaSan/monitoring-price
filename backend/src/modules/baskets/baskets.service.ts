@@ -27,13 +27,14 @@ import {
   BasketsRepository,
 } from './baskets.repository';
 
-const AUDITED_FIELDS = ['name', 'description', 'owner_id'] as const;
+const AUDITED_FIELDS = ['name', 'description', 'owner_id', 'kind'] as const;
 
 function auditView(basket: BasketRow) {
   return {
     name: basket.name,
     description: basket.description,
     owner_id: basket.ownerId,
+    kind: basket.kind,
   };
 }
 
@@ -95,6 +96,7 @@ export class BasketsService {
         name: request.name,
         description: request.description,
         ownerId: request.owner_id,
+        kind: request.kind,
       };
     });
     return this.get(id);

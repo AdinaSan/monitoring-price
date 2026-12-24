@@ -10,6 +10,7 @@ import {
   isNull,
   or,
   type SQL,
+  sql,
 } from 'drizzle-orm';
 import { BasketVersionStatus, UserStatus } from '../../common/enums';
 import { DRIZZLE } from '../../database/database.constants';
@@ -44,12 +45,12 @@ export type BasketRow = typeof baskets.$inferSelect;
 export type ScheduleRow = typeof basketSchedules.$inferSelect;
 export type BasketInsert = Pick<
   typeof baskets.$inferInsert,
-  'code' | 'name' | 'description' | 'ownerId' | 'updatedBy'
+  'code' | 'name' | 'description' | 'ownerId' | 'kind' | 'updatedBy'
 >;
 export type BasketPatch = Partial<
   Pick<
     BasketRow,
-    'name' | 'description' | 'ownerId' | 'archivedAt' | 'updatedBy'
+    'name' | 'description' | 'ownerId' | 'kind' | 'archivedAt' | 'updatedBy'
   >
 >;
 
@@ -132,6 +133,15 @@ export class BasketsRepository {
       throw new Error('Basket insert returned no row');
     }
     return row;
+  }
+
+  /** Коды корзин (и архивных), начинающиеся с основы, — чтобы подобрать свободный. */
+  async codesStartingWith(tx: DbExecutor, base: string): Promise<string[]> {
+    const rows = await tx
+      .select({ code: baskets.code })
+      .from(baskets)
+      .where(sql`starts_with(${baskets.code}, ${base})`);
+    return rows.map((row) => row.code);
   }
 
   async update(tx: DbExecutor, id: string, patch: BasketPatch): Promise<void> {

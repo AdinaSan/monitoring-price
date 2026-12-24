@@ -50,6 +50,7 @@ import { SessionsModule } from './modules/sessions/sessions.module';
 import { UsersModule } from './modules/users/users.module';
 import { RedisModule } from './redis/redis.module';
 // waves
+import { BasketCompositionModule } from './modules/basket-composition/basket-composition.module';
 import { BasketsModule } from './modules/baskets/baskets.module';
 import { BasketVersionsModule } from './modules/basket-versions/basket-versions.module';
 import { WavesModule } from './modules/waves/waves.module';
@@ -114,6 +115,7 @@ import { RowHistoryModule } from './modules/row-history/row-history.module';
     WidgetsModule,
     OfficeMailModule,
     // waves
+    BasketCompositionModule,
     BasketsModule,
     BasketVersionsModule,
     WavesModule,

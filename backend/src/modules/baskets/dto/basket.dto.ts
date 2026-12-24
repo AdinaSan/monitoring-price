@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { paginatedResponseSchema } from '../../../common/dto/pagination.dto';
-import { BasketFrequency } from '../../../common/enums';
+import { BasketFrequency, BasketKind, SkuSet } from '../../../common/enums';
+import {
+  BasketCompositionKindSchema,
+  SkuSetSchema,
+} from '../../basket-composition/dto/composition.dto';
 import { BASKET_EXAMPLE, UNCOLLECTED_CHAIN_EXAMPLE } from './baskets.examples';
 
 const datetime = () => z.iso.datetime({ offset: true });
@@ -120,6 +124,13 @@ export const BasketVersionSummarySchema = z
       'Активная версия корзины: из неё следующая волна возьмёт состав и веса SKU.',
   });
 
+export const BasketKindSchema = z.enum(BasketKind).meta({
+  id: 'BasketKind',
+  description:
+    '`regular` — постоянная корзина, сборы повторяются; `once` — разовая (акция, проверка): один сбор, повтор только `once`.',
+  example: BasketKind.Regular,
+});
+
 export const BasketSchema = z
   .object({
     id: z
@@ -131,6 +142,13 @@ export const BasketSchema = z
       example: 'KVI',
     }),
     name: z.string().meta({ description: 'Название.', example: 'KVI' }),
+    kind: BasketKindSchema,
+    composition: BasketCompositionKindSchema,
+    set_code: SkuSetSchema.nullable().meta({
+      description:
+        'Набор справочника, из которого собирается состав; `null`, если состав не по набору.',
+      example: SkuSet.Kvi,
+    }),
     description: z.string().nullable().meta({
       description: 'Описание; `null` — нет.',
       example: 'Ключевые товары, по которым покупатель сравнивает цены',

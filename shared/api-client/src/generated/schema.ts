@@ -3893,6 +3893,90 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/baskets/composition/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Что войдёт в корзину
+         * @description Считает состав для набора или списка до создания корзины: сколько SKU войдёт, у скольких нет цены Korzinka и объёма продаж. Ничего не сохраняет. Для `file` возвращает нули. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        post: operations["compositionPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/{id}/composition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Источник состава корзины
+         * @description Откуда берётся состав и чем будущий состав отличается от действующей версии. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        get: operations["compositionState"];
+        /**
+         * Сменить источник состава
+         * @description Задаёт набор, свой список или файл и сразу собирает версию (для `file` действующая версия остаётся, новую даёт загрузка файла). Пишется в аудит корзины и версий. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        put: operations["compositionChange"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/{id}/composition/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Обновить состав сейчас
+         * @description Собирает новую версию из справочника, не дожидаясь сбора. Если ничего не изменилось или состав из файла — версия остаётся прежней. Для состава по набору или списку версия корзины собирается из справочника: SKU — действующие SKU набора или списка; объём продаж и закупочная цена — из листа «Продажи», цены наших магазинов — из листа «Цены» файла «Цены и продажи» (`sku_sales`, `sku_store_prices`). «Цена Korzinka» строки — та, что стоит в большинстве наших магазинов (при равенстве меньшая). Версия пересобирается при сохранении и перед каждым сбором, если что-то изменилось; сбор запоминает свою версию, идущие сборы не меняются. Набор или список без единого действующего SKU версию не меняет. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        post: operations["compositionRefresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/{id}/composition/skus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Свой список SKU корзины
+         * @description SKU, выбранные в корзину вручную, в порядке выбора — для правки списка. Кто вызывает: суперадмин (`settings.manage`), экран корзины.
+         */
+        get: operations["compositionChosenSkus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/baskets": {
         parameters: {
             query?: never;
@@ -3970,7 +4054,7 @@ export interface paths {
         head?: never;
         /**
          * Изменить корзину
-         * @description Меняет название, описание или ответственного. Код не меняется.
+         * @description Меняет название, описание, ответственного или тип (постоянная/разовая). Код не меняется.
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
          *     - Корзина в архиве не меняется — 409 `BASKET_ARCHIVED` (сначала `POST …/restore`). Нет корзины — 404 `NOT_FOUND`.
@@ -4243,6 +4327,34 @@ export interface paths {
          * @description Маркеты региона без парного зонального магазина снова сравниваются с РЦ из версии корзины. Пишется в аудит корзины.
          */
         delete: operations["regionStoresRemove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Создать корзину из мастера
+         * @description Создаёт корзину из мастера «Что, где, кто, когда» одним запросом и одной транзакцией: корзина, состав, конкуренты и маркеты, опорные магазины, операторы, сроки сборов.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
+         *     - **Код** получается из названия сам: латиница в верхнем регистре, кириллица транслитерируется; занят — добавляется номер (`KVI_2`). После создания не меняется.
+         *     - **Что** (`composition`): набор справочника или свой список — версия корзины собирается сразу из справочника и файла «Цены и продажи» и пересобирается перед каждым сбором; `file` — корзина создаётся без состава, файл загружается следом.
+         *     - **Где** (`places`, `store_ids`): сети по регионам привязывают все действующие маркеты сети в регионе (в индекс идёт основной, запасные — на случай, если основной недоступен); отдельные маркеты — для базаров и сетей с разными ценами в филиалах. Все затронутые сети и базары становятся конкурентами корзины. `region_stores` — опорные магазины Korzinka.
+         *     - **Кто** (`operator_ids`) и **когда** (`schedule`): как в `POST /admin/baskets`. `schedule.is_active = false` — черновик: сборы не начнутся, пока расписание не включат. Разовая корзина (`kind = once`) принимает только повтор `once` — иначе 422 `once_required`.
+         *     - Любая ошибка (неизвестная сеть, регион, маркет, SKU, оператор; опорный магазин из другого региона) — ничего не создаётся.
+         *     - Побочные эффекты: запись в журнал аудита (`baskets`).
+         */
+        post: operations["basketSetupSetup"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8376,7 +8488,7 @@ export interface components {
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -10123,7 +10235,7 @@ export interface components {
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -14044,6 +14156,104 @@ export interface components {
             /** @description Виджеты по порядку показа (сверху вниз, слева направо), до 24. Пустой массив — пустой дашборд. */
             widgets: components["schemas"]["LayoutWidget"][];
         };
+        /** @description Откуда брать состав корзины. Ошибки полей: `set_required`, `skus_required`, `not_applicable`. */
+        BasketCompositionRequest: {
+            composition: components["schemas"]["BasketCompositionKind"];
+            /** @description Набор справочника. Обязателен для `set`, иначе не передаётся. */
+            set_code?: components["schemas"]["SkuSet"];
+            /**
+             * @description Свой список SKU в порядке выбора (до 5000, повторы отбрасываются). Обязателен для `list`, иначе не передаётся. Неизвестный или архивный id — 404 `NOT_FOUND` (`details.field = sku_ids`).
+             * @example [
+             *       "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01"
+             *     ]
+             */
+            sku_ids?: string[];
+        };
+        /**
+         * @description Откуда берётся состав корзины: `set` — все действующие SKU набора справочника (KVI, SKVI, TOP, First Price), состав обновляется сам; `list` — свой список SKU; `file` — файл корзины xlsx (`POST /admin/baskets/{id}/versions/import`).
+         * @example set
+         * @enum {string}
+         */
+        BasketCompositionKind: "file" | "set" | "list";
+        /**
+         * @description Набор SKU в справочнике: `kvi`, `skvi`, `top`, `first_price`. Один SKU может входить в несколько наборов.
+         * @example kvi
+         * @enum {string}
+         */
+        SkuSet: "kvi" | "skvi" | "top" | "first_price";
+        /** @description Что получится, если собрать состав корзины сейчас. */
+        CompositionCounts: {
+            /**
+             * @description SKU войдёт в корзину (архивные не считаются).
+             * @example 248
+             */
+            skus: number;
+            /**
+             * @description Из них без цены Korzinka ни в одном нашем магазине (нет в файле «Цены и продажи»). Цену у конкурента соберут, но в индекс цен такой SKU не войдёт.
+             * @example 3
+             */
+            without_price: number;
+            /**
+             * @description Из них без объёма продаж. Вес SKU в индексе — оборот, без продаж он нулевой.
+             * @example 5
+             */
+            without_sales: number;
+        };
+        /** @description Источник состава корзины и его отличие от действующей версии. */
+        BasketCompositionState: {
+            composition: components["schemas"]["BasketCompositionKind"];
+            /** @description Набор справочника; `null`, если состав не по набору. */
+            set_code: components["schemas"]["SkuSet"] | null;
+            /** @description Состав на сейчас; `null` для состава из файла. */
+            counts: components["schemas"]["CompositionCounts"] | null;
+            /** @description Что изменится в следующем сборе; `null` для состава из файла. */
+            pending: {
+                /**
+                 * @description SKU добавится по сравнению с действующей версией.
+                 * @example 2
+                 */
+                added: number;
+                /**
+                 * @description SKU уйдёт (сняли с набора, архив).
+                 * @example 1
+                 */
+                removed: number;
+                /**
+                 * @description `true` — состав, цены Korzinka или продажи отличаются от действующей версии: перед следующим сбором соберётся новая версия. Собрать сразу — `POST …/composition/refresh`.
+                 * @example true
+                 */
+                values_changed: boolean;
+            } | null;
+        };
+        /** @description Свой список SKU корзины в порядке выбора (до 5000); пустой, если состав не по списку. */
+        BasketChosenSkuList: {
+            /** @description Выбранные SKU в порядке выбора. */
+            items: components["schemas"]["BasketChosenSku"][];
+        };
+        /** @description SKU из своего списка корзины. */
+        BasketChosenSku: {
+            /**
+             * Format: uuid
+             * @description Id SKU.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01
+             */
+            id: string;
+            /**
+             * @description SAP-код.
+             * @example 100234
+             */
+            code: string;
+            /**
+             * @description Название.
+             * @example Молоко Nestle 3,2% 1 л
+             */
+            name: string;
+            /**
+             * @description `true` — SKU в архиве справочника: в сборы не попадает, пока не восстановлен.
+             * @example false
+             */
+            archived: boolean;
+        };
         /** @description Постраничный список. */
         BasketPage: {
             /** @description Элементы текущей страницы. */
@@ -14068,6 +14278,10 @@ export interface components {
              * @example KVI
              */
             name: string;
+            kind: components["schemas"]["BasketKind"];
+            composition: components["schemas"]["BasketCompositionKind"];
+            /** @description Набор справочника, из которого собирается состав; `null`, если состав не по набору. */
+            set_code: components["schemas"]["SkuSet"] | null;
             /**
              * @description Описание; `null` — нет.
              * @example Ключевые товары, по которым покупатель сравнивает цены
@@ -14117,6 +14331,12 @@ export interface components {
              */
             updated_at: string;
         };
+        /**
+         * @description `regular` — постоянная корзина, сборы повторяются; `once` — разовая (акция, проверка): один сбор, повтор только `once`.
+         * @example regular
+         * @enum {string}
+         */
+        BasketKind: "regular" | "once";
         /** @description Сотрудник (кратко). */
         UserRef: {
             /**
@@ -14341,6 +14561,8 @@ export interface components {
              * @example null
              */
             description?: string | null;
+            /** @description Постоянная или разовая. Действует на следующие сборы; расписание не меняет. */
+            kind?: components["schemas"]["BasketKind"];
             /**
              * Format: uuid
              * @description Новый ответственный; `null` — снять.
@@ -14621,6 +14843,79 @@ export interface components {
              * @example 0194a1b2-0000-7000-8000-0000000000e1
              */
             our_store_id: string;
+        };
+        /** @description Корзина целиком из мастера «Что, где, кто, когда». Всё сохраняется вместе: ошибка в любой части — ничего не создаётся. */
+        SetupBasketRequest: {
+            /**
+             * @description Название, до 120 символов. Код корзины получается из названия сам (латиница, при совпадении — с номером).
+             * @example KVI
+             */
+            name: string;
+            /**
+             * @description Описание.
+             * @example Ключевые товары
+             */
+            description?: string;
+            /**
+             * Format: uuid
+             * @description Ответственный — действующий сотрудник офиса; иначе 404 `NOT_FOUND` (`details.field = owner_id`).
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00
+             */
+            owner_id?: string;
+            /** @default regular */
+            kind: components["schemas"]["BasketKind"];
+            /** @description Шаг «Что»: набор справочника, свой список или файл. Для набора и списка версия корзины собирается сразу; для файла корзина создаётся без состава — файл загружается следом (`POST /admin/baskets/{id}/versions/import`), до этого сборы не начинаются. */
+            composition: components["schemas"]["BasketCompositionRequest"];
+            /** @description Шаг «Где», сети по регионам. Сеть становится конкурентом корзины. */
+            places?: {
+                /**
+                 * Format: uuid
+                 * @description Сеть-конкурент (действующая).
+                 * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c03
+                 */
+                chain_id: string;
+                /**
+                 * @description Регионы, где сравниваемся с этой сетью: привязываются все действующие маркеты сети в регионе — основной и запасные.
+                 * @example [
+                 *       "0194a1b2-0000-7000-8000-000000000002"
+                 *     ]
+                 */
+                region_ids: string[];
+            }[];
+            /**
+             * @description Шаг «Где», отдельные маркеты: базары и филиалы сетей с разными ценами (до 500). Их сети и базары становятся конкурентами корзины. Неизвестный или архивный id — 404 `NOT_FOUND` (`details.field = store_ids`).
+             * @example [
+             *       "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c04"
+             *     ]
+             */
+            store_ids?: string[];
+            /**
+             * @description Опорные магазины Korzinka по регионам: с их ценами сравниваются маркеты региона без парного магазина. Магазин из другого региона — 422 `STORE_PAIR_REGION_MISMATCH`.
+             * @default []
+             */
+            region_stores: {
+                /**
+                 * Format: uuid
+                 * @description Регион.
+                 * @example 0194a1b2-0000-7000-8000-000000000002
+                 */
+                region_id: string;
+                /**
+                 * Format: uuid
+                 * @description Наш магазин этого региона (действующий).
+                 * @example 0194a1b2-0000-7000-8000-0000000000e1
+                 */
+                our_store_id: string;
+            }[];
+            /**
+             * @description Шаг «Кто»: операторы корзины. Маркеты без закреплённого оператора делятся между ними внутри их регионов.
+             * @example [
+             *       "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b"
+             *     ]
+             */
+            operator_ids?: string[];
+            /** @description Шаг «Когда»: даты первого сбора и повтор. `is_active = false` — сохранить черновик: сборы не начнутся, пока расписание не включат. Не передано — сроки задаются позже. */
+            schedule?: components["schemas"]["PutBasketScheduleRequest"];
         };
         /** @description Постраничный список. */
         BasketVersionPage: {
@@ -15004,7 +15299,7 @@ export interface components {
              * @example basket_version
              * @enum {string}
              */
-            kind: "sku_catalog" | "basket_version" | "history_wave";
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
             /**
              * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
              * @example draft
@@ -34615,6 +34910,509 @@ export interface operations {
             };
         };
     };
+    compositionPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasketCompositionRequest"];
+            };
+        };
+        responses: {
+            /** @description Счётчики будущего состава. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "skus": 248,
+                     *       "without_price": 3,
+                     *       "without_sales": 5
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CompositionCounts"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — В списке есть неизвестный или архивный SKU. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compositionState: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Источник состава и что изменится в следующем сборе. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
+                     *       "counts": {
+                     *         "skus": 248,
+                     *         "without_price": 3,
+                     *         "without_sales": 5
+                     *       },
+                     *       "pending": {
+                     *         "added": 2,
+                     *         "removed": 1,
+                     *         "values_changed": true
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketCompositionState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compositionChange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasketCompositionRequest"];
+            };
+        };
+        responses: {
+            /** @description Источник состава и что изменится в следующем сборе. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
+                     *       "counts": {
+                     *         "skus": 248,
+                     *         "without_price": 3,
+                     *         "without_sales": 5
+                     *       },
+                     *       "pending": {
+                     *         "added": 2,
+                     *         "removed": 1,
+                     *         "values_changed": true
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketCompositionState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Нет корзины, либо в списке есть неизвестный или архивный SKU (`details.field = sku_ids`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compositionRefresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Источник состава и что изменится в следующем сборе. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
+                     *       "counts": {
+                     *         "skus": 248,
+                     *         "without_price": 3,
+                     *         "without_sales": 5
+                     *       },
+                     *       "pending": {
+                     *         "added": 2,
+                     *         "removed": 1,
+                     *         "values_changed": true
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketCompositionState"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compositionChosenSkus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Выбранные SKU. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BasketChosenSkuList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     basketsList: {
         parameters: {
             query?: {
@@ -34646,6 +35444,9 @@ export interface operations {
                      *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *           "code": "KVI",
                      *           "name": "KVI",
+                     *           "kind": "regular",
+                     *           "composition": "set",
+                     *           "set_code": "kvi",
                      *           "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *           "owner": {
                      *             "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -34774,6 +35575,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -34995,6 +35799,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -35127,6 +35934,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -35264,6 +36074,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -35392,6 +36205,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -35524,6 +36340,9 @@ export interface operations {
                      *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
                      *       "code": "KVI",
                      *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
                      *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
                      *       "owner": {
                      *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
@@ -36747,6 +37566,151 @@ export interface operations {
                 };
             };
             /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    basketSetupSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetupBasketRequest"];
+            };
+        };
+        responses: {
+            /** @description Корзина создана. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
+                     *       "code": "KVI",
+                     *       "name": "KVI",
+                     *       "kind": "regular",
+                     *       "composition": "set",
+                     *       "set_code": "kvi",
+                     *       "description": "Ключевые товары, по которым покупатель сравнивает цены",
+                     *       "owner": {
+                     *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00",
+                     *         "full_name": "Рустам Саидов"
+                     *       },
+                     *       "schedule": {
+                     *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
+                     *         "start_weekday": 1,
+                     *         "collection_days": 3,
+                     *         "collection_days_default": 3,
+                     *         "is_active": true,
+                     *         "updated_at": "2026-12-01T09:00:00.000Z"
+                     *       },
+                     *       "active_version": {
+                     *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c02",
+                     *         "version": 2,
+                     *         "valid_from": "2026-11-04",
+                     *         "sales_period_from": "2026-10-25",
+                     *         "sales_period_to": "2026-11-03",
+                     *         "items_count": 346
+                     *       },
+                     *       "competitors_count": 7,
+                     *       "stores_count": 7,
+                     *       "collectable_stores_count": 7,
+                     *       "uncollected_chains": [],
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
+                     *       "archived_at": null,
+                     *       "created_at": "2026-09-01T06:00:00.000Z",
+                     *       "updated_at": "2026-12-01T09:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Basket"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Не найдены: ответственный (`details.field = owner_id`), оператор (`operator_ids`), сеть (`places`), регион (`region_id`), маркет (`store_ids`), SKU (`sku_ids`) или наш магазин (`region_stores`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `BASKET_CODE_TAKEN` — Корзину с таким же названием создали в тот же момент — повторите запрос. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `STORE_PAIR_REGION_MISMATCH` — Опорный магазин Korzinka в другом регионе.
+             */
             422: {
                 headers: {
                     [name: string]: unknown;

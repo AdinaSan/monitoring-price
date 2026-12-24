@@ -31,6 +31,13 @@ export interface MockBasket {
   id: string;
   code: string;
   name: string;
+  /** Постоянная или разовая; не задано — постоянная. */
+  kind?: Basket["kind"];
+  /** Откуда состав; не задано — из файла. */
+  composition?: Basket["composition"];
+  setCode?: Basket["set_code"];
+  /** Свой список SKU (`composition = list`). */
+  skuIds?: string[];
   description: string | null;
   owner: Basket["owner"];
   /** Операторы корзины: делят маркеты без закреплённого оператора. */

@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BasketCompositionModule } from '../basket-composition/basket-composition.module';
 import { TasksModule } from '../tasks/tasks.module';
 import { BasketWavesController } from './basket-waves.controller';
 import { DeadlineProcessor } from './closing/deadline-processor.service';
@@ -23,7 +24,7 @@ import { WavesController } from './waves.controller';
  * (`SchedulerTickService`) запускает очередь BullMQ (модуль queue) или суперадмин вручную.
  */
 @Module({
-  imports: [TasksModule],
+  imports: [TasksModule, BasketCompositionModule],
   controllers: [WavesController, BasketWavesController],
   providers: [
     WavePlanningRepository,

@@ -5,6 +5,7 @@ import type { ActorContext } from '../../../common/http/actor-context';
 import { Clock } from '../../../common/time/clock';
 import { AuditAction, AuditEntity } from '../../audit/audit.enums';
 import { AuditService } from '../../audit/audit.service';
+import { CompositionService } from '../../basket-composition/composition.service';
 import { TaskGenerator } from '../../tasks/task-generator';
 import { WaveNotifier } from '../closing/wave-notifier';
 import { formatLocalDate } from '../schedule/local-date';
@@ -39,7 +40,7 @@ export interface GeneratedWave {
 
 /**
  * Генератор волны (BE-2.07, BE-2.08, BE-2.09). Одна транзакция:
- * волна (ссылка на активную версию — так фиксируются веса SKU) → конкуренты корзины
+ * пересборка состава по набору или списку → волна (ссылка на активную версию — так фиксируются веса SKU) → конкуренты корзины
  * в `wave_competitors` → задания по привязанным маркетам с постоянными операторами →
  * строки по составу версии → аудит. Последующие правки корзины волну не меняют (правило 5).
  *
@@ -58,6 +59,7 @@ export class WaveGenerator {
     private readonly taskGenerator: TaskGenerator,
     private readonly audit: AuditService,
     private readonly notifier: WaveNotifier,
+    private readonly composition: CompositionService,
     private readonly clock: Clock,
   ) {}
 
@@ -69,9 +71,6 @@ export class WaveGenerator {
       }
       if (basket.archived) {
         throw new DomainException(ErrorCode.BASKET_ARCHIVED);
-      }
-      if (basket.activeVersionId === null) {
-        throw new DomainException(ErrorCode.BASKET_NO_ACTIVE_VERSION);
       }
       const frozenAt = this.clock.now();
       const repeated =
@@ -91,9 +90,20 @@ export class WaveGenerator {
           rows: 0,
         };
       }
+      // Состав по набору или списку пересобирается из справочника прямо перед сбором (Q-61).
+      const rebuilt = await this.composition.refresh(
+        tx,
+        basket.id,
+        command.actor,
+      );
+      const versionId =
+        rebuilt === null ? basket.activeVersionId : rebuilt.versionId;
+      if (versionId === null) {
+        throw new DomainException(ErrorCode.BASKET_NO_ACTIVE_VERSION);
+      }
       const waveId = await this.repository.insertWave(tx, {
         basketId: basket.id,
-        versionId: basket.activeVersionId,
+        versionId,
         window: command.window,
         frozenAt,
       });
@@ -132,7 +142,7 @@ export class WaveGenerator {
       }
       const rows = await this.taskGenerator.createRows(tx, {
         id: waveId,
-        basketVersionId: basket.activeVersionId,
+        basketVersionId: versionId,
       });
       await this.audit.record(
         {
@@ -142,7 +152,7 @@ export class WaveGenerator {
           action: AuditAction.Generate,
           diff: {
             basket_id: basket.id,
-            basket_version_id: basket.activeVersionId,
+            basket_version_id: versionId,
             iso_year: command.window.isoYear,
             number: command.window.week,
             start_date: formatLocalDate(command.window.startDate),

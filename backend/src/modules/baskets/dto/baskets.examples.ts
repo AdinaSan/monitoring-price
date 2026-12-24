@@ -1,4 +1,10 @@
-import { BasketFrequency, ChainKind } from '../../../common/enums';
+import {
+  BasketComposition,
+  BasketFrequency,
+  BasketKind,
+  ChainKind,
+  SkuSet,
+} from '../../../common/enums';
 import { BasketStoreOperatorSource } from '../baskets.constants';
 
 /** Примеры для Swagger: реалистичные значения из dev-сида (KVI от 04.11.2026). */
@@ -33,6 +39,9 @@ export const BASKET_RESPONSE_EXAMPLE = {
   id: BASKET_EXAMPLE.id,
   code: 'KVI',
   name: 'KVI',
+  kind: BasketKind.Regular,
+  composition: BasketComposition.Set,
+  set_code: SkuSet.Kvi,
   description: 'Ключевые товары, по которым покупатель сравнивает цены',
   owner: BASKET_EXAMPLE.owner,
   schedule: BASKET_SCHEDULE_EXAMPLE,
