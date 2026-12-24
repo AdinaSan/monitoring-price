@@ -1,4 +1,4 @@
-import type { WidgetCategory, WidgetSize, WidgetType } from "@/shared/api";
+import type { WidgetCategory, WidgetType } from "@/shared/api";
 
 /** Вид мини-превью карточки каталога (макет Widgets: линия, столбцы, полосы, сетка). */
 export type PreviewKind = "line" | "bars" | "hbars" | "grid";
@@ -36,10 +36,3 @@ export const CATALOG_FILTERS = [
   "operators",
 ] as const satisfies readonly (WidgetCategory | "all")[];
 export type CatalogFilter = (typeof CATALOG_FILTERS)[number];
-
-/** Колонки сетки 12 с `lg`: узкий — треть, половина, во всю ширину. Ниже `lg` все во всю ширину. */
-export const SIZE_SPAN_CLASS: Readonly<Record<WidgetSize, string>> = {
-  narrow: "lg:col-span-4",
-  half: "lg:col-span-6",
-  full: "lg:col-span-12",
-};

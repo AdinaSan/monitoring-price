@@ -1723,8 +1723,8 @@
   },
   "dashboard_screen": {
     "wave_label": "{{number}}-hafta · {{period}}",
-    "week_title": "Yiğiş haftasi",
-    "week_option": "{{number}}-hafta · {{year}}",
+    "week_title": "Hafta yiğişi",
+    "week_option": "{{period}} · {{number}}-hafta",
     "week_latest": "Soʼnggi hafta",
     "collection_view": "Yiğiş körinişi",
     "by_status": "Holat",
@@ -1824,7 +1824,11 @@
     "setup_schedule": "«{{basket}}» savatida yiğiş jadvali yoqilmagan.",
     "setup_open_baskets": "Savat yaratiş",
     "setup_open_basket": "Savatni oçiş",
-    "setup_ask": "Buni superadmin sozlaydi — undan şu qadamni yakunlaşni sörang."
+    "setup_ask": "Buni superadmin sozlaydi — undan şu qadamni yakunlaşni sörang.",
+    "period_title": "Grafiklar va vidjetlar davri",
+    "trend_title": "Grafiklar davri",
+    "trend_own": "Vidjetdagidek",
+    "no_week_chosen": "Bu haftada yiğişlar yöq. Boşqa haftani tanlang."
   },
   "photos_screen": {
     "view_label": "Körinis",
@@ -1953,7 +1957,6 @@
     "tab_history": "Ötgan yiğişlar",
     "week_title": "Yiğiş haftasi",
     "week_latest": "Soʼnggi hafta",
-    "week_option": "{{number}}-hafta · {{year}}",
     "week_short": "H{{number}}",
     "wave_number": "{{number}}-hafta",
     "wave_label": "{{basket}} · {{number}}-hafta",
@@ -2013,7 +2016,6 @@
     "trend_note": "Çiziq — paritet 1,00. Çiziqdan pastda Korzinka raqobatçidan arzon.",
     "top_title": "PIga eng kuçli taʼsir qiladiganlar",
     "top_empty": "Yiğişda topilgan SKU yöq",
-    "top_note": "PIga hissasi böyiça saralangan: SKU vazni × narx oğişi. Avval röyxat boşiga qarang.",
     "report_title": "Kategoriyalar, KM va hududlar böyiça PI",
     "report_group": "Hisobot kesimi",
     "group_category": "Kategoriya",
@@ -2047,41 +2049,20 @@
     "recalc_text": "PI amaldagi formula ({{version}}-versiya) böyiça qayta hisoblanadi va yiğişning avvalgi suratini almaştiradi.",
     "recalc_done_one": "PI qayta hisoblandi: {{count}} kesim",
     "recalc_done_other": "PI qayta hisoblandi, kesimlar: {{count}}",
-    "method_title": "Narx indeksini (PI) qanday hisoblaymiz",
-    "method_lhs": "PI =",
-    "method_numerator": "Σ (Korzinka narxi × sotuv hajmi)",
-    "method_denominator": "Σ (raqobatçi narxi × sotuv hajmi)",
-    "method_note": "Savatning bitta raqobatçiga nisbatan örtaça tortilgan indeksi. SKU vazni — bizning sotuv hajmimiz: köproq sotiladigan mahsulot PIga kuçliroq taʼsir qiladi.",
-    "method_formula": "«Metrikalar va formulalar»dagi formula: {{formula}} ({{version}}-versiya)",
-    "rule_weight": "SKU vazni",
-    "rule_weight_text": "Yiğişdan oldingi 10 kun uçun butun tarmoq böyiça Korzinka sotuv hajmi, barça hududlar uçun bitta.",
-    "rule_our": "Korzinka narxi",
-    "rule_our_text": "Savat böyiça hudud dökonining çakana narxi; zonal dökonlar alohida. Bizning aksiya raqobatçinikidek hisobga olinadi.",
-    "rule_their": "Raqobatçi narxi",
-    "rule_their_text": "Tekşiruv paytidagi narx, aksiyalar bilan. «1+1» va «2+1» — bir dona uçun, bozor — «dan–gaça» örtaçasi.",
-    "rule_missing": "Raqobatçida yöq",
-    "rule_missing_text": "SKU na suratga, na maxrajga kiradi, lekin «N tadan M topildi»da qoladi.",
-    "rule_analog": "Analog va qadoq",
-    "rule_analog_text": "Narx bizning qadoqqa qayta hisoblanadi. «Faqat aniq mosliklar» analoglarni PIdan olib taşlaydi.",
-    "rule_coverage": "Qamrov",
-    "rule_coverage_text": "PI barça topilgan SKUlar böyiça hisoblanadi, çegara yöq; yonida — «N tadan M topildi».",
-    "rule_rows": "Qaysi qatorlar kiradi",
-    "rule_rows_text": "Rasmiy PI — faqat tasdiqlangan dökonlar. Narxi bizdan 2+ barobar farq qiladigan qator ofis tekşirmaguça kirmaydi.",
-    "rule_median": "Bozor medianasi",
-    "rule_median_text": "Kamida 3 raqobatçidan, bozorlar ham kiradi. Medianaga PI — xuddi şu formula böyiça.",
-    "read_lt": "Korzinka arzon: 0,91 — bizning savat raqobatçi savatining 91% iga teng",
-    "read_eq": "narxlar teng",
-    "read_gt": "Korzinka raqobatçidan qimmat",
     "awaiting_mark": "tasdiqlanmagan",
     "awaiting_aria": "PI hali hisoblanmagan: raqobatçining tasdiqlangan dökonlari yöq",
     "pending_check_few": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi.",
-    "pending_check_many": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi."
+    "pending_check_many": "Narxi bizdan 2+ barobar farq qiladigan {{count}} qator ofis tekşiruvini kutmoqda va PIga kirmadi.",
+    "awaiting_trend": "Trend «Tekşiruv»da kamida bitta dökon tasdiqlanganda paydo böladi",
+    "awaiting_top": "Röyxat «Tekşiruv»da kamida bitta dökon tasdiqlanganda paydo böladi",
+    "awaiting_text": "Rasmiy PI faqat tasdiqlangan dökonlar böyiça hisoblanadi, bu yiğişda esa ular hali yöq.",
+    "awaiting_action": "«Tekşiruv»ni oçiş",
+    "top_empty_text": "Savatdagi birorta tovar raqobatçilarda topilmadi. Boşqa hafta, savat yoki raqobatçini tanlang."
   },
   "widgets": {
     "section_title": "Mening vidjetlarim",
     "section_default": "Rolingiz uçun standart töplam",
     "customize": "Sozlaş",
-    "done": "Tayyor",
     "reset": "Tiklaş",
     "reset_title": "Standart vidjetlarni qaytarasizmi?",
     "reset_text": "Vidjetlaringiz va ularning sozlamalari rolingiz uçun standart töplam bilan almaştiriladi.",
@@ -2091,8 +2072,6 @@
     "toolbar": "«{{title}}» vidjeti bilan amallar",
     "move_up": "Yuqoriga",
     "move_down": "Pastga",
-    "size_menu": "Ölçam",
-    "settings": "Sozlamalar",
     "remove": "Olib taşlaş",
     "removed": "Vidjet olib taşlandi",
     "undo": "Qaytariş",
@@ -2203,7 +2182,13 @@
       "cell_regular": "aksiyasiz",
       "cell_none": "yiğilmagan",
       "cell_aria": "{{chain}}, {{week}}-hafta: {{state}}",
-      "episodes_more": "{{total}} tadan {{shown}} tasi körsatilgan"
+      "episodes_more": "{{total}} tadan {{shown}} tasi körsatilgan",
+      "show_all": "Hammasini körsatiş",
+      "show_less": "Kamroq körsatiş",
+      "axis_price": "Narx, söm",
+      "axis_cost": "Qiymat, söm",
+      "tick_thousand": "{{value}} ming",
+      "own_scale": "Qiymatlar juda farq qiladi, şuning uçun har bir grafikning öz şkalasi bor."
     },
     "promo_history": {
       "title": "Raqobatçilar aksiyalari",
@@ -2359,7 +2344,18 @@
         "title": "Bu hududga ruxsat yöq",
         "hint": "Sozlamalarda öz hududingizni tanlang."
       }
-    }
+    },
+    "section_menu": "Vidjetlar töplami bilan amallar",
+    "reset_menu": "Standart töplamga qaytariş",
+    "narrower": "Torroq",
+    "wider": "Kengroq",
+    "narrower_end": "Bu vidjetning eng tor ölçami",
+    "wider_end": "Vidjet allaqaçon butun kenglikda",
+    "step_to": "{{action}}: {{size}}",
+    "size_option": "Ölçam: {{size}}",
+    "row_alone": "Ölçam saqlandi. Hozir vidjet qatorda yolğiz, şuning uçun uni töliq egallaydi.",
+    "pinned": "{{period}} yiğişi biriktirilgan",
+    "pinned_unknown": "bitta yiğiş biriktirilgan"
   },
   "competitors": {
     "title": "Raqobatçilar",
@@ -2547,10 +2543,6 @@
     "open": "«{{term}}» nimani anglatadi",
     "pi_title": "PI — narx indeksi",
     "pi_text": "Savat narxlarini bizda va raqobatçida soliştiradi: tovarni qança köp sotsak, u şunça kuçli taʼsir qiladi. 1,00 — narxlar teng, 0,91 — biz 9% arzonmiz, 1,08 — 8% qimmatmiz.",
-    "anchor_title": "Tayanç dökon",
-    "anchor_text": "Hudud raqobatçilari narxi soliştiriladigan bizning dökon — agar dökonning öz juftligi bölmasa. U savatda har bir hudud uçun alohida tanlanadi.",
-    "version_title": "Savat versiyasi",
-    "version_text": "Savat tarkibi, bizning narxlar va sotuv hajmi bitta sana uçun. Yiğiş özi boşlangan versiyani eslab qoladi, şuning uçun yangi versiya ötgan yiğişlarni özgartirmaydi.",
     "draft_title": "Qoralama",
     "draft_text": "Dökon hali tekşirilmagan bölsa ham, barça kiritilgan narxlarni hisoblaydi. Hisobotlar uçun «Rasmiy»ni oling: unda faqat tasdiqlangan dökonlar bor.",
     "exact_title": "Faqat aniq mosliklar",
@@ -2560,7 +2552,15 @@
     "how_title": "Qanday hisoblanadi",
     "how_volume": "Sotuv hajmi — dökonlarimiz qança tovar sotgani. U «Narxlar va sotuvlar» faylidan, savat öz fayli bilan yuklangan bölsa — savat faylidan olinadi.",
     "how_turnover": "Aylanma = narx × sotuv hajmi. Raqobatçi uçun uning narxi va bizning hajm olinadi: xuddi şu xaridlar unda qança turardi.",
-    "how_index": "PI = bizning aylanma ÷ raqobatçi narxlaridagi aylanma. Faqat raqobatçida topilgan tovarlar hisoblanadi."
+    "how_index": "PI = bizning aylanma ÷ raqobatçi narxlaridagi aylanma. Faqat raqobatçida topilgan tovarlar hisoblanadi.",
+    "influence_title": "PIga hissa qanday hisoblanadi",
+    "influence_weight": "SKU vazni bizning sotuv hajmimizga boğliq: qança köp sotsak, u şunça yuqori. Raqobatçi narxi × bizning hajm sifatida hisoblanadi — barça topilgan tovarlar orasidagi uluş.",
+    "influence_contribution": "Hissa = vazn × bizning narxning raqobatçi narxidan farqi.",
+    "influence_formula": "PI = Σ (Korzinka narxi × hajm) ÷ Σ (raqobatçi narxi × hajm)",
+    "influence_read": "1 dan kiçik — biz arzonmiz, 1 — narxlar teng, 1 dan katta — biz qimmatmiz.",
+    "influence_order": "Röyxat eng katta hissadan kiçigiga qarab boradi: yuqoridan boşlang.",
+    "influence_formula_link": "Formula — «Metrikalar va formulalar»da",
+    "influence_help_link": "Batafsil — qöllanmada"
   },
   "basket_wizard": {
     "step_what": "Nima",
@@ -2740,5 +2740,8 @@
     "history_lead": "Tarkib, narxlar yoki sotuvlar özgarganda yangi versiya paydo böladi. Yiğiş qaysi versiya bilan yaratilganini eslab qoladi.",
     "compare_stores": "Soliştiramiz: {{stores}}",
     "where_none": "Raqobatçilar tanlanmagan"
+  },
+  "charts": {
+    "single_point": "Hozirça bitta yiğiş — grafik ikkinçisidan keyin paydo böladi"
   }
 }

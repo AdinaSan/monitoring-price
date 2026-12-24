@@ -1,14 +1,6 @@
 import { useMemo } from "react";
 import { useReviewWaves } from "@/entities/review";
-
-/** Неделя волн: ISO-год и номер (волна = ISO-неделя, Q-07). */
-export interface WeekOption {
-  isoYear: number;
-  number: number;
-}
-
-/** Ключ недели для значения выбора: `2026-49`. */
-export const weekValue = (week: WeekOption): string => `${week.isoYear}-${week.number}`;
+import { weekValue, type WeekOption } from "./week";
 
 /** Недели, в которых есть волны, новые первыми — для выбора недели на дашборде. */
 export function useWeekOptions(): { weeks: WeekOption[]; isPending: boolean } {

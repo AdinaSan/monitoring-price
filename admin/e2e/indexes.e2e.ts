@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { pick } from "./support/pick";
+import { setScenario } from "./support/scenario";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Корзина и регион мока для загрузки прошлой волны. */
@@ -7,17 +9,6 @@ const SAMARKAND = "Самаркандская обл.";
 /** Строк «сеть × регион» у KVI недели 49 в моке: 5 сетей × (2 региона + все регионы). */
 const KVI_SNAPSHOTS = 15;
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-
-/**
- * Выбор в ResponsiveSelect: на десктопе — combobox и option, на телефоне — шторка с радио
- * (короткий список) или с поиском и option (длинный список).
- */
-async function pick(page: Page, title: string, option: string) {
-  const mobile = test.info().project.name === "mobile";
-  await page.getByRole(mobile ? "button" : "combobox", { name: new RegExp(`^${title}`) }).click();
-  const choice = { name: option, exact: true };
-  await page.getByRole("option", choice).or(page.getByRole("radio", choice)).click();
-}
 
 test.describe("Индексы (AD-11.01–11.03)", () => {
   test("PI по конкурентам и корзинам, черновик, отчёты, медиана и пересчёт", async ({ page }) => {
@@ -120,5 +111,53 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await chain.click();
     await expect(page).toHaveURL(/\/settings\/competitors\?/);
     await expect(page.getByRole("button", { name: /^Сеть А/, expanded: true })).toBeVisible();
+  });
+
+  test("менеджеру в подсказке о вкладе — только инструкция, без настроек", async ({ page }) => {
+    const t = await signIn(page, ACCOUNTS.manager);
+    await page.goto("/indexes?draft=1");
+    await page.getByRole("button", { name: t("hints.influence_title"), exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: t("hints.influence_title") });
+    await dialog.getByRole("link", { name: t("hints.influence_help_link") }).click();
+    await expect(page).toHaveURL(/\/help\/indexes(\?|$)/);
+  });
+
+  test("вклад в PI: подсказка у заголовка открывается с клавиатуры, на телефоне — шторкой", async ({
+    page,
+    isMobile,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/indexes?draft=1");
+    const hint = page.getByRole("button", { name: t("hints.influence_title"), exact: true });
+    await expect(hint).toBeVisible();
+    if (isMobile) await hint.click();
+    else await hint.press("Enter");
+    const dialog = page.getByRole("dialog", { name: t("hints.influence_title") });
+    await expect(dialog.getByText(t("hints.influence_formula"))).toBeVisible();
+    await expect(
+      dialog.getByRole("link", { name: t("hints.influence_formula_link") }),
+    ).toHaveAttribute("href", "/settings/metrics");
+    await expect(
+      dialog.getByRole("link", { name: t("hints.influence_help_link") }),
+    ).toHaveAttribute("href", "/help/indexes");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test("ничего не утверждено: тренд и вклад объясняют, что ждут «Проверку»", async ({ page }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await setScenario(page, "first");
+    await page.goto("/indexes");
+    await expect(page.getByText(t("indexes.awaiting_trend"))).toBeVisible();
+    await expect(page.getByText(t("indexes.awaiting_top"))).toBeVisible();
+    await page
+      .getByRole("link", { name: t("indexes.awaiting_action") })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/review\?wave=/);
+
+    // Черновик считается сразу: за один сбор — числа, графика ещё нет.
+    await page.goto("/indexes?draft=1");
+    await expect(page.getByText(t("charts.single_point"))).toBeVisible();
   });
 });

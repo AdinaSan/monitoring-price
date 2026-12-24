@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ALL_CHAINS,
+  AwaitingApproval,
   ChainSelect,
   SourceTag,
   useIndexContributions,
@@ -12,6 +13,7 @@ import {
 import { useCanViewPurchase } from "@/entities/session";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import { ContributionsCards } from "./ContributionsCards";
+import { InfluenceHint } from "./InfluenceHint";
 import { ContributionsTable } from "./ContributionsTable";
 
 /** Сколько SKU показывать: верх списка, на который стоит смотреть в первую очередь. */
@@ -22,10 +24,18 @@ interface ContributionsCardProps {
   regionId: string | undefined;
   flags: IndexFlags;
   draft: boolean;
+  /** В сборе не утверждён ни один маркет: официального PI, а с ним и списка, ещё нет. */
+  awaiting: boolean;
 }
 
 /** «Сильнее всего влияют на PI»: SKU по модулю вклада = вес × отклонение цены. */
-export function ContributionsCard({ waveId, regionId, flags, draft }: ContributionsCardProps) {
+export function ContributionsCard({
+  waveId,
+  regionId,
+  flags,
+  draft,
+  awaiting,
+}: ContributionsCardProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const withVolume = useCanViewPurchase();
@@ -51,7 +61,15 @@ export function ContributionsCard({ waveId, regionId, flags, draft }: Contributi
       <QueryErrorState error={query.error} onRetry={() => void query.refetch()} variant="block" />
     );
   } else if (query.data.items.length === 0) {
-    body = <EmptyState icon={appIcons.searchEmpty} title={t("indexes.top_empty")} />;
+    body = awaiting ? (
+      <AwaitingApproval title={t("indexes.awaiting_top")} waveId={waveId} />
+    ) : (
+      <EmptyState
+        icon={appIcons.searchEmpty}
+        title={t("indexes.top_empty")}
+        description={t("indexes.top_empty_text")}
+      />
+    );
   } else {
     body = <View items={query.data.items} labels={labels} withVolume={withVolume} />;
   }
@@ -59,12 +77,16 @@ export function ContributionsCard({ waveId, regionId, flags, draft }: Contributi
   return (
     <Card aria-labelledby="indexes-top">
       <CardHeader>
-        <CardTitle id="indexes-top">{t("indexes.top_title")}</CardTitle>
+        <div className="mr-auto flex min-w-0 items-center gap-1">
+          <CardTitle id="indexes-top">{t("indexes.top_title")}</CardTitle>
+          <InfluenceHint />
+        </div>
         {draft ? <SourceTag kind="draft" /> : null}
-        <ChainSelect chainIds={chainIds} value={chain} onChange={setChain} labels={labels} />
+        {chainIds.length > 0 ? (
+          <ChainSelect chainIds={chainIds} value={chain} onChange={setChain} labels={labels} />
+        ) : null}
       </CardHeader>
       {body}
-      <p className="text-label text-text-secondary">{t("indexes.top_note")}</p>
     </Card>
   );
 }

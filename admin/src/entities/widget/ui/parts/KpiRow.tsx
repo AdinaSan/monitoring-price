@@ -1,5 +1,5 @@
 import { formatDelta } from "@pm/i18n";
-import { StatusTag } from "@pm/ui";
+import { cn, StatusTag } from "@pm/ui";
 import type { ReactNode } from "react";
 import { useLocale } from "@/shared/i18n";
 
@@ -12,11 +12,22 @@ export interface Kpi {
 }
 
 /** Плашки показателей «подпись / число» (макет Widgets: «Акций за 12 нед.», «Средняя скидка»). */
-export function KpiRow({ items }: { items: readonly Kpi[] }) {
+export function KpiRow({ items, wide = false }: { items: readonly Kpi[]; wide?: boolean }) {
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
+    <dl
+      className={cn(
+        "grid gap-2",
+        // Суммы длиннее процентов: «1 234 500 сум» не должно переноситься.
+        wide
+          ? "grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+          : "grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]",
+      )}
+    >
       {items.map((item) => (
-        <div key={item.key} className="flex flex-col gap-1 rounded-card bg-surface-2 p-3">
+        <div
+          key={item.key}
+          className="flex min-w-0 flex-col justify-between gap-1 rounded-card bg-surface-2 p-3"
+        >
           <dt className="text-label text-text-secondary">{item.label}</dt>
           <dd className="text-app-title tnum">{item.value}</dd>
         </div>

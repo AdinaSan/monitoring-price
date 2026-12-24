@@ -1,4 +1,10 @@
-import type { LayoutWidget, WidgetFilters, WidgetSize, WidgetType } from "@/shared/api";
+import {
+  WIDGET_SIZES,
+  type LayoutWidget,
+  type WidgetFilters,
+  type WidgetSize,
+  type WidgetType,
+} from "@/shared/api";
 
 /** Не больше виджетов на дашборде (`SaveDashboardLayout.widgets.maxItems`). */
 export const MAX_DASHBOARD_WIDGETS = 24;
@@ -60,4 +66,21 @@ export function updateWidget(
 /** Типы, которые уже стоят на дашборде (метка «На дашборде» в каталоге). */
 export function typesOnDashboard(widgets: readonly LayoutWidget[]): Set<WidgetType> {
   return new Set(widgets.map((item) => item.type));
+}
+
+export type SizeStep = "narrower" | "wider";
+
+/** Соседний размер из допустимых каталогом; у края — `null`. */
+export function stepSize(
+  sizes: readonly WidgetSize[],
+  size: WidgetSize,
+  step: SizeStep,
+): WidgetSize | null {
+  const rank = WIDGET_SIZES.indexOf(size);
+  const allowed = WIDGET_SIZES.filter((item) => sizes.includes(item));
+  const next =
+    step === "wider"
+      ? allowed.find((item) => WIDGET_SIZES.indexOf(item) > rank)
+      : allowed.findLast((item) => WIDGET_SIZES.indexOf(item) < rank);
+  return next ?? null;
 }

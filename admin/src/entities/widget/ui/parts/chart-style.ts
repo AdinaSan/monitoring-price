@@ -40,7 +40,23 @@ export function weekLabels(weeks: readonly AnalyticsWeek[], locale: Locale): str
   return weeks.map((week) => formatDate(week.starts_at, locale));
 }
 
-/** Короткая подпись оси цен: тысячи без валюты («24»). */
-export function thousandsTick(locale: Locale) {
-  return (value: number) => formatNumber(value / THOUSAND, locale);
+/** Разброс цен, с которого деления можно писать в тысячах без одинаковых подписей. */
+const THOUSANDS_FROM_SPREAD = 5 * THOUSAND;
+
+/**
+ * Подписи оси цен, одинаковые на всём графике: «100 тыс.», а когда цены почти равны — целиком («14 050»),
+ * иначе соседние деления округлились бы до одного числа.
+ */
+export function priceTicks(
+  values: readonly (number | null)[],
+  locale: Locale,
+  thousands: (value: string) => string,
+): (value: number) => string {
+  const known = values.filter((value): value is number => value !== null);
+  const spread = Math.max(...known) - Math.min(...known);
+  if (spread < THOUSANDS_FROM_SPREAD) return (value) => formatNumber(value, locale);
+  return (value) => {
+    const short = value / THOUSAND;
+    return thousands(formatNumber(short, locale, Number.isInteger(short) ? 0 : 1));
+  };
 }

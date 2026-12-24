@@ -7,6 +7,7 @@ export {
 export {
   cleanFilters,
   effectiveFilters,
+  hasPinnedWave,
   FILTER_FIELDS,
   missingRequired,
   orderedFilters,
@@ -19,14 +20,15 @@ export {
   moveWidget,
   newWidgetId,
   removeWidget,
+  stepSize,
   typesOnDashboard,
   updateWidget,
   type MoveDirection,
+  type SizeStep,
 } from "./model/layout";
 export { localizedName } from "./model/labels";
 export {
   CATALOG_FILTERS,
-  SIZE_SPAN_CLASS,
   WIDGET_REGISTRY,
   type CatalogFilter,
   type PreviewKind,
@@ -36,5 +38,6 @@ export { WidgetBody } from "./ui/WidgetBody";
 export { WidgetView } from "./ui/WidgetView";
 export { PromoEpisodes } from "./ui/parts/PromoEpisodes";
 export { choiceList } from "./model/choices";
-export { filterLine, type FilterNames } from "./model/filter-line";
+export { packRows, ROW_COLUMNS, spanClass } from "./model/row-packing";
+export { collectionPeriod, filterLine, type FilterNames } from "./model/filter-line";
 export { DEFAULT_LIMIT, DEFAULT_WEEKS } from "./model/options";

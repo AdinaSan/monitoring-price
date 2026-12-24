@@ -1,9 +1,8 @@
+import { parseWeek, WEEK_LATEST } from "@/entities/dashboard";
+
 /** Состояние экрана «Индексы» в адресной строке: ссылкой можно поделиться, «Назад» возвращает выбор. */
 export const INDEX_TABS = ["competitors", "categories", "median", "history"] as const;
 export type IndexTab = (typeof INDEX_TABS)[number];
-
-/** Последняя неделя с волнами — значение выбора недели по умолчанию. */
-export const WEEK_LATEST = "latest";
 
 export const PARAM = {
   tab: "tab",
@@ -25,23 +24,6 @@ export interface IndexParams {
   exact: boolean;
   /** Корзина для тренда, вклада, отчётов и медианы; `null` — первая корзина недели. */
   basket: string | null;
-}
-
-export interface WeekKey {
-  isoYear: number;
-  number: number;
-}
-
-const WEEK_PATTERN = /^(\d{4})-(\d{1,2})$/;
-
-export const weekValue = (week: WeekKey): string =>
-  `${String(week.isoYear)}-${String(week.number)}`;
-
-/** `2026-49` → неделя; `latest` или мусор → `null` (последняя неделя). */
-export function parseWeek(value: string): WeekKey | null {
-  const match = WEEK_PATTERN.exec(value);
-  if (!match) return null;
-  return { isoYear: Number(match[1]), number: Number(match[2]) };
 }
 
 export function readParams(params: URLSearchParams): IndexParams {

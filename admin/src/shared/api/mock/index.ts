@@ -42,6 +42,8 @@ import { createStaffHandlers } from "./staff";
 import { createIndexesMock } from "./indexes-mock";
 import { createWidgetHandlers } from "./widgets";
 
+import { withScenario } from "./scenarios";
+
 export { MOCK_LOCK_DURATION_MS, MOCK_MAX_ATTEMPTS } from "./auth";
 export { MOCK_ACCOUNTS, MOCK_PASSWORD } from "./seed";
 
@@ -74,7 +76,7 @@ function readStoredLogin(storage: MockStorage | null): string | null {
 /**
  * Мок API админки в памяти: вход (все исходы контракта), `/me`, сеансы, регионы, матрица, сотрудники офиса и операторы (список с активностью, приглашения, отвязка, журнал доступа, маркеты, статистика и календарь визитов), справочник SKU и категории, наборы, «Цены и продажи», регионы/города/конкуренты/маркеты/пары/наши магазины и их цены, параметры системы и типы промо, метрики и формулы (список, проверка, версии, сброс, предпросмотр), корзины (сроки, операторы, конкуренты, маркеты, версии, сравнение, волны) загрузки xlsx (файл с «error» в имени даёт отчёт с ошибками, с «outdated» — `IMPORT_OUTDATED`), тексты уведомлений и подписки на письма, дашборд (волна, матрица, «Требуют внимания», блокировки), фото (лента, коллаж SKU), каталог и данные виджетов, раскладка дашборда и история промо.
  * Журнал аудита (`/admin/audit`) не мокается: экрана для него пока нет. Данные сбрасываются перезагрузкой вкладки,
- * кроме признака «вошёл» (localStorage).
+ * кроме признака «вошёл» и раскладок дашборда (localStorage). Состояния «первый сбор» и «сборов нет» — `scenarios.ts`.
  */
 export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
   const delayMs = options.delayMs ?? MOCK_DELAY_MS;
@@ -105,7 +107,7 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
   const baskets = seedBaskets();
   const world = seedMonitoring(baskets, ctx.operators, ctx.now());
 
-  return {
+  const api: AdminApi = {
     ...createAuthHandlers(ctx),
     ...createSessionHandlers(ctx),
     ...createDirectoryHandlers(ctx),
@@ -144,4 +146,5 @@ export function createMockAdminApi(options: MockAdminOptions = {}): AdminApi {
     ...createIndexesMock(ctx, baskets, locations),
     ...createWidgetHandlers(ctx, { world, locations }),
   };
+  return withScenario(api, storage);
 }

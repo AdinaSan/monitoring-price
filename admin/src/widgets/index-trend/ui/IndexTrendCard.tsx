@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ALL_CHAINS,
+  AwaitingApproval,
   ChainSelect,
   SourceTag,
   useIndexLabels,
@@ -10,8 +11,9 @@ import {
   type IndexFlags,
 } from "@/entities/price-index";
 import { QueryErrorState } from "@/shared/ui";
-import { trendSeries } from "../model/trend-series";
+import { hasTrendValues, singlePoint, trendSeries } from "../model/trend-series";
 import { TrendChart } from "./TrendChart";
+import { TrendSingle } from "./TrendSingle";
 
 /** Сколько последних волн в тренде. */
 const TREND_WAVES = 12;
@@ -21,10 +23,12 @@ interface IndexTrendCardProps {
   regionId: string | undefined;
   flags: IndexFlags;
   draft: boolean;
+  /** Показанный сбор: сюда ведёт ссылка, если тренда ещё нет. */
+  waveId?: string;
 }
 
 /** «Тренд PI по волнам»: корзина × сети за последние 12 недель, включая волны из Excel. */
-export function IndexTrendCard({ basketId, regionId, flags, draft }: IndexTrendCardProps) {
+export function IndexTrendCard({ basketId, regionId, flags, draft, waveId }: IndexTrendCardProps) {
   const { t } = useTranslation();
   const [chain, setChain] = useState(ALL_CHAINS);
   const trend = useIndexTrend({
@@ -52,20 +56,33 @@ export function IndexTrendCard({ basketId, regionId, flags, draft }: IndexTrendC
     body = (
       <QueryErrorState error={trend.error} onRetry={() => void trend.refetch()} variant="block" />
     );
-  } else if (trend.data.points.length === 0) {
-    body = <EmptyState icon={appIcons.searchEmpty} title={t("indexes.trend_empty")} />;
+  } else if (!hasTrendValues(trend.data)) {
+    const awaiting = !draft && trend.data.points.length > 0 && !hasTrendValues(all.data);
+    body = awaiting ? (
+      <AwaitingApproval title={t("indexes.awaiting_trend")} waveId={waveId} />
+    ) : (
+      <EmptyState icon={appIcons.searchEmpty} title={t("indexes.trend_empty")} />
+    );
   } else {
     const { series, data } = trendSeries(trend.data, weekLabel);
+    const single = singlePoint(data);
     const imported = data.filter((point) => point.imported).map((point) => point.number);
     body = (
       <>
-        <TrendChart series={series} data={data} labels={labels} />
+        {single ? (
+          <TrendSingle series={series} point={single} labels={labels} />
+        ) : (
+          <TrendChart series={series} data={data} labels={labels} />
+        )}
         {imported.length > 0 ? (
           <p className="flex flex-wrap items-center gap-2 text-label text-text-secondary">
             <SourceTag kind="imported" />
             {t("indexes.trend_imported", { weeks: imported.join(", ") })}
           </p>
         ) : null}
+        {single ? null : (
+          <p className="text-label text-text-secondary">{t("indexes.trend_note")}</p>
+        )}
       </>
     );
   }
@@ -77,10 +94,11 @@ export function IndexTrendCard({ basketId, regionId, flags, draft }: IndexTrendC
           {t("indexes.trend_title", { basket: labels.basket(basketId) })}
         </CardTitle>
         {draft ? <SourceTag kind="draft" /> : null}
-        <ChainSelect chainIds={chainIds} value={chain} onChange={setChain} labels={labels} />
+        {chainIds.length > 0 ? (
+          <ChainSelect chainIds={chainIds} value={chain} onChange={setChain} labels={labels} />
+        ) : null}
       </CardHeader>
       {body}
-      <p className="text-label text-text-secondary">{t("indexes.trend_note")}</p>
     </Card>
   );
 }

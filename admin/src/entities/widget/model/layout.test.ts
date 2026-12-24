@@ -8,6 +8,7 @@ import {
   moveWidget,
   newWidgetId,
   removeWidget,
+  stepSize,
   updateWidget,
 } from "./layout";
 
@@ -90,5 +91,17 @@ describe("Фильтры виджета", () => {
     expect(effectiveFilters(HISTORY, { region_id: "r2" }, "r1")).toEqual({ region_id: "r2" });
     expect(effectiveFilters(REGIONS_ONLY, {}, "r1")).toEqual({});
     expect(effectiveFilters(HISTORY, {}, null)).toEqual({});
+  });
+});
+
+describe("шаг размера", () => {
+  it("идёт по допустимым размерам, у края — `null`", () => {
+    expect(stepSize(["narrow", "half", "full"], "narrow", "wider")).toBe("half");
+    expect(stepSize(["narrow", "half", "full"], "narrow", "narrower")).toBeNull();
+    expect(stepSize(["narrow", "half", "full"], "full", "wider")).toBeNull();
+  });
+  it("пропускает размер, которого у виджета нет", () => {
+    expect(stepSize(["narrow", "full"], "narrow", "wider")).toBe("full");
+    expect(stepSize(["half", "full"], "full", "narrower")).toBe("half");
   });
 });

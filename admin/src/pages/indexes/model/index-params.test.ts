@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseWeek, readParams, WEEK_LATEST, writeParams } from "./index-params";
+import { parseWeek, WEEK_LATEST } from "@/entities/dashboard";
+import { readParams, writeParams } from "./index-params";
 import { basketsOf, hasSeveralCollections, pickWave } from "./use-index-page";
 import type { IndexWave } from "@/shared/api";
 

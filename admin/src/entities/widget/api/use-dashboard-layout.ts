@@ -16,6 +16,8 @@ interface SaveContext {
   seq: number;
 }
 
+const LAYOUT_SAVE_SCOPE = "dashboard-layout";
+
 /**
  * Сохранить раскладку целиком (`PUT`) с оптимистичным обновлением: экран меняется сразу,
  * ошибка откатывает к прежней раскладке. Ответ кладём в кеш только от последнего сохранения —
@@ -25,6 +27,8 @@ export function useSaveDashboardLayout() {
   const client = useQueryClient();
   const latest = useRef(0);
   return useMutation<DashboardLayout, Error, LayoutWidget[], SaveContext>({
+    // Запросы идут по одному: «Шире» дважды подряд не сохранит на сервере промежуточный размер.
+    scope: { id: LAYOUT_SAVE_SCOPE },
     mutationFn: (widgets) => adminApi.saveDashboardLayout({ widgets }),
     onMutate: async (widgets) => {
       await client.cancelQueries({ queryKey: widgetKeys.layout });

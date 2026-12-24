@@ -3,6 +3,8 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   moveWidget,
+  packRows,
+  ROW_COLUMNS,
   removeWidget,
   updateWidget,
   useDashboardLayout,
@@ -15,6 +17,7 @@ import {
   describeError,
   type LayoutWidget,
   type WidgetCatalogItem,
+  type WidgetSize,
   type WidgetType,
 } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
@@ -55,6 +58,17 @@ export function useLayoutEditor() {
     move: (id: string, direction: MoveDirection) => commit(moveWidget(widgets, id, direction)),
     update: (id: string, patch: Partial<Pick<LayoutWidget, "size" | "filters">>) =>
       commit(updateWidget(widgets, id, patch)),
+    /** Сменить размер; если на вид ничего не изменится (виджет один в ряду) — сказать об этом. */
+    resize: (id: string, size: WidgetSize) => {
+      const next = updateWidget(widgets, id, { size });
+      const columnsOf = (list: readonly LayoutWidget[]) => packRows(list.map((item) => item.size));
+      const index = widgets.findIndex((item) => item.id === id);
+      const before = columnsOf(widgets)[index];
+      if (before === ROW_COLUMNS && columnsOf(next)[index] === ROW_COLUMNS && size !== "full") {
+        toast(t("widgets.row_alone"));
+      }
+      commit(next);
+    },
     remove: (id: string) => {
       const previous = widgets;
       commit(removeWidget(widgets, id));

@@ -1,45 +1,26 @@
-import { formatPrice } from "@pm/i18n";
 import { useTranslation } from "react-i18next";
 import { BasketLink } from "@/entities/link";
 import type { BasketCostWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { SeriesChart } from "../parts/SeriesChart";
-import { thousandsTick, weekLabels } from "../parts/chart-style";
-import { SeriesLegend } from "../parts/SeriesLegend";
+import { weekLabels } from "../parts/chart-style";
+import { TrendPanel } from "../parts/TrendPanel";
 
 /** «Стоимость корзины»: сумма корзины по неделям периода; неделя без волны корзины — разрыв. */
 export function BasketCostView({ data }: { data: BasketCostWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const baskets = data.baskets.filter((item) => item.points.some((point) => point?.cost != null));
-  const costs = (points: (typeof baskets)[number]["points"]) =>
-    points.map((point) => point?.cost ?? null);
-  const last = (values: readonly (number | null)[]) =>
-    [...values].reverse().find((value) => value !== null) ?? null;
-
   return (
-    <div className="flex flex-col gap-3">
-      <SeriesChart
-        labels={weekLabels(data.weeks, locale)}
-        series={baskets.map((item) => ({
-          key: item.basket.id,
-          name: item.basket.name,
-          values: costs(item.points),
-        }))}
-        ariaLabel={t("widgets.view.chart_basket")}
-        formatValue={(value) => formatPrice(value, locale)}
-        formatTick={thousandsTick(locale)}
-      />
-      <SeriesLegend
-        items={baskets.map((item) => {
-          const value = last(costs(item.points));
-          return {
-            key: item.basket.id,
-            name: <BasketLink basketId={item.basket.id}>{item.basket.name}</BasketLink>,
-            value: value === null ? "—" : formatPrice(value, locale),
-          };
-        })}
-      />
-    </div>
+    <TrendPanel
+      labels={weekLabels(data.weeks, locale)}
+      series={baskets.map(({ basket, points }) => ({
+        key: basket.id,
+        name: basket.name,
+        link: <BasketLink basketId={basket.id}>{basket.name}</BasketLink>,
+        values: points.map((point) => point?.cost ?? null),
+      }))}
+      ariaLabel={t("widgets.view.chart_basket")}
+      axisLabel={t("widgets.view.axis_cost")}
+    />
   );
 }

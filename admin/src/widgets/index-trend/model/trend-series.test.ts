@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { IndexTrend } from "@/shared/api";
-import { piTicks, trendSeries } from "./trend-series";
+import { piTicks, singlePoint, trendSeries, type TrendDatum } from "./trend-series";
 
 const trend: IndexTrend = {
   basket_id: "kvi",
@@ -62,5 +62,19 @@ describe("тренд PI: серии и деления оси", () => {
     const { data } = trendSeries(trend, String);
     const ticks = piTicks(data).map((value) => Number(value.toFixed(2)));
     expect(ticks).toEqual([0.9, 0.95, 1, 1.05, 1.1]);
+  });
+});
+
+describe("сколько недель с PI", () => {
+  const point = (number: number, pi: number | null): TrendDatum => ({
+    key: String(number),
+    label: String(number),
+    number,
+    imported: false,
+    values: { a: pi },
+  });
+  it("единственная неделя с PI — точка, иначе `null`", () => {
+    expect(singlePoint([point(51, null), point(52, 1.02)])?.number).toBe(52);
+    expect(singlePoint([point(51, 1), point(52, 1.02)])).toBeNull();
   });
 });

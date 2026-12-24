@@ -3,21 +3,28 @@ import { useTranslation } from "react-i18next";
 import { CompetitorLink, SkuLink } from "@/entities/link";
 import type { SkuPriceHistoryWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { trendKind } from "../../model/trend-kind";
 import { DeltaTag } from "../parts/KpiRow";
-import { SeriesChart } from "../parts/SeriesChart";
-import { thousandsTick, weekLabels } from "../parts/chart-style";
-import { SeriesLegend } from "../parts/SeriesLegend";
+import { weekLabels } from "../parts/chart-style";
+import { TrendPanel } from "../parts/TrendPanel";
 
 /** «История цены SKU»: цена по неделям в каждой сети, первая → последняя цена и изменение. */
 export function SkuPriceHistoryView({ data }: { data: SkuPriceHistoryWidget }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const series = data.series.filter((item) => item.prices.some((price) => price !== null));
-  const lead = series[0];
+  const chains = data.series.filter((item) => item.prices.some((price) => price !== null));
+  const series = chains.map(({ chain, prices }) => ({
+    key: chain.id,
+    name: chain.name,
+    link: <CompetitorLink name={chain.name} />,
+    values: prices,
+  }));
+  // За один сбор цена не меняется: «24 500 → 24 500» ничего не скажет.
+  const lead = trendKind(series) === "single" ? undefined : chains[0];
   const money = (value: number | null) => (value === null ? "—" : formatPrice(value, locale));
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex grow flex-col gap-3">
       <div className="flex flex-col gap-1">
         <span className="break-words text-body-strong">
           <SkuLink skuId={data.sku.id}>{data.sku.name}</SkuLink>
@@ -32,23 +39,11 @@ export function SkuPriceHistoryView({ data }: { data: SkuPriceHistoryWidget }) {
           </div>
         ) : null}
       </div>
-      <SeriesChart
+      <TrendPanel
         labels={weekLabels(data.weeks, locale)}
-        series={series.map((item) => ({
-          key: item.chain.id,
-          name: item.chain.name,
-          values: item.prices,
-        }))}
+        series={series}
         ariaLabel={t("widgets.view.chart_price", { sku: data.sku.name })}
-        formatValue={(value) => formatPrice(value, locale)}
-        formatTick={thousandsTick(locale)}
-      />
-      <SeriesLegend
-        items={series.map((item) => ({
-          key: item.chain.id,
-          name: <CompetitorLink name={item.chain.name} />,
-          value: money(item.last_price),
-        }))}
+        axisLabel={t("widgets.view.axis_price")}
       />
     </div>
   );

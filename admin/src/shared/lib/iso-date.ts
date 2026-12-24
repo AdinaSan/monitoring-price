@@ -63,6 +63,15 @@ export function isoWeekNumber(date: string): number {
   return Math.floor(daysBetween(newYear, thursday) / WEEK_DAYS) + 1;
 }
 
+/** 4 января всегда в первой ISO-неделе года. */
+const FIRST_WEEK_DATE = "01-04";
+
+/** Понедельник ISO-недели: `2026`, `52` → `2026-12-21`. */
+export function isoWeekStart(isoYear: number, number: number): string {
+  const inFirst = `${String(isoYear)}-${FIRST_WEEK_DATE}`;
+  return addDays(inFirst, 1 - isoWeekday(inFirst) + (number - 1) * WEEK_DAYS);
+}
+
 /** `Date` в локальных полях → `YYYY-MM-DD` (значение выбора дат календарём). */
 export function fromLocalDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");

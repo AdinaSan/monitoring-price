@@ -16,7 +16,10 @@ export function WidgetEmpty({ reason, compare, onOpenSettings }: WidgetEmptyProp
   const needsSku = key === "needs_sku";
   const action = onOpenSettings && !WAITING_REASONS.has(reason);
   return (
-    <div data-empty={key} className="flex flex-col items-center gap-2 py-6 text-center">
+    <div
+      data-empty={key}
+      className="flex grow flex-col items-center justify-center gap-2 py-6 text-center"
+    >
       <p className="text-body-strong">{t(`widgets.empty.${key}.title`)}</p>
       <p className="text-body text-text-secondary">
         {needsSku && !onOpenSettings

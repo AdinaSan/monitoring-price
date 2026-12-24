@@ -11,6 +11,14 @@ import { DashboardWidgets } from "./DashboardWidgets";
 const render = () => renderPage(<DashboardWidgets />, "/");
 const title = (type: WidgetType) => i18n.t(`widgets.${type}.title`);
 
+type User = ReturnType<typeof userEvent.setup>;
+async function openMenu(user: User, type: WidgetType) {
+  const card = await screen.findByRole("region", { name: title(type) });
+  await user.click(
+    within(card).getByRole("button", { name: i18n.t("widgets.toolbar", { title: title(type) }) }),
+  );
+}
+
 describe("«Мои виджеты» на дашборде (AD-7.01)", () => {
   it("показывает раскладку роли по умолчанию с данными виджетов", async () => {
     await signIn("r.saidov");
@@ -21,18 +29,13 @@ describe("«Мои виджеты» на дашборде (AD-7.01)", () => {
     expect(await screen.findAllByText(i18n.t("widgets.view.collected"))).not.toHaveLength(0);
   });
 
-  it("«Настроить»: сдвиг ниже сохраняет новый порядок всей раскладкой", async () => {
+  it("«⋯ → Ниже» прямо на карточке сохраняет новый порядок всей раскладкой", async () => {
     await signIn("r.saidov");
     const save = vi.spyOn(currentTestAdminApi(), "saveDashboardLayout");
     render();
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: i18n.t("widgets.customize") }));
-    const coverage = screen.getByRole("region", { name: title("wave_coverage") });
-    await user.click(
-      within(coverage).getByRole("button", {
-        name: `${i18n.t("widgets.move_down")}: ${title("wave_coverage")}`,
-      }),
-    );
+    await openMenu(user, "wave_coverage");
+    await user.click(await screen.findByRole("menuitem", { name: i18n.t("widgets.move_down") }));
     await waitFor(() => expect(save).toHaveBeenCalledOnce());
     const [body] = save.mock.calls[0] ?? [];
     expect(body?.widgets.slice(0, 2).map((item) => item.type)).toEqual([
@@ -41,22 +44,55 @@ describe("«Мои виджеты» на дашборде (AD-7.01)", () => {
     ]);
   });
 
+  it("«Шире» меняет размер до предела; у края кнопка выключена и объясняет почему", async () => {
+    await signIn("r.saidov");
+    render();
+    const user = userEvent.setup();
+    const card = await screen.findByRole("region", { name: title("wave_coverage") });
+    const step = (key: "narrower" | "wider") =>
+      within(card).getByRole("button", {
+        name: `${i18n.t(`widgets.${key}`)}: ${title("wave_coverage")}`,
+      });
+    expect(card).toHaveAttribute("data-size", "narrow");
+    expect(step("narrower")).toBeDisabled();
+    expect(step("narrower")).toHaveAttribute("title", i18n.t("widgets.narrower_end"));
+    await user.click(step("wider"));
+    expect(card).toHaveAttribute("data-size", "half");
+    await user.click(step("wider"));
+    expect(card).toHaveAttribute("data-size", "full");
+    expect(step("wider")).toBeDisabled();
+    expect(step("wider")).toHaveAttribute("title", i18n.t("widgets.wider_end"));
+    expect(step("narrower")).toHaveFocus();
+  });
+
   it("«Убрать» убирает виджет, «Сбросить» возвращает раскладку роли", async () => {
     await signIn("r.saidov");
     render();
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: i18n.t("widgets.customize") }));
-    await user.click(
-      screen.getByRole("button", {
-        name: `${i18n.t("widgets.remove")}: ${title("wave_coverage")}`,
-      }),
-    );
+    await openMenu(user, "wave_coverage");
+    await user.click(await screen.findByRole("menuitem", { name: i18n.t("widgets.remove") }));
     await waitFor(() =>
       expect(screen.queryByRole("region", { name: title("wave_coverage") })).toBeNull(),
     );
-    await user.click(await screen.findByRole("button", { name: i18n.t("widgets.reset") }));
+    await user.click(await screen.findByRole("button", { name: i18n.t("widgets.section_menu") }));
+    await user.click(await screen.findByRole("menuitem", { name: i18n.t("widgets.reset_menu") }));
     const dialog = await screen.findByRole("alertdialog");
     await user.click(within(dialog).getByRole("button", { name: i18n.t("widgets.reset") }));
     expect(await screen.findByRole("region", { name: title("wave_coverage") })).toBeInTheDocument();
+  });
+
+  it("закреплённый сбор — пометка на карточке", async () => {
+    await signIn("r.saidov");
+    const api = currentTestAdminApi();
+    const layout = await api.getDashboardLayout();
+    const wave = (await api.listWaves({ page: 1, page_size: 1 })).items[0];
+    await api.saveDashboardLayout({
+      widgets: layout.widgets.map((item) =>
+        item.type === "wave_coverage" ? { ...item, filters: { wave_id: wave?.id } } : item,
+      ),
+    });
+    render();
+    const card = await screen.findByRole("region", { name: title("wave_coverage") });
+    expect(await within(card).findByText(/^закреплён сбор .*\d/)).toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openAnalytics } from "./support/dashboard";
+import { pick } from "./support/pick";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Адрес «Проверки» с открытым маркетом. */
@@ -91,5 +92,27 @@ test.describe("Дашборд (AD-5.06)", () => {
     await openAnalytics(page, t);
     await page.getByRole("link", { name: "KVI", exact: true }).first().click();
     await expect(page).toHaveURL(/\/settings\/baskets\/[\w-]+/);
+  });
+
+  test("период сверху: неделя и длина графиков меняют строки виджетов и остаются в адресе", async ({
+    page,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/");
+    await openAnalytics(page, t);
+    const line = (type: "wave_coverage" | "basket_cost") =>
+      page
+        .getByRole("region", { name: t(`widgets.${type}.title`), exact: true })
+        .locator("[data-filter-line]");
+    await pick(page, t("dashboard_screen.week_title"), /неделя 48/);
+    await expect(page).toHaveURL(/week=2026-48/);
+    await expect(line("wave_coverage")).toContainText("ноя");
+
+    await pick(page, t("dashboard_screen.trend_title"), t("widgets.line.weeks", { count: 26 }));
+    await expect(page).toHaveURL(/trend=26/);
+    await expect(line("basket_cost")).toContainText(t("widgets.line.weeks", { count: 26 }));
+
+    await page.reload();
+    await expect(line("basket_cost")).toContainText(t("widgets.line.weeks", { count: 26 }));
   });
 });

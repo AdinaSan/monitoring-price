@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n";
 import { categoryLabel } from "../../model/labels";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
+import { ScrollList } from "../parts/ScrollList";
 
 const DELTA_DIGITS = 1;
 
@@ -17,24 +18,27 @@ export function TopRisersView({ data }: { data: TopRisersWidget }) {
   const money = (value: number | null) => (value === null ? "—" : formatPrice(value, locale));
 
   return (
-    <div className="flex flex-col gap-3">
-      <HBarList
-        label={t("widgets.top_risers.title")}
-        items={data.items.map((item) => ({
-          key: item.sku.id,
-          label: <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>,
-          meta: `${categoryLabel(item.category, locale, t("widgets.view.no_category"))} · ${money(item.previous_price)} → ${money(item.current_price)}`,
-          value:
-            item.change_percent === null
-              ? "—"
-              : formatDelta(item.change_percent, locale, {
-                  unit: "percent",
-                  fractionDigits: DELTA_DIGITS,
-                }),
-          ratio: ratioOf(item.change_percent, changes),
-          tone: (item.change_percent ?? 0) >= 0 ? "up" : "down",
-        }))}
-      />
+    <div className="flex grow flex-col gap-3">
+      <ScrollList label={t("widgets.top_risers.title")}>
+        <HBarList
+          label={t("widgets.top_risers.title")}
+          items={data.items.map((item) => ({
+            key: item.sku.id,
+            label: <SkuLink skuId={item.sku.id}>{item.sku.name}</SkuLink>,
+            title: item.sku.name,
+            meta: `${categoryLabel(item.category, locale, t("widgets.view.no_category"))} · ${money(item.previous_price)} → ${money(item.current_price)}`,
+            value:
+              item.change_percent === null
+                ? "—"
+                : formatDelta(item.change_percent, locale, {
+                    unit: "percent",
+                    fractionDigits: DELTA_DIGITS,
+                  }),
+            ratio: ratioOf(item.change_percent, changes),
+            tone: (item.change_percent ?? 0) >= 0 ? "up" : "down",
+          }))}
+        />
+      </ScrollList>
     </div>
   );
 }

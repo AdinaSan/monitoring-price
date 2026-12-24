@@ -1,13 +1,13 @@
 import type { SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { useBaskets } from "@/entities/basket";
-import { useWeekOptions } from "@/entities/dashboard";
+import { useWeekLabel, useWeekOptions, weekValue } from "@/entities/dashboard";
 import { useChains } from "@/entities/location";
 import { regionSelectOption, useRegions } from "@/entities/region";
 import { localizedName, useWidgetData } from "@/entities/widget";
 import type { WidgetFilters } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { LOOKUP_PAGE_SIZE, UNSET, weekKey } from "../../model/options";
+import { LOOKUP_PAGE_SIZE, UNSET } from "../../model/options";
 import { SelectFilter } from "./SelectFilter";
 import { searchKeywords } from "@/shared/lib/search-keywords";
 
@@ -119,19 +119,20 @@ export function CategoryFilter({ value, onChange }: FilterFieldProps) {
 export function WaveFilter({ value, onChange }: FilterFieldProps) {
   const { t } = useTranslation();
   const { weeks } = useWeekOptions();
+  const weekLabel = useWeekLabel();
   const options: SelectOption[] = [
     { value: UNSET, label: t("widgets.option.latest_wave") },
     ...weeks.map((week) => ({
-      value: weekKey(week.isoYear, week.number),
-      label: t("dashboard_screen.week_option", { number: week.number, year: week.isoYear }),
+      value: weekValue(week),
+      label: weekLabel(week),
     })),
   ];
   const current =
     value.iso_year !== undefined && value.number !== undefined
-      ? weekKey(value.iso_year, value.number)
+      ? weekValue({ isoYear: value.iso_year, number: value.number })
       : UNSET;
   const select = (next: string) => {
-    const week = weeks.find((item) => weekKey(item.isoYear, item.number) === next);
+    const week = weeks.find((item) => weekValue(item) === next);
     onChange({ ...value, wave_id: undefined, iso_year: week?.isoYear, number: week?.number });
   };
   return (

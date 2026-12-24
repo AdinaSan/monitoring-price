@@ -1723,8 +1723,8 @@
   },
   "dashboard_screen": {
     "wave_label": "Week {{number}} · {{period}}",
-    "week_title": "Collection week",
-    "week_option": "Week {{number}} · {{year}}",
+    "week_title": "Collection for the week",
+    "week_option": "{{period}} · week {{number}}",
     "week_latest": "Latest week",
     "collection_view": "Collection view",
     "by_status": "Status",
@@ -1824,7 +1824,11 @@
     "setup_schedule": "Basket “{{basket}}” has no collection schedule turned on.",
     "setup_open_baskets": "Create a basket",
     "setup_open_basket": "Open the basket",
-    "setup_ask": "A superadmin sets this up — ask them to finish this step."
+    "setup_ask": "A superadmin sets this up — ask them to finish this step.",
+    "period_title": "Period of charts and widgets",
+    "trend_title": "Chart period",
+    "trend_own": "As in the widget",
+    "no_week_chosen": "There were no collections this week. Choose another week."
   },
   "photos_screen": {
     "view_label": "View",
@@ -1953,7 +1957,6 @@
     "tab_history": "Past collections",
     "week_title": "Collection week",
     "week_latest": "Latest week",
-    "week_option": "Week {{number}} · {{year}}",
     "week_short": "W{{number}}",
     "wave_number": "Week {{number}}",
     "wave_label": "{{basket}} · week {{number}}",
@@ -2013,7 +2016,6 @@
     "trend_note": "The line is parity, 1.00. Below it Korzinka is cheaper than the competitor.",
     "top_title": "Biggest drivers of the PI",
     "top_empty": "No SKUs were found in this collection",
-    "top_note": "Sorted by contribution to the PI: SKU weight × price gap. Look at the top of the list first.",
     "report_title": "PI by category, KM and region",
     "report_group": "Report breakdown",
     "group_category": "Category",
@@ -2047,41 +2049,20 @@
     "recalc_text": "The PI is recalculated with the current formula (version {{version}}) and replaces the collection’s previous snapshot.",
     "recalc_done_one": "PI recalculated: {{count}} breakdown",
     "recalc_done_other": "PI recalculated: {{count}} breakdowns",
-    "method_title": "How we calculate the price index (PI)",
-    "method_lhs": "PI =",
-    "method_numerator": "Σ (Korzinka price × sales volume)",
-    "method_denominator": "Σ (competitor price × sales volume)",
-    "method_note": "A weighted index of the basket against one competitor. Each SKU is weighted by our sales volume: items that sell more move the PI more.",
-    "method_formula": "Formula from Metrics and formulas: {{formula}} (version {{version}})",
-    "rule_weight": "SKU weight",
-    "rule_weight_text": "Korzinka sales volume across the chain for the 10 days before the collection, one for all regions.",
-    "rule_our": "Korzinka price",
-    "rule_our_text": "The regional store’s retail price for the basket; zonal stores separately. Our promo counts the same way as the competitor’s.",
-    "rule_their": "Competitor price",
-    "rule_their_text": "The price at the time of the check, promos included. “1+1” and “2+1” per item, bazaars use the middle of the range.",
-    "rule_missing": "Not at competitor",
-    "rule_missing_text": "The SKU is left out of both sums but stays in “N of M found”.",
-    "rule_analog": "Substitute and pack size",
-    "rule_analog_text": "The price is converted to our pack size. “Exact matches only” removes substitutes from the PI.",
-    "rule_coverage": "Coverage",
-    "rule_coverage_text": "The PI uses every SKU found, with no threshold; “N of M found” is shown next to it.",
-    "rule_rows": "Which rows count",
-    "rule_rows_text": "The official PI uses approved stores only. A price 2+ times away from ours stays out until the office checks it.",
-    "rule_median": "Market median",
-    "rule_median_text": "Needs at least 3 competitors, bazaars included. The PI to median uses the same formula.",
-    "read_lt": "Korzinka is cheaper: 0.91 means our basket costs 91% of the competitor’s",
-    "read_eq": "prices are equal",
-    "read_gt": "Korzinka is pricier than the competitor",
     "awaiting_mark": "not approved",
     "awaiting_aria": "PI is not calculated yet: the competitor has no approved stores",
     "pending_check_few": "{{count}} rows priced 2+ times away from ours are waiting for an office check and are not in the PI.",
-    "pending_check_many": "{{count}} rows priced 2+ times away from ours are waiting for an office check and are not in the PI."
+    "pending_check_many": "{{count}} rows priced 2+ times away from ours are waiting for an office check and are not in the PI.",
+    "awaiting_trend": "The trend will appear once at least one store is approved in “Review”",
+    "awaiting_top": "The list will appear once at least one store is approved in “Review”",
+    "awaiting_text": "The official PI counts approved stores only, and this collection has none yet.",
+    "awaiting_action": "Open “Review”",
+    "top_empty_text": "No basket item was found at competitors. Choose another week, basket or competitor."
   },
   "widgets": {
     "section_title": "My widgets",
     "section_default": "Default set for your role",
     "customize": "Customize",
-    "done": "Done",
     "reset": "Reset",
     "reset_title": "Restore default widgets?",
     "reset_text": "Your widgets and their settings will be replaced with the default set for your role.",
@@ -2091,8 +2072,6 @@
     "toolbar": "Actions for the “{{title}}” widget",
     "move_up": "Move up",
     "move_down": "Move down",
-    "size_menu": "Size",
-    "settings": "Settings",
     "remove": "Remove",
     "removed": "Widget removed",
     "undo": "Undo",
@@ -2203,7 +2182,13 @@
       "cell_regular": "no promo",
       "cell_none": "not collected",
       "cell_aria": "{{chain}}, week {{week}}: {{state}}",
-      "episodes_more": "Showing {{shown}} of {{total}}"
+      "episodes_more": "Showing {{shown}} of {{total}}",
+      "show_all": "Show all",
+      "show_less": "Show less",
+      "axis_price": "Price, UZS",
+      "axis_cost": "Cost, UZS",
+      "tick_thousand": "{{value}}k",
+      "own_scale": "The values differ a lot, so each chart has its own scale."
     },
     "promo_history": {
       "title": "Competitor promos",
@@ -2359,7 +2344,18 @@
         "title": "No access to this region",
         "hint": "Choose your own region in the settings."
       }
-    }
+    },
+    "section_menu": "Widget set actions",
+    "reset_menu": "Reset to the default set",
+    "narrower": "Narrower",
+    "wider": "Wider",
+    "narrower_end": "This is the narrowest size",
+    "wider_end": "The widget is already full width",
+    "step_to": "{{action}}: {{size}}",
+    "size_option": "Size: {{size}}",
+    "row_alone": "Size saved. The widget is alone in its row now, so it fills the row.",
+    "pinned": "pinned to the collection {{period}}",
+    "pinned_unknown": "pinned to one collection"
   },
   "competitors": {
     "title": "Competitors",
@@ -2547,10 +2543,6 @@
     "open": "What “{{term}}” means",
     "pi_title": "PI — price index",
     "pi_text": "Compares basket prices at our stores and at a competitor: the more we sell of an item, the more it counts. 1.00 means equal prices, 0.91 means we are 9% cheaper, 1.08 means 8% pricier.",
-    "anchor_title": "Anchor store",
-    "anchor_text": "Our store whose prices the region’s competitors are compared with when a store has no paired store of its own. It is chosen in the basket, separately for each region.",
-    "version_title": "Basket version",
-    "version_text": "The basket items, our prices and sales volume on one date. A collection keeps the version it started with, so a new version does not change past collections.",
     "draft_title": "Draft",
     "draft_text": "Counts every price entered, even if the store is not reviewed yet. Use “Official” for reports: it only includes approved stores.",
     "exact_title": "Exact matches only",
@@ -2560,7 +2552,15 @@
     "how_title": "How it is calculated",
     "how_volume": "Sales volume is how much of the item our stores sold. It comes from the “Prices and sales” file or, if the basket was loaded from its own file, from the basket file.",
     "how_turnover": "Turnover = price × sales volume. For a competitor we take its price and our volume: what the same purchases would cost there.",
-    "how_index": "PI = our turnover ÷ turnover at the competitor’s prices. Only items found at the competitor count."
+    "how_index": "PI = our turnover ÷ turnover at the competitor’s prices. Only items found at the competitor count.",
+    "influence_title": "How the contribution to PI is calculated",
+    "influence_weight": "SKU weight depends on our sales volume: the more we sell, the higher it is. It is competitor price × our volume, as a share of all items found.",
+    "influence_contribution": "Contribution = weight × how far our price is from the competitor’s.",
+    "influence_formula": "PI = Σ (Korzinka price × volume) ÷ Σ (competitor price × volume)",
+    "influence_read": "Below 1 we are cheaper, 1 means equal prices, above 1 we are pricier.",
+    "influence_order": "The list goes from the largest contribution down: start at the top.",
+    "influence_formula_link": "The formula is in “Metrics and formulas”",
+    "influence_help_link": "More in the guide"
   },
   "basket_wizard": {
     "step_what": "What",
@@ -2740,5 +2740,8 @@
     "history_lead": "A new version appears when the contents, prices or sales change. A collection keeps the version it was created with.",
     "compare_stores": "Compared with: {{stores}}",
     "where_none": "No competitors chosen"
+  },
+  "charts": {
+    "single_point": "One collection so far — the chart will appear after the second one"
   }
 }

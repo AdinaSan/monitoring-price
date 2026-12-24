@@ -9,7 +9,3 @@ export const LIMIT_OPTIONS = [5, 10, 20] as const;
 
 /** Сколько сетей и корзин подгружаем в выбор (справочники небольшие). */
 export const LOOKUP_PAGE_SIZE = 100;
-
-/** Ключ недели волн для значения выбора: `2026-49`. */
-export const weekKey = (isoYear: number, number: number): string =>
-  `${String(isoYear)}-${String(number)}`;

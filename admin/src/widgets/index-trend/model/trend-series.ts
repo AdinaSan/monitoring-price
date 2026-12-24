@@ -76,3 +76,16 @@ export function piTicks(data: readonly TrendDatum[]): number[] {
   for (let step = low; step <= high; step += 1) ticks.push(step * TICK_STEP);
   return ticks;
 }
+
+/** Есть ли в ответе хоть один посчитанный PI: недели без него дали бы пустые оси. */
+export function hasTrendValues(trend: Pick<IndexTrend, "items"> | undefined): boolean {
+  return trend?.items.some((item) => item.pi !== null) ?? false;
+}
+
+/** Единственная неделя с PI — вместо графика показываем её числами; недель больше — `null`. */
+export function singlePoint(data: readonly TrendDatum[]): TrendDatum | null {
+  const filled = data.filter((point) =>
+    Object.values(point.values).some((value) => value !== null),
+  );
+  return filled.length === 1 ? (filled[0] ?? null) : null;
+}

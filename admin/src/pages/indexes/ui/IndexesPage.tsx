@@ -1,11 +1,10 @@
 import { Banner, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { SourceTag, useIndexLabels } from "@/entities/price-index";
+import { isAwaitingApproval, SourceTag, useIndexLabels } from "@/entities/price-index";
 import { PageTitle, RowsSkeleton } from "@/shared/ui";
 import { BasketIndexesCard } from "@/widgets/basket-indexes";
 import { HistoryWavesCard } from "@/widgets/history-waves";
 import { ContributionsCard } from "@/widgets/index-contributions";
-import { IndexMethodCard } from "@/widgets/index-method";
 import { IndexReportCard } from "@/widgets/index-report";
 import { IndexTrendCard } from "@/widgets/index-trend";
 import { MarketMedianCard } from "@/widgets/market-median";
@@ -68,13 +67,15 @@ export function IndexesPage() {
               regionId={regionId}
               flags={flags}
               draft={params.draft}
+              waveId={wave?.source === "collected" ? wave.id : undefined}
             />
           ) : null}
-          {waveProps ? <ContributionsCard {...waveProps} /> : null}
-          <IndexMethodCard
-            formula={indexes.data?.formula ?? null}
-            version={indexes.data?.formula_version ?? null}
-          />
+          {waveProps ? (
+            <ContributionsCard
+              {...waveProps}
+              awaiting={isAwaitingApproval(indexes.data, basketId)}
+            />
+          ) : null}
         </TabsContent>
         <TabsContent value="categories">
           {waveProps ? <IndexReportCard {...waveProps} /> : <NoWave pending={indexes.isPending} />}

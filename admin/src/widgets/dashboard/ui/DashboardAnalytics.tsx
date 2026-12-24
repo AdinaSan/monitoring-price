@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAnalyticsOpen } from "../model/use-analytics-open";
 import { AnalyticsCharts } from "./AnalyticsCharts";
+import { PeriodBar } from "./PeriodBar";
 
 /**
  * «Графики и виджеты»: вся аналитика дашборда в одной секции, свёрнутой по умолчанию. Свёрнутая ничего
- * не запрашивает. `children` — виджеты сотрудника.
+ * не запрашивает. Сверху — период, общий для графиков и виджетов; `children` — виджеты сотрудника.
  */
 export function DashboardAnalytics({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -25,7 +26,8 @@ export function DashboardAnalytics({ children }: { children: ReactNode }) {
         </h2>
         <p className="text-body text-text-secondary">{t("dashboard_screen.analytics_hint")}</p>
       </div>
-      <CollapsibleContent className="flex flex-col gap-8">
+      <CollapsibleContent className="flex flex-col gap-6">
+        <PeriodBar />
         <AnalyticsCharts />
         {children}
       </CollapsibleContent>

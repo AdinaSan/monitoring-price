@@ -7,6 +7,7 @@ import { useLocale } from "@/shared/i18n";
 import { localizedName } from "../../model/labels";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
+import { ScrollList } from "../parts/ScrollList";
 
 const SECONDS_PER_MINUTE = 60;
 
@@ -18,40 +19,43 @@ export function OperatorVisitsView({ data }: { data: OperatorVisitsWidget }) {
   const time = (minutes: number) => formatDuration(minutes * SECONDS_PER_MINUTE, locale);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex grow flex-col gap-4">
       <span className="text-kpi tnum">
         {t("widgets.view.visits_total", { count: formatNumber(data.total_visits, locale) })}
       </span>
-      <HBarList
-        label={t("widgets.operator_visits.title")}
-        items={data.stores.map((item) => ({
-          key: item.store.id,
-          label: (
-            <>
-              {item.chain.name} · <CompetitorLink name={item.store.name} />
-            </>
-          ),
-          meta: t("widgets.view.visit_line", {
-            operators: item.operators,
-            time: time(item.minutes),
-          }),
-          value: formatNumber(item.visits, locale),
-          ratio: ratioOf(item.visits, visits),
-          tone: "chart2",
-        }))}
-      />
-      {data.regions.length > 1 ? (
-        <GroupList aria-label={t("widgets.filter.region_id")}>
-          {data.regions.map((item) => (
-            <GroupListItem
-              key={item.region.id}
-              title={localizedName(item.region, locale)}
-              meta={`${t("widgets.view.stores", { count: item.stores })} · ${time(item.minutes)}`}
-              value={formatNumber(item.visits, locale)}
-            />
-          ))}
-        </GroupList>
-      ) : null}
+      <ScrollList label={t("widgets.operator_visits.title")}>
+        <HBarList
+          label={t("widgets.operator_visits.title")}
+          items={data.stores.map((item) => ({
+            key: item.store.id,
+            label: (
+              <>
+                {item.chain.name} · <CompetitorLink name={item.store.name} />
+              </>
+            ),
+            title: `${item.chain.name} · ${item.store.name}`,
+            meta: t("widgets.view.visit_line", {
+              operators: item.operators,
+              time: time(item.minutes),
+            }),
+            value: formatNumber(item.visits, locale),
+            ratio: ratioOf(item.visits, visits),
+            tone: "chart2",
+          }))}
+        />
+        {data.regions.length > 1 ? (
+          <GroupList aria-label={t("widgets.filter.region_id")}>
+            {data.regions.map((item) => (
+              <GroupListItem
+                key={item.region.id}
+                title={localizedName(item.region, locale)}
+                meta={`${t("widgets.view.stores", { count: item.stores })} · ${time(item.minutes)}`}
+                value={formatNumber(item.visits, locale)}
+              />
+            ))}
+          </GroupList>
+        ) : null}
+      </ScrollList>
     </div>
   );
 }

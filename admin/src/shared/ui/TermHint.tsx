@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { InfoHint } from "./InfoHint";
 
 /** Слова, которые объясняем на месте; тексты — `hints.<слово>_title` и `hints.<слово>_text`. */
-export type HintTerm = "pi" | "anchor" | "version" | "draft" | "exact" | "median";
+export type HintTerm = "pi" | "draft" | "exact" | "median";
 
 /** Подсказка к термину: одно объяснение на все экраны. */
 export function TermHint({ term }: { term: HintTerm }) {

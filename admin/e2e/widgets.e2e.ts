@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { TFunction } from "i18next";
+import { LAYOUTS_STORAGE_KEY } from "../src/shared/api/mock/widgets-layouts";
 import { openAnalytics } from "./support/dashboard";
 import { ACCOUNTS, signIn } from "./support/session";
 
@@ -87,39 +88,86 @@ test.describe("Каталог виджетов и настраиваемый д�
     ).toBeVisible();
   });
 
-  test("настроить: размер, порядок, убрать и сбросить", async ({ page, isMobile }) => {
+  test("на карточке: шире и уже, ряд перестраивается, размер переживает перезагрузку", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "на телефоне виджеты во всю ширину, размер меняется в меню");
     const t = await signIn(page, ACCOUNTS.superadmin);
     await page.goto("/");
     await openAnalytics(page, t);
     const coverage = widget(page, t, "wave_coverage");
-    await expect(coverage).toHaveAttribute("data-size", "narrow");
-    await page.getByRole("button", { name: t("widgets.customize") }).click();
+    const regions = widget(page, t, "region_comparison");
+    // Треть и половина ряда вместе занимают его целиком: 5 + 7 колонок.
+    await expect(coverage).toHaveAttribute("data-columns", "5");
+    await expect(regions).toHaveAttribute("data-columns", "7");
+    await expect(async () => {
+      const [left, right] = [await coverage.boundingBox(), await regions.boundingBox()];
+      expect(left?.y).toBe(right?.y);
+      expect(left?.height).toBe(right?.height);
+    }).toPass();
 
-    const coverageTitle = t("widgets.wave_coverage.title");
-    await page.getByRole("button", { name: `${t("widgets.size_menu")}: ${coverageTitle}` }).click();
-    await page
-      .getByRole(isMobile ? "button" : "menuitem", { name: t("widgets.size.full") })
-      .click();
+    const wider = coverage.getByRole("button", {
+      name: `${t("widgets.wider")}: ${t("widgets.wave_coverage.title")}`,
+    });
+    await coverage.hover();
+    await wider.click();
+    await expect(coverage).toHaveAttribute("data-columns", "6");
+    await wider.click();
+    await expect(coverage).toHaveAttribute("data-size", "full");
+    await expect(wider).toBeDisabled();
+    // «Ход сбора» занял ряд, «Сравнение регионов» встало в пару со следующим виджетом.
+    await expect(regions).toHaveAttribute("data-columns", "6");
+
+    // Экран меняется сразу, а сохранение ещё идёт — перезагружаем, когда раскладка записана.
+    await expect
+      .poll(() => page.evaluate((key) => localStorage.getItem(key), LAYOUTS_STORAGE_KEY))
+      .toMatch(/"wave_coverage","size":"full"/);
+    await page.reload();
+    await expect(coverage).toHaveAttribute("data-size", "full");
+  });
+
+  test("меню карточки: размер, порядок, убрать; сброс — в меню набора", async ({
+    page,
+    isMobile,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/");
+    await openAnalytics(page, t);
+    const coverage = widget(page, t, "wave_coverage");
+    const title = t("widgets.wave_coverage.title");
+    const choose = async (menu: string, item: string) => {
+      await page.getByRole("button", { name: menu, exact: true }).click();
+      await page.getByRole(isMobile ? "button" : "menuitem", { name: item, exact: true }).click();
+    };
+    const card = t("widgets.toolbar", { title });
+    await expect(coverage).toHaveAttribute("data-size", "narrow");
+
+    await choose(
+      card,
+      t("widgets.size_option", { size: t("widgets.size.full").toLocaleLowerCase() }),
+    );
     await expect(coverage).toHaveAttribute("data-size", "full");
 
-    await page.getByRole("button", { name: `${t("widgets.move_down")}: ${coverageTitle}` }).click();
-    await expect(dashboardWidgets(page).nth(1)).toHaveAttribute("aria-label", coverageTitle);
-    await expect(dashboardWidgets(page).first()).toHaveAttribute(
-      "aria-label",
-      t("widgets.region_comparison.title"),
-    );
+    await choose(card, t("widgets.move_down"));
+    await expect(dashboardWidgets(page).nth(1)).toHaveAttribute("aria-label", title);
 
-    await page.getByRole("button", { name: `${t("widgets.remove")}: ${coverageTitle}` }).click();
+    await choose(card, t("widgets.customize"));
+    const settings = page.getByRole("dialog");
+    await expect(settings).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(settings).toHaveCount(0);
+
+    await choose(card, t("widgets.remove"));
     await expect(coverage).toHaveCount(0);
     await expect(page.getByText(t("widgets.removed"))).toBeVisible();
 
-    await page.getByRole("button", { name: t("widgets.reset"), exact: true }).click();
+    await choose(t("widgets.section_menu"), t("widgets.reset_menu"));
     await page
       .getByRole("alertdialog")
       .getByRole("button", { name: t("widgets.reset"), exact: true })
       .click();
-    await expect(coverage).toBeVisible();
     await expect(coverage).toHaveAttribute("data-size", "narrow");
-    await expect(dashboardWidgets(page).first()).toHaveAttribute("aria-label", coverageTitle);
+    await expect(dashboardWidgets(page).first()).toHaveAttribute("aria-label", title);
   });
 });

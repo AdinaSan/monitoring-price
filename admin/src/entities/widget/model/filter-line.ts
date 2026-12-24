@@ -1,5 +1,6 @@
 import type { Locale } from "@pm/i18n";
 import type { TFunction } from "i18next";
+import { weekPeriod } from "@/entities/dashboard";
 import type { WidgetCatalogItem, WidgetData, WidgetFilters } from "@/shared/api";
 import { wavePeriod } from "@/shared/lib/format-values";
 import { supportsFilter } from "./filters";
@@ -19,18 +20,37 @@ interface FilterLineInput {
   filters: WidgetFilters;
   data: WidgetData | undefined;
   names: FilterNames;
+  /** Сбор закреплён в настройках — о нём отдельная пометка, в строке не повторяем. */
+  pinned?: boolean;
   t: TFunction;
   locale: Locale;
 }
 
 const SEPARATOR = " · ";
 
-/** Сбор показываем датами того, что реально пришло; до ответа — «последний сбор». */
-function collection({ filters, data, t, locale }: FilterLineInput): string | undefined {
+/** Даты сбора: того, что реально пришло, а пока ответа нет или он за другую неделю — выбранной недели. */
+export function collectionPeriod(
+  filters: WidgetFilters,
+  data: WidgetData | undefined,
+  locale: Locale,
+): string | undefined {
+  const { iso_year: isoYear, number } = filters;
   const wave = data && "wave" in data ? data.wave : undefined;
-  if (wave?.starts_at && wave.ends_at) return wavePeriod(wave.starts_at, wave.ends_at, locale);
-  const chosen = filters.wave_id !== undefined || filters.iso_year !== undefined;
-  return chosen || wave === null ? undefined : t("widgets.line.latest");
+  const requested = isoYear === undefined || (wave?.iso_year === isoYear && wave.number === number);
+  if (requested && wave?.starts_at && wave.ends_at) {
+    return wavePeriod(wave.starts_at, wave.ends_at, locale);
+  }
+  return isoYear === undefined || number === undefined
+    ? undefined
+    : weekPeriod({ isoYear, number }, locale);
+}
+
+/** Сбор — датами; до ответа, если неделя не выбрана, — «последний сбор». */
+function collection({ filters, data, t, locale }: FilterLineInput): string | undefined {
+  const period = collectionPeriod(filters, data, locale);
+  if (period) return period;
+  const noWave = data && "wave" in data && data.wave === null;
+  return filters.wave_id !== undefined || noWave ? undefined : t("widgets.line.latest");
 }
 
 /**
@@ -46,7 +66,7 @@ export function filterLine(input: FilterLineInput): string {
     names.region,
     names.basket,
     names.category,
-    has("wave") ? collection(input) : undefined,
+    has("wave") && !input.pinned ? collection(input) : undefined,
     has("weeks") ? t("widgets.line.weeks", { count: filters.weeks ?? DEFAULT_WEEKS }) : undefined,
     has("compare") ? t(`widgets.line.compare.${filters.compare ?? "previous_wave"}`) : undefined,
     has("limit") ? t("widgets.option.limit", { count: filters.limit ?? DEFAULT_LIMIT }) : undefined,

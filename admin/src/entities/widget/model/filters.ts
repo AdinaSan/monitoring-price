@@ -1,3 +1,4 @@
+import type { DashboardPeriod } from "@/entities/dashboard";
 import type { WidgetCatalogItem, WidgetFilterKey, WidgetFilters } from "@/shared/api";
 
 /** Поля `filters`, которые задаёт фильтр каталога (`wave` — `wave_id` или пара `iso_year` + `number`). */
@@ -64,15 +65,35 @@ export function cleanFilters(item: WidgetCatalogItem, filters: WidgetFilters): W
   return result;
 }
 
+/** В настройках виджета закреплён свой сбор (или неделя): общий период дашборда на него не действует. */
+export function hasPinnedWave(item: WidgetCatalogItem, filters: WidgetFilters): boolean {
+  return supportsFilter(item, "wave") && isSet(filters, "wave");
+}
+
 /**
- * Фильтры запроса данных: регион не задан в виджете — берётся регион шапки (если виджет его понимает).
- * Так виджеты по умолчанию показывают то же, что и остальной дашборд.
+ * Фильтры запроса данных: регион не задан в виджете — берётся регион шапки (если виджет его понимает),
+ * не закреплён сбор — неделя из панели периода; «Период графиков» заменяет длину ряда виджета.
  */
 export function effectiveFilters(
   item: WidgetCatalogItem,
   filters: WidgetFilters,
   headerRegionId: string | null,
+  period?: DashboardPeriod,
 ): WidgetFilters {
-  if (filters.region_id !== undefined || headerRegionId === null) return filters;
-  return supportsFilter(item, "region_id") ? { ...filters, region_id: headerRegionId } : filters;
+  const result = { ...filters };
+  if (
+    result.region_id === undefined &&
+    headerRegionId !== null &&
+    supportsFilter(item, "region_id")
+  ) {
+    result.region_id = headerRegionId;
+  }
+  if (period?.week && supportsFilter(item, "wave") && !isSet(filters, "wave")) {
+    result.iso_year = period.week.isoYear;
+    result.number = period.week.number;
+  }
+  if (period && period.trendWeeks !== null && supportsFilter(item, "weeks")) {
+    result.weeks = period.trendWeeks;
+  }
+  return result;
 }

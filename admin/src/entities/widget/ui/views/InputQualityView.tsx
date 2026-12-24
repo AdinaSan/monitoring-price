@@ -5,6 +5,7 @@ import type { InputQualityWidget } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
 import { ratioOf } from "../parts/chart-style";
 import { HBarList } from "../parts/HBarList";
+import { ScrollList } from "../parts/ScrollList";
 import { KpiRow } from "../parts/KpiRow";
 
 const PERCENT_DIGITS = 1;
@@ -20,7 +21,7 @@ export function InputQualityView({ data }: { data: InputQualityWidget }) {
   const errors = data.operators.map((item) => item.error_percent);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex grow flex-col gap-4">
       <KpiRow
         items={[
           {
@@ -40,17 +41,20 @@ export function InputQualityView({ data }: { data: InputQualityWidget }) {
           },
         ]}
       />
-      <HBarList
-        label={t("widgets.view.errors")}
-        items={data.operators.map((item) => ({
-          key: item.operator.id,
-          label: <OperatorLink operator={item.operator} />,
-          meta: `${t("widgets.view.with_warnings")}: ${percent(item.warning_percent)}`,
-          value: percent(item.error_percent),
-          ratio: ratioOf(item.error_percent, errors),
-          tone: (item.error_percent ?? 0) > ERROR_HIGHLIGHT_PERCENT ? "warning" : "chart3",
-        }))}
-      />
+      <ScrollList label={t("widgets.view.errors")}>
+        <HBarList
+          label={t("widgets.view.errors")}
+          items={data.operators.map((item) => ({
+            key: item.operator.id,
+            label: <OperatorLink operator={item.operator} />,
+            title: item.operator.full_name,
+            meta: `${t("widgets.view.with_warnings")}: ${percent(item.warning_percent)}`,
+            value: percent(item.error_percent),
+            ratio: ratioOf(item.error_percent, errors),
+            tone: (item.error_percent ?? 0) > ERROR_HIGHLIGHT_PERCENT ? "warning" : "chart3",
+          }))}
+        />
+      </ScrollList>
     </div>
   );
 }

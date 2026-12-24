@@ -1,10 +1,10 @@
 import { ResponsiveSelect, Segment, Switch, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { useWeekLabel, WEEK_LATEST, weekValue } from "@/entities/dashboard";
 import type { IndexLabels } from "@/entities/price-index";
 import { RecalculatePiButton } from "@/features/recalculate-pi";
 import { useLocale } from "@/shared/i18n";
 import { wavePeriod } from "@/shared/lib/format-values";
-import { WEEK_LATEST, weekValue } from "../model/index-params";
 import { TermHint } from "@/shared/ui";
 import type { IndexPageState } from "../model/use-index-page";
 
@@ -19,6 +19,7 @@ interface IndexesToolbarProps {
 export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
+  const weekLabel = useWeekLabel();
   const { params, update, weeks, basketIds, basketId, wave, indexes, severalCollections } = page;
   /** «KVI · 7–9 дек» — когда за неделю у корзины несколько сборов. */
   const shownCollection =
@@ -29,7 +30,7 @@ export function IndexesToolbar({ page, labels }: IndexesToolbarProps) {
     { value: WEEK_LATEST, label: t("indexes.week_latest") },
     ...weeks.weeks.map((week) => ({
       value: weekValue(week),
-      label: t("indexes.week_option", { number: week.number, year: week.isoYear }),
+      label: weekLabel(week),
     })),
   ];
   const basketOptions: SelectOption[] = basketIds.map((id) => ({

@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n";
 import { KpiRow } from "../parts/KpiRow";
 import { PromoEpisodes } from "../parts/PromoEpisodes";
 import { PromoGrid } from "../parts/PromoGrid";
+import { ScrollList } from "../parts/ScrollList";
 
 const INTERVAL_DIGITS = 1;
 
@@ -18,7 +19,7 @@ export function CompetitorPromosView({ data }: { data: CompetitorPromosWidget })
   const discount = summary.average_discount_percent;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex grow flex-col gap-4">
       <div className="flex flex-col gap-1">
         <span className="break-words text-body-strong">
           <SkuLink skuId={data.sku.id}>{data.sku.name}</SkuLink> · SAP {data.sku.code}
@@ -54,8 +55,10 @@ export function CompetitorPromosView({ data }: { data: CompetitorPromosWidget })
           },
         ]}
       />
-      <PromoGrid weeks={data.weeks} rows={data.grid} />
-      {data.episodes.length > 0 ? <PromoEpisodes items={data.episodes} /> : null}
+      <ScrollList label={t("widgets.competitor_promos.title")}>
+        <PromoGrid weeks={data.weeks} rows={data.grid} />
+        {data.episodes.length > 0 ? <PromoEpisodes items={data.episodes} /> : null}
+      </ScrollList>
       {data.episodes_total > data.episodes.length ? (
         <span className="text-label text-text-secondary">
           {t("widgets.view.episodes_more", {

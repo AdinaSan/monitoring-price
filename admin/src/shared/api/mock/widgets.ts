@@ -1,16 +1,11 @@
 import type { WidgetsApi } from "../widgets-api";
-import type {
-  DashboardLayout,
-  LayoutWidget,
-  WidgetData,
-  WidgetFilters,
-  WidgetType,
-} from "../types";
+import type { DashboardLayout, WidgetData, WidgetFilters, WidgetType } from "../types";
 import type { MockContext } from "./context";
 import { requireAccess } from "./monitoring-scope";
 import { notFoundError } from "./errors";
 import { validationError } from "./staff-validation";
 import { buildCatalog, defaultLayout, widgetIssues } from "./widgets-catalog";
+import { createLayoutStore } from "./widgets-layouts";
 import { buildBasketCost, buildChainPrices, buildRegionComparison } from "./widgets-geo";
 import { buildInputQuality, buildOperatorRating, buildOperatorVisits } from "./widgets-operators";
 import { buildCompetitorPromos, buildPriceHistory, buildPromoHistory } from "./widgets-promo";
@@ -51,17 +46,12 @@ const BUILDERS: Readonly<Record<WidgetType, Builder>> = {
   input_quality: buildInputQuality,
 };
 
-interface SavedLayout {
-  widgets: LayoutWidget[];
-  updatedAt: string;
-}
-
 /**
  * Каталог виджетов, данные 12 виджетов (из мира мониторинга и детерминированных рядов),
- * раскладка дашборда каждого сотрудника (в памяти) и история промо конкурентов.
+ * раскладка дашборда каждого сотрудника (между перезагрузками) и история промо конкурентов.
  */
 export function createWidgetHandlers(ctx: MockContext, sources: WidgetSources): WidgetsApi {
-  const layouts = new Map<string, SavedLayout>();
+  const layouts = createLayoutStore(ctx.storage);
   const view = (userId: string, role: Parameters<typeof defaultLayout>[0]): DashboardLayout => {
     const saved = layouts.get(userId);
     return saved

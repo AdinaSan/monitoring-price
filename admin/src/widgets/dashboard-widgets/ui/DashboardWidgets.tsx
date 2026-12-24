@@ -1,26 +1,30 @@
-import { appIcons, Button, ConfirmSheet, EmptyState, Icon, Skeleton } from "@pm/ui";
+import { appIcons, Button, ConfirmSheet, EmptyState, Skeleton } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { useDashboardPeriod } from "@/entities/dashboard";
+import { packRows, ROW_COLUMNS } from "@/entities/widget";
 import { ROUTES } from "@/shared/config/routes";
 import { QueryErrorState } from "@/shared/ui";
 import { useLayoutEditor } from "../model/use-layout-editor";
+import { SectionActions } from "./SectionActions";
 import { WidgetCard } from "./WidgetCard";
 
 /**
  * «Мои виджеты» под оперативной частью дашборда (AD-7.01): раскладка сотрудника из `GET /dashboard/layout`.
- * «Настроить» — порядок, размер, фильтры, «Убрать» и «Сбросить»; «Добавить виджет» ведёт в каталог.
- * Сетка 12 колонок с `lg` (узкий — треть, половина, во всю ширину), ниже — все во всю ширину.
+ * Размер, порядок, настройки и «Убрать» — прямо на карточке; «Добавить виджет» ведёт в каталог.
+ * Сетка 12 колонок с `lg`: ряды без пустых мест (`packRows`) и карточки одной высоты; ниже — во всю ширину.
  */
 export function DashboardWidgets() {
   const { t } = useTranslation();
   const editor = useLayoutEditor();
-  const [editing, setEditing] = useState(false);
+  const { period } = useDashboardPeriod();
   const [confirmReset, setConfirmReset] = useState(false);
   const shown = editor.widgets.flatMap((widget) => {
     const item = editor.byType.get(widget.type);
     return item ? [{ widget, item }] : [];
   });
+  const columns = packRows(shown.map(({ widget }) => widget.size));
 
   let body;
   if (editor.isPending) {
@@ -47,7 +51,7 @@ export function DashboardWidgets() {
     );
   } else {
     body = (
-      <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="grid gap-6 lg:grid-cols-12">
         {shown.map(({ widget, item }, index) => (
           <WidgetCard
             key={widget.id}
@@ -55,7 +59,8 @@ export function DashboardWidgets() {
             item={item}
             index={index}
             count={shown.length}
-            editing={editing}
+            columns={columns[index] ?? ROW_COLUMNS}
+            period={period}
             editor={editor}
           />
         ))}
@@ -74,18 +79,13 @@ export function DashboardWidgets() {
             <span className="text-label text-text-secondary">{t("widgets.section_default")}</span>
           ) : null}
         </div>
-        {editing && !editor.isDefault ? (
-          <Button variant="link" onClick={() => setConfirmReset(true)}>
-            <Icon icon={appIcons.undo} />
-            {t("widgets.reset")}
-          </Button>
-        ) : null}
-        {shown.length > 0 ? (
-          <Button variant="secondary" onClick={() => setEditing((on) => !on)}>
-            <Icon icon={editing ? appIcons.check : appIcons.edit} />
-            {editing ? t("widgets.done") : t("widgets.customize")}
-          </Button>
-        ) : null}
+        {editor.isPending || editor.error ? null : (
+          <SectionActions
+            canAdd={shown.length > 0}
+            canReset={!editor.isDefault}
+            onReset={() => setConfirmReset(true)}
+          />
+        )}
       </div>
       {body}
       <ConfirmSheet

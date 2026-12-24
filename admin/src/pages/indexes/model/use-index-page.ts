@@ -1,8 +1,9 @@
 import { useSearchParams } from "react-router";
+import { parseWeek, type WeekOption } from "@/entities/dashboard";
 import { indexFlags, useBasketIndexes } from "@/entities/price-index";
 import { useRegion } from "@/entities/region";
 import type { IndexWave } from "@/shared/api";
-import { parseWeek, readParams, writeParams, type IndexParams, type WeekKey } from "./index-params";
+import { readParams, writeParams, type IndexParams } from "./index-params";
 import { useIndexWeeks } from "./use-index-weeks";
 
 /**
@@ -49,7 +50,7 @@ export function useIndexPage() {
     setSearch((previous) => writeParams(previous, patch), { replace: true });
   const { regionId } = useRegion();
   const flags = indexFlags(params.draft, params.exact);
-  const week: WeekKey | null = parseWeek(params.week);
+  const week: WeekOption | null = parseWeek(params.week);
   const indexes = useBasketIndexes({
     ...flags,
     region_id: regionId,
@@ -60,7 +61,7 @@ export function useIndexPage() {
   const basketIds = basketsOf(waves);
   const basketId =
     params.basket && basketIds.includes(params.basket) ? params.basket : (basketIds[0] ?? null);
-  const shownWeek: WeekKey | null =
+  const shownWeek: WeekOption | null =
     indexes.data?.iso_year && indexes.data.number
       ? { isoYear: indexes.data.iso_year, number: indexes.data.number }
       : week;
