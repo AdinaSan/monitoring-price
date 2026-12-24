@@ -4,11 +4,11 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 
 ## Tekşiruv röyxati
 
-1. Superadmin: raqobatçi tarmoği, şahar va dökoni kiritilgan.
-2. Superadmin: SKU maʼlumotnomasi yuklangan, kategoriyalar va qadoq joyida.
-3. Superadmin: versiya, raqobatçi, dökon, operator va muddatlari bor savat; «Yiğişni hozir boşlaş» topşiriqlarni yaratdi.
+1. Superadmin: «Raqobatçilar»da dökoni va şahri bilan tarmoq, «Bizning dökonlar»da dökonimiz bor.
+2. Superadmin: SKU maʼlumotnomasi yuklangan, kategoriyalar, qadoq va töplamlar joyida; «Narxlar va sotuvlar» yuklangan.
+3. Superadmin: «Savat yaratiş»da «Nima», «Qayerda» va «Qaçon»ni töldirib, qoralama saqladi.
 4. Superadmin: haqiqiy poçtali menejer va tasdiqlovçi kiritilgan.
-5. Menejer: operator yaratildi, havola yuborildi; savat kartoçkasida dökonni şu operator yiğişi yozilgan.
+5. Menejer: operator yaratildi, havola yuborildi. Superadmin uni «Kim tekşiradi»da tanlab, «Işga tuşiriş», keyin «Yiğişni hozir boşlaş»ni bosdi — topşiriqlar paydo böldi.
 6. Operator: havola orqali kirdi, dökonni oldi, «Dolzarb», yangi narx, analog, «Mavjud emas» va rasm kiritdi, ikkita narxni oldingisidan yoki biznikidan keskin farq bilan kiritdi, yiğişni yakunladi.
 7. Menejer: [Tekşiruv](/review)da «Izohsizlarni qabul qiliş»ni bosdi — izohsiz qatorlar qabul qilindi; «Eʼtibor talab qiladi»dagi kartoçkada sabab, narxlar va rasm körinadi; bir qatorni tuzatdi («Narxni tuzatiş»), boşqasini qaytardi («Operatorga qaytariş»).
 8. Operator: bildirişnoma oldi va qatorni tuzatdi.
@@ -22,7 +22,7 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 
 ## Hisob-kitobni tekşiriş
 
-Tayyor misol: beşta tovardan savat yarating, narxlarni kiriting va indeksni javob bilan soliştiring. Tizim xuddi şu sonlarni avtotestda ham tekşiradi.
+Tayyor misol: beşta tovardan «Öz töplamim» savatini yarating, narx va sotuvlarimizni «Narxlar va sotuvlar» orqali yuklang, narxlarni kiriting va indeksni javob bilan soliştiring. Tizim xuddi şu sonlarni avtotestda ham tekşiradi.
 
 | Tovar       | Bizning narx | Sotuv | Makro                                      | Havas                                  |
 | ----------- | ------------ | ----- | ------------------------------------------ | -------------------------------------- |

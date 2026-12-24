@@ -51,3 +51,5 @@ After a store is sent for approval, its rows cannot be changed. The open collect
 ## Price index and widgets
 
 The PI against competitors is on the [Price index](/indexes) screen. In the «Charts and widgets» section of the [dashboard](/) you can build your own widgets: collection progress, operator ranking and input quality, products that got more expensive. Details — [Price index and widgets](/help/indexes).
+
+In the catalogue every widget says «What it’s for», «You can choose» and «Example». On the dashboard, under the widget name, you see what it shows and the chosen filters. If there is no data, the widget explains why and offers «Open settings».

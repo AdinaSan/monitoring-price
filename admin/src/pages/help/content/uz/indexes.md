@@ -30,8 +30,9 @@ Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqla
 
 1. [Boşqaruv paneli](/)da «Grafiklar va vidjetlar» bölimini oçing, u yerda «Mening vidjetlarim» bloki bor. Avval unda rolingiz uçun standart töplam turadi.
 2. «Sozlaş» — har bir vidjetda «Yuqoriga» / «Pastga», ölçam, «Sozlamalar» (hudud, savat, tarmoq, kategoriya, hafta, davr, SKU) va «Olib taşlaş» paydo böladi. Xato olib taşlansa — xabardagi «Qaytariş».
-3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi: vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
-4. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
+3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi. Har bir vidjetda «Nima uçun», «Tanlaş mumkin» va «Misol» yozilgan. Vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
+4. Panelda vidjet nomi ostida — u nimani körsatişi va tanlangan filtrlar. Maʼlumot bölmasa, vidjet sababini tuşuntiradi va «Sozlamalarni oçiş»ni taklif qiladi.
+5. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
 
 Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Kategoriyalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Yiğiş qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
 

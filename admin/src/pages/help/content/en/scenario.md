@@ -13,10 +13,9 @@ You do not create every task by hand. Set up the basket once and choose who coll
 
 ## Step 1. Set up once
 
-1. The superadmin uploads the [SKU directory](/settings/skus) and adds [competitor stores](/settings/locations).
-2. Creates a [basket](/settings/baskets): uploads the product list, adds competitors, binds stores.
-3. Chooses the basket operators and the «Collection dates»: start, end and repeat — once, every week, every 2 weeks or every month.
-4. Adds people: [Roles](/settings/roles) → «Add team member». An operator only needs a name, phone and regions — the system gives an invitation link.
+1. The superadmin uploads the [SKU directory](/settings/skus), adds [competitors](/settings/competitors) with their stores and [our stores](/settings/our-stores), and uploads prices and sales there.
+2. Adds people: [Roles](/settings/roles) → «Add team member». An operator only needs a name, phone and regions — the system gives an invitation link.
+3. Creates a [basket](/settings/baskets) in four steps: what we check, where, who and when. Then «Launch».
 
 ## Step 2. Give an operator a task
 
@@ -24,7 +23,7 @@ Start with the first way: choose operators in the basket and the stores are spli
 
 | Way                          | When                                                  | Where                                                                             |
 | ---------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Basket operators» → «Assign operators»             |
+| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Who checks» → «Edit»             |
 | **Assign a market**          | The operator always visits this store                 | Operator profile → «Permanent markets» → «Assign a market»                        |
 | **Assign to the collection** | One-off replacement: sick leave, holiday, a new store | Operator profile → «One-time collection assignments» → «Assign to the collection» |
 | **Operators choose**         | Many stores and you do not want to assign them        | [Parameters](/settings/parameters) → «Free store choice»                          |
@@ -35,7 +34,7 @@ Who gets a store when there are several operators:
 2. If nobody is pinned — one of the basket operators who works in the store's region. Stores are split evenly.
 3. If there is no such operator, the store stays free.
 
-The basket card shows who collects each store. You can also pin an operator there, from the store menu.
+On the basket page, in «Where we check» → «Edit», every store shows who collects it. You can also pin an operator there, from the store menu.
 
 How to assign a store from the profile:
 
@@ -49,7 +48,7 @@ Check before the collection starts:
 
 - every store of the basket shows who collects it — otherwise the task exists but nobody takes it;
 - the operator has signed in to the bot: they are not on the «Not activated» tab;
-- the basket card does not say that the collection will not be created.
+- the basket is tagged «Launched», not «Draft».
 
 ## Step 3. Follow the collection
 
@@ -87,8 +86,8 @@ The approver opens the store from «Waiting for approval» and clicks «Approve�
 
 | Question                                              | Why                                                                                                |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| The collection was not created                        | The basket card shows the reason: no active version, competitors, stores or dates                  |
-| Not enough time to collect                            | Basket card → «Basket collections» → «Change the end date» of the running collection               |
+| The collection was not created                        | The basket is a draft or something is missing. The basket page says what: products, competitors, stores or dates |
+| Not enough time to collect                            | Basket page → «Basket collections» → «Change the end date» of the running collection               |
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                      |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them |
 | There is no «Send for approval» button                | The hint under the buttons says what is left: rows with remarks, in rework or not marked           |

@@ -13,10 +13,9 @@ Har bir topşiriqni qölda yaratiş kerak emas. Savatni bir marta sozlab, uni ki
 
 ## 1-qadam. Bir marta sozlaş
 
-1. Superadmin [SKU maʼlumotnomasini](/settings/skus) yuklaydi va [raqobatçi dökonlarini](/settings/locations) qöşadi.
-2. [Savat](/settings/baskets) yaratadi: tovarlar röyxatini yuklaydi, raqobatçilarni qöşadi, dökonlarni biriktiradi.
-3. Savat operatorlarini va «Yiğiş muddatlari»ni tanlaydi: boşlanişi, tugaşi va takrorlaniş — bir marta, har hafta, har 2 haftada yoki har oy.
-4. Odamlarni qöşadi: [Rollar](/settings/roles) → «Xodim qöşiş». Operator uçun ism, telefon va hududlar yetarli — tizim taklif havolasini beradi.
+1. Superadmin [SKU maʼlumotnomasini](/settings/skus) yuklaydi, [raqobatçilarni](/settings/competitors) dökonlari bilan va [bizning dökonlarni](/settings/our-stores) qöşadi, öşa yerda narxlar va sotuvlarni yuklaydi.
+2. Odamlarni qöşadi: [Rollar](/settings/roles) → «Xodim qöşiş». Operator uçun ism, telefon va hududlar yetarli — tizim taklif havolasini beradi.
+3. [Savat](/settings/baskets)ni törtta qadamda yaratadi: nimani, qayerda, kim va qaçon tekşiradi. Keyin — «Işga tuşiriş».
 
 ## 2-qadam. Operatorga topşiriq beriş
 
@@ -24,7 +23,7 @@ Birinçi usuldan boşlang: savatda operatorlarni tanlang — dökonlar özi böl
 
 | Usul                      | Qaçon kerak                                            | Qayerda                                                                        |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Savat operatorlari» → «Operatorlarni tayinlaş»   |
+| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»   |
 | **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                    |
 | **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş» |
 | **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Dökonlarni erkin tanlaş»                |
@@ -35,7 +34,7 @@ Operatorlar bir neçta bölsa, dökon kimga beriladi:
 2. Heç kim biriktirilmagan bölsa — dökon hududida işlaydigan savat operatorlaridan biriga. Dökonlar teng bölinadi.
 3. Bunday operator bölmasa — dökon böş qoladi.
 
-Savat kartoçkasida har bir dökonni kim yiğişi yozilgan. Şu yerda, dökon menyusida, operatorni biriktiriş ham mumkin.
+Savat sahifasida, «Qayerda tekşiramiz» → «Özgartiriş»da har bir dökonni kim yiğişi yozilgan. Şu yerda, dökon menyusida, operatorni biriktiriş ham mumkin.
 
 Dökonni profildan qanday biriktiriş kerak:
 
@@ -49,7 +48,7 @@ Yiğiş boşlanişidan oldin tekşiring:
 
 - savatning har bir dökonida uni kim yiğişi yozilgan — aks holda topşiriq böladi, lekin uni heç kim olmaydi;
 - operator botga kirgan: u «Faollaştirmagan» bölimida emas;
-- savat kartoçkasida yiğiş yaratilmasligi haqida yozuv yöq.
+- savatda «Qoralama» emas, «Işga tuşirilgan» yorliği turibdi.
 
 ## 3-qadam. Yiğişni kuzatiş
 
@@ -87,8 +86,8 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bo
 
 | Savol                             | Sababi                                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
-| Yiğiş yaratilmadi                 | Sabab savat kartoçkasida: faol versiya, raqobatçilar, dökonlar yoki muddatlar yöq    |
-| Yiğişga vaqt yetmayapti           | Savat kartoçkasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»           |
+| Yiğiş yaratilmadi                 | Savat qoralama yoki nimadir yetişmaydi. Savat sahifasida nimaligi yozilgan: tovarlar, raqobatçilar, dökonlar yoki muddatlar |
+| Yiğişga vaqt yetmayapti           | Savat sahifasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»             |
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi          |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan   |
 | «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar |

@@ -51,3 +51,5 @@ Tasdiqlaşga yuborilgandan keyin qatorlarni özgartirib bölmaydi. Oçiq yiğiş
 ## Indekslar va vidjetlar
 
 Raqobatçilarga nisbatan PI — [Indekslar](/indexes) ekranida. [Boşqaruv paneli](/)ning «Grafiklar va vidjetlar» bölimida öz vidjetlaringizni yiğiş mumkin: yiğiş borişi, operatorlar reytingi va kiritiş sifati, qimmatlagan tovarlar. Batafsil — [Indekslar va vidjetlar](/help/indexes).
+
+Katalogda har bir vidjetda «Nima uçun», «Tanlaş mumkin» va «Misol» yozilgan. Boşqaruv panelida vidjet nomi ostida — u nimani körsatişi va tanlangan filtrlar. Maʼlumot bölmasa, vidjet sababini tuşuntiradi va «Sozlamalarni oçiş»ni taklif qiladi.

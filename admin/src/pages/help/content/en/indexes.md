@@ -30,8 +30,9 @@ The official PI of an approved collection is stored with the formula that was ac
 
 1. Open the «Charts and widgets» section on the [dashboard](/) and find the «My widgets» block. At first it holds the default set for your role.
 2. «Customize» — each widget gets «Move up» / «Move down», size, «Settings» (region, basket, chain, category, week, period, SKU) and «Remove». Removed by mistake — «Undo» in the pop-up message.
-3. «Add widget» opens the [catalogue](/widgets): pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
-4. «Reset» brings back the default set. Each employee has their own layout, saved immediately.
+3. «Add widget» opens the [catalogue](/widgets). Every widget says «What it’s for», «You can choose» and «Example». Pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
+4. On the dashboard, under the widget name, you see what it shows and the chosen filters. If there is no data, the widget explains why and offers «Open settings».
+5. «Reset» brings back the default set. Each employee has their own layout, saved immediately.
 
 Widgets: «SKU price history», «SKU price by chain», «Biggest price increases», «Prices by category», «Basket cost», «Promo share», «Competitor promos by SKU», «Region comparison», «Collection coverage», «Operator ranking», «Where they collected», «Input quality».
 

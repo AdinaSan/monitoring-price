@@ -4,10 +4,17 @@ Changes by date — newest first.
 
 ## 24 December 2026
 
+- **A new basket takes four steps**: «What», «Where», «Who», «When». No code to enter, and an unfinished basket can be saved as a draft. The basket page is laid out the same way. Details — [Superadmin](/help/superadmin).
+- **«Competitors», «Our stores», «Regions and cities»** — three settings sections instead of «Stores and regions».
+- **A competitor with all its stores** is added in one form or from Excel; you see which store the operator visits.
+- **SKU sets** — KVI, SKVI, TOP, First Price in the directory, the file and baskets.
+- **Prices and sales in one file** for all baskets — from «Our stores».
+- **Clearer widgets** — «What it’s for» and an example in the catalogue; chosen filters on the dashboard and the reason when there is no data.
+- **The superadmin approves a store in one step** — «Approve the store», even if they reviewed it themselves.
 - **New «Review»** — rows without remarks are accepted with one «Accept without remarks» button. Rows with remarks are shown as cards: the reason, the previous price and our price.
 - **New «Dashboard»** — three «what to do today» tiles and the progress of running collections. Charts and widgets are in the collapsible «Charts and widgets» section. Links open the right store.
-- **No more waves — now there are collections.** A collection is named by basket and dates («KVI · 28–30 December»). A basket can have several collections, and you can start a new one on any day. The week number remains only in Excel files and reports.
-- **Basket operators** — chosen when you create a basket and in its card. Stores are split between them automatically. Details — [How it all works](/help/scenario).
+- **They are now called «collections».** A collection is named by basket and dates («KVI · 28–30 December»). A basket can have several collections, and you can start a new one on any day. The week number remains only in Excel files and reports.
+- **Basket operators** — chosen when you create a basket and on its page. Stores are split between them automatically. Details — [How it all works](/help/scenario).
 - **Collection dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
 - **You can change the end date of a running collection** — «Basket collections» → «Change the end date».
 - **«What is left before the first collection»** — a list of what is not filled in yet.

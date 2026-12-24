@@ -4,11 +4,11 @@ A full run — one basket, one store, four roles — takes about an hour.
 
 ## Checklist
 
-1. Superadmin: competitor chain, city and store are set up.
-2. Superadmin: SKU directory uploaded; categories and pack sizes are in place.
-3. Superadmin: basket with a version, competitor, store, operator and dates; «Start collection now» created tasks.
+1. Superadmin: «Competitors» has a chain with a store and city, «Our stores» has our store.
+2. Superadmin: SKU directory uploaded; categories, pack sizes and sets are in place; «Prices and sales» uploaded.
+3. Superadmin: in «Create basket» filled in «What», «Where» and «When» and saved a draft.
 4. Superadmin: a manager and an approver with real email addresses are added.
-5. Manager: the operator is created, the link is sent; the basket card shows that this operator collects the store.
+5. Manager: the operator is created, the link is sent. The superadmin chose them in «Who checks», clicked «Launch», then «Start collection now» — tasks appeared.
 6. Operator: signed in, took the store, marked «Up to date», entered a new price, an analog, «Out of stock» and a photo, entered two prices very different from the previous or our price, finished.
 7. Manager: in [Review](/review) clicked «Accept without remarks» — rows without remarks were accepted; a card in «Need attention» shows the reason, prices and photo; corrected one row («Fix the price») and returned another («Return to the operator»).
 8. Operator: got the notification and fixed the row.
@@ -22,7 +22,7 @@ A full run — one basket, one store, four roles — takes about an hour.
 
 ## Checking the calculations
 
-A ready example: create a basket of five products, enter the prices and compare the index with the answer. The system runs the same numbers in an automated test.
+A ready example: create an «Own set» basket of five products, upload our prices and sales through «Prices and sales», enter the prices and compare the index with the answer. The system runs the same numbers in an automated test.
 
 | Product    | Our price | Sales | Makro                                        | Havas                                   |
 | ---------- | --------- | ----- | -------------------------------------------- | --------------------------------------- |

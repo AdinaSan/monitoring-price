@@ -4,10 +4,17 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
 ## 2026-yil 24-dekabr
 
+- **Yangi savat — törtta qadamda**: «Nima», «Qayerda», «Kim», «Qaçon». Kod kiritiş şart emas, tugallanmagan savatni qoralama qilib saqlaş mumkin. Savat sahifasi ham şunday tuzilgan. Batafsil — [Superadmin](/help/superadmin).
+- **«Raqobatçilar», «Bizning dökonlar», «Viloyatlar va şaharlar»** — «Marketlar va hududlar» örniga uçta sozlamalar bölimi.
+- **Raqobatçi barça dökonlari bilan** bitta forma orqali yoki Exceldan qöşiladi; operator qaysi dökonga boriş körinadi.
+- **SKU töplamlari** — KVI, SKVI, TOP, First Price maʼlumotnomada, faylda va savatlarda.
+- **Narxlar va sotuvlar bitta faylda** barça savatlar uçun — «Bizning dökonlar»dan.
+- **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
+- **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
 - **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.
 - **Yangi «Boşqaruv paneli»** — «bugun nima qiliş kerak» uçta plitkasi va joriy yiğişlar borişi. Grafiklar va vidjetlar — yiğiladigan «Grafiklar va vidjetlar» bölimida. Havolalar kerakli dökonni oçadi.
-- **Davrlar endi yöq — yiğişlar bor.** Yiğiş savat va sanalar bilan nomlanadi («KVI · 28–30-dekabr»). Savatda bir neçta yiğiş bölişi mumkin, yangisini istalgan kuni boşlaş mumkin. Hafta raqami faqat Excel va hisobotlarda qoldi.
-- **Savat operatorlari** — savat yaratişda va uning kartoçkasida tanlanadi. Dökonlar ular örtasida özi bölinadi. Batafsil — [Hammasi qanday işlaydi](/help/scenario).
+- **Endi bu «yiğiş» deyiladi.** Yiğiş savat va sanalar bilan nomlanadi («KVI · 28–30-dekabr»). Savatda bir neçta yiğiş bölişi mumkin, yangisini istalgan kuni boşlaş mumkin. Hafta raqami faqat Excel va hisobotlarda qoldi.
+- **Savat operatorlari** — savat yaratişda va uning sahifasida tanlanadi. Dökonlar ular örtasida özi bölinadi. Batafsil — [Hammasi qanday işlaydi](/help/scenario).
 - **Yiğiş muddatlari sanalar bilan** — hafta kuni örniga boşlanişi, tugaşi va takrorlaniş. Avvalgi jadvallar işlaşda davom etadi.
 - **Joriy yiğiş muddatini özgartiriş mumkin** — «Savat yiğişlari» → «Muddatni özgartiriş».
 - **«Birinçi yiğişgaça nima qoldi»** — savatda hali töldirilmagan narsalar röyxati.
