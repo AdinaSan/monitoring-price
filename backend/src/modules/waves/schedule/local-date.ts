@@ -85,3 +85,13 @@ export function formatLocalDate(date: LocalDate): string {
     String(value).padStart(length, '0');
   return `${pad(date.year, 4)}-${pad(date.month, 2)}-${pad(date.day, 2)}`;
 }
+
+/** Обратное к `formatLocalDate`: дата `YYYY-MM-DD` из API или базы. */
+export function parseLocalDate(value: string): LocalDate {
+  return fromEpochDay(Date.parse(`${value}T00:00:00Z`) / MS_PER_DAY);
+}
+
+/** Сколько дней сбора между датами включительно: 24–26 декабря — 3. */
+export function daysInclusive(from: LocalDate, to: LocalDate): number {
+  return toEpochDay(to) - toEpochDay(from) + 1;
+}

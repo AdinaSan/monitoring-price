@@ -63,6 +63,9 @@ function operatorId(n: number): string {
   return `0194a1b2-7c3d-7e8f-9a0b-${String(900_000_000 + n).padStart(12, "0")}`;
 }
 
+/** Id оператора сида по месту в списке (0 — Азиз Каримов). */
+export const mockOperatorId = (index: number): string => operatorId(FIRST_ID + index);
+
 function invitationFor(n: number, access: Access): Operator["invitation"] {
   const base: NonNullable<Operator["invitation"]> = {
     id: operatorId(n + 1000),

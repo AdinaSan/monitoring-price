@@ -91,6 +91,7 @@ export const ISO_MONDAY = 1;
 export const FALLBACK_COLLECTION_DAYS: Readonly<
   Record<BasketFrequency, number>
 > = {
+  [BasketFrequency.Once]: 3,
   [BasketFrequency.Week]: 3,
   [BasketFrequency.TwoWeeks]: 5,
   [BasketFrequency.Month]: 7,

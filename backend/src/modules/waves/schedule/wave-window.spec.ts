@@ -73,15 +73,15 @@ describe('manualWindow and previewWindow', () => {
 
   it('previews the current period when it is still due, else the next one', () => {
     const monday = at('2026-12-07T00:00:00+05:00');
-    expect(previewWindow(weekly, monday, TZ).dueNow).toBe(true);
+    expect(previewWindow(weekly, monday, TZ)?.dueNow).toBe(true);
     const lastWave = { isoYear: 2026, week: 50, startsAt: monday };
     const preview = previewWindow(
       { ...weekly, lastWave },
       new Date(monday.getTime() + MS_PER_MINUTE),
       TZ,
     );
-    expect(preview.dueNow).toBe(false);
-    expect(preview.window.startsAt.toISOString()).toBe(
+    expect(preview?.dueNow).toBe(false);
+    expect(preview?.window.startsAt.toISOString()).toBe(
       '2026-12-13T19:00:00.000Z',
     );
   });

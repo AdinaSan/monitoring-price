@@ -9,7 +9,6 @@ import { ErrorCode } from '../../common/errors/error-code.enum';
 import type { ActorContext } from '../../common/http/actor-context';
 import { Clock } from '../../common/time/clock';
 import type { DbExecutor } from '../../database/database.types';
-import { uniqueViolationConstraint } from '../../database/pg-errors';
 import { diffFields } from '../audit/audit-diff';
 import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
@@ -17,14 +16,10 @@ import { ParametersService } from '../parameters/parameters.service';
 import type { BasketOwnerCandidateList } from './dto/basket-owners.dto';
 import type { Basket } from './dto/basket.dto';
 import type {
-  CreateBasketRequest,
   ListBasketsQuery,
   UpdateBasketRequest,
 } from './dto/basket-requests.dto';
-import {
-  BASKET_CODE_UNIQUE,
-  COLLECTION_DAYS_PARAMETER,
-} from './baskets.constants';
+import { COLLECTION_DAYS_PARAMETER } from './baskets.constants';
 import { toBasket } from './baskets.mapper';
 import {
   type BasketRecord,
@@ -43,7 +38,7 @@ function auditView(basket: BasketRow) {
 }
 
 /**
- * Корзины (BE-2.06): список, карточка, создание, изменение, архив. Изменения действуют
+ * Корзины (BE-2.06): список, карточка, изменение, архив (создание — `BasketCreationService`). Изменения действуют
  * со следующей волны: генератор читает корзину в момент создания волны.
  */
 @Injectable()
@@ -82,45 +77,6 @@ export class BasketsService {
 
   async get(id: string): Promise<Basket> {
     return this.present(await this.require(id));
-  }
-
-  async create(
-    request: CreateBasketRequest,
-    actor: ActorContext,
-  ): Promise<Basket> {
-    await this.assertOwner(request.owner_id);
-    try {
-      const id = await this.repository.transaction(async (tx) => {
-        const basket = await this.repository.insert(tx, {
-          code: request.code,
-          name: request.name,
-          description: request.description ?? null,
-          ownerId: request.owner_id ?? null,
-          updatedBy: actor.actorId,
-        });
-        await this.audit.record(
-          {
-            actor,
-            entity: AuditEntity.Baskets,
-            entityId: basket.id,
-            action: AuditAction.Create,
-            diff: { code: basket.code, ...auditView(basket) },
-          },
-          tx,
-        );
-        return basket.id;
-      });
-      return await this.get(id);
-    } catch (error: unknown) {
-      if (uniqueViolationConstraint(error) === BASKET_CODE_UNIQUE) {
-        throw new DomainException(
-          ErrorCode.BASKET_CODE_TAKEN,
-          { field: 'code' },
-          { cause: error },
-        );
-      }
-      throw error;
-    }
   }
 
   async update(
@@ -218,7 +174,8 @@ export class BasketsService {
     });
   }
 
-  private async assertOwner(ownerId: string | undefined): Promise<void> {
+  /** Ответственный — действующий сотрудник офиса, иначе 404 с `details.field = owner_id`. */
+  async assertOwner(ownerId: string | undefined): Promise<void> {
     if (
       ownerId !== undefined &&
       !(await this.repository.isActiveOfficeUser(ownerId))

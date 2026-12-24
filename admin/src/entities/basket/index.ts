@@ -29,8 +29,21 @@ export {
   useBasketWaves,
   useCompareVersions,
   useGenerateWave,
+  useUpdateWave,
   useVersionItems,
 } from "./api/use-basket-versions";
-export { COLLECTION_PARAMETER, VERSION_TAG } from "./model/basket-format";
+export { VERSION_TAG } from "./model/basket-format";
 export { ComparisonView, type ComparisonData } from "./ui/ComparisonView";
+export { useBasketOperators, usePutBasketOperators } from "./api/use-basket-operators";
+export {
+  datesOf,
+  datesToRequest,
+  EMPTY_WAVE_DATES,
+  isWeekdaySchedule,
+  waveDatesErrors,
+  type WaveDates,
+  type WaveDatesErrors,
+} from "./model/wave-dates";
+export { DateField } from "./ui/DateField";
+export { WaveDatesFields } from "./ui/WaveDatesFields";
 export { weekdayKey } from "./model/weekday";

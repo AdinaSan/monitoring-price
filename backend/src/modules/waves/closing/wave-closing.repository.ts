@@ -134,6 +134,19 @@ export class WaveClosingRepository {
     return { finished, released };
   }
 
+  /** Новый срок сбора идущей волны. */
+  async setEndsAt(
+    tx: DbExecutor,
+    waveId: string,
+    endsAt: Date,
+    actorId: string,
+  ): Promise<void> {
+    await tx
+      .update(waves)
+      .set({ endsAt, updatedBy: actorId })
+      .where(eq(waves.id, waveId));
+  }
+
   async closeWave(
     tx: DbExecutor,
     waveId: string,

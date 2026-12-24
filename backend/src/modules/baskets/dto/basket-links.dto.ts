@@ -5,7 +5,8 @@ import {
 } from '../../../common/dto/pagination.dto';
 import { ChainKind } from '../../../common/enums';
 import { RegionSchema } from '../../regions/dto/region.dto';
-import { BASKET_LIMITS } from '../baskets.constants';
+import { BASKET_LIMITS, BasketStoreOperatorSource } from '../baskets.constants';
+import { UserRefSchema } from './basket.dto';
 import {
   BASKET_COMPETITOR_EXAMPLE,
   BASKET_EXAMPLE,
@@ -107,6 +108,15 @@ export const BasketStoreSchema = z
     archived: z.boolean().meta({
       description: 'Маркет в архиве — в новые волны не попадает.',
       example: false,
+    }),
+    operators: z.array(UserRefSchema).meta({
+      description:
+        'Кто может собирать маркет в новой волне: закреплённый за ним оператор либо операторы корзины его региона (достанется одному). Пусто — задание будет свободным.',
+    }),
+    operator_source: z.enum(BasketStoreOperatorSource).nullable().meta({
+      description:
+        'Откуда операторы: `store` — закреплён за маркетом (действует во всех корзинах), `basket` — операторы корзины; `null` — никого.',
+      example: BasketStoreOperatorSource.Basket,
     }),
     bound_at: datetime().meta({
       description: 'Когда привязан к корзине.',

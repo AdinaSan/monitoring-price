@@ -34,13 +34,17 @@ The report shows errors (they block the upload) and warnings (they do not). Clic
 
 ## 3. Basket and wave
 
-[Baskets](/settings/baskets) → «Create basket» (code, e.g. KVI, name, owner). In the basket card:
+[Baskets](/settings/baskets) → «Create basket»: code (e.g. KVI), name, operators and wave dates. Operators and dates can be chosen later too. «Office owner» is an employee who looks after the basket; they do not collect prices. In the basket card, «What is left before the first wave» shows what is missing:
 
 1. «Upload new version» — the basket items from xlsx (the «Сап код», «Розн цена Korzinka» and «Объём продаж» columns are required; the header may include a period, e.g. «Объём продаж 12.09 - 22.09»).
 2. «Competitors» → «Add competitor».
 3. «Basket stores» → «Bind stores».
-4. «Wave schedule» → frequency, start day, collection period → «Save schedule».
-5. To skip the wait — «Create wave now».
+4. «Basket operators» → «Assign operators». You can choose several: stores are split evenly within their regions. «Apply to current waves» also redistributes stores of the running wave that have not been started.
+5. «Wave dates» → start, end and repeat → «Save dates». The end is the last day of collection, inclusive. A basket has one wave per calendar week.
+6. To skip the wait — «Create wave now»; you can set the end date right away.
+7. End date of the running wave — «Basket waves» → «Change the end date». Operators will see the new date.
+
+The longest wave: one-time — 31 days, every week — 7, every 2 weeks — 14, every month — 28. Otherwise waves would overlap.
 
 ## 4. Staff
 

@@ -25,14 +25,14 @@ function date(text: string): LocalDate {
 const rule = (frequency: BasketFrequency, startWeekday = MONDAY) =>
   ({ frequency, startWeekday }) satisfies ScheduleRule;
 
+const text = (value: LocalDate | null) =>
+  value === null ? null : formatLocalDate(value);
 const latest = (r: ScheduleRule, on: string, anchor: string | null = null) =>
-  formatLocalDate(
+  text(
     latestStartOnOrBefore(r, date(on), anchor === null ? null : date(anchor)),
   );
 const next = (r: ScheduleRule, on: string, anchor: string | null = null) =>
-  formatLocalDate(
-    firstStartAfter(r, date(on), anchor === null ? null : date(anchor)),
-  );
+  text(firstStartAfter(r, date(on), anchor === null ? null : date(anchor)));
 
 describe('local dates and ISO weeks', () => {
   it.each([

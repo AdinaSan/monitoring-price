@@ -21,6 +21,7 @@ export function toAppTaskAssignment(
 ): AppTaskAssignment {
   switch (kind) {
     case AssignmentKind.Permanent:
+    case AssignmentKind.Basket:
       return AppTaskAssignment.Permanent;
     case AssignmentKind.OneTime:
       return AppTaskAssignment.OneTime;

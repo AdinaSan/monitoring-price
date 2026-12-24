@@ -89,6 +89,9 @@ export function dueWindow(
     today,
     anchorOf(input, timeZone),
   );
+  if (start === null) {
+    return null;
+  }
   const window = scheduledWindow(start, input.collectionDays, timeZone);
   if (sameWeek(window, input.lastWave) || now >= window.endsAt) {
     return null;
@@ -96,23 +99,29 @@ export function dueWindow(
   return window;
 }
 
-/** Превью ближайшей волны для экрана корзины. */
+/**
+ * Превью ближайшей волны для экрана корзины; null — по расписанию волн больше не будет
+ * (разовая волна создана или её даты прошли). Старт на неделе, где волна уже есть,
+ * пропускается: на ISO-неделю у корзины одна волна.
+ */
 export function previewWindow(
   input: PlanningInput,
   now: Date,
   timeZone: string,
-): SchedulePreview {
+): SchedulePreview | null {
   const due = dueWindow(input, now, timeZone);
   if (due !== null) {
     return { window: due, dueNow: true };
   }
-  const next = firstStartAfter(
-    input.rule,
-    localDateOf(now, timeZone),
-    anchorOf(input, timeZone),
-  );
-  return {
-    window: scheduledWindow(next, input.collectionDays, timeZone),
-    dueNow: false,
-  };
+  const anchor = anchorOf(input, timeZone);
+  let start = firstStartAfter(input.rule, localDateOf(now, timeZone), anchor);
+  if (start !== null && sameWeek(isoWeekOf(start), input.lastWave)) {
+    start = firstStartAfter(input.rule, start, anchor);
+  }
+  return start === null
+    ? null
+    : {
+        window: scheduledWindow(start, input.collectionDays, timeZone),
+        dueNow: false,
+      };
 }

@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { ARCHIVED_ID, KVI_ID } from "@/test/basket-ids";
+import { ARCHIVED_ID, FIRST_PRICE_ID, KVI_ID } from "@/test/basket-ids";
 import { WithBasket } from "@/test/baskets";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
@@ -19,6 +19,7 @@ describe("Страница корзины", () => {
     ).toBeInTheDocument();
     for (const key of [
       "baskets.schedule_title",
+      "baskets.operators_title",
       "baskets.competitors_title",
       "baskets.stores_title",
       "baskets.versions_title",
@@ -27,10 +28,21 @@ describe("Страница корзины", () => {
       expect(screen.getByRole("region", { name: t(key) })).toBeInTheDocument();
     }
     expect(screen.getAllByText(t("baskets.rule_next_wave")).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("region", { name: t("baskets.ready_title") })).toBeNull();
     expect(
       screen.getAllByRole("link", { name: t("baskets.upload_version") }).length,
     ).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: t("baskets.stores_bind") })).toBeInTheDocument();
+  });
+
+  it("незаполненная корзина: список того, что осталось, ведёт к разделам; у готовой его нет", async () => {
+    await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
+    const list = await screen.findByRole("region", { name: t("baskets.ready_title") });
+    expect(within(list).getByRole("link", { name: t("baskets.ready_operators") })).toHaveAttribute(
+      "href",
+      "#basket-operators",
+    );
+    expect(within(list).getAllByRole("link")).toHaveLength(5);
   });
 
   it("без settings.manage — только просмотр: нет кнопок записи и загрузки версии", async () => {

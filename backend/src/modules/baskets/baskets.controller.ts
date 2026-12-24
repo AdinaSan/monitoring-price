@@ -38,15 +38,18 @@ import {
   CreateBasketRequestSchema,
   type ListBasketsQuery,
   ListBasketsQuerySchema,
-  type PutBasketScheduleRequest,
-  PutBasketScheduleRequestSchema,
   type UpdateBasketRequest,
   UpdateBasketRequestSchema,
 } from './dto/basket-requests.dto';
 import {
+  type PutBasketScheduleRequest,
+  PutBasketScheduleRequestSchema,
+} from './dto/basket-schedule-request.dto';
+import {
   BASKET_PAGE_EXAMPLE,
   BASKET_RESPONSE_EXAMPLE,
 } from './dto/baskets.examples';
+import { BasketCreationService } from './basket-creation.service';
 import { BasketScheduleService } from './basket-schedule.service';
 import { BASKETS_DOCS } from './baskets.docs';
 import { BasketsService } from './baskets.service';
@@ -61,6 +64,7 @@ const BASKET_OK = {
 export class BasketsController {
   constructor(
     private readonly baskets: BasketsService,
+    private readonly creation: BasketCreationService,
     private readonly schedules: BasketScheduleService,
   ) {}
 
@@ -117,7 +121,7 @@ export class BasketsController {
   @ApiErrorResponse(ErrorCode.BASKET_CODE_TAKEN, { details: { field: 'code' } })
   @ApiErrorResponse(ErrorCode.NOT_FOUND, {
     description:
-      'Ответственный не найден среди действующих сотрудников офиса. `details.field = owner_id`.',
+      'Ответственный не найден среди действующих сотрудников офиса (`details.field = owner_id`) или оператор не найден, отключён либо в архиве (`details.field = operator_ids`).',
     details: { field: 'owner_id' },
   })
   @ApiStandardErrors()
@@ -125,7 +129,7 @@ export class BasketsController {
     @Body({ schema: CreateBasketRequestSchema }) body: CreateBasketRequest,
     @Actor() actor: ActorContext,
   ): Promise<Basket> {
-    return this.baskets.create(body, actor);
+    return this.creation.create(body, actor);
   }
 
   @Patch(':id')

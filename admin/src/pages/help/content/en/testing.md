@@ -6,9 +6,9 @@ A full run — one basket, one store, four roles — takes about an hour.
 
 1. Superadmin: competitor chain, city and store are set up.
 2. Superadmin: SKU directory uploaded; categories and pack sizes are in place.
-3. Superadmin: basket with a version, competitor, store and schedule; «Create wave now» created tasks.
+3. Superadmin: basket with a version, competitor, store, operator and dates; «Create wave now» created tasks.
 4. Superadmin: a manager and an approver with real email addresses are added.
-5. Manager: the operator is created, the link is sent, the store is assigned.
+5. Manager: the operator is created, the link is sent; the basket card shows that this operator collects the store.
 6. Operator: signed in, took the store, marked «Up to date», entered a new price, an analog, «Out of stock» and a photo, finished.
 7. Manager: accepted rows, corrected one, returned one for rework.
 8. Operator: got the notification and fixed the row.

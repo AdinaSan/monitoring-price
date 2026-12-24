@@ -40,7 +40,9 @@ function useTaskMeta(task: AppTask): string[] {
     parts.push(t("app.tasks.sku_count", { count: total }));
   }
   if (task.action !== "open") {
-    parts.push(t("app.tasks.deadline", { date: formatDate(task.wave.ends_at) }));
+    parts.push(
+      t("app.tasks.deadline", { date: formatDate(new Date(Date.parse(task.wave.ends_at) - 1)) }),
+    );
   }
   return parts;
 }

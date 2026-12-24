@@ -1,4 +1,4 @@
-import { Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
+import { Body, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { AdminController } from '../../common/decorators/admin-controller.decorator';
 import { ApiStandardErrors } from '../../common/decorators/api-error-responses.decorator';
@@ -10,6 +10,8 @@ import { RequirePermissions } from '../access/decorators/require-permissions.dec
 import { Permission } from '../access/permission.enum';
 import { BasketIdParamSchema } from '../baskets/dto/basket-requests.dto';
 import {
+  type GenerateWaveRequest,
+  GenerateWaveRequestSchema,
   type GenerateWaveResult,
   GenerateWaveResultSchema,
   type NextWavePreview,
@@ -62,8 +64,9 @@ export class BasketWavesController {
   )
   generate(
     @Param('id', { schema: BasketIdParamSchema }) id: string,
+    @Body({ schema: GenerateWaveRequestSchema }) body: GenerateWaveRequest,
     @Actor() actor: ActorContext,
   ): Promise<GenerateWaveResult> {
-    return this.actions.generateNow(id, actor);
+    return this.actions.generateNow(id, body, actor);
   }
 }

@@ -33,6 +33,8 @@ export interface MockBasket {
   name: string;
   description: string | null;
   owner: Basket["owner"];
+  /** Операторы корзины: делят маркеты без закреплённого оператора. */
+  operatorIds: string[];
   schedule: BasketSchedule | null;
   competitorChainIds: string[];
   storeIds: string[];
@@ -85,8 +87,17 @@ export interface MockRegionStore {
   ourStoreId: string;
 }
 
+/** Постоянное закрепление «маркет → оператор»: действует во всех корзинах. */
+export interface MockStorePin {
+  id: string;
+  operatorId: string;
+  createdAt: string;
+}
+
 export interface BasketsState {
   baskets: MockBasket[];
+  /** Закрепления по id маркета. */
+  storePins: Map<string, MockStorePin>;
   imports: MockImport[];
   regionStores: MockRegionStore[];
 }

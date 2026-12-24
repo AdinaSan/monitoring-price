@@ -1,12 +1,12 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { currentTestAdminApi } from "@/test/api-double";
 import { FIRST_PRICE_ID, KVI_ID } from "@/test/basket-ids";
 import { WithBasket } from "@/test/baskets";
+import { freezeToday, pickDate } from "@/test/calendar";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
-import { useMobileViewport } from "@/test/viewport";
 import { ScheduleSection } from "./ScheduleSection";
 
 const screenOf = (id: string, canEdit = true) => (
@@ -14,51 +14,62 @@ const screenOf = (id: string, canEdit = true) => (
     {(basket) => <ScheduleSection basket={basket} canEdit={canEdit} />}
   </WithBasket>
 );
+const saveButton = () => screen.findByRole("button", { name: t("baskets.schedule_save") });
 
-describe("Расписание корзины", () => {
-  it("показывает сохранённые частоту, день и срок и предпросмотр следующей волны из API", async () => {
+describe("Сроки волны", () => {
+  beforeEach(() => freezeToday("2026-12-07T06:00:00Z"));
+  afterEach(() => vi.useRealTimers());
+
+  it("старое расписание по дню недели показано словами и сохраняется без изменений", async () => {
+    const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
     await renderSettingsScreen(screenOf(KVI_ID));
-    expect(await screen.findByRole("radio", { name: t("baskets.freq_week") })).toBeChecked();
-    expect(screen.getByLabelText(t("baskets.f_days"))).toHaveValue("3");
+    expect(await screen.findByText(t("baskets.weekday_title"))).toBeInTheDocument();
     expect(await screen.findByText(/Волна №50/)).toBeInTheDocument();
-    expect(screen.getByText(t("baskets.rule_next_wave"))).toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("switch"));
+    await user.click(await saveButton());
+    await waitFor(() =>
+      expect(spy).toHaveBeenCalledWith(KVI_ID, {
+        frequency: "week",
+        start_weekday: 1,
+        collection_days: 3,
+        is_active: false,
+      }),
+    );
   });
 
-  it("частота, день старта и срок сбора уходят в PUT /schedule; пустой срок не передаётся", async () => {
-    useMobileViewport();
+  it("даты начала и окончания уходят в PUT /schedule, предпросмотр показывает волну по датам", async () => {
     const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
     await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
+    await saveButton();
     const user = userEvent.setup();
-    await screen.findByRole("radio", { name: t("baskets.freq_month") });
-    await user.click(screen.getByRole("radio", { name: t("baskets.freq_month") }));
-    await user.click(screen.getByRole("button", { name: new RegExp(t("baskets.f_weekday")) }));
-    await user.click(await screen.findByRole("radio", { name: t("baskets.weekday_3") }));
-    await user.click(
-      await screen.findByRole("button", { name: t("baskets.schedule_save"), hidden: true }),
-    );
+    await pickDate(user, t("baskets.f_start"), "14 декабря");
+    await pickDate(user, t("baskets.f_end"), "18 декабря");
+    expect(
+      screen.getByText(/Сбор с 14 дек по 18 дек включительно, дней: 5\. Волна будет одна/),
+    ).toBeInTheDocument();
+    await user.click(await saveButton());
     await waitFor(() =>
       expect(spy).toHaveBeenCalledWith(FIRST_PRICE_ID, {
-        frequency: "month",
-        start_weekday: 3,
+        frequency: "once",
+        start_date: "2026-12-14",
+        end_date: "2026-12-18",
         is_active: true,
       }),
     );
-    expect(await screen.findByText(/Волна №/)).toBeInTheDocument();
+    expect(await screen.findByText(/Волна №51 · с 14 дек по 18 дек/)).toBeInTheDocument();
   });
 
-  it("срок сбора вне 1–31 не отправляется: ошибка у поля", async () => {
+  it("без даты начала запрос не уходит: ошибка у поля", async () => {
     const spy = vi.spyOn(currentTestAdminApi(), "putBasketSchedule");
-    await renderSettingsScreen(screenOf(KVI_ID));
+    await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
     const user = userEvent.setup();
-    const days = await screen.findByLabelText(t("baskets.f_days"));
-    await user.clear(days);
-    await user.type(days, "40");
-    await user.click(screen.getByRole("button", { name: t("baskets.schedule_save") }));
-    expect(await screen.findByText(t("baskets.err_days"))).toBeInTheDocument();
+    await user.click(await saveButton());
+    expect(await screen.findByText(t("baskets.err_start"))).toBeInTheDocument();
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it("корзина без расписания: предпросмотр сообщает, что мешает волне", async () => {
+  it("корзина без сроков: предпросмотр сообщает, что мешает волне", async () => {
     await renderSettingsScreen(screenOf(FIRST_PRICE_ID));
     expect(await screen.findByText(t("baskets.blocker_schedule_missing"))).toBeInTheDocument();
     expect(screen.getByText(t("baskets.blocker_no_active_version"))).toBeInTheDocument();
@@ -66,7 +77,7 @@ describe("Расписание корзины", () => {
 
   it("без права записи нет кнопки сохранения", async () => {
     await renderSettingsScreen(screenOf(KVI_ID, false), READ_ONLY_LOGIN);
-    await screen.findByRole("radio", { name: t("baskets.freq_week") });
+    await screen.findByText(t("baskets.weekday_title"));
     expect(screen.queryByRole("button", { name: t("baskets.schedule_save") })).toBeNull();
   });
 });

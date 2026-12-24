@@ -4,8 +4,8 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 
 ## How a wave works
 
-1. The superadmin sets up directories and the basket. A wave is created on the basket schedule (or with «Create wave now»).
-2. The manager invites operators and assigns stores to them.
+1. The superadmin sets up directories and the basket, chooses operators and dates. A wave is created on the start day (or with «Create wave now»).
+2. The manager invites operators and assigns stores to them if needed.
 3. The operator takes a store in the Mini App, enters prices and photos, and finishes the collection.
 4. The manager reviews rows: accepts, corrects the price or returns for rework, then sends the store for approval.
 5. The approver sets the store to «Approved» — the data goes to the official export and PI.

@@ -18,7 +18,7 @@ export const NextWavePreviewSchema = z
     }),
     blockers: z.array(z.enum(WaveBlocker)).meta({
       description:
-        'Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`. Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).',
+        'Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты). Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).',
       example: [],
     }),
     due_now: z.boolean().meta({
@@ -54,7 +54,7 @@ export const NextWavePreviewSchema = z
   .meta({
     id: 'NextWavePreview',
     description:
-      'Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет. Для `two_weeks` цикл отсчитывается от последней волны корзины.',
+      'Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет или волн по нему больше не будет. Для `two_weeks` цикл отсчитывается от последней волны корзины.',
   });
 
 export type NextWavePreview = z.infer<typeof NextWavePreviewSchema>;
@@ -79,6 +79,29 @@ export const NextWavesResponseSchema = z
       'Следующие волны нескольких корзин за один запрос (то же, что `GET /admin/baskets/{id}/next-wave`, по каждой корзине).',
   });
 export type NextWavesResponse = z.infer<typeof NextWavesResponseSchema>;
+
+const endDate = () =>
+  z.iso.date().meta({
+    description:
+      'Последний день сбора **включительно** (Asia/Tashkent): не раньше сегодняшнего (`end_date_in_past`) и не больше 31 дня от старта (`end_date_too_far`), иначе 422.',
+    example: '2026-12-30',
+  });
+
+export const GenerateWaveRequestSchema = z
+  .object({ end_date: endDate().optional() })
+  .default({})
+  .meta({
+    id: 'GenerateWaveRequest',
+    description:
+      'Срок волны, создаваемой сейчас. Тело можно не передавать: срок возьмётся из расписания корзины.',
+  });
+export type GenerateWaveRequest = z.infer<typeof GenerateWaveRequestSchema>;
+
+export const UpdateWaveRequestSchema = z.object({ end_date: endDate() }).meta({
+  id: 'UpdateWaveRequest',
+  description: 'Новый срок идущей волны.',
+});
+export type UpdateWaveRequest = z.infer<typeof UpdateWaveRequestSchema>;
 
 export const GenerateWaveResultSchema = z
   .object({

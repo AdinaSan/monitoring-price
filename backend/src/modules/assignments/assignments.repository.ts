@@ -155,7 +155,7 @@ export class AssignmentsRepository {
 
   /**
    * Переносит постоянное закрепление на задания маркета в активных волнах: «Не начатые» —
-   * свободные и назначенные постоянно (разовые назначения не трогаются), а также начатые, но
+   * свободные, назначенные постоянно и от корзины (разовые назначения не трогаются), а также начатые, но
    * свободные (прежний оператор в архиве).
    * Возвращает задания, у которых оператор действительно сменился.
    */
@@ -188,7 +188,10 @@ export class AssignmentsRepository {
           inArray(tasks.waveId, activeWaves),
           or(
             isNull(tasks.assignmentKind),
-            eq(tasks.assignmentKind, AssignmentKind.Permanent),
+            inArray(tasks.assignmentKind, [
+              AssignmentKind.Permanent,
+              AssignmentKind.Basket,
+            ]),
           ),
         ),
       )

@@ -1,4 +1,5 @@
 import { BasketFrequency, ChainKind } from '../../../common/enums';
+import { BasketStoreOperatorSource } from '../baskets.constants';
 
 /** Примеры для Swagger: реалистичные значения из dev-сида (KVI от 04.11.2026). */
 export const BASKET_EXAMPLE = {
@@ -12,8 +13,15 @@ export const BASKET_EXAMPLE = {
   },
 } as const;
 
+export const BASKET_OPERATOR_EXAMPLE = {
+  id: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b',
+  full_name: 'Дилноза Юсупова',
+} as const;
+
 export const BASKET_SCHEDULE_EXAMPLE = {
   frequency: BasketFrequency.Week,
+  start_date: '2026-12-28',
+  end_date: '2026-12-30',
   start_weekday: 1,
   collection_days: 3,
   collection_days_default: 3,
@@ -38,6 +46,7 @@ export const BASKET_RESPONSE_EXAMPLE = {
   },
   competitors_count: 7,
   stores_count: 7,
+  operators: [BASKET_OPERATOR_EXAMPLE],
   archived_at: null,
   created_at: '2026-09-01T06:00:00.000Z',
   updated_at: '2026-12-01T09:00:00.000Z',
@@ -75,5 +84,7 @@ export const BASKET_STORE_EXAMPLE = {
     name_en: 'Tashkent city',
   },
   archived: false,
+  operators: [BASKET_OPERATOR_EXAMPLE],
+  operator_source: BasketStoreOperatorSource.Basket,
   bound_at: '2026-09-01T06:00:00.000Z',
 } as const;

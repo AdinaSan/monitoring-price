@@ -6,9 +6,9 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 
 1. Superadmin: raqobatçi tarmoği, şahar va dökoni kiritilgan.
 2. Superadmin: SKU maʼlumotnomasi yuklangan, kategoriyalar va qadoq joyida.
-3. Superadmin: versiya, raqobatçi, dökon va jadvalli savat; «Davrni hozir yaratiş» topşiriqlarni yaratdi.
+3. Superadmin: versiya, raqobatçi, dökon, operator va muddatlari bor savat; «Davrni hozir yaratiş» topşiriqlarni yaratdi.
 4. Superadmin: haqiqiy poçtali menejer va tasdiqlovçi kiritilgan.
-5. Menejer: operator yaratildi, havola yuborildi, dökon biriktirildi.
+5. Menejer: operator yaratildi, havola yuborildi; savat kartoçkasida dökonni şu operator yiğişi yozilgan.
 6. Operator: havola orqali kirdi, dökonni oldi, «Dolzarb», yangi narx, analog, «Mavjud emas» va rasm kiritdi, yiğişni yakunladi.
 7. Menejer: qatorlarni qabul qildi, birini tuzatdi, birini qayta işlaşga qaytardi.
 8. Operator: bildirişnoma oldi va qatorni tuzatdi.

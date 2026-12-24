@@ -7,6 +7,7 @@ import {
   type SchedulePreview,
   type WaveWindow,
 } from '../schedule/wave-window';
+import { parseLocalDate } from '../schedule/local-date';
 import {
   type BasketPlanningRow,
   WavePlanningRepository,
@@ -25,12 +26,14 @@ export enum WaveBlocker {
   ScheduleMissing = 'schedule_missing',
   ScheduleInactive = 'schedule_inactive',
   NoActiveVersion = 'no_active_version',
+  /** Разовая волна уже создана или её даты прошли: нужны новые даты. */
+  ScheduleFinished = 'schedule_finished',
 }
 
 export interface BasketPreview {
   row: BasketPlanningRow;
   blockers: WaveBlocker[];
-  /** null — расписания нет, дат не посчитать. */
+  /** null — расписания нет или волн по нему больше не будет. */
   preview: SchedulePreview | null;
 }
 
@@ -58,6 +61,10 @@ function planningInputOf(row: BasketPlanningRow): PlanningInput | null {
     rule: {
       frequency: row.schedule.frequency,
       startWeekday: row.schedule.startWeekday,
+      startDate:
+        row.schedule.startDate === null
+          ? null
+          : parseLocalDate(row.schedule.startDate),
     },
     collectionDays: row.schedule.collectionDays,
     lastWave: row.lastWave,
@@ -109,10 +116,16 @@ export class WavePlanner {
     const rows = await this.repository.candidates(basketIds);
     return rows.map((row) => {
       const input = planningInputOf(row);
+      const preview =
+        input === null ? null : previewWindow(input, now, timeZone);
+      const finished = input !== null && preview === null;
       return {
         row,
-        blockers: blockersOf(row),
-        preview: input === null ? null : previewWindow(input, now, timeZone),
+        blockers: [
+          ...blockersOf(row),
+          ...(finished ? [WaveBlocker.ScheduleFinished] : []),
+        ],
+        preview,
       };
     });
   }

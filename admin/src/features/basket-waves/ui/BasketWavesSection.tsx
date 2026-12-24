@@ -1,14 +1,25 @@
-import { formatDateRange } from "@pm/i18n";
-import { Card, CardDescription, CardHeader, CardTitle, ProgressBar, StatusTag } from "@pm/ui";
+import {
+  Button,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  ProgressBar,
+  StatusTag,
+} from "@pm/ui";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useBasketWaves } from "@/entities/basket";
 import type { Basket, Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 import { ListState } from "@/shared/ui";
 import { GenerateWaveButton } from "./GenerateWaveButton";
+import { WaveEndDialog } from "./WaveEndDialog";
 
-function WaveRow({ wave }: { wave: Wave }) {
+function WaveRow({ wave, canReschedule }: { wave: Wave; canReschedule: boolean }) {
   const { t } = useTranslation();
+  const [editing, setEditing] = useState(false);
   const { locale } = useLocale();
   return (
     <li className="flex flex-col gap-2 py-3">
@@ -22,7 +33,7 @@ function WaveRow({ wave }: { wave: Wave }) {
       </div>
       <span className="text-label text-text-secondary">
         {t("baskets.wave_period", {
-          period: formatDateRange(wave.starts_at, wave.ends_at, locale),
+          period: wavePeriod(wave.starts_at, wave.ends_at, locale),
           version: wave.basket_version.version,
         })}
       </span>
@@ -34,6 +45,12 @@ function WaveRow({ wave }: { wave: Wave }) {
           total: wave.counts.total,
         })}
       />
+      {canReschedule && wave.status === "active" ? (
+        <Button variant="link" className="self-start" onClick={() => setEditing(true)}>
+          {t("baskets.wave_end_change")}
+        </Button>
+      ) : null}
+      {editing ? <WaveEndDialog wave={wave} onClose={() => setEditing(false)} /> : null}
     </li>
   );
 }
@@ -43,7 +60,7 @@ interface BasketWavesSectionProps {
   canManage: boolean;
 }
 
-/** Волны корзины: последние волны со сводкой статусов (только чтение) и «Создать волну сейчас» для суперадмина. */
+/** Волны корзины: последние волны со сводкой статусов; суперадмин меняет срок идущей и создаёт волну сейчас. */
 export function BasketWavesSection({ basket, canManage }: BasketWavesSectionProps) {
   const { t } = useTranslation();
   const waves = useBasketWaves(basket.id);
@@ -67,7 +84,7 @@ export function BasketWavesSection({ basket, canManage }: BasketWavesSectionProp
         {(items) => (
           <ul className="flex flex-col divide-y divide-border">
             {items.map((wave) => (
-              <WaveRow key={wave.id} wave={wave} />
+              <WaveRow key={wave.id} wave={wave} canReschedule={canManage} />
             ))}
           </ul>
         )}

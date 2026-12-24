@@ -8,6 +8,15 @@ import {
   users,
 } from '../../database/schema';
 
+/** Оператор может собирать: роль оператора, не отключён и не в архиве. */
+export function activeOperator() {
+  return and(
+    eq(users.role, UserRole.Operator),
+    ne(users.status, UserStatus.Disabled),
+    isNull(users.archivedAt),
+  );
+}
+
 /**
  * Постоянный оператор маркета подходит для задания (Q-06, BE-2.09): оператор, не отключён,
  * не в архиве и работает в регионе маркета. Условие для LEFT JOIN `users` после
@@ -16,9 +25,7 @@ import {
 export function eligibleOperator(executor: DbExecutor) {
   return and(
     eq(users.id, storeAssignments.operatorId),
-    eq(users.role, UserRole.Operator),
-    ne(users.status, UserStatus.Disabled),
-    isNull(users.archivedAt),
+    activeOperator(),
     exists(
       executor
         .select({ userId: userRegions.userId })

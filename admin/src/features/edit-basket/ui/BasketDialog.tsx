@@ -1,7 +1,7 @@
 import { toast } from "@pm/ui";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useCreateBasket, useUpdateBasket } from "@/entities/basket";
+import { datesToRequest, useCreateBasket, useUpdateBasket } from "@/entities/basket";
 import type { Basket } from "@/shared/api";
 import { basketPath } from "@/shared/config/routes";
 import { FormDialog } from "@/shared/ui";
@@ -43,6 +43,8 @@ export function BasketDialog({ open, onOpenChange, basket }: BasketDialogProps) 
       name: values.name,
       description,
       owner_id: ownerId,
+      operator_ids: values.operator_ids,
+      schedule: values.dates.start === "" ? undefined : datesToRequest(values.dates, true),
     });
     toast.success(t("baskets.created_toast"));
     onOpenChange(false);
@@ -57,6 +59,7 @@ export function BasketDialog({ open, onOpenChange, basket }: BasketDialogProps) 
       formId={FORM_ID}
       submitLabel={t(basket ? "settings_common.save" : "baskets.create_submit")}
       pending={pending}
+      size={basket ? undefined : "lg"}
     >
       <BasketForm id={FORM_ID} basket={basket} onSubmit={onSubmit} />
     </FormDialog>

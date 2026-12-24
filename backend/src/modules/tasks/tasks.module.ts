@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { BasketOperatorsDistributor } from './basket-operators/basket-operators.distributor';
 import { ReserveTaskGenerator } from './reserve-task.generator';
 import { ReserveTasksRepository } from './reserve-tasks.repository';
 import { TaskGenerator } from './task-generator';
@@ -9,7 +10,12 @@ import { TaskGenerator } from './task-generator';
  * (BE-2.18). API оператора для заданий (взять, освободить, завершить) — модуль app-tasks.
  */
 @Module({
-  providers: [TaskGenerator, ReserveTasksRepository, ReserveTaskGenerator],
-  exports: [TaskGenerator],
+  providers: [
+    BasketOperatorsDistributor,
+    TaskGenerator,
+    ReserveTasksRepository,
+    ReserveTaskGenerator,
+  ],
+  exports: [TaskGenerator, BasketOperatorsDistributor],
 })
 export class TasksModule {}

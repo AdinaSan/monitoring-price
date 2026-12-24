@@ -1,4 +1,13 @@
-import { Get, HttpCode, HttpStatus, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { AdminController } from '../../common/decorators/admin-controller.decorator';
 import { ApiStandardErrors } from '../../common/decorators/api-error-responses.decorator';
@@ -26,6 +35,8 @@ import {
   NextWavesQuerySchema,
   type NextWavesResponse,
   NextWavesResponseSchema,
+  type UpdateWaveRequest,
+  UpdateWaveRequestSchema,
 } from './dto/wave-actions.dto';
 import {
   type ListWaveTasksQuery,
@@ -123,6 +134,27 @@ export class WavesController {
     @CurrentAdmin() admin: AdminPrincipal,
   ): Promise<Paginated<WaveTask>> {
     return this.waves.tasksOf(id, query, admin.regionScope);
+  }
+
+  @Patch(':id')
+  @RequirePermissions(Permission.ReviewEdit)
+  @ApiOperation({
+    summary: 'Изменить срок волны',
+    description: WAVES_DOCS.update,
+  })
+  @ApiOkResponse({
+    description: 'Волна с новым сроком.',
+    standardSchema: WaveDetailSchema,
+    example: WAVE_DETAIL_EXAMPLE,
+  })
+  @ApiStandardErrors(ErrorCode.NOT_FOUND, ErrorCode.WAVE_CLOSED)
+  update(
+    @Param('id', { schema: WaveIdParamSchema }) id: string,
+    @Body({ schema: UpdateWaveRequestSchema }) body: UpdateWaveRequest,
+    @CurrentAdmin() admin: AdminPrincipal,
+    @Actor() actor: ActorContext,
+  ): Promise<WaveDetail> {
+    return this.actions.changeEnd(id, body.end_date, admin.regionScope, actor);
   }
 
   @Post(':id/close')

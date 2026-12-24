@@ -1,4 +1,10 @@
-import type { NextWavePreview, WaveBlocker } from "../types";
+import { addDays, daysInMonth, monthOf, shiftMonth } from "@/shared/lib/iso-date";
+import {
+  REPEAT_PERIOD_DAYS,
+  type Frequency,
+  type NextWavePreview,
+  type WaveBlocker,
+} from "../types";
 import { MOCK_TODAY, type MockBasket } from "./baskets-state";
 import { activeVersion } from "./baskets-views";
 
@@ -6,6 +12,7 @@ const DAY_MS = 86_400_000;
 const WEEK_DAYS = 7;
 const TASHKENT_OFFSET = "+05:00";
 const THURSDAY = 4;
+const DAY_DIGITS = 2;
 
 function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
@@ -36,6 +43,27 @@ function firstWeekdayOfMonth(year: number, month: number, weekday: number): Date
   );
 }
 
+/** Ближайший старт не раньше сегодня от даты начала; `null` — разовая волна уже прошла. */
+function nextDated(startDate: string, frequency: Frequency): string | null {
+  if (startDate >= MOCK_TODAY) return startDate;
+  if (frequency === "once") return null;
+  let next = startDate;
+  for (let index = 1; next < MOCK_TODAY; index += 1) {
+    next =
+      frequency === "month"
+        ? shiftMonths(startDate, index)
+        : addDays(startDate, index * REPEAT_PERIOD_DAYS[frequency]);
+  }
+  return next;
+}
+
+/** То же число через `months` месяцев; в коротком месяце — последний день. */
+function shiftMonths(date: string, months: number): string {
+  const day = Number(date.slice(-DAY_DIGITS));
+  const month = shiftMonth(monthOf(date), months);
+  return addDays(`${month}-01`, Math.min(day, daysInMonth(month)) - 1);
+}
+
 function blockersOf(row: MockBasket): WaveBlocker[] {
   const blockers: WaveBlocker[] = [];
   if (row.archivedAt) blockers.push("basket_archived");
@@ -64,7 +92,11 @@ export function previewNextWave(row: MockBasket): NextWavePreview {
   if (!schedule) return empty;
   const today = new Date(`${MOCK_TODAY}T00:00:00Z`);
   let start = nextWeekday(today, schedule.start_weekday);
-  if (schedule.frequency === "month") {
+  if (schedule.start_date !== null) {
+    const dated = nextDated(schedule.start_date, schedule.frequency);
+    if (dated === null) return { ...empty, blockers: [...blockers, "schedule_finished"] };
+    start = new Date(`${dated}T00:00:00Z`);
+  } else if (schedule.frequency === "month") {
     const sameMonth = firstWeekdayOfMonth(
       today.getUTCFullYear(),
       today.getUTCMonth(),

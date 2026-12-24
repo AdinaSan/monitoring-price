@@ -1,6 +1,8 @@
 import type {
   Basket,
   BasketCompetitor,
+  BasketOperator,
+  BasketOperatorsChange,
   BasketOwnerCandidate,
   BasketPage,
   BasketRegionStore,
@@ -13,11 +15,15 @@ import type {
   BasketVersionDetail,
   BasketVersionPage,
   CreateBasketRequest,
+  GenerateWaveRequest,
   GenerateWaveResult,
   NextWavePreview,
+  PutBasketOperatorsRequest,
   PutBasketScheduleRequest,
   UpdateBasketRequest,
+  UpdateWaveRequest,
   VersionItemsQuery,
+  Wave,
   WavePage,
   WavesQuery,
 } from "./types-baskets";
@@ -57,6 +63,13 @@ export interface BasketsApi {
   bindBasketStores: (id: string, selection: BasketStoreSelection) => Promise<BasketStoresChange>;
   /** `POST /admin/baskets/{id}/stores/unbind`. */
   unbindBasketStores: (id: string, selection: BasketStoreSelection) => Promise<BasketStoresChange>;
+  /** `GET /admin/baskets/{id}/operators`: кто собирает корзину по умолчанию. */
+  listBasketOperators: (id: string) => Promise<BasketOperator[]>;
+  /** `PUT /admin/baskets/{id}/operators`: состав целиком; `apply_to_active_waves` — раздать заново и идущую волну. */
+  putBasketOperators: (
+    id: string,
+    body: PutBasketOperatorsRequest,
+  ) => Promise<BasketOperatorsChange>;
   /** `GET /admin/baskets/{id}/region-stores`: опорные магазины Korzinka по регионам (где задан). */
   listBasketRegionStores: (id: string) => Promise<BasketRegionStore[]>;
   /** `PUT /admin/baskets/{id}/region-stores/{regionId}`: 422 `STORE_PAIR_REGION_MISMATCH`; возвращает весь список. */
@@ -85,8 +98,10 @@ export interface BasketsApi {
   getNextWave: (id: string) => Promise<NextWavePreview>;
   /** `GET /admin/waves/next?basket_ids=`: следующие волны нескольких корзин одним запросом (для списка корзин). */
   listNextWaves: (basketIds: readonly string[]) => Promise<NextWavePreview[]>;
-  /** `POST /admin/baskets/{id}/waves/generate`: идемпотентно, `created = false` — волна уже есть. */
-  generateWave: (id: string) => Promise<GenerateWaveResult>;
+  /** `POST /admin/baskets/{id}/waves/generate`: идемпотентно, `created = false` — волна уже есть; `end_date` — свой последний день сбора. */
+  generateWave: (id: string, body: GenerateWaveRequest) => Promise<GenerateWaveResult>;
+  /** `PATCH /admin/waves/{id}`: новый последний день сбора идущей волны; 409 `WAVE_CLOSED`. */
+  updateWave: (id: string, body: UpdateWaveRequest) => Promise<Wave>;
   /** `GET /admin/waves?basket_id=`: волны корзины. */
   listWaves: (query: WavesQuery) => Promise<WavePage>;
 }

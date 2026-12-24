@@ -62,6 +62,14 @@ export function createRealBasketsApi(api: ApiClient): BasketsApi {
           body: selection,
         }),
       ),
+    listBasketOperators: async (id) =>
+      requireData(
+        await api.GET("/api/v1/admin/baskets/{id}/operators", { params: { path: { id } } }),
+      ).items,
+    putBasketOperators: async (id, body) =>
+      requireData(
+        await api.PUT("/api/v1/admin/baskets/{id}/operators", { params: { path: { id } }, body }),
+      ),
     listBasketRegionStores: async (id) =>
       requireData(
         await api.GET("/api/v1/admin/baskets/{id}/region-stores", { params: { path: { id } } }),
@@ -107,12 +115,15 @@ export function createRealBasketsApi(api: ApiClient): BasketsApi {
           params: { query: { basket_ids: basketIds.join(",") } },
         }),
       ).items,
-    generateWave: async (id) =>
+    generateWave: async (id, body) =>
       requireData(
         await api.POST("/api/v1/admin/baskets/{id}/waves/generate", {
           params: { path: { id } },
+          body,
         }),
       ),
+    updateWave: async (id, body) =>
+      requireData(await api.PATCH("/api/v1/admin/waves/{id}", { params: { path: { id } }, body })),
     listWaves: async (query) =>
       requireData(await api.GET("/api/v1/admin/waves", { params: { query } })),
   };

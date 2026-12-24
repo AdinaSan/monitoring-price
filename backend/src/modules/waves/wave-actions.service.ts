@@ -9,8 +9,12 @@ import { RegionScope } from '../access/region-scope';
 import { COLLECTION_DAYS_PARAMETER } from '../baskets/baskets.constants';
 import { ParametersService } from '../parameters/parameters.service';
 import { WaveClosingService } from './closing/wave-closing.service';
+import { collectionDaysUntil } from './dates/wave-dates';
+import { WaveDatesService } from './dates/wave-dates.service';
+import type { WaveDetail } from './dto/wave.dto';
 import type {
   CloseWaveResult,
+  GenerateWaveRequest,
   GenerateWaveResult,
   NextWavePreview,
 } from './dto/wave-actions.dto';
@@ -24,6 +28,7 @@ import {
 } from './planning/wave-planner.service';
 import { WavesService } from './queries/waves.service';
 import { formatLocalDate } from './schedule/local-date';
+import { localDateOf } from './schedule/time-zone';
 import { manualWindow } from './schedule/wave-window';
 
 function toNextWavePreview({
@@ -56,6 +61,7 @@ export class WaveActionsService {
     private readonly planner: WavePlanner,
     private readonly generator: WaveGenerator,
     private readonly closing: WaveClosingService,
+    private readonly dates: WaveDatesService,
     private readonly waves: WavesService,
     private readonly parameters: ParametersService,
     private readonly config: AppConfigService,
@@ -78,28 +84,30 @@ export class WaveActionsService {
 
   /**
    * Волна «сейчас» вне расписания: старт — текущий момент, номер — текущая ISO-неделя, срок —
-   * из расписания (нет расписания — параметр для недельной частоты). Идемпотентно по неделе.
+   * `end_date` запроса либо из расписания (нет расписания — параметр для недельной частоты). Идемпотентно по неделе.
    */
   async generateNow(
     basketId: string,
+    request: GenerateWaveRequest,
     actor: ActorContext,
   ): Promise<GenerateWaveResult> {
-    const found = await this.planner.preview(basketId, this.clock.now());
+    const now = this.clock.now();
+    const timeZone = this.config.get('APP_TZ');
+    const found = await this.planner.preview(basketId, now);
     if (found === undefined) {
       throw new DomainException(ErrorCode.NOT_FOUND);
     }
+    const today = localDateOf(now, timeZone);
     const collectionDays =
-      found.row.schedule?.collectionDays ??
-      (await this.parameters.getInteger(
-        COLLECTION_DAYS_PARAMETER[BasketFrequency.Week],
-      ));
+      request.end_date === undefined
+        ? (found.row.schedule?.collectionDays ??
+          (await this.parameters.getInteger(
+            COLLECTION_DAYS_PARAMETER[BasketFrequency.Week],
+          )))
+        : collectionDaysUntil(request.end_date, today, today);
     const result = await this.generator.generate({
       basketId,
-      window: manualWindow(
-        this.clock.now(),
-        collectionDays,
-        this.config.get('APP_TZ'),
-      ),
+      window: manualWindow(now, collectionDays, timeZone),
       trigger: GenerationTrigger.Manual,
       actor,
     });
@@ -107,6 +115,18 @@ export class WaveActionsService {
       created: result.created,
       wave: await this.waves.get(result.waveId, RegionScope.all()),
     };
+  }
+
+  /** Перенос срока идущей волны; как и закрытие — только если вся волна в регионах сотрудника. */
+  async changeEnd(
+    waveId: string,
+    endDate: string,
+    scope: RegionScope,
+    actor: ActorContext,
+  ): Promise<WaveDetail> {
+    await this.waves.assertCoversWholeWave(waveId, scope);
+    await this.dates.changeEnd(waveId, endDate, actor);
+    return this.waves.get(waveId, scope);
   }
 
   async close(

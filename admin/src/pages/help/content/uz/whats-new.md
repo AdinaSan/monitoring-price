@@ -4,6 +4,11 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
 ## 2026-yil 24-dekabr
 
+- **Savat operatorlari** — savat yaratişda va uning kartoçkasida tanlanadi. Dökonlar ular örtasida özi bölinadi. Batafsil — [Hammasi qanday işlaydi](/help/scenario).
+- **Davr muddatlari sanalar bilan** — hafta kuni örniga boşlanişi, tugaşi va takrorlaniş. Avvalgi jadvallar işlaşda davom etadi.
+- **Joriy davr muddatini özgartiriş mumkin** — «Savat davrlari» → «Muddatni özgartiriş».
+- **«Birinçi davrgaça nima qoldi»** — savatda hali töldirilmagan narsalar röyxati.
+- **Savatning har bir dökonini kim yiğişi körinadi** — şu yerda operatorni biriktiriş ham mumkin.
 - **Operatorni arxivga ötkaziş va qaytariş mumkin** — «Telegramni ajratiş» örniga «Arxivga ötkaziş», «Ruxsatni qaytariş» örniga «Arxivdan qaytariş». Batafsil — [Menejer](/help/manager).
 - **Operatorni avvalgi raqami bilan qöşiş** — avval tizim rad etardi, endi uni tarixi bilan arxivdan qaytarişni taklif qiladi.
 - **Raqam band bölsa, sababi tuşunarli** — qaysi operatorda ekani yoki ofis xodimida ekani körsatiladi.

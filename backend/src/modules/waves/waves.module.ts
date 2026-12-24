@@ -4,6 +4,7 @@ import { BasketWavesController } from './basket-waves.controller';
 import { DeadlineProcessor } from './closing/deadline-processor.service';
 import { WaveClosingRepository } from './closing/wave-closing.repository';
 import { WaveClosingService } from './closing/wave-closing.service';
+import { WaveDatesService } from './dates/wave-dates.service';
 import { WaveNotifier } from './closing/wave-notifier';
 import { WaveGenerationRepository } from './generation/wave-generation.repository';
 import { WaveGenerator } from './generation/wave-generator.service';
@@ -31,6 +32,7 @@ import { WavesController } from './waves.controller';
     WaveGenerator,
     WaveClosingRepository,
     WaveClosingService,
+    WaveDatesService,
     WaveNotifier,
     DeadlineProcessor,
     SchedulerTickService,

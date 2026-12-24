@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNextWave } from "@/entities/basket";
 import type { WaveBlocker } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { shortDate } from "@/shared/lib/format-values";
+import { lastCollectionMoment, shortDate } from "@/shared/lib/format-values";
 import { QueryErrorState } from "@/shared/ui";
 
 const BLOCKER_KEYS = {
@@ -11,6 +11,7 @@ const BLOCKER_KEYS = {
   schedule_missing: "baskets.blocker_schedule_missing",
   schedule_inactive: "baskets.blocker_schedule_inactive",
   no_active_version: "baskets.blocker_no_active_version",
+  schedule_finished: "baskets.blocker_schedule_finished",
 } as const satisfies Record<WaveBlocker, string>;
 
 /** Предпросмотр следующей волны из API: номер, старт, срок сбора, причины, по которым волна не создастся. */
@@ -29,7 +30,7 @@ export function NextWavePreview({ basketId }: { basketId: string }) {
           {t("baskets.next_line", {
             number: data.number ?? 0,
             start: shortDate(data.start_date, locale),
-            end: shortDate(data.ends_at, locale),
+            end: shortDate(lastCollectionMoment(data.ends_at), locale),
             days: data.collection_days ?? 0,
           })}
         </p>

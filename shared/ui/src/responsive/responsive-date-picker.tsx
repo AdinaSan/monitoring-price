@@ -32,6 +32,8 @@ interface DatePickerBaseProps {
   placeholder: ReactNode;
   /** Недоступные дни (react-day-picker Matcher): `{ after: new Date() }`, `{ before: waveStart }`. */
   disabledDays?: Matcher | Matcher[];
+  /** Какой месяц открыть, пока дата не выбрана (по умолчанию текущий): например, месяц первой доступной даты. */
+  defaultMonth?: Date;
   /** Свой формат подписи в поле; по умолчанию Intl «26 окт. 2026 г.». */
   formatDate?: DateFormatter;
   id?: string;
@@ -59,7 +61,7 @@ export type ResponsiveDatePickerProps = SingleDatePickerProps | RangeDatePickerP
  * Окно закрывается само, когда выбран день или оба конца периода.
  */
 export function ResponsiveDatePicker(props: ResponsiveDatePickerProps) {
-  const { locale, title, placeholder, disabledDays, id, disabled, invalid, className } = props;
+  const { locale, title, placeholder, disabledDays, defaultMonth, id, disabled, invalid } = props;
   const format = props.formatDate ?? defaultDateFormatter;
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
@@ -75,7 +77,7 @@ export function ResponsiveDatePicker(props: ResponsiveDatePickerProps) {
         mode="range"
         locale={locale}
         selected={props.value}
-        defaultMonth={props.value?.from}
+        defaultMonth={props.value?.from ?? defaultMonth}
         disabled={disabledDays}
         numberOfMonths={isMobile ? 1 : 2}
         onSelect={(next) => {
@@ -88,7 +90,7 @@ export function ResponsiveDatePicker(props: ResponsiveDatePickerProps) {
         mode="single"
         locale={locale}
         selected={props.value}
-        defaultMonth={props.value}
+        defaultMonth={props.value ?? defaultMonth}
         disabled={disabledDays}
         onSelect={(next) => {
           props.onChange(next);
@@ -104,7 +106,7 @@ export function ResponsiveDatePicker(props: ResponsiveDatePickerProps) {
       disabled={disabled}
       aria-invalid={invalid ? true : undefined}
       data-placeholder={text ? undefined : ""}
-      className={cn(selectTriggerClass, "tnum", className)}
+      className={cn(selectTriggerClass, "tnum", props.className)}
     >
       <span>
         <span className="sr-only">{title}: </span>

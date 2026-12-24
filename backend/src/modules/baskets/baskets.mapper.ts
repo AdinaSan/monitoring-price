@@ -1,5 +1,6 @@
 import type { Basket, BasketSchedule } from './dto/basket.dto';
 import type { BasketRecord, ScheduleRow } from './baskets.repository';
+import { endDateOf } from './schedule-values';
 
 export function toBasketSchedule(
   schedule: ScheduleRow,
@@ -7,6 +8,8 @@ export function toBasketSchedule(
 ): BasketSchedule {
   return {
     frequency: schedule.frequency,
+    start_date: schedule.startDate,
+    end_date: endDateOf(schedule.startDate, schedule.collectionDays),
     start_weekday: schedule.startWeekday,
     collection_days: schedule.collectionDays,
     collection_days_default: collectionDaysDefault,
@@ -50,6 +53,10 @@ export function toBasket(
           },
     competitors_count: record.competitorsCount,
     stores_count: record.storesCount,
+    operators: record.operators.map((operator) => ({
+      id: operator.id,
+      full_name: operator.fullName,
+    })),
     archived_at: basket.archivedAt?.toISOString() ?? null,
     created_at: basket.createdAt.toISOString(),
     updated_at: basket.updatedAt.toISOString(),

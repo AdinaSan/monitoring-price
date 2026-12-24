@@ -10,6 +10,7 @@ import type { ActorContext } from '../../common/http/actor-context';
 import type { DbExecutor } from '../../database/database.types';
 import { AuditAction, AuditEntity } from '../audit/audit.enums';
 import { AuditService } from '../audit/audit.service';
+import { BasketOperatorsDistributor } from '../tasks/basket-operators/basket-operators.distributor';
 import type {
   BasketCompetitor,
   BasketStore,
@@ -22,6 +23,7 @@ import {
   type StoreFilter,
 } from './basket-links.repository';
 import { BasketsRepository } from './baskets.repository';
+import { collectorsOf, type OperatorName } from './store-collectors';
 
 function filterOf(selection: BasketStoreSelection): StoreFilter {
   return {
@@ -41,6 +43,7 @@ export class BasketLinksService {
   constructor(
     private readonly links: BasketLinksRepository,
     private readonly baskets: BasketsRepository,
+    private readonly distributor: BasketOperatorsDistributor,
     private readonly audit: AuditService,
   ) {}
 
@@ -96,6 +99,7 @@ export class BasketLinksService {
       query.page_size,
       toPaginationOffset(query),
     );
+    const shared = await this.sharedOperators(basketId);
     return {
       items: rows.map((row) => ({
         store_id: row.store.id,
@@ -115,6 +119,7 @@ export class BasketLinksService {
           name_en: row.region.nameEn,
         },
         archived: row.store.archivedAt !== null,
+        ...collectorsOf(row.pinned, shared.get(row.region.id) ?? []),
         bound_at: row.boundAt.toISOString(),
       })),
       meta: toPaginationMeta(query, total),
@@ -209,6 +214,17 @@ export class BasketLinksService {
         );
       }
     });
+  }
+
+  /** Операторы корзины по регионам — кому достанутся маркеты без закреплённого оператора. */
+  private async sharedOperators(
+    basketId: string,
+  ): Promise<Map<string, OperatorName[]>> {
+    const rows = await this.distributor.operatorsOf(basketId);
+    return Map.groupBy(
+      rows.map((row) => ({ ...row, id: row.operatorId })),
+      (row) => row.regionId,
+    );
   }
 
   private async requireBasket(basketId: string): Promise<void> {

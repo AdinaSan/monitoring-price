@@ -1,5 +1,6 @@
 export {
   operatorKeys,
+  useAssignableOperators,
   useOperator,
   useOperatorAccessEvents,
   useOperatorList,
@@ -35,6 +36,8 @@ export {
   toE164,
 } from "./model/phone";
 export type { OperatorFormValues } from "./model/operator-form";
+export { operatorOption } from "./model/operator-option";
+export { OperatorsPicker } from "./ui/OperatorsPicker";
 export { OperatorForm } from "./ui/OperatorForm";
 export { OperatorAccessTag } from "./ui/OperatorAccessTag";
 export { OperatorActivityStatus } from "./ui/OperatorActivityStatus";

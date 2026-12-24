@@ -11,6 +11,7 @@ import {
   DomainEventType,
 } from '../../common/events/domain-events';
 import { Clock } from '../../common/time/clock';
+import { BasketOperatorsDistributor } from './basket-operators/basket-operators.distributor';
 import { ReserveTasksRepository } from './reserve-tasks.repository';
 
 /** Основной маркет собран — пора добирать недостающее в резервных. */
@@ -37,6 +38,7 @@ export class ReserveTaskGenerator implements OnModuleInit, OnModuleDestroy {
 
   constructor(
     private readonly repository: ReserveTasksRepository,
+    private readonly distributor: BasketOperatorsDistributor,
     private readonly bus: DomainEventBus,
     private readonly clock: Clock,
   ) {}
@@ -76,7 +78,23 @@ export class ReserveTaskGenerator implements OnModuleInit, OnModuleDestroy {
         );
         created.push({ taskId, operatorId: reserve.operatorId });
       }
-      return { primary, created, rows: missing.length };
+      // Маркет без закреплённого оператора получает оператор корзины.
+      const shares = await this.distributor.assign(tx, {
+        waveId: primary.waveId,
+        basketId: primary.basketId,
+        taskIds: created.map((task) => task.taskId),
+      });
+      const shared = new Map(
+        shares.map((share) => [share.taskId, share.operatorId]),
+      );
+      return {
+        primary,
+        created: created.map((task) => ({
+          ...task,
+          operatorId: shared.get(task.taskId) ?? task.operatorId,
+        })),
+        rows: missing.length,
+      };
     });
     if (result === null) return 0;
     await this.publish(

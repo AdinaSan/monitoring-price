@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import {
   boolean,
   check,
+  date,
   index,
   pgTable,
   primaryKey,
@@ -9,12 +10,14 @@ import {
   text,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { BasketFrequency } from '../../common/enums';
 import { createdAt } from './columns.helpers';
-import { ISO_WEEKDAY, sqlNumber } from './constraints';
+import { ISO_WEEKDAY, sqlNumber, sqlText } from './constraints';
 import { archivableColumns, baseColumns, userRef } from './entity-columns';
 import { basketFrequencyEnum } from './enums';
 import { regions } from './regions';
 import { chains, ourStores, stores } from './stores';
+import { users } from './users';
 
 /**
  * Корзины мониторинга (ТЗ, раздел 9): KVI, SKVI, First Price. Не привязаны к региону (Q-18).
@@ -43,7 +46,12 @@ export const basketSchedules = pgTable(
       .unique('basket_schedules_basket_uq')
       .references(() => baskets.id, { onDelete: 'cascade' }),
     frequency: basketFrequencyEnum().notNull(),
-    /** День старта волны, ISO: 1 — понедельник … 7 — воскресенье. */
+    /**
+     * Дата начала первой волны, от неё отсчитываются повторы. null — расписание задано днём
+     * недели (`start_weekday`), без конкретной даты.
+     */
+    startDate: date({ mode: 'string' }),
+    /** День старта волны, ISO: 1 — понедельник … 7 — воскресенье (при `start_date` — его день). */
     startWeekday: smallint().notNull(),
     /** Срок сбора, дней от старта волны (Q-08; по умолчанию 3/5/7 — параметры системы). */
     collectionDays: smallint().notNull(),
@@ -56,6 +64,11 @@ export const basketSchedules = pgTable(
       sql`${t.startWeekday} between ${sqlNumber(ISO_WEEKDAY.min)} and ${sqlNumber(ISO_WEEKDAY.max)}`,
     ),
     check('basket_schedules_collection_days_chk', sql`${t.collectionDays} > 0`),
+    // Сравнение как текст: новое значение enum нельзя использовать в той же миграции, где оно добавлено.
+    check(
+      'basket_schedules_once_date_chk',
+      sql`${t.frequency}::text <> ${sqlText(BasketFrequency.Once)} or ${t.startDate} is not null`,
+    ),
   ],
 );
 
@@ -100,6 +113,28 @@ export const basketStores = pgTable(
   (t) => [
     primaryKey({ columns: [t.basketId, t.storeId] }),
     index('basket_stores_store_idx').on(t.storeId),
+  ],
+);
+
+/**
+ * Операторы корзины: кто собирает её по умолчанию. На старте волны маркеты без закреплённого
+ * оператора (`store_assignments`) делятся между ними поровну внутри регионов.
+ */
+export const basketOperators = pgTable(
+  'basket_operators',
+  {
+    basketId: uuid()
+      .notNull()
+      .references(() => baskets.id, { onDelete: 'cascade' }),
+    operatorId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+    createdBy: userRef('set null'),
+  },
+  (t) => [
+    primaryKey({ columns: [t.basketId, t.operatorId] }),
+    index('basket_operators_operator_idx').on(t.operatorId),
   ],
 );
 

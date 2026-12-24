@@ -15,13 +15,28 @@ export type BasketStore = Schemas["BasketStore"];
 export type BasketStorePage = Schemas["BasketStorePage"];
 export type BasketStoreSelection = Schemas["BasketStoreSelection"];
 export type BasketStoresChange = Schemas["BasketStoresChange"];
+export type BasketOperator = Schemas["BasketOperator"];
+export type BasketOperatorsChange = Schemas["BasketOperatorsChange"];
+export type PutBasketOperatorsRequest = Schemas["PutBasketOperatorsRequest"];
 export type BasketOwnerCandidate = Schemas["BasketOwnerCandidate"];
 export type BasketsQuery = NonNullable<operations["basketsList"]["parameters"]["query"]>;
 export type BasketStoresQuery = NonNullable<operations["basketLinksStores"]["parameters"]["query"]>;
 export type Frequency = BasketSchedule["frequency"];
 
-/** Частоты волн в порядке показа. */
-export const FREQUENCIES = ["week", "two_weeks", "month"] as const satisfies readonly Frequency[];
+/** Повтор волн в порядке показа. */
+export const FREQUENCIES = [
+  "once",
+  "week",
+  "two_weeks",
+  "month",
+] as const satisfies readonly Frequency[];
+/** Предел длины волны в днях для каждого повтора: дольше волны одной корзины наложились бы друг на друга. */
+export const REPEAT_PERIOD_DAYS: Readonly<Record<Frequency, number>> = {
+  once: 31,
+  week: 7,
+  two_weeks: 14,
+  month: 28,
+};
 /** Дни старта по ISO: 1 — понедельник … 7 — воскресенье. */
 export const ISO_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 export const COLLECTION_DAYS_MAX = 31;
@@ -52,6 +67,8 @@ export type NextWavePreview = Schemas["NextWavePreview"];
 export type GenerateWaveResult = Schemas["GenerateWaveResult"];
 export type Wave = Schemas["Wave"];
 export type WavePage = Schemas["WavePage"];
+export type GenerateWaveRequest = Schemas["GenerateWaveRequest"];
+export type UpdateWaveRequest = Schemas["UpdateWaveRequest"];
 export type WavesQuery = NonNullable<operations["wavesList"]["parameters"]["query"]>;
 export type WaveBlocker = NextWavePreview["blockers"][number];
 

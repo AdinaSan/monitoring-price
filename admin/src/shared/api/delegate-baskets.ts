@@ -21,6 +21,8 @@ export function delegateBaskets(resolve: ResolveApi): BasketsApi {
     bindBasketStores: async (id, selection) => (await resolve()).bindBasketStores(id, selection),
     unbindBasketStores: async (id, selection) =>
       (await resolve()).unbindBasketStores(id, selection),
+    listBasketOperators: async (id) => (await resolve()).listBasketOperators(id),
+    putBasketOperators: async (id, body) => (await resolve()).putBasketOperators(id, body),
     listBasketRegionStores: async (id) => (await resolve()).listBasketRegionStores(id),
     setBasketRegionStore: async (id, regionId, ourStoreId) =>
       (await resolve()).setBasketRegionStore(id, regionId, ourStoreId),
@@ -34,7 +36,8 @@ export function delegateBaskets(resolve: ResolveApi): BasketsApi {
       (await resolve()).compareBasketVersions(id, fromId, toId),
     getNextWave: async (id) => (await resolve()).getNextWave(id),
     listNextWaves: async (basketIds) => (await resolve()).listNextWaves(basketIds),
-    generateWave: async (id) => (await resolve()).generateWave(id),
+    generateWave: async (id, body) => (await resolve()).generateWave(id, body),
+    updateWave: async (id, body) => (await resolve()).updateWave(id, body),
     listWaves: async (query) => (await resolve()).listWaves(query),
   };
 }

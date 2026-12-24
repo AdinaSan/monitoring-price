@@ -756,7 +756,7 @@ export interface paths {
          *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Статус → `disabled`; все сессии Mini App гаснут (Mini App получит 403 `OPERATOR_REVOKED`), бот отвечает «доступ отключён офисом»; действующая ссылка гаснет.
          *     - Активный маркет освобождается: блокировка закрывается с причиной `operator_disabled`, внесённые строки остаются.
-         *     - Его маркеты идущих волн в статусах «Не начат», «В работе», «На доработке» становятся свободными: их видят операторы региона, «Не начат» можно назначить другому. Постоянные закрепления сохраняются, но в новых волнах, пока он в архиве, маркет свободен.
+         *     - Его маркеты идущих волн в статусах «Не начат», «В работе», «На доработке» становятся свободными: их можно назначить другому оператору, а при свободном выборе их видят все операторы региона. Внесённые цены сохраняются. Постоянные закрепления сохраняются, но в новых волнах, пока он в архиве, маркет свободен.
          *     - Привязка к Telegram сохраняется, чтобы бот узнавал отключённого оператора. Идемпотентен: повтор для отвязанного ничего не меняет.
          *     - Побочные эффекты: журнал `access_disabled` (`details.sessions_revoked`, `details.released_task_id`, `details.freed_tasks`), аудит `disable`, SSE `task.released` и `task.changed`.
          */
@@ -783,7 +783,7 @@ export interface paths {
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`).
          *     - Менеджер работает только с операторами своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет такого оператора — 404 `NOT_FOUND`. Оператор с несколькими регионами виден каждому менеджеру этих регионов.
          *     - Только для статуса `disabled`, иначе 409 `OPERATOR_STATE_CONFLICT`.
-         *     - Постоянно закреплённые за ним маркеты идущих волн снова назначаются ему, если они «Не начат» и ещё свободны.
+         *     - Постоянно закреплённые за ним маркеты идущих волн снова назначаются ему, если их ещё никто не взял и они не собраны.
          *     - **Ссылка видна только в этом ответе**: в БД хранится лишь SHA-256 токена, повторно её получить нельзя — только перевыпустить. Офис копирует ссылку или отправляет кнопкой «Поделиться» (SMS нет, Q-12). Срок — параметр `invitation_ttl_hours` (72 ч), ссылка одноразовая.
          *     - Побочные эффекты: журнал `access_restored` и `invite_created`, аудит `enable`.
          */
@@ -3877,7 +3877,7 @@ export interface paths {
         put?: never;
         /**
          * Создать корзину
-         * @description Создаёт корзину без расписания, конкурентов и маркетов — волны начнутся, когда будут расписание, активная версия (BE-2.05), конкуренты и маркеты.
+         * @description Создаёт корзину; операторов (`operator_ids`) и сроки волн (`schedule`) можно задать сразу — всё сохраняется одной транзакцией. Волны начнутся, когда будут сроки, активная версия (BE-2.05), конкуренты и маркеты.
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
          *     - Код уникален — 409 `BASKET_CODE_TAKEN` (`details.field = code`). Ответственный — действующий сотрудник офиса, иначе 404 (`details.field = owner_id`).
@@ -4003,11 +4003,13 @@ export interface paths {
         get?: never;
         /**
          * Расписание волн
-         * @description Создаёт или заменяет расписание волн: частота, день старта, срок сбора, включено ли.
+         * @description Создаёт или заменяет сроки волн: даты начала и окончания первой волны, повтор, включено ли.
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
          *     - **Действует со следующей волны** (ТЗ §7, правило 5): генератор читает корзину в момент создания волны и фиксирует её в волне; текущая волна дособирается по старым параметрам.
-         *     - Правила дат (Asia/Tashkent, старт в 00:00): `week` — каждую неделю в день старта; `two_weeks` — через 14 дней от последней волны корзины (непрерывный счёт недель; волн не было — ближайший день старта); `month` — первый день старта в календарном месяце. Номер волны — ISO-неделя даты старта (Q-07).
+         *     - С датой начала (`start_date`, `end_date`): `once` — одна волна по датам; `week` / `two_weeks` — та же длительность каждые 7 / 14 дней от даты начала; `month` — того же числа каждого месяца (31-е в коротком месяце — последний день). Дата начала в прошлом допустима: волна создаётся, пока срок первой волны (или её повтора) не истёк.
+         *     - На ISO-неделю у корзины одна волна: если волна этой недели уже есть, старт на той же неделе пропускается (у `once` — `schedule_finished` в `next-wave`).
+         *     - Без даты начала, по дню недели (Asia/Tashkent, старт в 00:00): `week` — каждую неделю в день старта; `two_weeks` — через 14 дней от последней волны корзины (непрерывный счёт недель; волн не было — ближайший день старта); `month` — первый день старта в календарном месяце. Номер волны — ISO-неделя даты старта (Q-07).
          *     - `collection_days` не передан — берётся параметр системы для частоты (3/5/7, Q-08) на момент сохранения.
          *     - Корзина в архиве не меняется — 409 `BASKET_ARCHIVED` (сначала `POST …/restore`). Нет корзины — 404 `NOT_FOUND`.
          *     - Побочные эффекты: аудит (`basket_schedules`), если что-то изменилось.
@@ -4087,7 +4089,7 @@ export interface paths {
         };
         /**
          * Маркеты корзины
-         * @description Маркеты, привязанные к корзине («где собираем»): сеть (и конкурент ли она), регион, архив.
+         * @description Маркеты, привязанные к корзине («где собираем»): сеть (и конкурент ли она), регион, архив, кто будет собирать (`operators`, `operator_source`).
          *
          *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
          *     - Фильтры: регион, сеть. Сортировка: сеть, название.
@@ -4130,6 +4132,38 @@ export interface paths {
          *     - Побочные эффекты: аудит `unlink`.
          */
         post: operations["basketLinksUnbindStores"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/baskets/{id}/operators": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Операторы корзины
+         * @description Операторы корзины: кто собирает её маркеты по умолчанию. С регионами и числом маркетов корзины в них.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
+         */
+        get: operations["basketOperatorsList"];
+        /**
+         * Назначить операторов корзины
+         * @description Заменяет список операторов корзины.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Корзины».
+         *     - Кто соберёт маркет в новой волне: 1) оператор, закреплённый за маркетом (`PUT /admin/assignments/stores/{id}`); 2) иначе один из операторов корзины, работающих в регионе маркета, — маркеты делятся между ними поровну; 3) иначе задание свободно.
+         *     - Действует со следующей волны. `apply_to_active_waves = true` — ещё и заново раздаёт маркеты идущих волн корзины: свободные и «Не начатые», полученные от корзины.
+         *     - Корзина в архиве не меняется — 409 `BASKET_ARCHIVED` (сначала `POST …/restore`). Нет корзины — 404 `NOT_FOUND`.
+         *     - Побочные эффекты: аудит `assign`; для идущих волн — SSE `task.changed` и «Новое задание» в Telegram операторам, получившим маркеты.
+         */
+        put: operations["basketOperatorsPut"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4464,7 +4498,17 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Изменить срок волны
+         * @description Переносит срок идущей волны: новая дата окончания (включительно). Дата начала не меняется.
+         *
+         *     - Кто вызывает: менеджер и суперадмин (`review.edit`). Менеджер — только если все задания волны в его регионах, иначе 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
+         *     - `end_date` не раньше сегодня и не больше 31 дня от старта — иначе 422 `VALIDATION_FAILED` (`end_date_in_past`, `end_date_too_far`). Закрыть волну раньше — `POST …/close`.
+         *     - Волна закрыта или её срок истёк — 409 `WAVE_CLOSED`.
+         *     - Задания, статусы и цены не меняются. Расписание корзины тоже: следующие волны идут по нему.
+         *     - Побочные эффекты: аудит (`waves`, `update`); SSE `task.changed` по незавершённым заданиям — операторы видят новый срок.
+         */
+        patch: operations["wavesUpdate"];
         trace?: never;
     };
     "/api/v1/admin/waves/{id}/tasks": {
@@ -4529,7 +4573,7 @@ export interface paths {
          *
          *     - Кто вызывает: все офисные роли (`dashboard.view`), экран корзины.
          *     - `due_now = true` — волна текущего периода ещё не создана и срок сбора не истёк: её создаст ближайший тик планировщика (каждые `SCHEDULER_TICK_EVERY_MS`, по умолчанию 5 мин). Иначе — ближайший будущий старт.
-         *     - Правила: `week` — каждый день старта; `two_weeks` — через 14 дней от последней волны; `month` — первый день старта месяца. Пропущенный старт (сервер был недоступен) догоняется, пока окно сбора открыто.
+         *     - Правила дат — как в `PUT /admin/baskets/{id}/schedule`: от даты начала с повтором либо по дню недели. Пропущенный старт (сервер был недоступен) догоняется, пока окно сбора открыто.
          */
         get: operations["basketWavesNextWave"];
         put?: never;
@@ -4554,10 +4598,10 @@ export interface paths {
          * @description Создать волну корзины сейчас, вне расписания — для демонстрации и аварийных случаев.
          *
          *     - Кто вызывает: суперадмин (`settings.manage`).
-         *     - Старт — текущий момент, номер — текущая ISO-неделя, срок — `collection_days` расписания (нет расписания — параметр `collection_days_week`) суток от сегодняшнего дня (до 00:00).
+         *     - Старт — текущий момент, номер — текущая ISO-неделя, срок — `end_date` включительно; не передан — `collection_days` расписания (нет расписания — параметр `collection_days_week`) суток от сегодняшнего дня (до 00:00).
          *     - Те же правила, что у планировщика: активная версия обязательна (409 `BASKET_NO_ACTIVE_VERSION`), корзина не в архиве (409 `BASKET_ARCHIVED`), без единого задания волна не создаётся (409 `BASKET_NOTHING_TO_COLLECT`).
          *     - **Идемпотентно**: волна корзины на ISO-неделю одна; если она уже есть — возвращается она с `created = false`. Для `two_weeks` ручная волна становится новым якорем цикла.
-         *     - Побочные эффекты: волна, `wave_competitors`, задания с постоянными операторами, строки `not_marked`; аудит (`waves`, `generate`, `trigger = manual`).
+         *     - Побочные эффекты: волна, `wave_competitors`, задания с операторами (закреплённый за маркетом, иначе один из операторов корзины), строки `not_marked`; аудит (`waves`, `generate`, `trigger = manual`).
          */
         post: operations["basketWavesGenerate"];
         delete?: never;
@@ -4639,7 +4683,7 @@ export interface paths {
          *
          *     - Кто вызывает: менеджер и суперадмин (`operators.manage`). Менеджер — только маркеты своих регионов: чужой — 403 `FORBIDDEN` (`details.reason = region_not_allowed`).
          *     - Оператор — роль `operator`, статус `active` или `invited` (Q-34: назначают до первого входа), работает в регионе маркета. Нет такого пользователя — 404 (`details.field = operator_id`); не оператор, отключён или другой регион — 422 `ASSIGNMENT_OPERATOR_NOT_ELIGIBLE` (`details.reason`: `not_operator`, `operator_disabled`, `region_mismatch`).
-         *     - Только пока волна активна (иначе 409 `WAVE_CLOSED`) и маркет «Не начат» (иначе 409 `TASK_ASSIGNMENT_CONFLICT`, `details.status`): взятый маркет заблокирован за оператором.
+         *     - Только пока волна активна (иначе 409 `WAVE_CLOSED`) и маркет «Не начат» (иначе 409 `TASK_ASSIGNMENT_CONFLICT`, `details.status`): взятый маркет заблокирован за оператором. Исключение — свободный начатый маркет («В работе», «На доработке» без оператора, например после архивации): его можно передать другому, внесённые цены сохраняются.
          *     - Идемпотентен. Побочные эффекты: `assignment_kind = one_time`, версия задания +1, аудит (`tasks`, `assign`). Уведомление оператору о новом задании — S3/S4.
          */
         put: operations["assignmentsAssignTask"];
@@ -6384,11 +6428,11 @@ export interface components {
              */
             assigned: boolean;
             /**
-             * @description Как назначен: `permanent`, `one_time`, `self_picked`; `null` — не назначен ему (собирал или брал маркет, но назначение снято).
+             * @description Как назначен: `permanent`, `basket`, `one_time`, `self_picked`; `null` — не назначен ему (собирал или брал маркет, но назначение снято).
              * @example permanent
              * @enum {string|null}
              */
-            assignment_kind: "permanent" | "one_time" | "self_picked" | null;
+            assignment_kind: "permanent" | "one_time" | "basket" | "self_picked" | null;
             /**
              * @description Строк в задании.
              * @example 40
@@ -13771,6 +13815,8 @@ export interface components {
              * @example 7
              */
             stores_count: number;
+            /** @description Операторы корзины по алфавиту (без архивных). Маркеты без закреплённого оператора делятся между ними поровну внутри их регионов. */
+            operators: components["schemas"]["UserRef"][];
             /**
              * Format: date-time
              * @description Когда отправлена в архив; `null` — действующая.
@@ -13807,11 +13853,23 @@ export interface components {
         /** @description Расписание волн корзины. Изменения действуют со следующей волны: текущая волна хранит свои сроки. */
         BasketSchedule: {
             /**
-             * @description Частота волн: `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины (первая — в ближайший день старта); `month` — в первый день старта календарного месяца (первый понедельник месяца и т.п.).
+             * @description Повтор волн. С датой начала (`start_date`): `once` — одна волна по датам; `week` / `two_weeks` — каждые 7 / 14 дней от даты начала; `month` — того же числа каждого месяца. Без даты начала (по дню недели): `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины; `month` — в первый день старта календарного месяца.
              * @example week
              * @enum {string}
              */
-            frequency: "week" | "two_weeks" | "month";
+            frequency: "once" | "week" | "two_weeks" | "month";
+            /**
+             * Format: date
+             * @description Дата начала первой волны; `null` — расписание задано днём недели, без даты.
+             * @example 2026-12-28
+             */
+            start_date: string | null;
+            /**
+             * Format: date
+             * @description Последний день сбора первой волны включительно; `null`, если нет `start_date`.
+             * @example 2026-12-30
+             */
+            end_date: string | null;
             /**
              * @description День старта волны, ISO: 1 — понедельник … 7 — воскресенье. Волна стартует в 00:00 этого дня по Asia/Tashkent.
              * @example 1
@@ -13901,7 +13959,7 @@ export interface components {
              */
             role: "operator" | "manager" | "approver" | "super";
         };
-        /** @description Новая корзина. */
+        /** @description Новая корзина. Операторов и сроки можно задать сразу — всё сохраняется вместе. */
         CreateBasketRequest: {
             /**
              * @description Стабильный код: латиница в верхнем регистре, цифры и `_`, до 32 символов. Уникален (409 `BASKET_CODE_TAKEN`), после создания не меняется.
@@ -13924,6 +13982,52 @@ export interface components {
              * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00
              */
             owner_id?: string;
+            /**
+             * @description Операторы, которые собирают корзину (до 200). Маркеты без закреплённого оператора делятся между ними поровну внутри их регионов. Не действующий оператор — 404 `NOT_FOUND` (`details.field = operator_ids`).
+             * @example [
+             *       "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b"
+             *     ]
+             */
+            operator_ids?: string[];
+            /** @description Сроки волн: даты первой волны и повтор. Не переданы — задаются позже (`PUT /admin/baskets/{id}/schedule`), до этого волны не создаются. */
+            schedule?: components["schemas"]["PutBasketScheduleRequest"];
+        };
+        /** @description Сроки волн корзины целиком (создаёт или заменяет): даты первой волны и повтор. Действует со следующей волны. Ошибки полей: `start_required`, `end_without_start`, `end_before_start`, `longer_than_period`. */
+        PutBasketScheduleRequest: {
+            /**
+             * @description Повтор волн. С датой начала (`start_date`): `once` — одна волна по датам; `week` / `two_weeks` — каждые 7 / 14 дней от даты начала; `month` — того же числа каждого месяца. Без даты начала (по дню недели): `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины; `month` — в первый день старта календарного месяца.
+             * @example week
+             * @enum {string}
+             */
+            frequency: "once" | "week" | "two_weeks" | "month";
+            /**
+             * Format: date
+             * @description Дата начала первой волны (Asia/Tashkent, старт в 00:00). От неё отсчитываются повторы. Обязательна для `once`. Задана — `start_weekday` не нужен и вычисляется сам.
+             * @example 2026-12-28
+             */
+            start_date?: string;
+            /**
+             * Format: date
+             * @description Последний день сбора первой волны **включительно**; только вместе с `start_date`. Длительность та же у всех повторов: не больше 7 дней для `week`, 14 для `two_weeks`, 28 для `month`, 31 для `once`. Не передан — срок из `collection_days` или параметров системы.
+             * @example 2026-12-30
+             */
+            end_date?: string;
+            /**
+             * @description День старта, ISO: 1 — понедельник … 7 — воскресенье. Для расписания без даты начала (тогда обязателен).
+             * @example 1
+             */
+            start_weekday?: number;
+            /**
+             * @description Срок сбора, суток (1–31). Не нужен, если передан `end_date`. Не передан — значение по умолчанию для частоты из параметров системы (3/5/7, Q-08) на момент сохранения.
+             * @example 3
+             */
+            collection_days?: number;
+            /**
+             * @description Включено ли расписание (по умолчанию `true`).
+             * @default true
+             * @example true
+             */
+            is_active: boolean;
         };
         /** @description Изменение корзины: передаются только меняющиеся поля. */
         UpdateBasketRequest: {
@@ -13943,31 +14047,6 @@ export interface components {
              * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a00
              */
             owner_id?: string | null;
-        };
-        /** @description Расписание волн корзины целиком (создаёт или заменяет). Действует со следующей волны. */
-        PutBasketScheduleRequest: {
-            /**
-             * @description Частота волн: `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины (первая — в ближайший день старта); `month` — в первый день старта календарного месяца (первый понедельник месяца и т.п.).
-             * @example week
-             * @enum {string}
-             */
-            frequency: "week" | "two_weeks" | "month";
-            /**
-             * @description День старта, ISO: 1 — понедельник … 7 — воскресенье.
-             * @example 1
-             */
-            start_weekday: number;
-            /**
-             * @description Срок сбора, суток (1–31). Не передан — значение по умолчанию для частоты из параметров системы (3/5/7, Q-08) на момент сохранения.
-             * @example 3
-             */
-            collection_days?: number;
-            /**
-             * @description Включено ли расписание (по умолчанию `true`).
-             * @default true
-             * @example true
-             */
-            is_active: boolean;
         };
         /** @description Конкуренты корзины. */
         BasketCompetitorList: {
@@ -14080,6 +14159,14 @@ export interface components {
              * @example false
              */
             archived: boolean;
+            /** @description Кто может собирать маркет в новой волне: закреплённый за ним оператор либо операторы корзины его региона (достанется одному). Пусто — задание будет свободным. */
+            operators: components["schemas"]["UserRef"][];
+            /**
+             * @description Откуда операторы: `store` — закреплён за маркетом (действует во всех корзинах), `basket` — операторы корзины; `null` — никого.
+             * @example basket
+             * @enum {string|null}
+             */
+            operator_source: "store" | "basket" | null;
             /**
              * Format: date-time
              * @description Когда привязан к корзине.
@@ -14121,6 +14208,64 @@ export interface components {
              * @example 10
              */
             stores_count: number;
+        };
+        /** @description Операторы корзины. */
+        BasketOperatorList: {
+            /** @description Операторы корзины по алфавиту; архивные не показываются. */
+            items: components["schemas"]["BasketOperator"][];
+        };
+        /** @description Оператор корзины. */
+        BasketOperator: {
+            /**
+             * Format: uuid
+             * @description Id оператора.
+             * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b
+             */
+            id: string;
+            /**
+             * @description ФИО.
+             * @example Дилноза Юсупова
+             */
+            full_name: string;
+            /**
+             * @description Статус: `active`, `invited` (назначать можно заранее), `disabled` — отключён, маркеты не получает.
+             * @example active
+             * @enum {string}
+             */
+            status: "invited" | "active" | "disabled";
+            /** @description Регионы оператора: он получает маркеты корзины только из них. */
+            regions: components["schemas"]["Region"][];
+            /**
+             * @description Сколько маркетов корзины (не в архиве) в его регионах. 0 — при раздаче ему ничего не достанется.
+             * @example 5
+             */
+            stores_in_regions: number;
+        };
+        /** @description Операторы корзины — заменяет весь список. */
+        PutBasketOperatorsRequest: {
+            /**
+             * @description Состав операторов целиком (до 200); пустой список — снять всех. Не найден, отключён или в архиве — 404 `NOT_FOUND` (`details.operator_ids`), ничего не меняется.
+             * @example [
+             *       "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b"
+             *     ]
+             */
+            operator_ids: string[];
+            /**
+             * @description `true` — заново раздать маркеты идущих волн корзины: свободные и «Не начатые», полученные от корзины. Закреплённые за маркетом, назначенные разово и взятые в работу не трогаются. По умолчанию — только со следующей волны.
+             * @default false
+             * @example false
+             */
+            apply_to_active_waves: boolean;
+        };
+        /** @description Итог изменения операторов корзины. */
+        BasketOperatorsChange: {
+            /** @description Операторы корзины после изменения. */
+            items: components["schemas"]["BasketOperator"][];
+            /**
+             * @description Сколько заданий идущих волн сменили оператора (0, если `apply_to_active_waves = false`).
+             * @example 4
+             */
+            applied_to_tasks: number;
         };
         BasketRegionStoreList: {
             /** @description Регионы, где опорный магазин задан; в остальных — РЦ из корзины. */
@@ -15024,7 +15169,7 @@ export interface components {
             /** @description Превью по корзинам, отсортированным по коду; корзины, которых нет, пропускаются. */
             items: components["schemas"]["NextWavePreview"][];
         };
-        /** @description Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет. Для `two_weeks` цикл отсчитывается от последней волны корзины. */
+        /** @description Ближайшая волна корзины по текущему расписанию. Даты `null`, если расписания нет или волн по нему больше не будет. Для `two_weeks` цикл отсчитывается от последней волны корзины. */
         NextWavePreview: {
             /**
              * Format: uuid
@@ -15037,12 +15182,12 @@ export interface components {
              * @example week
              * @enum {string|null}
              */
-            frequency: "week" | "two_weeks" | "month" | null;
+            frequency: "once" | "week" | "two_weeks" | "month" | null;
             /**
-             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`. Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).
+             * @description Почему волна не будет создана: `basket_archived`, `schedule_missing`, `schedule_inactive`, `no_active_version`, `schedule_finished` (разовая волна уже создана или её даты прошли — нужны новые даты). Пусто — волна будет создана в срок. Нет конкурентов или маркетов — выясняется при генерации (волна пропускается).
              * @example []
              */
-            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version")[];
+            blockers: ("basket_archived" | "schedule_missing" | "schedule_inactive" | "no_active_version" | "schedule_finished")[];
             /**
              * @description `true` — волна текущего периода ещё не создана и её срок не истёк: появится на ближайшем тике планировщика.
              * @example false
@@ -15262,7 +15407,7 @@ export interface components {
              * @example permanent
              * @enum {string|null}
              */
-            assignment_kind: "permanent" | "one_time" | "self_picked" | null;
+            assignment_kind: "permanent" | "one_time" | "basket" | "self_picked" | null;
             /**
              * @description Статус маркета в волне (ТЗ §7): `not_started` — назначен, никто не взял; `in_progress` — оператор взял, маркет заблокирован; `collected` — сбор завершён; `rework` — есть строки на доработке; `approved` — утверждён; `not_collected` — срок волны истёк, маркет не взяли (Q-08).
              * @example not_started
@@ -15303,6 +15448,15 @@ export interface components {
              */
             version: number;
         };
+        /** @description Новый срок идущей волны. */
+        UpdateWaveRequest: {
+            /**
+             * Format: date
+             * @description Последний день сбора **включительно** (Asia/Tashkent): не раньше сегодняшнего (`end_date_in_past`) и не больше 31 дня от старта (`end_date_too_far`), иначе 422.
+             * @example 2026-12-30
+             */
+            end_date: string;
+        };
         /** @description Волна закрыта досрочно. `wave.unapproved` — сколько маркетов ещё не утверждено (предупреждение). */
         CloseWaveResult: {
             /**
@@ -15316,6 +15470,18 @@ export interface components {
              */
             auto_finished: number;
             wave: components["schemas"]["WaveDetail"];
+        };
+        /**
+         * @description Срок волны, создаваемой сейчас. Тело можно не передавать: срок возьмётся из расписания корзины.
+         * @default {}
+         */
+        GenerateWaveRequest: {
+            /**
+             * Format: date
+             * @description Последний день сбора **включительно** (Asia/Tashkent): не раньше сегодняшнего (`end_date_in_past`) и не больше 31 дня от старта (`end_date_too_far`), иначе 422.
+             * @example 2026-12-30
+             */
+            end_date?: string;
         };
         /** @description Результат ручного создания волны. */
         GenerateWaveResult: {
@@ -15470,7 +15636,7 @@ export interface components {
              * @example permanent
              * @enum {string|null}
              */
-            assignment_kind: "permanent" | "one_time" | "self_picked" | null;
+            assignment_kind: "permanent" | "one_time" | "basket" | "self_picked" | null;
             /**
              * @description Версия задания.
              * @example 1
@@ -15722,7 +15888,7 @@ export interface components {
             active_task_id: string | null;
             /** @description Мои задания активных волн. Порядок: мой активный маркет, «На доработке», «Не начат», остальные; внутри — по сроку волны. */
             assigned: components["schemas"]["AppTask"][];
-            /** @description Свободные маркеты активных волн моих регионов («Не начат», «В работе» без назначения); пусто, если `free_store_choice_enabled` выключен. */
+            /** @description Свободные маркеты активных волн моих регионов («Не начат», «В работе», «На доработке» без назначения); пусто, если `free_store_choice_enabled` выключен. */
             free: components["schemas"]["AppTask"][];
             /**
              * @description Таймаут блокировки без активности, мин (параметр `lock_timeout_minutes`).
@@ -34109,6 +34275,8 @@ export interface operations {
                      *           },
                      *           "schedule": {
                      *             "frequency": "week",
+                     *             "start_date": "2026-12-28",
+                     *             "end_date": "2026-12-30",
                      *             "start_weekday": 1,
                      *             "collection_days": 3,
                      *             "collection_days_default": 3,
@@ -34125,6 +34293,12 @@ export interface operations {
                      *           },
                      *           "competitors_count": 7,
                      *           "stores_count": 7,
+                     *           "operators": [
+                     *             {
+                     *               "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *               "full_name": "Дилноза Юсупова"
+                     *             }
+                     *           ],
                      *           "archived_at": null,
                      *           "created_at": "2026-09-01T06:00:00.000Z",
                      *           "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34227,6 +34401,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34243,6 +34419,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34277,7 +34459,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `NOT_FOUND` — Ответственный не найден среди действующих сотрудников офиса. `details.field = owner_id`. */
+            /** @description `NOT_FOUND` — Ответственный не найден среди действующих сотрудников офиса (`details.field = owner_id`) или оператор не найден, отключён либо в архиве (`details.field = operator_ids`). */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -34438,6 +34620,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34454,6 +34638,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34560,6 +34750,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34576,6 +34768,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34687,6 +34885,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34703,6 +34903,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34805,6 +35011,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34821,6 +35029,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -34927,6 +35141,8 @@ export interface operations {
                      *       },
                      *       "schedule": {
                      *         "frequency": "week",
+                     *         "start_date": "2026-12-28",
+                     *         "end_date": "2026-12-30",
                      *         "start_weekday": 1,
                      *         "collection_days": 3,
                      *         "collection_days_default": 3,
@@ -34943,6 +35159,12 @@ export interface operations {
                      *       },
                      *       "competitors_count": 7,
                      *       "stores_count": 7,
+                     *       "operators": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова"
+                     *         }
+                     *       ],
                      *       "archived_at": null,
                      *       "created_at": "2026-09-01T06:00:00.000Z",
                      *       "updated_at": "2026-12-01T09:00:00.000Z"
@@ -35377,6 +35599,13 @@ export interface operations {
                      *             "name_en": "Tashkent city"
                      *           },
                      *           "archived": false,
+                     *           "operators": [
+                     *             {
+                     *               "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *               "full_name": "Дилноза Юсупова"
+                     *             }
+                     *           ],
+                     *           "operator_source": "basket",
                      *           "bound_at": "2026-09-01T06:00:00.000Z"
                      *         }
                      *       ],
@@ -35617,6 +35846,230 @@ export interface operations {
                 };
             };
             /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    basketOperatorsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Операторы корзины. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова",
+                     *           "status": "active",
+                     *           "regions": [
+                     *             {
+                     *               "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *               "name_ru": "г. Ташкент",
+                     *               "name_uz": "Toşkent ş.",
+                     *               "name_en": "Tashkent city"
+                     *             }
+                     *           ],
+                     *           "stores_in_regions": 5
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketOperatorList"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    basketOperatorsPut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id корзины. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutBasketOperatorsRequest"];
+            };
+        };
+        responses: {
+            /** @description Операторы корзины после изменения. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b",
+                     *           "full_name": "Дилноза Юсупова",
+                     *           "status": "active",
+                     *           "regions": [
+                     *             {
+                     *               "id": "0194a1b2-0000-7000-8000-000000000001",
+                     *               "name_ru": "г. Ташкент",
+                     *               "name_uz": "Toşkent ş.",
+                     *               "name_en": "Tashkent city"
+                     *             }
+                     *           ],
+                     *           "stores_in_regions": 5
+                     *         }
+                     *       ],
+                     *       "applied_to_tasks": 4
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BasketOperatorsChange"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Нет корзины или в `operator_ids` не действующие операторы (`details.operator_ids`). */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -37561,6 +38014,144 @@ export interface operations {
             };
         };
     };
+    wavesUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id волны. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWaveRequest"];
+            };
+        };
+        responses: {
+            /** @description Волна с новым сроком. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d01",
+                     *       "basket": {
+                     *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c01",
+                     *         "code": "KVI",
+                     *         "name": "KVI"
+                     *       },
+                     *       "basket_version": {
+                     *         "id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c02",
+                     *         "version": 2
+                     *       },
+                     *       "iso_year": 2026,
+                     *       "number": 50,
+                     *       "starts_at": "2026-12-06T19:00:00.000Z",
+                     *       "ends_at": "2026-12-09T19:00:00.000Z",
+                     *       "weights_frozen_at": "2026-12-06T19:05:00.000Z",
+                     *       "status": "active",
+                     *       "close_reason": null,
+                     *       "closed_at": null,
+                     *       "closed_by": null,
+                     *       "counts": {
+                     *         "total": 7,
+                     *         "not_started": 2,
+                     *         "in_progress": 1,
+                     *         "collected": 2,
+                     *         "rework": 0,
+                     *         "approved": 1,
+                     *         "not_collected": 1
+                     *       },
+                     *       "unapproved": 6,
+                     *       "competitors": [
+                     *         {
+                     *           "chain_id": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5c03",
+                     *           "name": "Makro",
+                     *           "kind": "chain"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["WaveDetail"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `WAVE_CLOSED` — Волна уже закрыта. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     wavesTasks: {
         parameters: {
             query?: {
@@ -37951,7 +38542,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateWaveRequest"];
+            };
+        };
         responses: {
             /** @description Волна этой недели (созданная сейчас или уже существовавшая). */
             200: {

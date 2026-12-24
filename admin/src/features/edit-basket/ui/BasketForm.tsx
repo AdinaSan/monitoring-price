@@ -18,6 +18,7 @@ import {
   isBasketField,
   type BasketFormValues,
 } from "../model/basket-schema";
+import { BasketStartFields } from "./BasketStartFields";
 
 /** Значение «без ответственного» в списке: `ResponsiveSelect` работает со строками. */
 const NO_OWNER = "none";
@@ -29,7 +30,7 @@ interface BasketFormProps {
   onSubmit: (values: BasketFormValues) => Promise<void>;
 }
 
-/** Форма корзины: код (при создании), название, описание, ответственный; ошибки сервера раскладываются по полям. */
+/** Форма корзины: код, операторы и сроки (при создании), название, описание, ответственный; ошибки сервера раскладываются по полям. */
 export function BasketForm({ id, basket, onSubmit }: BasketFormProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
@@ -95,6 +96,7 @@ export function BasketForm({ id, basket, onSubmit }: BasketFormProps) {
       <Field label={t("baskets.f_description")} error={errors.description?.message}>
         <Textarea rows={3} maxLength={BASKET_DESCRIPTION_MAX} {...register("description")} />
       </Field>
+      {basket === null ? <BasketStartFields control={control} errors={errors} /> : null}
       <Controller
         control={control}
         name="owner_id"

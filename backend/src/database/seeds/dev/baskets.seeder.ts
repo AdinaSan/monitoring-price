@@ -21,6 +21,7 @@ const SEEDER_NAME = 'dev-baskets';
 const COLLECTION_DAYS_KEY: Readonly<
   Record<BasketFrequency, SystemParameterKey>
 > = {
+  [BasketFrequency.Once]: SystemParameterKey.CollectionDaysWeek,
   [BasketFrequency.Week]: SystemParameterKey.CollectionDaysWeek,
   [BasketFrequency.TwoWeeks]: SystemParameterKey.CollectionDaysTwoWeeks,
   [BasketFrequency.Month]: SystemParameterKey.CollectionDaysMonth,

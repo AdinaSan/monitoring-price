@@ -33,7 +33,7 @@ export function createAssignmentHandlers(
   baskets: BasketsState,
   locations: LocationState,
 ): AssignmentHandlers {
-  const permanent = new Map<string, { id: string; operatorId: string; createdAt: string }>();
+  const permanent = baskets.storePins;
   const overrides = new Map<string, TaskOverride>();
 
   const storeById = (id: string): StoreRow => {

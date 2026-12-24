@@ -7,6 +7,8 @@ import {
   type BasketStoresChange,
 } from "../types";
 import { basketArchivedError, basketCodeTakenError } from "./basket-errors";
+import { assignableOperators } from "./basket-operators";
+import { mockSchedule } from "./basket-schedule";
 import type { BasketsState, MockBasket } from "./baskets-state";
 import { viewBasket, viewBasketStore, viewCompetitor } from "./baskets-views";
 import { matchesArchive, matchesText, MOCK_NOW_ISO, paginate } from "./common";
@@ -34,8 +36,6 @@ type BasketHandlers = Pick<
 >;
 
 const CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
-/** Срок сбора по умолчанию для частоты: параметры `collection_days_*` (Q-08). */
-const DEFAULT_DAYS = { week: 3, two_weeks: 5, month: 7 } as const;
 
 /** Корзины, расписание, конкуренты и маркеты корзины (`/admin/baskets…`) в памяти. */
 export function createBasketHandlers(
@@ -56,7 +56,7 @@ export function createBasketHandlers(
   };
   const touch = (row: MockBasket): Basket => {
     row.updatedAt = MOCK_NOW_ISO;
-    return viewBasket(row, locations);
+    return viewBasket(row, locations, ctx.operators);
   };
   const matching = (sel: BasketStoreSelection): string[] => {
     const wanted = sel.store_ids;
@@ -72,8 +72,10 @@ export function createBasketHandlers(
   };
   const change = (row: MockBasket): BasketStoresChange => ({
     affected: 0,
-    stores_count: viewBasket(row, locations).stores_count,
+    stores_count: viewBasket(row, locations, ctx.operators).stores_count,
   });
+
+  const source = { state: locations, operators: ctx.operators, pins: state.storePins };
 
   return {
     listBaskets: async (query) => {
@@ -83,7 +85,7 @@ export function createBasketHandlers(
         .filter((item) => matchesArchive(item.archivedAt, query.archive))
         .filter((item) => matchesText(query.q, item.code, item.name))
         .sort((a, b) => a.code.localeCompare(b.code))
-        .map((item) => viewBasket(item, locations));
+        .map((item) => viewBasket(item, locations, ctx.operators));
       return paginate(found, query.page, query.page_size);
     },
     listBasketOwnerCandidates: async () => {
@@ -97,7 +99,7 @@ export function createBasketHandlers(
     getBasket: async (id) => {
       await ctx.pause();
       requireUser(ctx);
-      return viewBasket(find(id), locations);
+      return viewBasket(find(id), locations, ctx.operators);
     },
     createBasket: async (body) => {
       await ctx.pause();
@@ -117,7 +119,8 @@ export function createBasketHandlers(
         name: body.name.trim(),
         description: body.description ?? null,
         owner: null,
-        schedule: null,
+        operatorIds: assignableOperators(ctx, body.operator_ids ?? []),
+        schedule: body.schedule ? mockSchedule(body.schedule) : null,
         competitorChainIds: [],
         storeIds: [],
         versions: [],
@@ -127,7 +130,7 @@ export function createBasketHandlers(
         updatedAt: MOCK_NOW_ISO,
       };
       state.baskets.push(row);
-      return viewBasket(row, locations);
+      return viewBasket(row, locations, ctx.operators);
     },
     updateBasket: async (id, body) => {
       await ctx.pause();
@@ -159,14 +162,7 @@ export function createBasketHandlers(
     putBasketSchedule: async (id, body) => {
       await ctx.pause();
       const row = editable(id);
-      row.schedule = {
-        frequency: body.frequency,
-        start_weekday: body.start_weekday,
-        collection_days: body.collection_days ?? DEFAULT_DAYS[body.frequency],
-        collection_days_default: DEFAULT_DAYS[body.frequency],
-        is_active: body.is_active,
-        updated_at: MOCK_NOW_ISO,
-      };
+      row.schedule = mockSchedule(body);
       return touch(row);
     },
     listBasketCompetitors: async (id) => {
@@ -194,7 +190,7 @@ export function createBasketHandlers(
       requireUser(ctx);
       const row = find(id);
       const found = row.storeIds
-        .map((storeId) => viewBasketStore(row, storeId, locations))
+        .map((storeId) => viewBasketStore(row, storeId, source))
         .filter((item) => item !== null)
         .filter((item) => !query.chain_id || item.chain.id === query.chain_id)
         .filter((item) => !query.region_id || item.region.id === query.region_id);

@@ -14,7 +14,7 @@ const booleanQuery = () => z.stringbool();
 
 export const AssignmentKindSchema = z.enum(AssignmentKind).meta({
   description:
-    'Как назначен оператор: `permanent` — постоянное закрепление маркета (применено при генерации волны); `one_time` — разовое на эту волну; `self_picked` — взял сам в режиме свободного выбора (S3).',
+    'Как назначен оператор: `permanent` — постоянное закрепление маркета (применено при генерации волны); `basket` — оператор корзины, маркет достался при распределении; `one_time` — разовое на эту волну; `self_picked` — взял сам в режиме свободного выбора (S3).',
   example: AssignmentKind.Permanent,
 });
 

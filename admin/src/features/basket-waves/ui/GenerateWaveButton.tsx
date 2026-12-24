@@ -1,23 +1,30 @@
 import { appIcons, Banner, Button, Icon } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useGenerateWave } from "@/entities/basket";
-import type { Basket, GenerateWaveResult } from "@/shared/api";
+import { DateField, useGenerateWave } from "@/entities/basket";
+import { COLLECTION_DAYS_MAX, type Basket, type GenerateWaveResult } from "@/shared/api";
+import { addDays, todayInTashkent } from "@/shared/lib/iso-date";
 import { ConfirmAction } from "@/shared/ui";
 
 function isGenerateResult(value: unknown): value is GenerateWaveResult {
   return typeof value === "object" && value !== null && "created" in value && "wave" in value;
 }
 
-/** «Создать волну сейчас» (суперадмин): подтверждение с объяснением идемпотентности; `created = false` — «волна уже есть». */
+/** «Создать волну сейчас» (суперадмин): подтверждение, при желании — свой последний день сбора; `created = false` — «волна уже есть». */
 export function GenerateWaveButton({ basket }: { basket: Basket }) {
   const { t } = useTranslation();
   const generate = useGenerateWave(basket.id);
+  const today = todayInTashkent();
   const [open, setOpen] = useState(false);
+  const [endDate, setEndDate] = useState("");
   const [result, setResult] = useState<GenerateWaveResult | null>(null);
 
+  const openDialog = () => {
+    setEndDate("");
+    setOpen(true);
+  };
   const run = async () => {
-    const created = await generate.mutateAsync();
+    const created = await generate.mutateAsync(endDate === "" ? {} : { end_date: endDate });
     setResult(created);
     return created;
   };
@@ -28,7 +35,7 @@ export function GenerateWaveButton({ basket }: { basket: Basket }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <Button variant="secondary" className="self-start" onClick={() => setOpen(true)}>
+      <Button variant="secondary" className="self-start" onClick={openDialog}>
         <Icon icon={appIcons.add} />
         {t("baskets.generate")}
       </Button>
@@ -53,7 +60,17 @@ export function GenerateWaveButton({ basket }: { basket: Basket }) {
         confirmLabel={t("baskets.generate_confirm")}
         successMessage={message}
         run={run}
-      />
+      >
+        <DateField
+          label={t("baskets.f_end")}
+          placeholder={t("baskets.end_by_schedule")}
+          hint={t("baskets.generate_end_hint")}
+          value={endDate}
+          onChange={setEndDate}
+          min={today}
+          max={addDays(today, COLLECTION_DAYS_MAX - 1)}
+        />
+      </ConfirmAction>
     </div>
   );
 }

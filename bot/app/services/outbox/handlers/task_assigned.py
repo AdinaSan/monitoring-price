@@ -1,6 +1,6 @@
 """`task.assigned` — «Новое задание» (шаблон `new_task`)."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from aiogram.types import InlineKeyboardMarkup
@@ -15,6 +15,8 @@ from app.services.templates import TemplateEvent, TemplateStore
 MAX_TASK_ID_LENGTH = 500
 ISO_WEEK_SEPARATOR = "-W"
 STORE_LINE_SEPARATOR = " — "
+# Волна закрывается в полночь: показываем последнюю минуту сбора («30 дек, 23:59»).
+LAST_MINUTE = timedelta(minutes=1)
 
 
 def display_wave(wave_number: str) -> str:
@@ -43,7 +45,7 @@ class TaskAssignedHandler(TemplateHandler[TaskAssignedPayload]):
     """Одно сообщение на оператора на волну; одно задание — кнопка ведёт сразу на него.
 
     Переменные шаблона: `wave`; `stores` — по строке «Сеть · Маркет — Корзина» на задание;
-    `deadline` — срок сбора в часовом поясе отображения, на языке оператора.
+    `deadline` — последняя минута сбора в часовом поясе отображения, на языке оператора.
     """
 
     payload_model = TaskAssignedPayload
@@ -61,7 +63,7 @@ class TaskAssignedHandler(TemplateHandler[TaskAssignedPayload]):
         return {
             "wave": display_wave(payload.wave_number),
             "stores": self._store_lines(payload, t),
-            "deadline": format_datetime(t, payload.deadline, self._tz),
+            "deadline": format_datetime(t, payload.deadline - LAST_MINUTE, self._tz),
         }
 
     def keyboard(self, payload: TaskAssignedPayload, button_text: str) -> InlineKeyboardMarkup:

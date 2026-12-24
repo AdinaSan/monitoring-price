@@ -20,13 +20,23 @@ export const UserRefSchema = z
 
 export const BasketFrequencySchema = z.enum(BasketFrequency).meta({
   description:
-    'Частота волн: `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины (первая — в ближайший день старта); `month` — в первый день старта календарного месяца (первый понедельник месяца и т.п.).',
+    'Повтор волн. С датой начала (`start_date`): `once` — одна волна по датам; `week` / `two_weeks` — каждые 7 / 14 дней от даты начала; `month` — того же числа каждого месяца. Без даты начала (по дню недели): `week` — каждую неделю в день старта; `two_weeks` — раз в 14 дней от последней волны корзины; `month` — в первый день старта календарного месяца.',
   example: BasketFrequency.Week,
 });
 
 export const BasketScheduleSchema = z
   .object({
     frequency: BasketFrequencySchema,
+    start_date: isoDate().nullable().meta({
+      description:
+        'Дата начала первой волны; `null` — расписание задано днём недели, без даты.',
+      example: '2026-12-28',
+    }),
+    end_date: isoDate().nullable().meta({
+      description:
+        'Последний день сбора первой волны включительно; `null`, если нет `start_date`.',
+      example: '2026-12-30',
+    }),
     start_weekday: z.int().min(1).max(7).meta({
       description:
         'День старта волны, ISO: 1 — понедельник … 7 — воскресенье. Волна стартует в 00:00 этого дня по Asia/Tashkent.',
@@ -122,6 +132,10 @@ export const BasketSchema = z
     stores_count: z.int().min(0).meta({
       description: 'Маркетов, привязанных к корзине.',
       example: 7,
+    }),
+    operators: z.array(UserRefSchema).meta({
+      description:
+        'Операторы корзины по алфавиту (без архивных). Маркеты без закреплённого оператора делятся между ними поровну внутри их регионов.',
     }),
     archived_at: datetime().nullable().meta({
       description: 'Когда отправлена в архив; `null` — действующая.',

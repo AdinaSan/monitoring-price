@@ -3,8 +3,9 @@
  * Значения совпадают с Postgres-enum в src/database/schema/enums.ts.
  */
 
-/** Частота волн корзины (ТЗ, раздел 9: неделя, 2 недели, месяц). */
+/** Повтор волн корзины (ТЗ, раздел 9: неделя, 2 недели, месяц; `once` — одна волна по датам). */
 export enum BasketFrequency {
+  Once = 'once',
   Week = 'week',
   TwoWeeks = 'two_weeks',
   Month = 'month',
@@ -109,6 +110,8 @@ export enum AssignmentKind {
   Permanent = 'permanent',
   /** Разовое — только на эту волну. */
   OneTime = 'one_time',
+  /** Оператор корзины: маркет без закреплённого оператора получен при распределении. */
+  Basket = 'basket',
   /** Оператор взял свободный маркет сам (режим свободного выбора). */
   SelfPicked = 'self_picked',
 }

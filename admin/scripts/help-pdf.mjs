@@ -46,6 +46,8 @@ for (const locale of LOCALES) {
     await page.waitForLoadState("networkidle");
     await page.evaluate(async () => {
       const images = [...document.images];
+      // Картинки ниже экрана ленивые: без этого decode() ждал бы их бесконечно.
+      for (const image of images) image.loading = "eager";
       await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
     });
     // Инструменты разработчика dev-сервера и TanStack не попадают в PDF.

@@ -123,7 +123,7 @@ export const OperatorMarketSchema = z
     }),
     assignment_kind: z.enum(AssignmentKind).nullable().meta({
       description:
-        'Как назначен: `permanent`, `one_time`, `self_picked`; `null` — не назначен ему (собирал или брал маркет, но назначение снято).',
+        'Как назначен: `permanent`, `basket`, `one_time`, `self_picked`; `null` — не назначен ему (собирал или брал маркет, но назначение снято).',
       example: AssignmentKind.Permanent,
     }),
     rows_total: z

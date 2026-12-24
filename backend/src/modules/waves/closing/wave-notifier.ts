@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { and, eq, isNotNull } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import { LockReleaseReason, MarketStatus } from '../../../common/enums';
 import { DomainEventBus } from '../../../common/events/domain-event-bus';
 import {
@@ -9,6 +9,7 @@ import {
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database } from '../../../database/database.types';
 import { tasks } from '../../../database/schema';
+import { TAKEABLE_STATUSES } from '../../locks/locks.constants';
 import type {
   AutoFinishedTask,
   WaveClosedLock,
@@ -27,6 +28,7 @@ export interface WaveClosedChanges {
  *
  * - создана волна → `tasks.assigned` на каждого оператора с назначенными маркетами
  *   (outbox бота «Новое задание», BE-3.11);
+ * - перенесён срок → `task.changed` по незавершённым заданиям;
  * - закрыта волна → `task.changed` («Не собрано», «Собрано») и `task.released`
  *   (`wave_closed`) для снятых блокировок (SSE, BE-3.10).
  *
@@ -65,6 +67,35 @@ export class WaveNotifier {
         waveId,
         operatorId,
         taskIds,
+        occurredAt,
+      })),
+    );
+  }
+
+  /** Срок волны перенесён: офис и операторы перечитывают незавершённые задания (`task.changed`). */
+  async waveRescheduled(waveId: string, at: Date): Promise<void> {
+    const open = await this.db
+      .select({
+        id: tasks.id,
+        regionId: tasks.regionId,
+        status: tasks.status,
+      })
+      .from(tasks)
+      .where(
+        and(
+          eq(tasks.waveId, waveId),
+          inArray(tasks.status, [...TAKEABLE_STATUSES]),
+        ),
+      )
+      .orderBy(tasks.id);
+    const occurredAt = at.toISOString();
+    await this.bus.publish(
+      ...open.map((task): DomainEvent => ({
+        type: DomainEventType.TaskChanged,
+        taskId: task.id,
+        waveId,
+        regionId: task.regionId,
+        status: task.status,
         occurredAt,
       })),
     );

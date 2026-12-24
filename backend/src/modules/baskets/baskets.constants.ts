@@ -10,7 +10,17 @@ export const BASKET_LIMITS = {
   COLLECTION_DAYS_MAX: 31,
   /** Маркетов в одном запросе привязки по списку id. */
   STORE_IDS_MAX: 500,
+  /** Операторов у одной корзины. */
+  OPERATOR_IDS_MAX: 200,
 } as const;
+
+/** Откуда у маркета корзины оператор. */
+export enum BasketStoreOperatorSource {
+  /** Закреплён за маркетом — собирает его во всех корзинах. */
+  Store = 'store',
+  /** Операторы корзины в регионе маркета — достанется одному из них. */
+  Basket = 'basket',
+}
 
 /** Фильтр списка корзин по архиву. */
 export enum BasketArchiveFilter {
@@ -23,9 +33,18 @@ export enum BasketArchiveFilter {
 export const COLLECTION_DAYS_PARAMETER: Readonly<
   Record<BasketFrequency, SystemParameterKey>
 > = {
+  [BasketFrequency.Once]: SystemParameterKey.CollectionDaysWeek,
   [BasketFrequency.Week]: SystemParameterKey.CollectionDaysWeek,
   [BasketFrequency.TwoWeeks]: SystemParameterKey.CollectionDaysTwoWeeks,
   [BasketFrequency.Month]: SystemParameterKey.CollectionDaysMonth,
+};
+
+/** Наибольшая длительность сбора при повторе: волны одной корзины не должны накладываться. */
+export const REPEAT_PERIOD_DAYS: Readonly<Record<BasketFrequency, number>> = {
+  [BasketFrequency.Once]: BASKET_LIMITS.COLLECTION_DAYS_MAX,
+  [BasketFrequency.Week]: 7,
+  [BasketFrequency.TwoWeeks]: 14,
+  [BasketFrequency.Month]: 28,
 };
 
 /** Уникальный индекс кода корзины (схема baskets). */

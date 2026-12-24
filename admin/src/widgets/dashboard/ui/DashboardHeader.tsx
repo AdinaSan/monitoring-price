@@ -1,4 +1,3 @@
-import { formatDateRange } from "@pm/i18n";
 import { appIcons, Button, Icon, ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -7,6 +6,7 @@ import { hasPermission, useSession } from "@/entities/session";
 import type { WaveWeek } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 import { PageTitle } from "@/shared/ui";
 import { WEEK_LATEST } from "../model/use-dashboard-scope";
 
@@ -33,7 +33,7 @@ export function DashboardHeader({ wave, weeks, selected, onSelectWeek }: Dashboa
     })),
   ];
   const period =
-    wave?.starts_at && wave.ends_at ? formatDateRange(wave.starts_at, wave.ends_at, locale) : null;
+    wave?.starts_at && wave.ends_at ? wavePeriod(wave.starts_at, wave.ends_at, locale) : null;
 
   return (
     <div className="flex flex-wrap items-end gap-4">

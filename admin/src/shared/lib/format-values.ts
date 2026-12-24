@@ -1,4 +1,11 @@
-import { formatDate, formatNumber, formatPrice, formatPercent, type Locale } from "@pm/i18n";
+import {
+  formatDate,
+  formatDateRange,
+  formatNumber,
+  formatPrice,
+  formatPercent,
+  type Locale,
+} from "@pm/i18n";
 
 /** Значение, которого нет: прочерк. */
 export const EMPTY_VALUE = "—";
@@ -6,6 +13,16 @@ export const EMPTY_VALUE = "—";
 /** Дата `YYYY-MM-DD` или момент ISO → «7 дек»; `null` → прочерк. */
 export function shortDate(value: string | null, locale: Locale): string {
   return value === null ? EMPTY_VALUE : formatDate(value, locale);
+}
+
+/** Волна закрывается в полночь после последнего дня сбора: сам этот день — на миг раньше. */
+export function lastCollectionMoment(endsAt: string): string {
+  return new Date(Date.parse(endsAt) - 1).toISOString();
+}
+
+/** Срок волны «28–30 дек»: оба дня — дни сбора. */
+export function wavePeriod(startsAt: string, endsAt: string, locale: Locale): string {
+  return formatDateRange(startsAt, lastCollectionMoment(endsAt), locale);
 }
 
 /** Момент ISO → «7 дек, 14:05» (Asia/Tashkent). */

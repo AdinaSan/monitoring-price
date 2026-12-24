@@ -12,7 +12,7 @@ describe("Список корзин", () => {
     const spy = vi.spyOn(currentTestAdminApi(), "listBaskets");
     await renderSettingsScreen(<BasketsList />);
     expect(await screen.findByText("KVI — ключевые товары")).toBeInTheDocument();
-    expect(screen.getByText(/Еженедельно/)).toBeInTheDocument();
+    expect(screen.getByText(/Каждую неделю/)).toBeInTheDocument();
     expect(screen.getByText("v3 · 24 SKU")).toBeInTheDocument();
     expect(screen.queryByText("Старая корзина (архив)")).toBeNull();
     expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ archive: "active" }));

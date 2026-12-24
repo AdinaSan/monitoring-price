@@ -26,7 +26,7 @@ Operatorni butunlay öçirib bölmaydi: narxlar tarixi unga boğliq. Buning örn
 
 Qadamma-qadam — [Hammasi qanday işlaydi](/help/scenario) maqolasida.
 
-«Operator profili» → «Dökonni biriktiriş» (har bir yangi davrda) yoki «Davrga biriktiriş» (bir marta).
+Odatda dökonlarni tizim özi taqsimlaydi — superadmin savatda tanlagan operatorlar örtasida. Istisnolar uçun: «Operator profili» → «Dökonni biriktiriş» (har bir yangi davrda) yoki «Davrga biriktiriş» (bir marta).
 
 ## Yiğişni kuzatiş
 

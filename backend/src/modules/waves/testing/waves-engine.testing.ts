@@ -13,6 +13,7 @@ import { AuditRepository } from '../../audit/audit.repository';
 import { AuditService } from '../../audit/audit.service';
 import { ParametersRepository } from '../../parameters/parameters.repository';
 import { ParametersService } from '../../parameters/parameters.service';
+import { BasketOperatorsDistributor } from '../../tasks/basket-operators/basket-operators.distributor';
 import { TaskGenerator } from '../../tasks/task-generator';
 import { DeadlineProcessor } from '../closing/deadline-processor.service';
 import { WaveClosingRepository } from '../closing/wave-closing.repository';
@@ -57,6 +58,7 @@ export async function createWavesEngine(now: Date): Promise<WavesEngine> {
       AuditService,
       ParametersRepository,
       ParametersService,
+      BasketOperatorsDistributor,
       TaskGenerator,
       WavePlanningRepository,
       WavePlanner,

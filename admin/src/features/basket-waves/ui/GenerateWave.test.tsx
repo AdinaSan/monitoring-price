@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { currentTestAdminApi } from "@/test/api-double";
 import { FIRST_PRICE_ID, KVI_ID } from "@/test/basket-ids";
 import { WithBasket } from "@/test/baskets";
+import { freezeToday, pickDate } from "@/test/calendar";
 import { READ_ONLY_LOGIN, renderSettingsScreen } from "@/test/settings";
 import { tr as t } from "@/test/translate";
 import { BasketWavesSection } from "./BasketWavesSection";
@@ -49,6 +50,23 @@ describe("Волны корзины и «Создать волну сейчас�
     await user.click(within(dialog).getByRole("button", { name: t("baskets.generate_confirm") }));
     await waitFor(() => expect(screen.getByRole("alertdialog")).toBeInTheDocument());
     expect(screen.queryByText(/создана, заданий/)).toBeNull();
+  });
+
+  it("срок идущей волны меняется: новый последний день сбора уходит в PATCH", async () => {
+    freezeToday("2026-12-01T06:00:00Z");
+    const spy = vi.spyOn(currentTestAdminApi(), "updateWave");
+    await renderSettingsScreen(screenOf(KVI_ID));
+    const user = userEvent.setup();
+    expect(await screen.findByText(/30 ноя – 2 дек/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: t("baskets.wave_end_change") }));
+    const dialog = await screen.findByRole("dialog");
+    await pickDate(user, t("baskets.f_end"), "5 декабря");
+    await user.click(within(dialog).getByRole("button", { name: t("settings_common.save") }));
+    await waitFor(() =>
+      expect(spy).toHaveBeenCalledWith(expect.any(String), { end_date: "2026-12-05" }),
+    );
+    expect(await screen.findByText(/30 ноя – 5 дек/)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 
   it("без права записи кнопки создания волны нет", async () => {

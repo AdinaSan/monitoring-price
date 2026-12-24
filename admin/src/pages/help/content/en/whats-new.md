@@ -4,6 +4,11 @@ Changes by date — newest first.
 
 ## 24 December 2026
 
+- **Basket operators** — chosen when you create a basket and in its card. Stores are split between them automatically. Details — [How it all works](/help/scenario).
+- **Wave dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
+- **You can change the end date of a running wave** — «Basket waves» → «Change the end date».
+- **«What is left before the first wave»** — a list of what is not filled in yet.
+- **Every store of the basket shows who collects it** — and you can pin an operator there.
 - **An operator can be archived and brought back** — «Move to archive» instead of «Unlink Telegram», «Return from archive» instead of «Restore access». Details — [Manager](/help/manager).
 - **Adding an operator with their old number** — the system used to refuse; now it offers to return them from the archive with their history.
 - **A clear reason when a number is taken** — which operator has it, or that it belongs to an office team member.

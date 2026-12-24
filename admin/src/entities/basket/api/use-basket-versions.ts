@@ -1,5 +1,10 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { adminApi, type VersionItemsQuery } from "@/shared/api";
+import {
+  adminApi,
+  type GenerateWaveRequest,
+  type UpdateWaveRequest,
+  type VersionItemsQuery,
+} from "@/shared/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { basketKeys } from "./basket-keys";
 
@@ -46,7 +51,17 @@ export function useBasketWaves(id: string) {
 export function useGenerateWave(id: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: () => adminApi.generateWave(id),
+    mutationFn: (body: GenerateWaveRequest) => adminApi.generateWave(id, body),
     onSuccess: () => client.invalidateQueries({ queryKey: basketKeys.all }),
+  });
+}
+
+/** Новый последний день сбора идущей волны: срок виден и на дашборде, поэтому устаревает всё. */
+export function useUpdateWave() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: UpdateWaveRequest }) =>
+      adminApi.updateWave(id, body),
+    onSuccess: () => client.invalidateQueries(),
   });
 }

@@ -1,3 +1,4 @@
+import { addDays } from "@/shared/lib/iso-date";
 import type { AdminApi } from "../admin-api";
 import type { Wave } from "../types";
 import { basketArchivedError, basketNoActiveVersionError } from "./basket-errors";
@@ -17,12 +18,16 @@ type VersionHandlers = Pick<
   | "getNextWave"
   | "listNextWaves"
   | "generateWave"
+  | "updateWave"
   | "listWaves"
 >;
 
 const K_GENERATED_WAVE = 35;
 const FRESH_TASKS = 24;
 const GENERATED_DAYS = 3;
+
+/** Последний день сбора включительно → момент закрытия: полночь следующего дня. */
+const endsAfter = (lastDay: string): string => `${addDays(lastDay, 1)}T00:00:00+05:00`;
 
 /** Версии корзины, сравнение, предпросмотр следующей волны и ручное создание волны. */
 export function createVersionHandlers(ctx: MockContext, state: BasketsState): VersionHandlers {
@@ -83,7 +88,7 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
         .sort((a, b) => a.code.localeCompare(b.code))
         .map(previewNextWave);
     },
-    generateWave: async (id) => {
+    generateWave: async (id, body) => {
       await ctx.pause();
       requireSuper(ctx);
       const row = find(id);
@@ -107,7 +112,9 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
         iso_year: year,
         number: week,
         starts_at: preview.starts_at ?? new Date(ctx.now()).toISOString(),
-        ends_at: preview.ends_at ?? new Date(ctx.now() + GENERATED_DAYS * 86_400_000).toISOString(),
+        ends_at: body.end_date
+          ? endsAfter(body.end_date)
+          : (preview.ends_at ?? new Date(ctx.now() + GENERATED_DAYS * 86_400_000).toISOString()),
         weights_frozen_at: new Date(ctx.now()).toISOString(),
         status: "active",
         close_reason: null,
@@ -126,6 +133,14 @@ export function createVersionHandlers(ctx: MockContext, state: BasketsState): Ve
       };
       row.waves.unshift(wave);
       return { created: true, wave: { ...wave, competitors: [] } };
+    },
+    updateWave: async (id, body) => {
+      await ctx.pause();
+      requireUser(ctx);
+      const wave = state.baskets.flatMap((item) => item.waves).find((item) => item.id === id);
+      if (!wave) throw notFoundError();
+      wave.ends_at = endsAfter(body.end_date);
+      return wave;
     },
     listWaves: async (query) => {
       await ctx.pause();

@@ -19,8 +19,11 @@ import {
   chains,
   cities,
   regions,
+  storeAssignments,
   stores,
+  users,
 } from '../../database/schema';
+import { eligibleOperator } from '../tasks/eligible-operator';
 
 export interface StoreFilter {
   storeIds?: readonly string[];
@@ -130,12 +133,21 @@ export class BasketLinksRepository {
           cityName: cities.nameRu,
           region: regions,
           isCompetitor: sql<boolean>`${isCompetitor}`,
+          pinned: { id: users.id, fullName: users.fullName },
         })
         .from(basketStores)
         .innerJoin(stores, eq(stores.id, basketStores.storeId))
         .innerJoin(chains, eq(chains.id, stores.chainId))
         .innerJoin(cities, eq(cities.id, stores.cityId))
         .innerJoin(regions, eq(regions.id, cities.regionId))
+        .leftJoin(
+          storeAssignments,
+          and(
+            eq(storeAssignments.storeId, stores.id),
+            isNull(storeAssignments.archivedAt),
+          ),
+        )
+        .leftJoin(users, eligibleOperator(this.db))
         .where(where)
         .orderBy(asc(chains.name), asc(stores.name), asc(stores.id))
         .limit(limit)

@@ -1,6 +1,7 @@
 import type { BasketSchedule, BasketVersion, Wave } from "../types";
 import { seedCategories, seedSkus } from "./catalog-seed";
 import { MOCK_NOW_ISO, seedId } from "./common";
+import { mockOperatorId } from "./operators-seed";
 import { MOCK_REGIONS } from "./seed";
 import { MOCK_BASKET_REFS } from "./locations-seed";
 import type { BasketsState, MockBasket, MockVersion, MockVersionItem } from "./baskets-state";
@@ -15,6 +16,9 @@ const PROMO_EVERY = 5;
 const PROMO_UNTIL = "2026-12-31";
 const OWNER = { id: seedId(1, 1), full_name: "Рустам Саидов" };
 
+/** Операторы KVI: Азиз Каримов (Ташкент) и Мадина Хасанова (Самарканд). */
+const KVI_OPERATORS = [mockOperatorId(0), mockOperatorId(5)];
+
 const SCHEDULE_UPDATED = "2026-11-20T08:00:00.000Z";
 
 function schedule(
@@ -25,6 +29,8 @@ function schedule(
 ): BasketSchedule {
   return {
     frequency,
+    start_date: null,
+    end_date: null,
     start_weekday: weekday,
     collection_days: days,
     collection_days_default: days,
@@ -136,6 +142,7 @@ function basket(
     name,
     description: null,
     owner: OWNER,
+    operatorIds: [],
     competitorChainIds: [],
     storeIds: [],
     waves: [],
@@ -152,6 +159,7 @@ export function seedBaskets(): BasketsState {
   const stores = [1, 2, 3, 4, 6, 7].map((n) => seedId(23, n));
   return {
     imports: [],
+    storePins: new Map(),
     regionStores: [
       { basketId: seedId(31, 1), regionId: MOCK_REGIONS[1]?.id ?? "", ourStoreId: seedId(24, 3) },
     ],
@@ -159,6 +167,7 @@ export function seedBaskets(): BasketsState {
       basket(1, "KVI", "KVI — ключевые товары", {
         description: "Ключевые товары для индекса цен по Ташкенту и областям.",
         schedule: schedule("week", 1, 3),
+        operatorIds: KVI_OPERATORS,
         competitorChainIds: chains.slice(0, 3),
         storeIds: stores,
         versions: [

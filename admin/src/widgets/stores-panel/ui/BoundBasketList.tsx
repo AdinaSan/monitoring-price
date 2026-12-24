@@ -1,9 +1,10 @@
-import { formatDateRange, marketStatusLabelKey } from "@pm/i18n";
+import { marketStatusLabelKey } from "@pm/i18n";
 import { StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
 import { MARKET_TAG } from "@/entities/review";
 import type { BoundBasket } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 
 /** Корзины маркета: текущая волна корзины (№, срок, идёт сбор или закрыта) и статус самого маркета в ней. */
 export function BoundBasketList({ baskets }: { baskets: readonly BoundBasket[] }) {
@@ -35,7 +36,7 @@ export function BoundBasketList({ baskets }: { baskets: readonly BoundBasket[] }
                 <span className="text-label text-text-secondary">
                   {t("baskets.wave_label", { number: wave.number, year: wave.iso_year })}
                   {" · "}
-                  {formatDateRange(wave.starts_at, wave.ends_at, locale)}
+                  {wavePeriod(wave.starts_at, wave.ends_at, locale)}
                 </span>
                 {wave.task_status ? (
                   <StatusTag status={MARKET_TAG[wave.task_status]}>

@@ -5,11 +5,13 @@ import type {
   BasketStore,
   BasketVersion,
   BasketVersionItem,
+  Operator,
 } from "../types";
-import type { MockBasket, MockVersion, MockVersionItem } from "./baskets-state";
+import type { MockBasket, MockStorePin, MockVersion, MockVersionItem } from "./baskets-state";
 import type { MockContext } from "./context";
 import { requireUser } from "./context";
 import { findCity, type LocationState } from "./locations-state";
+import type { MockOperatorRecord } from "./operators-seed";
 import { permissionsOf } from "./permissions";
 
 /** Видит ли текущий сотрудник закупку и объём продаж (`purchase_price.view`). */
@@ -26,7 +28,24 @@ function storesCount(row: MockBasket, state: LocationState): number {
   return row.storeIds.filter((id) => state.stores.some((s) => s.id === id && !s.archivedAt)).length;
 }
 
-export function viewBasket(row: MockBasket, state: LocationState): Basket {
+/** Действующие операторы корзины (отключённые маркеты не получают, но в списке остаются). */
+export function basketOperators(
+  row: MockBasket,
+  operators: readonly MockOperatorRecord[],
+): Operator[] {
+  return operators
+    .map((item) => item.operator)
+    .filter((operator) => row.operatorIds.includes(operator.id))
+    .sort((a, b) => a.full_name.localeCompare(b.full_name, "ru"));
+}
+
+const operatorRef = ({ id, full_name }: Operator) => ({ id, full_name });
+
+export function viewBasket(
+  row: MockBasket,
+  state: LocationState,
+  operators: readonly MockOperatorRecord[],
+): Basket {
   const active = activeVersion(row);
   return {
     id: row.id,
@@ -34,6 +53,7 @@ export function viewBasket(row: MockBasket, state: LocationState): Basket {
     name: row.name,
     description: row.description,
     owner: row.owner,
+    operators: basketOperators(row, operators).map(operatorRef),
     schedule: row.schedule,
     active_version: active
       ? {
@@ -70,16 +90,29 @@ export function viewCompetitor(
   };
 }
 
+/** Откуда маркет корзины берёт данные: справочник, операторы и закрепления. */
+export interface StoreViewSource {
+  state: LocationState;
+  operators: readonly MockOperatorRecord[];
+  pins: ReadonlyMap<string, MockStorePin>;
+}
+
 export function viewBasketStore(
   row: MockBasket,
   storeId: string,
-  state: LocationState,
+  { state, operators, pins }: StoreViewSource,
 ): BasketStore | null {
   const store = state.stores.find((item) => item.id === storeId);
   const chain = state.chains.find((item) => item.id === store?.chainId);
   const city = store ? findCity(state, store.cityId) : undefined;
   const region = state.regions.find((item) => item.id === city?.regionId);
   if (!store || !chain || !city || !region) return null;
+  const pinned = operators.find((item) => item.operator.id === pins.get(storeId)?.operatorId);
+  const shared = basketOperators(row, operators).filter(
+    (operator) =>
+      operator.status !== "disabled" && operator.regions.some((item) => item.id === region.id),
+  );
+  const collectors = pinned ? [pinned.operator] : shared;
   return {
     store_id: store.id,
     name: store.name,
@@ -98,6 +131,8 @@ export function viewBasketStore(
       name_en: region.name_en,
     },
     archived: store.archivedAt !== null,
+    operators: collectors.map(operatorRef),
+    operator_source: pinned ? "store" : shared.length > 0 ? "basket" : null,
     bound_at: row.createdAt,
   };
 }

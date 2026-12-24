@@ -34,13 +34,17 @@ Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) kör
 
 ## 3. Savat va davr
 
-[Savatlar](/settings/baskets) → «Savat yaratiş» (kod, masalan KVI, nomi, masʼul). Savat kartoçkasida:
+[Savatlar](/settings/baskets) → «Savat yaratiş»: kod (masalan, KVI), nomi, operatorlar va davr muddatlari. Operatorlar va muddatlarni keyinroq ham tanlaş mumkin. «Ofisdagi masʼul» — savatni kuzatadigan xodim; u narx yiğmaydi. Savat kartoçkasidagi «Birinçi davrgaça nima qoldi» bloki nima yetişmayotganini körsatadi:
 
 1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan («Сап код», «Розн цена Korzinka» va «Объём продаж» ustunlari majburiy; sarlavhada davr bölişi mumkin, masalan «Объём продаж 12.09 - 22.09»).
 2. «Raqobatçilar» → «Raqobatçi qöşiş».
 3. «Savat dökonlari» → «Dökonlarni biriktiriş».
-4. «Davrlar jadvali» → davriylik, boşlaniş kuni, yiğiş muddati → «Jadvalni saqlaş».
-5. Jadvalni kutmaslik uçun — «Davrni hozir yaratiş».
+4. «Savat operatorlari» → «Operatorlarni tayinlaş». Bir neçtasini tanlaş mumkin: dökonlar ularning hududlari içida teng bölinadi. «Joriy davrlarga qöllaş» joriy davrning boşlanmagan dökonlarini ham qayta taqsimlaydi.
+5. «Davr muddatlari» → boşlanişi, tugaşi va takrorlaniş → «Muddatlarni saqlaş». Tugaşi — yiğişning oxirgi kuni, şu kun ham kiradi. Bir kalendar haftada savatning bitta davri böladi.
+6. Boşlanişini kutmaslik uçun — «Davrni hozir yaratiş»; tugaş sanasini darhol körsatiş mumkin.
+7. Joriy davr muddati — «Savat davrlari» → «Muddatni özgartiriş». Operatorlar yangi sanani köradi.
+
+Eng uzun davr: bir martalik — 31 kun, har hafta — 7, har 2 haftada — 14, har oy — 28. Aks holda davrlar ustma-ust tuşardi.
 
 ## 4. Xodimlar
 

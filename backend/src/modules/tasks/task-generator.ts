@@ -14,6 +14,7 @@ import {
   waveCompetitors,
 } from '../../database/schema';
 import { insertSelect } from '../../database/insert-select';
+import { BasketOperatorsDistributor } from './basket-operators/basket-operators.distributor';
 import { eligibleOperator } from './eligible-operator';
 
 /**
@@ -23,7 +24,8 @@ import { eligibleOperator } from './eligible-operator';
  * и его сеть есть среди конкурентов, зафиксированных в волне (`wave_competitors`; архивные
  * сети туда не попадают — ТЗ §7, правило 6). Регион копируется из города маркета.
  * Постоянный оператор маркета (`store_assignments`, Q-06, BE-2.09) назначается, если он
- * не отключён, не в архиве и работает в регионе маркета; иначе задание остаётся свободным.
+ * не отключён, не в архиве и работает в регионе маркета. Остальные маркеты делятся между
+ * операторами корзины (`basket_operators`); нет и их — задание остаётся свободным.
  * Резервный маркет с режимом `missing_only` (BE-2.18) на старте волны пропускается: его задание
  * создаёт ReserveTaskGenerator, когда основной маркет собран.
  * Строки — по составу версии волны, статус `not_marked`, с копией store_id и sku_id.
@@ -31,6 +33,8 @@ import { eligibleOperator } from './eligible-operator';
  */
 @Injectable()
 export class TaskGenerator {
+  constructor(private readonly distributor: BasketOperatorsDistributor) {}
+
   /** Создаёт задания волны; возвращает их количество. */
   async createTasks(
     executor: DbExecutor,
@@ -85,6 +89,10 @@ export class TaskGenerator {
       tasks.assignmentKind,
     ];
     await executor.execute(insertSelect(tasks, columns, source));
+    await this.distributor.assign(executor, {
+      waveId: wave.id,
+      basketId: wave.basketId,
+    });
     return this.countWhere(executor, wave.id, false);
   }
 

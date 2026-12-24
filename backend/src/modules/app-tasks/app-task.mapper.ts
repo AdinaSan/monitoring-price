@@ -37,6 +37,7 @@ export function waveLabel(isoYear: number, week: number): string {
 function assignmentOf(record: AppTaskRecord): AppTaskAssignment {
   switch (record.assignmentKind) {
     case AssignmentKind.Permanent:
+    case AssignmentKind.Basket:
       return AppTaskAssignment.Permanent;
     case AssignmentKind.OneTime:
       return AppTaskAssignment.OneTime;

@@ -17,6 +17,7 @@ import type { Database, DbExecutor } from '../../database/database.types';
 import {
   basketCompetitors,
   basketItems,
+  basketOperators,
   basketSchedules,
   basketStores,
   basketVersions,
@@ -55,7 +56,10 @@ export interface BasketRecord {
   itemsCount: number;
   competitorsCount: number;
   storesCount: number;
+  operators: { id: string; fullName: string }[];
 }
+
+type BasketQueryRow = Omit<BasketRecord, 'operators'>;
 
 export interface BasketListFilter {
   archive: BasketArchiveFilter;
@@ -89,7 +93,7 @@ export class BasketsRepository {
       this.db.select({ value: count() }).from(baskets).where(where),
     ]);
     return {
-      rows: rows.map((row) => this.toRecord(row)),
+      rows: await this.withOperators(this.db, rows),
       total: total?.value ?? 0,
     };
   }
@@ -99,7 +103,11 @@ export class BasketsRepository {
     executor: DbExecutor = this.db,
   ): Promise<BasketRecord | undefined> {
     const [row] = await this.query(executor).where(eq(baskets.id, id));
-    return row === undefined ? undefined : this.toRecord(row);
+    if (row === undefined) {
+      return undefined;
+    }
+    const [record] = await this.withOperators(executor, [row]);
+    return record;
   }
 
   /** Строка корзины с блокировкой до конца транзакции (изменения не теряются при гонке). */
@@ -135,6 +143,7 @@ export class BasketsRepository {
         target: basketSchedules.basketId,
         set: {
           frequency: values.frequency,
+          startDate: values.startDate,
           startWeekday: values.startWeekday,
           collectionDays: values.collectionDays,
           isActive: values.isActive,
@@ -193,16 +202,38 @@ export class BasketsRepository {
       );
   }
 
-  private toRecord(row: {
-    basket: BasketRow;
-    ownerName: string | null;
-    schedule: ScheduleRow | null;
-    version: typeof basketVersions.$inferSelect | null;
-    itemsCount: number;
-    competitorsCount: number;
-    storesCount: number;
-  }): BasketRecord {
-    return { ...row, itemsCount: row.version === null ? 0 : row.itemsCount };
+  /** Добавляет операторов корзин одним запросом на всю страницу. */
+  private async withOperators(
+    executor: DbExecutor,
+    rows: readonly BasketQueryRow[],
+  ): Promise<BasketRecord[]> {
+    if (rows.length === 0) {
+      return [];
+    }
+    const operators = await executor
+      .select({
+        basketId: basketOperators.basketId,
+        id: users.id,
+        fullName: users.fullName,
+      })
+      .from(basketOperators)
+      .innerJoin(users, eq(users.id, basketOperators.operatorId))
+      .where(
+        and(
+          inArray(
+            basketOperators.basketId,
+            rows.map((row) => row.basket.id),
+          ),
+          isNull(users.archivedAt),
+        ),
+      )
+      .orderBy(asc(users.fullName), asc(users.id));
+    const byBasket = Map.groupBy(operators, (operator) => operator.basketId);
+    return rows.map((row) => ({
+      ...row,
+      itemsCount: row.version === null ? 0 : row.itemsCount,
+      operators: byBasket.get(row.basket.id) ?? [],
+    }));
   }
 
   private archiveCondition(filter: BasketArchiveFilter): SQL | undefined {
