@@ -95,6 +95,7 @@ export class OperatorActivityService {
           const assigned = task.operatorId === operatorId;
           return {
             task_id: task.taskId,
+            wave_id: task.waveId,
             store: storeRef(task.store),
             basket: task.basket,
             region_id: task.regionId,

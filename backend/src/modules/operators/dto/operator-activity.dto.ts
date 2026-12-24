@@ -107,6 +107,11 @@ export const OperatorMarketSchema = z
     task_id: z
       .uuid()
       .meta({ description: 'Задание.', example: DASHBOARD_EXAMPLE.taskId }),
+    wave_id: z.uuid().meta({
+      description:
+        'Сбор (волна) задания — вместе с `task_id` открывает этот маркет в «Проверке».',
+      example: DASHBOARD_EXAMPLE.waveId,
+    }),
     store: StoreRefSchema,
     basket: BasketRefSchema,
     region_id: z.uuid().meta({

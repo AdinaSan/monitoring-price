@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { TASK_TAG } from "@/entities/dashboard";
 import { useOperatorMarkets } from "@/entities/operator";
 import type { Operator } from "@/shared/api";
-import { ROUTES } from "@/shared/config/routes";
+import { reviewPath } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
 
@@ -47,7 +47,7 @@ export function ProfileMarkets({ operator }: { operator: Operator }) {
               </StatusTag>
             }
           >
-            <Link to={ROUTES.review} />
+            <Link to={reviewPath(market.wave_id, market.task_id)} />
           </GroupListItem>
         ))}
       </GroupList>

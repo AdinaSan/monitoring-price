@@ -145,6 +145,7 @@ export class OperatorActivityRepository {
     return this.db
       .select({
         taskId: tasks.id,
+        waveId: tasks.waveId,
         regionId: tasks.regionId,
         status: tasks.status,
         operatorId: tasks.operatorId,

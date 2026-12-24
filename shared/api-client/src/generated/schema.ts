@@ -6441,6 +6441,12 @@ export interface components {
              * @example 0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10
              */
             task_id: string;
+            /**
+             * Format: uuid
+             * @description Сбор (волна) задания — вместе с `task_id` открывает этот маркет в «Проверке».
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
             store: components["schemas"]["DashboardStoreRef"];
             basket: components["schemas"]["DashboardBasketRef"];
             /**

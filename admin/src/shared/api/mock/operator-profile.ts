@@ -61,6 +61,7 @@ export function createOperatorProfileHandlers(
         return [
           {
             task_id: task.id,
+            wave_id: task.waveId,
             store: task.store,
             basket: wave.basket,
             region_id: task.regionId,

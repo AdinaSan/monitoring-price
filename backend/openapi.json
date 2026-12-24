@@ -59696,6 +59696,13 @@
             "description": "Задание.",
             "example": "0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5b10"
           },
+          "wave_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Сбор (волна) задания — вместе с `task_id` открывает этот маркет в «Проверке».",
+            "example": "019a8d2e-4c10-7f00-8000-000000000051"
+          },
           "store": {
             "$ref": "#/components/schemas/DashboardStoreRef"
           },
@@ -59756,6 +59763,7 @@
         },
         "required": [
           "task_id",
+          "wave_id",
           "store",
           "basket",
           "region_id",
