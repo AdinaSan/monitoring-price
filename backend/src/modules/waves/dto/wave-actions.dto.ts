@@ -107,7 +107,7 @@ export const GenerateWaveResultSchema = z
   .object({
     created: z.boolean().meta({
       description:
-        '`true` — волна создана сейчас; `false` — волна этой ISO-недели у корзины уже была, возвращена она (повтор безопасен).',
+        '`true` — сбор создан сейчас; `false` — это повтор запроса в течение 10 секунд, возвращён уже созданный сбор.',
       example: true,
     }),
     wave: WaveDetailSchema,

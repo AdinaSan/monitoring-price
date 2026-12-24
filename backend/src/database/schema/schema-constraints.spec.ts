@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
+import { MS_PER_HOUR } from '../../common/time/clock';
 import {
   InvitationStatus,
   LockReleaseReason,
@@ -143,7 +144,7 @@ describe('schema constraints (PGlite)', () => {
     ).toBe(PgErrorCode.CheckViolation);
   });
 
-  it('keeps one wave per basket and ISO week', async () => {
+  it('keeps one wave per basket and start moment, several per ISO week (Q-61)', async () => {
     const [wave] = await database.db
       .select()
       .from(waves)
@@ -164,6 +165,13 @@ describe('schema constraints (PGlite)', () => {
     expect(
       await rejectionCode(database.db.insert(waves).values(duplicate)),
     ).toBe(PgErrorCode.UniqueViolation);
+    const sameWeekLater = {
+      ...duplicate,
+      startsAt: new Date(wave.startsAt.getTime() + MS_PER_HOUR),
+    };
+    expect(
+      await rejectionCode(database.db.insert(waves).values(sameWeekLater)),
+    ).toBeUndefined();
   });
 
   it('keeps one active invitation per phone', async () => {

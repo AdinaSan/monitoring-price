@@ -78,8 +78,6 @@ export class WavePlanningRepository {
     const rows = await this.db
       .selectDistinctOn([waves.basketId], {
         basketId: waves.basketId,
-        isoYear: waves.isoYear,
-        week: waves.number,
         startsAt: waves.startsAt,
       })
       .from(waves)

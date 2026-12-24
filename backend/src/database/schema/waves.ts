@@ -18,9 +18,11 @@ import { baskets } from './baskets';
 import { chains } from './stores';
 
 /**
- * Волна — один цикл сбора по корзине (ТЗ, разделы 3 и 9; BE-2.07). Создаётся по расписанию
- * и ссылается на версию корзины — так фиксируются веса SKU на старте.
- * Номер — ISO-неделя даты старта + ISO-год (Q-07). Срок сбора — ends_at (Q-08).
+ * Волна — один сбор по корзине (ТЗ, разделы 3 и 9; BE-2.07); пользователю она показывается как
+ * «сбор» с датами (Q-61). Создаётся по расписанию или вручную и ссылается на версию корзины —
+ * так фиксируются веса SKU на старте. У корзины может быть несколько сборов в одну неделю и
+ * одновременно: уникален момент старта. ISO-год и неделя старта — только признак для отчётов
+ * и Excel (Q-07). Срок сбора — ends_at (Q-08).
  */
 export const waves = pgTable(
   'waves',
@@ -34,7 +36,7 @@ export const waves = pgTable(
       .references(() => basketVersions.id, { onDelete: 'restrict' }),
     /** ISO-год недели старта (на стыке лет может отличаться от календарного). */
     isoYear: smallint().notNull(),
-    /** Номер волны = ISO-неделя старта, 1–53. */
+    /** ISO-неделя старта, 1–53: колонка в Excel и ось недель в отчётах; сбор не определяет. */
     number: smallint().notNull(),
     startsAt: timestamptz().notNull(),
     /** Срок сбора: по нему «Не начат» → «Не собрано», «В работе» → автозавершение (Q-08). */
@@ -48,7 +50,8 @@ export const waves = pgTable(
     closedBy: userRef('set null'),
   },
   (t) => [
-    unique('waves_basket_week_uq').on(t.basketId, t.isoYear, t.number),
+    unique('waves_basket_start_uq').on(t.basketId, t.startsAt),
+    index('waves_basket_week_idx').on(t.basketId, t.isoYear, t.number),
     index('waves_week_idx').on(t.isoYear, t.number),
     index('waves_status_ends_idx').on(t.status, t.endsAt),
     check('waves_period_chk', sql`${t.endsAt} > ${t.startsAt}`),

@@ -7,7 +7,7 @@ import {
 import { localDateOf, startOfLocalDay } from './time-zone';
 
 /**
- * Окно волны: старт, срок сбора и номер (Q-07: ISO-неделя даты старта + ISO-год).
+ * Окно волны (сбора): старт, срок и ISO-неделя даты старта — признак для отчётов (Q-07).
  * Срок — N местных суток от дня старта (Q-08): волна пн 00:00 со сроком 3 дня
  * закрывается в чт 00:00, собирают пн, вт и ср.
  */
@@ -17,8 +17,8 @@ export interface WaveWindow extends IsoWeek {
   readonly endsAt: Date;
 }
 
-/** Последняя волна корзины: якорь двухнедельного цикла и проверка «эта неделя уже есть». */
-export interface LastWave extends IsoWeek {
+/** Последняя по старту волна корзины: якорь двухнедельного цикла и проверка «период уже собирают». */
+export interface LastWave {
   readonly startsAt: Date;
 }
 
@@ -68,15 +68,17 @@ function anchorOf(input: PlanningInput, timeZone: string): LocalDate | null {
     : localDateOf(input.lastWave.startsAt, timeZone);
 }
 
-function sameWeek(a: IsoWeek, b: IsoWeek | null): boolean {
-  return b !== null && a.isoYear === b.isoYear && a.week === b.week;
+/** У периода расписания уже есть сбор: плановый или запущенный вручную после его старта. */
+function isCovered(window: WaveWindow, lastWave: LastWave | null): boolean {
+  return lastWave !== null && lastWave.startsAt >= window.startsAt;
 }
 
 /**
  * Волна, которую нужно создать в момент `now`, или null. Текущий период расписания ещё без
  * волны и срок сбора не истёк. Пропущенный старт (сервер лежал, корзину завели среди недели)
  * догоняется, пока окно сбора открыто; после срока период пропускается — его можно создать
- * вручную. Повторы безопасны: генератор идемпотентен по (корзина, ISO-год, неделя).
+ * вручную. Сбор, запущенный вручную до планового старта, плановый не отменяет: в одну неделю
+ * их может быть несколько. Повторы безопасны: генератор идемпотентен по (корзина, старт).
  */
 export function dueWindow(
   input: PlanningInput,
@@ -93,7 +95,7 @@ export function dueWindow(
     return null;
   }
   const window = scheduledWindow(start, input.collectionDays, timeZone);
-  if (sameWeek(window, input.lastWave) || now >= window.endsAt) {
+  if (isCovered(window, input.lastWave) || now >= window.endsAt) {
     return null;
   }
   return window;
@@ -101,8 +103,7 @@ export function dueWindow(
 
 /**
  * Превью ближайшей волны для экрана корзины; null — по расписанию волн больше не будет
- * (разовая волна создана или её даты прошли). Старт на неделе, где волна уже есть,
- * пропускается: на ISO-неделю у корзины одна волна.
+ * (разовая волна создана или её даты прошли).
  */
 export function previewWindow(
   input: PlanningInput,
@@ -113,11 +114,11 @@ export function previewWindow(
   if (due !== null) {
     return { window: due, dueNow: true };
   }
-  const anchor = anchorOf(input, timeZone);
-  let start = firstStartAfter(input.rule, localDateOf(now, timeZone), anchor);
-  if (start !== null && sameWeek(isoWeekOf(start), input.lastWave)) {
-    start = firstStartAfter(input.rule, start, anchor);
-  }
+  const start = firstStartAfter(
+    input.rule,
+    localDateOf(now, timeZone),
+    anchorOf(input, timeZone),
+  );
   return start === null
     ? null
     : {

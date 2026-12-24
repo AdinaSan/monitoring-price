@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, eq, isNull, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gte, isNull, sql } from 'drizzle-orm';
 import { BasketVersionStatus } from '../../../common/enums';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database, DbExecutor } from '../../../database/database.types';
@@ -67,7 +67,7 @@ export class WaveGenerationRepository {
     };
   }
 
-  /** Вставляет волну; undefined — волна этой недели у корзины уже есть (уникальный ключ). */
+  /** Вставляет волну; undefined — сбор с этим моментом старта у корзины уже есть (уникальный ключ). */
   async insertWave(
     tx: DbExecutor,
     wave: {
@@ -89,7 +89,7 @@ export class WaveGenerationRepository {
         weightsFrozenAt: wave.frozenAt,
       })
       .onConflictDoNothing({
-        target: [waves.basketId, waves.isoYear, waves.number],
+        target: [waves.basketId, waves.startsAt],
       })
       .returning({ id: waves.id });
     return row?.id;
@@ -104,12 +104,23 @@ export class WaveGenerationRepository {
       .select({ id: waves.id })
       .from(waves)
       .where(
-        and(
-          eq(waves.basketId, basketId),
-          eq(waves.isoYear, window.isoYear),
-          eq(waves.number, window.week),
-        ),
+        and(eq(waves.basketId, basketId), eq(waves.startsAt, window.startsAt)),
       );
+    return row?.id;
+  }
+
+  /** Сбор корзины, начатый не раньше `since`: повтор ручного запуска (двойное нажатие, ретрай). */
+  async findStartedSince(
+    tx: DbExecutor,
+    basketId: string,
+    since: Date,
+  ): Promise<string | undefined> {
+    const [row] = await tx
+      .select({ id: waves.id })
+      .from(waves)
+      .where(and(eq(waves.basketId, basketId), gte(waves.startsAt, since)))
+      .orderBy(desc(waves.startsAt))
+      .limit(1);
     return row?.id;
   }
 

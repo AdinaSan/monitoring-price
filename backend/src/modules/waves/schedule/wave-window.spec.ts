@@ -29,8 +29,6 @@ describe('dueWindow', () => {
 
   it('is not due on Sunday 23:59 (previous period already closed)', () => {
     const lastWave = {
-      isoYear: 2026,
-      week: 49,
       startsAt: at('2026-11-30T00:00:00+05:00'),
     };
     expect(
@@ -38,12 +36,27 @@ describe('dueWindow', () => {
     ).toBeNull();
   });
 
-  it('is not due when the wave of this week exists', () => {
+  it('is not due when the wave of this period exists', () => {
     const lastWave = {
-      isoYear: 2026,
-      week: 50,
       startsAt: at('2026-12-07T00:00:00+05:00'),
     };
+    expect(
+      dueWindow({ ...weekly, lastWave }, at('2026-12-08T10:00:00+05:00'), TZ),
+    ).toBeNull();
+  });
+
+  it('is due on its start day although a manual wave ran before the planned start (Q-61)', () => {
+    const lastWave = { startsAt: at('2026-12-05T10:00:00+05:00') };
+    const window = dueWindow(
+      { ...weekly, lastWave },
+      at('2026-12-07T08:00:00+05:00'),
+      TZ,
+    );
+    expect(window?.startsAt.toISOString()).toBe('2026-12-06T19:00:00.000Z');
+  });
+
+  it('is not due when a manual wave started after the planned start of this period', () => {
+    const lastWave = { startsAt: at('2026-12-08T09:00:00+05:00') };
     expect(
       dueWindow({ ...weekly, lastWave }, at('2026-12-08T10:00:00+05:00'), TZ),
     ).toBeNull();
@@ -74,7 +87,7 @@ describe('manualWindow and previewWindow', () => {
   it('previews the current period when it is still due, else the next one', () => {
     const monday = at('2026-12-07T00:00:00+05:00');
     expect(previewWindow(weekly, monday, TZ)?.dueNow).toBe(true);
-    const lastWave = { isoYear: 2026, week: 50, startsAt: monday };
+    const lastWave = { startsAt: monday };
     const preview = previewWindow(
       { ...weekly, lastWave },
       new Date(monday.getTime() + MS_PER_MINUTE),

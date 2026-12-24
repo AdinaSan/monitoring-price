@@ -48,11 +48,11 @@ export class BasketWavesController {
   @HttpCode(HttpStatus.OK)
   @RequirePermissions(Permission.SettingsManage)
   @ApiOperation({
-    summary: 'Создать волну сейчас',
+    summary: 'Запустить сбор сейчас',
     description: WAVES_DOCS.generate,
   })
   @ApiOkResponse({
-    description: 'Волна этой недели (созданная сейчас или уже существовавшая).',
+    description: 'Новый сбор (или уже созданный, если запрос повторён).',
     standardSchema: GenerateWaveResultSchema,
     example: { created: true, wave: WAVE_DETAIL_EXAMPLE },
   })

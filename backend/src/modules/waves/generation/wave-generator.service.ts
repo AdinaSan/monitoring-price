@@ -25,9 +25,12 @@ export interface GenerateWaveCommand {
   actor: ActorContext | null;
 }
 
+/** Повтор ручного запуска в этом окне возвращает уже созданный сбор, а не создаёт второй. */
+export const MANUAL_REPEAT_WINDOW_MS = 10_000;
+
 export interface GeneratedWave {
   waveId: string;
-  /** false — волна этой недели уже была, ничего не создано (повтор безопасен). */
+  /** false — такой сбор уже был, ничего не создано (повтор безопасен). */
   created: boolean;
   competitors: number;
   tasks: number;
@@ -40,9 +43,10 @@ export interface GeneratedWave {
  * в `wave_competitors` → задания по привязанным маркетам с постоянными операторами →
  * строки по составу версии → аудит. Последующие правки корзины волну не меняют (правило 5).
  *
- * Идемпотентность — по уникальному ключу (корзина, ISO-год, неделя): `ON CONFLICT DO NOTHING`
+ * Идемпотентность — по уникальному ключу (корзина, момент старта): `ON CONFLICT DO NOTHING`
  * плюс блокировка строки корзины. Повтор и гонка двух тиков возвращают существующую волну
- * с `created = false`. Волна без единого задания не создаётся (откат, BASKET_NOTHING_TO_COLLECT).
+ * с `created = false`; ручной запуск, повторённый за `MANUAL_REPEAT_WINDOW_MS`, — тоже.
+ * Несколько сборов корзины в одну неделю и одновременно — норма (Q-61). Волна без единого задания не создаётся (откат, BASKET_NOTHING_TO_COLLECT).
  * После коммита новой волны — событие `tasks.assigned` на каждого назначенного оператора.
  */
 @Injectable()
@@ -70,6 +74,23 @@ export class WaveGenerator {
         throw new DomainException(ErrorCode.BASKET_NO_ACTIVE_VERSION);
       }
       const frozenAt = this.clock.now();
+      const repeated =
+        command.trigger === GenerationTrigger.Manual
+          ? await this.repository.findStartedSince(
+              tx,
+              basket.id,
+              new Date(frozenAt.getTime() - MANUAL_REPEAT_WINDOW_MS),
+            )
+          : undefined;
+      if (repeated !== undefined) {
+        return {
+          waveId: repeated,
+          created: false,
+          competitors: 0,
+          tasks: 0,
+          rows: 0,
+        };
+      }
       const waveId = await this.repository.insertWave(tx, {
         basketId: basket.id,
         versionId: basket.activeVersionId,

@@ -69,8 +69,6 @@ describe('waves by dates', () => {
     const before = at('2026-12-20T10:00:00');
     expect(previewWindow(once, before, TZ)).toMatchObject({ dueNow: false });
     const lastWave = {
-      isoYear: 2026,
-      week: 52,
       startsAt: at('2026-12-24T00:00:00'),
     };
     expect(
@@ -78,17 +76,15 @@ describe('waves by dates', () => {
     ).toBeNull();
   });
 
-  it('skips a repeat that falls on a week that already has a wave', () => {
+  it('keeps a repeat on a week that already has a manual wave (Q-61)', () => {
     const weekly: PlanningInput = {
       ...once,
       rule: { ...rule(BasketFrequency.Week), startWeekday: 4 },
       lastWave: {
-        isoYear: 2026,
-        week: 52,
         startsAt: at('2026-12-21T10:00:00'),
       },
     };
     const preview = previewWindow(weekly, at('2026-12-22T10:00:00'), TZ);
-    expect(text(preview?.window.startDate ?? null)).toBe('2026-12-31');
+    expect(text(preview?.window.startDate ?? null)).toBe('2026-12-24');
   });
 });

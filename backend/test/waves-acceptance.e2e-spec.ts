@@ -147,14 +147,8 @@ describe('S2 acceptance: the scheduler creates the KVI wave with tasks and rows 
     );
   });
 
-  it('a repeated tick and "generate now" do not duplicate the wave', async () => {
+  it('a repeated tick does not duplicate the wave', async () => {
     expect((await tick()).created).toEqual([]);
-    const again = await superadmin.post(`/baskets/${kvi.id}/waves/generate`);
-    expect(again.status).toBe(HttpStatus.OK);
-    expect(GenerateWaveResultSchema.parse(again.body)).toMatchObject({
-      created: false,
-      wave: { id: waveId },
-    });
     const week = WavePageSchema.parse(
       (await superadmin.get('/waves?iso_year=2026&number=51')).body,
     );
@@ -192,5 +186,32 @@ describe('S2 acceptance: the scheduler creates the KVI wave with tasks and rows 
     expect(
       result.created.map((wave) => [wave.basket_code, wave.number]),
     ).toEqual(expect.arrayContaining([['KVI', 52]]));
+  });
+
+  it('"generate now" starts a second collection in the same week; a repeated click does not (Q-61)', async () => {
+    const generate = async () =>
+      GenerateWaveResultSchema.parse(
+        (await superadmin.post(`/baskets/${kvi.id}/waves/generate`)).body,
+      );
+    const kviOfWeek = async () =>
+      WavePageSchema.parse(
+        (await superadmin.get('/waves?iso_year=2026&number=52')).body,
+      ).items.filter((item) => item.basket.code === 'KVI');
+    expect(await kviOfWeek()).toHaveLength(1);
+
+    const manual = await generate();
+    expect(manual.created).toBe(true);
+    expect(manual.wave).toMatchObject({ iso_year: 2026, number: 52 });
+    expect(await generate()).toMatchObject({
+      created: false,
+      wave: { id: manual.wave.id },
+    });
+    expect(await kviOfWeek()).toHaveLength(2);
+
+    // Плановый сбор следующей недели ручной не отменяет.
+    await moveClock(new Date(MONDAY_0005.getTime() + 14 * MS_PER_DAY));
+    expect(
+      (await tick()).created.map((wave) => [wave.basket_code, wave.number]),
+    ).toEqual(expect.arrayContaining([['KVI', 53]]));
   });
 });
