@@ -23,6 +23,7 @@ The system replaces price monitoring in Excel: operators collect competitor pric
 ## Where things are
 
 - Sections are in the header: [Dashboard](/), [Review](/review), [Photos](/photos), [Export](/export), [Baskets](/settings/baskets), [Price index](/indexes). Which sections you see depends on your role.
+- [Dashboard](/) — what needs doing today: the «Waiting for review», «Needs attention» and «Still being collected» tiles; below are «Collections now», «Needs attention» and «In stores now». Charts and widgets are in the «Charts and widgets» section, which stays collapsed until you open it.
 - Operators — for the superadmin in «Settings → [Roles](/settings/roles?tab=operators)», for managers in the [Operators](/operators) section of the header.
 - The region you view — the selector in the header.
 - Interface language — RU · UZ · EN in the header.

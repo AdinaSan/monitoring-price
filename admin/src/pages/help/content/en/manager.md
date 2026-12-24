@@ -30,15 +30,24 @@ Usually the system hands out stores itself, between the operators the superadmin
 
 ## Follow the collection
 
-On the [dashboard](/) — collection progress and «In stores now». If an operator disappears with a locked store — «Release lock», entered prices are kept. «In store» means collecting now; «Offline» means not in any store at the moment.
+At the top of the [dashboard](/) is what needs doing today: the «Waiting for review», «Needs attention» and «Still being collected» tiles. Below are «Collections now», the «Needs attention» list and «In stores now». Clicking a store opens exactly that store in «Review». If an operator disappears with a locked store — «Release lock», entered prices are kept. «In store» means collecting now; «Offline» means not in any store at the moment.
 
 ## Review a store
 
-1. [Review](/review) → collection → store. Filters: «All», «Warnings only», «Not checked», «In rework».
-2. Per row: «Accept», «Accept with correction», «Return for rework» (reason and comment — the operator is notified), «Thank you».
-3. Several rows — select them and accept together.
-4. «Send for approval» is available when the store is collected, all SKUs are marked, and there are no rows in rework or unaccepted «Attention» rows.
+1. Open [Review](/review) and pick the collection in the list at the top right — it is named «basket · dates». On the left the stores are grouped by whose move it is: «Waiting for review», «Waiting for approval», «With operators», «Done». On a computer the first store that needs work opens by itself. On a phone you see the list first; «All stores» takes you back to it.
+2. Click «Accept without remarks (N)». Every row the operator marked that has no remark is accepted in one action.
+3. Look through the «Need attention» section. Each card says why the system flagged the row and shows the competitor price, the previous price and our price, the price tag photo and the operator's comment. Choose an action:
+   - «The price is right» — the row is accepted;
+   - «Fix the price» — enter the right price and click «Save», the row is accepted with it;
+   - «Return to the operator» — give a reason and a comment, the operator gets a Telegram message.
+4. When nothing is left, click «Send for approval».
+
+The hint under the buttons always says what is left to do and why the store cannot be sent yet: for example, some rows were returned to the operator or they have not marked every item. Such rows are in the «Returned to the operator» and «Not marked by the operator» sections, the rest are in «Without remarks».
+
+Click a row (on a card — «Details») to see its history and competitors' promotions. There you can also «Accept with correction», «Return for rework» or say «Thank you».
+
+After a store is sent for approval, its rows cannot be changed. The open collection and store are kept in the page address, so you can send the link to a colleague. If a colleague changes a row at the same time, the system shows the current version.
 
 ## Price index and widgets
 
-The PI against competitors is on the [Price index](/indexes) screen, and on the [dashboard](/) you can build your own widgets: collection progress, operator ranking and input quality, products that got more expensive. Details — [Price index and widgets](/help/indexes).
+The PI against competitors is on the [Price index](/indexes) screen. In the «Charts and widgets» section of the [dashboard](/) you can build your own widgets: collection progress, operator ranking and input quality, products that got more expensive. Details — [Price index and widgets](/help/indexes).

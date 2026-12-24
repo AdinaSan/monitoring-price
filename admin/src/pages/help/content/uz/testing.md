@@ -9,16 +9,16 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 3. Superadmin: versiya, raqobatçi, dökon, operator va muddatlari bor savat; «Yiğişni hozir boşlaş» topşiriqlarni yaratdi.
 4. Superadmin: haqiqiy poçtali menejer va tasdiqlovçi kiritilgan.
 5. Menejer: operator yaratildi, havola yuborildi; savat kartoçkasida dökonni şu operator yiğişi yozilgan.
-6. Operator: havola orqali kirdi, dökonni oldi, «Dolzarb», yangi narx, analog, «Mavjud emas» va rasm kiritdi, yiğişni yakunladi.
-7. Menejer: qatorlarni qabul qildi, birini tuzatdi, birini qayta işlaşga qaytardi.
+6. Operator: havola orqali kirdi, dökonni oldi, «Dolzarb», yangi narx, analog, «Mavjud emas» va rasm kiritdi, ikkita narxni oldingisidan yoki biznikidan keskin farq bilan kiritdi, yiğişni yakunladi.
+7. Menejer: [Tekşiruv](/review)da «Izohsizlarni qabul qiliş»ni bosdi — izohsiz qatorlar qabul qilindi; «Eʼtibor talab qiladi»dagi kartoçkada sabab, narxlar va rasm körinadi; bir qatorni tuzatdi («Narxni tuzatiş»), boşqasini qaytardi («Operatorga qaytariş»).
 8. Operator: bildirişnoma oldi va qatorni tuzatdi.
-9. Menejer: tuzatişni qabul qildi va dökonni tasdiqlaşga yubordi.
-10. Tasdiqlovçi: dökonni tasdiqladi; tekşirgan menejer özi tasdiqlay olmadi.
+9. Menejer: tuzatişni qabul qildi («Izohsizlarni qabul qiliş» yoki «Narx töğri») va «Tasdiqlaşga yuboriş»ni bosdi; şundan keyin qatorlar özgarmaydi.
+10. Tasdiqlovçi: «Tasdiqni kutmoqda»dan dökonni oçib «Tasdiqlaş»ni bosdi; tekşirgan menejer özi tasdiqlay olmadi.
 11. Ofis: «Faqat tasdiqlanganlar» eksportida dökon bor, narxlar va rasmlar mos.
 12. Tasdiqlovçi: [Indekslar](/indexes) ekranida raqobatçining rasmiy PIsi paydo böldi, «N tadan M topildi» yiğilgan bilan mos.
-13. Menejer yoki tasdiqlovçi: [boşqaruv paneli](/)da «Sozlaş» → vidjet qöşiş, ölçam va tartibni özgartiriş, olib taşlaş, «Tiklaş».
+13. Menejer yoki tasdiqlovçi: [boşqaruv paneli](/)da plitkalar va «Hozirgi yiğişlar» kerakli dökon yoki yiğişga olib boradi; «Grafiklar va vidjetlar»ni oçdi → «Sozlaş» → vidjet qöşdi, ölçam va tartibni özgartirdi, olib taşladi, «Tiklaş»; sahifa qayta yuklangandan keyin bölim oçiq qoldi.
 14. Operator: Mini Appda savatdagi tovar ştrix-kodini skanerladi — uning kartoçkasi oçildi; notaniş ştrix-kodni analog sifatida boğladi.
-15. Menejer: [Tekşiruv](/review)da SKU uçun raqobatçilar aksiyalari tarixi körinadi.
+15. Menejer: [Tekşiruv](/review)da «Batafsil» yoki qatorni bosganda raqobatçilar aksiyalari tarixi körinadi.
 
 ## Hisob-kitobni tekşiriş
 
@@ -49,7 +49,7 @@ Boşqaruv paneli vidjetlari narx yorliğidagi narxni aksiya qoidalarisiz körsat
 | Operator: narxda ortiqça nol                                    | Ogohlantiriş va «Diqqat» holati                                |
 | Operator: taklif havolasini boşqa telefondan ikkinçi marta oçiş | Bot havola endi amal qilmasligini aytadi                       |
 | Arxivdagi raqam bilan operator qöşiş                            | Tizim uni qaytarişni taklif qiladi, ikkinçi yozuv yaratilmaydi |
-| Menejer: «Diqqat» qatori bor dökonni tasdiqlaşga yuboriş        | Qator tekşirilmagunça rad etiladi                              |
+| Menejer: «Diqqat» qatori bor dökonni tasdiqlaşga yuboriş        | Qator tekşirilmagunça yuboriş tugmasi yöq                      |
 | Menejer yoki tasdiqlovçi: özi tekşirganini tasdiqlaş            | Rad etiladi: tekşiruvçi va tasdiqlovçi boşqa-boşqa odam        |
 | Ikki menejer bitta qatorni tuzatadi                             | Ikkinçisi qator özgartirilganini köradi                        |
 | Menejer: boşqa hududni oçiş                                     | «Ruxsat yöq»                                                   |

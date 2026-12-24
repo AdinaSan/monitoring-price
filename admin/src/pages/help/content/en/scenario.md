@@ -55,9 +55,9 @@ Check before the collection starts:
 
 Open the [dashboard](/):
 
-- **collection progress** — how many stores are not started, in progress, collected, approved;
-- **«In stores now»** — who is where right now;
-- **stores that need attention** — overdue, not collected, in rework.
+- **three tiles** — «Waiting for review», «Needs attention», «Still being collected»: what needs doing today;
+- **«Collections now»** — for each collection, how many stores are collected and approved, and the deadline;
+- **«In stores now»** and the **«Needs attention»** list — who is where and what is stuck.
 
 | What you see                           | What to do                                                                          |
 | -------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -68,20 +68,20 @@ Open the [dashboard](/):
 
 ## Step 4. Review prices
 
-[Review](/review) → collection → store. Look in this order:
+[Review](/review) → collection → a store from «Waiting for review». Go in this order:
 
-1. Filter by warnings: the price differs a lot from the last one or from ours. Open the price tag photo.
-2. The price is right — «Accept». A typo is visible on the photo — «Accept with correction». Unclear — «Return for rework» with a comment: the operator gets a message.
-3. Select the other rows and accept them together.
+1. Click «Accept without remarks (N)» — all rows without remarks are accepted at once.
+2. Look through the cards in «Need attention»: the reason, the prices and the price tag photo. The price is right — «The price is right». A typo is visible on the photo — «Fix the price». Unclear — «Return to the operator» with a comment: the operator gets a message.
+3. Read the hint under the buttons: it says what is still left.
 4. Everything is reviewed — «Send for approval».
 
-The approver opens the store and clicks «Approve». It must be another person: whoever reviewed the rows does not approve them.
+The approver opens the store from «Waiting for approval» and clicks «Approve». It must be another person: whoever reviewed the rows does not approve them.
 
 ## Step 5. See the result
 
 - [Price index](/indexes) — PI by competitor. 0.91 means Korzinka is 9% cheaper. The official PI is shown by default, over approved stores only. Until the collection is approved, turn on «Draft».
 - [Export](/export) — Excel with formulas and photo links.
-- [Dashboard](/) → «My widgets» — products that got more expensive, promo share, operator work.
+- [Dashboard](/) → «Charts and widgets» → «My widgets» — products that got more expensive, promo share, operator work.
 
 ## If something does not add up
 
@@ -91,6 +91,6 @@ The approver opens the store and clicks «Approve». It must be another person: 
 | Not enough time to collect                            | Basket card → «Basket collections» → «Change the end date» of the running collection               |
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                      |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them |
-| «Send for approval» is inactive                       | There are unmarked products, rows in rework or unaccepted «Attention» rows                         |
+| There is no «Send for approval» button                | The hint under the buttons says what is left: rows with remarks, in rework or not marked           |
 | PI is empty                                           | The collection is not approved yet — turn on «Draft»                                               |
 | PI has fewer products than the basket                 | Products not found at the competitor are not counted. See «N of M found» next to it                |

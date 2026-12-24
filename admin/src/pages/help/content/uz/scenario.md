@@ -55,9 +55,9 @@ Yiğiş boşlanişidan oldin tekşiring:
 
 [Boşqaruv panelini](/) oçing:
 
-- **yiğiş borişi** — neça dökon boşlanmagan, jarayonda, yiğilgan, tasdiqlangan;
-- **«Hozir dökonlarda»** — hozir kim qayerda;
-- **eʼtibor talab qiladigan dökonlar** — muddati ötgan, yiğilmagan, qayta işlaşda.
+- **uçta plitka** — «Tekşiruvni kutmoqda», «Eʼtibor talab qiladi», «Hali yiğilmoqda»: bugun nima qiliş kerak;
+- **«Hozirgi yiğişlar»** — har bir yiğiş böyiça neça dökon yiğilgani va tasdiqlangani hamda muddati;
+- **«Hozir dökonlarda»** va **«Eʼtibor talab qiladi»** röyxati — kim qayerda va nima töxtab qolgan.
 
 | Nimani körasiz                              | Nima qiliş kerak                                                       |
 | ------------------------------------------- | ---------------------------------------------------------------------- |
@@ -68,20 +68,20 @@ Yiğiş boşlanişidan oldin tekşiring:
 
 ## 4-qadam. Narxlarni tekşiriş
 
-[Tekşiruv](/review) → yiğiş → dökon. Şu tartibda qarang:
+[Tekşiruv](/review) → yiğiş → «Tekşiruvni kutmoqda» guruhidagi dökon. Şu tartibda bajaring:
 
-1. «Faqat ogohlantirişlar» filtri: narx oldingisidan yoki biznikidan ança farq qiladi. Narx yorliği rasmini oçing.
-2. Narx töğri — «Qabul qiliş». Xato rasmda körinadi — «Tuzatib qabul qiliş». Tuşunarsiz — izoh bilan «Qayta işlaşga qaytariş»: operatorga xabar boradi.
-3. Qolgan qatorlarni belgilab, birdaniga qabul qiling.
+1. «Izohsizlarni qabul qiliş (N)»ni bosing — izohsiz qatorlar birdaniga qabul qilinadi.
+2. «Eʼtibor talab qiladi» bölimidagi kartoçkalarni körib çiqing: sabab, narxlar va narx yorliği rasmi. Narx töğri — «Narx töğri». Xato rasmda körinadi — «Narxni tuzatiş». Tuşunarsiz — izoh bilan «Operatorga qaytariş»: operatorga xabar boradi.
+3. Tugmalar ostidagi eslatmani öqing: unda yana nima qolgani yozilgan.
 4. Hammasi tekşirildi — «Tasdiqlaşga yuboriş».
 
-Tasdiqlovçi dökonni oçib «Tasdiqlaş»ni bosadi. Bu boşqa odam bölişi kerak: qatorlarni tekşirgan odam tasdiqlamaydi.
+Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bosadi. Bu boşqa odam bölişi kerak: qatorlarni tekşirgan odam tasdiqlamaydi.
 
 ## 5-qadam. Natijani köriş
 
 - [Indekslar](/indexes) — raqobatçilar böyiça PI. 0,91 — Korzinka 9% arzon. Odatda rasmiy PI körsatiladi, faqat tasdiqlangan dökonlar böyiça. Yiğiş tasdiqlanmagan bölsa, «Qoralama»ni yoqing.
 - [Eksport](/export) — formulalar va rasm havolalari bilan Excel.
-- [Boşqaruv paneli](/) → «Mening vidjetlarim» — qimmatlagan tovarlar, aksiyalar uluşi, operatorlar işi.
+- [Boşqaruv paneli](/) → «Grafiklar va vidjetlar» → «Mening vidjetlarim» — qimmatlagan tovarlar, aksiyalar uluşi, operatorlar işi.
 
 ## Agar nimadir mos kelmasa
 
@@ -91,6 +91,6 @@ Tasdiqlovçi dökonni oçib «Tasdiqlaş»ni bosadi. Bu boşqa odam bölişi ker
 | Yiğişga vaqt yetmayapti           | Savat kartoçkasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»           |
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi          |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan   |
-| «Tasdiqlaşga yuboriş» bosilmaydi  | Belgilanmagan tovarlar, qayta işlaşdagi yoki qabul qilinmagan «Diqqat» qatorlari bor |
+| «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar |
 | PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                      |
 | PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan             |

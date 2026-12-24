@@ -9,16 +9,16 @@ A full run — one basket, one store, four roles — takes about an hour.
 3. Superadmin: basket with a version, competitor, store, operator and dates; «Start collection now» created tasks.
 4. Superadmin: a manager and an approver with real email addresses are added.
 5. Manager: the operator is created, the link is sent; the basket card shows that this operator collects the store.
-6. Operator: signed in, took the store, marked «Up to date», entered a new price, an analog, «Out of stock» and a photo, finished.
-7. Manager: accepted rows, corrected one, returned one for rework.
+6. Operator: signed in, took the store, marked «Up to date», entered a new price, an analog, «Out of stock» and a photo, entered two prices very different from the previous or our price, finished.
+7. Manager: in [Review](/review) clicked «Accept without remarks» — rows without remarks were accepted; a card in «Need attention» shows the reason, prices and photo; corrected one row («Fix the price») and returned another («Return to the operator»).
 8. Operator: got the notification and fixed the row.
-9. Manager: accepted the fix and sent the store for approval.
-10. Approver: approved the store; the manager who reviewed it could not approve it.
+9. Manager: accepted the fix («Accept without remarks» or «The price is right») and clicked «Send for approval»; rows no longer change after that.
+10. Approver: opened the store from «Waiting for approval» and clicked «Approve»; the manager who reviewed it could not approve it.
 11. Office: the «Approved only» export contains the store; prices and photos match.
 12. Approver: on the [Price index](/indexes) screen the competitor has an official PI, and «N of M found» matches what was collected.
-13. Manager or approver: on the [dashboard](/) «Customize» → add a widget, change its size and order, remove it, «Reset».
+13. Manager or approver: on the [dashboard](/) the tiles and «Collections now» lead to the right store or collection; opened «Charts and widgets» → «Customize» → added a widget, changed its size and order, removed it, «Reset»; after a reload the section stayed open.
 14. Operator: in the Mini App scanned the barcode of a basket product — its card opened; linked an unknown barcode as a substitute.
-15. Manager: in [Review](/review) the SKU shows competitors' promo history.
+15. Manager: in [Review](/review), «Details» or a click on a row shows competitors' promo history.
 
 ## Checking the calculations
 
@@ -49,7 +49,7 @@ Dashboard widgets show the price on the tag, without promo rules. That is why ju
 | Operator: an extra zero in the price                        | A warning and the «Attention» status                          |
 | Operator: open the invitation link again from another phone | The bot says the link no longer works                         |
 | Add an operator with an archived number                     | The system offers to bring them back; no duplicate is created |
-| Manager: send a store with an «Attention» row for approval  | Refused until the row is reviewed                             |
+| Manager: send a store with an «Attention» row for approval  | No send button until the row is reviewed                      |
 | Manager or approver: approve what they reviewed themselves  | Refused: review and approval need two people                  |
 | Two managers edit the same row                              | The second one sees that the row has changed                  |
 | Manager: open another region                                | «No access rights»                                            |

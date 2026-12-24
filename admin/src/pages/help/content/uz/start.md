@@ -23,6 +23,7 @@ Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar n
 ## Nima qayerda
 
 - Bölimlar — sarlavhada: [Boşqaruv paneli](/), [Tekşiruv](/review), [Rasmlar](/photos), [Eksport](/export), [Savatlar](/settings/baskets), [Indekslar](/indexes). Qaysi bölimlar körinişi rolga boğliq.
+- [Boşqaruv paneli](/) — bugun nima qiliş kerak: «Tekşiruvni kutmoqda», «Eʼtibor talab qiladi», «Hali yiğilmoqda» plitkalari; pastroqda «Hozirgi yiğişlar», «Eʼtibor talab qiladi» va «Hozir dökonlarda». Grafiklar va vidjetlar — «Grafiklar va vidjetlar» bölimida, uni oçmaguningizça u yiğilgan turadi.
 - Operatorlar — superadminda «Sozlamalar → [Rollar](/settings/roles?tab=operators)»da, menejerda sarlavhadagi [Operatorlar](/operators) bölimida.
 - Körilayotgan hudud — sarlavhadagi tanlagiç.
 - Interfeys tili — sarlavhada RU · UZ · EN.

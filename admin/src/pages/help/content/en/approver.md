@@ -2,9 +2,11 @@
 
 The approver sets the final «Approved» status for a store: only then does the data go to the official export and PI. The approver does not correct or return rows — remarks go to the manager.
 
-1. [Review](/review) → collection. Stores sent by managers are marked «Waiting for approval».
-2. Open the store and look through the rows: prices, deviations, photos, change history.
-3. Click «Approve».
+1. Open [Review](/review), pick the collection and a store from the «Waiting for approval» group. On a computer the store that needs work opens by itself.
+2. Look through the rows: remarks, prices, photos. Click a row to see its change history. Who sent the store is shown at the top.
+3. Click «Approve». The prices then go into the index and the export.
+
+If you only have the right to approve, the first tile on the [dashboard](/) is «Waiting for approval»; «Open and approve» takes you to the first such store.
 
 ## Four-eyes rule
 

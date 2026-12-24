@@ -30,15 +30,24 @@ Odatda dökonlarni tizim özi taqsimlaydi — superadmin savatda tanlagan operat
 
 ## Yiğişni kuzatiş
 
-[Boşqaruv paneli](/)da — yiğiş jarayoni va «Hozir dökonlarda». Operator band dökon bilan yöqolib qolsa — «Bandni olib taşlaş», narxlar saqlanadi. «Dökonda» — hozir narx yiğmoqda; «Tarmoqda emas» — hozir hiç bir dökonda emas.
+[Boşqaruv paneli](/)ning yuqorisida — bugun nima qiliş kerak: «Tekşiruvni kutmoqda», «Eʼtibor talab qiladi» va «Hali yiğilmoqda» plitkalari. Pastroqda — «Hozirgi yiğişlar», «Eʼtibor talab qiladi» röyxati va «Hozir dökonlarda». Dökonni bossangiz, aynan u «Tekşiruv»da oçiladi. Operator band dökon bilan yöqolib qolsa — «Bandni olib taşlaş», narxlar saqlanadi. «Dökonda» — hozir narx yiğmoqda; «Tarmoqda emas» — hozir hiç bir dökonda emas.
 
 ## Dökonni tekşiriş
 
-1. [Tekşiruv](/review) → yiğiş → dökon. Filtrlar: «Barçasi», «Faqat ogohlantirişlar», «Tekşirilmagan», «Qayta işlaşda».
-2. Qator böyiça: «Qabul qiliş», «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» (sabab va izoh — operatorga bildirişnoma boradi), «Rahmat».
-3. Bir neçta qator — belgilab, birdaniga qabul qiliş.
-4. «Tasdiqlaşga yuboriş» — dökon yiğilgan, barça SKU belgilangan, qayta işlaşdagi va qabul qilinmagan «Diqqat» qatorlari yöq bölsa.
+1. [Tekşiruv](/review)ni oçing va yuqori öngdagi röyxatdan yiğişni tanlang — u «savat · sanalar» deb ataladi. Çapda dökonlar hozir kimning navbati ekaniga qarab bölingan: «Tekşiruvni kutmoqda», «Tasdiqni kutmoqda», «Operatorlarda», «Tayyor». Kompyuterda işi bor birinçi dökon özi oçiladi. Telefonda avval röyxat körinadi, unga qaytiş — «Barça dökonlar».
+2. «Izohsizlarni qabul qiliş (N)» tugmasini bosing. Operator belgilagan, izohi yöq barça qatorlar bitta amalda qabul qilinadi.
+3. «Eʼtibor talab qiladi» bölimini körib çiqing. Kartoçkada tizim qatorni nima uçun belgilagani yozilgan, raqobatçi narxi, oldingi va bizning narx, narx yorliği rasmi va operator izohi körinadi. Amalni tanlang:
+   - «Narx töğri» — qator qabul qilinadi;
+   - «Narxni tuzatiş» — töğri narxni kiritib, «Saqlaş»ni bosing, qator şu narx bilan qabul qilinadi;
+   - «Operatorga qaytariş» — sabab va izohni körsating, operator Telegramʼda xabar oladi.
+4. Heç narsa qolmaganda «Tasdiqlaşga yuboriş»ni bosing.
+
+Tugmalar ostidagi eslatma doim nima qiliş qolganini va dökonni hozirça nega yuborib bölmasligini aytadi: masalan, bir qism qatorlar operatorga qaytarilgan yoki u barça tovarlarni belgilamagan. Bunday qatorlar «Operatorda qayta işlaşda» va «Operator belgilamagan» bölimlarida, qolganlari «Izohsiz» bölimida turadi.
+
+Qatorni bosing (kartoçkada — «Batafsil»), uning tarixi va raqobatçilar aksiyalarini körasiz. Öşa yerda «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» yoki «Rahmat» ham bor.
+
+Tasdiqlaşga yuborilgandan keyin qatorlarni özgartirib bölmaydi. Oçiq yiğiş va dökon sahifa manzilida saqlanadi — havolani hamkasbga yuboriş mumkin. Qatorni bir vaqtda hamkasb özgartirsa, tizim joriy versiyani körsatadi.
 
 ## Indekslar va vidjetlar
 
-Raqobatçilarga nisbatan PI — [Indekslar](/indexes) ekranida, [boşqaruv paneli](/)da esa öz vidjetlaringizni yiğiş mumkin: yiğiş borişi, operatorlar reytingi va kiritiş sifati, qimmatlagan tovarlar. Batafsil — [Indekslar va vidjetlar](/help/indexes).
+Raqobatçilarga nisbatan PI — [Indekslar](/indexes) ekranida. [Boşqaruv paneli](/)ning «Grafiklar va vidjetlar» bölimida öz vidjetlaringizni yiğiş mumkin: yiğiş borişi, operatorlar reytingi va kiritiş sifati, qimmatlagan tovarlar. Batafsil — [Indekslar va vidjetlar](/help/indexes).

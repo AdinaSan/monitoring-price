@@ -4,6 +4,8 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
 ## 2026-yil 24-dekabr
 
+- **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.
+- **Yangi «Boşqaruv paneli»** — «bugun nima qiliş kerak» uçta plitkasi va joriy yiğişlar borişi. Grafiklar va vidjetlar — yiğiladigan «Grafiklar va vidjetlar» bölimida. Havolalar kerakli dökonni oçadi.
 - **Davrlar endi yöq — yiğişlar bor.** Yiğiş savat va sanalar bilan nomlanadi («KVI · 28–30-dekabr»). Savatda bir neçta yiğiş bölişi mumkin, yangisini istalgan kuni boşlaş mumkin. Hafta raqami faqat Excel va hisobotlarda qoldi.
 - **Savat operatorlari** — savat yaratişda va uning kartoçkasida tanlanadi. Dökonlar ular örtasida özi bölinadi. Batafsil — [Hammasi qanday işlaydi](/help/scenario).
 - **Yiğiş muddatlari sanalar bilan** — hafta kuni örniga boşlanişi, tugaşi va takrorlaniş. Avvalgi jadvallar işlaşda davom etadi.

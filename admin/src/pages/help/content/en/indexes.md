@@ -1,6 +1,6 @@
 # Price index and widgets
 
-The [Price index](/indexes) screen shows Korzinka's price index (PI) against competitors. The [dashboard](/) has customisable widgets below the collection progress.
+The [Price index](/indexes) screen shows Korzinka's price index (PI) against competitors. The [dashboard](/) has customisable widgets in the «Charts and widgets» section.
 
 ## How to read the PI
 
@@ -28,7 +28,7 @@ The official PI of an approved collection is stored with the formula that was ac
 
 ## Dashboard widgets
 
-1. The «My widgets» block on the [dashboard](/). At first it holds the default set for your role.
+1. Open the «Charts and widgets» section on the [dashboard](/) and find the «My widgets» block. At first it holds the default set for your role.
 2. «Customize» — each widget gets «Move up» / «Move down», size, «Settings» (region, basket, chain, category, week, period, SKU) and «Remove». Removed by mistake — «Undo» in the pop-up message.
 3. «Add widget» opens the [catalogue](/widgets): pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
 4. «Reset» brings back the default set. Each employee has their own layout, saved immediately.

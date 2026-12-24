@@ -4,6 +4,8 @@ Changes by date — newest first.
 
 ## 24 December 2026
 
+- **New «Review»** — rows without remarks are accepted with one «Accept without remarks» button. Rows with remarks are shown as cards: the reason, the previous price and our price.
+- **New «Dashboard»** — three «what to do today» tiles and the progress of running collections. Charts and widgets are in the collapsible «Charts and widgets» section. Links open the right store.
 - **No more waves — now there are collections.** A collection is named by basket and dates («KVI · 28–30 December»). A basket can have several collections, and you can start a new one on any day. The week number remains only in Excel files and reports.
 - **Basket operators** — chosen when you create a basket and in its card. Stores are split between them automatically. Details — [How it all works](/help/scenario).
 - **Collection dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
