@@ -45,6 +45,13 @@ function weekTakenError(reason: "history_wave_exists" | "collected_wave_exists")
   );
 }
 
+/** Сегодняшняя дата по местным часам, как её считает форма (не UTC: ночью они расходятся). */
+function localToday(now: number): string {
+  const date = new Date(now);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 function futureDateError() {
   return mockError(
     HTTP.unprocessable,
@@ -110,7 +117,7 @@ export function createHistoryHandlers(
       const user = manager();
       const basket = requireBasket(world, basket_id);
       if (!inScope(user, region_id)) throw regionNotAllowed();
-      if (wave_date > new Date(ctx.now()).toISOString().slice(0, 10)) throw futureDateError();
+      if (wave_date > localToday(ctx.now())) throw futureDateError();
       assertFile(file);
       const week = isoWeekOf(wave_date);
       const sameWeek = (wave: { iso_year: number; number: number }) =>
