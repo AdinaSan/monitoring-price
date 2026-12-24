@@ -1711,7 +1711,7 @@
     "wave_label": "{{number}}-hafta · {{period}}",
     "week_title": "Yiğiş haftasi",
     "week_option": "{{number}}-hafta · {{year}}",
-    "week_latest": "Soʼnggi hafta",
+    "week_latest": "Sönggi hafta",
     "collection_view": "Yiğiş körinişi",
     "by_status": "Holat",
     "checked": "qator butun yiğiş davomida belgilandi",
@@ -1929,7 +1929,7 @@
     "tab_median": "Bozor medianasi",
     "tab_history": "Ötgan yiğişlar",
     "week_title": "Yiğiş haftasi",
-    "week_latest": "Soʼnggi hafta",
+    "week_latest": "Sönggi hafta",
     "week_option": "{{number}}-hafta · {{year}}",
     "week_short": "H{{number}}",
     "wave_number": "{{number}}-hafta",
@@ -2112,8 +2112,8 @@
       "all_baskets": "Barça savatlar",
       "all_chains": "Barça raqobatçilar",
       "all_categories": "Barça kategoriyalar",
-      "latest_wave": "Soʼnggi yiğiş",
-      "weeks": "Soʼnggi {{count}} hafta",
+      "latest_wave": "Sönggi yiğiş",
+      "weeks": "Sönggi {{count}} hafta",
       "limit": "Top-{{count}}"
     },
     "compare": {
@@ -2188,7 +2188,7 @@
       "title": "SKU narxi tarixi",
       "description": "Bitta mahsulot narxi turli tarmoqlarda qanday özgarganini körsatadi",
       "caption": "Mahsulot narxi haftalar böyiça",
-      "example": "Toşkentda 1 l sut, soʼnggi 12 hafta"
+      "example": "Toşkentda 1 l sut, sönggi 12 hafta"
     },
     "sku_chain_prices": {
       "title": "Tarmoqlar böyiça SKU narxi",
@@ -2272,7 +2272,7 @@
       "sort": "Röyxat şu körsatkiç böyiça tuziladi"
     },
     "line": {
-      "latest": "soʼnggi yiğiş",
+      "latest": "sönggi yiğiş",
       "compare": {
         "previous_wave": "oldingi yiğişga nisbatan",
         "month": "bir oy oldingi narxlarga nisbatan"
