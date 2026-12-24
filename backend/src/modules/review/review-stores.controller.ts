@@ -14,6 +14,7 @@ import {
 } from '@nestjs/swagger';
 import { AdminController } from '../../common/decorators/admin-controller.decorator';
 import { ApiStandardErrors } from '../../common/decorators/api-error-responses.decorator';
+import { UserRole } from '../../common/enums';
 import { ErrorCode } from '../../common/errors/error-code.enum';
 import { ApiTag } from '../../common/swagger/api-tags';
 import type { AdminPrincipal } from '../access/admin-principal';
@@ -63,6 +64,7 @@ export class ReviewStoresController {
       items: await this.queries.stores(query, {
         actorId: admin.userId,
         scope: admin.regionScope,
+        fourEyesExempt: admin.role === UserRole.Super,
       }),
     };
   }
@@ -100,6 +102,7 @@ export class ReviewStoresController {
     return this.markets.sendToApproval(id, body.version, {
       actorId: admin.userId,
       scope: admin.regionScope,
+      fourEyesExempt: admin.role === UserRole.Super,
     });
   }
 
@@ -120,6 +123,7 @@ export class ReviewStoresController {
     return this.markets.approve(id, body.version, {
       actorId: admin.userId,
       scope: admin.regionScope,
+      fourEyesExempt: admin.role === UserRole.Super,
     });
   }
 }

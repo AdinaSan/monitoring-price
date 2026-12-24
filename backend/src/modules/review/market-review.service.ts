@@ -72,11 +72,29 @@ export class MarketReviewService {
   ): Promise<void> {
     const { events, waveId } = await this.writes.transaction(async (tx) => {
       const task = await this.lockTask(tx, taskId, version, approver.scope);
-      const block = approveBlock(
-        task,
-        approver.actorId,
-        await this.writes.reviewers(taskId, tx),
-      );
+      // Суперадмин утверждает собранный маркет без отдельной передачи (Q-62): те же условия,
+      // что у передачи — все строки отмечены, нет доработок и непринятых «Внимание».
+      const direct =
+        approver.fourEyesExempt === true &&
+        task.sentToApprovalAt === null &&
+        task.status !== MarketStatus.Approved;
+      if (direct) {
+        const notReady = sendBlock(
+          task,
+          await this.writes.rowCounts(tx, taskId),
+        );
+        if (notReady !== null) {
+          throw new DomainException(ErrorCode.CONFLICT, { reason: notReady });
+        }
+      }
+      const block = direct
+        ? null
+        : approveBlock(
+            task,
+            approver.actorId,
+            await this.writes.reviewers(taskId, tx),
+            approver.fourEyesExempt,
+          );
       if (block === ApproveBlock.FourEyes) {
         throw new DomainException(ErrorCode.FORBIDDEN, { reason: block });
       }
@@ -91,6 +109,9 @@ export class MarketReviewService {
           status: MarketStatus.Approved,
           approvedAt: now,
           approvedBy: approver.actorId,
+          ...(direct
+            ? { sentToApprovalAt: now, sentToApprovalBy: approver.actorId }
+            : {}),
         },
         now,
       );
@@ -111,17 +132,19 @@ export class MarketReviewService {
       'id' | 'status' | 'sentToApprovalAt' | 'sentToApprovalBy'
     >,
     approverId: string,
+    exempt = false,
   ): Promise<ApproveBlock | null> {
     // Проверявших нужно знать только для переданного и не утверждённого маркета, который
     // передавал не этот сотрудник: список «Проверка» не делает запрос на каждый маркет (BE-6.03).
     const needsReviewers =
+      !exempt &&
       task.status !== MarketStatus.Approved &&
       task.sentToApprovalAt !== null &&
       task.sentToApprovalBy !== approverId;
     const reviewers = needsReviewers
       ? await this.writes.reviewers(task.id)
       : new Set<string>();
-    return approveBlock(task, approverId, reviewers);
+    return approveBlock(task, approverId, reviewers, exempt);
   }
 
   private async lockTask(

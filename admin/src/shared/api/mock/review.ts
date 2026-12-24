@@ -156,7 +156,7 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
             approved_at: item.approvedAt,
             rows: { total: item.rows.length, ...counts },
             send_block: sendBlock(item),
-            approve_block: approveBlock(item, userRecord.id),
+            approve_block: approveBlock(item, userRecord.id, userRecord.role === "super"),
           };
         });
     },
@@ -248,11 +248,16 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
       const userRecord = user("review.approve");
       const target = market(taskId, userRecord);
       if (target.version !== version) throw conflict("task_version");
-      const block = approveBlock(target, userRecord.id);
+      const exempt = userRecord.role === "super";
+      const block = approveBlock(target, userRecord.id, exempt);
       if (block === "four_eyes") {
         throw mockError(HTTP.forbidden, "FORBIDDEN", CONFLICT_MESSAGES, { reason: block });
       }
       if (block !== null) throw conflict(block);
+      if (target.sentAt === null) {
+        target.sentAt = new Date(ctx.now()).toISOString();
+        target.sentBy = { id: userRecord.id, full_name: userRecord.full_name };
+      }
       target.status = "approved";
       target.approvedAt = new Date(ctx.now()).toISOString();
       target.version += 1;

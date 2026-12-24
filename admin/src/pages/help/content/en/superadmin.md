@@ -62,4 +62,4 @@ Operators are added in the same place: choose the «Operator» role, enter the n
 
 To show history from before the launch in the PI trend, load old monitoring files: [Price index](/indexes) → «Past collections» → «Load a past collection». Details — [Price index and widgets](/help/indexes).
 
-The superadmin can do everything a manager and an approver can, in all regions. The only limit is the four-eyes rule: you cannot approve a store you reviewed yourself.
+The superadmin can do everything a manager and an approver can, in all regions. The four-eyes rule does not apply to them: a store they reviewed themselves is approved with «Approve the store».

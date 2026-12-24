@@ -62,4 +62,4 @@ Operator ham şu yerda qöşiladi: «Operator» rolini tanlang, ism, telefon va 
 
 Tizimni işga tuşirişdan oldingi tarix PI trendida körinişi uçun eski monitoring fayllarini yuklang: [Indekslar](/indexes) → «Ötgan yiğişlar» → «Ötgan yiğişni yuklaş». Batafsil — [Indekslar va vidjetlar](/help/indexes).
 
-Superadmin barça hududlarda menejer va tasdiqlovçi qila oladigan hamma narsani qila oladi. Yagona çeklov — «törtta köz» qoidasi: özi tekşirgan dökonni özi tasdiqlay olmaydi.
+Superadmin barça hududlarda menejer va tasdiqlovçi qila oladigan hamma narsani qila oladi. «Törtta köz» qoidasi unga taalluqli emas: özi tekşirgan dökonni «Dökonni tasdiqlaş» tugmasi bilan tasdiqlaydi.

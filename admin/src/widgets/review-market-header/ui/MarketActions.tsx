@@ -117,11 +117,15 @@ export function MarketActions({ store, summary, accepting, onAcceptClean }: Mark
     if (summary.openRemarks > 0) {
       return t("review_screen.hint_remarks_left", { count: summary.openRemarks });
     }
-    return store.send_block === null
-      ? t("review_screen.hint_ready")
-      : t(SEND_BLOCK_KEYS[store.send_block]);
+    if (store.send_block !== null) return t(SEND_BLOCK_KEYS[store.send_block]);
+    return hasPermission(me, "review.approve") && store.approve_block === null
+      ? t("review_screen.hint_ready_approve")
+      : t("review_screen.hint_ready");
   };
   const readyToSend = summary.clean === 0 && summary.openRemarks === 0 && store.send_block === null;
+  // Суперадмин утверждает готовый маркет сразу: сервер отдаёт ему `approve_block = null` (Q-62).
+  const approveNow =
+    readyToSend && hasPermission(me, "review.approve") && store.approve_block === null;
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -131,7 +135,21 @@ export function MarketActions({ store, summary, accepting, onAcceptClean }: Mark
           {t("review_screen.accept_clean", { count: summary.clean })}
         </Button>
       ) : null}
-      {readyToSend ? (
+      {approveNow ? (
+        <Button
+          loading={approve.isPending}
+          onClick={() =>
+            approve.mutate(target, {
+              onSuccess: () => toast.success(t("review_screen.approved_done")),
+              onError: fail,
+            })
+          }
+        >
+          <Icon icon={appIcons.check} />
+          {t("review_screen.approve_market")}
+        </Button>
+      ) : null}
+      {readyToSend && !approveNow ? (
         <Button
           loading={send.isPending}
           onClick={() =>

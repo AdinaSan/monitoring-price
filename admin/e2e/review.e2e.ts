@@ -49,8 +49,12 @@ test.describe("Проверка и утверждение (AD-12.01)", () => {
     await remark(page, ATTENTION_ROWS[1] ?? "")
       .getByRole("button", { name: t("review_screen.price_ok") })
       .click();
-    await page.getByRole("button", { name: t("review_screen.send_to_approval") }).click();
-    await expect(page.getByText(t("review_screen.sent_done"))).toBeVisible();
+    // Суперадмин утверждает готовый маркет сам, без отдельной передачи (Q-62).
+    await expect(
+      page.getByRole("button", { name: t("review_screen.send_to_approval") }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: t("review_screen.approve_market") }).click();
+    await expect(page.getByText(t("review_screen.approved_done"), { exact: true })).toBeVisible();
   });
 
   test("маркет с неотмеченными товарами нельзя передать, причина написана (Q-51)", async ({
@@ -65,9 +69,9 @@ test.describe("Проверка и утверждение (AD-12.01)", () => {
         .click();
     }
     await expect(page.getByText(t("review_screen.block_rows_not_marked"))).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: t("review_screen.send_to_approval") }),
-    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: t("review_screen.approve_market") })).toHaveCount(
+      0,
+    );
     await expect(
       page.getByRole("region", { name: t("review_screen.section_not_marked") }),
     ).toBeVisible();

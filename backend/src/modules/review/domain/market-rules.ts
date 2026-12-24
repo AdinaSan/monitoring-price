@@ -89,17 +89,22 @@ export function sendBlock(
 
 /**
  * Утвердить: маркет передан на утверждение, ещё не утверждён, и утверждающий не проверял его строки
- * и не передавал его (принцип четырёх глаз, ТЗ §2; суперадмина правило тоже касается).
+ * и не передавал его (принцип четырёх глаз, ТЗ §2). Суперадмина правило не касается: он может
+ * утвердить и то, что проверял сам (решение заказчика 24.12.2026, Q-62) — `exempt`.
  */
 export function approveBlock(
   market: ReviewMarket,
   approverId: string,
   reviewerIds: ReadonlySet<string>,
+  exempt = false,
 ): ApproveBlock | null {
   if (market.status === MarketStatus.Approved)
     return ApproveBlock.AlreadyApproved;
   if (market.sentToApprovalAt === null) return ApproveBlock.NotSent;
-  if (reviewerIds.has(approverId) || market.sentToApprovalBy === approverId) {
+  if (
+    !exempt &&
+    (reviewerIds.has(approverId) || market.sentToApprovalBy === approverId)
+  ) {
     return ApproveBlock.FourEyes;
   }
   return null;

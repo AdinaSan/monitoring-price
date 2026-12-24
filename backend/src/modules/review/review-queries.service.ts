@@ -43,7 +43,7 @@ export class ReviewQueriesService {
 
   async stores(
     query: ReviewStoresQuery,
-    viewer: { actorId: string; scope: RegionScope },
+    viewer: { actorId: string; scope: RegionScope; fourEyesExempt?: boolean },
   ): Promise<ReviewStore[]> {
     const records = await this.queries.stores({
       waveId: query.wave_id,
@@ -90,7 +90,15 @@ export class ReviewQueriesService {
             office_checked: rows[RowStatus.OfficeChecked],
           },
           send_block: sendBlock(task, rows),
-          approve_block: await this.markets.approvalBlock(task, viewer.actorId),
+          // Суперадмин утверждает готовый маркет сразу, без отдельной передачи (Q-62).
+          approve_block:
+            viewer.fourEyesExempt === true && sendBlock(task, rows) === null
+              ? null
+              : await this.markets.approvalBlock(
+                  task,
+                  viewer.actorId,
+                  viewer.fourEyesExempt,
+                ),
         };
       }),
     );

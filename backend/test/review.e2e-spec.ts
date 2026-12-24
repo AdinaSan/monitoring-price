@@ -263,19 +263,16 @@ describe('Review and approval (BE-5.01…5.06, e2e, PGlite)', () => {
     await post(manager, `${ROWS}/${kefir.id}/thanks`, {}).expect(HttpStatus.OK);
   });
 
-  it('four eyes: whoever reviewed rows cannot approve; the approver can', async () => {
+  it('approval: a manager cannot; the superadmin may approve what they reviewed themselves (Q-62)', async () => {
     const { version } = await store();
-    const self = await post(superadmin, `${REVIEW}/${taskId}/approve`, {
-      version,
-    }).expect(HttpStatus.FORBIDDEN);
-    expect(self.body).toMatchObject({ details: { reason: 'four_eyes' } });
     await post(manager, `${REVIEW}/${taskId}/approve`, { version }).expect(
       HttpStatus.FORBIDDEN,
     );
     await post(approver, `${REVIEW}/${taskId}/approve`, {
       version: version + 5,
     }).expect(HttpStatus.CONFLICT);
-    await post(approver, `${REVIEW}/${taskId}/approve`, { version }).expect(
+    // Суперадмин сам проверял строки этого маркета: правило четырёх глаз на него не действует.
+    await post(superadmin, `${REVIEW}/${taskId}/approve`, { version }).expect(
       HttpStatus.NO_CONTENT,
     );
     expect((await store()).status).toBe(MarketStatus.Approved);

@@ -10,7 +10,7 @@ If you only have the right to approve, the first tile on the [dashboard](/) is �
 
 ## Four-eyes rule
 
-Only someone who did not review a store's rows can approve it. The rule applies to the superadmin too.
+Only someone who did not review a store’s rows can approve it. If you accepted the rows yourself, the system tells you that another person approves. The rule does not apply to the superadmin: they can approve a store they reviewed themselves with «Approve the store», without sending it for approval first.
 
 ## After approval
 

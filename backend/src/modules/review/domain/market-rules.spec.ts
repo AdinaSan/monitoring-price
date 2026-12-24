@@ -85,6 +85,10 @@ describe('review rules (BE-5.03, BE-5.05, BE-5.06)', () => {
     expect(approveBlock(sent, 'approver', new Set(['approver']))).toBe(
       ApproveBlock.FourEyes,
     );
+    // Суперадмин (exempt) утверждает и то, что проверял и передавал сам.
+    expect(
+      approveBlock(sent, 'manager', new Set(['manager']), true),
+    ).toBeNull();
     expect(approveBlock(collected, 'approver', new Set())).toBe(
       ApproveBlock.NotSent,
     );

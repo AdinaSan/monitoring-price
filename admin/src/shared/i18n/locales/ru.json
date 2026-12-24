@@ -1646,7 +1646,9 @@
     "accepted_tag": "Принято",
     "price_fixed": "Цена исправлена, строка принята",
     "our_price_none": "нет",
-    "bulk_accepted": "Принято строк: {{count}}"
+    "bulk_accepted": "Принято строк: {{count}}",
+    "approve_market": "Утвердить маркет",
+    "hint_ready_approve": "Все строки проверены. Утвердите маркет: цены войдут в индекс и выгрузку."
   },
   "export_screen": {
     "wave": "Сбор",

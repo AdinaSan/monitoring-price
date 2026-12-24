@@ -35,6 +35,8 @@ import {
 export interface Reviewer {
   actorId: string;
   scope: RegionScope;
+  /** Суперадмин: правило четырёх глаз на него не действует. */
+  fourEyesExempt?: boolean;
 }
 
 type LockedRow = Awaited<

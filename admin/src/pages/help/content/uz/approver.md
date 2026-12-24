@@ -10,7 +10,7 @@ Sizda faqat tasdiqlaş huquqi bölsa, [boşqaruv paneli](/)dagi birinçi plitka 
 
 ## Törtta köz qoidasi
 
-Dökonni faqat uning qatorlarini tekşirmagan odam tasdiqlay oladi. Bu qoida superadmin uçun ham amal qiladi.
+Dökonni faqat uning qatorlarini tekşirmagan odam tasdiqlay oladi. Dökon qatorlarini özingiz qabul qilgan bölsangiz, tizim boşqa odam tasdiqlaşini aytadi. Superadminga bu qoida taalluqli emas: u özi tekşirgan dökonni ham «Dökonni tasdiqlaş» tugmasi bilan, alohida yubormasdan tasdiqlaydi.
 
 ## Tasdiqlangandan keyin
 

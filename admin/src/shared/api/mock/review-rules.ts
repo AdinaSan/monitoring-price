@@ -44,8 +44,17 @@ export function sendBlock(market: MockReviewMarket): SendBlock | null {
   return counts.attention > 0 ? "rows_need_attention" : null;
 }
 
-export function approveBlock(market: MockReviewMarket, userId: string): ApproveBlock | null {
+/**
+ * Как на сервере: суперадмина (`exempt`) правило четырёх глаз не касается, и готовый маркет он
+ * утверждает без отдельной передачи (Q-62).
+ */
+export function approveBlock(
+  market: MockReviewMarket,
+  userId: string,
+  exempt = false,
+): ApproveBlock | null {
   if (market.status === "approved") return "already_approved";
+  if (exempt) return market.sentAt !== null || sendBlock(market) === null ? null : "not_sent";
   if (market.sentAt === null) return "not_sent";
   return market.reviewerIds.has(userId) || market.sentBy?.id === userId ? "four_eyes" : null;
 }

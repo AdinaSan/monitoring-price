@@ -149,7 +149,7 @@ describe('Negative scenarios: concurrent review and four eyes (§11, e2e, PGlite
     expect((await rowAt(9_100)).version).toBe(winner.version);
   });
 
-  it('whoever reviewed rows sees approval blocked by four eyes and is refused; the approver is not', async () => {
+  it('the superadmin who reviewed rows is not blocked by four eyes and approves (Q-62)', async () => {
     const milk = await rowAt(14_500);
     const returned = ReviewRowStateSchema.parse(
       (
@@ -162,25 +162,17 @@ describe('Negative scenarios: concurrent review and four eyes (§11, e2e, PGlite
     await post(superadmin, `${ROWS}/${milk.id}/accept`, {
       version: returned.version,
     }).expect(HttpStatus.OK);
-    const { version } = await storeFor(first);
-    await post(first, `${REVIEW}/${taskId}/send-to-approval`, {
-      version,
-    }).expect(HttpStatus.NO_CONTENT);
-
+    // Маркет готов, но не передан: утверждающему нужно ждать передачи, суперадмину — нет.
+    expect((await storeFor(approver)).approve_block).toBe(ApproveBlock.NotSent);
     const own = await storeFor(superadmin);
-    expect(own.approve_block).toBe(ApproveBlock.FourEyes);
-    const refused = await post(superadmin, `${REVIEW}/${taskId}/approve`, {
+    expect(own.send_block).toBeNull();
+    expect(own.sent_to_approval_at).toBeNull();
+    expect(own.approve_block).toBeNull();
+    await post(superadmin, `${REVIEW}/${taskId}/approve`, {
       version: own.version,
-    }).expect(HttpStatus.FORBIDDEN);
-    expect(errorOf(refused.body)).toMatchObject({
-      code: ErrorCode.FORBIDDEN,
-      details: { reason: ApproveBlock.FourEyes },
-    });
-
-    const other = await storeFor(approver);
-    expect(other.approve_block).toBeNull();
-    await post(approver, `${REVIEW}/${taskId}/approve`, {
-      version: other.version,
     }).expect(HttpStatus.NO_CONTENT);
+    expect((await storeFor(approver)).approve_block).toBe(
+      ApproveBlock.AlreadyApproved,
+    );
   });
 });

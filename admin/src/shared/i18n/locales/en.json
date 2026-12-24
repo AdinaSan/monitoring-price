@@ -1646,7 +1646,9 @@
     "accepted_tag": "Accepted",
     "price_fixed": "The price is fixed and the row accepted",
     "our_price_none": "none",
-    "bulk_accepted": "Rows accepted: {{count}}"
+    "bulk_accepted": "Rows accepted: {{count}}",
+    "approve_market": "Approve the store",
+    "hint_ready_approve": "All rows are checked. Approve the store: its prices will go to the index and the export."
   },
   "export_screen": {
     "wave": "Collection",

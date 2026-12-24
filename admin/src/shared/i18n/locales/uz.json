@@ -1646,7 +1646,9 @@
     "accepted_tag": "Qabul qilindi",
     "price_fixed": "Narx tuzatildi, qator qabul qilindi",
     "our_price_none": "yöq",
-    "bulk_accepted": "Qabul qilingan qatorlar: {{count}}"
+    "bulk_accepted": "Qabul qilingan qatorlar: {{count}}",
+    "approve_market": "Dökonni tasdiqlaş",
+    "hint_ready_approve": "Barça qatorlar tekşirildi. Dökonni tasdiqlang: narxlar indeks va eksportga kiradi."
   },
   "export_screen": {
     "wave": "Yiğiş",
