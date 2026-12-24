@@ -52,7 +52,6 @@ export function PhotoGrid({ data, isFiltered, isFetching, onReset, onPage }: Pho
         ))}
       </ul>
       <ListPagination meta={data.meta} onPage={onPage} />
-      <p className="text-label text-text-secondary">{t("photos_screen.note")}</p>
       {opened !== null ? (
         <PhotoViewer
           photos={data.items.map(fromFeedItem)}

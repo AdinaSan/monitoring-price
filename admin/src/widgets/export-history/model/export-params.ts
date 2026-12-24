@@ -11,10 +11,10 @@ export interface ParamsContext {
   regionLabel: (regionId: string) => string;
 }
 
-/** Параметры выгрузки одной строкой: «KVI · неделя 51 · г. Ташкент · черновик · детали, сводка». */
+/** Что было выбрано, одной строкой: «Все доступные регионы · Только утверждённые · Детали · Сводка». */
 export function exportParams(
   job: ExportJob,
-  { t, waveLabel, regionLabel }: Omit<ParamsContext, "basketOf">,
+  { t, regionLabel }: Pick<ParamsContext, "t" | "regionLabel">,
 ): string {
   const regions =
     job.region_ids === null
@@ -25,9 +25,8 @@ export function exportParams(
     job.include_summary ? t("export_screen.sheet_summary") : null,
   ].filter((sheet) => sheet !== null);
   return [
-    waveLabel(job.wave_id),
-    regions,
     t(`export_screen.scope_${job.is_draft ? "draft" : "approved"}`),
+    regions,
     ...sheets,
     job.photo_link_mode === "temporary" ? t("export_screen.photo_temporary") : null,
   ]

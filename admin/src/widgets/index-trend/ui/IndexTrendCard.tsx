@@ -10,7 +10,7 @@ import {
   useIndexTrend,
   type IndexFlags,
 } from "@/entities/price-index";
-import { QueryErrorState } from "@/shared/ui";
+import { HeadingHint, QueryErrorState } from "@/shared/ui";
 import { hasTrendValues, singlePoint, trendSeries } from "../model/trend-series";
 import { TrendChart } from "./TrendChart";
 import { TrendSingle } from "./TrendSingle";
@@ -80,9 +80,6 @@ export function IndexTrendCard({ basketId, regionId, flags, draft, waveId }: Ind
             {t("indexes.trend_imported", { weeks: imported.join(", ") })}
           </p>
         ) : null}
-        {single ? null : (
-          <p className="text-label text-text-secondary">{t("indexes.trend_note")}</p>
-        )}
       </>
     );
   }
@@ -90,9 +87,18 @@ export function IndexTrendCard({ basketId, regionId, flags, draft, waveId }: Ind
   return (
     <Card aria-labelledby="indexes-trend">
       <CardHeader>
-        <CardTitle id="indexes-trend">
-          {t("indexes.trend_title", { basket: labels.basket(basketId) })}
-        </CardTitle>
+        <div className="mr-auto flex min-w-0">
+          <HeadingHint
+            title={t("indexes.trend_aria")}
+            heading={
+              <CardTitle id="indexes-trend">
+                {t("indexes.trend_title", { basket: labels.basket(basketId) })}
+              </CardTitle>
+            }
+          >
+            <p>{t("indexes.trend_note")}</p>
+          </HeadingHint>
+        </div>
         {draft ? <SourceTag kind="draft" /> : null}
         {chainIds.length > 0 ? (
           <ChainSelect chainIds={chainIds} value={chain} onChange={setChain} labels={labels} />

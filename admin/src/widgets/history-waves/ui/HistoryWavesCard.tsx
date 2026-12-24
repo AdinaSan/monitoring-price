@@ -1,13 +1,4 @@
-import {
-  appIcons,
-  Button,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Icon,
-  useIsMobile,
-} from "@pm/ui";
+import { appIcons, Button, Card, CardHeader, CardTitle, Icon, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -15,7 +6,7 @@ import { useDeleteHistoryWave, useHistoryWaves, useIndexLabels } from "@/entitie
 import { useCanManageSettings } from "@/entities/session";
 import type { HistoryWave } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
-import { ConfirmAction, ListState } from "@/shared/ui";
+import { ConfirmAction, HeadingHint, ListState } from "@/shared/ui";
 import { HistoryWavesCards, HistoryWavesTable } from "./HistoryWavesViews";
 
 /** Прошлые волны из Excel: чтобы тренды PI не начинались с нуля. Загрузка и удаление — право `settings.manage`. */
@@ -40,9 +31,15 @@ export function HistoryWavesCard({ regionId }: { regionId: string | undefined })
   return (
     <Card aria-labelledby="indexes-history">
       <CardHeader>
-        <CardTitle id="indexes-history">{t("indexes.history_title")}</CardTitle>
+        <div className="mr-auto flex min-w-0">
+          <HeadingHint
+            title={t("indexes.history_title")}
+            heading={<CardTitle id="indexes-history">{t("indexes.history_title")}</CardTitle>}
+          >
+            <p>{t("indexes.history_lead")}</p>
+          </HeadingHint>
+        </div>
         {upload}
-        <CardDescription>{t("indexes.history_lead")}</CardDescription>
       </CardHeader>
       <ListState
         isPending={waves.isPending}

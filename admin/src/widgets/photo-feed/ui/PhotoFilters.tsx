@@ -1,174 +1,112 @@
-import { Card, ResponsiveSelect, type SelectOption } from "@pm/ui";
-import { useId, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useOperatorList } from "@/entities/operator";
-import { usePhotos } from "@/entities/photo";
-import { useReviewStores, useReviewWaves } from "@/entities/review";
 import { hasPermission, useSession } from "@/entities/session";
-import { useLocale } from "@/shared/i18n";
-import { collectionLabels } from "@/shared/lib/format-values";
-import {
-  FILTER_ANY,
-  SKU_OPTIONS_PAGE_SIZE,
-  type PhotoFilterValues,
-  type PhotoView,
-} from "../model/use-photo-filters";
+import { FilterBar, type FilterChip } from "@/shared/ui";
+import type { PhotoFilterValues, PhotoView } from "../model/use-photo-filters";
+import { usePhotoOptions } from "../model/use-photo-options";
+import { PhotoSelect } from "./PhotoSelect";
 
 interface PhotoFiltersProps {
   view: PhotoView;
-  /** Волна выбрана явно или подставлена (в виде «По SKU» волна обязательна). */
+  /** Сбор выбран явно или подставлен (в виде «Один товар» он обязателен). */
   waveId: string;
   values: PhotoFilterValues;
   regionId: string | undefined;
   onChange: (patch: Partial<PhotoFilterValues>) => void;
 }
 
-const OPERATORS_PAGE_SIZE = 100;
-
-function Filter({
-  label,
-  options,
-  value,
-  onSelect,
-  placeholder,
-}: {
-  label: string;
-  options: readonly SelectOption[];
-  value: string;
-  onSelect: (value: string) => void;
-  placeholder: string;
-}) {
-  const id = useId();
-  return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={id} className="text-label text-text-secondary">
-        {label}
-      </label>
-      <ResponsiveSelect
-        id={id}
-        title={label}
-        searchable
-        placeholder={placeholder}
-        options={options}
-        value={value || FILTER_ANY}
-        onValueChange={(next) => onSelect(next === FILTER_ANY ? "" : next)}
-      />
-    </div>
-  );
-}
+/** Фильтры, которые нужны реже: в панели «Фильтры», выбранные видны метками. */
+const RARE_FILTERS = ["basket", "sku", "operator"] as const;
 
 /**
- * Фильтры «Фото»: волна, маркет, корзина, оператор (право `operators.view`) и SKU (только в виде «По SKU» или после выбора).
- * Опции — из волн и маркетов проверки; SKU — из фото выбранной волны (справочник SKU открыт только настройкам).
+ * Что показать на «Фото». «Все фото»: на виду сбор и маркет, корзина, товар и оператор (право
+ * `operators.view`) — в «Фильтрах». «Один товар»: только сбор и товар, остальное на него не влияет.
  */
 export function PhotoFilters({ view, waveId, values, regionId, onChange }: PhotoFiltersProps) {
   const { t } = useTranslation();
-  const { locale } = useLocale();
   const canSeeOperators = hasPermission(useSession(), "operators.view");
-  const waves = useReviewWaves();
-  const stores = useReviewStores(waveId || null);
-  const operators = useOperatorList({
-    status: "invited,active",
-    page_size: OPERATORS_PAGE_SIZE,
-    ...(regionId ? { region_id: regionId } : {}),
-  });
-  const skuSource = usePhotos(
-    {
-      wave_id: waveId,
-      page_size: SKU_OPTIONS_PAGE_SIZE,
-      ...(regionId ? { region_id: regionId } : {}),
-    },
-    waveId !== "",
-  );
+  const options = usePhotoOptions(waveId, regionId);
+  /** Маркеты и товары берутся из сбора: пока он не выбран, списки закрыты и говорят почему. */
+  const noWave = waveId === "";
+  const selectWave = (wave: string) => onChange({ wave, store: "" });
 
-  const waveItems = useMemo(() => waves.data?.items ?? [], [waves.data]);
-  const waveLabels = collectionLabels(waveItems, locale);
-  const waveOptions: SelectOption[] = [
-    ...(view === "grid" ? [{ value: FILTER_ANY, label: t("photos_screen.all_waves") }] : []),
-    ...waveItems.map((wave) => ({
-      value: wave.id,
-      label: waveLabels.get(wave.id) ?? "",
-    })),
-  ];
-  const baskets = [...new Map(waveItems.map((wave) => [wave.basket.id, wave.basket])).values()];
-  const basketOptions: SelectOption[] = [
-    { value: FILTER_ANY, label: t("photos_screen.all_baskets") },
-    ...baskets.map((basket) => ({ value: basket.id, label: basket.code })),
-  ];
-  const storeOptions: SelectOption[] = [
-    { value: FILTER_ANY, label: t("photos_screen.all_stores") },
-    ...(stores.data ?? [])
-      .filter((item) => !regionId || item.region_id === regionId)
-      .map((item) => ({
-        value: item.store.id,
-        label: `${item.store.chain_name} · ${item.store.name}`,
-      })),
-  ];
-  const skus = [
-    ...new Map(
-      (skuSource.data?.items ?? []).flatMap((photo) =>
-        photo.rows.map((row) => [row.sku.id, row.sku]),
-      ),
-    ).values(),
-  ].sort((a, b) => a.name.localeCompare(b.name));
-  const skuOptions: SelectOption[] = [
-    {
-      value: FILTER_ANY,
-      label: t(view === "grid" ? "photos_screen.all_skus" : "photos_screen.sku_pick_title"),
-    },
-    ...skus.map((sku) => ({ value: sku.id, label: sku.name })),
-  ];
-  const operatorOptions: SelectOption[] = [
-    { value: FILTER_ANY, label: t("photos_screen.all_operators") },
-    ...(operators.data?.items ?? []).map((operator) => ({
-      value: operator.id,
-      label: operator.full_name,
-    })),
-  ];
-
-  return (
-    <Card
-      role="group"
-      aria-label={t("photos_screen.filters_label")}
-      className="grid gap-x-4 gap-y-3 p-4 sm:grid-cols-2 md:p-4 xl:grid-cols-5"
-    >
-      <Filter
-        label={t("photos_screen.filter_wave")}
-        placeholder={t("photos_screen.all_waves")}
-        options={waveOptions}
-        value={waveId}
-        onSelect={(wave) => onChange({ wave, store: "" })}
-      />
-      <Filter
-        label={t("photos_screen.filter_store")}
-        placeholder={t("photos_screen.all_stores")}
-        options={storeOptions}
-        value={values.store}
-        onSelect={(store) => onChange({ store })}
-      />
-      <Filter
-        label={t("photos_screen.filter_basket")}
-        placeholder={t("photos_screen.all_baskets")}
-        options={basketOptions}
-        value={values.basket}
-        onSelect={(basket) => onChange({ basket })}
-      />
-      <Filter
-        label={t("photos_screen.filter_sku")}
-        placeholder={t("photos_screen.all_skus")}
-        options={skuOptions}
-        value={values.sku}
-        onSelect={(sku) => onChange({ sku })}
-      />
-      {canSeeOperators ? (
-        <Filter
-          label={t("photos_screen.filter_operator")}
-          placeholder={t("photos_screen.all_operators")}
-          options={operatorOptions}
-          value={values.operator}
-          onSelect={(operator) => onChange({ operator })}
+  if (view === "sku") {
+    return (
+      <div className="grid gap-3 md:grid-cols-2 xl:max-w-1/2">
+        <PhotoSelect
+          title={t("photos_screen.filter_wave")}
+          options={options.wave}
+          value={waveId}
+          onSelect={selectWave}
         />
-      ) : null}
-    </Card>
+        <PhotoSelect
+          title={t("photos_screen.filter_sku")}
+          placeholder={t("photos_screen.sku_pick_title")}
+          options={options.sku}
+          value={values.sku}
+          blocked={noWave ? t("photos_screen.filter_sku_blocked") : null}
+          onSelect={(sku) => onChange({ sku })}
+        />
+      </div>
+    );
+  }
+
+  const chips: FilterChip[] = RARE_FILTERS.filter((key) => values[key] !== "").map((key) => ({
+    id: key,
+    label:
+      options[key].find((option) => option.value === values[key])?.label ??
+      t(`photos_screen.filter_${key}`),
+    onRemove: () => onChange({ [key]: "" }),
+  }));
+  return (
+    <FilterBar
+      chips={chips}
+      onReset={() => onChange({ basket: "", sku: "", operator: "" })}
+      filters={
+        <>
+          <PhotoSelect
+            title={t("photos_screen.filter_basket")}
+            any={t("photos_screen.all_baskets")}
+            options={options.basket}
+            value={values.basket}
+            onSelect={(basket) => onChange({ basket })}
+          />
+          <PhotoSelect
+            title={t("photos_screen.filter_sku")}
+            any={t("photos_screen.all_skus")}
+            options={options.sku}
+            value={values.sku}
+            blocked={noWave ? t("photos_screen.filter_sku_blocked") : null}
+            onSelect={(sku) => onChange({ sku })}
+          />
+          {canSeeOperators ? (
+            <PhotoSelect
+              title={t("photos_screen.filter_operator")}
+              any={t("photos_screen.all_operators")}
+              options={options.operator}
+              value={values.operator}
+              onSelect={(operator) => onChange({ operator })}
+            />
+          ) : null}
+        </>
+      }
+    >
+      <div className="grid gap-3 md:grid-cols-2 xl:max-w-2/3">
+        <PhotoSelect
+          title={t("photos_screen.filter_wave")}
+          any={t("photos_screen.all_waves")}
+          options={options.wave}
+          value={waveId}
+          onSelect={selectWave}
+        />
+        <PhotoSelect
+          title={t("photos_screen.filter_store")}
+          any={t("photos_screen.all_stores")}
+          options={options.store}
+          value={values.store}
+          blocked={noWave ? t("photos_screen.filter_store_blocked") : null}
+          onSelect={(store) => onChange({ store })}
+        />
+      </div>
+    </FilterBar>
   );
 }

@@ -18,4 +18,4 @@ The store appears in the [export](/export) with «Approved only» and in the col
 
 ## Recalculate the PI
 
-The official PI of an approved collection is stored with the formula that was active at approval. If the superadmin changes the formula, open [Price index](/indexes), pick the week and basket and click «Recalculate». Details — [Price index and widgets](/help/indexes).
+The official PI of an approved collection is stored with the formula that was active at approval. If the superadmin changes the formula, open [Price index](/indexes), pick the week and basket and click «⋯» → «Recalculate». Details — [Price index and widgets](/help/indexes).

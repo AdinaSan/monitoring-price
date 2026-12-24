@@ -41,6 +41,22 @@ export const REST_PARAMS: readonly ParamDef[] = [
     max: 90,
   },
   {
+    key: "first_price_diff_from_competitor",
+    group: "index",
+    names: [
+      "Средняя разница от цены конкурента",
+      "Örtaça farq raqobatçi narxidan",
+      "Average difference from competitor price",
+    ],
+    descriptions: [
+      "База «Средней разницы» в сводке выгрузки (Q-45).",
+      "Yuklama xulosasidagi «Örtaça farq» bazasi (Q-45).",
+      "Basis of the “Average difference” in the export summary (Q-45).",
+    ],
+    type: "boolean",
+    value: false,
+  },
+  {
     key: "collection_days_week",
     group: "waves",
     names: ["Срок сбора, неделя", "Yiğiş muddati, haftalik", "Collection days, weekly"],

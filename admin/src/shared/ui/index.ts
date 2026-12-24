@@ -20,3 +20,6 @@ export { TurnoverHint } from "./TurnoverHint";
 export { StepBar, type StepBarItem } from "./steps/StepBar";
 export { StepSummary, type StepSummaryItem } from "./steps/StepSummary";
 export { StepFooter } from "./steps/StepFooter";
+export { FilterBar, type FilterChip } from "./FilterBar";
+export { ExpandRow } from "./ExpandRow";
+export { MoreFields } from "./MoreFields";

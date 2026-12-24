@@ -54,6 +54,16 @@ Tovarni bosing (kartoçkada — «Batafsil»), uning tarixi va raqobatçilar aks
 
 Tasdiqlaşga yuborilgandan keyin narxlarni özgartirib bölmaydi, «Keyingi dökon» esa işi bor keyingisini oçadi. Yiğiş, dökon va qadam sahifa manzilida saqlanadi — havolani hamkasbga yuboriş mumkin. Tovarni bir vaqtda hamkasb özgartirsa, tizim joriy versiyani körsatadi.
 
+## Excelga yuklaş
+
+[Eksport](/export) uçta narsani söraydi va har biriga javob oldindan tanlangan. Oddiy fayl uçun «Fayl yaratiş» tugmasini bosiş kifoya.
+
+1. «Qaysi yiğiş uçun» — oxirgi yiğiş özi tanlanadi.
+2. «Qaysi narxlar» — «Faqat tasdiqlanganlar» yoki «Barça kiritilganlar — qoralama» va hudud.
+3. «Faylda nima böladi» — «Tafsilotlar» va «Xulosa» varaqlari hamda rasmlar qanday oçilişi: admin panelga kirib yoki vaqtinçalik havolalar orqali.
+
+«Yakun» faylga neçta dökon kirişini körsatadi. Hali birortasi tasdiqlanmagan bölsa, şu yerda qoralamani yuklab oliş yoki «Tekşiruv»ni oçiş mumkin. Tayyor fayl «Eksportlar tarixi»da paydo böladi: «Yuklab oliş», vaqtinçalik rasm havolalarini esa «Havolalarni öçiriş» mumkin.
+
 ## Indekslar va vidjetlar
 
 Raqobatçilarga nisbatan PI — [Indekslar](/indexes) ekranida. [Boşqaruv paneli](/)ning «Grafiklar va vidjetlar» bölimida öz vidjetlaringizni yiğiş mumkin: yiğiş borişi, operatorlar reytingi va kiritiş sifati, qimmatlagan tovarlar. Batafsil — [Indekslar va vidjetlar](/help/indexes).

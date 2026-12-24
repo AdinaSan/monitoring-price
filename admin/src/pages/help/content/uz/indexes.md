@@ -9,8 +9,8 @@ PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0
 ## «Indekslar» ekrani
 
 1. Yuqorida hafta va savatni tanlang. Hudud sarlavhadan olinadi.
-2. «Rasmiy» — tasdiqlangan dökonlar PIsi, «Qoralama» — barça yiğilgan qatorlar, hali tasdiqlanmaganlari ham; bunday qiymatlar «Qoralama» deb belgilanadi. Haftaning yiğişi tasdiqlanmagan bölsa, «Yiğiş hali tasdiqlanmagan» → «Qoralamani körsatiş» çiqadi.
-3. «Faqat aniq mosliklar» — analoglarsiz PI.
+2. Rasmiy PI körsatiladi — faqat tasdiqlangan dökonlar böyiça. Barça kiritilgan narxlarni köriş uçun «Filtrlar» → «Qoralama: barça kiritilgan narxlar»ni oçing; bunday qiymatlar «Qoralama» deb belgilanadi. Yiğiş hali tasdiqlanmagan bölsa, filtrlar ostidagi satr buni aytadi, unda «Barça narxlar böyiça körsatiş» ham bor.
+3. «Filtrlar» → «Faqat aniq mosliklar» — analoglarsiz PI. Yoqilgan filtrlar yorliq bölib körinadi, xoç bittasini olib taşlaydi.
 4. Bölimlar:
    - **Raqobatçilar** — har bir raqobatçi va savat böyiça PI, yiğişlar böyiça PI trendi va «PIga eng kuçli taʼsir qiladiganlar» — indeksni eng köp siljitadigan SKUlar;
    - **Kategoriyalar va KM** — kategoriya, KM va hududlar böyiça PI: arzonroq · qimmatroq · teng;
@@ -20,7 +20,7 @@ PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0
 
 ## PIni qayta hisoblaş
 
-Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanadi. Superadmin [Metrikalar va formulalar](/settings/metrics)da formulani özgartirsa, tasdiqlovçi «Qayta hisoblaş»ni bosadi — yiğiş PIsi yangi formula böyiça qayta hisoblanadi va avvalgi suratni almaştiradi.
+Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanadi. Superadmin [Metrikalar va formulalar](/settings/metrics)da formulani özgartirsa, tasdiqlovçi «Indekslar» sarlavhasining öng tomonidagi «⋯»ni oçib, «Qayta hisoblaş»ni bosadi — yiğiş PIsi yangi formula böyiça qayta hisoblanadi va avvalgi suratni almaştiradi.
 
 ## Ötgan yiğişni yuklaş
 

@@ -26,3 +26,4 @@ export {
   type FormulaSplit,
   type InsertResult,
 } from "./model/formula-text";
+export { metricMeaning } from "./model/metric-meaning";

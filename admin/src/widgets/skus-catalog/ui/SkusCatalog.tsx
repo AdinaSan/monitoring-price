@@ -10,7 +10,6 @@ import type { Sku } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
 import { ConfirmAction, ListPagination, ListState } from "@/shared/ui";
 import { useSkuFilters } from "../model/use-sku-filters";
-import { CategoryFilter } from "./CategoryFilter";
 import { LinkedSkuDialog } from "./LinkedSkuDialog";
 import { SkuCards } from "./SkuCards";
 import { SkuFilters } from "./SkuFilters";
@@ -24,8 +23,8 @@ interface Active {
 }
 
 /**
- * Справочник SKU (Settings → SettingsCatalog): категории слева (на телефоне — селект), поиск и фильтры,
- * таблица или карточки, пагинация, добавление ручного SKU, управление категориями. Запись — только `settings.manage`.
+ * Справочник SKU (Settings → SettingsCatalog): наборы с пробелами в ценах, поиск с категорией, остальные
+ * фильтры по кнопке, таблица или карточки, добавление ручного SKU, категории. Запись — только `settings.manage`.
  */
 export function SkusCatalog() {
   const { t } = useTranslation();
@@ -45,66 +44,48 @@ export function SkusCatalog() {
       {t("catalog.add_manual")}
     </Button>
   ) : null;
+  const uploadButton = (
+    <Button variant="secondary" asChild>
+      <Link to={ROUTES.settingsSkusImport}>{t("catalog.upload_xlsx")}</Link>
+    </Button>
+  );
   const List = isMobile ? SkuCards : SkuTable;
 
   return (
     <section className="flex flex-col gap-4" aria-label={t("sections.settings_skus")}>
-      <p className="text-body text-text-secondary">{t("catalog.lead")}</p>
       <div className="flex flex-wrap items-center gap-3">
         {addButton}
-        <Button variant="secondary" onClick={() => setCategoriesOpen(true)}>
+        {uploadButton}
+        <Button variant="link" onClick={() => setCategoriesOpen(true)}>
           {t("catalog.categories_button")}
-        </Button>
-        <Button variant="secondary" asChild>
-          <Link to={ROUTES.settingsSkusImport}>{t("catalog.upload_xlsx")}</Link>
         </Button>
       </div>
       {canManage ? (
         <SkuSetsSummary value={filters.set} onChange={(set) => update({ set })} />
       ) : null}
-      {/* Колонка категорий — только на очень широком экране: рядом с меню настроек иначе сжимает таблицу. */}
-      <div className="grid items-start gap-4 2xl:grid-cols-[14rem_minmax(0,1fr)]">
-        <div className="hidden 2xl:block">
-          <CategoryFilter
-            variant="list"
-            value={filters.categoryId}
-            onChange={(categoryId) => update({ categoryId })}
-          />
-        </div>
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="2xl:hidden">
-            <CategoryFilter
-              variant="select"
-              value={filters.categoryId}
-              onChange={(categoryId) => update({ categoryId })}
+      <SkuFilters values={filters} onChange={update} onReset={reset} />
+      <ListState
+        isPending={skus.isPending}
+        error={skus.error}
+        onRetry={() => void skus.refetch()}
+        items={skus.data?.items}
+        isFiltered={isFiltered}
+        onReset={reset}
+        emptyTitle={t("catalog.empty_title")}
+        emptyText={t("catalog.empty_text")}
+        emptyAction={canManage ? uploadButton : null}
+      >
+        {(items) => (
+          <div aria-busy={skus.isFetching} className="flex flex-col gap-4">
+            <List
+              skus={items}
+              canManage={canManage}
+              onAction={(action, sku) => setActive({ action, sku })}
             />
+            {skus.data ? <ListPagination meta={skus.data.meta} onPage={setPage} /> : null}
           </div>
-          <SkuFilters values={filters} onChange={update} />
-          <ListState
-            isPending={skus.isPending}
-            error={skus.error}
-            onRetry={() => void skus.refetch()}
-            items={skus.data?.items}
-            isFiltered={isFiltered}
-            onReset={reset}
-            emptyTitle={t("catalog.empty_title")}
-            emptyText={t("catalog.empty_text")}
-            emptyAction={addButton}
-          >
-            {(items) => (
-              <div aria-busy={skus.isFetching} className="flex flex-col gap-4">
-                <List
-                  skus={items}
-                  canManage={canManage}
-                  onAction={(action, sku) => setActive({ action, sku })}
-                />
-                {skus.data ? <ListPagination meta={skus.data.meta} onPage={setPage} /> : null}
-                <p className="text-label text-text-secondary">{t("catalog.foot")}</p>
-              </div>
-            )}
-          </ListState>
-        </div>
-      </div>
+        )}
+      </ListState>
       {canManage ? <LinkedSkuDialog /> : null}
       <SkuDialog sku={null} open={creating} onOpenChange={setCreating} />
       {active?.action === "edit" ? (

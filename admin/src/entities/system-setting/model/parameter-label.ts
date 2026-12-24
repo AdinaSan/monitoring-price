@@ -1,18 +1,15 @@
-import type { Locale } from "@pm/i18n";
+import type { TFunction } from "i18next";
 import type { SystemParameter } from "@/shared/api";
 
-/** Название параметра на языке интерфейса — из API, а не из словаря админки. */
-export function parameterLabel(parameter: SystemParameter, locale: Locale): string {
-  return parameter.label[locale];
+/**
+ * Название параметра простыми словами — из словаря админки: подписи API написаны для разработчиков
+ * (со ссылками на ТЗ). Новый параметр без строки в словаре не пройдёт проверку типов.
+ */
+export function parameterLabel(parameter: Pick<SystemParameter, "key">, t: TFunction): string {
+  return t(`params.name_${parameter.key}`);
 }
 
-const DESCRIPTION_FIELD = {
-  ru: "description",
-  uz: "description_uz",
-  en: "description_en",
-} as const;
-
-/** Пояснение параметра на языке интерфейса: `description` (RU), `description_uz`, `description_en` из API. */
-export function parameterDescription(parameter: SystemParameter, locale: Locale): string {
-  return parameter[DESCRIPTION_FIELD[locale]];
+/** Зачем нужен параметр и на что влияет: окошко у названия. */
+export function parameterHint(parameter: Pick<SystemParameter, "key">, t: TFunction): string {
+  return t(`params.hint_${parameter.key}`);
 }

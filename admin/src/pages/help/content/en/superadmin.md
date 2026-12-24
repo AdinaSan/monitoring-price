@@ -40,7 +40,7 @@ To add many stores at once — «Upload Excel». Columns: «Конкурент\*
 
 ## 2. SKU directory
 
-[SKU directory](/settings/skus) → «Upload xlsx». Your usual export works: «КМ» (category number), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Only the code and the name are required.
+[SKU directory](/settings/skus) → «Upload Excel». Your usual export works: «КМ» (category number), «Сап код», «Наименование SKU», «Бренд», «Категория товара (группа товаров)», «Спецификация». Only the code and the name are required.
 
 - the category is taken by name; a new one is created on apply and gets its number from «КМ»; if there is no name, it is found by number;
 - the pack size is read from the name («1,5л», «900г», «500гр ± 20гр», «вес» = 1 kg);
@@ -49,12 +49,14 @@ To add many stores at once — «Upload Excel». Columns: «Конкурент\*
 
 The report shows errors (they block the upload) and warnings (they do not). Click «Apply».
 
+To find an item use the search and the category above the list. The rest (no barcode, source, PI group, archive, order) is in «Filters»; chosen filters show as labels, and the cross removes one.
+
 ### Sets
 
 A set is a label on a product: KVI, SKVI, TOP or First Price. A product can be in several sets.
 
-- At the top of the directory there are set cards: how many products each set has and how many lack a price or sales. The list has a «Set» column and filter.
-- To change the sets of one product — row menu → «Edit» → sets.
+- At the top of the directory there are set cards: how many products each set has and how many lack a price or sales. Press a card to see only that set in the list.
+- To change the sets of one product — press the product name → sets.
 - To change many — the «Набор» column in the directory file (several sets separated by commas). Before applying, the report shows how many products each set gains and loses.
 - An empty «Набор» cell does not change the product's sets.
 
@@ -110,8 +112,8 @@ Operators are added in the same place: choose the «Operator» role, enter the n
 
 ## 6. Parameters, formulas, bot
 
-- [Parameters](/settings/parameters) — price deviation threshold, store lock timeout, reminder, invitation lifetime, free store choice, promo types.
-- [Metrics and formulas](/settings/metrics) — formulas of PI and other metrics. A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved collections keeps the previous formula and is recalculated separately with «Recalculate» on the [Price index](/indexes) screen.
+- [Parameters](/settings/parameters) — sections by topic, one open at a time: work in a store, collection days, price index, messages, invitations and photos, contact, sign-in and security. What a parameter is for and which numbers are allowed is under the «i» next to its name. Change a value and «Save» appears next to it. Promo types are on the second tab.
+- [Metrics and formulas](/settings/metrics) — what each metric shows; press a row for the formula and «Edit». A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved collections keeps the previous formula and is recalculated separately: [Price index](/indexes) → «⋯» → «Recalculate».
 - [Telegram bot](/settings/bot) — bot status, notifications and their texts.
 
 ## 7. Past collections from Excel

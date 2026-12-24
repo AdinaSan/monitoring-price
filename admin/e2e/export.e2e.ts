@@ -25,29 +25,33 @@ test("выгрузка xlsx: очередь → готово → скачива�
   expect((await download).suggestedFilename()).toMatch(/\.xlsx$/);
 });
 
-test("нет утверждённых маркетов: сколько их, почему нельзя выгрузить и ссылка в «Проверку»", async ({
+test("нет утверждённых маркетов: почему нельзя выгрузить, черновик в одно нажатие и ссылка в «Проверку»", async ({
   page,
   isMobile,
 }) => {
   const t = await signIn(page, ACCOUNTS.superadmin);
   await page.goto("/export");
   const generate = page.getByRole("button", { name: t("export_screen.generate") });
-  await expect(page.getByText(/^Утверждено маркетов: \d+ из \d+\. В файл/)).toBeVisible();
+  await expect(page.getByText(t("export_screen.ready_approved"))).toBeVisible();
   await expect(generate).toBeEnabled();
 
-  const region = new RegExp(`^${t("export_screen.region")}`);
+  const prices = page.getByRole("button", { name: new RegExp(t("export_screen.step_prices")) });
+  await prices.click();
   // Такая же подпись у региона в шапке — берём поле формы.
   await page
     .getByRole("main")
-    .getByRole(isMobile ? "button" : "combobox", { name: region })
+    .getByRole(isMobile ? "button" : "combobox", {
+      name: new RegExp(`^${t("export_screen.region")}`),
+    })
     .click();
   const tashkent = { name: "г. Ташкент", exact: true };
   await page.getByRole("option", tashkent).or(page.getByRole("radio", tashkent)).click();
   await expect(generate).toBeDisabled();
-  await expect(page.getByText(/файл был бы пустым/)).toBeVisible();
+  await expect(page.getByText(t("export_screen.empty_approved"))).toBeVisible();
 
-  await page.getByRole("radio", { name: t("export_screen.scope_draft") }).click();
+  await page.getByRole("button", { name: t("export_screen.take_draft") }).click();
   await expect(generate).toBeEnabled();
+  await expect(page.getByRole("radio", { name: t("export_screen.scope_draft") })).toBeChecked();
   await page.getByRole("radio", { name: t("export_screen.scope_approved") }).click();
   await page.getByRole("link", { name: t("export_screen.open_review") }).click();
   await expect(page).toHaveURL(/\/review\?.*wave=/);

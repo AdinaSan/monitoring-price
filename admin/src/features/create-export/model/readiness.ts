@@ -13,6 +13,12 @@ export function readinessOf(preview: ExportPreview, scope: ExportScope): ExportR
   return preview.markets_with_prices > 0 ? "ready_draft" : "empty_draft";
 }
 
-export function isEmptyExport(state: ExportReadinessState): boolean {
+/** Сколько маркетов попадёт в файл. */
+export function marketsInFile(preview: ExportPreview, scope: ExportScope): number {
+  return scope === "approved" ? preview.markets_approved : preview.markets_with_prices;
+}
+
+/** `empty_waves` — сборов ещё не было, спрашивать у сервера нечего. */
+export function isEmptyExport(state: ExportReadinessState | "empty_waves"): boolean {
   return state.startsWith("empty_");
 }

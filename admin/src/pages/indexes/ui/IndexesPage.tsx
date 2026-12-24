@@ -1,6 +1,8 @@
 import { Banner, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { isAwaitingApproval, SourceTag, useIndexLabels } from "@/entities/price-index";
+import { isAwaitingApproval, useIndexLabels } from "@/entities/price-index";
+import { RecalculatePiMenu } from "@/features/recalculate-pi";
+import { useLocale } from "@/shared/i18n";
 import { PageTitle, RowsSkeleton } from "@/shared/ui";
 import { BasketIndexesCard } from "@/widgets/basket-indexes";
 import { HistoryWavesCard } from "@/widgets/history-waves";
@@ -9,6 +11,7 @@ import { IndexReportCard } from "@/widgets/index-report";
 import { IndexTrendCard } from "@/widgets/index-trend";
 import { MarketMedianCard } from "@/widgets/market-median";
 import { INDEX_TABS, type IndexTab } from "../model/index-params";
+import { shownCollectionLabel } from "../model/shown-collection";
 import { useIndexPage } from "../model/use-index-page";
 import { IndexesToolbar } from "./IndexesToolbar";
 
@@ -19,6 +22,7 @@ import { IndexesToolbar } from "./IndexesToolbar";
  */
 export function IndexesPage() {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   const page = useIndexPage();
   const { params, update, indexes, flags, regionId, basketId, wave, weeks, shownWeek } = page;
   const labels = useIndexLabels([]);
@@ -30,12 +34,24 @@ export function IndexesPage() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <PageTitle className="mr-auto">{t("nav.indexes")}</PageTitle>
-        {params.draft ? <SourceTag kind="draft" /> : null}
+        {wave?.source === "collected" ? (
+          <RecalculatePiMenu
+            waveId={wave.id}
+            waveLabel={
+              shownCollectionLabel(page, labels, locale) ??
+              t("indexes.wave_label", {
+                basket: labels.basket(wave.basket_id),
+                number: wave.number,
+              })
+            }
+            formulaVersion={indexes.data?.formula_version ?? null}
+          />
+        ) : null}
       </div>
       <IndexesToolbar page={page} labels={labels} />
       {unapproved.length > 0 ? (
-        <Banner variant="info" title={t("indexes.unapproved_title")}>
-          <span className="flex flex-col items-start gap-2">
+        <Banner variant="info">
+          <span className="flex flex-col items-start gap-x-4 md:-my-3 md:flex-row md:items-center">
             {t("indexes.unapproved_text", {
               baskets: [...new Set(unapproved.map((item) => item.basket.name))].join(", "),
             })}

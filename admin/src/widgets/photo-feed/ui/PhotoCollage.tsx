@@ -137,7 +137,6 @@ function CollageBody({ collage }: { collage: Collage }) {
           ))}
         </ul>
       )}
-      <p className="text-label text-text-secondary">{t("photos_screen.note")}</p>
       {opened !== null ? (
         <PhotoViewer
           photos={photos}

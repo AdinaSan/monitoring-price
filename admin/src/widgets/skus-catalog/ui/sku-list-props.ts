@@ -6,3 +6,8 @@ export interface SkuListProps {
   canManage: boolean;
   onAction: (action: SkuAction, sku: Sku) => void;
 }
+
+/** Архивный товар сначала восстанавливают, карточка открывается только у действующего. */
+export function canOpenSku(sku: Sku, canManage: boolean): boolean {
+  return canManage && sku.archived_at === null;
+}

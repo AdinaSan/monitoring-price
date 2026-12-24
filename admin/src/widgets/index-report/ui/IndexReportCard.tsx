@@ -18,7 +18,7 @@ import {
   useIndexReport,
   type IndexFlags,
 } from "@/entities/price-index";
-import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
+import { HeadingHint, QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import {
   categoryEntries,
   regionEntries,
@@ -90,7 +90,14 @@ export function IndexReportCard({ waveId, regionId, flags, draft }: IndexReportC
   return (
     <Card aria-labelledby="indexes-report">
       <CardHeader>
-        <CardTitle id="indexes-report">{t("indexes.report_title")}</CardTitle>
+        <div className="mr-auto flex min-w-0">
+          <HeadingHint
+            title={t("indexes.report_title")}
+            heading={<CardTitle id="indexes-report">{t("indexes.report_title")}</CardTitle>}
+          >
+            <p>{t("indexes.report_note")}</p>
+          </HeadingHint>
+        </div>
         {draft ? <SourceTag kind="draft" /> : null}
         <Segment
           aria-label={t("indexes.report_group")}
@@ -103,7 +110,6 @@ export function IndexReportCard({ waveId, regionId, flags, draft }: IndexReportC
         <Banner variant="warning">{t("indexes.pending_check", { count: pending })}</Banner>
       ) : null}
       {body}
-      <p className="text-label text-text-secondary">{t("indexes.report_note")}</p>
     </Card>
   );
 }

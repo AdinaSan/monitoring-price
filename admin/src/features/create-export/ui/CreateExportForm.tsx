@@ -1,46 +1,37 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Banner,
-  Button,
-  Card,
-  ChoiceCheckbox,
-  ChoiceGroup,
-  ChoiceList,
-  ResponsiveSelect,
-  Segment,
-  toast,
-  type ChoiceOption,
-} from "@pm/ui";
-import { useId, useMemo, useState } from "react";
+import { Card, ResponsiveSelect, toast } from "@pm/ui";
+import { useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useCreateExport, useExportPreview } from "@/entities/export";
-import { regionSelectOption, useRegions } from "@/entities/region";
-import { describeError, PHOTO_LINK_MODES, type PhotoLinkMode, type Wave } from "@/shared/api";
+import { regionName, useRegions } from "@/entities/region";
+import { describeError, type Wave } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { TermHint, TurnoverHint } from "@/shared/ui";
+import { ExpandRow } from "@/shared/ui";
+import { fileAnswer, pricesAnswer } from "../model/answers";
 import {
   ALL_REGIONS,
   EMPTY_EXPORT,
-  EXPORT_SCOPES,
   exportSchema,
   exportToRequest,
   type ExportFormValues,
 } from "../model/export-schema";
-import { isEmptyExport, readinessOf } from "../model/readiness";
-import { ExportReadiness } from "./ExportReadiness";
-import { FormSection } from "./FormSection";
+import { ExportResult } from "./ExportResult";
+import { FileFields } from "./FileFields";
+import { PricesFields } from "./PricesFields";
+
+type StepId = "wave" | "prices" | "file";
 
 interface CreateExportFormProps {
   waves: readonly Wave[];
   wavesPending: boolean;
-  /** Подпись волны: «KVI · неделя 51». */
+  /** Подпись сбора: «KVI · 30 ноя – 2 дек». */
   waveLabel: (wave: Wave) => string;
 }
 
 /**
- * Форма выгрузки (макет Export): волна, регион, только утверждённые или черновик, листы файла и режим
- * ссылок на фото. «Сформировать xlsx» ставит выгрузку в очередь — готовый файл появится в истории.
+ * Выгрузка в три вопроса: за какой сбор, какие цены, что в файле. На все уже есть ответ, поэтому
+ * обычный файл собирается одной кнопкой; раскрыт всегда один вопрос. Готовый файл появится в истории.
  */
 export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExportFormProps) {
   const { t } = useTranslation();
@@ -48,39 +39,32 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
   const regions = useRegions();
   const create = useCreateExport();
   const schema = useMemo(() => exportSchema(t), [t]);
+  const [open, setOpen] = useState<StepId | null>("wave");
   const [rootError, setRootError] = useState<string | null>(null);
-  const { control, handleSubmit, formState } = useForm<ExportFormValues>({
+  const { control, handleSubmit, setValue } = useForm<ExportFormValues>({
     resolver: zodResolver(schema),
     values: { ...EMPTY_EXPORT, wave_id: waves[0]?.id ?? "" },
     resetOptions: { keepDirtyValues: true },
   });
-
-  const readinessId = useId();
-  const [waveId, region, scope] = useWatch({ control, name: ["wave_id", "region", "scope"] });
+  const values = useWatch({ control, compute: (current) => current });
   const { data: preview } = useExportPreview({
-    wave_id: waveId,
-    ...(region === ALL_REGIONS ? {} : { region_id: region }),
+    wave_id: values.wave_id,
+    ...(values.region === ALL_REGIONS ? {} : { region_id: values.region }),
   });
-  const readiness = preview ? readinessOf(preview, scope) : null;
-  const nothingToExport = readiness !== null && isEmptyExport(readiness);
 
-  const regionOptions = [
-    { value: ALL_REGIONS, label: t("export_screen.all_regions") },
-    ...(regions.data ?? []).map((region) => regionSelectOption(region, locale)),
-  ];
-  const photoModes: ChoiceOption<PhotoLinkMode>[] = PHOTO_LINK_MODES.map((mode) => ({
-    value: mode,
-    label: t(`export_screen.photo_${mode}`),
-    meta:
-      mode === "temporary" && preview
-        ? t("export_screen.photo_temporary_ttl", { count: preview.temporary_link_ttl_days })
-        : t(`export_screen.photo_${mode}_hint`),
-  }));
+  const wave = waves.find((item) => item.id === values.wave_id);
+  const region = regions.data?.find((item) => item.id === values.region);
+  const noWaves = !wavesPending && waves.length === 0;
+  const step = (id: StepId) => ({
+    title: t(`export_screen.step_${id}`),
+    open: open === id,
+    onToggle: () => setOpen((current) => (current === id ? null : id)),
+  });
 
-  const submit = handleSubmit(async (values) => {
+  const submit = handleSubmit(async (form) => {
     setRootError(null);
     try {
-      await create.mutateAsync(exportToRequest(values));
+      await create.mutateAsync(exportToRequest(form));
       toast.success(t("export_screen.queued"));
     } catch (error) {
       setRootError(describeError(error, locale));
@@ -88,123 +72,56 @@ export function CreateExportForm({ waves, wavesPending, waveLabel }: CreateExpor
   });
 
   return (
-    <Card className="gap-5 p-4 lg:p-6">
-      <form className="flex flex-col gap-5" onSubmit={(event) => void submit(event)} noValidate>
-        <div className="grid gap-4 md:grid-cols-2">
-          <FormSection title={t("export_screen.wave")} error={formState.errors.wave_id?.message}>
+    <form
+      className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]"
+      onSubmit={(event) => void submit(event)}
+      noValidate
+    >
+      <Card className="py-1 md:py-2">
+        <ol>
+          <ExpandRow
+            number={1}
+            {...step("wave")}
+            summary={wave ? waveLabel(wave) : noWaves ? t("export_screen.no_waves") : "…"}
+          >
             <Controller
               control={control}
               name="wave_id"
               render={({ field, fieldState }) => (
                 <ResponsiveSelect
-                  title={t("export_screen.wave")}
+                  title={t("export_screen.step_wave")}
                   placeholder={wavesPending ? "…" : t("export_screen.no_waves")}
-                  options={waves.map((wave) => ({ value: wave.id, label: waveLabel(wave) }))}
+                  options={waves.map((item) => ({ value: item.id, label: waveLabel(item) }))}
                   value={field.value === "" ? undefined : field.value}
                   onValueChange={field.onChange}
                   invalid={fieldState.invalid}
+                  disabled={noWaves}
                 />
               )}
             />
-          </FormSection>
-          <FormSection title={t("export_screen.region")}>
-            <Controller
-              control={control}
-              name="region"
-              render={({ field }) => (
-                <ResponsiveSelect
-                  title={t("export_screen.region")}
-                  searchable
-                  placeholder={t("export_screen.all_regions")}
-                  options={regionOptions}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                />
-              )}
-            />
-          </FormSection>
-        </div>
-        <FormSection title={t("export_screen.scope")} hint={t("export_screen.scope_hint")}>
-          <Controller
-            control={control}
-            name="scope"
-            render={({ field }) => (
-              <Segment
-                aria-label={t("export_screen.scope")}
-                layout="block"
-                options={EXPORT_SCOPES.map((scope) => ({
-                  value: scope,
-                  label: t(`export_screen.scope_${scope}`),
-                }))}
-                value={field.value}
-                onValueChange={field.onChange}
-              />
-            )}
-          />
-        </FormSection>
-        {preview && readiness ? (
-          <ExportReadiness id={readinessId} state={readiness} preview={preview} waveId={waveId} />
-        ) : null}
-        <div className="grid gap-4 md:grid-cols-2">
-          <FormSection
-            title={t("export_screen.sheets")}
-            action={<TermHint term="pi" />}
-            hint={t("export_screen.sheets_hint")}
+          </ExpandRow>
+          <ExpandRow
+            number={2}
+            {...step("prices")}
+            summary={pricesAnswer(values, region ? regionName(region, locale) : null, t)}
           >
-            <ChoiceList className="rounded-card border border-border px-4">
-              <Controller
-                control={control}
-                name="include_details"
-                render={({ field }) => (
-                  <ChoiceCheckbox
-                    label={t("export_screen.sheet_details")}
-                    meta={t("export_screen.sheet_details_hint")}
-                    checked={field.value}
-                    onCheckedChange={(checked) => field.onChange(checked === true)}
-                  />
-                )}
-              />
-              <Controller
-                control={control}
-                name="include_summary"
-                render={({ field }) => (
-                  <ChoiceCheckbox
-                    label={t("export_screen.sheet_summary")}
-                    meta={t("export_screen.sheet_summary_hint")}
-                    checked={field.value}
-                    onCheckedChange={(checked) => field.onChange(checked === true)}
-                  />
-                )}
-              />
-            </ChoiceList>
-          </FormSection>
-          <FormSection title={t("export_screen.photo_links")}>
-            <Controller
-              control={control}
-              name="photo_link_mode"
-              render={({ field }) => (
-                <ChoiceGroup
-                  aria-label={t("export_screen.photo_links")}
-                  className="rounded-card border border-border px-4"
-                  options={photoModes}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                />
-              )}
-            />
-          </FormSection>
-        </div>
-        <TurnoverHint />
-        {rootError ? <Banner variant="error">{rootError}</Banner> : null}
-        <Button
-          type="submit"
-          className="self-start max-sm:w-full"
-          disabled={create.isPending || nothingToExport}
-          aria-describedby={readiness ? readinessId : undefined}
-        >
-          {t("export_screen.generate")}
-        </Button>
-      </form>
-    </Card>
+            <p className="text-body text-text-secondary">{t("export_screen.scope_hint")}</p>
+            <PricesFields control={control} />
+          </ExpandRow>
+          <ExpandRow number={3} {...step("file")} summary={fileAnswer(values, t)}>
+            <FileFields control={control} linkTtlDays={preview?.temporary_link_ttl_days} />
+          </ExpandRow>
+        </ol>
+      </Card>
+      <ExportResult
+        noWaves={noWaves}
+        preview={preview}
+        scope={values.scope}
+        waveId={values.wave_id}
+        pending={create.isPending}
+        error={rootError}
+        onTakeDraft={() => setValue("scope", "draft", { shouldDirty: true })}
+      />
+    </form>
   );
 }

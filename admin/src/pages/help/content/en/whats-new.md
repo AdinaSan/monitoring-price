@@ -9,6 +9,12 @@ Changes by date — newest first.
 - **A competitor with all its stores** is added in one form or from Excel; you see which store the operator visits.
 - **SKU sets** — KVI, SKVI, TOP, First Price in the directory, the file and baskets.
 - **Prices and sales in one file** for all baskets — from «Our stores».
+- **«Export» in three questions** — which collection, which prices, what goes into the file. The answers are already chosen, so a regular file takes one button. Details — [Manager](/help/manager).
+- **A simpler «SKU directory»** — search and category in view, the rest in «Filters»; press an item name to open it.
+- **«Parameters» in plain words** — sections by topic, one open at a time; «Save» appears only after you change a value.
+- **Calmer «Price index»** — the week and the basket on top, «Draft» and «Exact matches only» in «Filters», «Recalculate» in «⋯»; explanations under the «i» next to headings.
+- **Simpler «Photos»** — the collection and the store in view, basket, item and operator in «Filters»; «One item» shows its photos from every store side by side.
+- **«Metrics and formulas» in words** — each metric says what it shows; press a row for the formula and «Edit».
 - **Clearer widgets** — «What it’s for» and an example in the catalogue; chosen filters on the dashboard and the reason when there is no data.
 - **The superadmin approves a store in one step** — «Approve the store», even if they reviewed it themselves.
 - **Review in steps** — «Remarks», «Without remarks», «Result». One thing to do and one main button on the screen, with what is left next to it. Items that are not marked fold into one line, and if a store cannot be sent, the screen says why. Details — [Manager](/help/manager).

@@ -9,6 +9,12 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **Raqobatçi barça dökonlari bilan** bitta forma orqali yoki Exceldan qöşiladi; operator qaysi dökonga boriş körinadi.
 - **SKU töplamlari** — KVI, SKVI, TOP, First Price maʼlumotnomada, faylda va savatlarda.
 - **Narxlar va sotuvlar bitta faylda** barça savatlar uçun — «Bizning dökonlar»dan.
+- **«Eksport» uçta savolda** — qaysi yiğiş uçun, qaysi narxlar, faylda nima böladi. Javoblar oldindan tanlangan, oddiy fayl bitta tugma bilan tayyorlanadi. Batafsil — [Menejer](/help/manager).
+- **«SKU maʼlumotnomasi» soddaroq** — körinib turadigani qidiruv va kategoriya, qolgani «Filtrlar»da; tovar nomini bossangiz, kartoçkasi oçiladi.
+- **«Parametrlar» oddiy sözlar bilan** — mavzular böyiça bölimlar, bittasi oçiq; «Saqlaş» faqat qiymatni özgartirsangiz çiqadi.
+- **«Indekslar» soddaroq** — tepada hafta va savat, «Qoralama» va «Faqat aniq mosliklar» — «Filtrlar»da, «Qayta hisoblaş» — «⋯»da; izohlar — sarlavhalar yonidagi «i»da.
+- **«Rasmlar» soddaroq** — körinib turadigani yiğiş va dökon, savat, tovar va operator — «Filtrlar»da; «Bitta tovar» uning barça dökonlardagi rasmlarini yonma-yon körsatadi.
+- **«Metrikalar va formulalar» sözlar bilan** — har bir metrika nimani körsatişi yozilgan; formula, «Özgartiriş» va standartga qaytariş — satrni bosganda.
 - **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
 - **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
 - **Qadamma-qadam tekşiruv** — «Izohlar», «Izohsiz», «Yakun». Ekranda bitta iş va bitta asosiy tugma, yonida nima qolgani körinadi. Belgilanmagan tovarlar bitta qatorga yiğilgan, dökonni yuborib bölmasa — sababi yozilgan. Batafsil — [Menejer](/help/manager).

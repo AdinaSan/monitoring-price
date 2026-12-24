@@ -21,12 +21,12 @@ Har bir topşiriqni qölda yaratiş kerak emas. Savatni bir marta sozlab, uni ki
 
 Birinçi usuldan boşlang: savatda operatorlarni tanlang — dökonlar özi bölinadi. Qolganlari istisnolar uçun.
 
-| Usul                      | Qaçon kerak                                            | Qayerda                                                                        |
-| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                    |
-| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                    |
-| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş» |
-| **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Dökonlarni erkin tanlaş»                |
+| Usul                      | Qaçon kerak                                            | Qayerda                                                                                           |
+| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                                       |
+| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                                       |
+| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş»                    |
+| **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Operatorlar özlariga tayinlanmagan dökonlarni oliş mumkin» |
 
 Operatorlar bir neçta bölsa, dökon kimga beriladi:
 
@@ -77,7 +77,7 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Dökonni tasdiqla
 
 ## 5-qadam. Natijani köriş
 
-- [Indekslar](/indexes) — raqobatçilar böyiça PI. 0,91 — Korzinka 9% arzon. Odatda rasmiy PI körsatiladi, faqat tasdiqlangan dökonlar böyiça. Yiğiş tasdiqlanmagan bölsa, «Qoralama»ni yoqing.
+- [Indekslar](/indexes) — raqobatçilar böyiça PI. 0,91 — Korzinka 9% arzon. Odatda rasmiy PI körsatiladi, faqat tasdiqlangan dökonlar böyiça. Yiğiş tasdiqlanmagan bölsa, «Barça narxlar böyiça körsatiş»ni bosing.
 - [Eksport](/export) — formulalar va rasm havolalari bilan Excel.
 - [Boşqaruv paneli](/) → «Grafiklar va vidjetlar» → «Mening vidjetlarim» — qimmatlagan tovarlar, aksiyalar uluşi, operatorlar işi.
 
@@ -90,5 +90,5 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Dökonni tasdiqla
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi                                                 |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan                                          |
 | «Tasdiqlaşga yuboriş» tugmasi yöq | Sababi «Yakun» qadamida yozilgan: izohlar yoki operatordagi tovarlar qolgan                                                 |
-| PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                                                             |
+| PI böş                            | Yiğiş hali tasdiqlanmagan — «Barça narxlar böyiça körsatiş»                                                                 |
 | PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan                                                    |

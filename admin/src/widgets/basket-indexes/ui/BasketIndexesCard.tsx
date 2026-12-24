@@ -2,7 +2,7 @@ import { appIcons, Card, CardHeader, CardTitle, EmptyState, useIsMobile } from "
 import { useTranslation } from "react-i18next";
 import { SourceTag, useIndexLabels } from "@/entities/price-index";
 import type { BasketIndexes } from "@/shared/api";
-import { QueryErrorState, RowsSkeleton, TermHint, TurnoverHint } from "@/shared/ui";
+import { HeadingHint, QueryErrorState, RowsSkeleton, TurnoverHint } from "@/shared/ui";
 import { indexMatrix } from "../model/index-matrix";
 import { BasketIndexesCards } from "./BasketIndexesCards";
 import { BasketIndexesTable } from "./BasketIndexesTable";
@@ -49,8 +49,8 @@ export function BasketIndexesCard({
   return (
     <Card aria-labelledby="indexes-by-chain">
       <CardHeader>
-        <TermHint
-          term="pi"
+        <HeadingHint
+          title={t("hints.pi_title")}
           heading={
             <CardTitle id="indexes-by-chain">
               {data?.number
@@ -58,11 +58,13 @@ export function BasketIndexesCard({
                 : t("indexes.by_chain_title_empty")}
             </CardTitle>
           }
-        />
+        >
+          <p>{t("hints.pi_text")}</p>
+          <p>{t("indexes.by_chain_legend")}</p>
+        </HeadingHint>
         {draft ? <SourceTag kind="draft" /> : null}
       </CardHeader>
       {body}
-      <p className="text-label text-text-secondary">{t("indexes.by_chain_legend")}</p>
       <TurnoverHint />
     </Card>
   );

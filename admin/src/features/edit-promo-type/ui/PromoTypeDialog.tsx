@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import { useCreatePromoType, useUpdatePromoType } from "@/entities/system-setting";
 import { mapFormError, PROMO_INDEX_RULES, PROMO_INPUT_FIELDS, type PromoType } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { FormDialog } from "@/shared/ui";
+import { FormDialog, MoreFields } from "@/shared/ui";
 import {
   EMPTY_PROMO,
   PROMO_FIELDS,
@@ -42,8 +42,8 @@ interface PromoTypeDialogProps {
 }
 
 /**
- * Тип промо: названия RU/UZ/EN, правило учёта в индексе (с пояснением), механика N+M, поля ввода оператора,
- * видимость в Mini App. Код задаётся при создании и дальше не меняется.
+ * Тип промо: названия RU/UZ/EN, правило учёта в индексе (с пояснением), поля ввода оператора.
+ * Механика N+M, код и видимость нового типа — по ссылкам: нужны редко. Код потом не меняется.
  */
 export function PromoTypeDialog({ type, onClose }: PromoTypeDialogProps) {
   const { t } = useTranslation();
@@ -87,12 +87,29 @@ export function PromoTypeDialog({ type, onClose }: PromoTypeDialogProps) {
     onClose();
   });
 
+  const visibleField = (
+    <Controller
+      control={control}
+      name="is_visible"
+      render={({ field }) => (
+        <label className="flex min-h-tap items-center justify-between gap-3 text-body">
+          <span>
+            {t("promo_types.f_visible")}
+            <span className="block text-label text-text-secondary">
+              {t("promo_types.f_visible_hint")}
+            </span>
+          </span>
+          <Switch checked={field.value} onCheckedChange={field.onChange} />
+        </label>
+      )}
+    />
+  );
+
   return (
     <FormDialog
       open
       onOpenChange={(open) => !open && onClose()}
       title={type ? t("promo_types.edit_title") : t("promo_types.create_title")}
-      description={t("promo_types.dialog_description")}
       formId={FORM_ID}
       submitLabel={t("actions.save")}
       pending={pending}
@@ -105,15 +122,6 @@ export function PromoTypeDialog({ type, onClose }: PromoTypeDialogProps) {
         className="flex flex-col gap-4"
       >
         {rootError ? <Banner variant="error">{rootError}</Banner> : null}
-        {type ? null : (
-          <Field
-            label={t("promo_types.f_code")}
-            hint={t("promo_types.f_code_hint")}
-            error={errors.code?.message}
-          >
-            <Input autoComplete="off" autoCapitalize="none" {...register("code")} />
-          </Field>
-        )}
         <Field label={t("promo_types.f_name_ru")} error={errors.name_ru?.message}>
           <Input autoComplete="off" {...register("name_ru")} />
         </Field>
@@ -140,15 +148,21 @@ export function PromoTypeDialog({ type, onClose }: PromoTypeDialogProps) {
             )}
           />
         </fieldset>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label={t("promo_types.f_paid_qty")} error={errors.paid_qty?.message}>
-            <Input inputMode="numeric" autoComplete="off" {...register("paid_qty")} />
-          </Field>
-          <Field label={t("promo_types.f_free_qty")} error={errors.free_qty?.message}>
-            <Input inputMode="numeric" autoComplete="off" {...register("free_qty")} />
-          </Field>
-        </div>
-        <p className="-mt-2 text-label text-text-secondary">{t("promo_types.bundle_hint")}</p>
+        <MoreFields
+          label={t("promo_types.bundle_link")}
+          filled={Boolean(type?.paid_qty)}
+          invalid={Boolean(errors.paid_qty ?? errors.free_qty)}
+        >
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t("promo_types.f_paid_qty")} error={errors.paid_qty?.message}>
+              <Input inputMode="numeric" autoComplete="off" {...register("paid_qty")} />
+            </Field>
+            <Field label={t("promo_types.f_free_qty")} error={errors.free_qty?.message}>
+              <Input inputMode="numeric" autoComplete="off" {...register("free_qty")} />
+            </Field>
+          </div>
+          <p className="-mt-2 text-label text-text-secondary">{t("promo_types.bundle_hint")}</p>
+        </MoreFields>
         <fieldset className="flex flex-col gap-2">
           <legend className="text-label text-text-secondary">
             {t("promo_types.f_input_fields")}
@@ -176,21 +190,20 @@ export function PromoTypeDialog({ type, onClose }: PromoTypeDialogProps) {
             )}
           />
         </fieldset>
-        <Controller
-          control={control}
-          name="is_visible"
-          render={({ field }) => (
-            <label className="flex min-h-tap items-center justify-between gap-3 text-body">
-              <span>
-                {t("promo_types.f_visible")}
-                <span className="block text-label text-text-secondary">
-                  {t("promo_types.f_visible_hint")}
-                </span>
-              </span>
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
-            </label>
-          )}
-        />
+        {type ? (
+          visibleField
+        ) : (
+          <MoreFields label={t("promo_types.more")} filled={false} invalid={Boolean(errors.code)}>
+            <Field
+              label={t("promo_types.f_code")}
+              hint={t("promo_types.f_code_hint")}
+              error={errors.code?.message}
+            >
+              <Input autoComplete="off" autoCapitalize="none" {...register("code")} />
+            </Field>
+            {visibleField}
+          </MoreFields>
+        )}
       </form>
     </FormDialog>
   );

@@ -54,6 +54,16 @@ Click an item (on a card — «Details») to see its history and competitors' pr
 
 After a store is sent for approval, its prices cannot be changed, and «Next store» opens the next one that needs work. The collection, store and step are kept in the page address, so you can send the link to a colleague. If a colleague changes an item at the same time, the system shows the current version.
 
+## Export to Excel
+
+[Export](/export) asks three things, and each already has an answer. For a regular file just press «Create the file».
+
+1. «Which collection» — the latest one is already chosen.
+2. «Which prices» — «Approved only» or «All entered — a draft», and the region.
+3. «What goes into the file» — the «Details» and «Summary» sheets and how photos open: with admin sign-in or by temporary links.
+
+«Result» shows how many stores go into the file. If none is approved yet, you can export a draft or open «Review» right there. The finished file appears in «Export history»: «Download», and temporary photo links can be revoked with «Revoke links».
+
 ## Price index and widgets
 
 The PI against competitors is on the [Price index](/indexes) screen. In the «Charts and widgets» section of the [dashboard](/) you can build your own widgets: collection progress, operator ranking and input quality, products that got more expensive. Details — [Price index and widgets](/help/indexes).

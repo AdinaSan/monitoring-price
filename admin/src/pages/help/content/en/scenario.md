@@ -21,12 +21,12 @@ You do not create every task by hand. Set up the basket once and choose who coll
 
 Start with the first way: choose operators in the basket and the stores are split automatically. The others are for exceptions.
 
-| Way                          | When                                                  | Where                                                                             |
-| ---------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Who checks» → «Edit»                               |
-| **Assign a market**          | The operator always visits this store                 | Operator profile → «Permanent markets» → «Assign a market»                        |
-| **Assign to the collection** | One-off replacement: sick leave, holiday, a new store | Operator profile → «One-time collection assignments» → «Assign to the collection» |
-| **Operators choose**         | Many stores and you do not want to assign them        | [Parameters](/settings/parameters) → «Free store choice»                          |
+| Way                          | When                                                  | Where                                                                                 |
+| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Basket operators**         | The usual case: these people collect the basket       | [Basket](/settings/baskets) → «Who checks» → «Edit»                                   |
+| **Assign a market**          | The operator always visits this store                 | Operator profile → «Permanent markets» → «Assign a market»                            |
+| **Assign to the collection** | One-off replacement: sick leave, holiday, a new store | Operator profile → «One-time collection assignments» → «Assign to the collection»     |
+| **Operators choose**         | Many stores and you do not want to assign them        | [Parameters](/settings/parameters) → «Operators can take stores not assigned to them» |
 
 Who gets a store when there are several operators:
 
@@ -77,7 +77,7 @@ The approver opens the store from «Waiting for approval» and clicks «Approve 
 
 ## Step 5. See the result
 
-- [Price index](/indexes) — PI by competitor. 0.91 means Korzinka is 9% cheaper. The official PI is shown by default, over approved stores only. Until the collection is approved, turn on «Draft».
+- [Price index](/indexes) — PI by competitor. 0.91 means Korzinka is 9% cheaper. The official PI is shown by default, over approved stores only. Until the collection is approved, press «Show with every price».
 - [Export](/export) — Excel with formulas and photo links.
 - [Dashboard](/) → «Charts and widgets» → «My widgets» — products that got more expensive, promo share, operator work.
 
@@ -90,5 +90,5 @@ The approver opens the store from «Waiting for approval» and clicks «Approve 
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                                    |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them               |
 | There is no «Send for approval» button                | The «Result» step says why: remarks or items with the operator are left                                          |
-| PI is empty                                           | The collection is not approved yet — turn on «Draft»                                                             |
+| PI is empty                                           | The collection is not approved yet — «Show with every price»                                                     |
 | PI has fewer products than the basket                 | Products not found at the competitor are not counted. See «N of M found» next to it                              |

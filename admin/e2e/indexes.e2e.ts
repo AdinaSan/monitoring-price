@@ -17,13 +17,13 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await expect(
       page.getByRole("heading", { name: t("indexes.by_chain_title", { number: 49 }) }),
     ).toBeVisible();
-    await expect(page.getByText(t("indexes.unapproved_title"))).toBeVisible();
+    await expect(page.getByRole("button", { name: t("indexes.show_draft") })).toBeVisible();
     await expect(page.getByText(t("indexes.tag_imported")).first()).toBeVisible();
 
     await page.getByRole("button", { name: t("indexes.show_draft") }).click();
     await expect(page).toHaveURL(/draft=1/);
     await expect(page.getByText(t("indexes.tag_draft")).first()).toBeVisible();
-    await expect(page.getByText(t("indexes.unapproved_title"))).toHaveCount(0);
+    await expect(page.getByRole("button", { name: t("indexes.show_draft") })).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: new RegExp(t("indexes.top_title")) }),
     ).toBeVisible();
@@ -38,7 +38,11 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await expect(page.getByText(t("indexes.pi_median_total"), { exact: true })).toBeVisible();
 
     await page.getByRole("tab", { name: t("indexes.tab_competitors") }).click();
-    await page.getByRole("button", { name: t("indexes.recalc") }).click();
+    await page.getByRole("button", { name: t("indexes.more_actions") }).click();
+    await page
+      .getByRole("menuitem", { name: t("indexes.recalc") })
+      .or(page.getByRole("dialog").getByRole("button", { name: t("indexes.recalc") }))
+      .click();
     await page
       .getByRole("alertdialog")
       .getByRole("button", { name: t("indexes.recalc") })
@@ -52,7 +56,9 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await expect(page.getByRole("heading", { name: t("indexes.history_title") })).toBeVisible();
     await expect(page.getByText("KVI 16.11.2026.xlsx").first()).toBeVisible();
     await expect(page.getByRole("link", { name: t("indexes.history_upload") })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: t("indexes.recalc") })).toHaveCount(0);
+    await page.goto("/indexes");
+    await expect(page.getByRole("tab", { name: t("indexes.tab_competitors") })).toBeVisible();
+    await expect(page.getByRole("button", { name: t("indexes.more_actions") })).toHaveCount(0);
   });
 
   test("загрузка прошлой волны: файл → отчёт → применение → в списке; удаление", async ({
@@ -101,16 +107,33 @@ test.describe("Индексы (AD-11.01–11.03)", () => {
     await page.getByRole("button", { name: t("hints.how_title") }).click();
     await expect(page.getByText(t("hints.how_volume"))).toBeVisible();
 
-    await page
-      .getByRole("button", { name: t("hints.open", { term: t("hints.draft_title") }) })
-      .click();
-    await expect(page.getByRole("dialog").getByText(t("hints.draft_text"))).toBeVisible();
+    await page.getByRole("button", { name: t("hints.pi_title"), exact: true }).click();
+    await expect(page.getByRole("dialog").getByText(t("indexes.by_chain_legend"))).toBeVisible();
     await page.keyboard.press("Escape");
 
     const chain = page.getByRole("link", { name: "Сеть А", exact: true }).first();
     await chain.click();
     await expect(page).toHaveURL(/\/settings\/competitors\?/);
     await expect(page.getByRole("button", { name: /^Сеть А/, expanded: true })).toBeVisible();
+  });
+
+  test("«Фильтры»: черновик виден меткой и снимается; список товаров раскрывается целиком", async ({
+    page,
+    isMobile,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/indexes");
+    await page.getByRole("button", { name: t("filters.open"), exact: true }).click();
+    await page.getByRole("checkbox", { name: t("indexes.only_draft") }).click();
+    if (isMobile) await page.getByRole("button", { name: t("filters.done"), exact: true }).click();
+    await expect(page).toHaveURL(/draft=1/);
+    await page
+      .getByRole("button", { name: t("filters.remove", { name: t("indexes.only_draft") }) })
+      .click();
+    await expect(page).not.toHaveURL(/draft=1/);
+
+    await page.getByRole("button", { name: t("indexes.top_show_all", { n: 15 }) }).click();
+    await expect(page.getByRole("button", { name: t("indexes.top_show_less") })).toBeVisible();
   });
 
   test("менеджеру в подсказке о вкладе — только инструкция, без настроек", async ({ page }) => {
