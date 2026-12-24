@@ -34,7 +34,7 @@ Qidiruv, «Barçasi», «Belgilanmagan», «Diqqat», «Qayta işlaşda» filtrl
 ![Tovar kartoçkasi](/help/img/uz/operator-3-card.webp)
 
 1. «Mavjudligi»: «Bor», «Mavjud emas» yoki «Analog».
-2. «Javondagi narx» va «Odatiy narx». Javonda arzonroq bölsa, tizim aksiya ekanini özi tuşunadi.
+2. «Javondagi narx» — yorliqdagi narx. Mahsulot aksiyada bölsa, 6-bölimga qarang.
 3. «Nimani qidiriş» — kategoriya menejerining körsatmasi.
 4. Izoh va rasm — ixtiyoriy.
 5. «Keyingi SKU» — keyingi qatorga. Hammasi özi saqlanadi («Avtomatik saqlandi»).
@@ -47,7 +47,7 @@ Bizning tovar yöq, lekin öxşaşi bor bölsa — «Analog» ni tanlang va bren
 
 ## 6. Aksiya
 
-«Yorliqda aksiya bor» ni bosing, mexanikani tanlang va bölsa, yorliqdagi muddatni kiriting.
+«Mahsulot aksiyadami? Aksiyasiz narxni kiriting» ni bosing. «Aksiyasiz narx» ga yorliqdagi eski, çizilgan narxni yozing; bölmasa, böş qoldiring. Mexanikani tanlang. «Aksiya muddati» raqamlar bilan kiritiladi: 3112 deb yozsangiz 31.12 böladi, yilni yozmasa ham böladi.
 
 ![Aksiya](/help/img/uz/operator-5-promo.webp)
 

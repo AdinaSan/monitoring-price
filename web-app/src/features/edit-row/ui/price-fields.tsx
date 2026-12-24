@@ -16,7 +16,7 @@ export interface PriceFieldsProps {
 }
 
 /**
- * Цена на полке и регулярная. Под ценой на полке — отклонение от прошлой (жёлтым при предупреждении),
+ * Цена на полке (цена без акции — в блоке акции, `PromoFields`). Под ценой на полке — отклонение от прошлой (жёлтым при предупреждении),
  * у аналога — пересчёт на нашу фасовку («900 г за 29 900 → 33 222 сум за 1 кг»).
  */
 export function PriceFields({ editor, row }: PriceFieldsProps) {
@@ -60,7 +60,6 @@ export function PriceFields({ editor, row }: PriceFieldsProps) {
           </>
         }
       />
-      <PriceInputField editor={editor} name="regularPrice" label={t("sku.regular")} />
     </div>
   );
 }

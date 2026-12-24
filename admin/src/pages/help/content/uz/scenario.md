@@ -23,7 +23,7 @@ Birinçi usuldan boşlang: savatda operatorlarni tanlang — dökonlar özi böl
 
 | Usul                      | Qaçon kerak                                            | Qayerda                                                                        |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»   |
+| **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                    |
 | **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                    |
 | **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş» |
 | **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Dökonlarni erkin tanlaş»                |
@@ -84,12 +84,12 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bo
 
 ## Agar nimadir mos kelmasa
 
-| Savol                             | Sababi                                                                               |
-| --------------------------------- | ------------------------------------------------------------------------------------ |
+| Savol                             | Sababi                                                                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Yiğiş yaratilmadi                 | Savat qoralama yoki nimadir yetişmaydi. Savat sahifasida nimaligi yozilgan: tovarlar, raqobatçilar, dökonlar yoki muddatlar |
-| Yiğişga vaqt yetmayapti           | Savat sahifasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»             |
-| Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi          |
-| Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan   |
-| «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar |
-| PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                      |
-| PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan             |
+| Yiğişga vaqt yetmayapti           | Savat sahifasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»                                                    |
+| Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi                                                 |
+| Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan                                          |
+| «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar                                        |
+| PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                                                             |
+| PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan                                                    |

@@ -34,7 +34,7 @@ Search by name or SAP code and filters «All», «Not marked», «Attention», �
 ![Product card](/help/img/en/operator-3-card.webp)
 
 1. «Availability»: «In stock», «Out of stock» or «Substitute».
-2. «Shelf price» and «Regular price». If the shelf price is lower, the system detects a promotion.
+2. «Shelf price» — the price from the tag. If the product is on promo, see section 6.
 3. «What to look for» — a hint from the category manager.
 4. Comment and photo — optional.
 5. «Next SKU» — to the next row. Everything saves automatically.
@@ -47,7 +47,7 @@ If our product is missing but a similar one is on the shelf — choose «Substit
 
 ## 6. Promotion
 
-Tap «Promo on the tag», choose the mechanic and, if shown, the end date from the tag.
+Tap «On promo? Add the price without promo». Enter «Price without promo» — the old, crossed-out price on the tag; leave it empty if there is none. Choose the mechanic. «Promo until» is typed in digits: type 3112 to get 31.12, the year can be left out.
 
 ![Promotion](/help/img/en/operator-5-promo.webp)
 

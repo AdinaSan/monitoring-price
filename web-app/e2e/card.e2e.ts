@@ -83,11 +83,16 @@ test.describe("Карточка SKU", () => {
     await expect(page.getByRole("alert")).toHaveCount(0);
   });
 
-  test("промо: цена ниже регулярной открывает механику и считает скидку", async ({ page }) => {
+  test("промо: цена без акции открывается по ссылке, считается скидка, дата вводится цифрами", async ({
+    page,
+  }) => {
     await openCard(page, notMarkedRow);
     const promoPrice =
       Math.round((previous * PROMO_PRICE_FACTOR) / PRICE_ROUNDING) * PRICE_ROUNDING;
-    await page.getByRole("textbox", { name: t("sku.regular") }).fill(String(previous));
+    // Пока акции нет, поля цены без акции на экране нет — только ссылка.
+    await expect(page.getByRole("textbox", { name: t("app.card.regular_label") })).toHaveCount(0);
+    await page.getByRole("button", { name: t("app.card.promo_open") }).click();
+    await page.getByRole("textbox", { name: t("app.card.regular_label") }).fill(String(previous));
     await shelfPriceInput(page).fill(String(promoPrice));
 
     await expect(
@@ -101,6 +106,15 @@ test.describe("Карточка SKU", () => {
       .click();
     await page.getByRole("textbox", { name: t("promo.m_card") }).fill(CARD_PRICE);
     await page.getByRole("textbox", { name: t("promo.m_card") }).blur();
+
+    const until = page.getByRole("textbox", { name: t("app.card.promo_until") });
+    await until.fill("3102");
+    await until.blur();
+    await expect(page.getByText(t("app.card.errors.promo_until_invalid"))).toBeVisible();
+    await until.fill("31122027");
+    await until.blur();
+    await expect(until).toHaveValue("31.12.2027");
+    await expect(page.getByText(t("app.card.errors.promo_until_invalid"))).toHaveCount(0);
 
     await expect(page.getByText(t("sku.promo"), { exact: true })).toBeVisible();
     await expect(page.getByRole("alert")).toHaveCount(0);

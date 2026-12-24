@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Button, ChoiceGroup, ResponsiveDatePicker, type ChoiceOption } from "@pm/ui";
+import { Button, ChoiceGroup, type ChoiceOption } from "@pm/ui";
 import { promoTypeName, usePromoTypes } from "@/entities/promo-type";
 import { useLocale } from "@/shared/i18n/use-locale";
-import { parseIsoDate, toIsoDate } from "../model/date-input";
 import { toAmount } from "../model/price-input";
 import type { RowEditor } from "../model/use-row-editor";
 import { PriceInputField } from "./price-input-field";
+import { PromoUntilField } from "./promo-until-field";
 
 /** Значение «без механики» в списке (у API — `type_id: null`). */
 const NO_MECHANIC = "none";
@@ -23,10 +23,10 @@ export interface PromoFieldsProps {
 }
 
 /**
- * Промо с ценника (макет CardPromo, WA-4.03): открывается само, когда цена на полке ниже регулярной
- * или механика уже выбрана, иначе — по кнопке «Акция на ценнике». Механика — из типов промо,
- * скидка считается сама, «Акция до» — календарь (на телефоне шторка), цена по карте — если механика
- * её просит (Q-44).
+ * Промо с ценника (макет CardPromo, WA-4.03): свёрнуто в одну строку-ссылку, чтобы не занимать место;
+ * раскрывается по нажатию или само, если цена без акции, механика или дата уже внесены. Внутри — цена
+ * без акции (зачёркнутая на ценнике), механика из типов промо, скидка (считается сама), цена по карте,
+ * если механика её просит (Q-44), и «Акция до» ручным вводом.
  */
 export function PromoFields({ editor }: PromoFieldsProps) {
   const { t } = useTranslation();
@@ -37,10 +37,12 @@ export function PromoFields({ editor }: PromoFieldsProps) {
   const shelf = toAmount(form.watch("shelfPrice"));
   const regular = toAmount(form.watch("regularPrice"));
   const typeId = form.watch("promoTypeId");
+  const until = form.watch("promoUntil");
   const byPrices = shelf !== null && regular !== null && shelf < regular;
+  const filled = regular !== null || typeId !== "" || until !== "";
   const selected = types.data?.find((type) => type.id === typeId);
 
-  if (!byPrices && typeId === "" && !opened) {
+  if (!filled && !opened) {
     return editor.readOnly ? null : (
       <Button variant="link" className="self-start" onClick={() => setOpened(true)}>
         {t("app.card.promo_open")}
@@ -55,6 +57,7 @@ export function PromoFields({ editor }: PromoFieldsProps) {
 
   return (
     <div className="flex flex-col gap-2">
+      <PriceInputField editor={editor} name="regularPrice" label={t("app.card.regular_label")} />
       <span className="text-label text-text-secondary">{t("promo.mech")}</span>
       <Controller
         control={form.control}
@@ -84,21 +87,15 @@ export function PromoFields({ editor }: PromoFieldsProps) {
         control={form.control}
         name="promoUntil"
         render={({ field }) => (
-          <div className="flex flex-col gap-1">
-            <span className="text-label text-text-secondary">{t("app.card.promo_until")}</span>
-            <ResponsiveDatePicker
-              locale={locale}
-              title={t("app.card.promo_until")}
-              placeholder={t("app.card.promo_until_placeholder")}
-              value={parseIsoDate(field.value)}
-              disabled={editor.readOnly}
-              onChange={(date) => {
-                field.onChange(date ? toIsoDate(date) : "");
-                editor.flush();
-              }}
-            />
-            <span className="text-label text-text-secondary">{t("app.card.promo_until_hint")}</span>
-          </div>
+          <PromoUntilField
+            key={field.value}
+            value={field.value}
+            disabled={editor.readOnly}
+            onCommit={(iso) => {
+              field.onChange(iso);
+              editor.flush();
+            }}
+          />
         )}
       />
     </div>
