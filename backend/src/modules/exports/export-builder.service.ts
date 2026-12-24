@@ -9,6 +9,9 @@ import { isOfficial, PiSourceRepository } from '../pi/pi-source.repository';
 import { assembleExport } from './domain/assemble';
 import type { DetailNote } from './domain/details';
 import { buildDetailsSheet, buildSummarySheet } from './domain/extra-sheets';
+import { AppConfigService } from '../../config/app-config.service';
+import { formatLocalDate } from '../waves/schedule/local-date';
+import { localDateOf } from '../waves/schedule/time-zone';
 import { buildMainSheet } from './domain/main-sheet';
 import { ExportParamsSchema } from './dto/export.dto';
 import {
@@ -48,6 +51,7 @@ export class ExportBuilder {
     private readonly photos: PhotosRepository,
     private readonly links: ExportPhotoLinksService,
     private readonly writer: WorkbookWriter,
+    private readonly config: AppConfigService,
   ) {}
 
   async build(job: ExportJobRecord): Promise<BuiltExport> {
@@ -110,9 +114,14 @@ export class ExportBuilder {
       ...(params.include_details ? [buildDetailsSheet(data)] : []),
       ...(params.include_summary ? [buildSummarySheet(data)] : []),
     ];
+    // Сбор в имени файла — корзина и день старта; неделя — для отчётов (Q-61). Два сбора одной
+    // недели дают разные имена.
     const week = String(wave.number).padStart(2, '0');
+    const startDate = formatLocalDate(
+      localDateOf(wave.startsAt, this.config.get('APP_TZ')),
+    );
     return {
-      fileName: `${wave.basketCode}_${String(wave.isoYear)}-W${week}${job.isDraft ? '_draft' : ''}.xlsx`,
+      fileName: `${wave.basketCode}_${startDate}_W${week}${job.isDraft ? '_draft' : ''}.xlsx`,
       file: await this.writer.write(sheets),
     };
   }

@@ -71,7 +71,7 @@ export const uz: AppMessages = {
       "Dökon band: {{name}} · {{total}} tadan {{done}} tasi yiğildi. U davom ettirmasa, dökon {{time}} dan keyin böşaydi. Uning har qanday harakati band qilişni uzaytiradi.",
     busy_other: "Boşqa dökonni tanlaş",
     not_available: "Bu topşiriq sizga mavjud emas. Röyxat yangilandi.",
-    wave_closed: "Davr yopilgan, dökonni olib bölmaydi. Röyxat yangilandi.",
+    wave_closed: "Yiğiş yopilgan, dökonni olib bölmaydi. Röyxat yangilandi.",
   },
   release: {
     title: "Dökonni hozir böşatasizmi?",
@@ -94,7 +94,6 @@ export const uz: AppMessages = {
   },
   summary: {
     title: "Yiğiş yakunlandi",
-    wave: "Davr {{number}}",
     time: "Dökonda bölgan vaqt",
     released_title: "Dökon böşatildi",
     released_text: "Hisobot bot çatiga yuborildi. Keyingi topşiriqni olişingiz mumkin.",
@@ -198,7 +197,7 @@ export const uz: AppMessages = {
     promo_until: "Aksiya muddati (yorliqdan)",
     promo_until_placeholder: "Körsatilgan bölsa, sanani tanlang",
     promo_until_hint:
-      "Ixtiyoriy. Yorliqda sana bölmasa, aksiya davrini ofis davrlar böyiça köradi.",
+      "Ixtiyoriy. Yorliqda sana bölmasa, aksiya davrini ofis yiğişlar böyiça köradi.",
     errors: {
       availability_required: "Mavjudligini tanlang: «Bor» yoki «Mavjud emas»",
       shelf_required: "Javondagi narxni kiriting yoki «Mavjud emas»ni belgilang",

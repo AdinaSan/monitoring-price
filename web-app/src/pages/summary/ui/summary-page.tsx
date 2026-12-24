@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
+import { usePeriodFormatter } from "@/shared/i18n/use-locale";
 import { Banner, Button, GroupList, GroupListItem, Icon, appIcons } from "@pm/ui";
 import { ROUTES, paths } from "@/app/routes";
 import { useTaskRows } from "@/entities/sku";
@@ -15,6 +16,7 @@ import { TopBar } from "@/widgets/top-bar";
  */
 export function SummaryPage() {
   const { t } = useTranslation();
+  const formatPeriod = usePeriodFormatter();
   const { taskId = "" } = useParams();
   const summary = useFinishSummary(taskId);
   const task = useTaskRows(taskId).data?.task;
@@ -26,7 +28,7 @@ export function SummaryPage() {
     ? [
         storeLabel(task.store),
         task.basket.code,
-        t("app.summary.wave", { number: task.wave.number }),
+        formatPeriod(task.wave.starts_at, task.wave.ends_at),
       ]
     : [];
 

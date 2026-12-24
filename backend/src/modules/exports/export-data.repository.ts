@@ -18,12 +18,13 @@ import {
 } from '../../database/schema';
 import type { BasketSku } from './domain/assemble';
 
-/** Волна выгрузки: корзина и номер для названия файла. */
+/** Волна (сбор) выгрузки: корзина, дата старта и неделя для названия файла. */
 export interface ExportWave {
   id: string;
   basketCode: string;
   isoYear: number;
   number: number;
+  startsAt: Date;
   versionId: string;
 }
 
@@ -52,6 +53,7 @@ export class ExportDataRepository {
         basketCode: baskets.code,
         isoYear: waves.isoYear,
         number: waves.number,
+        startsAt: waves.startsAt,
         versionId: waves.basketVersionId,
       })
       .from(waves)

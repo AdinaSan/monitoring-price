@@ -24,7 +24,7 @@ async def test_delivers_and_acks() -> None:
     args = h.bot.send_message.await_args
     assert args is not None
     assert args.args[0] == CHAT_ID
-    assert "Новое задание на волну 51:" in args.args[1]
+    assert "Новое задание:" in args.args[1]
     assert await h.pending() == 0
     assert await h.store.is_done("e1")
     assert await h.dead() == []

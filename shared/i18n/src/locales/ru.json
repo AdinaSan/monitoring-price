@@ -3,7 +3,7 @@
     "monitoring": "Мониторинг цен",
     "store": "Маркет",
     "basket": "Корзина",
-    "wave": "Волна",
+    "wave": "Сбор",
     "dashboard": "Дашборд",
     "review": "Проверка",
     "photos": "Фото",
@@ -46,7 +46,7 @@
   "dashboard": {
     "today": "Сегодня",
     "by_days": "Дни",
-    "collect_by_day": "Сбор по дням волны"
+    "collect_by_day": "Сбор по дням"
   },
   "status": {
     "available": "Свободен",

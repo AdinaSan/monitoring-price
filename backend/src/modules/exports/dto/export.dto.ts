@@ -86,7 +86,7 @@ export const ExportJobSchema = z
     }),
     file_name: z.string().nullable().meta({
       description: 'Имя файла; null — ещё не готов.',
-      example: 'KVI_2026-W51.xlsx',
+      example: 'KVI_2026-12-14_W51.xlsx',
     }),
     error_message: z.string().nullable().meta({
       description: 'Технический текст ошибки для `failed` (для поддержки).',

@@ -158,7 +158,7 @@ async def test_never_fetched_falls_back_to_builtin_then_recovers() -> None:
 
     builtin = await store.get(TemplateEvent.NEW_TASK)
     assert builtin is not None
-    assert builtin.body["ru"].startswith("Новое задание на волну {{wave}}")
+    assert builtin.body["ru"].startswith("Новое задание:\n{{stores}}")
     assert builtin.is_enabled
 
     clock.now = 30

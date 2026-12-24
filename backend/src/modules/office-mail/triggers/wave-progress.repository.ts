@@ -45,7 +45,12 @@ export class WaveProgressRepository {
 
   async describe(waveId: string, regionId: string) {
     const [wave] = await this.db
-      .select({ number: waves.number, basket: baskets.code })
+      .select({
+        number: waves.number,
+        basket: baskets.code,
+        startsAt: waves.startsAt,
+        endsAt: waves.endsAt,
+      })
       .from(waves)
       .innerJoin(baskets, eq(baskets.id, waves.basketId))
       .where(eq(waves.id, waveId));

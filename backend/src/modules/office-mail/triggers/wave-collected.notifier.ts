@@ -10,6 +10,8 @@ import {
   type DomainEvent,
   DomainEventType,
 } from '../../../common/events/domain-events';
+import { AppConfigService } from '../../../config/app-config.service';
+import { collectionPeriod } from '../../waves/schedule/collection-period';
 import { AdminLinks } from '../admin-links';
 import { ADMIN_PATHS } from '../office-mail.constants';
 import { OfficeMailEnqueuer } from '../office-mail.enqueuer';
@@ -23,7 +25,7 @@ const DONE_STATUSES: ReadonlySet<MarketStatus> = new Set([
 ]);
 
 /**
- * Письмо «волна собрана» (BE-4.11): когда в регионе не осталось маркетов «Не начат»,
+ * Письмо «все маркеты сбора собраны» (BE-4.11; сбор в письме — корзина и даты, Q-61): когда в регионе не осталось маркетов «Не начат»,
  * «В работе», «На доработке», письмо уходит офису этого региона — один раз на волну и регион.
  */
 @Injectable()
@@ -36,6 +38,7 @@ export class WaveCollectedNotifier implements OnModuleInit, OnModuleDestroy {
     private readonly waves: WaveProgressRepository,
     private readonly mail: OfficeMailEnqueuer,
     private readonly links: AdminLinks,
+    private readonly config: AppConfigService,
   ) {}
 
   onModuleInit(): void {
@@ -73,6 +76,12 @@ export class WaveCollectedNotifier implements OnModuleInit, OnModuleDestroy {
       objectKey: `${waveId}:${regionId}`,
       values: (locale) => ({
         wave: String(wave.number),
+        period: collectionPeriod(
+          wave.startsAt,
+          wave.endsAt,
+          locale,
+          this.config.get('APP_TZ'),
+        ),
         basket: wave.basket,
         region: wave.region[locale],
         collected: String(progress.collected),

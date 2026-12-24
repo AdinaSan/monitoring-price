@@ -15,9 +15,9 @@ export const CORE_PARAMETER_METADATA = {
       en: 'Price deviation threshold',
     },
     {
-      ru: 'Если цена отличается от прошлой волны больше чем на этот процент, оператор видит «Внимание» (ТЗ §4, §5).',
-      uz: 'Narx oldingi tölqindan bu foizdan köproq farq qilsa, operator «Diqqat» belgisini köradi (TZ §4, §5).',
-      en: 'If the price differs from the previous wave by more than this percentage, the operator sees “Attention” (spec §4, §5).',
+      ru: 'Если цена отличается от прошлого сбора больше чем на этот процент, оператор видит «Внимание» (ТЗ §4, §5).',
+      uz: 'Narx oldingi yiğişdan bu foizdan köproq farq qilsa, operator «Diqqat» belgisini köradi (TZ §4, §5).',
+      en: 'If the price differs from the previous collection by more than this percentage, the operator sees “Attention” (spec §4, §5).',
     },
     { unit: Percent, min: 1, max: 1000 },
   ),

@@ -30,9 +30,9 @@ export const FIELD_DESCRIPTIONS: Readonly<Record<FormulaField, LocalizedName>> =
       en: 'Competitor regular price without promotion, if entered, UZS',
     },
     [FormulaField.SalesQty]: {
-      ru: 'Объём продаж SKU по сети за 10 дней до волны, шт',
-      uz: 'Davrdan oldingi 10 kunda tarmoq böyiça SKU savdosi, dona',
-      en: 'SKU sales across the chain over 10 days before the wave, pcs',
+      ru: 'Объём продаж SKU по сети за 10 дней до сбора, шт',
+      uz: 'Yiğişdan oldingi 10 kunda tarmoq böyiça SKU savdosi, dona',
+      en: 'SKU sales across the chain over 10 days before the collection, pcs',
     },
     [FormulaField.MarketMedian]: {
       ru: 'Медиана рынка по SKU (метрика market_median), сум',

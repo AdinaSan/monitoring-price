@@ -68,10 +68,10 @@ export const ERROR_MESSAGES_UZ: Record<ErrorCode, string> = {
   BASKET_CODE_TAKEN: 'Bunday kodli savat allaqaçon mavjud.',
   BASKET_ARCHIVED: 'Savat arxivda. Avval uni tiklang.',
   BASKET_NO_ACTIVE_VERSION:
-    'Savatning faol versiyasi yöq — tölqin yaratib bölmaydi.',
+    'Savatning faol versiyasi yöq — yiğişni boşlab bölmaydi.',
   BASKET_NOTHING_TO_COLLECT:
     'Yiğadigan narsa yöq: savatga raqobatçilarining dökonlari biriktirilmagan.',
-  WAVE_CLOSED: 'Tölqin allaqaçon yopilgan.',
+  WAVE_CLOSED: 'Yiğiş allaqaçon yopilgan.',
   TASK_ASSIGNMENT_CONFLICT:
     'Tayinlovni özgartirib bölmaydi: market allaqaçon işda yoki yiğilgan.',
   QUEUE_JOB_NOT_FAILED:

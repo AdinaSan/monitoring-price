@@ -66,10 +66,10 @@ export const ERROR_MESSAGES_RU: Record<ErrorCode, string> = {
   BASKET_CODE_TAKEN: 'Корзина с таким кодом уже есть.',
   BASKET_ARCHIVED: 'Корзина в архиве. Сначала восстановите её.',
   BASKET_NO_ACTIVE_VERSION:
-    'У корзины нет активной версии — волну создать нельзя.',
+    'У корзины нет активной версии — сбор запустить нельзя.',
   BASKET_NOTHING_TO_COLLECT:
     'Собирать нечего: к корзине не привязаны маркеты её конкурентов.',
-  WAVE_CLOSED: 'Волна уже закрыта.',
+  WAVE_CLOSED: 'Сбор уже закрыт.',
   TASK_ASSIGNMENT_CONFLICT:
     'Назначение изменить нельзя: маркет уже взят в работу или собран.',
   QUEUE_JOB_NOT_FAILED: 'Повторить можно только задачу с ошибкой.',

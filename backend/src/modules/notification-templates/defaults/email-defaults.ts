@@ -26,6 +26,7 @@ export const EMAIL_DEFAULTS: readonly TemplateDefault[] = [
     event: NotificationEvent.WaveCollected,
     variables: [
       'wave',
+      'period',
       'basket',
       'region',
       'collected',
@@ -33,14 +34,14 @@ export const EMAIL_DEFAULTS: readonly TemplateDefault[] = [
       'link',
     ],
     subject: {
-      ru: 'Волна {{wave}} · {{basket}} собрана — {{region}}',
-      uz: '{{wave}}-davr · {{basket}} yiğildi — {{region}}',
-      en: 'Wave {{wave}} · {{basket}} collected — {{region}}',
+      ru: '{{basket}} · {{period}}: все маркеты собраны — {{region}}',
+      uz: '{{basket}} · {{period}}: barça dökonlar yiğildi — {{region}}',
+      en: '{{basket}} · {{period}}: all stores collected — {{region}}',
     },
     body: {
-      ru: 'Волна {{wave}} корзины {{basket}} в регионе «{{region}}» собрана.\nСобрано маркетов: {{collected}}, не собрано: {{not_collected}}.\n\nОткрыть проверку: {{link}}',
-      uz: '«{{region}}» hududida {{basket}} savatining {{wave}}-davri yiğildi.\nYiğilgan dökonlar: {{collected}}, yiğilmagan: {{not_collected}}.\n\nTekşiruvni oçiş: {{link}}',
-      en: 'Wave {{wave}} of basket {{basket}} in “{{region}}” is collected.\nStores collected: {{collected}}, not collected: {{not_collected}}.\n\nOpen review: {{link}}',
+      ru: 'Сбор {{basket}} · {{period}} в регионе «{{region}}» завершён.\nСобрано маркетов: {{collected}}, не собрано: {{not_collected}}.\n\nОткрыть проверку: {{link}}',
+      uz: '«{{region}}» hududida {{basket}} · {{period}} yiğişi yakunlandi.\nYiğilgan dökonlar: {{collected}}, yiğilmagan: {{not_collected}}.\n\nTekşiruvni oçiş: {{link}}',
+      en: 'Collection {{basket}} · {{period}} in “{{region}}” is complete.\nStores collected: {{collected}}, not collected: {{not_collected}}.\n\nOpen review: {{link}}',
     },
     button: null,
     canDisable: true,

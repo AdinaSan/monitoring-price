@@ -66,18 +66,16 @@ def render(n: int, language: Language = Language.RU, **kwargs: Any) -> Any:
 
 def test_single_task_ru() -> None:
     msg = render(1)
-    assert (
-        msg.text == "Новое задание на волну 51:\nМаркет 0 — KVI\nСобрать до 13 января 2027, 23:59"
-    )
+    assert msg.text == "Новое задание:\nМаркет 0 — KVI\nСобрать до 13 января 2027, 23:59"
     assert button(msg.reply_markup).text == "Открыть задания"
 
 
 def test_single_task_en_and_uz() -> None:
     en = render(1, Language.EN)
-    assert en.text == "New task for wave 51:\nМаркет 0 — KVI\nCollect by January 13, 2027, 23:59"
+    assert en.text == "New task:\nМаркет 0 — KVI\nCollect by January 13, 2027, 23:59"
     assert button(en.reply_markup).text == "Open tasks"
     uz = render(1, Language.UZ)
-    assert uz.text.startswith("51-davr uçun yangi topşiriq:\n")
+    assert uz.text.startswith("Yangi topşiriq:\n")
     assert uz.text.endswith(" gaça yiğiş kerak")
     assert button(uz.reply_markup).text == "Topşiriqlarni oçiş"
 

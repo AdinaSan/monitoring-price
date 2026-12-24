@@ -71,7 +71,7 @@ export const en: AppMessages = {
       "Store is busy: {{name}} · {{done}} of {{total}} collected. If they do not continue, the store will be released in {{time}}. Any action by them extends the lock.",
     busy_other: "Choose another store",
     not_available: "This task is not available to you. The list was refreshed.",
-    wave_closed: "The wave is closed, so the store cannot be taken. The list was refreshed.",
+    wave_closed: "The collection is closed, so the store cannot be taken. The list was refreshed.",
   },
   release: {
     title: "Release the store now?",
@@ -94,7 +94,6 @@ export const en: AppMessages = {
   },
   summary: {
     title: "Collection finished",
-    wave: "Wave {{number}}",
     time: "Time in store",
     released_title: "Store released",
     released_text: "The summary was sent to the bot chat. You can take the next task.",
@@ -198,7 +197,7 @@ export const en: AppMessages = {
     promo_until: "Promo until (from the tag)",
     promo_until_placeholder: "Pick a date if shown",
     promo_until_hint:
-      "Optional. If the tag has no date, the office will see the promo period by waves.",
+      "Optional. If the tag has no date, the office will see the promo period by collections.",
     errors: {
       availability_required: "Choose availability: “In stock” or “Out of stock”",
       shelf_required: "Enter the shelf price or mark “Out of stock”",

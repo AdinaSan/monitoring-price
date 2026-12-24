@@ -69,10 +69,10 @@ export const ERROR_MESSAGES_EN: Record<ErrorCode, string> = {
   BASKET_CODE_TAKEN: 'A basket with this code already exists.',
   BASKET_ARCHIVED: 'The basket is archived. Restore it first.',
   BASKET_NO_ACTIVE_VERSION:
-    'The basket has no active version, so a wave cannot be created.',
+    'The basket has no active version, so a collection cannot be started.',
   BASKET_NOTHING_TO_COLLECT:
     'Nothing to collect: no stores of the basket competitors are linked to the basket.',
-  WAVE_CLOSED: 'The wave is already closed.',
+  WAVE_CLOSED: 'The collection is already closed.',
   TASK_ASSIGNMENT_CONFLICT:
     'The assignment cannot be changed: the store is already in progress or collected.',
   QUEUE_JOB_NOT_FAILED: 'Only a failed job can be retried.',

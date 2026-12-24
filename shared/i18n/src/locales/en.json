@@ -3,7 +3,7 @@
     "monitoring": "Price monitoring",
     "store": "Store",
     "basket": "Basket",
-    "wave": "Wave",
+    "wave": "Collection",
     "dashboard": "Dashboard",
     "review": "Review",
     "photos": "Photos",
@@ -46,7 +46,7 @@
   "dashboard": {
     "today": "Today",
     "by_days": "Days",
-    "collect_by_day": "Collection by wave day"
+    "collect_by_day": "Collection by day"
   },
   "status": {
     "available": "Available",

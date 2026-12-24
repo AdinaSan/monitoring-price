@@ -120,7 +120,7 @@ describe('Exports xlsx (BE-5.10, BE-5.11, e2e, PGlite)', () => {
     await ctx.app.get(ExportProcessor).drain();
     const done = await get(job.id);
     expect(done.status).toBe('completed');
-    expect(done.file_name).toMatch(/^.+_2026-W49\.xlsx$/);
+    expect(done.file_name).toMatch(/^.+_2026-\d{2}-\d{2}_W49\.xlsx$/);
 
     const file = await http()
       .get(`${BASE}/${job.id}/file`)

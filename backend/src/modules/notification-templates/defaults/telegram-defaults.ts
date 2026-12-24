@@ -25,9 +25,9 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     variables: ['wave', 'stores', 'deadline'],
     subject: null,
     body: {
-      ru: 'Новое задание на волну {{wave}}:\n{{stores}}\nСобрать до {{deadline}}',
-      uz: '{{wave}}-davr uçun yangi topşiriq:\n{{stores}}\n{{deadline}} gaça yiğiş kerak',
-      en: 'New task for wave {{wave}}:\n{{stores}}\nCollect by {{deadline}}',
+      ru: 'Новое задание:\n{{stores}}\nСобрать до {{deadline}}',
+      uz: 'Yangi topşiriq:\n{{stores}}\n{{deadline}} gaça yiğiş kerak',
+      en: 'New task:\n{{stores}}\nCollect by {{deadline}}',
     },
     button: {
       ru: 'Открыть задания',
@@ -69,9 +69,9 @@ export const TELEGRAM_DEFAULTS: readonly TemplateDefault[] = [
     variables: ['store', 'done', 'total'],
     subject: null,
     body: {
-      ru: 'Срок волны закончился: сбор в «{{store}}» завершён автоматически, внесено {{done}} из {{total}}. Внесённое ушло на проверку.',
-      uz: 'Davr muddati tugadi: «{{store}}»da yiğiş avtomatik yakunlandi, {{total}} tadan {{done}} tasi kiritildi. Kiritilganlar tekşiruvga yuborildi.',
-      en: 'The wave deadline has passed: collection in “{{store}}” finished automatically, {{done}} of {{total}} entered. The entries went to review.',
+      ru: 'Срок закончился: сбор в «{{store}}» завершён автоматически, внесено {{done}} из {{total}}. Внесённое ушло на проверку.',
+      uz: 'Muddat tugadi: «{{store}}»da yiğiş avtomatik yakunlandi, {{total}} tadan {{done}} tasi kiritildi. Kiritilganlar tekşiruvga yuborildi.',
+      en: 'The deadline has passed: collection in “{{store}}” finished automatically, {{done}} of {{total}} entered. The entries went to review.',
     },
     button: null,
     canDisable: true,
