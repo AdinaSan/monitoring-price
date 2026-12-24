@@ -1,5 +1,5 @@
 import { act, render } from "@testing-library/react";
-import { Link, MemoryRouter, Route, Routes, useLocation } from "react-router";
+import { Link, MemoryRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const facade = vi.hoisted(() => ({
@@ -34,6 +34,7 @@ function clickBack(): void {
 }
 
 afterEach(() => {
+  window.history.replaceState(null, "");
   vi.clearAllMocks();
 });
 
@@ -60,6 +61,31 @@ describe("TelegramBackButton", () => {
 
   it("при глубокой ссылке без истории ведёт к списку заданий", () => {
     const view = mountAt(["/tasks/1/skus"]);
+    act(clickBack);
+    expect(view.getByTestId("path").textContent).toBe("/tasks");
+  });
+
+  it("запуск по ссылке из бота: после перехода с заменой «назад» ведёт к заданиям, а не в никуда", () => {
+    // Роутер браузера помечает первую запись номером 0; переход с заменой номер не меняет.
+    window.history.replaceState({ idx: 0 }, "");
+    const view = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <TelegramBackButton />
+        <Where />
+        <Routes>
+          <Route path="/" element={<Navigate to="/tasks/1/skus" replace />} />
+          <Route path="*" element={null} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(view.getByTestId("path").textContent).toBe("/tasks/1/skus");
+    act(clickBack);
+    expect(view.getByTestId("path").textContent).toBe("/tasks");
+  });
+
+  it("если в истории есть прошлый экран, «назад» шагает по истории", () => {
+    window.history.replaceState({ idx: 2 }, "");
+    const view = mountAt(["/tasks", "/tasks/1/skus"], 1);
     act(clickBack);
     expect(view.getByTestId("path").textContent).toBe("/tasks");
   });

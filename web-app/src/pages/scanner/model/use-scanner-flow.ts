@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { paths } from "@/app/routes";
-import { FIRST_LOCATION_KEY } from "@/app/telegram/back-navigation";
+import { canGoBack } from "@/app/telegram/back-navigation";
 import { scanHandoffState, type ScanHandoff } from "@/entities/scan";
 import { useBarcodeLookup } from "@/features/scan-barcode";
 import { skuListSearch, useSkuFilterParams } from "@/features/sku-search";
@@ -113,7 +113,7 @@ export function useScannerFlow(taskId: string) {
     /** Поиск по списку задания: со штрихкодом (без связи) или с прежним фильтром. */
     searchInList: (ean: string | null) => toList(ean),
     close: () => {
-      if (key === FIRST_LOCATION_KEY) toList(null);
+      if (!canGoBack(key)) toList(null);
       else void navigate(-1);
     },
   };

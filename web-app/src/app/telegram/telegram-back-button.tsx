@@ -2,17 +2,16 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { hideBackButton, onBackButtonClick, showBackButton } from "@/shared/lib/telegram";
 import { ROUTES } from "../routes";
-import { FIRST_LOCATION_KEY, isRootPath } from "./back-navigation";
+import { canGoBack, isRootPath } from "./back-navigation";
 
 /**
  * Синхронизирует BackButton Telegram с роутером: на вложенных экранах показан и ведёт на шаг назад,
- * на корневом скрыт. Если экран открыт глубокой ссылкой (истории нет), ведёт к списку заданий.
+ * на корневом скрыт. Если экран открыт ссылкой из бота (шагать назад некуда), ведёт к списку заданий.
  */
 export function TelegramBackButton() {
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
   const isRoot = isRootPath(pathname);
-  const hasHistory = key !== FIRST_LOCATION_KEY;
 
   useEffect(() => {
     if (isRoot) {
@@ -21,10 +20,11 @@ export function TelegramBackButton() {
     }
     showBackButton();
     return onBackButtonClick(() => {
-      if (hasHistory) void navigate(-1);
+      // Проверяем в момент нажатия: история могла измениться, пока экран был открыт.
+      if (canGoBack(key)) void navigate(-1);
       else void navigate(ROUTES.tasks, { replace: true });
     });
-  }, [isRoot, hasHistory, navigate]);
+  }, [isRoot, key, navigate]);
 
   return null;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { paths } from "@/app/routes";
-import { FIRST_LOCATION_KEY } from "@/app/telegram/back-navigation";
+import { canGoBack } from "@/app/telegram/back-navigation";
 import { readScanHandoff } from "@/entities/scan";
 import { findNextRow, orderByCategory } from "@/entities/sku";
 import { RowEditForm, SaveStatusLine, useRowEditor } from "@/features/edit-row";
@@ -50,7 +50,7 @@ export function SkuCardScreen({ taskId, row, data }: SkuCardScreenProps) {
     haptics.impact("light");
     if (next) {
       void navigate(`${paths.skuCard(taskId, next.id)}${filters.search}`, { replace: true });
-    } else if (key === FIRST_LOCATION_KEY) {
+    } else if (!canGoBack(key)) {
       void navigate(`${paths.skuList(taskId)}${filters.search}`, { replace: true });
     } else {
       void navigate(-1);
