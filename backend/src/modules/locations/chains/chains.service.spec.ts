@@ -5,6 +5,8 @@ import { Clock } from '../../../common/time/clock';
 import type { DbExecutor } from '../../../database/database.types';
 import { AuditAction, AuditEntity } from '../../audit/audit.enums';
 import { type AuditRecord, AuditService } from '../../audit/audit.service';
+import { StoreRoleKeeper } from '../stores/store-role.keeper';
+import { ChainCreator } from './chain-creator';
 import { ChainsRepository } from './chains.repository';
 import { ChainsService } from './chains.service';
 
@@ -20,6 +22,7 @@ const chain = (archivedAt: Date | null) => ({
   id: 'chain-1',
   name: 'Makro',
   kind: ChainKind.Chain,
+  pricesDiffer: false,
   archivedAt,
   storesCount: 2,
 });
@@ -43,6 +46,8 @@ async function setup(archivedAt: Date | null) {
       ChainsService,
       { provide: ChainsRepository, useValue: repository },
       { provide: AuditService, useValue: audit },
+      { provide: ChainCreator, useValue: {} },
+      { provide: StoreRoleKeeper, useValue: {} },
       { provide: Clock, useValue: new FakeClock() },
     ],
   }).compile();

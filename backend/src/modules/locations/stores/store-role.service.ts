@@ -1,26 +1,35 @@
 import { Injectable } from '@nestjs/common';
-import { ReserveMode, StoreRole } from '../../../common/enums';
+import { StoreRole } from '../../../common/enums';
+import {
+  fieldError,
+  validationFailed,
+} from '../../../common/errors/field-errors';
 import type { ActorContext } from '../../../common/http/actor-context';
 import type { AdminPrincipal } from '../../access/admin-principal';
-import { AuditAction, AuditEntity } from '../../audit/audit.enums';
-import { AuditService } from '../../audit/audit.service';
-import { archivedError, LocationEntity } from '../shared/location-errors';
+import {
+  archivedError,
+  LocationEntity,
+  notFound,
+} from '../shared/location-errors';
 import type { SetStoreRoleRequest } from './dto/store-role.dto';
 import type { StoreDetail } from './dto/store.dto';
+import { StoreRoleKeeper } from './store-role.keeper';
+import { DEFAULT_RESERVE_MODE } from './store-roles.repository';
 import { StoresRepository } from './stores.repository';
 import { StoresService } from './stores.service';
 
 /**
  * Основной и резервный маркет сети в регионе (BE-2.18; ответ 4.1, Q-43). В PI идёт основной,
- * резервный подставляет цены SKU, которых нет у основного. Новый основной вытесняет прежнего
- * основного той же сети и региона в резервные. Изменения — в журнал аудита.
+ * резервный подставляет цены SKU, которых нет у основного. Новый основной вытесняет прежних
+ * основных той же сети и региона в резервные — в том числе если сам уже был основным (старые
+ * данные с двумя основными). У сети с разными ценами в филиалах резервных нет.
  */
 @Injectable()
 export class StoreRoleService {
   constructor(
     private readonly stores: StoresService,
     private readonly repository: StoresRepository,
-    private readonly audit: AuditService,
+    private readonly roles: StoreRoleKeeper,
   ) {}
 
   async set(
@@ -33,53 +42,35 @@ export class StoreRoleService {
     if (store.archivedAt !== null) {
       throw archivedError(LocationEntity.Store, id);
     }
-    const reserveMode =
-      request.role === StoreRole.Reserve
-        ? (request.reserve_mode ?? ReserveMode.MissingOnly)
-        : null;
-    if (store.role === request.role && store.reserveMode === reserveMode) {
-      return this.stores.get(id, admin);
-    }
+    const next = {
+      role: request.role,
+      reserveMode:
+        request.role === StoreRole.Reserve
+          ? (request.reserve_mode ?? DEFAULT_RESERVE_MODE)
+          : null,
+    };
     await this.repository.transaction(async (tx) => {
-      const demoted =
-        request.role === StoreRole.Primary
-          ? await this.repository.primaryPeers(store, tx)
-          : [];
-      await this.repository.demote(demoted, actor.actorId, tx);
-      await this.repository.update(
-        id,
-        { role: request.role, reserveMode, updatedBy: actor.actorId },
-        tx,
-      );
-      await this.audit.record(
-        {
-          actor,
-          entity: AuditEntity.Stores,
-          entityId: id,
-          action: AuditAction.Update,
-          diff: {
-            role: { old: store.role, new: request.role },
-            reserve_mode: { old: store.reserveMode, new: reserveMode },
-          },
-        },
-        tx,
-      );
-      for (const peer of demoted) {
-        await this.audit.record(
-          {
-            actor,
-            entity: AuditEntity.Stores,
-            entityId: peer,
-            action: AuditAction.Update,
-            diff: {
-              role: { old: StoreRole.Primary, new: StoreRole.Reserve },
-              reserve_mode: { old: null, new: ReserveMode.MissingOnly },
-              reason: 'replaced_by_primary',
-              primary_store_id: id,
-            },
-          },
-          tx,
-        );
+      const chain = await this.roles.lock(store.chainId, tx);
+      const current = await this.repository.find(id, tx);
+      if (!chain || !current) {
+        throw notFound();
+      }
+      if (chain.pricesDiffer && next.role === StoreRole.Reserve) {
+        throw validationFailed([
+          fieldError(
+            'role',
+            'Every store of a chain with prices_differ is primary',
+          ),
+        ]);
+      }
+      if (next.role === StoreRole.Primary) {
+        await this.roles.demotePeers(current, chain, actor, tx);
+      }
+      if (
+        current.role !== next.role ||
+        current.reserveMode !== next.reserveMode
+      ) {
+        await this.roles.change([current], next, {}, actor, tx);
       }
     });
     return this.stores.get(id, admin);

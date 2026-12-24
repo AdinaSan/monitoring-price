@@ -25,7 +25,8 @@ export function importRowSchema<V extends z.ZodType>(values: V, id: string) {
         example: 88,
       }),
       key: z.string().nullable().meta({
-        description: 'Код SAP строки; `null` — ячейка пуста.',
+        description:
+          'Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.',
         example: '101010102-00005',
       }),
       action: z.enum(ImportRowAction).meta({
@@ -59,7 +60,7 @@ export function importSessionSchema<
         .meta({ description: 'Id загрузки.', example: IMPORT_EXAMPLE.id }),
       kind: z.enum(ImportKind).meta({
         description:
-          '`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.',
+          '`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.',
         example: ImportKind.BasketVersion,
       }),
       status: z.enum(ImportStatus).meta({

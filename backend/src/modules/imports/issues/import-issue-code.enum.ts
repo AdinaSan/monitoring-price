@@ -47,6 +47,19 @@ export enum ImportIssueCode {
   SkuSkipped = 'sku_skipped',
   /** Блок конкурента в файле не сопоставлен ни с одной сетью: его цены пропускаются. */
   CompetitorNotFound = 'competitor_not_found',
+  // Конкуренты и маркеты (Q-61)
+  CompetitorArchived = 'competitor_archived',
+  /** Вид в файле не совпал с карточкой конкурента или с другой строкой файла. */
+  CompetitorKindMismatch = 'competitor_kind_mismatch',
+  CityNotFound = 'city_not_found',
+  /** Город с таким названием есть в нескольких регионах. */
+  CityAmbiguous = 'city_ambiguous',
+  OurStoreNotFound = 'our_store_not_found',
+  OurStoreOtherRegion = 'our_store_other_region',
+  /** Один маркет в файле дважды: конкурент, город и название совпали. */
+  StoreDuplicateInFile = 'store_duplicate_in_file',
+  /** Маркет есть, но в архиве: загрузка его не возвращает. */
+  StoreArchived = 'store_archived',
 }
 
 const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
@@ -62,6 +75,7 @@ const WARNINGS: ReadonlySet<ImportIssueCode> = new Set([
   ImportIssueCode.SalesPeriodMissing,
   ImportIssueCode.SkuSkipped,
   ImportIssueCode.CompetitorNotFound,
+  ImportIssueCode.StoreArchived,
 ]);
 
 export function severityOf(code: ImportIssueCode): ImportIssueSeverity {

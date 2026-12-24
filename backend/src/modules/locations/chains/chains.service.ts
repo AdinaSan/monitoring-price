@@ -4,7 +4,12 @@ import {
   toPaginationMeta,
   toPaginationOffset,
 } from '../../../common/dto/pagination.dto';
+import { ChainKind } from '../../../common/enums';
 import { ErrorCode } from '../../../common/errors/error-code.enum';
+import {
+  fieldError,
+  validationFailed,
+} from '../../../common/errors/field-errors';
 import type { ActorContext } from '../../../common/http/actor-context';
 import { Clock } from '../../../common/time/clock';
 import type { DbExecutor } from '../../../database/database.types';
@@ -20,16 +25,20 @@ import {
   type UniqueRule,
 } from '../shared/location-errors';
 import { isoOrNull } from '../shared/location-schemas';
-import type {
-  Chain,
-  CreateChainRequest,
-  ListChainsQuery,
-  UpdateChainRequest,
+import { StoreRoleKeeper } from '../stores/store-role.keeper';
+import {
+  type Chain,
+  type CreateChainRequest,
+  type ListChainsQuery,
+  PRICES_DIFFER_BAZAAR_MESSAGE,
+  PRICES_DIFFER_FIELD,
+  type UpdateChainRequest,
 } from './dto/chain.dto';
+import { ChainCreator } from './chain-creator';
 import { type ChainRow, ChainsRepository } from './chains.repository';
 
-const AUDITED_FIELDS = ['name', 'kind'] as const;
-const NAME_TAKEN: UniqueRule = {
+const AUDITED_FIELDS = ['name', 'kind', 'prices_differ'] as const;
+export const CHAIN_NAME_TAKEN: UniqueRule = {
   constraint: 'chains_name_active_uq',
   code: ErrorCode.LOCATION_NAME_TAKEN,
   details: { entity: LocationEntity.Chain, field: 'name' },
@@ -40,12 +49,32 @@ export function toChain(row: ChainRow): Chain {
     id: row.id,
     name: row.name,
     kind: row.kind,
+    prices_differ: row.pricesDiffer,
     archived_at: isoOrNull(row.archivedAt),
     stores_count: row.storesCount,
   };
 }
 
-const auditState = (chain: Chain) => ({ name: chain.name, kind: chain.kind });
+const auditState = (chain: Chain) => ({
+  name: chain.name,
+  kind: chain.kind,
+  prices_differ: chain.prices_differ,
+});
+
+/**
+ * Конкурент после изменения. Базару признак «разные цены» не положен: смена вида на базар
+ * сбрасывает его, явный `true` для базара — ошибка поля.
+ */
+function applyChainPatch(before: Chain, request: UpdateChainRequest): Chain {
+  const after = { ...before, ...request };
+  if (after.kind !== ChainKind.Bazaar) return after;
+  if (request.prices_differ === true) {
+    throw validationFailed([
+      fieldError(PRICES_DIFFER_FIELD, PRICES_DIFFER_BAZAAR_MESSAGE),
+    ]);
+  }
+  return { ...after, prices_differ: false };
+}
 
 /**
  * Сети конкурентов и базары (BE-2.01). Не привязаны к региону: читает любая офисная роль,
@@ -56,6 +85,8 @@ const auditState = (chain: Chain) => ({ name: chain.name, kind: chain.kind });
 export class ChainsService {
   constructor(
     private readonly repository: ChainsRepository,
+    private readonly creator: ChainCreator,
+    private readonly roles: StoreRoleKeeper,
     private readonly audit: AuditService,
     private readonly clock: Clock,
   ) {}
@@ -89,23 +120,9 @@ export class ChainsService {
     request: CreateChainRequest,
     actor: ActorContext,
   ): Promise<Chain> {
-    const id = await this.write(async (tx) => {
-      const created = await this.repository.insert(
-        { ...request, updatedBy: actor.actorId },
-        tx,
-      );
-      await this.audit.record(
-        {
-          actor,
-          entity: AuditEntity.Chains,
-          entityId: created,
-          action: AuditAction.Create,
-          diff: { ...request },
-        },
-        tx,
-      );
-      return created;
-    });
+    const id = await this.write((tx) =>
+      this.creator.create(request, actor, tx),
+    );
     return this.require(id);
   }
 
@@ -114,17 +131,19 @@ export class ChainsService {
     request: UpdateChainRequest,
     actor: ActorContext,
   ): Promise<Chain> {
-    const before = await this.require(id);
     await this.write(async (tx) => {
+      await this.roles.lock(id, tx);
+      const before = await this.require(id, tx);
+      const after = applyChainPatch(before, request);
       await this.repository.update(
         id,
-        { ...request, updatedBy: actor.actorId },
+        {
+          name: after.name,
+          kind: after.kind,
+          pricesDiffer: after.prices_differ,
+          updatedBy: actor.actorId,
+        },
         tx,
-      );
-      const diff = diffFields(
-        auditState(before),
-        auditState({ ...before, ...request }),
-        AUDITED_FIELDS,
       );
       await this.audit.record(
         {
@@ -132,10 +151,22 @@ export class ChainsService {
           entity: AuditEntity.Chains,
           entityId: id,
           action: AuditAction.Update,
-          diff,
+          diff: diffFields(
+            auditState(before),
+            auditState(after),
+            AUDITED_FIELDS,
+          ),
         },
         tx,
       );
+      if (after.prices_differ !== before.prices_differ) {
+        await this.roles.pricesDifferChanged(
+          id,
+          after.prices_differ,
+          actor,
+          tx,
+        );
+      }
     });
     return this.require(id);
   }
@@ -201,8 +232,8 @@ export class ChainsService {
     return this.require(id);
   }
 
-  private async require(id: string): Promise<Chain> {
-    const row = await this.repository.find(id);
+  private async require(id: string, tx?: DbExecutor): Promise<Chain> {
+    const row = await this.repository.find(id, tx);
     if (!row) {
       throw notFound();
     }
@@ -213,7 +244,7 @@ export class ChainsService {
     try {
       return await this.repository.transaction(work);
     } catch (error: unknown) {
-      throw mapUniqueViolation(error, [NAME_TAKEN]);
+      throw mapUniqueViolation(error, [CHAIN_NAME_TAKEN]);
     }
   }
 }

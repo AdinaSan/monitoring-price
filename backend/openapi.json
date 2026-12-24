@@ -13366,6 +13366,7 @@
                       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                       "name": "Makro",
                       "kind": "chain",
+                      "prices_differ": false,
                       "archived_at": null,
                       "stores_count": 8
                     }
@@ -13540,7 +13541,7 @@
         ]
       },
       "post": {
-        "description": "Добавляет сеть конкурентов или базар.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Название уникально без учёта регистра среди действующих: дубль — 409 `LOCATION_NAME_TAKEN`.\n- Побочные эффекты: аудит (`chains`, `create`).",
+        "description": "Добавляет сеть конкурентов или базар.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Название уникально без учёта регистра среди действующих: дубль — 409 `LOCATION_NAME_TAKEN`.\n- `prices_differ = true` — в филиалах сети разные цены, каждый маркет проверяется отдельно; только для `kind = chain`, для базара — 422 `VALIDATION_FAILED` (`details.fields[].path = prices_differ`).\n- Конкурента сразу с маркетами создаёт `POST /admin/competitors`.\n- Побочные эффекты: аудит (`chains`, `create`).",
         "operationId": "chainsCreate",
         "parameters": [],
         "requestBody": {
@@ -13565,6 +13566,7 @@
                   "id": "0194a1b2-0000-7000-8000-0000000000d1",
                   "name": "Makro",
                   "kind": "chain",
+                  "prices_differ": false,
                   "archived_at": null,
                   "stores_count": 8
                 }
@@ -13790,6 +13792,7 @@
                   "id": "0194a1b2-0000-7000-8000-0000000000d1",
                   "name": "Makro",
                   "kind": "chain",
+                  "prices_differ": false,
                   "archived_at": null,
                   "stores_count": 8
                 }
@@ -13978,7 +13981,7 @@
         ]
       },
       "patch": {
-        "description": "Меняет название и вид сети.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Вид влияет на ввод цены оператором (у базара — диапазон мин–макс) и на расчёт PI (базар сравнивается с ценой парного нашего магазина, ТЗ §6); действует со следующей волны.\n- Побочные эффекты: аудит (`chains`, `update`).",
+        "description": "Меняет название, вид сети и признак «в филиалах разные цены».\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Вид влияет на ввод цены оператором (у базара — диапазон мин–макс) и на расчёт PI (базар сравнивается с ценой парного нашего магазина, ТЗ §6); действует со следующей волны.\n- `prices_differ` включили: все действующие запасные маркеты сети становятся основными. Выключили (или сеть стала базаром — признак сбрасывается сам): в каждом регионе основным остаётся действующий маркет, созданный раньше всех, остальные становятся запасными (`missing_only`). Всё в одной транзакции.\n- `prices_differ = true` для базара — 422 `VALIDATION_FAILED`.\n- Побочные эффекты: аудит (`chains`, `update`; смена роли — `stores`, `update` с `diff.reason` = `prices_differ_on` / `prices_differ_off`).",
         "operationId": "chainsUpdate",
         "parameters": [
           {
@@ -14017,6 +14020,7 @@
                   "id": "0194a1b2-0000-7000-8000-0000000000d1",
                   "name": "Makro",
                   "kind": "chain",
+                  "prices_differ": false,
                   "archived_at": null,
                   "stores_count": 8
                 }
@@ -14264,6 +14268,7 @@
                   "id": "0194a1b2-0000-7000-8000-0000000000d1",
                   "name": "Makro",
                   "kind": "chain",
+                  "prices_differ": false,
                   "archived_at": "2026-12-07T10:00:00.000Z",
                   "stores_count": 0
                 }
@@ -14486,6 +14491,7 @@
                   "id": "0194a1b2-0000-7000-8000-0000000000d1",
                   "name": "Makro",
                   "kind": "chain",
+                  "prices_differ": false,
                   "archived_at": null,
                   "stores_count": 8
                 }
@@ -15041,7 +15047,7 @@
         ]
       },
       "post": {
-        "description": "Добавляет маркет конкурента или базар.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`. Регион маркета — регион города.\n- Пару можно задать сразу (`our_store_id`).\n- Пара «наш магазин — маркет» нужна для PI базара: цена базара сравнивается с ценой **парного нашего магазина** по позиции корзины (`GET /admin/our-stores/{id}/prices`), ТЗ §6. Правила: наш магазин действует и находится в том же регионе, что маркет (иначе 422 `STORE_PAIR_REGION_MISMATCH`); к одному нашему магазину можно привязать несколько маркетов (сеть и базар); у маркета одна пара. Пара допустима и для сети, и для базара. Расчёт PI — этап 5.\n- Побочные эффекты: аудит (`stores`, `create`).",
+        "description": "Добавляет маркет конкурента или базар.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`. Регион маркета — регион города.\n- Пару можно задать сразу (`our_store_id`).\n- Пара «наш магазин — маркет» нужна для PI базара: цена базара сравнивается с ценой **парного нашего магазина** по позиции корзины (`GET /admin/our-stores/{id}/prices`), ТЗ §6. Правила: наш магазин действует и находится в том же регионе, что маркет (иначе 422 `STORE_PAIR_REGION_MISMATCH`); к одному нашему магазину можно привязать несколько маркетов (сеть и базар); у маркета одна пара. Пара допустима и для сети, и для базара. Расчёт PI — этап 5.\n- Роль нового маркета (BE-2.18): у конкурента уже есть действующий основной маркет в этом регионе — новый создаётся запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.\n- Побочные эффекты: аудит (`stores`, `create`).",
         "operationId": "storesCreate",
         "parameters": [],
         "requestBody": {
@@ -15583,7 +15589,7 @@
         ]
       },
       "patch": {
-        "description": "Меняет сеть, город, название и адрес маркета.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Чужой регион — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет маркета — 404 `NOT_FOUND`.\n- Если у маркета есть пара, новый город должен быть в регионе нашего магазина, иначе 422 `STORE_PAIR_REGION_MISMATCH`.\n- Побочные эффекты: аудит (`stores`, `update`) с diff.",
+        "description": "Меняет сеть, город, название и адрес маркета.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Чужой регион — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет маркета — 404 `NOT_FOUND`.\n- Если у маркета есть пара, новый город должен быть в регионе нашего магазина, иначе 422 `STORE_PAIR_REGION_MISMATCH`.\n- Смена сети или региона пересматривает роль, как у нового маркета на этом месте: основной там уже есть — станет запасным, нет — основным. Маркеты прежнего места не меняются.\n- Побочные эффекты: аудит (`stores`, `update`) с diff; смена роли — отдельной записью (`diff.reason = moved`).",
         "operationId": "storesUpdate",
         "parameters": [
           {
@@ -16144,7 +16150,7 @@
     },
     "/api/v1/admin/stores/{id}/restore": {
       "post": {
-        "description": "Возвращает маркет из архива.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`.\n- Побочные эффекты: аудит (`stores`, `restore`).",
+        "description": "Возвращает маркет из архива.\n\n- Кто вызывает: суперадмин (`settings.manage`).\n- Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`.\n- Пока маркет был в архиве, основным в регионе мог стать другой — тогда он вернётся запасным; основного нет — основным.\n- Побочные эффекты: аудит (`stores`, `restore`; смена роли — `update` с `diff.reason = restored`).",
         "operationId": "storesRestore",
         "parameters": [
           {
@@ -16978,7 +16984,7 @@
     },
     "/api/v1/admin/stores/{id}/role": {
       "put": {
-        "description": "Задаёт роль маркета в своей сети и регионе (ответ 4.1 отдела ценообразования; Q-43). Суперадмин (`settings.manage`).\n\n- `primary` — основной: его цены идут в PI сети. Прежний основной той же сети и региона становится резервным с режимом `missing_only` (в аудите — `replaced_by_primary`).\n- `reserve` + `reserve_mode`: `full` — вся корзина каждую волну, как обычный маркет; `missing_only` (по умолчанию) — задание создаётся, когда основной маркет волны собран, и содержит только SKU «нет в наличии» у основного; нечего добирать — задания нет.\n- Действует на следующие волны и задания; уже созданные задания не меняются.",
+        "description": "Задаёт роль маркета в своей сети и регионе (ответ 4.1 отдела ценообразования; Q-43). Суперадмин (`settings.manage`).\n\n- `primary` — основной: его цены идут в PI сети. Прежний основной той же сети и региона становится резервным с режимом `missing_only` (в аудите — `replaced_by_primary`).\n- `reserve` + `reserve_mode`: `full` — вся корзина каждую волну, как обычный маркет; `missing_only` (по умолчанию) — задание создаётся, когда основной маркет волны собран, и содержит только SKU «нет в наличии» у основного; нечего добирать — задания нет.\n- Повторный `primary` у маркета, который уже основной, снимает остальных основных региона — так исправляются старые данные с двумя основными.\n- У сети с `prices_differ` резервных нет: `reserve` — 422 `VALIDATION_FAILED` (`details.fields[].path = role`), новый основной никого не вытесняет.\n- Действует на следующие волны и задания; уже созданные задания не меняются.",
         "operationId": "storesSetRole",
         "parameters": [
           {
@@ -17253,6 +17259,946 @@
           }
         ],
         "summary": "Основной или резервный маркет",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors": {
+      "get": {
+        "description": "Конкуренты (сети и базары) со своими маркетами — одним запросом для экрана «Конкуренты».\n\n- Кто вызывает: любая офисная роль; менеджер и утверждающий видят маркеты только своих регионов (сами конкуренты к региону не привязаны).\n- Страница — по конкурентам; маркеты вложены (не больше 100 на конкурента, всего под фильтры — `stores_matched`). Сортировка: вид, название; маркеты — регион, название.\n- Фильтры `region_id`, `has_pair`, `q` отбирают маркеты; конкурент без подходящих маркетов не показывается. Исключения: `q` совпал с названием конкурента, или фильтров по маркетам нет — тогда виден и конкурент без маркетов.\n- `status`: `active` — действующие конкуренты и маркеты; `archived` — архивные маркеты (в том числе действующих конкурентов) и архивные конкуренты; `all` — все. Архив видит только `settings.manage`, иначе 403.\n- `primary_regions` считается без учёта фильтров: по нему форма показывает, кем станет новый маркет, а экран — предупреждение о нескольких основных.",
+        "operationId": "competitorsList",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер страницы, начиная с 1.",
+            "schema": {
+              "default": 1,
+              "description": "Номер страницы, начиная с 1.",
+              "example": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Размер страницы: от 1 до 100, по умолчанию 20.",
+            "schema": {
+              "default": 20,
+              "description": "Размер страницы: от 1 до 100, по умолчанию 20.",
+              "example": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "region_id",
+            "required": false,
+            "in": "query",
+            "description": "Только маркеты региона; конкуренты без маркетов в нём не показываются. Чужой регион — 403 `FORBIDDEN`.",
+            "schema": {
+              "description": "Только маркеты региона; конкуренты без маркетов в нём не показываются. Чужой регион — 403 `FORBIDDEN`.",
+              "example": "0194a1b2-0000-7000-8000-000000000001",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "chain",
+                "bazaar"
+              ],
+              "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
+              "example": "chain"
+            }
+          },
+          {
+            "name": "has_pair",
+            "required": false,
+            "in": "query",
+            "description": "`true` — только маркеты с парным нашим магазином, `false` — без пары.",
+            "schema": {
+              "description": "`true` — только маркеты с парным нашим магазином, `false` — без пары.",
+              "example": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Поиск по названию конкурента, названию и адресу маркета, подстрока без учёта регистра.",
+            "schema": {
+              "description": "Поиск по названию конкурента, названию и адресу маркета, подстрока без учёта регистра.",
+              "example": "юнус",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Архивность: `active` — действующие (по умолчанию), `archived` — только архивные, `all` — все. Архивные видит только суперадмин (`settings.manage`), иначе 403 `FORBIDDEN`.",
+            "schema": {
+              "default": "active",
+              "description": "Архивность: `active` — действующие (по умолчанию), `archived` — только архивные, `all` — все. Архивные видит только суперадмин (`settings.manage`), иначе 403 `FORBIDDEN`.",
+              "example": "active",
+              "type": "string",
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница конкурентов.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                      "name": "Makro",
+                      "kind": "chain",
+                      "prices_differ": false,
+                      "archived_at": null,
+                      "stores_count": 8,
+                      "stores_matched": 1,
+                      "stores": [
+                        {
+                          "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                          "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                          "chain_name": "Makro",
+                          "kind": "chain",
+                          "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                          "city_name_ru": "Ташкент",
+                          "city_name_uz": "Toşkent",
+                          "city_name_en": "Tashkent",
+                          "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                          "region_name_ru": "г. Ташкент",
+                          "region_name_uz": "Toşkent ş.",
+                          "region_name_en": "Tashkent city",
+                          "name": "Makro Юнусабад",
+                          "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                          "our_store": {
+                            "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                            "code": "K097",
+                            "name": "Korzinka Чиланзар"
+                          },
+                          "role": "primary",
+                          "reserve_mode": null,
+                          "archived_at": null,
+                          "baskets_count": 2
+                        }
+                      ],
+                      "primary_regions": [
+                        {
+                          "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                          "region_name_ru": "г. Ташкент",
+                          "region_name_uz": "Toşkent ş.",
+                          "region_name_en": "Tashkent city",
+                          "stores_count": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "page_size": 20,
+                    "total": 1,
+                    "total_pages": 1
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Конкуренты с маркетами",
+        "tags": [
+          "Admin · Settings · Locations"
+        ]
+      },
+      "post": {
+        "description": "Создаёт конкурента и его маркеты одной транзакцией.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты».\n- Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.\n- Ошибка любого маркета отменяет весь запрос: ничего не записано. Номер маркета в запросе (с 0) — `details.store_index`. Нет города или нашего магазина — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED`, наш магазин в другом регионе — 422 `STORE_PAIR_REGION_MISMATCH`, чужой регион — 403 `FORBIDDEN`.\n- Название занято — 409 `LOCATION_NAME_TAKEN`; `prices_differ = true` для базара и один маркет дважды — 422 `VALIDATION_FAILED`.\n- Побочные эффекты: аудит (`chains`, `create` и `stores`, `create` на каждый маркет).",
+        "operationId": "competitorsCreate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompetitorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Конкурент создан.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Competitor"
+                },
+                "example": {
+                  "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                  "name": "Makro",
+                  "kind": "chain",
+                  "prices_differ": false,
+                  "archived_at": null,
+                  "stores_count": 8,
+                  "stores_matched": 1,
+                  "stores": [
+                    {
+                      "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                      "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                      "chain_name": "Makro",
+                      "kind": "chain",
+                      "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                      "city_name_ru": "Ташкент",
+                      "city_name_uz": "Toşkent",
+                      "city_name_en": "Tashkent",
+                      "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                      "region_name_ru": "г. Ташкент",
+                      "region_name_uz": "Toşkent ş.",
+                      "region_name_en": "Tashkent city",
+                      "name": "Makro Юнусабад",
+                      "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                      "our_store": {
+                        "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                        "code": "K097",
+                        "name": "Korzinka Чиланзар"
+                      },
+                      "role": "primary",
+                      "reserve_mode": null,
+                      "archived_at": null,
+                      "baskets_count": 2
+                    }
+                  ],
+                  "primary_regions": [
+                    {
+                      "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                      "region_name_ru": "г. Ташкент",
+                      "region_name_uz": "Toşkent ş.",
+                      "region_name_en": "Tashkent city",
+                      "stores_count": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`LOCATION_NAME_TAKEN` — Конкурент с таким названием уже есть среди действующих. `details.field = name`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "LOCATION_NAME_TAKEN": {
+                    "summary": "LOCATION_NAME_TAKEN",
+                    "value": {
+                      "code": "LOCATION_NAME_TAKEN",
+                      "message_ru": "Запись с таким названием или кодом уже есть. Измените значение.",
+                      "message_uz": "Bunday nomli yoki kodli yozuv allaqaçon mavjud. Qiymatni özgartiring.",
+                      "message_en": "A record with this name or code already exists. Change the value.",
+                      "details": {
+                        "entity": "chain",
+                        "field": "name"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`STORE_PAIR_REGION_MISMATCH` — Наш магазин и маркет в разных регионах.\n\n`LOCATION_ARCHIVED` — Конкурент, город или наш магазин в архиве. `details.entity` — что именно, `details.store_index` — номер маркета в запросе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "STORE_PAIR_REGION_MISMATCH": {
+                    "summary": "STORE_PAIR_REGION_MISMATCH",
+                    "value": {
+                      "code": "STORE_PAIR_REGION_MISMATCH",
+                      "message_ru": "Пара «наш магазин — маркет» возможна только внутри одного региона.",
+                      "message_uz": "“Bizning dökon — raqobatçi dökoni” juftligi faqat bitta hudud içida mumkin.",
+                      "message_en": "An our-store / competitor-store pair is only possible within one region.",
+                      "details": {
+                        "our_store_id": "0194a1b2-0000-7000-8000-0000000000e1",
+                        "store_region_id": "0194a1b2-0000-7000-8000-000000000001",
+                        "our_store_region_id": "0194a1b2-0000-7000-8000-000000000002",
+                        "store_index": 0
+                      }
+                    }
+                  },
+                  "LOCATION_ARCHIVED": {
+                    "summary": "LOCATION_ARCHIVED",
+                    "value": {
+                      "code": "LOCATION_ARCHIVED",
+                      "message_ru": "Выбранный регион, город, сеть или магазин в архиве. Выберите действующий.",
+                      "message_uz": "Tanlangan hudud, şahar, tarmoq yoki dökon arxivda. Faol birini tanlang.",
+                      "message_en": "The selected region, city, chain or store is archived. Choose an active one.",
+                      "details": {
+                        "entity": "city",
+                        "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                        "store_index": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Создать конкурента с маркетами",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors/{id}/stores": {
+      "post": {
+        "description": "Добавляет маркеты существующему конкуренту одной транзакцией.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты».\n- Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.\n- Ошибка любого маркета отменяет весь запрос: ничего не записано. Номер маркета в запросе (с 0) — `details.store_index`. Нет города или нашего магазина — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED`, наш магазин в другом регионе — 422 `STORE_PAIR_REGION_MISMATCH`, чужой регион — 403 `FORBIDDEN`.\n- Нет конкурента — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED` (`details.entity = chain`).\n- Побочные эффекты: аудит (`stores`, `create` на каждый маркет). Маркеты конкурента, уже стоящие в корзинах, не меняются.",
+        "operationId": "competitorsAddStores",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Id сети.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id сети.",
+              "example": "0194a1b2-0000-7000-8000-0000000000d1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCompetitorStoresRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Маркеты добавлены; в ответе — конкурент целиком.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Competitor"
+                },
+                "example": {
+                  "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                  "name": "Makro",
+                  "kind": "chain",
+                  "prices_differ": false,
+                  "archived_at": null,
+                  "stores_count": 8,
+                  "stores_matched": 1,
+                  "stores": [
+                    {
+                      "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                      "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                      "chain_name": "Makro",
+                      "kind": "chain",
+                      "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                      "city_name_ru": "Ташкент",
+                      "city_name_uz": "Toşkent",
+                      "city_name_en": "Tashkent",
+                      "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                      "region_name_ru": "г. Ташкент",
+                      "region_name_uz": "Toşkent ş.",
+                      "region_name_en": "Tashkent city",
+                      "name": "Makro Юнусабад",
+                      "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                      "our_store": {
+                        "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                        "code": "K097",
+                        "name": "Korzinka Чиланзар"
+                      },
+                      "role": "primary",
+                      "reserve_mode": null,
+                      "archived_at": null,
+                      "baskets_count": 2
+                    }
+                  ],
+                  "primary_regions": [
+                    {
+                      "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                      "region_name_ru": "г. Ташкент",
+                      "region_name_uz": "Toşkent ş.",
+                      "region_name_en": "Tashkent city",
+                      "stores_count": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`STORE_PAIR_REGION_MISMATCH` — Наш магазин и маркет в разных регионах.\n\n`LOCATION_ARCHIVED` — Конкурент, город или наш магазин в архиве. `details.entity` — что именно, `details.store_index` — номер маркета в запросе.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "STORE_PAIR_REGION_MISMATCH": {
+                    "summary": "STORE_PAIR_REGION_MISMATCH",
+                    "value": {
+                      "code": "STORE_PAIR_REGION_MISMATCH",
+                      "message_ru": "Пара «наш магазин — маркет» возможна только внутри одного региона.",
+                      "message_uz": "“Bizning dökon — raqobatçi dökoni” juftligi faqat bitta hudud içida mumkin.",
+                      "message_en": "An our-store / competitor-store pair is only possible within one region.",
+                      "details": {
+                        "our_store_id": "0194a1b2-0000-7000-8000-0000000000e1",
+                        "store_region_id": "0194a1b2-0000-7000-8000-000000000001",
+                        "our_store_region_id": "0194a1b2-0000-7000-8000-000000000002",
+                        "store_index": 0
+                      }
+                    }
+                  },
+                  "LOCATION_ARCHIVED": {
+                    "summary": "LOCATION_ARCHIVED",
+                    "value": {
+                      "code": "LOCATION_ARCHIVED",
+                      "message_ru": "Выбранный регион, город, сеть или магазин в архиве. Выберите действующий.",
+                      "message_uz": "Tanlangan hudud, şahar, tarmoq yoki dökon arxivda. Faol birini tanlang.",
+                      "message_en": "The selected region, city, chain or store is archived. Choose an active one.",
+                      "details": {
+                        "entity": "city",
+                        "id": "0194a1b2-0000-7000-8000-0000000000c1",
+                        "store_index": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Добавить маркеты конкуренту",
         "tags": [
           "Admin · Settings · Locations"
         ],
@@ -24493,6 +25439,1540 @@
         "summary": "Применить загрузку справочника",
         "tags": [
           "Admin · Settings · Catalog"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors/import/template": {
+      "get": {
+        "description": "Шаблон xlsx: лист «Конкуренты» (заголовки, обязательные — со «*»), «Пример», «Города» и «Наши магазины» (действующие, для выбора) и «Инструкция».\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».\n- Колонки: «Конкурент»* (`competitor`), «Вид»* (`kind`: Сеть / Базар), «Город»* (`city`), «Маркет»* (`store`), «Адрес» (`address`), «Наш магазин» (`our_store_code` — код, для базара). Порядок не важен, лишние колонки игнорируются.",
+        "operationId": "competitorsImportDownloadTemplate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Файл `competitors-template.xlsx`.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Шаблон загрузки конкурентов",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors/imports": {
+      "post": {
+        "description": "Проверяет файл конкурентов и создаёт загрузку-черновик с отчётом по строкам и сводкой `plan` — что будет создано. **Ничего не записывает.**\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».\n- Строка — маркет: `create` — будет создан (и новый конкурент, если его ещё нет), `unchanged` — маркет с тем же конкурентом, городом и названием уже есть и не изменится, `invalid` — ошибка.\n- Конкурент и маркет узнаются по названию без учёта регистра; город — по названию RU, UZ или EN. Города нет — `city_not_found`, одно название в нескольких регионах — `city_ambiguous`.\n- Прочие ошибки: пустая обязательная ячейка, неизвестный вид, вид не совпал с карточкой или другой строкой (`competitor_kind_mismatch`), конкурент в архиве (`competitor_archived`), маркет дважды в файле (`store_duplicate_in_file`), нашего магазина нет (`our_store_not_found`) или он в другом регионе (`our_store_other_region`). Маркет в архиве — предупреждение `store_archived`, он не возвращается.\n\n**Как устроена загрузка** (одинаково для справочника SKU и версий корзины):\n1. `POST …/imports` — файл проверяется целиком и построчно; ничего не записывается. Ответ — сессия загрузки (`draft`) со сводкой, сопоставлением колонок и первой страницей отчёта.\n2. `GET …/imports/{importId}` — страницы отчёта (`page`, `page_size`, `filter=errors` — только строки с ошибками). Сессия живёт 24 ч.\n3. `POST …/imports/{importId}/apply` — запись одной транзакцией, только если ошибок нет (`can_apply = true`), иначе 409 `IMPORT_HAS_ERRORS`. Повтор безопасен: вернётся та же применённая сессия.\n4. `DELETE …/imports/{importId}` — отмена; отчёт удаляется.\n\nФайл целиком не принимается — 422 `IMPORT_FILE_INVALID`, причина в `details.reason`; больше 10 МБ — 413 `PAYLOAD_TOO_LARGE` (`details.reason = file_too_large`).\nЗамечания по строкам — `code` + `params` (тексты RU/UZ/EN — в описании схемы `ImportIssue`), с колонкой и адресом ячейки.",
+        "operationId": "competitorsImportUpload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Файл конкурентов по шаблону `GET /admin/competitors/import/template`.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Файл проверен, загрузка создана (`draft`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorImportSession"
+                },
+                "example": {
+                  "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                  "kind": "competitors",
+                  "status": "draft",
+                  "can_apply": false,
+                  "file_name": "konkurenty.xlsx",
+                  "file_size": 48213,
+                  "sheet_name": "Лист1",
+                  "header_row": 1,
+                  "counts": {
+                    "rows_total": 99,
+                    "rows_with_errors": 1,
+                    "rows_with_warnings": 2,
+                    "errors_total": 1,
+                    "warnings_total": 2,
+                    "create": 4,
+                    "update": 7,
+                    "unchanged": 87,
+                    "invalid": 1
+                  },
+                  "columns": {
+                    "mapped": [
+                      {
+                        "key": "competitor",
+                        "letter": "A",
+                        "header": "Конкурент*"
+                      },
+                      {
+                        "key": "kind",
+                        "letter": "B",
+                        "header": "Вид*"
+                      },
+                      {
+                        "key": "city",
+                        "letter": "C",
+                        "header": "Город*"
+                      },
+                      {
+                        "key": "store",
+                        "letter": "D",
+                        "header": "Маркет*"
+                      }
+                    ],
+                    "ignored": [
+                      {
+                        "letter": "M",
+                        "header": "Конкурента X"
+                      }
+                    ],
+                    "missing": []
+                  },
+                  "file_issues": [],
+                  "created_at": "2026-12-07T09:15:00.000Z",
+                  "expires_at": "2026-12-08T09:15:00.000Z",
+                  "applied_at": null,
+                  "plan": {
+                    "new_competitors": [
+                      {
+                        "name": "Makro",
+                        "kind": "chain"
+                      }
+                    ],
+                    "new_stores": 2,
+                    "new_stores_by_city": [
+                      {
+                        "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                        "city_name_ru": "Ташкент",
+                        "city_name_uz": "Toşkent",
+                        "city_name_en": "Tashkent",
+                        "stores": 2
+                      }
+                    ],
+                    "unchanged_stores": 4
+                  },
+                  "result": null,
+                  "rows": {
+                    "filter": "errors",
+                    "items": [
+                      {
+                        "row_number": 4,
+                        "key": "Чиланзар",
+                        "action": "invalid",
+                        "status": "error",
+                        "issues": [
+                          {
+                            "severity": "error",
+                            "code": "city_not_found",
+                            "column": "city",
+                            "header": "Город*",
+                            "cell": "C4",
+                            "params": {
+                              "name": "Ташкентт"
+                            }
+                          }
+                        ],
+                        "values": {
+                          "competitor": "Makro",
+                          "kind": "chain",
+                          "city": "Ташкентт",
+                          "store": "Чиланзар",
+                          "address": null,
+                          "our_store_code": null
+                        }
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "page_size": 20,
+                      "total": 1,
+                      "total_pages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: \"file_too_large\", max_bytes }`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "PAYLOAD_TOO_LARGE": {
+                    "summary": "PAYLOAD_TOO_LARGE",
+                    "value": {
+                      "code": "PAYLOAD_TOO_LARGE",
+                      "message_ru": "Слишком большой объём данных в запросе.",
+                      "message_uz": "Sörovdagi maʼlumotlar hajmi juda katta.",
+                      "message_en": "The request payload is too large.",
+                      "details": {
+                        "reason": "file_too_large",
+                        "max_bytes": 10485760
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.\n\n`IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:\n- `file_missing` — нет файла в поле `file`;\n- `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;\n- `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;\n- `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);\n- `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;\n- `duplicate_columns` — колонка шаблона дважды: `details.columns`;\n- `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "IMPORT_FILE_INVALID": {
+                    "summary": "IMPORT_FILE_INVALID",
+                    "value": {
+                      "code": "IMPORT_FILE_INVALID",
+                      "message_ru": "Файл не подходит: нужен .xlsx по шаблону. Причина — в подробностях ошибки.",
+                      "message_uz": "Fayl mos emas: şablon böyiça .xlsx kerak. Sababi — xato tafsilotlarida.",
+                      "message_en": "The file is not suitable: an .xlsx following the template is required. See the error details for the reason.",
+                      "details": {
+                        "reason": "missing_columns",
+                        "missing": [
+                          "city"
+                        ],
+                        "expected_headers": [
+                          "Конкурент",
+                          "Вид",
+                          "Город",
+                          "Маркет"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Проверить файл конкурентов",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors/imports/{importId}": {
+      "get": {
+        "description": "Повторное чтение сессии: сводка и страница отчёта. Отменённая — 410 `IMPORT_DISCARDED`, просроченная — 410 `IMPORT_EXPIRED`; чужого вида или другой корзины — 404.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».",
+        "operationId": "competitorsImportGet",
+        "parameters": [
+          {
+            "name": "importId",
+            "required": true,
+            "in": "path",
+            "description": "Id загрузки (из ответа `POST …/imports`).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id загрузки (из ответа `POST …/imports`).",
+              "example": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Номер страницы, начиная с 1.",
+            "schema": {
+              "default": 1,
+              "description": "Номер страницы, начиная с 1.",
+              "example": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Размер страницы: от 1 до 100, по умолчанию 20.",
+            "schema": {
+              "default": 20,
+              "description": "Размер страницы: от 1 до 100, по умолчанию 20.",
+              "example": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "filter",
+            "required": false,
+            "in": "query",
+            "description": "Какие строки отчёта вернуть: `all` — все, `errors` — только с ошибками (вкладка «Ошибки»), `warnings` — с предупреждениями.",
+            "schema": {
+              "default": "all",
+              "description": "Какие строки отчёта вернуть: `all` — все, `errors` — только с ошибками (вкладка «Ошибки»), `warnings` — с предупреждениями.",
+              "example": "errors",
+              "type": "string",
+              "enum": [
+                "all",
+                "errors",
+                "warnings"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сводка и страница отчёта.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorImportSession"
+                },
+                "example": {
+                  "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                  "kind": "competitors",
+                  "status": "draft",
+                  "can_apply": false,
+                  "file_name": "konkurenty.xlsx",
+                  "file_size": 48213,
+                  "sheet_name": "Лист1",
+                  "header_row": 1,
+                  "counts": {
+                    "rows_total": 99,
+                    "rows_with_errors": 1,
+                    "rows_with_warnings": 2,
+                    "errors_total": 1,
+                    "warnings_total": 2,
+                    "create": 4,
+                    "update": 7,
+                    "unchanged": 87,
+                    "invalid": 1
+                  },
+                  "columns": {
+                    "mapped": [
+                      {
+                        "key": "competitor",
+                        "letter": "A",
+                        "header": "Конкурент*"
+                      },
+                      {
+                        "key": "kind",
+                        "letter": "B",
+                        "header": "Вид*"
+                      },
+                      {
+                        "key": "city",
+                        "letter": "C",
+                        "header": "Город*"
+                      },
+                      {
+                        "key": "store",
+                        "letter": "D",
+                        "header": "Маркет*"
+                      }
+                    ],
+                    "ignored": [
+                      {
+                        "letter": "M",
+                        "header": "Конкурента X"
+                      }
+                    ],
+                    "missing": []
+                  },
+                  "file_issues": [],
+                  "created_at": "2026-12-07T09:15:00.000Z",
+                  "expires_at": "2026-12-08T09:15:00.000Z",
+                  "applied_at": null,
+                  "plan": {
+                    "new_competitors": [
+                      {
+                        "name": "Makro",
+                        "kind": "chain"
+                      }
+                    ],
+                    "new_stores": 2,
+                    "new_stores_by_city": [
+                      {
+                        "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                        "city_name_ru": "Ташкент",
+                        "city_name_uz": "Toşkent",
+                        "city_name_en": "Tashkent",
+                        "stores": 2
+                      }
+                    ],
+                    "unchanged_stores": 4
+                  },
+                  "result": null,
+                  "rows": {
+                    "filter": "errors",
+                    "items": [
+                      {
+                        "row_number": 4,
+                        "key": "Чиланзар",
+                        "action": "invalid",
+                        "status": "error",
+                        "issues": [
+                          {
+                            "severity": "error",
+                            "code": "city_not_found",
+                            "column": "city",
+                            "header": "Город*",
+                            "cell": "C4",
+                            "params": {
+                              "name": "Ташкентт"
+                            }
+                          }
+                        ],
+                        "values": {
+                          "competitor": "Makro",
+                          "kind": "chain",
+                          "city": "Ташкентт",
+                          "store": "Чиланзар",
+                          "address": null,
+                          "our_store_code": null
+                        }
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "page_size": 20,
+                      "total": 1,
+                      "total_pages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.\n\n`IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "IMPORT_EXPIRED": {
+                    "summary": "IMPORT_EXPIRED",
+                    "value": {
+                      "code": "IMPORT_EXPIRED",
+                      "message_ru": "Проверка файла устарела. Загрузите файл снова.",
+                      "message_uz": "Fayl tekşiruvi eskirdi. Faylni qayta yuklang.",
+                      "message_en": "The file check has expired. Upload the file again.",
+                      "details": null
+                    }
+                  },
+                  "IMPORT_DISCARDED": {
+                    "summary": "IMPORT_DISCARDED",
+                    "value": {
+                      "code": "IMPORT_DISCARDED",
+                      "message_ru": "Загрузка отменена. Загрузите файл снова.",
+                      "message_uz": "Yuklaş bekor qilingan. Faylni qayta yuklang.",
+                      "message_en": "The upload was cancelled. Upload the file again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Отчёт загрузки конкурентов",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      },
+      "delete": {
+        "description": "Отменяет непримененную загрузку: статус `discarded`, отчёт удаляется. Повтор и отмена просроченной безопасны (204).\n- Применённую отменить нельзя — 409 `IMPORT_ALREADY_APPLIED`.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».",
+        "operationId": "competitorsImportDiscard",
+        "parameters": [
+          {
+            "name": "importId",
+            "required": true,
+            "in": "path",
+            "description": "Id загрузки (из ответа `POST …/imports`).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id загрузки (из ответа `POST …/imports`).",
+              "example": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Загрузка отменена."
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`IMPORT_ALREADY_APPLIED` — Загрузка уже применена — отменить её нельзя.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "IMPORT_ALREADY_APPLIED": {
+                    "summary": "IMPORT_ALREADY_APPLIED",
+                    "value": {
+                      "code": "IMPORT_ALREADY_APPLIED",
+                      "message_ru": "Загрузка уже применена — отменить её нельзя.",
+                      "message_uz": "Yuklaş allaqaçon qöllangan — uni bekor qilib bölmaydi.",
+                      "message_en": "The upload has already been applied and cannot be cancelled.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Отменить загрузку конкурентов",
+        "tags": [
+          "Admin · Settings · Locations"
+        ],
+        "x-required-permissions": [
+          "settings.manage"
+        ]
+      }
+    },
+    "/api/v1/admin/competitors/imports/{importId}/apply": {
+      "post": {
+        "description": "Создаёт конкурентов и маркеты из проверенного файла одной транзакцией. **Файл с ошибками не применяется** — 409 `IMPORT_HAS_ERRORS`. Ничего не удаляет и не меняет.\n\n- Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».\n- Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.\n- Справочники сверяются заново в момент записи; появились ошибки — 409 `IMPORT_OUTDATED`, загрузите файл снова.\n- Идемпотентно: повтор возвращает ту же сессию (`applied`, `result`). Повторная загрузка того же файла — все строки `unchanged`.\n- Побочные эффекты: аудит (`chains`, `create` и `stores`, `create` с `diff.import_id`).",
+        "operationId": "competitorsImportApply",
+        "parameters": [
+          {
+            "name": "importId",
+            "required": true,
+            "in": "path",
+            "description": "Id загрузки (из ответа `POST …/imports`).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Id загрузки (из ответа `POST …/imports`).",
+              "example": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Применено (`applied`, `result`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorImportSession"
+                },
+                "example": {
+                  "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                  "kind": "competitors",
+                  "status": "draft",
+                  "can_apply": false,
+                  "file_name": "konkurenty.xlsx",
+                  "file_size": 48213,
+                  "sheet_name": "Лист1",
+                  "header_row": 1,
+                  "counts": {
+                    "rows_total": 99,
+                    "rows_with_errors": 1,
+                    "rows_with_warnings": 2,
+                    "errors_total": 1,
+                    "warnings_total": 2,
+                    "create": 4,
+                    "update": 7,
+                    "unchanged": 87,
+                    "invalid": 1
+                  },
+                  "columns": {
+                    "mapped": [
+                      {
+                        "key": "competitor",
+                        "letter": "A",
+                        "header": "Конкурент*"
+                      },
+                      {
+                        "key": "kind",
+                        "letter": "B",
+                        "header": "Вид*"
+                      },
+                      {
+                        "key": "city",
+                        "letter": "C",
+                        "header": "Город*"
+                      },
+                      {
+                        "key": "store",
+                        "letter": "D",
+                        "header": "Маркет*"
+                      }
+                    ],
+                    "ignored": [
+                      {
+                        "letter": "M",
+                        "header": "Конкурента X"
+                      }
+                    ],
+                    "missing": []
+                  },
+                  "file_issues": [],
+                  "created_at": "2026-12-07T09:15:00.000Z",
+                  "expires_at": "2026-12-08T09:15:00.000Z",
+                  "applied_at": null,
+                  "plan": {
+                    "new_competitors": [
+                      {
+                        "name": "Makro",
+                        "kind": "chain"
+                      }
+                    ],
+                    "new_stores": 2,
+                    "new_stores_by_city": [
+                      {
+                        "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                        "city_name_ru": "Ташкент",
+                        "city_name_uz": "Toşkent",
+                        "city_name_en": "Tashkent",
+                        "stores": 2
+                      }
+                    ],
+                    "unchanged_stores": 4
+                  },
+                  "result": null,
+                  "rows": {
+                    "filter": "errors",
+                    "items": [
+                      {
+                        "row_number": 4,
+                        "key": "Чиланзар",
+                        "action": "invalid",
+                        "status": "error",
+                        "issues": [
+                          {
+                            "severity": "error",
+                            "code": "city_not_found",
+                            "column": "city",
+                            "header": "Город*",
+                            "cell": "C4",
+                            "params": {
+                              "name": "Ташкентт"
+                            }
+                          }
+                        ],
+                        "values": {
+                          "competitor": "Makro",
+                          "kind": "chain",
+                          "city": "Ташкентт",
+                          "store": "Чиланзар",
+                          "address": null,
+                          "our_store_code": null
+                        }
+                      }
+                    ],
+                    "meta": {
+                      "page": 1,
+                      "page_size": 20,
+                      "total": 1,
+                      "total_pages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.\n\n`SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "UNAUTHORIZED": {
+                    "summary": "UNAUTHORIZED",
+                    "value": {
+                      "code": "UNAUTHORIZED",
+                      "message_ru": "Требуется вход в систему.",
+                      "message_uz": "Tizimga kiriş talab etiladi.",
+                      "message_en": "Sign-in is required.",
+                      "details": null
+                    }
+                  },
+                  "SESSION_EXPIRED": {
+                    "summary": "SESSION_EXPIRED",
+                    "value": {
+                      "code": "SESSION_EXPIRED",
+                      "message_ru": "Сессия истекла. Войдите снова.",
+                      "message_uz": "Sessiya muddati tugadi. Qaytadan kiring.",
+                      "message_en": "Your session has expired. Please sign in again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).\n\n`ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "FORBIDDEN": {
+                    "summary": "FORBIDDEN",
+                    "value": {
+                      "code": "FORBIDDEN",
+                      "message_ru": "Недостаточно прав для этого действия.",
+                      "message_uz": "Bu amal uçun huquqingiz yetarli emas.",
+                      "message_en": "You do not have permission to perform this action.",
+                      "details": {
+                        "reason": "missing_permission",
+                        "required": [
+                          "users.manage"
+                        ]
+                      }
+                    }
+                  },
+                  "ORIGIN_NOT_ALLOWED": {
+                    "summary": "ORIGIN_NOT_ALLOWED",
+                    "value": {
+                      "code": "ORIGIN_NOT_ALLOWED",
+                      "message_ru": "Запрос отправлен с неразрешённого адреса. Откройте админку по её адресу и повторите.",
+                      "message_uz": "Sörov ruxsat etilmagan manzildan yuborilgan. Admin panelni öz manzilida oçing va qayta urinib köring.",
+                      "message_en": "The request came from an origin that is not allowed. Open the admin panel at its own address and try again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`NOT_FOUND` — Запрошенный объект не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "NOT_FOUND": {
+                    "summary": "NOT_FOUND",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "message_ru": "Запрошенный объект не найден.",
+                      "message_uz": "Söralgan obyekt topilmadi.",
+                      "message_en": "The requested item was not found.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`IMPORT_HAS_ERRORS` — В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется.\n\n`IMPORT_OUTDATED` — Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "IMPORT_HAS_ERRORS": {
+                    "summary": "IMPORT_HAS_ERRORS",
+                    "value": {
+                      "code": "IMPORT_HAS_ERRORS",
+                      "message_ru": "В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется.",
+                      "message_uz": "Faylda xatolar bor — ularni tuzatib, faylni qayta yuklang. Xatoli fayl qöllanmaydi.",
+                      "message_en": "The file has errors — fix them and upload the file again. A file with errors is not applied.",
+                      "details": {
+                        "rows_with_errors": 3,
+                        "errors_total": 4
+                      }
+                    }
+                  },
+                  "IMPORT_OUTDATED": {
+                    "summary": "IMPORT_OUTDATED",
+                    "value": {
+                      "code": "IMPORT_OUTDATED",
+                      "message_ru": "Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова.",
+                      "message_uz": "Fayl tekşirilgandan keyin maʼlumotlar özgardi (savatning yangi versiyasi yoki maʼlumotnoma). Faylni qayta yuklang.",
+                      "message_en": "The data changed after the file was checked (a new basket version or catalogue). Upload the file again.",
+                      "details": {
+                        "reason": "active_version_changed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.\n\n`IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "IMPORT_EXPIRED": {
+                    "summary": "IMPORT_EXPIRED",
+                    "value": {
+                      "code": "IMPORT_EXPIRED",
+                      "message_ru": "Проверка файла устарела. Загрузите файл снова.",
+                      "message_uz": "Fayl tekşiruvi eskirdi. Faylni qayta yuklang.",
+                      "message_en": "The file check has expired. Upload the file again.",
+                      "details": null
+                    }
+                  },
+                  "IMPORT_DISCARDED": {
+                    "summary": "IMPORT_DISCARDED",
+                    "value": {
+                      "code": "IMPORT_DISCARDED",
+                      "message_ru": "Загрузка отменена. Загрузите файл снова.",
+                      "message_uz": "Yuklaş bekor qilingan. Faylni qayta yuklang.",
+                      "message_en": "The upload was cancelled. Upload the file again.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`VALIDATION_FAILED` — Данные не прошли проверку.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_FAILED": {
+                    "summary": "VALIDATION_FAILED",
+                    "value": {
+                      "code": "VALIDATION_FAILED",
+                      "message_ru": "Данные не прошли проверку.",
+                      "message_uz": "Maʼlumotlar tekşiruvdan ötmadi.",
+                      "message_en": "The data failed validation.",
+                      "details": {
+                        "fields": [
+                          {
+                            "path": "shelf_price",
+                            "code": "too_small",
+                            "message": "Too small: expected number to be >0"
+                          },
+                          {
+                            "path": "availability",
+                            "code": "invalid_value",
+                            "message": "Invalid option: expected one of \"in\"|\"oos\"|\"analog\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "TOO_MANY_REQUESTS": {
+                    "summary": "TOO_MANY_REQUESTS",
+                    "value": {
+                      "code": "TOO_MANY_REQUESTS",
+                      "message_ru": "Слишком много запросов. Повторите позже.",
+                      "message_uz": "Sörovlar juda köp. Keyinroq qayta urinib köring.",
+                      "message_en": "Too many requests. Please try again later.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INTERNAL_ERROR": {
+                    "summary": "INTERNAL_ERROR",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "message_ru": "Внутренняя ошибка сервера. Мы уже разбираемся.",
+                      "message_uz": "Serverda içki xatolik. Biz allaqaçon tekşiryapmiz.",
+                      "message_en": "Internal server error. We are already looking into it.",
+                      "details": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "summary": "Применить загрузку конкурентов",
+        "tags": [
+          "Admin · Settings · Locations"
         ],
         "x-required-permissions": [
           "settings.manage"
@@ -58728,7 +61208,7 @@
     },
     {
       "name": "Admin · Settings · Locations",
-      "description": "Настройки «Маркеты и регионы»: регионы, города, сети конкурентов и базары, маркеты конкурентов с привязкой корзин и парой «наш магазин — маркет». Чтение — любая офисная роль в зоне своих регионов; изменение — только суперадмин (`settings.manage`). Удаления нет: записи архивируются, история цен и PI сохраняется."
+      "description": "Настройки «Конкуренты» и «Регионы и города»: регионы, города, сети конкурентов и базары, маркеты конкурентов с привязкой корзин и парой «наш магазин — маркет». Чтение — любая офисная роль в зоне своих регионов; изменение — только суперадмин (`settings.manage`). Удаления нет: записи архивируются, история цен и PI сохраняется."
     },
     {
       "name": "Admin · Settings · Our stores",
@@ -62843,6 +65323,11 @@
             "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
             "example": "chain"
           },
+          "prices_differ": {
+            "type": "boolean",
+            "description": "В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`.",
+            "example": false
+          },
           "archived_at": {
             "nullable": true,
             "description": "Момент архивации (ISO 8601); `null` — запись действует.",
@@ -62863,6 +65348,7 @@
           "id",
           "name",
           "kind",
+          "prices_differ",
           "archived_at",
           "stores_count"
         ],
@@ -62887,6 +65373,11 @@
             ],
             "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
             "example": "chain"
+          },
+          "prices_differ": {
+            "description": "В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.",
+            "example": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -62913,9 +65404,14 @@
             ],
             "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
             "example": "chain"
+          },
+          "prices_differ": {
+            "description": "В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.",
+            "example": false,
+            "type": "boolean"
           }
         },
-        "description": "Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны."
+        "description": "Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны. Смена `kind` на `bazaar` сбрасывает `prices_differ` в `false`. Смена `prices_differ` пересматривает роли маркетов (см. описание эндпоинта)."
       },
       "StorePage": {
         "type": "object",
@@ -63524,6 +66020,275 @@
           "role"
         ],
         "description": "Роль маркета в сети и регионе (ответ 4.1 отдела ценообразования, Q-43)."
+      },
+      "CompetitorPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Competitor"
+            },
+            "description": "Элементы текущей страницы."
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "description": "Постраничный список."
+      },
+      "Competitor": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id сети.",
+            "example": "0194a1b2-0000-7000-8000-0000000000d1"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название; уникально без учёта регистра среди действующих сетей.",
+            "example": "Makro"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chain",
+              "bazaar"
+            ],
+            "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
+            "example": "chain"
+          },
+          "prices_differ": {
+            "type": "boolean",
+            "description": "В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`.",
+            "example": false
+          },
+          "archived_at": {
+            "nullable": true,
+            "description": "Момент архивации (ISO 8601); `null` — запись действует.",
+            "example": null,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "stores_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Действующих маркетов сети.",
+            "example": 8
+          },
+          "stores_matched": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Маркетов конкурента, подходящих под фильтры запроса и зону видимости. Может быть больше длины `stores`: в ответе не больше 100 маркетов конкурента.",
+            "example": 1
+          },
+          "stores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Store"
+            },
+            "description": "Маркеты под фильтры, первые 100 (регион, название). Если название конкурента подходит под `q` — все его маркеты."
+          },
+          "primary_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitorPrimaryRegion"
+            },
+            "description": "Регионы зоны видимости, где основной маркет уже есть, — независимо от фильтров. Новый маркет в таком регионе станет запасным (кроме сети с `prices_differ`)."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "prices_differ",
+          "archived_at",
+          "stores_count",
+          "stores_matched",
+          "stores",
+          "primary_regions"
+        ],
+        "additionalProperties": false,
+        "description": "Конкурент (сеть или базар) со своими маркетами."
+      },
+      "CompetitorPrimaryRegion": {
+        "type": "object",
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Регион, где у конкурента есть действующий основной маркет.",
+            "example": "0194a1b2-0000-7000-8000-000000000001"
+          },
+          "region_name_ru": {
+            "type": "string",
+            "description": "Название региона на русском.",
+            "example": "г. Ташкент"
+          },
+          "region_name_uz": {
+            "type": "string",
+            "description": "Название региона на узбекском (латиница).",
+            "example": "Toşkent ş."
+          },
+          "region_name_en": {
+            "type": "string",
+            "description": "Название региона на английском.",
+            "example": "Tashkent city"
+          },
+          "stores_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Действующих основных маркетов в регионе. Больше 1 у сети без `prices_differ` — старые данные, созданные до правила: экран просит выбрать один (`PUT /admin/stores/{id}/role`).",
+            "example": 1
+          }
+        },
+        "required": [
+          "region_id",
+          "region_name_ru",
+          "region_name_uz",
+          "region_name_en",
+          "stores_count"
+        ],
+        "additionalProperties": false,
+        "description": "Регион с основным маркетом конкурента."
+      },
+      "CreateCompetitorRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Название сети или базара. Дубль — 409 `LOCATION_NAME_TAKEN`.",
+            "example": "Makro"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chain",
+              "bazaar"
+            ],
+            "description": "Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.",
+            "example": "chain"
+          },
+          "prices_differ": {
+            "description": "В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.",
+            "example": false,
+            "type": "boolean"
+          },
+          "stores": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitorStoreInput"
+            },
+            "description": "Маркеты, от 1 до 50. Создаются по порядку: первый в регионе — основной, следующие — запасные; у сети с `prices_differ` все основные.",
+            "example": [
+              {
+                "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                "name": "Makro Юнусабад",
+                "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "stores"
+        ],
+        "description": "Новый конкурент сразу с маркетами.",
+        "example": {
+          "name": "Makro",
+          "kind": "chain",
+          "prices_differ": false,
+          "stores": [
+            {
+              "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+              "name": "Makro Юнусабад",
+              "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+            }
+          ]
+        }
+      },
+      "CompetitorStoreInput": {
+        "type": "object",
+        "properties": {
+          "city_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Действующий город (id из `GET /admin/cities`); определяет регион маркета.",
+            "example": "0194a1b2-0000-7000-8000-0000000000c1"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Название маркета.",
+            "example": "Makro Юнусабад"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Адрес, до 300 символов.",
+            "example": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+          },
+          "our_store_id": {
+            "description": "Парный наш магазин (id из `GET /admin/our-stores`), в том же регионе; `null` или не передан — без пары.",
+            "example": "0194a1b2-0000-7000-8000-0000000000e1",
+            "nullable": true,
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "city_id",
+          "name"
+        ],
+        "description": "Маркет конкурента в форме: город, название, адрес и для базара — наш магазин для сравнения (того же региона)."
+      },
+      "AddCompetitorStoresRequest": {
+        "type": "object",
+        "properties": {
+          "stores": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompetitorStoreInput"
+            },
+            "description": "Маркеты, от 1 до 50. Создаются по порядку: первый в регионе — основной, следующие — запасные; у сети с `prices_differ` все основные.",
+            "example": [
+              {
+                "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                "name": "Makro Юнусабад",
+                "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stores"
+        ],
+        "description": "Новые маркеты существующего конкурента."
       },
       "OurStorePage": {
         "type": "object",
@@ -64806,7 +67571,7 @@
               "competitors",
               "sku_pricing"
             ],
-            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
+            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.",
             "example": "basket_version"
           },
           "status": {
@@ -65148,9 +67913,17 @@
               "sales_period_from_header",
               "sales_period_missing",
               "sku_skipped",
-              "competitor_not_found"
+              "competitor_not_found",
+              "competitor_archived",
+              "competitor_kind_mismatch",
+              "city_not_found",
+              "city_ambiguous",
+              "our_store_not_found",
+              "our_store_other_region",
+              "store_duplicate_in_file",
+              "store_archived"
             ],
-            "description": "Машиночитаемый код замечания. Текст админка берёт по коду на языке пользователя и подставляет `{header}` и `params`. Коды и шаблоны (RU / UZ / EN):\n- `value_required` — Заполните «{header}» / «{header}»ni töldiring / Fill in “{header}”\n- `invalid_number` — «{header}»: не число ({value}) / «{header}»: son emas ({value}) / “{header}”: not a number ({value})\n- `invalid_integer` — «{header}»: нужно целое число ({value}) / «{header}»: butun son kerak ({value}) / “{header}”: a whole number is required ({value})\n- `invalid_date` — «{header}»: не дата ({value}); формат ДД.ММ.ГГГГ / «{header}»: sana emas ({value}); format KK.OO.YYYY / “{header}”: not a date ({value}); use DD.MM.YYYY\n- `must_be_positive` — «{header}»: должно быть больше 0 / «{header}»: 0 dan katta bölişi kerak / “{header}”: must be greater than 0\n- `must_be_non_negative` — «{header}»: не может быть меньше 0 / «{header}»: 0 dan kiçik bölişi mumkin emas / “{header}”: cannot be negative\n- `value_too_large` — «{header}»: не больше {max} / «{header}»: {max} dan oşmasin / “{header}”: at most {max}\n- `value_too_long` — «{header}»: не длиннее {max} символов / «{header}»: {max} belgidan oşmasin / “{header}”: at most {max} characters\n- `invalid_value` — «{header}»: недопустимое значение {value}; можно: {allowed} / «{header}»: notöğri qiymat {value}; mumkin: {allowed} / “{header}”: invalid value {value}; allowed: {allowed}\n- `invalid_code` — «{header}»: код SAP — латиница, цифры, . _ / - (не M-…), до {max} символов / «{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigaça / “{header}”: SAP code — Latin letters, digits, . _ / - (not M-…), up to {max} characters\n- `invalid_ean` — «{header}»: штрихкод EAN-8 или EAN-13 с верной контрольной цифрой / «{header}»: nazorat raqami töğri EAN-8 yoki EAN-13 ştrix-kodi / “{header}”: EAN-8 or EAN-13 barcode with a valid check digit\n- `pack_incomplete` — Фасовка: укажите и количество, и единицу / Qadoq: miqdor va birlikni birga körsating / Pack size: give both the quantity and the unit\n- `formula_error` — «{header}»: ошибка формулы {value} / «{header}»: formula xatosi {value} / “{header}”: formula error {value}\n- `duplicate_in_file` — Код {code} повторяется (также в строке {first_row}) / {code} kodi takrorlangan ({first_row}-qatorda ham) / Code {code} is repeated (also in row {first_row})\n- `sku_not_found` — SAP {code} нет в справочнике SKU — сначала загрузите справочник / SAP {code} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang / SAP {code} is not in the SKU catalogue — upload the catalogue first\n- `sku_archived` — SKU {code} в архиве — восстановите его в справочнике / SKU {code} arxivda — maʼlumotnomada tiklang / SKU {code} is archived — restore it in the catalogue\n- `manual_sku` — SKU {code} добавлен вручную — загрузкой не меняется / SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi / SKU {code} was added manually — uploads do not change it\n- `category_not_found` — Категории {code} нет в справочнике / {code} kategoriyasi maʼlumotnomada yöq / Category {code} is not in the catalogue\n- `category_archived` — Категория {code} в архиве / {code} kategoriyasi arxivda / Category {code} is archived\n- `purchase_price_missing` — Нет закупочной цены — сохранится пустой / Xarid narxi yöq — böş saqlanadi / No purchase price — it will be stored empty\n- `sales_volume_zero` — Объём продаж 0 — SKU не повлияет на PI / Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi / Sales volume is 0 — the SKU will not affect PI\n- `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold\n- `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})\n- `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}\n- `category_created` — Категории «{name}» нет в справочнике — она будет создана при применении / «{name}» kategoriyasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi / Category “{name}” is not in the catalogue — it will be created on apply\n- `pack_not_recognized` — Фасовка не распознана в названии — укажите её колонками фасовки или в карточке SKU: без неё цена аналога не пересчитается / Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi / Pack size not recognised in the name — set it in the pack columns or the SKU card: the analog price cannot be recalculated without it\n- `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty\n- `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current\n- `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header\n- `sku_skipped` — SAP {code} нет в справочнике SKU — строка не загрузится / SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi / SAP {code} is not in the SKU catalogue — the row will not be loaded\n- `competitor_not_found` — Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся / «{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi / Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded",
+            "description": "Машиночитаемый код замечания. Текст админка берёт по коду на языке пользователя и подставляет `{header}` и `params`. Коды и шаблоны (RU / UZ / EN):\n- `value_required` — Заполните «{header}» / «{header}»ni töldiring / Fill in “{header}”\n- `invalid_number` — «{header}»: не число ({value}) / «{header}»: son emas ({value}) / “{header}”: not a number ({value})\n- `invalid_integer` — «{header}»: нужно целое число ({value}) / «{header}»: butun son kerak ({value}) / “{header}”: a whole number is required ({value})\n- `invalid_date` — «{header}»: не дата ({value}); формат ДД.ММ.ГГГГ / «{header}»: sana emas ({value}); format KK.OO.YYYY / “{header}”: not a date ({value}); use DD.MM.YYYY\n- `must_be_positive` — «{header}»: должно быть больше 0 / «{header}»: 0 dan katta bölişi kerak / “{header}”: must be greater than 0\n- `must_be_non_negative` — «{header}»: не может быть меньше 0 / «{header}»: 0 dan kiçik bölişi mumkin emas / “{header}”: cannot be negative\n- `value_too_large` — «{header}»: не больше {max} / «{header}»: {max} dan oşmasin / “{header}”: at most {max}\n- `value_too_long` — «{header}»: не длиннее {max} символов / «{header}»: {max} belgidan oşmasin / “{header}”: at most {max} characters\n- `invalid_value` — «{header}»: недопустимое значение {value}; можно: {allowed} / «{header}»: notöğri qiymat {value}; mumkin: {allowed} / “{header}”: invalid value {value}; allowed: {allowed}\n- `invalid_code` — «{header}»: код SAP — латиница, цифры, . _ / - (не M-…), до {max} символов / «{header}»: SAP kodi — lotin harflari, raqamlar, . _ / - (M-… emas), {max} belgigaça / “{header}”: SAP code — Latin letters, digits, . _ / - (not M-…), up to {max} characters\n- `invalid_ean` — «{header}»: штрихкод EAN-8 или EAN-13 с верной контрольной цифрой / «{header}»: nazorat raqami töğri EAN-8 yoki EAN-13 ştrix-kodi / “{header}”: EAN-8 or EAN-13 barcode with a valid check digit\n- `pack_incomplete` — Фасовка: укажите и количество, и единицу / Qadoq: miqdor va birlikni birga körsating / Pack size: give both the quantity and the unit\n- `formula_error` — «{header}»: ошибка формулы {value} / «{header}»: formula xatosi {value} / “{header}”: formula error {value}\n- `duplicate_in_file` — Код {code} повторяется (также в строке {first_row}) / {code} kodi takrorlangan ({first_row}-qatorda ham) / Code {code} is repeated (also in row {first_row})\n- `sku_not_found` — SAP {code} нет в справочнике SKU — сначала загрузите справочник / SAP {code} SKU maʼlumotnomasida yöq — avval maʼlumotnomani yuklang / SAP {code} is not in the SKU catalogue — upload the catalogue first\n- `sku_archived` — SKU {code} в архиве — восстановите его в справочнике / SKU {code} arxivda — maʼlumotnomada tiklang / SKU {code} is archived — restore it in the catalogue\n- `manual_sku` — SKU {code} добавлен вручную — загрузкой не меняется / SKU {code} qölda qöşilgan — yuklaş orqali özgarmaydi / SKU {code} was added manually — uploads do not change it\n- `category_not_found` — Категории {code} нет в справочнике / {code} kategoriyasi maʼlumotnomada yöq / Category {code} is not in the catalogue\n- `category_archived` — Категория {code} в архиве / {code} kategoriyasi arxivda / Category {code} is archived\n- `purchase_price_missing` — Нет закупочной цены — сохранится пустой / Xarid narxi yöq — böş saqlanadi / No purchase price — it will be stored empty\n- `sales_volume_zero` — Объём продаж 0 — SKU не повлияет на PI / Sotuv hajmi 0 — SKU PI ga taʼsir qilmaydi / Sales volume is 0 — the SKU will not affect PI\n- `price_change_over_threshold` — «{header}»: {previous} → {current} ({change_percent}%), больше порога {threshold_percent}% / «{header}»: {previous} → {current} ({change_percent}%), {threshold_percent}% çegarasidan oşdi / “{header}”: {previous} → {current} ({change_percent}%), above the {threshold_percent}% threshold\n- `regular_price_below_price` — Цена без РМ ({regular_price}) ниже РЦ ({price}) / Aksiyasiz narx ({regular_price}) çakana narxdan ({price}) past / Price without promo ({regular_price}) is below the retail price ({price})\n- `promo_ended` — Акция закончилась {date} — раньше начала версии {valid_from} / Aksiya {date} da tugagan — versiya boşlanişidan ({valid_from}) oldin / Promo ended on {date} — before the version start {valid_from}\n- `category_created` — Категории «{name}» нет в справочнике — она будет создана при применении / «{name}» kategoriyasi maʼlumotnomada yöq — yuklaş qöllanganda yaratiladi / Category “{name}” is not in the catalogue — it will be created on apply\n- `pack_not_recognized` — Фасовка не распознана в названии — укажите её колонками фасовки или в карточке SKU: без неё цена аналога не пересчитается / Qadoq nomdan aniqlanmadi — uni qadoq ustunlarida yoki SKU kartoçkasida körsating: usiz analog narxi qayta hisoblanmaydi / Pack size not recognised in the name — set it in the pack columns or the SKU card: the analog price cannot be recalculated without it\n- `column_missing` — Нет колонки «{header}» — значения будут пустыми / «{header}» ustuni yöq — qiymatlar böş böladi / Column “{header}” is missing — values will be empty\n- `sales_period_from_header` — Период продаж {from} — {to} взят из заголовка «{header}». Проверьте, что он актуален / Sotuv davri {from} — {to} «{header}» sarlavhasidan olindi. Dolzarbligini tekşiring / Sales period {from} — {to} is taken from the header “{header}”. Check that it is current\n- `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header\n- `sku_skipped` — SAP {code} нет в справочнике SKU — строка не загрузится / SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi / SAP {code} is not in the SKU catalogue — the row will not be loaded\n- `competitor_not_found` — Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся / «{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi / Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded\n- `competitor_archived` — Конкурент «{name}» в архиве — сначала верните его из архива / «{name}» raqobatçisi arxivda — avval uni arxivdan qaytaring / Competitor “{name}” is archived — restore it first\n- `competitor_kind_mismatch` — «{header}»: у конкурента «{name}» другой вид — {expected} / «{header}»: «{name}» raqobatçisining turi boşqa — {expected} / “{header}”: competitor “{name}” has another type — {expected}\n- `city_not_found` — Города «{name}» нет в справочнике — добавьте его в «Регионы и города» / «{name}» şahri maʼlumotnomada yöq — uni «Hududlar va şaharlar» bölimida qöşing / City “{name}” is not in the directory — add it in “Regions and cities”\n- `city_ambiguous` — Город «{name}» есть в нескольких регионах ({regions}) — добавьте этот маркет вручную / «{name}» şahri bir neça hududda bor ({regions}) — bu marketni qölda qöşing / City “{name}” exists in several regions ({regions}) — add this store manually\n- `our_store_not_found` — Нашего магазина {code} нет среди действующих / {code} dökonimiz faol dökonlar orasida yöq / Our store {code} is not among the active stores\n- `our_store_other_region` — Наш магазин {code} в другом регионе ({region}) / {code} dökonimiz boşqa hududda ({region}) / Our store {code} is in another region ({region})\n- `store_duplicate_in_file` — Маркет «{name}» повторяется (также в строке {first_row}) / «{name}» marketi takrorlangan ({first_row}-qatorda ham) / Store “{name}” is repeated (also in row {first_row})\n- `store_archived` — Маркет «{name}» уже есть, но в архиве — загрузка его не вернёт / «{name}» marketi bor, lekin arxivda — yuklaş uni qaytarmaydi / Store “{name}” exists but is archived — the upload will not restore it",
             "example": "sku_not_found"
           },
           "column": {
@@ -65260,7 +68033,7 @@
           },
           "key": {
             "nullable": true,
-            "description": "Код SAP строки; `null` — ячейка пуста.",
+            "description": "Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.",
             "example": "101010102-00005",
             "type": "string"
           },
@@ -65394,6 +68167,420 @@
         ],
         "additionalProperties": false,
         "description": "Значения строки после разбора. `null` — ячейка пуста: у существующего SKU поле не меняется."
+      },
+      "CompetitorImportSession": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Id загрузки.",
+            "example": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sku_catalog",
+              "basket_version",
+              "history_wave",
+              "competitors",
+              "sku_pricing"
+            ],
+            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.",
+            "example": "basket_version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "applied",
+              "discarded",
+              "expired"
+            ],
+            "description": "`draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.",
+            "example": "draft"
+          },
+          "can_apply": {
+            "type": "boolean",
+            "description": "`true` — статус `draft` и ошибок нет: кнопка «Применить» активна.",
+            "example": false
+          },
+          "file_name": {
+            "type": "string",
+            "description": "Имя файла.",
+            "example": "KVI 04.11.2026.xlsx"
+          },
+          "file_size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Размер файла, байт.",
+            "example": 48213
+          },
+          "sheet_name": {
+            "type": "string",
+            "description": "Лист, с которого взяты данные.",
+            "example": "KVI"
+          },
+          "header_row": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "description": "Номер строки заголовка на листе.",
+            "example": 1
+          },
+          "counts": {
+            "$ref": "#/components/schemas/ImportCounts"
+          },
+          "columns": {
+            "$ref": "#/components/schemas/ImportColumns"
+          },
+          "file_issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportIssue"
+            },
+            "description": "Предупреждения ко всему файлу: нет необязательной колонки, период продаж из заголовка или не указан."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "Когда загружен.",
+            "example": "2026-12-07T09:15:00.000Z"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "До какого момента можно применить (24 ч от загрузки). Позже — 410 `IMPORT_EXPIRED`, отчёт по строкам удаляется.",
+            "example": "2026-12-08T09:15:00.000Z"
+          },
+          "applied_at": {
+            "nullable": true,
+            "description": "Когда применён; `null` — не применён.",
+            "example": null,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/CompetitorImportPlan"
+          },
+          "result": {
+            "nullable": true,
+            "description": "Итог применения; `null` — ещё не применена.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CompetitorImportResult"
+              }
+            ]
+          },
+          "rows": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "errors",
+                  "warnings"
+                ],
+                "description": "Применённый фильтр строк.",
+                "example": "all"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CompetitorImportRow"
+                },
+                "description": "Строки отчёта текущей страницы."
+              },
+              "meta": {
+                "$ref": "#/components/schemas/PaginationMeta"
+              }
+            },
+            "required": [
+              "filter",
+              "items",
+              "meta"
+            ],
+            "additionalProperties": false,
+            "description": "Отчёт по строкам, постранично (query `page`, `page_size`, `filter`)."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "can_apply",
+          "file_name",
+          "file_size",
+          "sheet_name",
+          "header_row",
+          "counts",
+          "columns",
+          "file_issues",
+          "created_at",
+          "expires_at",
+          "applied_at",
+          "plan",
+          "result",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "Загрузка конкурентов и маркетов: сводка проверки, что будет создано, и отчёт по строкам."
+      },
+      "CompetitorImportPlan": {
+        "type": "object",
+        "properties": {
+          "new_competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Название из файла.",
+                  "example": "Makro"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "chain",
+                    "bazaar"
+                  ],
+                  "description": "Вид.",
+                  "example": "chain"
+                }
+              },
+              "required": [
+                "name",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Конкуренты, которых ещё нет, — будут созданы."
+          },
+          "new_stores": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Сколько маркетов будет создано.",
+            "example": 3
+          },
+          "new_stores_by_city": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "city_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "Id города.",
+                  "example": "0194a1b2-0000-7000-8000-0000000000c1"
+                },
+                "city_name_ru": {
+                  "type": "string",
+                  "description": "Город на русском.",
+                  "example": "Ташкент"
+                },
+                "city_name_uz": {
+                  "type": "string",
+                  "description": "Город на узбекском (нет перевода — русское).",
+                  "example": "Toşkent"
+                },
+                "city_name_en": {
+                  "type": "string",
+                  "description": "Город на английском (нет перевода — русское).",
+                  "example": "Tashkent"
+                },
+                "stores": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991,
+                  "description": "Новых маркетов в городе.",
+                  "example": 2
+                }
+              },
+              "required": [
+                "city_id",
+                "city_name_ru",
+                "city_name_uz",
+                "city_name_en",
+                "stores"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Новые маркеты по городам, в порядке файла."
+          },
+          "unchanged_stores": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Маркетов уже есть — не изменятся.",
+            "example": 4
+          }
+        },
+        "required": [
+          "new_competitors",
+          "new_stores",
+          "new_stores_by_city",
+          "unchanged_stores"
+        ],
+        "additionalProperties": false,
+        "description": "Что создаст применение (строки без ошибок). Ничего не удаляется и не изменяется."
+      },
+      "CompetitorImportResult": {
+        "type": "object",
+        "properties": {
+          "competitors_created": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Создано конкурентов.",
+            "example": 1
+          },
+          "stores_created": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Создано маркетов.",
+            "example": 3
+          },
+          "unchanged": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Маркетов без изменений.",
+            "example": 4
+          }
+        },
+        "required": [
+          "competitors_created",
+          "stores_created",
+          "unchanged"
+        ],
+        "additionalProperties": false,
+        "description": "Итог применения загрузки конкурентов."
+      },
+      "CompetitorImportRow": {
+        "type": "object",
+        "properties": {
+          "row_number": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "description": "Номер строки на листе Excel — как видит пользователь.",
+            "example": 88
+          },
+          "key": {
+            "nullable": true,
+            "description": "Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.",
+            "example": "101010102-00005",
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "unchanged",
+              "invalid"
+            ],
+            "description": "Что произойдёт при применении: `create` — новое, `update` — изменится, `unchanged` — без изменений, `invalid` — есть ошибки.",
+            "example": "update"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "warning",
+              "error"
+            ],
+            "description": "`error` — есть ошибки, `warning` — только предупреждения, `ok` — замечаний нет.",
+            "example": "ok"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportIssue"
+            },
+            "description": "Ошибки и предупреждения строки по колонкам, в порядке колонок."
+          },
+          "values": {
+            "$ref": "#/components/schemas/CompetitorImportValues"
+          }
+        },
+        "required": [
+          "row_number",
+          "key",
+          "action",
+          "status",
+          "issues",
+          "values"
+        ],
+        "additionalProperties": false,
+        "description": "Строка отчёта проверки файла."
+      },
+      "CompetitorImportValues": {
+        "type": "object",
+        "properties": {
+          "competitor": {
+            "nullable": true,
+            "description": "Название конкурента.",
+            "example": "Makro",
+            "type": "string"
+          },
+          "kind": {
+            "nullable": true,
+            "description": "Вид: «Сеть» — `chain`, «Базар» — `bazaar`.",
+            "example": "chain",
+            "type": "string",
+            "enum": [
+              "chain",
+              "bazaar"
+            ]
+          },
+          "city": {
+            "nullable": true,
+            "description": "Город, как записан в файле.",
+            "example": "Ташкент",
+            "type": "string"
+          },
+          "store": {
+            "nullable": true,
+            "description": "Название маркета.",
+            "example": "Чиланзар",
+            "type": "string"
+          },
+          "address": {
+            "nullable": true,
+            "description": "Адрес; `null` — не указан.",
+            "example": "ул. Бунёдкор, 12",
+            "type": "string"
+          },
+          "our_store_code": {
+            "nullable": true,
+            "description": "Код нашего магазина для сравнения (обычно у базара); `null` — без пары.",
+            "example": null,
+            "type": "string"
+          }
+        },
+        "required": [
+          "competitor",
+          "kind",
+          "city",
+          "store",
+          "address",
+          "our_store_code"
+        ],
+        "additionalProperties": false,
+        "description": "Значения строки после разбора; `null` — ячейка пуста."
       },
       "PromoTypeList": {
         "type": "object",
@@ -67906,7 +71093,7 @@
               "competitors",
               "sku_pricing"
             ],
-            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
+            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.",
             "example": "basket_version"
           },
           "status": {
@@ -68200,7 +71387,7 @@
           },
           "key": {
             "nullable": true,
-            "description": "Код SAP строки; `null` — ячейка пуста.",
+            "description": "Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.",
             "example": "101010102-00005",
             "type": "string"
           },
@@ -77596,7 +80783,7 @@
               "competitors",
               "sku_pricing"
             ],
-            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.",
+            "description": "`sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.",
             "example": "basket_version"
           },
           "status": {
@@ -77964,7 +81151,7 @@
           },
           "key": {
             "nullable": true,
-            "description": "Код SAP строки; `null` — ячейка пуста.",
+            "description": "Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.",
             "example": "101010102-00005",
             "type": "string"
           },

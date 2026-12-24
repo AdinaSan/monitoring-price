@@ -1314,6 +1314,8 @@ export interface paths {
          *
          *     - Кто вызывает: суперадмин (`settings.manage`).
          *     - Название уникально без учёта регистра среди действующих: дубль — 409 `LOCATION_NAME_TAKEN`.
+         *     - `prices_differ = true` — в филиалах сети разные цены, каждый маркет проверяется отдельно; только для `kind = chain`, для базара — 422 `VALIDATION_FAILED` (`details.fields[].path = prices_differ`).
+         *     - Конкурента сразу с маркетами создаёт `POST /admin/competitors`.
          *     - Побочные эффекты: аудит (`chains`, `create`).
          */
         post: operations["chainsCreate"];
@@ -1344,11 +1346,13 @@ export interface paths {
         head?: never;
         /**
          * Изменить сеть
-         * @description Меняет название и вид сети.
+         * @description Меняет название, вид сети и признак «в филиалах разные цены».
          *
          *     - Кто вызывает: суперадмин (`settings.manage`).
          *     - Вид влияет на ввод цены оператором (у базара — диапазон мин–макс) и на расчёт PI (базар сравнивается с ценой парного нашего магазина, ТЗ §6); действует со следующей волны.
-         *     - Побочные эффекты: аудит (`chains`, `update`).
+         *     - `prices_differ` включили: все действующие запасные маркеты сети становятся основными. Выключили (или сеть стала базаром — признак сбрасывается сам): в каждом регионе основным остаётся действующий маркет, созданный раньше всех, остальные становятся запасными (`missing_only`). Всё в одной транзакции.
+         *     - `prices_differ = true` для базара — 422 `VALIDATION_FAILED`.
+         *     - Побочные эффекты: аудит (`chains`, `update`; смена роли — `stores`, `update` с `diff.reason` = `prices_differ_on` / `prices_differ_off`).
          */
         patch: operations["chainsUpdate"];
         trace?: never;
@@ -1425,6 +1429,7 @@ export interface paths {
          *     - Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`. Регион маркета — регион города.
          *     - Пару можно задать сразу (`our_store_id`).
          *     - Пара «наш магазин — маркет» нужна для PI базара: цена базара сравнивается с ценой **парного нашего магазина** по позиции корзины (`GET /admin/our-stores/{id}/prices`), ТЗ §6. Правила: наш магазин действует и находится в том же регионе, что маркет (иначе 422 `STORE_PAIR_REGION_MISMATCH`); к одному нашему магазину можно привязать несколько маркетов (сеть и базар); у маркета одна пара. Пара допустима и для сети, и для базара. Расчёт PI — этап 5.
+         *     - Роль нового маркета (BE-2.18): у конкурента уже есть действующий основной маркет в этом регионе — новый создаётся запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.
          *     - Побочные эффекты: аудит (`stores`, `create`).
          */
         post: operations["storesCreate"];
@@ -1462,7 +1467,8 @@ export interface paths {
          *     - Кто вызывает: суперадмин (`settings.manage`).
          *     - Чужой регион — 403 `FORBIDDEN` (`details.reason = region_not_allowed`); нет маркета — 404 `NOT_FOUND`.
          *     - Если у маркета есть пара, новый город должен быть в регионе нашего магазина, иначе 422 `STORE_PAIR_REGION_MISMATCH`.
-         *     - Побочные эффекты: аудит (`stores`, `update`) с diff.
+         *     - Смена сети или региона пересматривает роль, как у нового маркета на этом месте: основной там уже есть — станет запасным, нет — основным. Маркеты прежнего места не меняются.
+         *     - Побочные эффекты: аудит (`stores`, `update`) с diff; смена роли — отдельной записью (`diff.reason = moved`).
          */
         patch: operations["storesUpdate"];
         trace?: never;
@@ -1506,7 +1512,8 @@ export interface paths {
          *
          *     - Кто вызывает: суперадмин (`settings.manage`).
          *     - Сеть и город должны действовать, иначе 422 `LOCATION_ARCHIVED`.
-         *     - Побочные эффекты: аудит (`stores`, `restore`).
+         *     - Пока маркет был в архиве, основным в регионе мог стать другой — тогда он вернётся запасным; основного нет — основным.
+         *     - Побочные эффекты: аудит (`stores`, `restore`; смена роли — `update` с `diff.reason = restored`).
          */
         post: operations["storesRestore"];
         delete?: never;
@@ -1561,10 +1568,74 @@ export interface paths {
          *
          *     - `primary` — основной: его цены идут в PI сети. Прежний основной той же сети и региона становится резервным с режимом `missing_only` (в аудите — `replaced_by_primary`).
          *     - `reserve` + `reserve_mode`: `full` — вся корзина каждую волну, как обычный маркет; `missing_only` (по умолчанию) — задание создаётся, когда основной маркет волны собран, и содержит только SKU «нет в наличии» у основного; нечего добирать — задания нет.
+         *     - Повторный `primary` у маркета, который уже основной, снимает остальных основных региона — так исправляются старые данные с двумя основными.
+         *     - У сети с `prices_differ` резервных нет: `reserve` — 422 `VALIDATION_FAILED` (`details.fields[].path = role`), новый основной никого не вытесняет.
          *     - Действует на следующие волны и задания; уже созданные задания не меняются.
          */
         put: operations["storesSetRole"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Конкуренты с маркетами
+         * @description Конкуренты (сети и базары) со своими маркетами — одним запросом для экрана «Конкуренты».
+         *
+         *     - Кто вызывает: любая офисная роль; менеджер и утверждающий видят маркеты только своих регионов (сами конкуренты к региону не привязаны).
+         *     - Страница — по конкурентам; маркеты вложены (не больше 100 на конкурента, всего под фильтры — `stores_matched`). Сортировка: вид, название; маркеты — регион, название.
+         *     - Фильтры `region_id`, `has_pair`, `q` отбирают маркеты; конкурент без подходящих маркетов не показывается. Исключения: `q` совпал с названием конкурента, или фильтров по маркетам нет — тогда виден и конкурент без маркетов.
+         *     - `status`: `active` — действующие конкуренты и маркеты; `archived` — архивные маркеты (в том числе действующих конкурентов) и архивные конкуренты; `all` — все. Архив видит только `settings.manage`, иначе 403.
+         *     - `primary_regions` считается без учёта фильтров: по нему форма показывает, кем станет новый маркет, а экран — предупреждение о нескольких основных.
+         */
+        get: operations["competitorsList"];
+        put?: never;
+        /**
+         * Создать конкурента с маркетами
+         * @description Создаёт конкурента и его маркеты одной транзакцией.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты».
+         *     - Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.
+         *     - Ошибка любого маркета отменяет весь запрос: ничего не записано. Номер маркета в запросе (с 0) — `details.store_index`. Нет города или нашего магазина — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED`, наш магазин в другом регионе — 422 `STORE_PAIR_REGION_MISMATCH`, чужой регион — 403 `FORBIDDEN`.
+         *     - Название занято — 409 `LOCATION_NAME_TAKEN`; `prices_differ = true` для базара и один маркет дважды — 422 `VALIDATION_FAILED`.
+         *     - Побочные эффекты: аудит (`chains`, `create` и `stores`, `create` на каждый маркет).
+         */
+        post: operations["competitorsCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors/{id}/stores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Добавить маркеты конкуренту
+         * @description Добавляет маркеты существующему конкуренту одной транзакцией.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты».
+         *     - Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.
+         *     - Ошибка любого маркета отменяет весь запрос: ничего не записано. Номер маркета в запросе (с 0) — `details.store_index`. Нет города или нашего магазина — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED`, наш магазин в другом регионе — 422 `STORE_PAIR_REGION_MISMATCH`, чужой регион — 403 `FORBIDDEN`.
+         *     - Нет конкурента — 404 `NOT_FOUND`, в архиве — 422 `LOCATION_ARCHIVED` (`details.entity = chain`).
+         *     - Побочные эффекты: аудит (`stores`, `create` на каждый маркет). Маркеты конкурента, уже стоящие в корзинах, не меняются.
+         */
+        post: operations["competitorsAddStores"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2106,6 +2177,118 @@ export interface paths {
          *     - Побочные эффекты: аудит (`skus`, `import`, счётчики created/updated/unchanged). Корзины и волны не меняются.
          */
         post: operations["skuImportApply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors/import/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Шаблон загрузки конкурентов
+         * @description Шаблон xlsx: лист «Конкуренты» (заголовки, обязательные — со «*»), «Пример», «Города» и «Наши магазины» (действующие, для выбора) и «Инструкция».
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».
+         *     - Колонки: «Конкурент»* (`competitor`), «Вид»* (`kind`: Сеть / Базар), «Город»* (`city`), «Маркет»* (`store`), «Адрес» (`address`), «Наш магазин» (`our_store_code` — код, для базара). Порядок не важен, лишние колонки игнорируются.
+         */
+        get: operations["competitorsImportDownloadTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Проверить файл конкурентов
+         * @description Проверяет файл конкурентов и создаёт загрузку-черновик с отчётом по строкам и сводкой `plan` — что будет создано. **Ничего не записывает.**
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».
+         *     - Строка — маркет: `create` — будет создан (и новый конкурент, если его ещё нет), `unchanged` — маркет с тем же конкурентом, городом и названием уже есть и не изменится, `invalid` — ошибка.
+         *     - Конкурент и маркет узнаются по названию без учёта регистра; город — по названию RU, UZ или EN. Города нет — `city_not_found`, одно название в нескольких регионах — `city_ambiguous`.
+         *     - Прочие ошибки: пустая обязательная ячейка, неизвестный вид, вид не совпал с карточкой или другой строкой (`competitor_kind_mismatch`), конкурент в архиве (`competitor_archived`), маркет дважды в файле (`store_duplicate_in_file`), нашего магазина нет (`our_store_not_found`) или он в другом регионе (`our_store_other_region`). Маркет в архиве — предупреждение `store_archived`, он не возвращается.
+         *
+         *     **Как устроена загрузка** (одинаково для справочника SKU и версий корзины):
+         *     1. `POST …/imports` — файл проверяется целиком и построчно; ничего не записывается. Ответ — сессия загрузки (`draft`) со сводкой, сопоставлением колонок и первой страницей отчёта.
+         *     2. `GET …/imports/{importId}` — страницы отчёта (`page`, `page_size`, `filter=errors` — только строки с ошибками). Сессия живёт 24 ч.
+         *     3. `POST …/imports/{importId}/apply` — запись одной транзакцией, только если ошибок нет (`can_apply = true`), иначе 409 `IMPORT_HAS_ERRORS`. Повтор безопасен: вернётся та же применённая сессия.
+         *     4. `DELETE …/imports/{importId}` — отмена; отчёт удаляется.
+         *
+         *     Файл целиком не принимается — 422 `IMPORT_FILE_INVALID`, причина в `details.reason`; больше 10 МБ — 413 `PAYLOAD_TOO_LARGE` (`details.reason = file_too_large`).
+         *     Замечания по строкам — `code` + `params` (тексты RU/UZ/EN — в описании схемы `ImportIssue`), с колонкой и адресом ячейки.
+         */
+        post: operations["competitorsImportUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors/imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Отчёт загрузки конкурентов
+         * @description Повторное чтение сессии: сводка и страница отчёта. Отменённая — 410 `IMPORT_DISCARDED`, просроченная — 410 `IMPORT_EXPIRED`; чужого вида или другой корзины — 404.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».
+         */
+        get: operations["competitorsImportGet"];
+        put?: never;
+        post?: never;
+        /**
+         * Отменить загрузку конкурентов
+         * @description Отменяет непримененную загрузку: статус `discarded`, отчёт удаляется. Повтор и отмена просроченной безопасны (204).
+         *     - Применённую отменить нельзя — 409 `IMPORT_ALREADY_APPLIED`.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».
+         */
+        delete: operations["competitorsImportDiscard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/competitors/imports/{importId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Применить загрузку конкурентов
+         * @description Создаёт конкурентов и маркеты из проверенного файла одной транзакцией. **Файл с ошибками не применяется** — 409 `IMPORT_HAS_ERRORS`. Ничего не удаляет и не меняет.
+         *
+         *     - Кто вызывает: суперадмин (`settings.manage`), экран «Настройки → Конкуренты → Загрузить Excel».
+         *     - Роль нового маркета: у конкурента уже есть действующий основной маркет в регионе — новый становится запасным (`reserve`, `missing_only`), иначе основным (`primary`). У сети с `prices_differ` каждый маркет основной.
+         *     - Справочники сверяются заново в момент записи; появились ошибки — 409 `IMPORT_OUTDATED`, загрузите файл снова.
+         *     - Идемпотентно: повтор возвращает ту же сессию (`applied`, `result`). Повторная загрузка того же файла — все строки `unchanged`.
+         *     - Побочные эффекты: аудит (`chains`, `create` и `stores`, `create` с `diff.import_id`).
+         */
+        post: operations["competitorsImportApply"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7325,6 +7508,11 @@ export interface components {
              */
             kind: "chain" | "bazaar";
             /**
+             * @description В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`.
+             * @example false
+             */
+            prices_differ: boolean;
+            /**
              * Format: date-time
              * @description Момент архивации (ISO 8601); `null` — запись действует.
              * @example null
@@ -7349,8 +7537,13 @@ export interface components {
              * @enum {string}
              */
             kind: "chain" | "bazaar";
+            /**
+             * @description В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.
+             * @example false
+             */
+            prices_differ?: boolean;
         };
-        /** @description Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны. */
+        /** @description Изменение сети: только меняемые поля. Смена вида действует с ближайшей волны. Смена `kind` на `bazaar` сбрасывает `prices_differ` в `false`. Смена `prices_differ` пересматривает роли маркетов (см. описание эндпоинта). */
         UpdateChainRequest: {
             /**
              * @description Название сети или базара. Дубль — 409 `LOCATION_NAME_TAKEN`.
@@ -7363,6 +7556,11 @@ export interface components {
              * @enum {string}
              */
             kind?: "chain" | "bazaar";
+            /**
+             * @description В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.
+             * @example false
+             */
+            prices_differ?: boolean;
         };
         /** @description Постраничный список. */
         StorePage: {
@@ -7741,6 +7939,169 @@ export interface components {
              * @enum {string}
              */
             reserve_mode?: "full" | "missing_only";
+        };
+        /** @description Постраничный список. */
+        CompetitorPage: {
+            /** @description Элементы текущей страницы. */
+            items: components["schemas"]["Competitor"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        /** @description Конкурент (сеть или базар) со своими маркетами. */
+        Competitor: {
+            /**
+             * Format: uuid
+             * @description Id сети.
+             * @example 0194a1b2-0000-7000-8000-0000000000d1
+             */
+            id: string;
+            /**
+             * @description Название; уникально без учёта регистра среди действующих сетей.
+             * @example Makro
+             */
+            name: string;
+            /**
+             * @description Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.
+             * @example chain
+             * @enum {string}
+             */
+            kind: "chain" | "bazaar";
+            /**
+             * @description В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`.
+             * @example false
+             */
+            prices_differ: boolean;
+            /**
+             * Format: date-time
+             * @description Момент архивации (ISO 8601); `null` — запись действует.
+             * @example null
+             */
+            archived_at: string | null;
+            /**
+             * @description Действующих маркетов сети.
+             * @example 8
+             */
+            stores_count: number;
+            /**
+             * @description Маркетов конкурента, подходящих под фильтры запроса и зону видимости. Может быть больше длины `stores`: в ответе не больше 100 маркетов конкурента.
+             * @example 1
+             */
+            stores_matched: number;
+            /** @description Маркеты под фильтры, первые 100 (регион, название). Если название конкурента подходит под `q` — все его маркеты. */
+            stores: components["schemas"]["Store"][];
+            /** @description Регионы зоны видимости, где основной маркет уже есть, — независимо от фильтров. Новый маркет в таком регионе станет запасным (кроме сети с `prices_differ`). */
+            primary_regions: components["schemas"]["CompetitorPrimaryRegion"][];
+        };
+        /** @description Регион с основным маркетом конкурента. */
+        CompetitorPrimaryRegion: {
+            /**
+             * Format: uuid
+             * @description Регион, где у конкурента есть действующий основной маркет.
+             * @example 0194a1b2-0000-7000-8000-000000000001
+             */
+            region_id: string;
+            /**
+             * @description Название региона на русском.
+             * @example г. Ташкент
+             */
+            region_name_ru: string;
+            /**
+             * @description Название региона на узбекском (латиница).
+             * @example Toşkent ş.
+             */
+            region_name_uz: string;
+            /**
+             * @description Название региона на английском.
+             * @example Tashkent city
+             */
+            region_name_en: string;
+            /**
+             * @description Действующих основных маркетов в регионе. Больше 1 у сети без `prices_differ` — старые данные, созданные до правила: экран просит выбрать один (`PUT /admin/stores/{id}/role`).
+             * @example 1
+             */
+            stores_count: number;
+        };
+        /**
+         * @description Новый конкурент сразу с маркетами.
+         * @example {
+         *       "name": "Makro",
+         *       "kind": "chain",
+         *       "prices_differ": false,
+         *       "stores": [
+         *         {
+         *           "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+         *           "name": "Makro Юнусабад",
+         *           "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+         *         }
+         *       ]
+         *     }
+         */
+        CreateCompetitorRequest: {
+            /**
+             * @description Название сети или базара. Дубль — 409 `LOCATION_NAME_TAKEN`.
+             * @example Makro
+             */
+            name: string;
+            /**
+             * @description Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина.
+             * @example chain
+             * @enum {string}
+             */
+            kind: "chain" | "bazaar";
+            /**
+             * @description В филиалах сети разные цены (Q-61, ответ 43): правило «один основной маркет в регионе» не действует, каждый маркет — основной и проверяется отдельно. Только для `kind = chain`; у базара всегда `false`. `true` для базара — 422 `VALIDATION_FAILED`. Не передан при создании — `false`.
+             * @example false
+             */
+            prices_differ?: boolean;
+            /**
+             * @description Маркеты, от 1 до 50. Создаются по порядку: первый в регионе — основной, следующие — запасные; у сети с `prices_differ` все основные.
+             * @example [
+             *       {
+             *         "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+             *         "name": "Makro Юнусабад",
+             *         "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+             *       }
+             *     ]
+             */
+            stores: components["schemas"]["CompetitorStoreInput"][];
+        };
+        /** @description Маркет конкурента в форме: город, название, адрес и для базара — наш магазин для сравнения (того же региона). */
+        CompetitorStoreInput: {
+            /**
+             * Format: uuid
+             * @description Действующий город (id из `GET /admin/cities`); определяет регион маркета.
+             * @example 0194a1b2-0000-7000-8000-0000000000c1
+             */
+            city_id: string;
+            /**
+             * @description Название маркета.
+             * @example Makro Юнусабад
+             */
+            name: string;
+            /**
+             * @description Адрес, до 300 символов.
+             * @example г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107
+             */
+            address?: string | null;
+            /**
+             * Format: uuid
+             * @description Парный наш магазин (id из `GET /admin/our-stores`), в том же регионе; `null` или не передан — без пары.
+             * @example 0194a1b2-0000-7000-8000-0000000000e1
+             */
+            our_store_id?: string | null;
+        };
+        /** @description Новые маркеты существующего конкурента. */
+        AddCompetitorStoresRequest: {
+            /**
+             * @description Маркеты, от 1 до 50. Создаются по порядку: первый в регионе — основной, следующие — запасные; у сети с `prices_differ` все основные.
+             * @example [
+             *       {
+             *         "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+             *         "name": "Makro Юнусабад",
+             *         "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107"
+             *       }
+             *     ]
+             */
+            stores: components["schemas"]["CompetitorStoreInput"][];
         };
         /** @description Постраничный список. */
         OurStorePage: {
@@ -8504,7 +8865,7 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.
              * @example basket_version
              * @enum {string}
              */
@@ -8705,10 +9066,18 @@ export interface components {
              *     - `sales_period_missing` — Период объёма продаж не указан ни в форме, ни в заголовке колонки / Sotuv hajmi davri na şaklda, na ustun sarlavhasida körsatilmagan / The sales volume period is given neither in the form nor in the column header
              *     - `sku_skipped` — SAP {code} нет в справочнике SKU — строка не загрузится / SAP {code} SKU maʼlumotnomasida yöq — qator yuklanmaydi / SAP {code} is not in the SKU catalogue — the row will not be loaded
              *     - `competitor_not_found` — Конкурент «{name}» (колонка {letter}) не найден среди сетей — его цены не загрузятся / «{name}» raqobatçisi ({letter} ustuni) tarmoqlar orasida topilmadi — uning narxlari yuklanmaydi / Competitor “{name}” (column {letter}) is not among the chains — its prices will not be loaded
+             *     - `competitor_archived` — Конкурент «{name}» в архиве — сначала верните его из архива / «{name}» raqobatçisi arxivda — avval uni arxivdan qaytaring / Competitor “{name}” is archived — restore it first
+             *     - `competitor_kind_mismatch` — «{header}»: у конкурента «{name}» другой вид — {expected} / «{header}»: «{name}» raqobatçisining turi boşqa — {expected} / “{header}”: competitor “{name}” has another type — {expected}
+             *     - `city_not_found` — Города «{name}» нет в справочнике — добавьте его в «Регионы и города» / «{name}» şahri maʼlumotnomada yöq — uni «Hududlar va şaharlar» bölimida qöşing / City “{name}” is not in the directory — add it in “Regions and cities”
+             *     - `city_ambiguous` — Город «{name}» есть в нескольких регионах ({regions}) — добавьте этот маркет вручную / «{name}» şahri bir neça hududda bor ({regions}) — bu marketni qölda qöşing / City “{name}” exists in several regions ({regions}) — add this store manually
+             *     - `our_store_not_found` — Нашего магазина {code} нет среди действующих / {code} dökonimiz faol dökonlar orasida yöq / Our store {code} is not among the active stores
+             *     - `our_store_other_region` — Наш магазин {code} в другом регионе ({region}) / {code} dökonimiz boşqa hududda ({region}) / Our store {code} is in another region ({region})
+             *     - `store_duplicate_in_file` — Маркет «{name}» повторяется (также в строке {first_row}) / «{name}» marketi takrorlangan ({first_row}-qatorda ham) / Store “{name}” is repeated (also in row {first_row})
+             *     - `store_archived` — Маркет «{name}» уже есть, но в архиве — загрузка его не вернёт / «{name}» marketi bor, lekin arxivda — yuklaş uni qaytarmaydi / Store “{name}” exists but is archived — the upload will not restore it
              * @example sku_not_found
              * @enum {string}
              */
-            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing" | "sku_skipped" | "competitor_not_found";
+            code: "value_required" | "invalid_number" | "invalid_integer" | "invalid_date" | "must_be_positive" | "must_be_non_negative" | "value_too_large" | "value_too_long" | "invalid_value" | "invalid_code" | "invalid_ean" | "pack_incomplete" | "formula_error" | "duplicate_in_file" | "sku_not_found" | "sku_archived" | "manual_sku" | "category_not_found" | "category_archived" | "purchase_price_missing" | "sales_volume_zero" | "price_change_over_threshold" | "regular_price_below_price" | "promo_ended" | "category_created" | "pack_not_recognized" | "column_missing" | "sales_period_from_header" | "sales_period_missing" | "sku_skipped" | "competitor_not_found" | "competitor_archived" | "competitor_kind_mismatch" | "city_not_found" | "city_ambiguous" | "our_store_not_found" | "our_store_other_region" | "store_duplicate_in_file" | "store_archived";
             /**
              * @description Ключ колонки шаблона (`code`, `our_price`, `sales_volume`…); `null` — замечание ко всей строке или файлу.
              * @example sap_code
@@ -8765,7 +9134,7 @@ export interface components {
              */
             row_number: number;
             /**
-             * @description Код SAP строки; `null` — ячейка пуста.
+             * @description Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.
              * @example 101010102-00005
              */
             key: string | null;
@@ -8838,6 +9207,225 @@ export interface components {
              * @example 1
              */
             km_number: number | null;
+        };
+        /** @description Загрузка конкурентов и маркетов: сводка проверки, что будет создано, и отчёт по строкам. */
+        CompetitorImportSession: {
+            /**
+             * Format: uuid
+             * @description Id загрузки.
+             * @example 01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b
+             */
+            id: string;
+            /**
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.
+             * @example basket_version
+             * @enum {string}
+             */
+            kind: "sku_catalog" | "basket_version" | "history_wave" | "competitors" | "sku_pricing";
+            /**
+             * @description `draft` — проверено, ждёт решения; `applied` — применено. Отменённая и просроченная загрузки отвечают 410.
+             * @example draft
+             * @enum {string}
+             */
+            status: "draft" | "applied" | "discarded" | "expired";
+            /**
+             * @description `true` — статус `draft` и ошибок нет: кнопка «Применить» активна.
+             * @example false
+             */
+            can_apply: boolean;
+            /**
+             * @description Имя файла.
+             * @example KVI 04.11.2026.xlsx
+             */
+            file_name: string;
+            /**
+             * @description Размер файла, байт.
+             * @example 48213
+             */
+            file_size: number;
+            /**
+             * @description Лист, с которого взяты данные.
+             * @example KVI
+             */
+            sheet_name: string;
+            /**
+             * @description Номер строки заголовка на листе.
+             * @example 1
+             */
+            header_row: number;
+            counts: components["schemas"]["ImportCounts"];
+            columns: components["schemas"]["ImportColumns"];
+            /** @description Предупреждения ко всему файлу: нет необязательной колонки, период продаж из заголовка или не указан. */
+            file_issues: components["schemas"]["ImportIssue"][];
+            /**
+             * Format: date-time
+             * @description Когда загружен.
+             * @example 2026-12-07T09:15:00.000Z
+             */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description До какого момента можно применить (24 ч от загрузки). Позже — 410 `IMPORT_EXPIRED`, отчёт по строкам удаляется.
+             * @example 2026-12-08T09:15:00.000Z
+             */
+            expires_at: string;
+            /**
+             * Format: date-time
+             * @description Когда применён; `null` — не применён.
+             * @example null
+             */
+            applied_at: string | null;
+            plan: components["schemas"]["CompetitorImportPlan"];
+            /** @description Итог применения; `null` — ещё не применена. */
+            result: components["schemas"]["CompetitorImportResult"] | null;
+            /** @description Отчёт по строкам, постранично (query `page`, `page_size`, `filter`). */
+            rows: {
+                /**
+                 * @description Применённый фильтр строк.
+                 * @example all
+                 * @enum {string}
+                 */
+                filter: "all" | "errors" | "warnings";
+                /** @description Строки отчёта текущей страницы. */
+                items: components["schemas"]["CompetitorImportRow"][];
+                meta: components["schemas"]["PaginationMeta"];
+            };
+        };
+        /** @description Что создаст применение (строки без ошибок). Ничего не удаляется и не изменяется. */
+        CompetitorImportPlan: {
+            /** @description Конкуренты, которых ещё нет, — будут созданы. */
+            new_competitors: {
+                /**
+                 * @description Название из файла.
+                 * @example Makro
+                 */
+                name: string;
+                /**
+                 * @description Вид.
+                 * @example chain
+                 * @enum {string}
+                 */
+                kind: "chain" | "bazaar";
+            }[];
+            /**
+             * @description Сколько маркетов будет создано.
+             * @example 3
+             */
+            new_stores: number;
+            /** @description Новые маркеты по городам, в порядке файла. */
+            new_stores_by_city: {
+                /**
+                 * Format: uuid
+                 * @description Id города.
+                 * @example 0194a1b2-0000-7000-8000-0000000000c1
+                 */
+                city_id: string;
+                /**
+                 * @description Город на русском.
+                 * @example Ташкент
+                 */
+                city_name_ru: string;
+                /**
+                 * @description Город на узбекском (нет перевода — русское).
+                 * @example Toşkent
+                 */
+                city_name_uz: string;
+                /**
+                 * @description Город на английском (нет перевода — русское).
+                 * @example Tashkent
+                 */
+                city_name_en: string;
+                /**
+                 * @description Новых маркетов в городе.
+                 * @example 2
+                 */
+                stores: number;
+            }[];
+            /**
+             * @description Маркетов уже есть — не изменятся.
+             * @example 4
+             */
+            unchanged_stores: number;
+        };
+        /** @description Итог применения загрузки конкурентов. */
+        CompetitorImportResult: {
+            /**
+             * @description Создано конкурентов.
+             * @example 1
+             */
+            competitors_created: number;
+            /**
+             * @description Создано маркетов.
+             * @example 3
+             */
+            stores_created: number;
+            /**
+             * @description Маркетов без изменений.
+             * @example 4
+             */
+            unchanged: number;
+        };
+        /** @description Строка отчёта проверки файла. */
+        CompetitorImportRow: {
+            /**
+             * @description Номер строки на листе Excel — как видит пользователь.
+             * @example 88
+             */
+            row_number: number;
+            /**
+             * @description Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.
+             * @example 101010102-00005
+             */
+            key: string | null;
+            /**
+             * @description Что произойдёт при применении: `create` — новое, `update` — изменится, `unchanged` — без изменений, `invalid` — есть ошибки.
+             * @example update
+             * @enum {string}
+             */
+            action: "create" | "update" | "unchanged" | "invalid";
+            /**
+             * @description `error` — есть ошибки, `warning` — только предупреждения, `ok` — замечаний нет.
+             * @example ok
+             * @enum {string}
+             */
+            status: "ok" | "warning" | "error";
+            /** @description Ошибки и предупреждения строки по колонкам, в порядке колонок. */
+            issues: components["schemas"]["ImportIssue"][];
+            values: components["schemas"]["CompetitorImportValues"];
+        };
+        /** @description Значения строки после разбора; `null` — ячейка пуста. */
+        CompetitorImportValues: {
+            /**
+             * @description Название конкурента.
+             * @example Makro
+             */
+            competitor: string | null;
+            /**
+             * @description Вид: «Сеть» — `chain`, «Базар» — `bazaar`.
+             * @example chain
+             * @enum {string|null}
+             */
+            kind: "chain" | "bazaar" | null;
+            /**
+             * @description Город, как записан в файле.
+             * @example Ташкент
+             */
+            city: string | null;
+            /**
+             * @description Название маркета.
+             * @example Чиланзар
+             */
+            store: string | null;
+            /**
+             * @description Адрес; `null` — не указан.
+             * @example ул. Бунёдкор, 12
+             */
+            address: string | null;
+            /**
+             * @description Код нашего магазина для сравнения (обычно у базара); `null` — без пары.
+             * @example null
+             */
+            our_store_code: string | null;
         };
         /** @description Типы промо. */
         PromoTypeList: {
@@ -10251,7 +10839,7 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.
              * @example basket_version
              * @enum {string}
              */
@@ -10416,7 +11004,7 @@ export interface components {
              */
             row_number: number;
             /**
-             * @description Код SAP строки; `null` — ячейка пуста.
+             * @description Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.
              * @example 101010102-00005
              */
             key: string | null;
@@ -15357,7 +15945,7 @@ export interface components {
              */
             id: string;
             /**
-             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel.
+             * @description `sku_catalog` — справочник SKU, `basket_version` — версия корзины, `history_wave` — прошлая волна из Excel, `competitors` — конкуренты и маркеты.
              * @example basket_version
              * @enum {string}
              */
@@ -15541,7 +16129,7 @@ export interface components {
              */
             row_number: number;
             /**
-             * @description Код SAP строки; `null` — ячейка пуста.
+             * @description Код SAP строки, в загрузке конкурентов — название маркета; `null` — ячейка пуста.
              * @example 101010102-00005
              */
             key: string | null;
@@ -22577,6 +23165,7 @@ export interface operations {
                      *           "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *           "name": "Makro",
                      *           "kind": "chain",
+                     *           "prices_differ": false,
                      *           "archived_at": null,
                      *           "stores_count": 8
                      *         }
@@ -22671,6 +23260,7 @@ export interface operations {
                      *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *       "name": "Makro",
                      *       "kind": "chain",
+                     *       "prices_differ": false,
                      *       "archived_at": null,
                      *       "stores_count": 8
                      *     }
@@ -22765,6 +23355,7 @@ export interface operations {
                      *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *       "name": "Makro",
                      *       "kind": "chain",
+                     *       "prices_differ": false,
                      *       "archived_at": null,
                      *       "stores_count": 8
                      *     }
@@ -22863,6 +23454,7 @@ export interface operations {
                      *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *       "name": "Makro",
                      *       "kind": "chain",
+                     *       "prices_differ": false,
                      *       "archived_at": null,
                      *       "stores_count": 8
                      *     }
@@ -22966,6 +23558,7 @@ export interface operations {
                      *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *       "name": "Makro",
                      *       "kind": "chain",
+                     *       "prices_differ": false,
                      *       "archived_at": "2026-12-07T10:00:00.000Z",
                      *       "stores_count": 0
                      *     }
@@ -23060,6 +23653,7 @@ export interface operations {
                      *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
                      *       "name": "Makro",
                      *       "kind": "chain",
+                     *       "prices_differ": false,
                      *       "archived_at": null,
                      *       "stores_count": 8
                      *     }
@@ -24351,6 +24945,441 @@ export interface operations {
              * @description `VALIDATION_FAILED` — Данные не прошли проверку.
              *
              *     `LOCATION_ARCHIVED` — Сеть, город, наш магазин или сам маркет в архиве. `details.entity` — что именно.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsList: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Только маркеты региона; конкуренты без маркетов в нём не показываются. Чужой регион — 403 `FORBIDDEN`. */
+                region_id?: string;
+                /** @description Вид: `chain` — сеть магазинов (Makro, Havas…), `bazaar` — базар: оператор может указать диапазон цен мин–макс, PI базара считается к цене парного нашего магазина. */
+                kind?: "chain" | "bazaar";
+                /** @description `true` — только маркеты с парным нашим магазином, `false` — без пары. */
+                has_pair?: "true" | "false";
+                /** @description Поиск по названию конкурента, названию и адресу маркета, подстрока без учёта регистра. */
+                q?: string;
+                /** @description Архивность: `active` — действующие (по умолчанию), `archived` — только архивные, `all` — все. Архивные видит только суперадмин (`settings.manage`), иначе 403 `FORBIDDEN`. */
+                status?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Страница конкурентов. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *           "name": "Makro",
+                     *           "kind": "chain",
+                     *           "prices_differ": false,
+                     *           "archived_at": null,
+                     *           "stores_count": 8,
+                     *           "stores_matched": 1,
+                     *           "stores": [
+                     *             {
+                     *               "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                     *               "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *               "chain_name": "Makro",
+                     *               "kind": "chain",
+                     *               "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *               "city_name_ru": "Ташкент",
+                     *               "city_name_uz": "Toşkent",
+                     *               "city_name_en": "Tashkent",
+                     *               "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *               "region_name_ru": "г. Ташкент",
+                     *               "region_name_uz": "Toşkent ş.",
+                     *               "region_name_en": "Tashkent city",
+                     *               "name": "Makro Юнусабад",
+                     *               "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                     *               "our_store": {
+                     *                 "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                     *                 "code": "K097",
+                     *                 "name": "Korzinka Чиланзар"
+                     *               },
+                     *               "role": "primary",
+                     *               "reserve_mode": null,
+                     *               "archived_at": null,
+                     *               "baskets_count": 2
+                     *             }
+                     *           ],
+                     *           "primary_regions": [
+                     *             {
+                     *               "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *               "region_name_ru": "г. Ташкент",
+                     *               "region_name_uz": "Toşkent ş.",
+                     *               "region_name_en": "Tashkent city",
+                     *               "stores_count": 1
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "page": 1,
+                     *         "page_size": 20,
+                     *         "total": 1,
+                     *         "total_pages": 1
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CompetitorPage"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsCreate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCompetitorRequest"];
+            };
+        };
+        responses: {
+            /** @description Конкурент создан. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *       "name": "Makro",
+                     *       "kind": "chain",
+                     *       "prices_differ": false,
+                     *       "archived_at": null,
+                     *       "stores_count": 8,
+                     *       "stores_matched": 1,
+                     *       "stores": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                     *           "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *           "chain_name": "Makro",
+                     *           "kind": "chain",
+                     *           "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *           "city_name_ru": "Ташкент",
+                     *           "city_name_uz": "Toşkent",
+                     *           "city_name_en": "Tashkent",
+                     *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
+                     *           "name": "Makro Юнусабад",
+                     *           "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                     *           "our_store": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                     *             "code": "K097",
+                     *             "name": "Korzinka Чиланзар"
+                     *           },
+                     *           "role": "primary",
+                     *           "reserve_mode": null,
+                     *           "archived_at": null,
+                     *           "baskets_count": 2
+                     *         }
+                     *       ],
+                     *       "primary_regions": [
+                     *         {
+                     *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
+                     *           "stores_count": 1
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Competitor"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `LOCATION_NAME_TAKEN` — Конкурент с таким названием уже есть среди действующих. `details.field = name`. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `STORE_PAIR_REGION_MISMATCH` — Наш магазин и маркет в разных регионах.
+             *
+             *     `LOCATION_ARCHIVED` — Конкурент, город или наш магазин в архиве. `details.entity` — что именно, `details.store_index` — номер маркета в запросе.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsAddStores: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id сети. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddCompetitorStoresRequest"];
+            };
+        };
+        responses: {
+            /** @description Маркеты добавлены; в ответе — конкурент целиком. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *       "name": "Makro",
+                     *       "kind": "chain",
+                     *       "prices_differ": false,
+                     *       "archived_at": null,
+                     *       "stores_count": 8,
+                     *       "stores_matched": 1,
+                     *       "stores": [
+                     *         {
+                     *           "id": "0194a1b2-0000-7000-8000-0000000000f2",
+                     *           "chain_id": "0194a1b2-0000-7000-8000-0000000000d1",
+                     *           "chain_name": "Makro",
+                     *           "kind": "chain",
+                     *           "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *           "city_name_ru": "Ташкент",
+                     *           "city_name_uz": "Toşkent",
+                     *           "city_name_en": "Tashkent",
+                     *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
+                     *           "name": "Makro Юнусабад",
+                     *           "address": "г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 107",
+                     *           "our_store": {
+                     *             "id": "0194a1b2-0000-7000-8000-0000000000e1",
+                     *             "code": "K097",
+                     *             "name": "Korzinka Чиланзар"
+                     *           },
+                     *           "role": "primary",
+                     *           "reserve_mode": null,
+                     *           "archived_at": null,
+                     *           "baskets_count": 2
+                     *         }
+                     *       ],
+                     *       "primary_regions": [
+                     *         {
+                     *           "region_id": "0194a1b2-0000-7000-8000-000000000001",
+                     *           "region_name_ru": "г. Ташкент",
+                     *           "region_name_uz": "Toşkent ş.",
+                     *           "region_name_en": "Tashkent city",
+                     *           "stores_count": 1
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Competitor"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `STORE_PAIR_REGION_MISMATCH` — Наш магазин и маркет в разных регионах.
+             *
+             *     `LOCATION_ARCHIVED` — Конкурент, город или наш магазин в архиве. `details.entity` — что именно, `details.store_index` — номер маркета в запросе.
              */
             422: {
                 headers: {
@@ -27530,6 +28559,827 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["SkuImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_HAS_ERRORS` — В файле есть ошибки — исправьте их и загрузите файл снова. Файл с ошибками не применяется.
+             *
+             *     `IMPORT_OUTDATED` — Данные изменились после проверки файла (новая версия корзины или справочник). Загрузите файл снова.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsImportDownloadTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Файл `competitors-template.xlsx`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsImportUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Файл конкурентов по шаблону `GET /admin/competitors/import/template`. */
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Файл .xlsx (Excel 2007+), до 10 МБ и 20000 строк данных. Поле multipart — `file`.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Файл проверен, загрузка создана (`draft`). */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "competitors",
+                     *       "status": "draft",
+                     *       "can_apply": false,
+                     *       "file_name": "konkurenty.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Лист1",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 1,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 1,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 1
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "competitor",
+                     *             "letter": "A",
+                     *             "header": "Конкурент*"
+                     *           },
+                     *           {
+                     *             "key": "kind",
+                     *             "letter": "B",
+                     *             "header": "Вид*"
+                     *           },
+                     *           {
+                     *             "key": "city",
+                     *             "letter": "C",
+                     *             "header": "Город*"
+                     *           },
+                     *           {
+                     *             "key": "store",
+                     *             "letter": "D",
+                     *             "header": "Маркет*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "plan": {
+                     *         "new_competitors": [
+                     *           {
+                     *             "name": "Makro",
+                     *             "kind": "chain"
+                     *           }
+                     *         ],
+                     *         "new_stores": 2,
+                     *         "new_stores_by_city": [
+                     *           {
+                     *             "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "city_name_ru": "Ташкент",
+                     *             "city_name_uz": "Toşkent",
+                     *             "city_name_en": "Tashkent",
+                     *             "stores": 2
+                     *           }
+                     *         ],
+                     *         "unchanged_stores": 4
+                     *       },
+                     *       "result": null,
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 4,
+                     *             "key": "Чиланзар",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "city_not_found",
+                     *                 "column": "city",
+                     *                 "header": "Город*",
+                     *                 "cell": "C4",
+                     *                 "params": {
+                     *                   "name": "Ташкентт"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "competitor": "Makro",
+                     *               "kind": "chain",
+                     *               "city": "Ташкентт",
+                     *               "store": "Чиланзар",
+                     *               "address": null,
+                     *               "our_store_code": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CompetitorImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `PAYLOAD_TOO_LARGE` — Файл больше 10485760 байт: `details = { reason: "file_too_large", max_bytes }`. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `VALIDATION_FAILED` — Данные не прошли проверку.
+             *
+             *     `IMPORT_FILE_INVALID` — Файл не принят целиком. `details.reason`:
+             *     - `file_missing` — нет файла в поле `file`;
+             *     - `unsupported_format` — не .xlsx; `details.format`: `xls`, `xlsb` (двоичная книга — пересохраните как .xlsx), `xlsm`, `unknown`;
+             *     - `file_empty` — пустой файл; `file_corrupted` — повреждён или не книга Excel;
+             *     - `archive_too_large` — распакованный объём больше `details.max_uncompressed_bytes` (защита от zip-бомбы);
+             *     - `missing_columns` — ни на одном листе нет обязательных колонок: `details.missing` (ключи), `details.expected_headers`;
+             *     - `duplicate_columns` — колонка шаблона дважды: `details.columns`;
+             *     - `no_data_rows` — под заголовком нет данных; `too_many_rows` — больше `details.max_rows` строк.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsImportGet: {
+        parameters: {
+            query?: {
+                /** @description Номер страницы, начиная с 1. */
+                page?: number;
+                /** @description Размер страницы: от 1 до 100, по умолчанию 20. */
+                page_size?: number;
+                /** @description Какие строки отчёта вернуть: `all` — все, `errors` — только с ошибками (вкладка «Ошибки»), `warnings` — с предупреждениями. */
+                filter?: "all" | "errors" | "warnings";
+            };
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Сводка и страница отчёта. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "competitors",
+                     *       "status": "draft",
+                     *       "can_apply": false,
+                     *       "file_name": "konkurenty.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Лист1",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 1,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 1,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 1
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "competitor",
+                     *             "letter": "A",
+                     *             "header": "Конкурент*"
+                     *           },
+                     *           {
+                     *             "key": "kind",
+                     *             "letter": "B",
+                     *             "header": "Вид*"
+                     *           },
+                     *           {
+                     *             "key": "city",
+                     *             "letter": "C",
+                     *             "header": "Город*"
+                     *           },
+                     *           {
+                     *             "key": "store",
+                     *             "letter": "D",
+                     *             "header": "Маркет*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "plan": {
+                     *         "new_competitors": [
+                     *           {
+                     *             "name": "Makro",
+                     *             "kind": "chain"
+                     *           }
+                     *         ],
+                     *         "new_stores": 2,
+                     *         "new_stores_by_city": [
+                     *           {
+                     *             "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "city_name_ru": "Ташкент",
+                     *             "city_name_uz": "Toşkent",
+                     *             "city_name_en": "Tashkent",
+                     *             "stores": 2
+                     *           }
+                     *         ],
+                     *         "unchanged_stores": 4
+                     *       },
+                     *       "result": null,
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 4,
+                     *             "key": "Чиланзар",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "city_not_found",
+                     *                 "column": "city",
+                     *                 "header": "Город*",
+                     *                 "cell": "C4",
+                     *                 "params": {
+                     *                   "name": "Ташкентт"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "competitor": "Makro",
+                     *               "kind": "chain",
+                     *               "city": "Ташкентт",
+                     *               "store": "Чиланзар",
+                     *               "address": null,
+                     *               "our_store_code": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CompetitorImportSession"];
+                };
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `IMPORT_EXPIRED` — Проверка файла устарела. Загрузите файл снова.
+             *
+             *     `IMPORT_DISCARDED` — Загрузка отменена. Загрузите файл снова.
+             */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsImportDiscard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Загрузка отменена. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description `UNAUTHORIZED` — Нет cookie сессии или сессия завершена — экран входа.
+             *
+             *     `SESSION_EXPIRED` — Сессия истекла по бездействию или сроку «Запомнить меня» — экран входа.
+             */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /**
+             * @description `FORBIDDEN` — Нет права по матрице ролей (`details.required` — нужные права) или объект в чужом регионе (`details.reason = region_not_allowed`).
+             *
+             *     `ORIGIN_NOT_ALLOWED` — Только для POST/PUT/PATCH/DELETE: заголовок `Origin` (или `Referer`) не из списка разрешённых адресов админки (CORS_ORIGINS) — защита cookie-сессии от CSRF.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `NOT_FOUND` — Запрошенный объект не найден. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `IMPORT_ALREADY_APPLIED` — Загрузка уже применена — отменить её нельзя. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `VALIDATION_FAILED` — Данные не прошли проверку. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `TOO_MANY_REQUESTS` — Слишком много запросов с одного адреса за окно RATE_LIMIT_WINDOW_MS; повторите через `Retry-After` секунд. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `INTERNAL_ERROR` — Внутренняя ошибка сервера. Мы уже разбираемся. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    competitorsImportApply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id загрузки (из ответа `POST …/imports`). */
+                importId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Применено (`applied`, `result`). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "01939b2c-4d5e-7f60-8a1b-2c3d4e5f6a7b",
+                     *       "kind": "competitors",
+                     *       "status": "draft",
+                     *       "can_apply": false,
+                     *       "file_name": "konkurenty.xlsx",
+                     *       "file_size": 48213,
+                     *       "sheet_name": "Лист1",
+                     *       "header_row": 1,
+                     *       "counts": {
+                     *         "rows_total": 99,
+                     *         "rows_with_errors": 1,
+                     *         "rows_with_warnings": 2,
+                     *         "errors_total": 1,
+                     *         "warnings_total": 2,
+                     *         "create": 4,
+                     *         "update": 7,
+                     *         "unchanged": 87,
+                     *         "invalid": 1
+                     *       },
+                     *       "columns": {
+                     *         "mapped": [
+                     *           {
+                     *             "key": "competitor",
+                     *             "letter": "A",
+                     *             "header": "Конкурент*"
+                     *           },
+                     *           {
+                     *             "key": "kind",
+                     *             "letter": "B",
+                     *             "header": "Вид*"
+                     *           },
+                     *           {
+                     *             "key": "city",
+                     *             "letter": "C",
+                     *             "header": "Город*"
+                     *           },
+                     *           {
+                     *             "key": "store",
+                     *             "letter": "D",
+                     *             "header": "Маркет*"
+                     *           }
+                     *         ],
+                     *         "ignored": [
+                     *           {
+                     *             "letter": "M",
+                     *             "header": "Конкурента X"
+                     *           }
+                     *         ],
+                     *         "missing": []
+                     *       },
+                     *       "file_issues": [],
+                     *       "created_at": "2026-12-07T09:15:00.000Z",
+                     *       "expires_at": "2026-12-08T09:15:00.000Z",
+                     *       "applied_at": null,
+                     *       "plan": {
+                     *         "new_competitors": [
+                     *           {
+                     *             "name": "Makro",
+                     *             "kind": "chain"
+                     *           }
+                     *         ],
+                     *         "new_stores": 2,
+                     *         "new_stores_by_city": [
+                     *           {
+                     *             "city_id": "0194a1b2-0000-7000-8000-0000000000c1",
+                     *             "city_name_ru": "Ташкент",
+                     *             "city_name_uz": "Toşkent",
+                     *             "city_name_en": "Tashkent",
+                     *             "stores": 2
+                     *           }
+                     *         ],
+                     *         "unchanged_stores": 4
+                     *       },
+                     *       "result": null,
+                     *       "rows": {
+                     *         "filter": "errors",
+                     *         "items": [
+                     *           {
+                     *             "row_number": 4,
+                     *             "key": "Чиланзар",
+                     *             "action": "invalid",
+                     *             "status": "error",
+                     *             "issues": [
+                     *               {
+                     *                 "severity": "error",
+                     *                 "code": "city_not_found",
+                     *                 "column": "city",
+                     *                 "header": "Город*",
+                     *                 "cell": "C4",
+                     *                 "params": {
+                     *                   "name": "Ташкентт"
+                     *                 }
+                     *               }
+                     *             ],
+                     *             "values": {
+                     *               "competitor": "Makro",
+                     *               "kind": "chain",
+                     *               "city": "Ташкентт",
+                     *               "store": "Чиланзар",
+                     *               "address": null,
+                     *               "our_store_code": null
+                     *             }
+                     *           }
+                     *         ],
+                     *         "meta": {
+                     *           "page": 1,
+                     *           "page_size": 20,
+                     *           "total": 1,
+                     *           "total_pages": 1
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CompetitorImportSession"];
                 };
             };
             /**
