@@ -1,6 +1,7 @@
 import { marketStatusLabelKey } from "@pm/i18n";
 import { ProgressBar, StatusTag } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { BasketLink, OperatorLink } from "@/entities/link";
 import { MARKET_TAG } from "@/entities/review";
 import type { ReviewStore } from "@/shared/api";
 import { MetaParts } from "@/shared/ui";
@@ -10,6 +11,7 @@ export interface MarketHeaderProps {
   store: ReviewStore;
   /** Сбор маркета: «KVI · 28–30 дек». */
   collection: string;
+  basketId: string | null;
   /** Сколько строк можно принять одной кнопкой и сколько замечаний осталось; null — строки грузятся. */
   summary: MarketRowsSummary | null;
   accepting: boolean;
@@ -23,6 +25,7 @@ export interface MarketHeaderProps {
 export function MarketHeader({
   store,
   collection,
+  basketId,
   summary,
   accepting,
   onAcceptClean,
@@ -43,7 +46,18 @@ export function MarketHeader({
       </div>
       <p className="text-body text-text-secondary">
         <MetaParts
-          parts={[collection, store.operator?.full_name ?? t("review_screen.free_market")]}
+          parts={[
+            basketId === null ? (
+              collection
+            ) : (
+              <BasketLink basketId={basketId}>{collection}</BasketLink>
+            ),
+            store.operator ? (
+              <OperatorLink operator={store.operator} />
+            ) : (
+              t("review_screen.free_market")
+            ),
+          ]}
         />
       </p>
       <ProgressBar

@@ -2,10 +2,12 @@ import { formatNumber } from "@pm/i18n";
 import { appIcons, Button, Icon, IconButton, ResponsiveDialog, StatusTag } from "@pm/ui";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import { SkuLink } from "@/entities/link";
 import { useLocale } from "@/shared/i18n";
-import { dateTime, money } from "@/shared/lib/format-values";
+import { money } from "@/shared/lib/format-values";
 import { useViewerInput } from "../model/use-viewer-input";
 import type { ViewerPhoto } from "../model/viewer-photo";
+import { PhotoFacts } from "./PhotoFacts";
 
 interface PhotoViewerProps {
   photos: readonly ViewerPhoto[];
@@ -77,14 +79,7 @@ export function PhotoViewer({ photos, index, onIndexChange, onClose }: PhotoView
             {t("photos_screen.viewer_hint")}
           </p>
         ) : null}
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body">
-          <dt className="text-text-secondary">{t("photos_screen.viewer_operator")}</dt>
-          <dd className="break-words">{photo.operatorName}</dd>
-          <dt className="text-text-secondary">{t("photos_screen.filter_basket")}</dt>
-          <dd>{photo.basketCode ?? "—"}</dd>
-          <dt className="text-text-secondary">{t("photos_screen.viewer_taken")}</dt>
-          <dd className="tnum">{dateTime(photo.takenAt ?? photo.uploadedAt, locale)}</dd>
-        </dl>
+        <PhotoFacts photo={photo} />
         <section aria-label={t("photos_screen.viewer_rows")} className="flex flex-col gap-2">
           <h3 className="text-body-strong">{t("photos_screen.viewer_rows")}</h3>
           {photo.rows.length === 0 ? (
@@ -96,7 +91,9 @@ export function PhotoViewer({ photos, index, onIndexChange, onClose }: PhotoView
                   key={row.row_id}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-field bg-surface-2 px-4 py-3"
                 >
-                  <span className="min-w-0 break-words">{row.sku.name}</span>
+                  <span className="min-w-0 break-words">
+                    <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
+                  </span>
                   <span className="flex items-center gap-2">
                     {row.is_promo ? (
                       <StatusTag status="promo">{t("photos_screen.promo")}</StatusTag>

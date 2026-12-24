@@ -2,6 +2,7 @@ import { formatDelta } from "@pm/i18n";
 import { appIcons, Card, cn, EmptyState } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { OperatorLink, SkuLink } from "@/entities/link";
 import { usePhotoCollage } from "@/entities/photo";
 import { fromCollage, PhotoViewer } from "@/features/photo-viewer";
 import type { CollageStore, PhotoCollage as Collage } from "@/shared/api";
@@ -42,30 +43,33 @@ function CollageTile({ entry, onOpen }: { entry: CollageStore; onOpen: () => voi
   if (!photo) return null;
   const store = `${entry.store.chain_name} · ${entry.store.name}`;
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="flex min-h-tap w-full cursor-zoom-in flex-col gap-2 rounded-field text-left focus-visible:focus-ring"
-    >
-      <img
-        src={photo.thumb_url}
-        alt=""
-        loading="lazy"
-        className="aspect-3/4 w-full rounded-field bg-surface-3 object-cover"
-      />
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="text-body-strong min-w-0 break-words">{store}</span>
-        <span className="text-body-strong shrink-0 tnum">
-          {money(entry.row.shelf_price, locale)}
+    <div className="flex flex-col gap-1">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex min-h-tap w-full cursor-zoom-in flex-col gap-2 rounded-field text-left focus-visible:focus-ring"
+      >
+        <img
+          src={photo.thumb_url}
+          alt=""
+          loading="lazy"
+          className="aspect-3/4 w-full rounded-field bg-surface-3 object-cover"
+        />
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="text-body-strong min-w-0 break-words">{store}</span>
+          <span className="text-body-strong shrink-0 tnum">
+            {money(entry.row.shelf_price, locale)}
+          </span>
         </span>
-      </span>
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="text-caption text-text-secondary">
-          {dateTime(photo.taken_at ?? photo.uploaded_at, locale)} · {photo.operator.full_name}
-        </span>
+      </button>
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-caption text-text-secondary">
+          {dateTime(photo.taken_at ?? photo.uploaded_at, locale)} ·{" "}
+          <OperatorLink operator={photo.operator} />
+        </p>
         <Deviation entry={entry} />
-      </span>
-    </button>
+      </div>
+    </div>
   );
 }
 
@@ -91,7 +95,9 @@ function CollageBody({ collage }: { collage: Collage }) {
               period: wavePeriod(collage.wave.starts_at, collage.wave.ends_at, locale),
             })}
           </span>
-          <h2 className="text-section-title break-words">{collage.sku.name}</h2>
+          <h2 className="text-section-title break-words">
+            <SkuLink skuId={collage.sku.id}>{collage.sku.name}</SkuLink>
+          </h2>
           <span className="text-label text-text-secondary tnum">
             {t("photos_screen.collage_summary", {
               photos: collage.photos,
