@@ -4,7 +4,7 @@ The [Price index](/indexes) screen shows Korzinka's price index (PI) against com
 
 ## How to read the PI
 
-PI = our basket / the competitor's basket over the SKUs found at the competitor. 0.91 — Korzinka is 9% cheaper, 1.00 — parity, 1.04 — 4% more expensive. Next to it, «N of M found» shows how many basket SKUs were found at the competitor. Detailed rules are in the «How we calculate the price index (PI)» block at the bottom of the screen.
+PI = our basket / the competitor's basket over the SKUs found at the competitor. 0.91 — Korzinka is 9% cheaper, 1.00 — parity, 1.04 — 4% more expensive. Next to it, «N of M found» shows how many basket SKUs were found at the competitor. How a product's contribution is calculated is in the hint next to the heading «Biggest drivers of the PI» (the «i» icon). The formula is in [Metrics and formulas](/settings/metrics).
 
 ## The Price index screen
 
@@ -29,10 +29,11 @@ The official PI of an approved collection is stored with the formula that was ac
 ## Dashboard widgets
 
 1. Open the «Charts and widgets» section on the [dashboard](/) and find the «My widgets» block. At first it holds the default set for your role.
-2. «Customize» — each widget gets «Move up» / «Move down», size, «Settings» (region, basket, chain, category, week, period, SKU) and «Remove». Removed by mistake — «Undo» in the pop-up message.
-3. «Add widget» opens the [catalogue](/widgets). Every widget says «What it’s for», «You can choose» and «Example». Pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
-4. On the dashboard, under the widget name, you see what it shows and the chosen filters. If there is no data, the widget explains why and offers «Open settings».
-5. «Reset» brings back the default set. Each employee has their own layout, saved immediately.
+2. Above the widgets are «Collection for the week» and «Chart period»: they apply to all widgets at once. A widget with a collection chosen in its own settings says «collection pinned».
+3. Change the size right on the card: «Narrower» / «Wider» (shown on hover). A row is always filled, so neighbouring widgets adjust. The «⋯» menu has «Customize» (region, basket, chain, category, week, period, SKU), «Move up» / «Move down» and «Remove». Removed by mistake — «Undo» in the pop-up message.
+4. «Add widget» opens the [catalogue](/widgets). Every widget says «What it’s for», «You can choose» and «Example». Pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
+5. On the dashboard, under the widget name, you see what it shows and the chosen filters. If there is no data, the widget explains why and offers «Open settings».
+6. «⋯» next to «My widgets» → «Reset to the default set». Each employee has their own layout, saved immediately.
 
 Widgets: «SKU price history», «SKU price by chain», «Biggest price increases», «Prices by category», «Basket cost», «Promo share», «Competitor promos by SKU», «Region comparison», «Collection coverage», «Operator ranking», «Where they collected», «Input quality».
 

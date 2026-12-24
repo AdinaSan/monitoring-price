@@ -18,7 +18,8 @@ const L = {
     go: "Освободить и перейти",
     name: "Русский",
     analog: "Аналог",
-    promo: "Акция на ценнике",
+    promo: "Товар по акции? Укажите цену без акции",
+    regular: "Цена без акции (зачёркнутая на ценнике)",
     finish: "Завершить",
     scan: "Сканировать",
     manual: "Штрихкод вручную",
@@ -29,7 +30,8 @@ const L = {
     go: "Böşatiş va ötiş",
     name: "Özbekça",
     analog: "Analog",
-    promo: "Yorliqda aksiya bor",
+    promo: "Mahsulot aksiyadami? Aksiyasiz narxni kiriting",
+    regular: "Aksiyasiz narx (yorliqda çizilgan)",
     finish: "Yakunlaş",
     scan: "Skanerlaş",
     manual: "Ştrix-kod qölda",
@@ -40,7 +42,8 @@ const L = {
     go: "Release and switch",
     name: "English",
     analog: "Substitute",
-    promo: "Promo on the tag",
+    promo: "On promo? Add the price without promo",
+    regular: "Price without promo (crossed out on the tag)",
     finish: "Finish",
     scan: "Scan",
     manual: "Barcode manually",
@@ -105,11 +108,15 @@ for (const lang of Object.keys(L)) {
   await back();
   await rows().nth(2).click();
   await page.getByRole("heading", { level: 1 }).waitFor();
-  const promo = page.getByText(t.promo, { exact: true }).first();
+  // Блок акции свёрнут в ссылку; у строки, где акция уже внесена, он раскрыт сразу.
+  const link = page.getByText(t.promo, { exact: true });
+  if ((await link.count()) > 0) {
+    await link.first().click();
+    await page.waitForTimeout(500);
+  }
+  const promo = page.getByText(t.regular, { exact: true }).first();
   await promo.scrollIntoViewIfNeeded();
   const top = await promo.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-  await promo.click();
-  await page.waitForTimeout(500);
   await page.evaluate((y) => window.scrollTo(0, Math.max(0, y - 140)), top);
   await shot("5-promo");
   await back();

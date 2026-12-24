@@ -4,7 +4,7 @@
 
 ## PIni qanday öqiş kerak
 
-PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0,91 — Korzinka 9% arzonroq, 1,00 — teng, 1,04 — 4% qimmatroq. Yonida «N tadan M topildi» — savatdagi nechta SKU raqobatçida topilgani. Batafsil qoidalar ekran pastidagi «Narx indeksini (PI) qanday hisoblaymiz» blokida.
+PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0,91 — Korzinka 9% arzonroq, 1,00 — teng, 1,04 — 4% qimmatroq. Yonida «N tadan M topildi» — savatdagi nechta SKU raqobatçida topilgani. Mahsulot hissasi qanday hisoblanişi — «PIga eng kuçli taʼsir qiladiganlar» sarlavhasi yonidagi «i» belgisida. Formula — [Metrikalar va formulalar](/settings/metrics)da.
 
 ## «Indekslar» ekrani
 
@@ -29,10 +29,11 @@ Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqla
 ## Paneldagi vidjetlar
 
 1. [Boşqaruv paneli](/)da «Grafiklar va vidjetlar» bölimini oçing, u yerda «Mening vidjetlarim» bloki bor. Avval unda rolingiz uçun standart töplam turadi.
-2. «Sozlaş» — har bir vidjetda «Yuqoriga» / «Pastga», ölçam, «Sozlamalar» (hudud, savat, tarmoq, kategoriya, hafta, davr, SKU) va «Olib taşlaş» paydo böladi. Xato olib taşlansa — xabardagi «Qaytariş».
-3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi. Har bir vidjetda «Nima uçun», «Tanlaş mumkin» va «Misol» yozilgan. Vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
-4. Panelda vidjet nomi ostida — u nimani körsatişi va tanlangan filtrlar. Maʼlumot bölmasa, vidjet sababini tuşuntiradi va «Sozlamalarni oçiş»ni taklif qiladi.
-5. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
+2. Vidjetlar ustida — «Hafta yiğişi» va «Grafiklar davri»: ular barça vidjetlarga birdan taʼsir qiladi. Yiğiş öz sozlamalarida tanlangan vidjetda «yiğiş biriktirilgan» deb yoziladi.
+3. Ölçam kartoçkaning özida özgaradi: «Torroq» / «Kengroq» (kursor olib borilganda körinadi). Qator doim töliq töldiriladi, şuning uçun qöşni vidjetlar moslaşadi. «⋯» menyusida — «Sozlaş» (hudud, savat, tarmoq, kategoriya, hafta, davr, SKU), «Yuqoriga» / «Pastga» va «Olib taşlaş». Xato olib taşlansa — xabardagi «Qaytariş».
+4. «Vidjet qöşiş» [katalog](/widgets)ni oçadi. Har bir vidjetda «Nima uçun», «Tanlaş mumkin» va «Misol» yozilgan. Vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
+5. Panelda vidjet nomi ostida — u nimani körsatişi va tanlangan filtrlar. Maʼlumot bölmasa, vidjet sababini tuşuntiradi va «Sozlamalarni oçiş»ni taklif qiladi.
+6. «Mening vidjetlarim» sarlavhasi yonidagi «⋯» → «Standart töplamga qaytariş». Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
 
 Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Kategoriyalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Yiğiş qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
 
