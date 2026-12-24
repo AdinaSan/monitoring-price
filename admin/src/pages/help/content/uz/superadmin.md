@@ -1,16 +1,16 @@
-# Superadmin: maʼlumotlar va davrni tayyorlaş
+# Superadmin: maʼlumotlar va yiğişni tayyorlaş
 
 Superadmin operatorlar topşiriq oliş uçun zarur bölgan hamma narsani sozlaydi. Tartib muhim: har bir qadam oldingisiga tayanadi. Barça sozlamalar — hisob menyusi → [Sozlamalar](/settings).
 
 ## Excel fayllarini qanday tayyorlaş
 
-Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi versiyasi, ötgan davr) ustunlar röyxati va «Şablonni yuklab oliş» tugmasi bilan «Qanday fayl kerak» bloki bor. Şablonni töldiriş eng qulay:
+Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi versiyasi, ötgan yiğiş) ustunlar röyxati va «Şablonni yuklab oliş» tugmasi bilan «Qanday fayl kerak» bloki bor. Şablonni töldiriş eng qulay:
 
 - sarlavhasida «\*» bölgan ustunlar majburiy — ularsiz fayl yuklanmaydi, bunday ustundagi böş katak esa qator xatosi hisoblanadi; «\*» siz ustunlarni böş qoldiriş yoki öçiriş mumkin;
 - şablonning birinçi varağini töldiring; «Пример» varağı — namuna, uni öçiriş mumkin; «Инструкция» varağıda har bir ustun tasvirlangan: format, ölçov birligi, namuna;
 - şablon Excel 2007 va yangiroğida oçiladi; eski .xls faylni avval .xlsx qilib saqlang;
 - ortiqça ustunlar xalaqit bermaydi — ular şunçaki yuklanmaydi;
-- ötgan davr şablonida barça tarmoqlar ustunlari bor — bu davrda bölmagan tarmoqlarni öçiring: tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi;
+- ötgan yiğiş şablonida barça tarmoqlar ustunlari bor — bu yiğişda bölmagan tarmoqlarni öçiring: tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi;
 - fayl avval töliq tekşiriladi va heç narsa yozmaydi: xato va ogohlantirişlar hisobotda körinadi, ularni tuzatib, qayta yuklang.
 
 ## 1. Marketlar va hududlar
@@ -32,19 +32,19 @@ Har bir yuklaşning birinçi qadamida (SKU maʼlumotnomasi, savatning yangi vers
 
 Hisobotda xatolar (yuklaşni töxtatadi) va ogohlantirişlar (töxtatmaydi) körinadi. «Qöllaş» ni bosing.
 
-## 3. Savat va davr
+## 3. Savat va yiğiş
 
-[Savatlar](/settings/baskets) → «Savat yaratiş»: kod (masalan, KVI), nomi, operatorlar va davr muddatlari. Operatorlar va muddatlarni keyinroq ham tanlaş mumkin. «Ofisdagi masʼul» — savatni kuzatadigan xodim; u narx yiğmaydi. Savat kartoçkasidagi «Birinçi davrgaça nima qoldi» bloki nima yetişmayotganini körsatadi:
+[Savatlar](/settings/baskets) → «Savat yaratiş»: kod (masalan, KVI), nomi, operatorlar va yiğiş muddatlari. Operatorlar va muddatlarni keyinroq ham tanlaş mumkin. «Ofisdagi masʼul» — savatni kuzatadigan xodim; u narx yiğmaydi. Savat kartoçkasidagi «Birinçi yiğişgaça nima qoldi» bloki nima yetişmayotganini körsatadi:
 
 1. «Yangi versiyani yuklaş» — savat tarkibi xlsx'dan («Сап код», «Розн цена Korzinka» va «Объём продаж» ustunlari majburiy; sarlavhada davr bölişi mumkin, masalan «Объём продаж 12.09 - 22.09»).
 2. «Raqobatçilar» → «Raqobatçi qöşiş».
-3. «Savat dökonlari» → «Dökonlarni biriktiriş». Dökon tarmoği savat raqobatçilari orasida bölişi kerak. Bölmasa, yuqorida «Barça dökonlar ham davrga kirmaydi» yozuvi çiqadi — «Raqobatçilarga qöşiş»ni bosing.
-4. «Savat operatorlari» → «Operatorlarni tayinlaş». Bir neçtasini tanlaş mumkin: dökonlar ularning hududlari içida teng bölinadi. «Joriy davrlarga qöllaş» joriy davrning boşlanmagan dökonlarini ham qayta taqsimlaydi.
-5. «Davr muddatlari» → boşlanişi, tugaşi va takrorlaniş → «Muddatlarni saqlaş». Tugaşi — yiğişning oxirgi kuni, şu kun ham kiradi. Bir kalendar haftada savatning bitta davri böladi.
-6. Boşlanişini kutmaslik uçun — «Davrni hozir yaratiş»; tugaş sanasini darhol körsatiş mumkin.
-7. Joriy davr muddati — «Savat davrlari» → «Muddatni özgartiriş». Operatorlar yangi sanani köradi.
+3. «Savat dökonlari» → «Dökonlarni biriktiriş». Dökon tarmoği savat raqobatçilari orasida bölişi kerak. Bölmasa, yuqorida «Barça dökonlar ham yiğişga kirmaydi» yozuvi çiqadi — «Raqobatçilarga qöşiş»ni bosing.
+4. «Savat operatorlari» → «Operatorlarni tayinlaş». Bir neçtasini tanlaş mumkin: dökonlar ularning hududlari içida teng bölinadi. «Joriy yiğişlarga qöllaş» joriy yiğişning boşlanmagan dökonlarini ham qayta taqsimlaydi.
+5. «Yiğiş muddatlari» → boşlanişi, tugaşi va takrorlaniş → «Muddatlarni saqlaş». Tugaşi — yiğişning oxirgi kuni, şu kun ham kiradi. Savatda bir neçta yiğiş bölişi mumkin, bir haftada va bir vaqtda ham.
+6. Boşlanişini kutmaslik uçun — istalgan kuni «Yiğişni hozir boşlaş»; tugaş sanasini darhol körsatiş mumkin.
+7. Joriy yiğiş muddati — «Savat yiğişlari» → «Muddatni özgartiriş». Operatorlar yangi sanani köradi.
 
-Eng uzun davr: bir martalik — 31 kun, har hafta — 7, har 2 haftada — 14, har oy — 28. Aks holda davrlar ustma-ust tuşardi.
+Eng uzun yiğiş: bir martalik — 31 kun, har hafta — 7, har 2 haftada — 14, har oy — 28. Şunda takrorlanadigan yiğişlar ustma-ust tuşmaydi.
 
 ## 4. Xodimlar
 
@@ -55,11 +55,11 @@ Operator ham şu yerda qöşiladi: «Operator» rolini tanlang, ism, telefon va 
 ## 5. Parametrlar, formulalar, bot
 
 - [Parametrlar](/settings/parameters) — narx oğiş çegarasi, dökon band qiliş muddati, eslatma, taklif muddati, dökonni özi tanlaş, promo turlari.
-- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan davrlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va [Indekslar](/indexes) ekranidagi «Qayta hisoblaş» tugmasi bilan alohida qayta hisoblanadi.
+- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan yiğişlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va [Indekslar](/indexes) ekranidagi «Qayta hisoblaş» tugmasi bilan alohida qayta hisoblanadi.
 - [Telegram-bot](/settings/bot) — bot holati, bildirişnomalar va ularning matnlari.
 
-## 6. Exceldan ötgan davrlar
+## 6. Exceldan ötgan yiğişlar
 
-Tizimni işga tuşirişdan oldingi tarix PI trendida körinişi uçun eski monitoring fayllarini yuklang: [Indekslar](/indexes) → «Ötgan davrlar» → «Ötgan davrni yuklaş». Batafsil — [Indekslar va vidjetlar](/help/indexes).
+Tizimni işga tuşirişdan oldingi tarix PI trendida körinişi uçun eski monitoring fayllarini yuklang: [Indekslar](/indexes) → «Ötgan yiğişlar» → «Ötgan yiğişni yuklaş». Batafsil — [Indekslar va vidjetlar](/help/indexes).
 
 Superadmin barça hududlarda menejer va tasdiqlovçi qila oladigan hamma narsani qila oladi. Yagona çeklov — «törtta köz» qoidasi: özi tekşirgan dökonni özi tasdiqlay olmaydi.

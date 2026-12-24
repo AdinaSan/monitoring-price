@@ -2,9 +2,9 @@
 
 Tizim Excel'dagi narxlar monitoringini almaştiradi: operatorlar raqobatçilar narxlarini Telegram'da yiğadi, ofis ularni admin panelda tekşiradi va tasdiqlaydi, xlsx eksport va narx indeksi (PI) özi hisoblanadi.
 
-## Davr qanday ötadi
+## Yiğiş qanday ötadi
 
-1. Superadmin maʼlumotnomalar va savatni sozlaydi, operatorlar va muddatlarni tanlaydi. Davr boşlaniş kuni (yoki «Davrni hozir yaratiş» tugmasi bilan) yaratiladi.
+1. Superadmin maʼlumotnomalar va savatni sozlaydi, operatorlar va muddatlarni tanlaydi. Yiğiş boşlaniş kuni (yoki istalgan kuni «Yiğişni hozir boşlaş» tugmasi bilan) yaratiladi.
 2. Menejer operatorlarni taklif qiladi va kerak bölsa, ularga dökonlarni biriktiradi.
 3. Operator Mini App'da dökonni oladi, narxlar va rasmlarni kiritadi, yiğişni yakunlaydi.
 4. Menejer qatorlarni tekşiradi: qabul qiladi, narxni tuzatadi yoki qayta işlaşga qaytaradi, keyin dökonni tasdiqlaşga yuboradi.

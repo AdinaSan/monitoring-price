@@ -13,7 +13,7 @@ Holatlar real vaqtda yangilanadi — admin panelda ham, Mini App'da ham.
 | Qayta işlaşda | Menejer    | Qatorni izoh bilan operatorga qaytargan                                                                            |
 | Ofis tekşirdi | Menejer    | Qatorni qabul qilgan, ehtimol narxni tuzatib                                                                       |
 
-## Davrdagi dökon
+## Yiğişdagi dökon
 
 | Holat         | Maʼnosi                                                                 |
 | ------------- | ----------------------------------------------------------------------- |
@@ -22,4 +22,4 @@ Holatlar real vaqtda yangilanadi — admin panelda ham, Mini App'da ham.
 | Yiğildi       | Operator yiğişni yakunlagan                                             |
 | Qayta işlaşda | Operatorga qaytarilgan qatorlar bor                                     |
 | Tasdiqlandi   | Tasdiqlovçi yakuniy holatni qöygan; maʼlumotlar eksport va PI'ga tuşadi |
-| Yiğilmadi     | Davr yopildi, dökon yiğilmadi                                           |
+| Yiğilmadi     | Yiğiş yopildi, dökon yiğilmadi                                          |

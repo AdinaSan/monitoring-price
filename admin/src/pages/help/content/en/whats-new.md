@@ -4,13 +4,14 @@ Changes by date — newest first.
 
 ## 24 December 2026
 
+- **No more waves — now there are collections.** A collection is named by basket and dates («KVI · 28–30 December»). A basket can have several collections, and you can start a new one on any day. The week number remains only in Excel files and reports.
 - **Basket operators** — chosen when you create a basket and in its card. Stores are split between them automatically. Details — [How it all works](/help/scenario).
-- **Wave dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
-- **You can change the end date of a running wave** — «Basket waves» → «Change the end date».
-- **«What is left before the first wave»** — a list of what is not filled in yet.
+- **Collection dates** — start, end and repeat instead of a weekday. Existing schedules keep working.
+- **You can change the end date of a running collection** — «Basket collections» → «Change the end date».
+- **«What is left before the first collection»** — a list of what is not filled in yet.
 - **Cities are already there** — 120 cities in all regions, no need to enter them by hand.
 - **«Baskets» is in the header**. For the superadmin, «Operators» is now only in «Settings → Roles».
-- **A hint when a store will not get into the wave** — if its chain is not among the basket competitors. Add it with one button.
+- **A hint when a store will not get into the collection** — if its chain is not among the basket competitors. Add it with one button.
 - **Every store of the basket shows who collects it** — and you can pin an operator there.
 - **An operator can be archived and brought back** — «Move to archive» instead of «Unlink Telegram», «Return from archive» instead of «Restore access». Details — [Manager](/help/manager).
 - **Adding an operator with their old number** — the system used to refuse; now it offers to return them from the archive with their history.
@@ -21,16 +22,16 @@ Changes by date — newest first.
 
 - **Operators in «Settings → Roles»** — the «Operator» role in «Add team member» and a tab with all operators.
 - **Edit an operator** — name, phone and regions; there can be several regions or «All regions».
-- **New task message** also arrives when a store is assigned in a running wave. Before, only when the wave started.
+- **New task message** also arrives when a store is assigned in a running collection. Before, only when the collection started.
 - **SKU directory template** — exactly the columns of your export. «КМ» is the category number.
 - **Excel files** open in older versions too: Excel 2007 and newer.
 - **«Help» opens faster**, new article [How it all works](/help/scenario).
 
 ## 8 December 2026
 
-- **Excel templates for every upload** — SKU directory, new basket version and past wave: a «What file is needed» block and a «Download template» button; required columns are marked «*». How to prepare files — see [Superadmin](/help/superadmin).
+- **Excel templates for every upload** — SKU directory, new basket version and past collection: a «What file is needed» block and a «Download template» button; required columns are marked «*». How to prepare files — see [Superadmin](/help/superadmin).
 - **Cleaner layout** — headings no longer break into three lines; tables and forms are neater at every screen width.
-- **Price index screen** — PI by competitor, basket, category, KM and region; trend by wave; the SKUs that drive the PI most; market median; «Recalculate» after a formula change; loading past waves from Excel. Details — [Price index and widgets](/help/indexes).
+- **Price index screen** — PI by competitor, basket, category, KM and region; trend by collection; the SKUs that drive the PI most; market median; «Recalculate» after a formula change; loading past collections from Excel. Details — [Price index and widgets](/help/indexes).
 - **Dashboard widgets** — the «My widgets» block and a catalogue of 12 widgets: add, configure, resize, reorder, reset.
 - **Competitor promo history** in the SKU panel of the review screen.
 - **Barcode scanner in the Mini App** — find a basket product by barcode or link an unknown barcode as a substitute. See the [operator guide](/help/operator).
@@ -43,7 +44,7 @@ Changes by date — newest first.
   - region and city names in the interface language;
   - prices for our-store items that have none yet;
   - «In baskets» filter and basket count for SKUs;
-  - current basket waves in the store card;
+  - current basket collections in the store card;
   - basket owner;
   - columns in the regional price upload report.
 - **Faster «Accept selected»** — a 300-row store is accepted in about a quarter of a second.

@@ -13,7 +13,7 @@ Statuses update in real time — both in the admin panel and in the Mini App.
 | Needs rework      | Manager  | Returned the row to the operator with a comment                                                                                          |
 | Checked by office | Manager  | Accepted the row, possibly with a price correction                                                                                       |
 
-## Store in a wave
+## Store in a collection
 
 | Status        | Meaning                                                           |
 | ------------- | ----------------------------------------------------------------- |
@@ -22,4 +22,4 @@ Statuses update in real time — both in the admin panel and in the Mini App.
 | Collected     | The operator finished the collection                              |
 | In rework     | Some rows were returned to the operator                           |
 | Approved      | The approver set the final status; data goes to the export and PI |
-| Not collected | The wave closed and the store was not collected                   |
+| Not collected | The collection closed and the store was not done                  |

@@ -82,7 +82,7 @@ Işni davom ettiring: narxlar telefonda saqlanadi, yuqorida «Yuborilmagan: N» 
 1. Tovarlar röyxatida qidiruv qatoridagi skaner belgisini bosing va kamerani qadoqdagi ştrix-kodga qarating (narx yorliğiga emas). Qoronğida fonarni yoqing. Kamera işlamasa — ştrix-kodni qölda kiriting.
 2. «Savatda topildi» → «Kartoçkani oçiş» — şu tovar oçiladi, narxni odatdagidek kiriting.
 3. «Analog sifatida topildi» — bu ştrix-kod avval savatdagi SKUga analog sifatida boğlangan. Kartoçka «Analog» mavjudligi va analog maʼlumotlari bilan oçiladi, narxni özingiz kiriting.
-4. «Topilmadi» → röyxatdan tovar öxşaydigan topşiriq SKUsini tanlang va «Analog sifatida boğlaş»ni bosing. Keyingi davrlarda bu ştrix-kod şu tarmoq va hududning dökonlarida analog sifatida topiladi. Boğlaş faqat dökon sizda band bölganda mumkin.
+4. «Topilmadi» → röyxatdan tovar öxşaydigan topşiriq SKUsini tanlang va «Analog sifatida boğlaş»ni bosing. Keyingi yiğişlarda bu ştrix-kod şu tarmoq va hududning dökonlarida analog sifatida topiladi. Boğlaş faqat dökon sizda band bölganda mumkin.
 5. Skanerga internet kerak. Aloqa yöq bölsa, tovarni röyxatdan nomi, SAP yoki ştrix-kodi böyiça qidiring.
 
 ![Skaner: ştrix-kod topilmadi](/help/img/uz/operator-9-scan.webp)

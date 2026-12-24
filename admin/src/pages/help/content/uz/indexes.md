@@ -1,6 +1,6 @@
 # Indekslar va vidjetlar
 
-[Indekslar](/indexes) ekrani Korzinkaning raqobatçilarga nisbatan narx indeksini (PI) körsatadi. [Boşqaruv paneli](/)da davr borişi ostida sozlanadigan vidjetlar bor.
+[Indekslar](/indexes) ekrani Korzinkaning raqobatçilarga nisbatan narx indeksini (PI) körsatadi. [Boşqaruv paneli](/)da yiğiş borişi ostida sozlanadigan vidjetlar bor.
 
 ## PIni qanday öqiş kerak
 
@@ -9,22 +9,22 @@ PI = bizning savat / raqobatçi savati, raqobatçida topilgan SKUlar böyiça. 0
 ## «Indekslar» ekrani
 
 1. Yuqorida hafta va savatni tanlang. Hudud sarlavhadan olinadi.
-2. «Rasmiy» — tasdiqlangan dökonlar PIsi, «Qoralama» — barça yiğilgan qatorlar, hali tasdiqlanmaganlari ham; bunday qiymatlar «Qoralama» deb belgilanadi. Hafta davri tasdiqlanmagan bölsa, «Davr hali tasdiqlanmagan» → «Qoralamani körsatiş» çiqadi.
+2. «Rasmiy» — tasdiqlangan dökonlar PIsi, «Qoralama» — barça yiğilgan qatorlar, hali tasdiqlanmaganlari ham; bunday qiymatlar «Qoralama» deb belgilanadi. Haftaning yiğişi tasdiqlanmagan bölsa, «Yiğiş hali tasdiqlanmagan» → «Qoralamani körsatiş» çiqadi.
 3. «Faqat aniq mosliklar» — analoglarsiz PI.
 4. Bölimlar:
-   - **Raqobatçilar** — har bir raqobatçi va savat böyiça PI, davrlar böyiça PI trendi va «PIga eng kuçli taʼsir qiladiganlar» — indeksni eng köp siljitadigan SKUlar;
+   - **Raqobatçilar** — har bir raqobatçi va savat böyiça PI, yiğişlar böyiça PI trendi va «PIga eng kuçli taʼsir qiladiganlar» — indeksni eng köp siljitadigan SKUlar;
    - **Kategoriyalar va KM** — kategoriya, KM va hududlar böyiça PI: arzonroq · qimmatroq · teng;
    - **Bozor medianasi** — har bir SKU böyiça raqobatçilarning mediana, eng past va eng yuqori narxi hamda bizning narxning medianaga nisbati;
-   - **Ötgan davrlar** — Exceldan yuklangan davrlar.
+   - **Ötgan yiğişlar** — Exceldan yuklangan yiğişlar.
 5. Narxi biznikidan 2 baravar va undan köp bölgan qatorlar ofis tekşirmaguncha PIga kirmaydi — bu haqda banner ogohlantiradi.
 
 ## PIni qayta hisoblaş
 
-Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanadi. Superadmin [Metrikalar va formulalar](/settings/metrics)da formulani özgartirsa, tasdiqlovçi «Qayta hisoblaş»ni bosadi — davr PIsi yangi formula böyiça qayta hisoblanadi va avvalgi suratni almaştiradi.
+Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanadi. Superadmin [Metrikalar va formulalar](/settings/metrics)da formulani özgartirsa, tasdiqlovçi «Qayta hisoblaş»ni bosadi — yiğiş PIsi yangi formula böyiça qayta hisoblanadi va avvalgi suratni almaştiradi.
 
-## Ötgan davrni yuklaş
+## Ötgan yiğişni yuklaş
 
-«Ötgan davrlar» → «Ötgan davrni yuklaş» (superadmin): savat, hudud, sana va upd.xlsx formatidagi monitoring fayli. Fayl şabloni — «Şablonni yuklab oliş» tugmasi: «*» bölgan ustunlar majburiy, bu davrda bölmagan tarmoqlar ustunlarini esa öçiring — tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi. Tizim qaysi raqobatçilar va SKUlarni topganini körsatadi va «Davrni yuklaş»ni bosmaguningizça heç narsa yozmaydi. Yuklangan davrlar trendda «Exceldan yuklangan» belgisi bilan körinadi.
+«Ötgan yiğişlar» → «Ötgan yiğişni yuklaş» (superadmin): savat, hudud, sana va upd.xlsx formatidagi monitoring fayli. Fayl şabloni — «Şablonni yuklab oliş» tugmasi: «*» bölgan ustunlar majburiy, bu yiğişda bölmagan tarmoqlar ustunlarini esa öçiring — tarmoqning böş ustuni «tovar topilmadi» deb yuklanadi. Tizim qaysi raqobatçilar va SKUlarni topganini körsatadi va «Yiğişni yuklaş»ni bosmaguningizça heç narsa yozmaydi. Yuklangan yiğişlar trendda «Exceldan yuklangan» belgisi bilan körinadi.
 
 ## Paneldagi vidjetlar
 
@@ -33,7 +33,7 @@ Tasdiqlangan davrning rasmiy PIsi tasdiqlaş paytidagi formula böyiça saqlanad
 3. «Vidjet qöşiş» [katalog](/widgets)ni oçadi: vidjetni tanlang, «Oldindan köriş»ni köring, sozlang va «Panelga qöşiş»ni bosing. «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi» va «SKU böyiça raqobatçilar aksiyalari» uçun SKU tanlaş kerak.
 4. «Tiklaş» standart töplamni qaytaradi. Har bir xodimning öz joylaşuvi bor va u darhol saqlanadi.
 
-Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Kategoriyalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Davr qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
+Vidjetlar: «SKU narxi tarixi», «Tarmoqlar böyiça SKU narxi», «Eng köp qimmatlaganlar», «Kategoriyalar böyiça narxlar», «Savat qiymati», «Aksiya uluşi», «SKU böyiça raqobatçilar aksiyalari», «Hududlarni soliştiriş», «Yiğiş qamrovi», «Operatorlar reytingi», «Qayerda yiğişdi», «Kiritiş sifati».
 
 ## Tekşiruvda aksiyalar tarixi
 

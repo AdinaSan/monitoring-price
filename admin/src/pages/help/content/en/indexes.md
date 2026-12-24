@@ -1,6 +1,6 @@
 # Price index and widgets
 
-The [Price index](/indexes) screen shows Korzinka's price index (PI) against competitors. The [dashboard](/) has customisable widgets below the wave progress.
+The [Price index](/indexes) screen shows Korzinka's price index (PI) against competitors. The [dashboard](/) has customisable widgets below the collection progress.
 
 ## How to read the PI
 
@@ -9,22 +9,22 @@ PI = our basket / the competitor's basket over the SKUs found at the competitor.
 ## The Price index screen
 
 1. At the top, pick the week and the basket. The region comes from the header.
-2. «Official» — PI of approved stores; «Draft» — over all collected rows, including those not approved yet; such values are marked «Draft». If the week's wave is not approved, you will see «The wave is not approved yet» → «Show draft».
+2. «Official» — PI of approved stores; «Draft» — over all collected rows, including those not approved yet; such values are marked «Draft». If the week's collection is not approved, you will see «The collection is not approved yet» → «Show draft».
 3. «Exact matches only» — PI without analogs.
 4. Tabs:
-   - **Competitors** — PI per competitor and basket, the PI trend by wave and «Biggest drivers of the PI» — the SKUs that move the index most;
+   - **Competitors** — PI per competitor and basket, the PI trend by collection and «Biggest drivers of the PI» — the SKUs that move the index most;
    - **Categories and KM** — PI by category, KM and region: cheaper · more expensive · equal;
    - **Market median** — median, minimum and maximum competitor price per SKU and our price against the median;
-   - **Past waves** — waves loaded from Excel.
+   - **Past collections** — collections loaded from Excel.
 5. Rows priced at 2× ours or more stay out of the PI until the office checks them — a banner warns about this.
 
 ## Recalculate the PI
 
-The official PI of an approved wave is stored with the formula that was active at approval. If the superadmin changes the formula in [Metrics and formulas](/settings/metrics), the approver clicks «Recalculate» — the wave's PI is recalculated with the new formula and replaces the previous snapshot.
+The official PI of an approved collection is stored with the formula that was active at approval. If the superadmin changes the formula in [Metrics and formulas](/settings/metrics), the approver clicks «Recalculate» — the collection's PI is recalculated with the new formula and replaces the previous snapshot.
 
-## Load a past wave
+## Load a past collection
 
-«Past waves» → «Load a past wave» (superadmin): basket, region, date and a monitoring file in upd.xlsx format. The file template is under «Download template»: columns marked «*» are required, and delete the columns of chains that were not in this wave — an empty chain column is loaded as «product not found». The system shows which competitors and SKUs it found and writes nothing until you click «Load wave». Loaded waves appear in the trend marked «Loaded from Excel».
+«Past collections» → «Load a past collection» (superadmin): basket, region, date and a monitoring file in upd.xlsx format. The file template is under «Download template»: columns marked «*» are required, and delete the columns of chains that were not in this collection — an empty chain column is loaded as «product not found». The system shows which competitors and SKUs it found and writes nothing until you click «Load collection». Loaded collections appear in the trend marked «Loaded from Excel».
 
 ## Dashboard widgets
 
@@ -33,7 +33,7 @@ The official PI of an approved wave is stored with the formula that was active a
 3. «Add widget» opens the [catalogue](/widgets): pick a widget, check the «Preview», set it up and click «Add to dashboard». «SKU price history», «SKU price by chain» and «Competitor promos by SKU» need an SKU.
 4. «Reset» brings back the default set. Each employee has their own layout, saved immediately.
 
-Widgets: «SKU price history», «SKU price by chain», «Biggest price increases», «Prices by category», «Basket cost», «Promo share», «Competitor promos by SKU», «Region comparison», «Wave coverage», «Operator ranking», «Where they collected», «Input quality».
+Widgets: «SKU price history», «SKU price by chain», «Biggest price increases», «Prices by category», «Basket cost», «Promo share», «Competitor promos by SKU», «Region comparison», «Collection coverage», «Operator ranking», «Where they collected», «Input quality».
 
 ## Promo history in review
 

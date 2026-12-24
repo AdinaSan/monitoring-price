@@ -1,6 +1,6 @@
 # Manager: operators and price review
 
-The manager runs the wave in their regions: invites operators, follows the collection, reviews rows and sends stores for approval.
+The manager runs the collection in their regions: invites operators, follows the progress, reviews rows and sends stores for approval.
 
 ## Invite an operator
 
@@ -26,15 +26,15 @@ An operator cannot be deleted for good: the price history depends on them. Use t
 
 Step by step — in [How it all works](/help/scenario).
 
-Usually the system hands out stores itself, between the operators the superadmin chose in the basket. For exceptions: «Operator profile» → «Assign a market» (every new wave) or «Assign to the wave» (once).
+Usually the system hands out stores itself, between the operators the superadmin chose in the basket. For exceptions: «Operator profile» → «Assign a market» (every new collection) or «Assign to the collection» (once).
 
 ## Follow the collection
 
-On the [dashboard](/) — wave progress and «In stores now». If an operator disappears with a locked store — «Release lock», entered prices are kept. «In store» means collecting now; «Offline» means not in any store at the moment.
+On the [dashboard](/) — collection progress and «In stores now». If an operator disappears with a locked store — «Release lock», entered prices are kept. «In store» means collecting now; «Offline» means not in any store at the moment.
 
 ## Review a store
 
-1. [Review](/review) → wave → store. Filters: «All», «Warnings only», «Not checked», «In rework».
+1. [Review](/review) → collection → store. Filters: «All», «Warnings only», «Not checked», «In rework».
 2. Per row: «Accept», «Accept with correction», «Return for rework» (reason and comment — the operator is notified), «Thank you».
 3. Several rows — select them and accept together.
 4. «Send for approval» is available when the store is collected, all SKUs are marked, and there are no rows in rework or unaccepted «Attention» rows.

@@ -2,9 +2,9 @@
 
 The system replaces price monitoring in Excel: operators collect competitor prices in Telegram, the office reviews and approves them in the admin panel, and the xlsx export and the price index (PI) are calculated automatically.
 
-## How a wave works
+## How a collection works
 
-1. The superadmin sets up directories and the basket, chooses operators and dates. A wave is created on the start day (or with «Create wave now»).
+1. The superadmin sets up directories and the basket, chooses operators and dates. A collection is created on the start day (or on any day with «Start collection now»).
 2. The manager invites operators and assigns stores to them if needed.
 3. The operator takes a store in the Mini App, enters prices and photos, and finishes the collection.
 4. The manager reviews rows: accepts, corrects the price or returns for rework, then sends the store for approval.
