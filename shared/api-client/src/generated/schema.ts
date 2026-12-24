@@ -11891,7 +11891,7 @@ export interface components {
             photo_link_mode: "admin_only" | "temporary";
             /**
              * @description Имя файла; null — ещё не готов.
-             * @example KVI_2026-W51.xlsx
+             * @example KVI_2026-12-14_W51.xlsx
              */
             file_name: string | null;
             /**
@@ -38242,7 +38242,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `WAVE_CLOSED` — Волна уже закрыта. */
+            /** @description `WAVE_CLOSED` — Сбор уже закрыт. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -38523,7 +38523,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `WAVE_CLOSED` — Волна уже закрыта. */
+            /** @description `WAVE_CLOSED` — Сбор уже закрыт. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -38766,7 +38766,7 @@ export interface operations {
             /**
              * @description `BASKET_ARCHIVED` — Корзина в архиве. Сначала восстановите её.
              *
-             *     `BASKET_NO_ACTIVE_VERSION` — У корзины нет активной версии — волну создать нельзя.
+             *     `BASKET_NO_ACTIVE_VERSION` — У корзины нет активной версии — сбор запустить нельзя.
              *
              *     `BASKET_NOTHING_TO_COLLECT` — Собирать нечего: к корзине не привязаны маркеты её конкурентов.
              */
@@ -39147,7 +39147,7 @@ export interface operations {
                 };
             };
             /**
-             * @description `WAVE_CLOSED` — Волна уже закрыта.
+             * @description `WAVE_CLOSED` — Сбор уже закрыт.
              *
              *     `TASK_ASSIGNMENT_CONFLICT` — Назначение изменить нельзя: маркет уже взят в работу или собран.
              */
@@ -39263,7 +39263,7 @@ export interface operations {
                 };
             };
             /**
-             * @description `WAVE_CLOSED` — Волна уже закрыта.
+             * @description `WAVE_CLOSED` — Сбор уже закрыт.
              *
              *     `TASK_ASSIGNMENT_CONFLICT` — Назначение изменить нельзя: маркет уже взят в работу или собран.
              */

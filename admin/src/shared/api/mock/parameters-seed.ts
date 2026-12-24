@@ -15,9 +15,9 @@ const CORE_PARAMS: readonly ParamDef[] = [
       "Price deviation threshold",
     ],
     descriptions: [
-      "Если цена отличается от прошлой волны больше чем на этот процент, оператор видит «Внимание» (ТЗ §4, §5).",
-      "Narx oldingi tölqindan bu foizdan köproq farq qilsa, operator «Diqqat» belgisini köradi (TZ §4, §5).",
-      "If the price differs from the previous wave by more than this percentage, the operator sees “Attention” (spec §4, §5).",
+      "Если цена отличается от прошлого сбора больше чем на этот процент, оператор видит «Внимание» (ТЗ §4, §5).",
+      "Narx oldingi yiğişdan bu foizdan köproq farq qilsa, operator «Diqqat» belgisini köradi (TZ §4, §5).",
+      "If the price differs from the previous collection by more than this percentage, the operator sees “Attention” (spec §4, §5).",
     ],
     type: "integer",
     value: 30,

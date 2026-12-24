@@ -101,7 +101,6 @@ export function createVersionHandlers(
       if (row.archivedAt !== null) throw basketArchivedError();
       const active = activeVersion(row);
       if (!active) throw basketNoActiveVersionError();
-      const preview = previewNextWave(row, locations);
       const startedAt = new Date(ctx.now()).toISOString();
       const { year, week } = isoWeek(new Date(`${startedAt.slice(0, 10)}T00:00:00Z`));
       // Как на сервере (Q-61): каждый запуск — новый сбор; повтор за 10 секунд возвращает уже созданный.
@@ -120,7 +119,7 @@ export function createVersionHandlers(
         starts_at: startedAt,
         ends_at: body.end_date
           ? endsAfter(body.end_date)
-          : (preview.ends_at ?? new Date(ctx.now() + GENERATED_DAYS * 86_400_000).toISOString()),
+          : endsAfter(addDays(startedAt.slice(0, 10), GENERATED_DAYS - 1)),
         weights_frozen_at: new Date(ctx.now()).toISOString(),
         status: "active",
         close_reason: null,

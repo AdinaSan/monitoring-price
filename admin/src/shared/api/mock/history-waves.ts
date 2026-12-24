@@ -37,9 +37,9 @@ function weekTakenError(reason: "history_wave_exists" | "collected_wave_exists")
     HTTP.conflict,
     "CONFLICT",
     {
-      ru: "Эта неделя уже занята волной корзины.",
-      uz: "Bu hafta savat tölqini bilan band.",
-      en: "This week already has a wave for the basket.",
+      ru: "На этой неделе у корзины уже есть сбор.",
+      uz: "Bu haftada savatning yiğişi allaqaçon bor.",
+      en: "The basket already has a collection this week.",
     },
     { reason },
   );
@@ -50,9 +50,9 @@ function futureDateError() {
     HTTP.unprocessable,
     "VALIDATION_FAILED",
     {
-      ru: "Дата волны не может быть позже сегодняшней.",
-      uz: "Tölqin sanasi bugundan keyin bölishi mumkin emas.",
-      en: "The wave date cannot be later than today.",
+      ru: "Дата сбора не может быть позже сегодняшней.",
+      uz: "Yiğiş sanasi bugundan keyin bölişi mumkin emas.",
+      en: "The collection date cannot be later than today.",
     },
     { fields: [{ path: "wave_date", code: "too_big", message: "wave_date" }] },
   );

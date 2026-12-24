@@ -62,7 +62,7 @@ describe("Дашборд (AD-5.06)", () => {
     expect(screen.queryByRole("button", { name: i18n.t("dashboard_screen.unlock") })).toBeNull();
   });
 
-  it("волн нет — «Волна ещё не началась»", async () => {
+  it("сборов нет — «Сбор ещё не начался»", async () => {
     await signIn("b.nazarov");
     render();
     expect(await screen.findByText(i18n.t("dashboard_screen.empty_title"))).toBeInTheDocument();

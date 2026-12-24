@@ -18,7 +18,7 @@ export const DEFAULT_ATTENTION_LIMIT = 10;
 
 function waveOf(waves: readonly MockWave[], task: MockTask): MockWave {
   const wave = waves.find((item) => item.id === task.waveId);
-  if (!wave) throw new Error("Задание без волны");
+  if (!wave) throw new Error("Задание без сбора");
   return wave;
 }
 

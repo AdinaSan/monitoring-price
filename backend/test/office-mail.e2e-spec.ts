@@ -147,10 +147,8 @@ describe('Office email (BE-4.11, e2e, PGlite)', () => {
     await tick();
     const collected = ctx.mail
       .to(APPROVER_EMAIL)
-      .find((message) => message.subject.includes('собрана'));
-    expect(collected?.subject).toMatch(
-      /^KVI · \d+–\d+ дек: все маркеты собраны — /,
-    );
+      .find((message) => message.subject.includes('все маркеты собраны'));
+    expect(collected?.subject).toMatch(/^KVI · .+: все маркеты собраны — /);
   });
 
   it('after 10:00 Tashkent the morning digest of markets awaiting review goes out once a day', async () => {

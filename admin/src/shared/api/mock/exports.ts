@@ -44,7 +44,7 @@ export function createExportHandlers(ctx: MockContext, baskets: BasketsState): E
         ? {
             ...record.job,
             status: "failed",
-            error_message: "Нет утверждённых маркетов в волне",
+            error_message: "В сборе нет утверждённых маркетов",
             finished_at: new Date(ctx.now()).toISOString(),
           }
         : {
@@ -78,7 +78,7 @@ export function createExportHandlers(ctx: MockContext, baskets: BasketsState): E
         photo_link_mode: status === "completed" ? "temporary" : "admin_only",
         file_name:
           status === "completed" ? `${wave.basket.code}_2026-W${String(wave.number)}.xlsx` : null,
-        error_message: status === "failed" ? "Нет утверждённых маркетов в волне" : null,
+        error_message: status === "failed" ? "В сборе нет утверждённых маркетов" : null,
         attempts: 1,
         created_at: new Date(Date.parse(MOCK_NOW_ISO) - offset).toISOString(),
         started_at: MOCK_NOW_ISO,
