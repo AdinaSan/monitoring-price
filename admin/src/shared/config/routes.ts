@@ -19,6 +19,8 @@ export const ROUTES = {
   settingsCompetitors: "/settings/competitors",
   settingsCompetitorsImport: "/settings/competitors/import",
   settingsOurStores: "/settings/our-stores",
+  /** Загрузка «Цены и продажи» — одного файла на все корзины. */
+  settingsSkuPricingImport: "/settings/our-stores/import",
   settingsRegions: "/settings/regions",
   /** Прежний экран «Маркеты и регионы»: перенаправляет на новые разделы по `?tab=`. */
   settingsLocations: "/settings/locations",

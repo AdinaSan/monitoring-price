@@ -6,6 +6,7 @@ import type { ActorContext } from '../../common/http/actor-context';
 import { XlsxReader } from '../../common/xlsx/xlsx.ports';
 import { SkuBulkService } from '../skus/sku-bulk.service';
 import { type SkuRowReport, SkuRowAction } from '../skus/sku-bulk.types';
+import { countSetChanges } from '../skus/sku-sets';
 import {
   type ImportSessionQuery,
   ImportRowFilter,
@@ -18,7 +19,7 @@ import { readUploadTable } from '../imports/upload/read-upload-table';
 import type { UploadedXlsxFile } from '../imports/upload/uploaded-file';
 import type { SkuImportSession } from './dto/sku-import.dto';
 import { bulkIssues, newCategoryIssues, packIssues } from './sku-bulk-issues';
-import { SKU_IMPORT_COLUMNS } from './sku-import.columns';
+import { SKU_IMPORT_COLUMNS, SkuImportColumn } from './sku-import.columns';
 import { SKU_IMPORT_SPEC, type SkuImportValues } from './sku-import.kind';
 import { mapSkuRow, toSkuRowInput } from './sku-row.mapper';
 
@@ -93,7 +94,17 @@ export class SkuImportService {
         fileName: upload.originalname,
         fileSize: upload.size,
         fileIssues: [],
-        details: null,
+        details: {
+          set_changes: table.columns.has(SkuImportColumn.Sets)
+            ? countSetChanges(
+                rows.flatMap((row, index) =>
+                  row.action === ImportRowAction.Invalid
+                    ? []
+                    : (reports[index]?.sets ?? []),
+                ),
+              )
+            : null,
+        },
       },
       rows,
       actor,
@@ -104,7 +115,11 @@ export class SkuImportService {
   async get(id: string, query: ImportSessionQuery): Promise<SkuImportSession> {
     const view = await this.sessions.load(SKU_IMPORT_SPEC, id);
     const base = await this.sessions.present(SKU_IMPORT_SPEC, view, query);
-    return { ...base, result: view.result };
+    return {
+      ...base,
+      set_changes: view.details?.set_changes ?? null,
+      result: view.result,
+    };
   }
 
   /**

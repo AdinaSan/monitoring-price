@@ -22,8 +22,25 @@ import {
   writeCategories,
 } from './sku-categories';
 import { actionFor, parseSkuRow, splitWrites } from './sku-row-processing';
+import { countSetChanges } from './sku-sets';
 import { SKU_BULK_CHUNK_SIZE } from './skus.constants';
 import { type SkuRow, SkusRepository } from './skus.repository';
+
+/** Изменения состава наборов для аудита: только наборы, которые изменились. */
+function setsAuditDiff(prepared: readonly PreparedSkuRow[]) {
+  const changed = countSetChanges(
+    prepared
+      .filter((item) => item.report.action !== SkuRowAction.Invalid)
+      .map((item) => item.report.sets),
+  ).filter(({ added, removed }) => added + removed > 0);
+  return changed.length === 0
+    ? {}
+    : {
+        sets: Object.fromEntries(
+          changed.map(({ set, added, removed }) => [set, { added, removed }]),
+        ),
+      };
+}
 
 /**
  * Пакетная работа со справочником для загрузки xlsx (BE-2.04) и синхронизации SAP (этап 2).
@@ -112,7 +129,7 @@ export class SkuBulkService {
             entity: AuditEntity.Skus,
             entityId: null,
             action: AuditAction.Import,
-            diff: { ...counts },
+            diff: { ...counts, ...setsAuditDiff(prepared) },
           },
           tx,
         );
@@ -186,6 +203,10 @@ export class SkuBulkService {
           ...item.report,
           action,
           newCategory: creates,
+          sets: {
+            before: current?.sets ?? [],
+            after: row.sets ?? current?.sets ?? [],
+          },
           packMissing:
             action !== SkuRowAction.Invalid &&
             row.pack_qty == null &&

@@ -3,6 +3,7 @@ import {
   fromBasketSession,
   fromCompetitorSession,
   fromHistorySession,
+  fromPricingSession,
   fromSkuSession,
   type ImportKind,
   type ImportView,
@@ -10,7 +11,8 @@ import {
 
 /**
  * Поля формы загрузки: у версии корзины — «Действует с» и период продаж, у прошлой волны — корзина, регион
- * и дата старта волны (`validFrom`); у справочника SKU и конкурентов формы нет.
+ * и дата старта волны (`validFrom`); у «Цен и продаж» — только период продаж; у справочника SKU
+ * и конкурентов формы нет.
  */
 export interface UploadFields {
   validFrom: string;
@@ -35,6 +37,22 @@ export function importAdapter(kind: ImportKind): ImportAdapter {
       get: async (id, request) => fromSkuSession(await adminApi.getSkuImport(id, request)),
       apply: async (id) => fromSkuSession(await adminApi.applySkuImport(id)),
       discard: (id) => adminApi.discardSkuImport(id),
+    };
+  }
+  if (kind.type === "pricing") {
+    return {
+      upload: async (file, fields) =>
+        fromPricingSession(
+          await adminApi.uploadSkuPricingImport({
+            file,
+            sales_period_from: fields.salesPeriodFrom,
+            sales_period_to: fields.salesPeriodTo,
+          }),
+        ),
+      get: async (id, request) =>
+        fromPricingSession(await adminApi.getSkuPricingImport(id, request)),
+      apply: async (id) => fromPricingSession(await adminApi.applySkuPricingImport(id)),
+      discard: (id) => adminApi.discardSkuPricingImport(id),
     };
   }
   if (kind.type === "history") {

@@ -12,6 +12,8 @@ import { ImportColumnsInfo } from "./ImportColumnsInfo";
 import { ImportComparison } from "./ImportComparison";
 import { ImportCompetitorsInfo } from "./ImportCompetitorsInfo";
 import { ImportHistoryInfo } from "./ImportHistoryInfo";
+import { ImportPricingInfo } from "./ImportPricingInfo";
+import { ImportSetChanges } from "./ImportSetChanges";
 import { ImportRowsSection } from "./ImportRowsSection";
 import { ImportSummary } from "./ImportSummary";
 
@@ -19,6 +21,7 @@ const APPLY_LABEL = {
   sku: "xlsx_import.apply",
   basket: "xlsx_import.apply_basket",
   history: "xlsx_import.apply_history",
+  pricing: "xlsx_import.apply",
 } as const satisfies Record<Exclude<ImportKind["type"], "competitor">, string>;
 
 /** Подпись «Применить»: у конкурентов — сколько маркетов добавится. */
@@ -97,6 +100,8 @@ export function ImportReportStep({ kind, importId, onApplied, onRestart }: Impor
       <ImportSummary view={view} />
       {view.basket ? <ImportComparison info={view.basket} /> : null}
       {view.history ? <ImportHistoryInfo info={view.history} /> : null}
+      {view.setChanges ? <ImportSetChanges changes={view.setChanges} /> : null}
+      {view.pricing ? <ImportPricingInfo info={view.pricing} /> : null}
       {view.competitors ? <ImportCompetitorsInfo info={view.competitors} /> : null}
       <ImportColumnsInfo view={view} />
       <ImportRowsSection

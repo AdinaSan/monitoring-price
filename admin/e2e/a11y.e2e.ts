@@ -24,6 +24,7 @@ const PAGES = [
   "/settings/competitors",
   "/settings/competitors/import",
   "/settings/our-stores",
+  "/settings/our-stores/import",
   "/settings/regions",
   "/settings/parameters",
   "/settings/metrics",

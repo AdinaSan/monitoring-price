@@ -14,6 +14,7 @@ export function delegateCatalog(resolve: ResolveApi): CatalogApi {
     updateCategory: async (id, body) => (await resolve()).updateCategory(id, body),
     archiveCategory: async (id) => (await resolve()).archiveCategory(id),
     restoreCategory: async (id) => (await resolve()).restoreCategory(id),
+    getSkuSets: async () => (await resolve()).getSkuSets(),
     listSkus: async (query) => (await resolve()).listSkus(query),
     createSku: async (body) => (await resolve()).createSku(body),
     updateSku: async (id, body) => (await resolve()).updateSku(id, body),

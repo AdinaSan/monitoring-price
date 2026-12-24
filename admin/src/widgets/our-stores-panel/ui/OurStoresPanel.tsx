@@ -40,6 +40,7 @@ import {
   MetaParts,
   SearchField,
 } from "@/shared/ui";
+import { SkuPricingStatusLine } from "./SkuPricingStatusLine";
 import { OurStoreSheet } from "./OurStoreSheet";
 
 const PAGE_SIZE = 20;
@@ -123,6 +124,7 @@ export function OurStoresPanel() {
         <p className="max-w-prose text-body text-text-secondary">{t("locations.ours_lead")}</p>
         {addButton}
       </div>
+      {canManage ? <SkuPricingStatusLine /> : null}
       <div className="flex flex-col gap-3">
         <SearchField
           value={q}

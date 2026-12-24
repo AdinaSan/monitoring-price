@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { ANY_SET, type SkuSetFilterValue } from "@/entities/catalog";
 import type { ArchiveFilter, ProductGroup, SkuSource, SkusQuery } from "@/shared/api";
 import { SEARCH_MAX_LENGTH } from "@/shared/api";
 import { useDebouncedValue } from "@/shared/lib/use-debounced-value";
@@ -18,6 +19,7 @@ export interface SkuFilterValues {
   categoryId: string;
   group: ProductGroup | typeof ANY;
   source: SkuSource | typeof ANY;
+  set: SkuSetFilterValue;
   noEan: boolean;
   /** Только SKU, состоящие хотя бы в одной действующей корзине. */
   inBaskets: boolean;
@@ -30,6 +32,7 @@ const INITIAL: SkuFilterValues = {
   categoryId: ANY,
   group: ANY,
   source: ANY,
+  set: ANY_SET,
   noEan: false,
   inBaskets: false,
   archive: "active",
@@ -60,6 +63,7 @@ export function useSkuFilters() {
       ...(filters.categoryId === ANY ? {} : { category_id: filters.categoryId }),
       ...(filters.group === ANY ? {} : { product_group: filters.group }),
       ...(filters.source === ANY ? {} : { source: filters.source }),
+      ...(filters.set === ANY_SET ? {} : { set: filters.set }),
       ...(filters.noEan ? { has_ean: "false" } : {}),
       ...(filters.inBaskets ? { in_baskets: "true" } : {}),
       ...(debouncedQ === "" ? {} : { q: debouncedQ.slice(0, SEARCH_MAX_LENGTH) }),

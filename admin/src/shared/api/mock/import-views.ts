@@ -66,6 +66,14 @@ const common = (record: MockImport) => ({
   applied_at: record.appliedAt,
 });
 
+/** Как изменятся наборы, если применить файл мока. */
+const MOCK_SET_CHANGES: SkuImportSession["set_changes"] = [
+  { set: "kvi", added: 5, removed: 3, kept: 27 },
+  { set: "skvi", added: 0, removed: 0, kept: 6 },
+  { set: "top", added: 2, removed: 0, kept: 8 },
+  { set: "first_price", added: 0, removed: 1, kept: 2 },
+];
+
 export function viewSkuImport(
   record: MockImport,
   filter: ImportRowFilter,
@@ -76,6 +84,7 @@ export function viewSkuImport(
   return {
     ...common(record),
     columns: SKU_COLUMNS,
+    set_changes: MOCK_SET_CHANGES,
     result:
       record.status === "applied"
         ? {

@@ -22,6 +22,15 @@ function describe(t: TFunction, view: ImportView): string {
       total: history.prices_total,
     });
   }
+  const pricing = view.pricing?.result;
+  if (pricing) {
+    return [
+      pricing.prices ? t("sku_pricing.applied_prices", { ...pricing.prices }) : null,
+      pricing.sales ? t("sku_pricing.applied_sales", { ...pricing.sales }) : null,
+    ]
+      .filter((part) => part !== null)
+      .join(" ");
+  }
   const competitors = view.competitors?.result;
   if (competitors) {
     return t("competitors.import_applied", {
@@ -56,11 +65,13 @@ const OPEN_LABEL = {
   sku: "xlsx_import.open_catalog",
   basket: "xlsx_import.open_basket",
   history: "xlsx_import.open_indexes",
+  pricing: "sku_pricing.back",
   competitor: "competitors.import_open",
 } as const satisfies Record<ImportKind["type"], string>;
 
 function openPath(kind: ImportKind): string {
   if (kind.type === "basket") return basketPath(kind.basketId);
+  if (kind.type === "pricing") return ROUTES.settingsOurStores;
   if (kind.type === "competitor") return ROUTES.settingsCompetitors;
   return kind.type === "history" ? indexesHistoryPath : ROUTES.settingsSkus;
 }

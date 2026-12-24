@@ -7,6 +7,7 @@ import type {
   Sku,
   SkuPage,
   SkusQuery,
+  SkuSetsOverview,
   UpdateCategoryRequest,
   UpdateSkuRequest,
 } from "./types";
@@ -28,6 +29,8 @@ export interface CatalogApi {
   restoreCategory: (id: string) => Promise<Category>;
   /** `GET /admin/skus`: фильтры, сортировка, пагинация. */
   listSkus: (query: SkusQuery) => Promise<SkuPage>;
+  /** `GET /admin/skus/sets`: сколько SKU в каждом наборе и скольким не хватает цены или продаж. */
+  getSkuSets: () => Promise<SkuSetsOverview>;
   /** `POST /admin/skus`: ручной SKU, код `M-NNNNNN` присваивает сервер. */
   createSku: (body: CreateSkuRequest) => Promise<Sku>;
   /** `PATCH /admin/skus/{id}`. */

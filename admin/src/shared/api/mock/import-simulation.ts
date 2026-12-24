@@ -29,8 +29,9 @@ export const SKU_COLUMNS: ImportColumns = {
     { key: "pack_qty", letter: "E", header: "Фасовка, количество" },
     { key: "pack_unit", letter: "F", header: "Фасовка, единица" },
     { key: "ean", letter: "G", header: "Штрихкод EAN" },
+    { key: "sets", letter: "H", header: "Набор" },
   ],
-  ignored: [{ letter: "H", header: "Комментарий" }],
+  ignored: [{ letter: "I", header: "Комментарий" }],
   missing: ["spec", "km_number"],
 };
 
@@ -185,6 +186,7 @@ export function simulateSkuRows(withErrors: boolean): MockImportRow[] {
       spec: sku.spec,
       ean: sku.ean,
       km_number: sku.km_number,
+      sets: sku.sets.length > 0 ? sku.sets : null,
     };
     return {
       rowNumber,

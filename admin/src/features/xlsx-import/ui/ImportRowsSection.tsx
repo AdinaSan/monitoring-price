@@ -11,6 +11,7 @@ import {
   useIsMobile,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { sheetLabel } from "../model/file-names";
 import { IMPORT_ROW_FILTERS, type ImportRowFilter } from "@/shared/api";
 import { ListPagination, QueryErrorState } from "@/shared/ui";
 import type { ImportRowAction } from "@/shared/api";
@@ -31,6 +32,21 @@ function ActionTag({ action }: { action: ImportRowAction }) {
     <StatusTag status={ACTION_TAG[action]} icon={false}>
       {t(`xlsx_import.action_${action}`)}
     </StatusTag>
+  );
+}
+
+/** Номер строки; у файла из двух листов — с именем листа. */
+function RowPlace({ row }: { row: ImportRowView }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {row.rowNumber}
+      {row.pricing ? (
+        <span className="block text-label text-text-secondary">
+          {sheetLabel(t, row.pricing.sheet)}
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -93,11 +109,12 @@ export function ImportRowsSection({
         <ul aria-busy={isFetching} className="flex flex-col gap-3">
           {view.rows.map((row) => (
             <li
-              key={row.rowNumber}
+              key={row.id}
               className="flex flex-col gap-2 rounded-card border border-border bg-surface-1 p-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-label text-text-secondary">
+                  {row.pricing ? `${sheetLabel(t, row.pricing.sheet)} · ` : null}
                   {t("xlsx_import.row_number", { row: row.rowNumber })}
                 </span>
                 <ActionTag action={row.action} />
@@ -120,8 +137,10 @@ export function ImportRowsSection({
             </TableHeader>
             <TableBody>
               {view.rows.map((row) => (
-                <TableRow key={row.rowNumber}>
-                  <TableCell numeric>{row.rowNumber}</TableCell>
+                <TableRow key={row.id}>
+                  <TableCell numeric>
+                    <RowPlace row={row} />
+                  </TableCell>
                   <TableCell>
                     <RowTitle row={row} />
                   </TableCell>

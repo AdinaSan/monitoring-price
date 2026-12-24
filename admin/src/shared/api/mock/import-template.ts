@@ -11,6 +11,7 @@ export const MOCK_TEMPLATE_NAMES = {
   basket: "basket-version-template.xlsx",
   competitor: "competitors-template.xlsx",
   history: "history-wave-template.xlsx",
+  pricing: "prices-and-sales-template.xlsx",
 } as const;
 
 /** «Скачанный» шаблон мока: сигнатура zip и имя файла. */

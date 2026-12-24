@@ -1,8 +1,13 @@
 import { z } from 'zod';
 import { paginatedResponseSchema } from '../../../common/dto/pagination.dto';
-import { PackUnit, ProductGroup, SkuSource } from '../../../common/enums';
+import {
+  PackUnit,
+  ProductGroup,
+  SkuSet,
+  SkuSource,
+} from '../../../common/enums';
 import { ProductGroupSchema } from '../../categories/dto/category.dto';
-import { PackUnitSchema } from './sku-fields.schemas';
+import { PackUnitSchema, SkuSetSchema } from './sku-fields.schemas';
 
 const datetime = () => z.iso.datetime({ offset: true });
 
@@ -72,6 +77,11 @@ export const SkuSchema = z
       description: 'Номер категории (колонка «КМ» в Excel); `null` — не задан.',
       example: 3,
     }),
+    sets: z.array(SkuSetSchema).meta({
+      description:
+        'Наборы, в которые входит SKU (по ним собирается состав регулярных корзин); пустой список — ни в одном.',
+      example: [SkuSet.Kvi, SkuSet.FirstPrice],
+    }),
     baskets_count: z.int().min(0).meta({
       description:
         'В скольких действующих (не архивных) корзинах SKU состоит в активной версии; `0` — ни в одной.',
@@ -113,6 +123,7 @@ export const SKU_EXAMPLE: Sku = {
   spec: null,
   ean: '4780012345011',
   km_number: 3,
+  sets: [SkuSet.Kvi, SkuSet.FirstPrice],
   baskets_count: 2,
   archived_at: null,
   created_at: '2026-11-02T06:00:00.000Z',

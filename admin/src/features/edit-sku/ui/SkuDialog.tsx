@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useCreateSku, useUpdateSku } from "@/entities/catalog";
 import type { Sku } from "@/shared/api";
 import { SkuForm } from "./SkuForm";
+import { SkuSalesInfo } from "./SkuSalesInfo";
 
 const FORM_ID = "sku-form";
 
@@ -58,19 +59,22 @@ export function SkuDialog({ sku, open, onOpenChange }: SkuDialogProps) {
           <span>{t("catalog.created_text", { code: created.code, name: created.name })}</span>
         </Banner>
       ) : (
-        <SkuForm
-          id={FORM_ID}
-          sku={sku}
-          onSubmit={async (body) => {
-            if (sku) {
-              await update.mutateAsync({ id: sku.id, body });
-              toast.success(t("catalog.saved"));
-              close(false);
-            } else {
-              setCreated(await create.mutateAsync(body));
-            }
-          }}
-        />
+        <div className="flex flex-col gap-4">
+          {sku ? <SkuSalesInfo skuId={sku.id} /> : null}
+          <SkuForm
+            id={FORM_ID}
+            sku={sku}
+            onSubmit={async (body) => {
+              if (sku) {
+                await update.mutateAsync({ id: sku.id, body });
+                toast.success(t("catalog.saved"));
+                close(false);
+              } else {
+                setCreated(await create.mutateAsync(body));
+              }
+            }}
+          />
+        </div>
       )}
     </ResponsiveDialog>
   );

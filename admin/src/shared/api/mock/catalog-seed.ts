@@ -1,4 +1,4 @@
-import type { Category, PackUnit, ProductGroup, Sku, SkuSource } from "../types";
+import type { Category, PackUnit, ProductGroup, Sku, SkuSet, SkuSource } from "../types";
 import { withCheckDigit } from "./catalog-validation";
 import { MOCK_NOW_ISO, seedId } from "./common";
 
@@ -73,6 +73,18 @@ const ROW_REPEATS = 3;
 /** Каждый третий SKU мока не состоит ни в одной корзине; у остальных — одна или две. */
 const BASKETS_COUNT_PERIOD = 3;
 
+/** KVI — первые 30 SKU, TOP — 10 из них, SKVI и First Price — по несколько; остальные без набора. */
+const SET_RANGES: readonly (readonly [set: SkuSet, from: number, to: number])[] = [
+  ["kvi", 1, 30],
+  ["skvi", 31, 36],
+  ["top", 1, 4],
+  ["top", 19, 24],
+  ["first_price", 20, 22],
+];
+
+const seedSets = (n: number): SkuSet[] =>
+  SET_RANGES.filter(([, from, to]) => n >= from && n <= to).map(([set]) => set);
+
 /** Каталог мока: 22 исходных позиции × 3 «отделов» ≈ 66 SKU, чтобы список был постраничным. */
 export function seedSkus(categories: readonly Category[]): Sku[] {
   const skus: Sku[] = [];
@@ -99,6 +111,7 @@ export function seedSkus(categories: readonly Category[]): Sku[] {
         spec: spec ?? null,
         ean: ean && repeat === 0 ? withCheckDigit(ean) : null,
         km_number: source === "manual" ? 1000 + n : null,
+        sets: seedSets(n),
         baskets_count: n % BASKETS_COUNT_PERIOD === 0 ? 0 : (n % 2) + 1,
         archived_at: null,
         created_at: MOCK_NOW_ISO,

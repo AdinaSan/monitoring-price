@@ -44,6 +44,7 @@ export class SkusService {
       categoryId: query.category_id,
       productGroup: query.product_group,
       source: query.source,
+      set: query.set,
       hasEan: query.has_ean,
       inBaskets: query.in_baskets,
       ids: query.ids,
@@ -86,6 +87,7 @@ export class SkusService {
             spec: request.spec,
             ean: request.ean,
             kmNumber: request.km_number,
+            sets: request.sets,
           },
         ],
         tx,
@@ -133,6 +135,7 @@ export class SkusService {
       ean: request.ean === undefined ? before.ean : request.ean,
       km_number:
         request.km_number === undefined ? before.km_number : request.km_number,
+      sets: request.sets ?? before.sets,
     };
     if (!isPackConsistent(after.pack_qty, after.pack_unit)) {
       throw validationFailed([
@@ -158,6 +161,7 @@ export class SkusService {
           spec: after.spec,
           ean: after.ean,
           kmNumber: after.km_number,
+          sets: after.sets,
         },
         actor.actorId,
         tx,

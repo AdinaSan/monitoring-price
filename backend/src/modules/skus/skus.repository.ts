@@ -14,7 +14,12 @@ import {
   sql,
 } from 'drizzle-orm';
 import { ArchiveFilter } from '../../common/dto/archive-filter.dto';
-import type { PackUnit, ProductGroup, SkuSource } from '../../common/enums';
+import type {
+  PackUnit,
+  ProductGroup,
+  SkuSet,
+  SkuSource,
+} from '../../common/enums';
 import { containsPattern } from '../../common/utils/like-pattern';
 import { DRIZZLE } from '../../database/database.constants';
 import type { Database, DbExecutor } from '../../database/database.types';
@@ -26,7 +31,12 @@ import {
   skus,
 } from '../../database/schema';
 import { BasketVersionStatus } from '../../common/enums';
-import { SkuSortField, SortOrder } from './dto/sku-requests.dto';
+import {
+  type SkuSetFilter,
+  SkuSortField,
+  SortOrder,
+} from './dto/sku-requests.dto';
+import { skuSetCondition } from './sku-set.condition';
 
 export interface SkuRow {
   id: string;
@@ -43,6 +53,7 @@ export interface SkuRow {
   spec: string | null;
   ean: string | null;
   kmNumber: number | null;
+  sets: SkuSet[];
   basketsCount: number;
   archivedAt: Date | null;
   createdAt: Date;
@@ -59,6 +70,7 @@ export interface SkuValues {
   spec: string | null;
   ean: string | null;
   kmNumber: number | null;
+  sets: SkuSet[];
 }
 
 export interface NewSku extends SkuValues {
@@ -71,6 +83,7 @@ export interface SkuListFilter {
   categoryId?: string;
   productGroup?: ProductGroup;
   source?: SkuSource;
+  set?: SkuSetFilter;
   hasEan?: boolean;
   inBaskets?: boolean;
   ids?: readonly string[];
@@ -99,6 +112,7 @@ const SKU_COLUMNS = {
   spec: skus.spec,
   ean: skus.ean,
   kmNumber: skus.kmNumber,
+  sets: skus.sets,
   basketsCount: BASKETS_COUNT,
   archivedAt: skus.archivedAt,
   createdAt: skus.createdAt,
@@ -231,6 +245,7 @@ export class SkusRepository {
         ? undefined
         : eq(categories.productGroup, filter.productGroup),
       filter.source === undefined ? undefined : eq(skus.source, filter.source),
+      filter.set === undefined ? undefined : skuSetCondition(filter.set),
       filter.hasEan === undefined
         ? undefined
         : filter.hasEan

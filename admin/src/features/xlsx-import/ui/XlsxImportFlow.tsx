@@ -15,6 +15,7 @@ import { ImportAppliedStep } from "./ImportAppliedStep";
 import { ImportDropZone } from "./ImportDropZone";
 import { ImportFileGuide } from "./ImportFileGuide";
 import { ImportReportStep } from "./ImportReportStep";
+import { PricingUploadFields } from "./PricingUploadFields";
 import { ImportSteps, type ImportStep } from "./ImportSteps";
 
 type Phase =
@@ -23,8 +24,9 @@ type Phase =
   | { step: "report"; importId: string }
   | { step: "applied"; view: ImportView };
 
-/** У прошлой волны без корзины и региона файл не отправляется. */
+/** Файл не отправляется: у прошлой волны — без корзины и региона, у «Цен и продаж» — с половиной периода. */
 function fieldsReady(kind: ImportKind, fields: UploadFields): boolean {
+  if (kind.type === "pricing") return !fields.salesPeriodFrom || Boolean(fields.salesPeriodTo);
   return kind.type !== "history" || Boolean(fields.basketId && fields.regionId);
 }
 
@@ -37,7 +39,7 @@ const STEP_OF: Record<Phase["step"], ImportStep> = {
 
 /**
  * Загрузка xlsx в три шага (SettingsUpload): файл → проверка → предпросмотр с отчётом и применением.
- * Один поток на справочник SKU, версию корзины и прошлую волну; различается только `kind`.
+ * Один поток на справочник SKU, версию корзины, прошлую волну и «Цены и продажи»; различается только `kind`.
  * На первом шаге — «Какой файл нужен»: колонки и шаблон xlsx своего вида.
  */
 export function XlsxImportFlow({ kind }: { kind: ImportKind }) {
@@ -86,6 +88,9 @@ export function XlsxImportFlow({ kind }: { kind: ImportKind }) {
           ) : null}
           {kind.type === "history" ? (
             <HistoryUploadFields value={fields} onChange={setFields} />
+          ) : null}
+          {kind.type === "pricing" ? (
+            <PricingUploadFields value={fields} onChange={setFields} />
           ) : null}
           <ImportFileGuide type={kind.type} />
           <ImportDropZone onFile={onFile} error={failure} disabled={!fieldsReady(kind, fields)} />

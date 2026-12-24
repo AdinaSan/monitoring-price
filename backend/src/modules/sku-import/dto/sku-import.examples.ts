@@ -1,4 +1,4 @@
-import { ImportKind, PackUnit } from '../../../common/enums';
+import { ImportKind, PackUnit, SkuSet } from '../../../common/enums';
 import {
   importRowsExample,
   importSessionExample,
@@ -14,6 +14,12 @@ export const SKU_IMPORT_SESSION_EXAMPLE = {
     { key: 'name', letter: 'B', header: 'Наименование' },
     { key: 'category_sap_code', letter: 'C', header: 'Код категории SAP' },
   ]),
+  set_changes: [
+    { set: SkuSet.Kvi, added: 12, removed: 3, kept: 85 },
+    { set: SkuSet.Skvi, added: 0, removed: 0, kept: 40 },
+    { set: SkuSet.Top, added: 5, removed: 0, kept: 95 },
+    { set: SkuSet.FirstPrice, added: 0, removed: 1, kept: 59 },
+  ],
   result: null,
   rows: importRowsExample(
     {
@@ -26,6 +32,7 @@ export const SKU_IMPORT_SESSION_EXAMPLE = {
       spec: null,
       ean: null,
       km_number: 2,
+      sets: [SkuSet.Kvi],
     },
     [
       {

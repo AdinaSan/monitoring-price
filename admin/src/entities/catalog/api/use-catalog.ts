@@ -23,6 +23,7 @@ export const catalogKeys = {
   categories: ["catalog", "categories"] as const,
   categoryList: (query: CategoriesQuery) => ["catalog", "categories", query] as const,
   skus: ["catalog", "skus"] as const,
+  sets: ["catalog", "sets"] as const,
   skuList: (query: SkusQuery) => ["catalog", "skus", query] as const,
 };
 
@@ -43,6 +44,11 @@ export function useSkus(query: SkusQuery, enabled = true) {
     placeholderData: keepPreviousData,
     enabled,
   });
+}
+
+/** Сводка по наборам (`GET /admin/skus/sets`): SKU в наборе, без цены, без продаж. */
+export function useSkuSets() {
+  return useQuery({ queryKey: catalogKeys.sets, queryFn: () => adminApi.getSkuSets() });
 }
 
 /** Категории по списку id (`GET /admin/categories?ids=`), включая архивные: названия для подписей. */
@@ -74,10 +80,14 @@ export function useSkusByIds(ids: readonly string[]): Sku[] {
   });
 }
 
-/** Любое изменение категории меняет и счётчики, и подписи SKU. */
+/** Любое изменение категории меняет и счётчики, и подписи SKU; наборы SKU — ещё и сводку «Цен и продаж». */
 function useInvalidateCatalog() {
   const client = useQueryClient();
-  return () => client.invalidateQueries({ queryKey: ["catalog"] });
+  return () =>
+    Promise.all([
+      client.invalidateQueries({ queryKey: ["catalog"] }),
+      client.invalidateQueries({ queryKey: ["sku-pricing"] }),
+    ]);
 }
 
 export function useCreateSku() {

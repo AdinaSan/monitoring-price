@@ -9,12 +9,12 @@ import {
   TableRow,
 } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { formatPack } from "@/entities/catalog";
+import { formatPack, SkuSetTags } from "@/entities/catalog";
 import { ArchivedTag } from "@/shared/ui";
 import { SkuRowMenu } from "./SkuRowMenu";
 import type { SkuListProps } from "./sku-list-props";
 
-/** Таблица SKU (десктоп): код, наименование со спецификацией, категория, бренд, фасовка, штрихкод, источник. */
+/** Таблица SKU (десктоп): код, наименование со спецификацией, наборы, категория, бренд, фасовка, штрихкод, источник. */
 export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
   const { t } = useTranslation();
   return (
@@ -24,6 +24,7 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
           <TableRow>
             <TableHead>{t("catalog.col_code")}</TableHead>
             <TableHead>{t("catalog.col_name")}</TableHead>
+            <TableHead>{t("sku_sets.label")}</TableHead>
             <TableHead>{t("catalog.col_category")}</TableHead>
             <TableHead>{t("catalog.col_brand")}</TableHead>
             <TableHead numeric>{t("catalog.col_pack")}</TableHead>
@@ -47,6 +48,9 @@ export function SkuTable({ skus, canManage, onAction }: SkuListProps) {
                   </p>
                 ) : null}
                 {sku.archived_at ? <ArchivedTag /> : null}
+              </TableCell>
+              <TableCell>
+                <SkuSetTags sets={sku.sets} empty="—" />
               </TableCell>
               <TableCell>{sku.category?.name_ru ?? "—"}</TableCell>
               <TableCell>

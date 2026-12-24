@@ -22,6 +22,7 @@ export const ROUTE_PERMISSION = {
   [ROUTES.settingsOurStores]: "settings.manage",
   [ROUTES.settingsRegions]: "settings.manage",
   [ROUTES.settingsLocations]: "settings.manage",
+  [ROUTES.settingsSkuPricingImport]: "settings.manage",
   [ROUTES.settingsParameters]: "settings.manage",
   [ROUTES.settingsMetrics]: "settings.manage",
   [ROUTES.settingsBot]: "settings.manage",

@@ -17,20 +17,28 @@ import type {
   ImportRowStatus,
   ImportStatus,
   PaginationMeta,
+  PricingSheetReport,
   SalesPeriod,
   SkuImportResult,
   SkuImportRow,
   SkuImportSession,
+  SkuPricingImportResult,
+  SkuPricingImportRow,
+  SkuPricingImportSession,
+  SkuSetChange,
 } from "@/shared/api";
 
-/** Что загружаем: справочник SKU, новую версию конкретной корзины, прошлую волну или конкурентов с маркетами. */
+/** Что загружаем: справочник SKU, версию корзины, прошлую волну, конкурентов или «Цены и продажи». */
 export type ImportKind =
   | { type: "sku" }
   | { type: "basket"; basketId: string }
   | { type: "history" }
-  | { type: "competitor" };
+  | { type: "competitor" }
+  | { type: "pricing" };
 
 export interface ImportRowView {
+  /** Ключ строки в списке: на двух листах номера строк повторяются. */
+  id: string;
   rowNumber: number;
   key: string | null;
   title: string;
@@ -41,6 +49,17 @@ export interface ImportRowView {
   sku: SkuImportRow["values"] | null;
   history: HistoryImportValues | null;
   competitor: CompetitorImportRow["values"] | null;
+  pricing: SkuPricingImportRow["values"] | null;
+}
+
+/** «Цены и продажи»: сводка по листам, период продаж, неизвестные коды и итог применения. */
+export interface PricingImportInfo {
+  sheets: PricingSheetReport[];
+  salesPeriod: SalesPeriod | null;
+  keepsPurchase: boolean;
+  unknownStores: string[];
+  unknownSkus: string[];
+  result: SkuPricingImportResult | null;
 }
 
 /** Прошлая волна: корзина, регион, неделя, найденные и ненайденные блоки конкурентов, итог применения. */
@@ -84,13 +103,28 @@ export interface ImportView {
   skuResult: SkuImportResult | null;
   history: HistoryImportInfo | null;
   competitors: CompetitorImportInfo | null;
+  pricing: PricingImportInfo | null;
+  /** Изменения наборов SKU; `null` — не справочник или колонки «Набор» нет. */
+  setChanges: SkuSetChange[] | null;
 }
 
-type AnySession =
-  SkuImportSession | BasketImportSession | HistoryImportSession | CompetitorImportSession;
+const NO_ROW_VALUES = {
+  basket: null,
+  sku: null,
+  history: null,
+  competitor: null,
+  pricing: null,
+} as const;
 
-/** Общая часть сессии: файл, счётчики, колонки, страница отчёта. */
-function commonOf(session: AnySession) {
+type AnySession =
+  | SkuImportSession
+  | BasketImportSession
+  | HistoryImportSession
+  | CompetitorImportSession
+  | SkuPricingImportSession;
+
+/** Общая часть отчёта; блоки своего вида загрузки (`basket`, `history`, …) добавляет каждый `from*`. */
+function sessionView(session: AnySession) {
   return {
     id: session.id,
     status: session.status,
@@ -104,35 +138,40 @@ function commonOf(session: AnySession) {
     expiresAt: session.expires_at,
     filter: session.rows.filter,
     meta: session.rows.meta,
+    basket: null,
+    skuResult: null,
+    history: null,
+    competitors: null,
+    pricing: null,
+    setChanges: null,
   };
 }
 
 export function fromSkuSession(session: SkuImportSession): ImportView {
   return {
-    ...commonOf(session),
+    ...sessionView(session),
     rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: String(row.row_number),
       rowNumber: row.row_number,
       key: row.key,
       title: row.values.name ?? row.values.code ?? "",
       action: row.action,
       status: row.status,
       issues: row.issues,
-      basket: null,
       sku: row.values,
-      history: null,
-      competitor: null,
     })),
-    basket: null,
     skuResult: session.result,
-    history: null,
-    competitors: null,
+    setChanges: session.set_changes,
   };
 }
 
 export function fromBasketSession(session: BasketImportSession): ImportView {
   return {
-    ...commonOf(session),
+    ...sessionView(session),
     rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: String(row.row_number),
       rowNumber: row.row_number,
       key: row.key,
       title: row.values.name ?? row.values.catalog_name ?? row.values.sku_code ?? "",
@@ -140,9 +179,6 @@ export function fromBasketSession(session: BasketImportSession): ImportView {
       status: row.status,
       issues: row.issues,
       basket: row.values,
-      sku: null,
-      history: null,
-      competitor: null,
     })),
     basket: {
       validFrom: session.valid_from,
@@ -151,29 +187,23 @@ export function fromBasketSession(session: BasketImportSession): ImportView {
       comparison: session.comparison,
       result: session.result,
     },
-    skuResult: null,
-    history: null,
-    competitors: null,
   };
 }
 
 export function fromHistorySession(session: HistoryImportSession): ImportView {
   return {
-    ...commonOf(session),
+    ...sessionView(session),
     rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: String(row.row_number),
       rowNumber: row.row_number,
       key: row.key,
       title: row.key ?? "",
       action: row.action,
       status: row.status,
       issues: row.issues,
-      basket: null,
-      sku: null,
       history: row.values,
-      competitor: null,
     })),
-    basket: null,
-    skuResult: null,
     history: {
       basketId: session.basket_id,
       regionId: session.region_id,
@@ -183,28 +213,48 @@ export function fromHistorySession(session: HistoryImportSession): ImportView {
       unknownCompetitors: session.unknown_competitors,
       result: session.result,
     },
-    competitors: null,
   };
 }
 
 export function fromCompetitorSession(session: CompetitorImportSession): ImportView {
   return {
-    ...commonOf(session),
+    ...sessionView(session),
     rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: String(row.row_number),
       rowNumber: row.row_number,
       key: null,
       title: [row.values.competitor, row.values.store].filter(Boolean).join(" · "),
       action: row.action,
       status: row.status,
       issues: row.issues,
-      basket: null,
-      sku: null,
-      history: null,
       competitor: row.values,
     })),
-    basket: null,
-    skuResult: null,
-    history: null,
     competitors: { plan: session.plan, result: session.result },
+  };
+}
+
+export function fromPricingSession(session: SkuPricingImportSession): ImportView {
+  return {
+    ...sessionView(session),
+    rows: session.rows.items.map((row) => ({
+      ...NO_ROW_VALUES,
+      id: `${row.values.sheet}-${row.row_number}`,
+      rowNumber: row.row_number,
+      key: row.key,
+      title: row.values.sku_name ?? row.values.sku_code ?? "",
+      action: row.action,
+      status: row.status,
+      issues: row.issues,
+      pricing: row.values,
+    })),
+    pricing: {
+      sheets: session.sheets,
+      salesPeriod: session.sales_period,
+      keepsPurchase: session.keeps_purchase,
+      unknownStores: session.unknown_store_codes,
+      unknownSkus: session.unknown_sku_codes,
+      result: session.result,
+    },
   };
 }

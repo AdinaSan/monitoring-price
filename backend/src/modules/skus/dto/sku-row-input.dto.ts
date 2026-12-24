@@ -10,6 +10,7 @@ import {
   SkuKmNumberSchema,
   SkuNameSchema,
   SkuPackQtySchema,
+  SkuSetsInputSchema,
   SkuSpecSchema,
 } from './sku-fields.schemas';
 
@@ -44,6 +45,8 @@ export const SkuRowInputSchema = z
     spec: optional(SkuSpecSchema),
     ean: optional(SkuEanSchema),
     km_number: optional(SkuKmNumberSchema),
+    /** Наборы целиком: переданный список заменяет текущий. */
+    sets: optional(SkuSetsInputSchema),
   })
   .refine(
     (row) => isPackConsistent(row.pack_qty ?? null, row.pack_unit ?? null),

@@ -1,5 +1,6 @@
 import { Banner } from "@pm/ui";
 import { useTranslation } from "react-i18next";
+import { sheetLabel } from "../model/file-names";
 import { useLocale } from "@/shared/i18n";
 import { shortDate } from "@/shared/lib/format-values";
 import { issueText } from "../model/issue-message";
@@ -30,7 +31,8 @@ export function ImportColumnsInfo({ view }: { view: ImportView }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const { columns } = view;
-  const period = view.basket?.salesPeriod;
+  const period = view.basket?.salesPeriod ?? view.pricing?.salesPeriod;
+  const sheets = view.pricing?.sheets ?? [{ sheet: null, columns }];
   const cell = (item: { letter: string; header: string }) => t("xlsx_import.column_item", item);
   return (
     <div className="flex flex-col gap-4">
@@ -58,12 +60,22 @@ export function ImportColumnsInfo({ view }: { view: ImportView }) {
             : null}
         </p>
       ) : null}
-      <h3 className="text-body-strong">{t("xlsx_import.columns_title")}</h3>
-      <div className="grid gap-4 md:grid-cols-3">
-        <Group title={t("xlsx_import.columns_mapped")} items={columns.mapped.map(cell)} />
-        <Group title={t("xlsx_import.columns_ignored")} items={columns.ignored.map(cell)} />
-        <Group title={t("xlsx_import.columns_missing")} items={columns.missing} />
-      </div>
+      {sheets.map((item) => (
+        <div key={item.sheet ?? view.id} className="flex flex-col gap-4">
+          <h3 className="text-body-strong">
+            {t("xlsx_import.columns_title")}
+            {item.sheet === null ? null : ` · ${sheetLabel(t, item.sheet)}`}
+          </h3>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Group title={t("xlsx_import.columns_mapped")} items={item.columns.mapped.map(cell)} />
+            <Group
+              title={t("xlsx_import.columns_ignored")}
+              items={item.columns.ignored.map(cell)}
+            />
+            <Group title={t("xlsx_import.columns_missing")} items={item.columns.missing} />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

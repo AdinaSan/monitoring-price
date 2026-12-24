@@ -30,6 +30,9 @@ export enum ImportIssueCode {
   ManualSku = 'manual_sku',
   CategoryNotFound = 'category_not_found',
   CategoryArchived = 'category_archived',
+  /** Кода магазина Korzinka нет среди действующих «Наших магазинов» («Цены и продажи», конкуренты). */
+  OurStoreNotFound = 'our_store_not_found',
+  OurStoreArchived = 'our_store_archived',
   // Предупреждения строки
   PurchasePriceMissing = 'purchase_price_missing',
   SalesVolumeZero = 'sales_volume_zero',
@@ -54,7 +57,6 @@ export enum ImportIssueCode {
   CityNotFound = 'city_not_found',
   /** Город с таким названием есть в нескольких регионах. */
   CityAmbiguous = 'city_ambiguous',
-  OurStoreNotFound = 'our_store_not_found',
   OurStoreOtherRegion = 'our_store_other_region',
   /** Один маркет в файле дважды: конкурент, город и название совпали. */
   StoreDuplicateInFile = 'store_duplicate_in_file',

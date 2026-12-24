@@ -1,6 +1,7 @@
 import type { ValidationFieldError } from '../../common/dto/error-response.dto';
 import type { DbExecutor } from '../../database/database.types';
 import type { ParsedSkuRow } from './dto/sku-row-input.dto';
+import type { SkuSetsChange } from './sku-sets';
 import type { SkuRow } from './skus.repository';
 
 /** Что произойдёт со строкой при загрузке. */
@@ -23,6 +24,8 @@ export interface SkuRowReport {
   newCategory: string | null;
   /** Фасовки нет ни в строке, ни в карточке: без неё не пересчитать цену аналога. */
   packMissing: boolean;
+  /** Наборы SKU до и после записи строки (для сводки «добавится / уйдёт»). */
+  sets: SkuSetsChange;
 }
 
 export interface PreparedSkuRow {
