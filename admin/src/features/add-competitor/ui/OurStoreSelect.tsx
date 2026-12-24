@@ -1,6 +1,6 @@
 import { ResponsiveSelect, type SelectOption } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { NONE, useOurStores } from "@/entities/location";
+import { NONE, NoOurStoreNote, useOurStores } from "@/entities/location";
 import { COMPARE_LATER } from "../model/competitor-form";
 
 const OUR_STORES_PAGE_SIZE = 100;
@@ -40,6 +40,7 @@ export function OurStoreSelect({ regionId, value, onChange, error }: OurStoreSel
         invalid={error !== undefined}
         onValueChange={onChange}
       />
+      {hasRegion && ours.data?.items.length === 0 ? <NoOurStoreNote /> : null}
       {error ? <span className="text-label text-brand-red">{error}</span> : null}
     </div>
   );

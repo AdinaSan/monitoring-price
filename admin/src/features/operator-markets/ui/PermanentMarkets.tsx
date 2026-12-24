@@ -45,7 +45,7 @@ export function PermanentMarkets({
   }
   const assigned = assignments.data.items;
   const assignedIds = new Set(assigned.map((item) => item.store.id));
-  const options = stores
+  const options = stores.items
     .filter((store) => !assignedIds.has(store.id))
     .map((store) => ({ value: store.id, label: store.name, meta: store.chain_name }));
 
@@ -102,10 +102,19 @@ export function PermanentMarkets({
           options={options}
           disabled={options.length === 0}
           onValueChange={(storeId) => {
-            const store = stores.find((item) => item.id === storeId);
+            const store = stores.items.find((item) => item.id === storeId);
             if (store) setPending({ mode: "add", storeId, storeName: store.name });
           }}
         />
+      ) : null}
+      {canManage && stores.isLoaded && options.length === 0 ? (
+        <p className="text-label text-text-secondary">
+          {t(
+            stores.items.length === 0
+              ? "operator_markets.none_in_region"
+              : "operator_markets.none_all_assigned",
+          )}
+        </p>
       ) : null}
       {pending ? (
         <StoreAssignConfirm

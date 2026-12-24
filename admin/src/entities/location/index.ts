@@ -37,3 +37,4 @@ export { citySelectOption } from "./lib/city-option";
 export { placeCity, placeRegion, type PlaceNames } from "./lib/place-names";
 export { NONE, RegionCitySelect } from "./ui/RegionCitySelect";
 export { StoreRoleTag } from "./ui/StoreRoleTag";
+export { NoOurStoreNote } from "./ui/NoOurStoreNote";

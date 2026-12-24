@@ -34,7 +34,7 @@ function WaveTasksBlock({ wave, operator, canManage }: WaveTasksBlockProps) {
 
   if (mine.isPending) return <Skeleton className="h-16" />;
   if (mine.error) return <QueryErrorState error={mine.error} onRetry={() => void mine.refetch()} />;
-  const options = free.map((task) => ({
+  const options = free.items.map((task) => ({
     value: task.id,
     label: task.store.name,
     meta: task.store.chain.name,
@@ -84,6 +84,9 @@ function WaveTasksBlock({ wave, operator, canManage }: WaveTasksBlockProps) {
             )
           }
         />
+      ) : null}
+      {canManage && free.isLoaded && options.length === 0 ? (
+        <p className="text-label text-text-secondary">{t("operator_markets.none_free")}</p>
       ) : null}
     </div>
   );

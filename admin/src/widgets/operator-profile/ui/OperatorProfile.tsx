@@ -1,4 +1,4 @@
-import { Card, Skeleton } from "@pm/ui";
+import { Banner, Card, Skeleton } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOperator, type OperatorAction } from "@/entities/operator";
@@ -56,7 +56,11 @@ export function OperatorProfile({ operatorId }: { operatorId: string }) {
             <div className="flex flex-col gap-6">
               <OperatorMarkets operator={data} />
             </div>
-          ) : null}
+          ) : (
+            <Banner variant="info" title={t("operator_markets.disabled_title")}>
+              {t("operator_markets.disabled_text")}
+            </Banner>
+          )}
           <ProfileStats operatorId={data.id} />
           <VisitCalendar operatorId={data.id} />
         </div>
