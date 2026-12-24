@@ -9,8 +9,8 @@ PI = our basket / the competitor's basket over the SKUs found at the competitor.
 ## The Price index screen
 
 1. At the top, pick the week and the basket. The region comes from the header.
-2. «Official» — PI of approved stores; «Draft» — over all collected rows, including those not approved yet; such values are marked «Draft». If the week's collection is not approved, you will see «The collection is not approved yet» → «Show draft».
-3. «Exact matches only» — PI without analogs.
+2. The official PI is shown: approved stores only. To see every price entered, open «Filters» → «Draft: every price entered»; such values are marked «Draft». If the collection is not approved yet, a line under the filters says so and offers «Show with every price».
+3. «Filters» → «Exact matches only» — PI without analogs. Filters that are on show as labels, and the cross removes one.
 4. Tabs:
    - **Competitors** — PI per competitor and basket, the PI trend by collection and «Biggest drivers of the PI» — the SKUs that move the index most;
    - **Categories and KM** — PI by category, KM and region: cheaper · more expensive · equal;
@@ -20,7 +20,7 @@ PI = our basket / the competitor's basket over the SKUs found at the competitor.
 
 ## Recalculate the PI
 
-The official PI of an approved collection is stored with the formula that was active at approval. If the superadmin changes the formula in [Metrics and formulas](/settings/metrics), the approver clicks «Recalculate» — the collection's PI is recalculated with the new formula and replaces the previous snapshot.
+The official PI of an approved collection is stored with the formula that was active at approval. If the superadmin changes the formula in [Metrics and formulas](/settings/metrics), the approver opens «⋯» to the right of the «Price index» heading and clicks «Recalculate» — the collection's PI is recalculated with the new formula and replaces the previous snapshot.
 
 ## Load a past collection
 

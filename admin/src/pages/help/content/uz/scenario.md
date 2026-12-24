@@ -78,7 +78,7 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bo
 
 ## 5-qadam. Natijani köriş
 
-- [Indekslar](/indexes) — raqobatçilar böyiça PI. 0,91 — Korzinka 9% arzon. Odatda rasmiy PI körsatiladi, faqat tasdiqlangan dökonlar böyiça. Yiğiş tasdiqlanmagan bölsa, «Qoralama»ni yoqing.
+- [Indekslar](/indexes) — raqobatçilar böyiça PI. 0,91 — Korzinka 9% arzon. Odatda rasmiy PI körsatiladi, faqat tasdiqlangan dökonlar böyiça. Yiğiş tasdiqlanmagan bölsa, «Barça narxlar böyiça körsatiş»ni bosing.
 - [Eksport](/export) — formulalar va rasm havolalari bilan Excel.
 - [Boşqaruv paneli](/) → «Grafiklar va vidjetlar» → «Mening vidjetlarim» — qimmatlagan tovarlar, aksiyalar uluşi, operatorlar işi.
 
@@ -91,5 +91,5 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bo
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi                                                 |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan                                          |
 | «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar                                        |
-| PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                                                             |
+| PI böş                            | Yiğiş hali tasdiqlanmagan — «Barça narxlar böyiça körsatiş»                                                                 |
 | PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan                                                    |

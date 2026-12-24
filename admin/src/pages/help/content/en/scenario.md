@@ -78,7 +78,7 @@ The approver opens the store from «Waiting for approval» and clicks «Approve�
 
 ## Step 5. See the result
 
-- [Price index](/indexes) — PI by competitor. 0.91 means Korzinka is 9% cheaper. The official PI is shown by default, over approved stores only. Until the collection is approved, turn on «Draft».
+- [Price index](/indexes) — PI by competitor. 0.91 means Korzinka is 9% cheaper. The official PI is shown by default, over approved stores only. Until the collection is approved, press «Show with every price».
 - [Export](/export) — Excel with formulas and photo links.
 - [Dashboard](/) → «Charts and widgets» → «My widgets» — products that got more expensive, promo share, operator work.
 
@@ -91,5 +91,5 @@ The approver opens the store from «Waiting for approval» and clicks «Approve�
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                                    |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them               |
 | There is no «Send for approval» button                | The hint under the buttons says what is left: rows with remarks, in rework or not marked                         |
-| PI is empty                                           | The collection is not approved yet — turn on «Draft»                                                             |
+| PI is empty                                           | The collection is not approved yet — «Show with every price»                                                     |
 | PI has fewer products than the basket                 | Products not found at the competitor are not counted. See «N of M found» next to it                              |

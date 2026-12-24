@@ -2,6 +2,7 @@ import type { AdminApi } from "../admin-api";
 import type { HistoryWave } from "../types";
 import { importGoneError, importHasErrorsError } from "./basket-errors";
 import { seedId } from "./common";
+import { dayInTashkent } from "./dashboard-summary";
 import { HTTP, mockError, notFoundError } from "./errors";
 import { historyCompetitors, historyFileIssues, simulateHistoryRows } from "./history-import-sim";
 import { historyCounts, viewHistoryImport } from "./history-views";
@@ -110,7 +111,7 @@ export function createHistoryHandlers(
       const user = manager();
       const basket = requireBasket(world, basket_id);
       if (!inScope(user, region_id)) throw regionNotAllowed();
-      if (wave_date > new Date(ctx.now()).toISOString().slice(0, 10)) throw futureDateError();
+      if (wave_date > dayInTashkent(new Date(ctx.now()).toISOString())) throw futureDateError();
       assertFile(file);
       const week = isoWeekOf(wave_date);
       const sameWeek = (wave: { iso_year: number; number: number }) =>

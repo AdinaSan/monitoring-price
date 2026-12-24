@@ -1,4 +1,4 @@
-import { appIcons, Card, CardHeader, CardTitle, EmptyState, useIsMobile } from "@pm/ui";
+import { appIcons, Button, Card, CardHeader, CardTitle, EmptyState, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,6 +18,8 @@ import { ContributionsTable } from "./ContributionsTable";
 
 /** Сколько SKU показывать: верх списка, на который стоит смотреть в первую очередь. */
 const TOP_SKUS = 15;
+/** Сколько строк видно сразу; остальные — по «Показать все». */
+const VISIBLE_SKUS = 5;
 
 interface ContributionsCardProps {
   waveId: string;
@@ -39,6 +41,7 @@ export function ContributionsCard({
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const withVolume = useCanViewPurchase();
+  const [showAll, setShowAll] = useState(false);
   const [chain, setChain] = useState(ALL_CHAINS);
   const query = useIndexContributions({
     wave_id: waveId,
@@ -71,7 +74,25 @@ export function ContributionsCard({
       />
     );
   } else {
-    body = <View items={query.data.items} labels={labels} withVolume={withVolume} />;
+    const { items } = query.data;
+    body = (
+      <>
+        <View
+          items={showAll ? items : items.slice(0, VISIBLE_SKUS)}
+          labels={labels}
+          withVolume={withVolume}
+        />
+        {items.length > VISIBLE_SKUS ? (
+          <Button
+            variant="secondary"
+            className="self-center max-sm:w-full"
+            onClick={() => setShowAll(!showAll)}
+          >
+            {showAll ? t("indexes.top_show_less") : t("indexes.top_show_all", { n: items.length })}
+          </Button>
+        ) : null}
+      </>
+    );
   }
 
   return (

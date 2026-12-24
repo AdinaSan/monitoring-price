@@ -12,6 +12,7 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **«Eksport» uçta savolda** — qaysi yiğiş uçun, qaysi narxlar, faylda nima böladi. Javoblar oldindan tanlangan, oddiy fayl bitta tugma bilan tayyorlanadi. Batafsil — [Menejer](/help/manager).
 - **«SKU maʼlumotnomasi» soddaroq** — körinib turadigani qidiruv va kategoriya, qolgani «Filtrlar»da; tovar nomini bossangiz, kartoçkasi oçiladi.
 - **«Parametrlar» oddiy sözlar bilan** — mavzular böyiça bölimlar, bittasi oçiq; «Saqlaş» faqat qiymatni özgartirsangiz çiqadi.
+- **«Indekslar» soddaroq** — tepada hafta va savat, «Qoralama» va «Faqat aniq mosliklar» — «Filtrlar»da, «Qayta hisoblaş» — «⋯»da; izohlar — sarlavhalar yonidagi «i»da.
 - **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
 - **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
 - **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.

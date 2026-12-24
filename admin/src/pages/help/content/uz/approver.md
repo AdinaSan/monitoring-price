@@ -18,4 +18,4 @@ Dökon [eksport](/export)da «Faqat tasdiqlanganlar» tanlovi bilan va [Indeksla
 
 ## PIni qayta hisoblaş
 
-Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytida amalda bölgan formula böyiça saqlanadi. Superadmin formulani özgartirsa, [Indekslar](/indexes)ni oçing, hafta va savatni tanlang va «Qayta hisoblaş»ni bosing. Batafsil — [Indekslar va vidjetlar](/help/indexes).
+Tasdiqlangan yiğişning rasmiy PIsi tasdiqlaş paytida amalda bölgan formula böyiça saqlanadi. Superadmin formulani özgartirsa, [Indekslar](/indexes)ni oçing, hafta va savatni tanlang va «⋯» → «Qayta hisoblaş»ni bosing. Batafsil — [Indekslar va vidjetlar](/help/indexes).
