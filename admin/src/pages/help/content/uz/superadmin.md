@@ -113,7 +113,7 @@ Operator ham şu yerda qöşiladi: «Operator» rolini tanlang, ism, telefon va 
 ## 6. Parametrlar, formulalar, bot
 
 - [Parametrlar](/settings/parameters) — mavzular böyiça bölimlar, bittasi oçiq: dökondagi iş, yiğiş kunlari, narx indeksi, xabarlar, taklifnomalar va rasmlar, kontakt, kiriş va xavfsizlik. Parametr nima uçun kerak va qaysi sonlar mumkin — nomi yonidagi «i»da. Qiymatni özgartiring — yonida «Saqlaş» çiqadi. Promo turlari — ikkinçi yorliqda.
-- [Metrikalar va formulalar](/settings/metrics) — PI va boşqa metrikalar formulalari. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan yiğişlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va [Indekslar](/indexes) ekranidagi «Qayta hisoblaş» tugmasi bilan alohida qayta hisoblanadi.
+- [Metrikalar va formulalar](/settings/metrics) — har bir metrika nimani körsatişi; satrni bosing — formula va «Özgartiriş» oçiladi. Özgariş yangi eksportlarda, admin paneldagi PI va boşqaruv panelida darhol amal qiladi; tasdiqlangan yiğişlarning rasmiy PI'si avvalgi formula böyiça saqlanadi va alohida qayta hisoblanadi: [Indekslar](/indexes) → «⋯» → «Qayta hisoblaş».
 - [Telegram-bot](/settings/bot) — bot holati, bildirişnomalar va ularning matnlari.
 
 ## 7. Exceldan ötgan yiğişlar

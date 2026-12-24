@@ -14,6 +14,7 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **«Parametrlar» oddiy sözlar bilan** — mavzular böyiça bölimlar, bittasi oçiq; «Saqlaş» faqat qiymatni özgartirsangiz çiqadi.
 - **«Indekslar» soddaroq** — tepada hafta va savat, «Qoralama» va «Faqat aniq mosliklar» — «Filtrlar»da, «Qayta hisoblaş» — «⋯»da; izohlar — sarlavhalar yonidagi «i»da.
 - **«Rasmlar» soddaroq** — körinib turadigani yiğiş va dökon, savat, tovar va operator — «Filtrlar»da; «Bitta tovar» uning barça dökonlardagi rasmlarini yonma-yon körsatadi.
+- **«Metrikalar va formulalar» sözlar bilan** — har bir metrika nimani körsatişi yozilgan; formula, «Özgartiriş» va standartga qaytariş — satrni bosganda.
 - **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
 - **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
 - **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.

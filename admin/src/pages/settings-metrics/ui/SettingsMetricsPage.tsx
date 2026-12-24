@@ -8,9 +8,10 @@ export function SettingsMetricsPage() {
   return (
     <div className="flex flex-col gap-5">
       <HeadingHint
-        title={t("metrics.version_help_title")}
+        title={t("metrics.title")}
         heading={<PageTitle size="sub">{t("sections.settings_metrics")}</PageTitle>}
       >
+        <p>{t("metrics.lead")}</p>
         <p>{t("metrics.version_help")}</p>
       </HeadingHint>
       <MetricsPanel />

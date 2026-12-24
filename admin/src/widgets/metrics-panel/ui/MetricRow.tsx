@@ -1,9 +1,10 @@
-import { appIcons, IconButton, ResponsiveMenu, StatusTag, type MenuEntry } from "@pm/ui";
+import { Button } from "@pm/ui";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { metricName } from "@/entities/metric";
+import { metricMeaning, metricName } from "@/entities/metric";
 import type { Metric } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { MetaParts } from "@/shared/ui";
+import { ExpandRow, MetaParts } from "@/shared/ui";
 
 interface MetricRowProps {
   metric: Metric;
@@ -14,77 +15,59 @@ interface MetricRowProps {
 }
 
 /**
- * Метрика: название на языке интерфейса, формула моноширинным шрифтом, формат, знаки и уровень, версия и тег «изменена».
- * На телефоне — карточка (формула на всю ширину под названием), на десктопе — та же строка шире.
- * Стандартную метрику можно изменить и вернуть к ТЗ, свою — изменить и удалить.
+ * Метрика строкой: название и что она показывает простыми словами. По нажатию — формула, формат, версия и
+ * действия: стандартную можно изменить и вернуть, свою — изменить и удалить.
  */
 export function MetricRow({ metric, canManage, onEdit, onReset, onDelete }: MetricRowProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const name = metricName(metric, locale);
-  const label = `${t("settings_common.actions")}: ${name}`;
-  const items: MenuEntry[] = [
-    {
-      id: "edit",
-      label: t("settings_common.edit"),
-      icon: appIcons.edit,
-      onSelect: () => onEdit(metric),
-    },
-    metric.is_standard
-      ? {
-          id: "reset",
-          label: t("metrics.reset"),
-          icon: appIcons.undo,
-          disabled: !metric.is_customized,
-          onSelect: () => onReset(metric),
-        }
-      : {
-          id: "delete",
-          label: t("metrics.delete"),
-          icon: appIcons.delete,
-          destructive: true,
-          onSelect: () => onDelete(metric),
-        },
-  ];
+  const [open, setOpen] = useState(false);
+  const meaning = metricMeaning(metric, t);
+  const summary =
+    meaning ?? (metric.is_standard ? t("metrics.customized") : t("metrics.custom_summary"));
+
   return (
-    <li className="flex flex-col gap-2 rounded-card border border-border bg-surface-1 p-3 md:p-4">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-body-strong break-words">{name}</p>
-          <p className="text-label text-text-secondary">
-            <MetaParts
-              parts={[
-                t(`metrics.format_${metric.format}`),
-                t("metrics.decimals_short", { count: metric.decimals }),
-                t(`metrics.level_${metric.level}`),
-              ]}
-            />
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1">
-            <StatusTag status="unchecked" icon={false}>
-              {t("metrics.version_badge", { version: metric.version })}
-            </StatusTag>
-            {metric.is_customized ? (
-              <StatusTag status="office-edit" icon={false}>
-                {t("metrics.customized")}
-              </StatusTag>
-            ) : null}
-            <code className="text-tag text-text-secondary">{metric.code}</code>
-          </div>
-        </div>
-        {canManage ? (
-          <ResponsiveMenu
-            title={name}
-            aria-label={label}
-            items={items}
-            align="end"
-            trigger={<IconButton icon={appIcons.more} label={label} />}
+    <ExpandRow
+      title={metricName(metric, locale)}
+      summary={summary}
+      open={open}
+      onToggle={() => setOpen(!open)}
+    >
+      <p className="text-body text-text-secondary">{summary}</p>
+      <div className="flex flex-col gap-2">
+        <p className="text-body-strong">{t("metrics.formula_title")}</p>
+        <code className="rounded-field bg-surface-2 px-3 py-2 font-mono text-label break-all whitespace-pre-wrap text-ink">
+          {metric.formula}
+        </code>
+        <p className="text-label text-text-secondary">
+          <MetaParts
+            parts={[
+              t(`metrics.format_${metric.format}`),
+              t("metrics.decimals_short", { count: metric.decimals }),
+              t(`metrics.level_${metric.level}`),
+              t("metrics.version_badge", { version: metric.version }),
+              metric.code,
+            ]}
           />
-        ) : null}
+        </p>
       </div>
-      <code className="rounded-field bg-surface-2 px-3 py-2 font-mono text-label break-all whitespace-pre-wrap text-ink">
-        {metric.formula}
-      </code>
-    </li>
+      {canManage ? (
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" onClick={() => onEdit(metric)}>
+            {t("settings_common.edit")}
+          </Button>
+          {metric.is_standard && metric.is_customized ? (
+            <Button variant="link" onClick={() => onReset(metric)}>
+              {t("metrics.reset")}
+            </Button>
+          ) : null}
+          {metric.is_standard ? null : (
+            <Button variant="link" onClick={() => onDelete(metric)}>
+              {t("metrics.delete")}
+            </Button>
+          )}
+        </div>
+      ) : null}
+    </ExpandRow>
   );
 }

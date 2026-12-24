@@ -33,8 +33,8 @@ function MetricGroup({ title, metrics, ...handlers }: GroupProps) {
   if (metrics.length === 0) return null;
   return (
     <section className="flex flex-col gap-2" aria-label={title}>
-      <h3 className="text-body-strong text-text-secondary">{title}</h3>
-      <ul className="flex flex-col gap-2">
+      <h2 className="text-body-strong text-text-secondary">{title}</h2>
+      <ul>
         {metrics.map((metric) => (
           <MetricRow key={metric.code} metric={metric} {...handlers} />
         ))}
@@ -68,11 +68,7 @@ export function MetricsPanel() {
       className="flex flex-col gap-4 rounded-card border border-border bg-surface-1 p-4 md:p-6"
       aria-label={t("metrics.title")}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        {/* Заголовок раздела — на странице (PageTitle); здесь только пояснение, без повтора. */}
-        <p className="min-w-0 flex-1 basis-80 text-body text-text-secondary">{t("metrics.lead")}</p>
-        {addButton}
-      </div>
+      {addButton ? <div className="flex">{addButton}</div> : null}
       <ListState
         isPending={metrics.isPending}
         error={metrics.error}
@@ -102,9 +98,6 @@ export function MetricsPanel() {
               onReset={(metric) => setDialog({ kind: "reset", metric })}
               onDelete={(metric) => setDialog({ kind: "delete", metric })}
             />
-            {groups.custom.length === 0 ? (
-              <p className="text-body text-text-secondary">{t("metrics.custom_empty")}</p>
-            ) : null}
           </div>
         )}
       </ListState>

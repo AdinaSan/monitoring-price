@@ -14,6 +14,7 @@ Changes by date — newest first.
 - **«Parameters» in plain words** — sections by topic, one open at a time; «Save» appears only after you change a value.
 - **Calmer «Price index»** — the week and the basket on top, «Draft» and «Exact matches only» in «Filters», «Recalculate» in «⋯»; explanations under the «i» next to headings.
 - **Simpler «Photos»** — the collection and the store in view, basket, item and operator in «Filters»; «One item» shows its photos from every store side by side.
+- **«Metrics and formulas» in words** — each metric says what it shows; press a row for the formula and «Edit».
 - **Clearer widgets** — «What it’s for» and an example in the catalogue; chosen filters on the dashboard and the reason when there is no data.
 - **The superadmin approves a store in one step** — «Approve the store», even if they reviewed it themselves.
 - **New «Review»** — rows without remarks are accepted with one «Accept without remarks» button. Rows with remarks are shown as cards: the reason, the previous price and our price.

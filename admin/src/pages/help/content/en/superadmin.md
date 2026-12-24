@@ -113,7 +113,7 @@ Operators are added in the same place: choose the «Operator» role, enter the n
 ## 6. Parameters, formulas, bot
 
 - [Parameters](/settings/parameters) — sections by topic, one open at a time: work in a store, collection days, price index, messages, invitations and photos, contact, sign-in and security. What a parameter is for and which numbers are allowed is under the «i» next to its name. Change a value and «Save» appears next to it. Promo types are on the second tab.
-- [Metrics and formulas](/settings/metrics) — formulas of PI and other metrics. A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved collections keeps the previous formula and is recalculated separately with «Recalculate» on the [Price index](/indexes) screen.
+- [Metrics and formulas](/settings/metrics) — what each metric shows; press a row for the formula and «Edit». A change applies at once to new exports, PI in the admin panel and the dashboard; the official PI of approved collections keeps the previous formula and is recalculated separately: [Price index](/indexes) → «⋯» → «Recalculate».
 - [Telegram bot](/settings/bot) — bot status, notifications and their texts.
 
 ## 7. Past collections from Excel
