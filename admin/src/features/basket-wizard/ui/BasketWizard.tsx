@@ -20,7 +20,13 @@ function StepFields({ wizard, directory }: { wizard: Wizard; directory: Director
     case "what":
       return <StepWhat wizard={wizard} />;
     case "where":
-      return <StepWhere wizard={wizard} groups={directory.groups} />;
+      return (
+        <StepWhere
+          wizard={wizard}
+          groups={directory.groups}
+          withoutStores={directory.withoutStores}
+        />
+      );
     case "who":
       return <StepWho wizard={wizard} />;
     case "when":

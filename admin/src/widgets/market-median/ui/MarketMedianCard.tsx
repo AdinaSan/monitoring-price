@@ -65,10 +65,10 @@ export function MarketMedianCard({ waveId, regionId, flags, draft }: MarketMedia
   return (
     <Card aria-labelledby="indexes-median">
       <CardHeader>
-        <div className="flex min-w-0 items-center gap-1">
-          <CardTitle id="indexes-median">{t("indexes.median_title")}</CardTitle>
-          <TermHint term="median" />
-        </div>
+        <TermHint
+          term="median"
+          heading={<CardTitle id="indexes-median">{t("indexes.median_title")}</CardTitle>}
+        />
         {draft ? <SourceTag kind="draft" /> : null}
       </CardHeader>
       {query.data ? <PiToMedianSummary items={query.data.pi_to_median} labels={labels} /> : null}

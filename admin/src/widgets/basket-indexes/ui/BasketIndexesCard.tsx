@@ -49,14 +49,16 @@ export function BasketIndexesCard({
   return (
     <Card aria-labelledby="indexes-by-chain">
       <CardHeader>
-        <div className="flex min-w-0 items-center gap-1">
-          <CardTitle id="indexes-by-chain">
-            {data?.number
-              ? t("indexes.by_chain_title", { number: data.number })
-              : t("indexes.by_chain_title_empty")}
-          </CardTitle>
-          <TermHint term="pi" />
-        </div>
+        <TermHint
+          term="pi"
+          heading={
+            <CardTitle id="indexes-by-chain">
+              {data?.number
+                ? t("indexes.by_chain_title", { number: data.number })
+                : t("indexes.by_chain_title_empty")}
+            </CardTitle>
+          }
+        />
         {draft ? <SourceTag kind="draft" /> : null}
       </CardHeader>
       {body}

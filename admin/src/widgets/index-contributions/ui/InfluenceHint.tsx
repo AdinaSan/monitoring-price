@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useCanOpen } from "@/entities/link";
@@ -8,12 +9,12 @@ import { InfoHint, TEXT_LINK_CLASS } from "@/shared/ui";
 const HELP_SLUG = "indexes";
 
 /** «Как считается вклад в PI»: вес и отклонение, формула PI одной строкой, как читать число и список. */
-export function InfluenceHint() {
+export function InfluenceHint({ heading }: { heading?: ReactNode }) {
   const { t } = useTranslation();
   const canOpenMetrics = useCanOpen(ROUTES.settingsMetrics);
   const title = t("hints.influence_title");
   return (
-    <InfoHint title={title} label={title}>
+    <InfoHint title={title} label={title} heading={heading}>
       <p>{t("hints.influence_contribution")}</p>
       <p>{t("hints.influence_weight")}</p>
       <p className="text-body-strong">{t("hints.influence_formula")}</p>

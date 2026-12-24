@@ -76,6 +76,13 @@ export function placeGroups(competitors: readonly Competitor[]): PlaceGroup[] {
   });
 }
 
+/** Конкуренты без единого действующего маркета: отметить нечего, но их показываем с причиной. */
+export function competitorsWithoutStores(competitors: readonly Competitor[]): Competitor[] {
+  return competitors.filter((competitor) =>
+    competitor.stores.every((store) => store.archived_at !== null),
+  );
+}
+
 /** Регионы строк без повторов, в порядке появления. */
 export function regionsOf(lines: readonly PlaceLine[]): Region[] {
   return [...new Map(lines.map((line) => [line.region.id, line.region])).values()];

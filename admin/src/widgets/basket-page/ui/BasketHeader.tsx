@@ -20,7 +20,7 @@ import {
 import { BasketDialog } from "@/features/edit-basket";
 import type { Basket } from "@/shared/api";
 import { basketImportPath, ROUTES } from "@/shared/config/routes";
-import { BackLink, ConfirmAction, PageTitle } from "@/shared/ui";
+import { BackLink, ConfirmAction, HeadingHint, PageTitle } from "@/shared/ui";
 
 interface BasketHeaderProps {
   basket: Basket;
@@ -59,7 +59,12 @@ export function BasketHeader({ basket, canManage }: BasketHeaderProps) {
       <BackLink to={ROUTES.settingsBaskets}>{t("baskets.back")}</BackLink>
       <div className={cn("flex items-start justify-between gap-3", withUpload && "flex-wrap")}>
         <div className="flex min-w-0 flex-col gap-2">
-          <PageTitle size="sub">{basket.name}</PageTitle>
+          <HeadingHint
+            title={t("baskets.rule_title")}
+            heading={<PageTitle size="sub">{basket.name}</PageTitle>}
+          >
+            <p>{t("baskets.rule_next_wave")}</p>
+          </HeadingHint>
           <div className="flex flex-wrap items-center gap-2 text-body text-text-secondary">
             <span className="tnum">{basket.code}</span>
             <BasketKindTag basket={basket} />

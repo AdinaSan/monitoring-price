@@ -1,4 +1,4 @@
-import { appIcons, Banner, Button, Icon, Switch, toast, useIsMobile } from "@pm/ui";
+import { appIcons, Button, Icon, Switch, toast, useIsMobile } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -12,7 +12,7 @@ import { useCanManageSettings } from "@/entities/session";
 import { PromoTypeDialog } from "@/features/edit-promo-type";
 import { describeError, type PromoDeleteOutcome, type PromoType } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { ConfirmAction, ListState } from "@/shared/ui";
+import { ConfirmAction, HeadingHint, ListState } from "@/shared/ui";
 import { moveId } from "../model/reorder";
 import { PromoTypeRow } from "./PromoTypeRow";
 
@@ -73,7 +73,12 @@ export function PromoTypesPanel() {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-80">
-          <h2 className="text-section-title">{t("promo_types.title")}</h2>
+          <HeadingHint
+            title={t("promo_types.foot_title")}
+            heading={<h2 className="text-section-title">{t("promo_types.title")}</h2>}
+          >
+            <p>{t("promo_types.foot")}</p>
+          </HeadingHint>
           <p className="text-body text-text-secondary">{t("promo_types.lead")}</p>
         </div>
         {addButton}
@@ -113,7 +118,6 @@ export function PromoTypesPanel() {
           </ul>
         )}
       </ListState>
-      {canManage ? <Banner variant="info">{t("promo_types.foot")}</Banner> : null}
       {dialog?.kind === "edit" ? <PromoTypeDialog type={dialog.type} onClose={close} /> : null}
       <ConfirmAction
         open={target !== null}

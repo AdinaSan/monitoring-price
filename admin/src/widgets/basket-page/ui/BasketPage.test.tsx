@@ -37,7 +37,8 @@ describe("Страница корзины", () => {
     await waitFor(() => expect(card("where")).toHaveTextContent(/маркет.*Сеть А/));
     expect(within(card("who")).getByText(/Азиз Каримов/)).toBeInTheDocument();
     expect(within(card("when")).getByText(/Каждую неделю/)).toBeInTheDocument();
-    expect(screen.getAllByText(t("baskets.rule_next_wave")).length).toBeGreaterThan(0);
+    // Правило «со следующего сбора» — подсказка у названия корзины, а не плашка.
+    expect(screen.getByRole("button", { name: t("baskets.rule_title") })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: t("baskets.ready_title") })).toBeNull();
     expect(screen.queryByRole("region", { name: t("baskets.stores_title") })).toBeNull();
 

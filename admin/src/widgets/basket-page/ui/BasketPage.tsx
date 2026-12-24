@@ -1,4 +1,3 @@
-import { Banner } from "@pm/ui";
 import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCanManageSettings } from "@/entities/session";
@@ -41,7 +40,6 @@ export function BasketPage({ basket }: { basket: Basket }) {
           {basket.schedule?.is_active === true ? null : <DraftBanner basket={basket} />}
           <UncollectedChains basket={basket} />
           <BasketReadiness basket={basket} onOpen={open} />
-          <Banner variant="info">{t("baskets.rule_next_wave")}</Banner>
         </>
       ) : null}
       {/* `dense`: редактор во всю ширину встаёт под рядом, а соседняя карточка остаётся рядом со своей. */}

@@ -1,6 +1,6 @@
-import { Banner, useIsMobile } from "@pm/ui";
+import { useIsMobile } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
+import { HeadingHint, QueryErrorState, RowsSkeleton } from "@/shared/ui";
 import { useRolesMatrix } from "../api/use-roles-matrix";
 import { MatrixCards } from "./MatrixCards";
 import { MatrixTable } from "./MatrixTable";
@@ -19,10 +19,13 @@ export function RolesMatrixView() {
 
   return (
     <section className="flex flex-col gap-4" aria-label={t("staff.tab_matrix")}>
+      <HeadingHint
+        title={t("matrix.four_eyes_title")}
+        heading={<h2 className="text-body-strong">{t("matrix.four_eyes_title")}</h2>}
+      >
+        <p>{t("matrix.four_eyes_text")}</p>
+      </HeadingHint>
       {isMobile ? <MatrixCards matrix={data} /> : <MatrixTable matrix={data} />}
-      <Banner variant="info" title={t("matrix.four_eyes_title")}>
-        <span>{t("matrix.four_eyes_text")}</span>
-      </Banner>
     </section>
   );
 }

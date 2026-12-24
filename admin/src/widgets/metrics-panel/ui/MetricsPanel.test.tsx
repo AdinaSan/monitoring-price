@@ -27,7 +27,8 @@ describe("Метрики и формулы: список", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(t("metrics.version_badge", { version: 1 })).length).toBe(15);
     expect(screen.queryByText(t("metrics.customized"))).toBeNull();
-    expect(screen.getByText(t("metrics.version_help"))).toBeInTheDocument();
+    // Пояснение про версии — в подсказке у заголовка страницы, постоянной плашки нет.
+    expect(screen.queryByText(t("metrics.version_help"))).toBeNull();
   });
 
   it("изменённая стандартная метрика помечена «Изменена» и показывает новую версию", async () => {

@@ -1,5 +1,5 @@
 import type { Competitor, Operator, OurStore, Region, Store } from "@/shared/api";
-import { placeGroups } from "@/features/basket-wizard/model/places";
+import { competitorsWithoutStores, placeGroups } from "@/features/basket-wizard/model/places";
 import type { Directory } from "@/features/basket-wizard/model/plan";
 
 const regionNamed = (id: string, name: string): Region => ({
@@ -102,6 +102,7 @@ export const COMPETITORS: readonly Competitor[] = [
 
 export const DIRECTORY: Directory = {
   groups: placeGroups(COMPETITORS),
+  withoutStores: competitorsWithoutStores(COMPETITORS),
   ourStores: [ourStore("K097", TASHKENT), ourStore("K201", SAMARKAND)],
   operators: [
     operator("Азиз", [TASHKENT]),

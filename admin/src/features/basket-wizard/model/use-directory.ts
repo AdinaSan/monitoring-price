@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useActiveCompetitors, useActiveOurStores } from "@/entities/location";
 import { useAssignableOperators } from "@/entities/operator";
 import type { Directory } from "./plan";
-import { placeGroups } from "./places";
+import { competitorsWithoutStores, placeGroups } from "./places";
 
 /** Конкуренты, наши магазины и операторы для мастера; форма открывается, когда загружены все три списка. */
 export function useDirectory() {
@@ -14,6 +14,7 @@ export function useDirectory() {
       competitors.data && ourStores.data && operators.data
         ? {
             groups: placeGroups(competitors.data),
+            withoutStores: competitorsWithoutStores(competitors.data),
             ourStores: ourStores.data,
             operators: operators.data,
           }

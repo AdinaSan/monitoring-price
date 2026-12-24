@@ -77,9 +77,10 @@ export function ContributionsCard({
   return (
     <Card aria-labelledby="indexes-top">
       <CardHeader>
-        <div className="mr-auto flex min-w-0 items-center gap-1">
-          <CardTitle id="indexes-top">{t("indexes.top_title")}</CardTitle>
-          <InfluenceHint />
+        <div className="mr-auto flex min-w-0">
+          <InfluenceHint
+            heading={<CardTitle id="indexes-top">{t("indexes.top_title")}</CardTitle>}
+          />
         </div>
         {draft ? <SourceTag kind="draft" /> : null}
         {chainIds.length > 0 ? (

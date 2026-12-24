@@ -1,4 +1,4 @@
-import { appIcons, Banner, Button, Icon } from "@pm/ui";
+import { appIcons, Button, Icon } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -71,7 +71,6 @@ export function CompetitorsPanel() {
           </div>
         )}
       </ListState>
-      <Banner variant="info">{t("competitors.note")}</Banner>
       <CompetitorsDialogs dialog={dialog} onClose={() => setDialog(null)} />
     </section>
   );

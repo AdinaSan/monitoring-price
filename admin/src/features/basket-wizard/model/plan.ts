@@ -1,10 +1,12 @@
-import type { Operator, OurStore, Region } from "@/shared/api";
+import type { Competitor, Operator, OurStore, Region } from "@/shared/api";
 import { regionsOf, type PlaceGroup, type PlaceLine } from "./places";
 import type { WizardState } from "./wizard-state";
 
 /** Справочники, из которых выбирают в мастере. */
 export interface Directory {
   groups: readonly PlaceGroup[];
+  /** Конкуренты без маркетов: видны в шаге «Где» с подсказкой, выбрать их нельзя. */
+  withoutStores: readonly Competitor[];
   ourStores: readonly OurStore[];
   operators: readonly Operator[];
 }

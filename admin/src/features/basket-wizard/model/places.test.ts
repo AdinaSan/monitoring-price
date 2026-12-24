@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COMPETITORS, DIRECTORY, SAMARKAND, TASHKENT } from "@/test/basket-wizard";
-import { placeGroups } from "./places";
+import { competitorsWithoutStores, placeGroups } from "./places";
 import { planOf } from "./plan";
 import { EMPTY_WIZARD, toggleOperator, togglePlaces } from "./wizard-state";
 
@@ -28,6 +28,14 @@ describe("Строки шага «Где»", () => {
     ]);
     expect(linesOf("chorsu").map((line) => line.key)).toEqual(["chorsu-1"]);
     expect(DIRECTORY.groups.map((group) => group.competitor.name)).not.toContain("empty");
+  });
+
+  it("конкуренты без действующих маркетов собираются отдельным списком — показать причину", () => {
+    const empty = competitorsWithoutStores(COMPETITORS);
+    const shown = new Set(placeGroups(COMPETITORS).map((group) => group.competitor.id));
+    expect(empty.length).toBeGreaterThan(0);
+    expect(empty.every((competitor) => !shown.has(competitor.id))).toBe(true);
+    expect(empty.length + shown.size).toBe(COMPETITORS.length);
   });
 
   it("регион, маркеты которого не вошли в ответ, берётся из списка основных", () => {

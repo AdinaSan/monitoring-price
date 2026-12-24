@@ -1,4 +1,4 @@
-import { appIcons, Banner, Button, Icon } from "@pm/ui";
+import { appIcons, Button, Icon } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -73,7 +73,6 @@ export function MetricsPanel() {
         <p className="min-w-0 flex-1 basis-80 text-body text-text-secondary">{t("metrics.lead")}</p>
         {addButton}
       </div>
-      <Banner variant="info">{t("metrics.version_help")}</Banner>
       <ListState
         isPending={metrics.isPending}
         error={metrics.error}
