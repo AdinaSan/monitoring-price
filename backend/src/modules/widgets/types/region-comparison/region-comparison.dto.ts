@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { BasketRefSchema } from '../../../dashboard/dto/dashboard-common.dto';
 import { RegionSchema } from '../../../regions/dto/region.dto';
+import { WaveEntryFields } from '../../dto/wave-entry.dto';
 import {
   priceField,
   WidgetWaveField,
@@ -43,6 +44,7 @@ const RegionBasketCostSchema = z
 const BasketRegionsSchema = z
   .object({
     basket: BasketRefSchema,
+    ...WaveEntryFields,
     common_skus: count('SKU, найденных во всех регионах блока.', 112),
     regions: z.array(RegionBasketCostSchema).meta({
       description: 'Регионы — от самой дорогой корзины к самой дешёвой.',
@@ -50,7 +52,7 @@ const BasketRegionsSchema = z
   })
   .meta({
     id: 'BasketRegions',
-    description: 'Сравнение регионов по одной корзине.',
+    description: 'Сравнение регионов по одному сбору корзины.',
   });
 
 export const RegionComparisonWidgetSchema = z
@@ -58,7 +60,8 @@ export const RegionComparisonWidgetSchema = z
     type: widgetTypeField(WidgetType.RegionComparison),
     wave: WidgetWaveField,
     baskets: z.array(BasketRegionsSchema).meta({
-      description: 'Блоки по корзинам недели (по коду корзины).',
+      description:
+        'Блоки по сборам недели (по коду корзины, затем по старту). У корзины с несколькими сборами в неделе — несколько блоков; ключ блока — `wave_id`.',
     }),
   })
   .meta({

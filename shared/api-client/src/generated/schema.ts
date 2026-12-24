@@ -13211,12 +13211,12 @@ export interface components {
             /** @description Категория SKU; `null` — без категории. */
             category: components["schemas"]["WidgetCategoryRef"] | null;
             /**
-             * @description Средняя цена в волне сравнения по тем же маркетам, сум.
+             * @description Средняя цена по тем же маркетам в сборе сравнения той же корзины из более ранней недели, сум.
              * @example 11200
              */
             previous_price: number | null;
             /**
-             * @description Средняя цена в выбранной волне по тем же маркетам, сум.
+             * @description Средняя цена по тем же маркетам в выбранном сборе, сум. От корзины берётся один сбор недели — последний с ценами.
              * @example 12544
              */
             current_price: number | null;
@@ -13432,12 +13432,30 @@ export interface components {
             type: "region_comparison";
             /** @description Выбранная неделя и её волны (после фильтра корзины); `null` — видимых волн нет, данные пустые. */
             wave: components["schemas"]["WaveWeek"] | null;
-            /** @description Блоки по корзинам недели (по коду корзины). */
+            /** @description Блоки по сборам недели (по коду корзины, затем по старту). У корзины с несколькими сборами в неделе — несколько блоков; ключ блока — `wave_id`. */
             baskets: components["schemas"]["BasketRegions"][];
         };
-        /** @description Сравнение регионов по одной корзине. */
+        /** @description Сравнение регионов по одному сбору корзины. */
         BasketRegions: {
             basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: uuid
+             * @description Id сбора (волны); уникален среди элементов списка.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * Format: date-time
+             * @description Старт сбора.
+             * @example 2026-12-20T19:00:00.000Z
+             */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description Срок сбора (не включительно): полночь после последнего дня сбора.
+             * @example 2026-12-23T19:00:00.000Z
+             */
+            ends_at: string;
             /**
              * @description SKU, найденных во всех регионах блока.
              * @example 112
@@ -13491,12 +13509,30 @@ export interface components {
              * @example 21
              */
             stores: number;
-            /** @description По корзинам недели (по коду корзины). */
+            /** @description По сборам недели (по коду корзины, затем по старту). У корзины с несколькими сборами в неделе — несколько элементов; ключ элемента — `wave_id`. */
             baskets: components["schemas"]["BasketCoverage"][];
         };
-        /** @description Покрытие волны одной корзины. */
+        /** @description Покрытие одного сбора корзины. */
         BasketCoverage: {
             basket: components["schemas"]["DashboardBasketRef"];
+            /**
+             * Format: uuid
+             * @description Id сбора (волны); уникален среди элементов списка.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * Format: date-time
+             * @description Старт сбора.
+             * @example 2026-12-20T19:00:00.000Z
+             */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description Срок сбора (не включительно): полночь после последнего дня сбора.
+             * @example 2026-12-23T19:00:00.000Z
+             */
+            ends_at: string;
             tasks: components["schemas"]["WaveStatusCounts"];
             /**
              * @description Собрано, %: маркеты «Собрано», «На доработке» и «Утверждено» от всех (до 0,1); `null` — заданий нет.

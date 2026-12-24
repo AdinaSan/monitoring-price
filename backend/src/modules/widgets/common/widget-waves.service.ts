@@ -10,6 +10,7 @@ import type {
   WaveVisibility,
   WeekWave,
 } from '../../wave-weeks/wave-weeks.repository';
+import { PricedWavesRepository } from './priced-waves.repository';
 
 /** Выбор волны волнового виджета (поля query). */
 export interface WidgetWaveRequest {
@@ -31,20 +32,23 @@ export interface WidgetWaves {
 /**
  * Волны волнового виджета (BE-7.04) — как на дашборде (Q-07): неделя самой поздней видимой волны,
  * `iso_year` + `number` или `wave_id`. С `basket_id` без явного выбора — последняя волна этой
- * корзины (у корзины раз в 2 недели или в месяц последняя неделя может быть без неё).
+ * корзины (у корзины раз в 2 недели или в месяц последняя неделя может быть без неё). Только что
+ * начатый сбор ещё пуст, поэтому берётся последний сбор с ценами (`preferPriced`).
  */
 @Injectable()
 export class WidgetWavesService {
   constructor(
     private readonly weeks: WaveWeeksService,
     private readonly periods: WavePeriodsService,
+    private readonly priced: PricedWavesRepository,
   ) {}
 
   async resolve(
     query: WidgetWaveRequest,
     scope: RegionScope,
+    { preferPriced = true }: { preferPriced?: boolean } = {},
   ): Promise<WidgetWaves> {
-    const waveId = await this.waveIdOf(query, scope);
+    const waveId = await this.waveIdOf(query, scope, preferPriced);
     const selection = await this.weeks.resolve(
       {
         waveId,
@@ -59,10 +63,17 @@ export class WidgetWavesService {
       regionId: query.region_id,
     };
     if (selection === null) return { waves: [], visibility, wave: null };
-    const waves = selection.waves.filter(
-      (wave) =>
-        query.basket_id === undefined || wave.basket.id === query.basket_id,
-    );
+    const waves = selection.waves
+      .filter(
+        (wave) =>
+          query.basket_id === undefined || wave.basket.id === query.basket_id,
+      )
+      // Несколько сборов корзины в неделе — по порядку старта.
+      .sort(
+        (a, b) =>
+          a.basket.code.localeCompare(b.basket.code) ||
+          a.startsAt.getTime() - b.startsAt.getTime(),
+      );
     return {
       waves,
       visibility,
@@ -73,6 +84,7 @@ export class WidgetWavesService {
   private async waveIdOf(
     query: WidgetWaveRequest,
     scope: RegionScope,
+    preferPriced: boolean,
   ): Promise<string | undefined> {
     if (
       query.wave_id !== undefined ||
@@ -81,10 +93,16 @@ export class WidgetWavesService {
     ) {
       return query.wave_id;
     }
-    return this.periods.latestWaveId(
+    const latest = await this.periods.latestWaveId(
       { regionId: query.region_id, basketId: query.basket_id },
       scope,
     );
+    if (!preferPriced || latest === undefined) return latest;
+    const priced = await this.priced.latestPricedWaveId(query.basket_id, {
+      scope,
+      regionId: query.region_id,
+    });
+    return priced ?? latest;
   }
 }
 

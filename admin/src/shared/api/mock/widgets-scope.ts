@@ -62,6 +62,13 @@ export function waveScope(
   };
 }
 
+/** Какой сбор описывает элемент виджета: id и срок. */
+export const waveEntry = (wave: MockWave) => ({
+  wave_id: wave.id,
+  starts_at: new Date(wave.startsAt).toISOString(),
+  ends_at: new Date(wave.endsAt).toISOString(),
+});
+
 export const percent = (part: number, total: number): number | null =>
   total === 0 ? null : Math.round((part / total) * PERCENT * DECIMAL) / DECIMAL;
 

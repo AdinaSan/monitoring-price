@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { WaveCoverageWidget } from "@/shared/api";
 import { TASK_STATUS_ORDER, TASK_TAG } from "@/entities/dashboard";
 import { useLocale } from "@/shared/i18n";
+import { waveCaptions } from "../../model/wave-captions";
 import { KpiRow, WidgetNote } from "../parts/KpiRow";
 
 const PERCENT_DIGITS = 1;
@@ -16,6 +17,8 @@ export function WaveCoverageView({ data }: { data: WaveCoverageWidget }) {
   if (data.tasks.total === 0) return <WidgetNote>{t("widgets.state.no_data")}</WidgetNote>;
   const percent = (value: number | null) =>
     value === null ? "—" : formatPercent(value, locale, value % 1 === 0 ? 0 : PERCENT_DIGITS);
+
+  const captionOf = waveCaptions(data.baskets, locale);
 
   return (
     <div className="flex flex-col gap-4">
@@ -38,10 +41,10 @@ export function WaveCoverageView({ data }: { data: WaveCoverageWidget }) {
       </span>
       {data.baskets.map((item) => (
         <ProgressBar
-          key={item.basket.id}
+          key={item.wave_id}
           value={item.collected_percent ?? 0}
-          aria-label={item.basket.name}
-          label={`${item.basket.name} · ${percent(item.collected_percent)}`}
+          aria-label={captionOf(item)}
+          label={`${captionOf(item)} · ${percent(item.collected_percent)}`}
         />
       ))}
       <GroupList aria-label={t("widgets.wave_coverage.title")}>

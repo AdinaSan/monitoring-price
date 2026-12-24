@@ -4,6 +4,7 @@ import {
   percentOf,
 } from '../../../dashboard/dto/dashboard-common.dto';
 import { WaveStatusCountsSchema } from '../../../waves/dto/wave.dto';
+import { WaveEntryFields } from '../../dto/wave-entry.dto';
 import { WidgetWaveField, widgetTypeField } from '../../dto/widget-common.dto';
 import {
   WaveScopeFields,
@@ -30,8 +31,11 @@ const coverageFields = {
 };
 
 const BasketCoverageSchema = z
-  .object({ basket: BasketRefSchema, ...coverageFields })
-  .meta({ id: 'BasketCoverage', description: 'Покрытие волны одной корзины.' });
+  .object({ basket: BasketRefSchema, ...WaveEntryFields, ...coverageFields })
+  .meta({
+    id: 'BasketCoverage',
+    description: 'Покрытие одного сбора корзины.',
+  });
 
 export const WaveCoverageWidgetSchema = z
   .object({
@@ -44,7 +48,8 @@ export const WaveCoverageWidgetSchema = z
       example: 21,
     }),
     baskets: z.array(BasketCoverageSchema).meta({
-      description: 'По корзинам недели (по коду корзины).',
+      description:
+        'По сборам недели (по коду корзины, затем по старту). У корзины с несколькими сборами в неделе — несколько элементов; ключ элемента — `wave_id`.',
     }),
   })
   .meta({

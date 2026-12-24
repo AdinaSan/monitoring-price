@@ -1,5 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { aliasedTable, and, count, desc, eq, lt, lte, sql } from 'drizzle-orm';
+import {
+  aliasedTable,
+  and,
+  count,
+  desc,
+  eq,
+  lt,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm';
 import { addMs, MS_PER_DAY } from '../../../common/time/clock';
 import { DRIZZLE } from '../../../database/database.constants';
 import type { Database } from '../../../database/database.types';
@@ -24,10 +34,17 @@ import { MONTH_COMPARISON_DAYS } from '../widgets.constants';
 const previousRows = aliasedTable(taskRows, 'previous_rows');
 const previousTasks = aliasedTable(tasks, 'previous_tasks');
 
-/** Волна, с которой сравниваем: id корзины и старт. */
+/** Сбор, для которого ищем сравнение: корзина, ISO-неделя и старт. */
 export interface ComparedWave {
-  id: string;
   basketId: string;
+  isoYear: number;
+  number: number;
+  startsAt: Date;
+}
+
+/** Кандидат в сравнение: сбор той же корзины из одной более ранней недели. */
+export interface EarlierWave {
+  id: string;
   startsAt: Date;
 }
 
@@ -39,25 +56,45 @@ export interface ComparedWave {
 export class PriceChangesRepository {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
-  /** Волна сравнения той же корзины: прошлая или не позже чем за 4 недели. */
-  async comparisonWaveId(
+  /**
+   * Сборы той же корзины из самой поздней более ранней ISO-недели (для сравнения с месяцем —
+   * со стартом не позже чем за 4 недели). Другие сборы той же недели не берём: один из них
+   * может ещё идти и быть почти пустым.
+   */
+  async comparisonCandidates(
     wave: ComparedWave,
     compare: PriceComparison,
-  ): Promise<string | undefined> {
-    const before =
+  ): Promise<EarlierWave[]> {
+    const eligible = and(
+      eq(waves.basketId, wave.basketId),
+      or(
+        lt(waves.isoYear, wave.isoYear),
+        and(eq(waves.isoYear, wave.isoYear), lt(waves.number, wave.number)),
+      ),
       compare === PriceComparison.Month
         ? lte(
             waves.startsAt,
             addMs(wave.startsAt, -MONTH_COMPARISON_DAYS * MS_PER_DAY),
           )
-        : lt(waves.startsAt, wave.startsAt);
-    const [row] = await this.db
-      .select({ id: waves.id })
+        : undefined,
+    );
+    const [week] = await this.db
+      .select({ isoYear: waves.isoYear, number: waves.number })
       .from(waves)
-      .where(and(eq(waves.basketId, wave.basketId), before))
+      .where(eligible)
       .orderBy(desc(waves.startsAt))
       .limit(1);
-    return row?.id;
+    if (week === undefined) return [];
+    return this.db
+      .select({ id: waves.id, startsAt: waves.startsAt })
+      .from(waves)
+      .where(
+        and(
+          eligible,
+          eq(waves.isoYear, week.isoYear),
+          eq(waves.number, week.number),
+        ),
+      );
   }
 
   skuPairs(

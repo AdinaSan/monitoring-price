@@ -14,7 +14,7 @@ import {
   weekAxis,
   type WidgetSources,
 } from "./widgets-refs";
-import { averageOf, isPriced, isPromoRow, waveScope, widgetUser } from "./widgets-scope";
+import { averageOf, isPriced, isPromoRow, waveEntry, waveScope, widgetUser } from "./widgets-scope";
 import { skuTimeline } from "./widgets-timeline";
 
 const DEFAULT_WEEKS = 12;
@@ -60,6 +60,7 @@ export function buildRegionComparison(
             );
       return {
         basket: wave.basket,
+        ...waveEntry(wave),
         common_skus: common.length,
         regions: byRegion.flatMap(({ id, prices }) => {
           const region = MOCK_REGIONS.find((item) => item.id === id);

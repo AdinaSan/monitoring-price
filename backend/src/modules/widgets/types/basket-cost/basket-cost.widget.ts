@@ -6,12 +6,17 @@ import {
   periodWaveIds,
   WavePeriodsService,
 } from '../../../analytics/wave-periods.service';
+import type { PeriodWave } from '../../../analytics/wave-periods.repository';
 import { BasketCostRepository } from '../../common/basket-cost.repository';
 import { basketCosts } from '../../domain/basket-cost';
+import { representativeWave } from '../../domain/representative-wave';
 import { WidgetType } from '../../widget.enums';
 import type { BasketCostQuery, BasketCostWidgetData } from './basket-cost.dto';
 
-/** «Стоимость корзины» (BE-7.04): сумма медиан цен SKU по волнам каждой корзины. */
+/**
+ * «Стоимость корзины» (BE-7.04): сумма медиан цен SKU по сборам каждой корзины.
+ * Из нескольких сборов недели в точку идёт последний, у которого есть стоимость.
+ */
 @Injectable()
 export class BasketCostWidget {
   constructor(
@@ -42,25 +47,30 @@ export class BasketCostWidget {
     const costs = basketCosts(
       medians.map((median) => ({ ...median, group: median.waveId })),
     );
+    const withCost = new Set(costs.keys());
     return {
       type: WidgetType.BasketCost,
       weeks: period.weeks.map(toWeekRefDto),
       baskets: baskets.map((basket) => {
-        const byWeek = new Map(
-          period.waves
-            .filter((wave) => wave.basketId === basket.id)
-            .map((wave) => [weekKey(wave), wave.id]),
-        );
+        const byWeek = new Map<string, PeriodWave[]>();
+        for (const wave of period.waves) {
+          if (wave.basketId !== basket.id) continue;
+          const key = weekKey(wave);
+          byWeek.set(key, [...(byWeek.get(key) ?? []), wave]);
+        }
         return {
           basket,
           points: period.weeks.map((week) => {
-            const waveId = byWeek.get(weekKey(week));
-            if (waveId === undefined) return null;
-            const cost = costs.get(waveId);
+            const wave = representativeWave(
+              byWeek.get(weekKey(week)) ?? [],
+              withCost,
+            );
+            if (wave === undefined) return null;
+            const cost = costs.get(wave.id);
             return {
               cost: cost?.cost ?? null,
               skus_found: cost?.skusFound ?? 0,
-              skus_total: totals.get(waveId) ?? 0,
+              skus_total: totals.get(wave.id) ?? 0,
             };
           }),
         };

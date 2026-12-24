@@ -9,6 +9,7 @@ import { OperatorActivityService } from './common/operator-activity.service';
 import { PriceChangesRepository } from './common/price-changes.repository';
 import { PriceChangesService } from './common/price-changes.service';
 import { WidgetSkusRepository } from './common/widget-skus.repository';
+import { PricedWavesRepository } from './common/priced-waves.repository';
 import { WidgetWavesService } from './common/widget-waves.service';
 import { WidgetsBasketsController } from './controllers/widgets-baskets.controller';
 import { WidgetsCatalogController } from './controllers/widgets-catalog.controller';
@@ -50,6 +51,7 @@ import { WaveCoverageWidget } from './types/wave-coverage/wave-coverage.widget';
   ],
   providers: [
     WidgetWavesService,
+    PricedWavesRepository,
     WidgetSkusRepository,
     PriceChangesRepository,
     PriceChangesService,

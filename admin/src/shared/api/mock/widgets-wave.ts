@@ -15,6 +15,7 @@ import {
   isPromoRow,
   percent,
   round1,
+  waveEntry,
   waveScope,
   type WaveScope,
 } from "./widgets-scope";
@@ -46,6 +47,7 @@ export function buildCoverage(
     stores: new Set(scope.tasks.map((task) => task.store.id)).size,
     baskets: scope.waves.map((wave) => ({
       basket: wave.basket,
+      ...waveEntry(wave),
       ...share(scope.tasks.filter((task) => task.waveId === wave.id)),
     })),
   };

@@ -12,6 +12,7 @@ import {
   waveIdsOf,
   WidgetWavesService,
 } from '../../common/widget-waves.service';
+import { waveEntry } from '../../dto/wave-entry.dto';
 import { WidgetType } from '../../widget.enums';
 import type {
   WaveCoverageQuery,
@@ -28,7 +29,7 @@ function coverage(tasks: WaveStatusCounts) {
   };
 }
 
-/** «Покрытие волны» (BE-7.04): задания по статусам маркета — всего и по корзинам. */
+/** «Покрытие волны» (BE-7.04): задания по статусам маркета — всего и по сборам. */
 @Injectable()
 export class WaveCoverageWidget {
   constructor(
@@ -40,7 +41,10 @@ export class WaveCoverageWidget {
     query: WaveCoverageQuery,
     scope: RegionScope,
   ): Promise<WaveCoverageWidgetData> {
-    const selected = await this.waves.resolve(query, scope);
+    // Покрытие — про текущий сбор: только что начатый показывается с нулём.
+    const selected = await this.waves.resolve(query, scope, {
+      preferPriced: false,
+    });
     const where = visibleTasksOf(waveIdsOf(selected), selected.visibility);
     const [statuses, [stores]] = await Promise.all([
       this.db
@@ -68,6 +72,7 @@ export class WaveCoverageWidget {
       stores: stores?.value ?? 0,
       baskets: selected.waves.map((wave) => ({
         basket: wave.basket,
+        ...waveEntry(wave),
         ...coverage(countsOf(wave.id)),
       })),
     };

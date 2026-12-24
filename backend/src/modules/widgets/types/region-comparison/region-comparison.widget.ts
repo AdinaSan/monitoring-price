@@ -7,6 +7,7 @@ import {
   WidgetWavesService,
 } from '../../common/widget-waves.service';
 import { commonBasketCost } from '../../domain/basket-cost';
+import { waveEntry } from '../../dto/wave-entry.dto';
 import { WidgetType } from '../../widget.enums';
 import type {
   RegionComparisonQuery,
@@ -49,6 +50,7 @@ export class RegionComparisonWidget {
         );
         return {
           basket: wave.basket,
+          ...waveEntry(wave),
           common_skus: comparison.commonSkus,
           regions: [...comparison.groups]
             .flatMap(([regionId, cost]) => {
