@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import { HttpStatus } from '@nestjs/common';
 import { z } from 'zod';
 import {
@@ -141,6 +142,59 @@ describe('Basket directory improvements (e2e, PGlite)', () => {
         },
       ],
     });
+  });
+
+  it('prefers a running wave with the store task over a newer one without it', async () => {
+    const storeId = seed.tashkentShop;
+    const cardWave = async () => {
+      const card = await call('get', `/stores/${storeId}`, manager).expect(
+        HttpStatus.OK,
+      );
+      return z
+        .object({
+          baskets: z.array(
+            z.object({
+              code: z.string(),
+              current_wave: z
+                .object({ id: z.string(), task_status: z.string().nullable() })
+                .nullable(),
+            }),
+          ),
+        })
+        .parse(card.body)
+        .baskets.find((basket) => basket.code === 'KVI')?.current_wave;
+    };
+    const addTask = (waveId: string, status: MarketStatus) =>
+      ctx.database.db.insert(tasks).values({
+        waveId,
+        storeId,
+        regionId: ctx.fixtures.regions.tashkent,
+        status,
+      });
+    // Волна недели 50 с заданием уже есть (предыдущий тест); рядом — более поздняя без задания.
+    const running = (await cardWave())?.id;
+    const newer = await seedWave(kvi, 50, WaveStatus.Active, '2026-12-09');
+    expect(await cardWave()).toEqual({
+      id: running,
+      task_status: MarketStatus.InProgress,
+    });
+    // Задание в более поздней идущей волне — показывается она.
+    await addTask(newer, MarketStatus.Collected);
+    expect(await cardWave()).toEqual({
+      id: newer,
+      task_status: MarketStatus.Collected,
+    });
+    // Идущих волн с заданием нет — последняя по старту, даже без задания.
+    await ctx.database.db
+      .update(waves)
+      .set({
+        status: WaveStatus.Closed,
+        closedAt: new Date(),
+        closeReason: WaveCloseReason.Deadline,
+      })
+      .where(eq(waves.basketId, kvi.id));
+    const last = await seedWave(kvi, 51, WaveStatus.Closed, '2026-12-14');
+    expect(await cardWave()).toEqual({ id: last, task_status: null });
   });
 
   it('returns next waves of several baskets in one request', async () => {

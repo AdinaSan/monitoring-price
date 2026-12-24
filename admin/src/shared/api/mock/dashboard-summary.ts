@@ -97,13 +97,17 @@ function collectionDays(
   );
   return Array.from({ length: span + 1 }, (_, offset): DashboardCollectionDay => {
     const date = addDays(first, offset);
-    const byBasket = waves.flatMap((wave) => {
+    const perBasket = new Map<string, number>();
+    for (const wave of waves) {
       const rows = tasks
         .filter((task) => task.waveId === wave.id)
         .flatMap((task) => task.rows)
         .filter((row) => row.enteredAt !== null && dayInTashkent(row.enteredAt) === date);
-      return rows.length > 0 ? [{ basket_id: wave.basket.id, rows: rows.length }] : [];
-    });
+      if (rows.length > 0) {
+        perBasket.set(wave.basket.id, (perBasket.get(wave.basket.id) ?? 0) + rows.length);
+      }
+    }
+    const byBasket = [...perBasket].map(([basket_id, rows]) => ({ basket_id, rows }));
     return {
       date,
       is_today: date === MOCK_TODAY,

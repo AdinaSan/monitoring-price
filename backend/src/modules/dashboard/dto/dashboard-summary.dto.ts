@@ -25,7 +25,10 @@ export const RowProgressSchema = z
       30,
     ),
   })
-  .meta({ id: 'DashboardRowProgress', description: 'Строки по статусам.' });
+  .meta({
+    id: 'DashboardRowProgress',
+    description: 'Строки по статусам — по всем волнам (сборам) недели.',
+  });
 
 export type RowProgress = z.infer<typeof RowProgressSchema>;
 
@@ -43,13 +46,13 @@ export const RegionProgressSchema = z
     progress_percent: progressPercent,
     price_coverage: z.number().nullable().meta({
       description:
-        'Метрика `coverage` справочника по строкам региона (доля 0…1, формат — в `price_coverage` сводки); `null` — не считается.',
+        'Метрика `coverage` справочника по строкам региона во всех волнах недели (доля 0…1, формат — в `price_coverage` сводки); `null` — не считается.',
       example: 0.82,
     }),
   })
   .meta({
     id: 'DashboardRegionProgress',
-    description: 'Ход волны в регионе.',
+    description: 'Ход сбора в регионе — по всем волнам (сборам) недели.',
   });
 
 export const BasketRowsSchema = z
@@ -58,7 +61,10 @@ export const BasketRowsSchema = z
       description: 'Id корзины (см. `wave.waves[].basket`).',
       example: DASHBOARD_EXAMPLE.basketId,
     }),
-    rows: countOf('Строк отмечено в этот день по корзине.', 60),
+    rows: countOf(
+      'Строк отмечено в этот день по корзине, по всем волнам (сборам) недели.',
+      60,
+    ),
   })
   .meta({ id: 'DashboardBasketRows' });
 
@@ -84,7 +90,7 @@ export const CollectionDaySchema = z
 export const CollectionSchema = z
   .object({
     checked_total: countOf(
-      '«Проверено» на карточке: строк, отмеченных оператором за волну.',
+      '«Проверено» на карточке: строк, отмеченных оператором, по всем волнам (сборам) недели.',
       1_340,
     ),
     checked_today: countOf('Из них отмечено сегодня.', 212),
@@ -109,13 +115,15 @@ export const DashboardSummarySchema = z
       description: 'Фильтр региона из запроса; `null` — все свои регионы.',
       example: null,
     }),
-    tasks: WaveStatusCountsSchema,
+    tasks: WaveStatusCountsSchema.describe(
+      'Задания по статусам — по всем волнам (сборам) недели.',
+    ),
     stores: countOf('Маркетов (разных) с заданиями: «из 21 маркета».', 21),
     rows: RowProgressSchema,
     progress_percent: progressPercent,
     price_coverage: MetricValueSchema.nullable().meta({
       description:
-        'Покрытие цен по всем видимым строкам (метрика `coverage` справочника по черновым данным, Q-41); `null` — метрики нет в справочнике.',
+        'Покрытие цен по всем видимым строкам всех волн (сборов) недели (метрика `coverage` справочника по черновым данным, Q-41); `null` — метрики нет в справочнике.',
     }),
     regions: z.array(RegionProgressSchema).meta({
       description: '«Ход волны по регионам» — в порядке справочника регионов.',

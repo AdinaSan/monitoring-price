@@ -28,10 +28,13 @@ const basketRef = (wave: MockWave) => ({
   name: wave.basket.name,
 });
 
-/** Строки матрицы: маркет и его задания по корзинам недели. */
+/** Строки матрицы: маркет и его задания по волнам недели (в порядке колонок). */
 export function buildMatrix(tasks: readonly MockTask[], waves: readonly MockWave[]) {
   const stores = new Map<string, MockTask[]>();
-  for (const task of [...tasks].sort(byStore)) {
+  const column = new Map(waves.map((wave, index) => [wave.id, index]));
+  const byColumn = (a: MockTask, b: MockTask) =>
+    (column.get(a.waveId) ?? 0) - (column.get(b.waveId) ?? 0);
+  for (const task of [...tasks].sort((a, b) => byStore(a, b) || byColumn(a, b))) {
     stores.set(task.store.id, [...(stores.get(task.store.id) ?? []), task]);
   }
   return [...stores.values()].flatMap((own): DashboardMatrixRow[] => {
@@ -42,6 +45,7 @@ export function buildMatrix(tasks: readonly MockTask[], waves: readonly MockWave
         store: first.store,
         region_id: first.regionId,
         cells: own.map((task) => ({
+          wave_id: task.waveId,
           basket_id: waveOf(waves, task).basket.id,
           task_id: task.id,
           status: task.status,
@@ -126,6 +130,8 @@ export function buildAttention(
               basket: basketRef(wave),
               region_id: task.regionId,
               operator: task.operator,
+              wave_id: wave.id,
+              wave_starts_at: new Date(wave.startsAt).toISOString(),
               wave_ends_at: new Date(wave.endsAt).toISOString(),
             },
           ];

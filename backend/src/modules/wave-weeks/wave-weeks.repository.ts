@@ -44,7 +44,7 @@ export class WaveWeeksRepository {
     return row;
   }
 
-  /** Видимые волны недели — по коду корзины. */
+  /** Видимые волны недели — по коду корзины, затем по старту (у корзины их может быть несколько). */
   ofWeek(
     week: { isoYear: number; number: number },
     visibility: WaveVisibility,
@@ -57,7 +57,7 @@ export class WaveWeeksRepository {
           this.visible(visibility),
         ),
       )
-      .orderBy(asc(baskets.code), asc(waves.id));
+      .orderBy(asc(baskets.code), asc(waves.startsAt), asc(waves.id));
   }
 
   async byId(waveId: string): Promise<WeekWave | undefined> {

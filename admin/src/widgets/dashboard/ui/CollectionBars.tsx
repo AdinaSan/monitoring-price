@@ -1,15 +1,15 @@
 import { formatDate } from "@pm/i18n";
 import { cn } from "@pm/ui";
 import { useTranslation } from "react-i18next";
-import type { DashboardCollectionDay, WaveWeek } from "@/shared/api";
+import type { DashboardCollectionDay } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { seriesClass } from "../model/basket-series";
+import { type SeriesBasket, seriesClass } from "../model/basket-series";
 
 const PERCENT = 100;
 
 interface CollectionBarsProps {
   days: readonly DashboardCollectionDay[];
-  baskets: WaveWeek["waves"];
+  baskets: readonly SeriesBasket[];
 }
 
 /** Столбцы «Сбор по дням волны»: стопка по корзинам, будущие дни пустые; высота — доля от самого полного дня. */
@@ -36,7 +36,7 @@ export function CollectionBars({ days, baskets }: CollectionBarsProps) {
               style={{ height: percent(day.total, peak) }}
             >
               {day.by_basket.map((part) => {
-                const index = baskets.findIndex((item) => item.basket.id === part.basket_id);
+                const index = baskets.findIndex((basket) => basket.id === part.basket_id);
                 return (
                   <div
                     key={part.basket_id}

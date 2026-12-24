@@ -113,6 +113,8 @@ export class DashboardAttentionRepository {
         version: tasks.version,
         status: tasks.status,
         regionId: tasks.regionId,
+        waveId: waves.id,
+        waveStartsAt: waves.startsAt,
         waveEndsAt: waves.endsAt,
         hasActiveLock: activeLock.mapWith(Boolean),
         store,
@@ -138,6 +140,12 @@ export class DashboardAttentionRepository {
           ),
         ),
       )
-      .orderBy(asc(chains.name), asc(stores.name), asc(baskets.code));
+      .orderBy(
+        asc(chains.name),
+        asc(stores.name),
+        asc(baskets.code),
+        asc(waves.startsAt),
+        asc(tasks.id),
+      );
   }
 }

@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { HttpStatus } from '@nestjs/common';
+import { eq } from 'drizzle-orm';
 import request from 'supertest';
 import { MarketStatus, RowWarning } from '../src/common/enums';
 import { ErrorCode } from '../src/common/errors/error-code.enum';
+import { tasks, waves } from '../src/database/schema';
 import { DashboardAttentionSchema } from '../src/modules/dashboard/dto/dashboard-attention.dto';
 import { DashboardLiveSchema } from '../src/modules/dashboard/dto/dashboard-live.dto';
 import { DashboardMatrixSchema } from '../src/modules/dashboard/dto/dashboard-matrix.dto';
@@ -168,6 +170,7 @@ describe('Dashboard (BE-5.09, e2e, PGlite)', () => {
     ]);
     expect(matrix.items[1]?.cells).toEqual([
       {
+        wave_id: fx.task.waveId,
         basket_id: basketId,
         task_id: fx.task.id,
         status: MarketStatus.InProgress,
@@ -252,5 +255,76 @@ describe('Dashboard (BE-5.09, e2e, PGlite)', () => {
     await manager
       .get(`/dashboard/live?region_id=${ctx.fixtures.regions.samarkand}`)
       .expect(HttpStatus.FORBIDDEN);
+  });
+
+  // Последним: добавляет вторую волну корзины в ту же неделю и меняет общие данные.
+  it('keeps two waves of one basket in the same week apart', async () => {
+    const { db } = ctx.database;
+    const [first] = await db
+      .select()
+      .from(waves)
+      .where(eq(waves.id, fx.task.waveId));
+    const [firstTask] = await db
+      .select()
+      .from(tasks)
+      .where(eq(tasks.id, fx.task.id));
+    if (!first || !firstTask) throw new Error('Fixture wave or task missing');
+    const startsAt = new Date('2026-12-16T19:00:00Z');
+    const [second] = await db
+      .insert(waves)
+      .values({
+        basketId: first.basketId,
+        basketVersionId: first.basketVersionId,
+        isoYear: first.isoYear,
+        number: first.number,
+        startsAt,
+        endsAt: new Date('2026-12-18T19:00:00Z'),
+        weightsFrozenAt: startsAt,
+      })
+      .returning();
+    if (!second) throw new Error('Wave was not inserted');
+    const [secondTask] = await db
+      .insert(tasks)
+      .values({
+        waveId: second.id,
+        storeId: firstTask.storeId,
+        regionId: firstTask.regionId,
+        status: MarketStatus.Rework,
+      })
+      .returning();
+    if (!secondTask) throw new Error('Task was not inserted');
+
+    const matrix = DashboardMatrixSchema.parse(
+      (await superadmin.get('/dashboard/matrix').expect(HttpStatus.OK)).body,
+    );
+    expect(matrix.wave?.waves.map((wave) => wave.id)).toEqual([
+      first.id,
+      second.id,
+    ]);
+    const row = matrix.items.find(
+      (item) => item.store.id === firstTask.storeId,
+    );
+    expect(
+      row?.cells.map((cell) => [cell.wave_id, cell.task_id, cell.status]),
+    ).toEqual([
+      [first.id, fx.task.id, MarketStatus.InProgress],
+      [second.id, secondTask.id, MarketStatus.Rework],
+    ]);
+
+    const attention = DashboardAttentionSchema.parse(
+      (await superadmin.get('/dashboard/attention').expect(HttpStatus.OK)).body,
+    );
+    const own = attention.markets.items.filter(
+      (item) => item.store.id === firstTask.storeId,
+    );
+    expect(
+      own.map((item) => [item.task_id, item.wave_id, item.wave_starts_at]),
+    ).toEqual(
+      expect.arrayContaining([
+        [fx.task.id, first.id, first.startsAt.toISOString()],
+        [secondTask.id, second.id, startsAt.toISOString()],
+      ]),
+    );
+    expect(own).toHaveLength(2);
   });
 });

@@ -35,17 +35,26 @@ export class DashboardMarketsRepository {
         status: tasks.status,
         regionId: tasks.regionId,
         basketId: waves.basketId,
+        waveId: waves.id,
         operatorId: tasks.operatorId,
         operatorName: users.fullName,
         store,
       })
       .from(tasks)
       .innerJoin(waves, eq(waves.id, tasks.waveId))
+      .innerJoin(baskets, eq(baskets.id, waves.basketId))
       .innerJoin(stores, eq(stores.id, tasks.storeId))
       .innerJoin(chains, eq(chains.id, stores.chainId))
       .leftJoin(users, eq(users.id, tasks.operatorId))
       .where(visibleTasksOf(waveIds, visibility))
-      .orderBy(asc(chains.name), asc(stores.name), asc(stores.id));
+      .orderBy(
+        asc(chains.name),
+        asc(stores.name),
+        asc(stores.id),
+        asc(baskets.code),
+        asc(waves.startsAt),
+        asc(waves.id),
+      );
   }
 
   /** Строк в задании и сколько отмечено — одним запросом на все задания. */

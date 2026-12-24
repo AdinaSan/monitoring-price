@@ -132,6 +132,16 @@ export const AttentionMarketSchema = z
     operator: PersonRefSchema.nullable().meta({
       description: 'Назначенный оператор; `null` — свободный маркет.',
     }),
+    wave_id: z.uuid().meta({
+      description:
+        'Волна задания. У корзины в одной неделе может быть несколько волн, поэтому один маркет с одной корзиной может встретиться в списке дважды.',
+      example: DASHBOARD_EXAMPLE.waveId,
+    }),
+    wave_starts_at: z.iso.datetime({ offset: true }).meta({
+      description:
+        'Старт волны: вместе с `wave_ends_at` — период сбора, по нему различают волны одной корзины.',
+      example: '2026-12-13T19:00:00.000Z',
+    }),
     wave_ends_at: z.iso.datetime({ offset: true }).meta({
       description: 'Срок сбора волны.',
       example: '2026-12-16T19:00:00.000Z',

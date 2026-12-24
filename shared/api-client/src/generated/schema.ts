@@ -4594,13 +4594,13 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Создать волну сейчас
-         * @description Создать волну корзины сейчас, вне расписания — для демонстрации и аварийных случаев.
+         * Запустить сбор сейчас
+         * @description Запустить сбор по корзине сейчас, вне расписания: в любой день, в том числе когда другой сбор этой корзины ещё идёт (Q-61).
          *
          *     - Кто вызывает: суперадмин (`settings.manage`).
-         *     - Старт — текущий момент, номер — текущая ISO-неделя, срок — `end_date` включительно; не передан — `collection_days` расписания (нет расписания — параметр `collection_days_week`) суток от сегодняшнего дня (до 00:00).
+         *     - Старт — текущий момент, неделя старта — текущая ISO-неделя (признак для отчётов), срок — `end_date` включительно; не передан — `collection_days` расписания (нет расписания — параметр `collection_days_week`) суток от сегодняшнего дня (до 00:00).
          *     - Те же правила, что у планировщика: активная версия обязательна (409 `BASKET_NO_ACTIVE_VERSION`), корзина не в архиве (409 `BASKET_ARCHIVED`), без единого задания волна не создаётся (409 `BASKET_NOTHING_TO_COLLECT`).
-         *     - **Идемпотентно**: волна корзины на ISO-неделю одна; если она уже есть — возвращается она с `created = false`. Для `two_weeks` ручная волна становится новым якорем цикла.
+         *     - Каждый вызов создаёт новый сбор. Повтор в течение 10 секунд (двойное нажатие, ретрай) возвращает уже созданный с `created = false`. Для расписания по дню недели `two_weeks` ручной сбор становится новым якорем цикла.
          *     - Побочные эффекты: волна, `wave_competitors`, задания с операторами (закреплённый за маркетом, иначе один из операторов корзины), строки `not_marked`; аудит (`waves`, `generate`, `trigger = manual`).
          */
         post: operations["basketWavesGenerate"];
@@ -6327,7 +6327,7 @@ export interface components {
             /** @description «Маркеты за волну»: назначенные оператору, собранные им или взятые им хотя бы раз — по сети и маркету. */
             items: components["schemas"]["OperatorMarket"][];
         };
-        /** @description Выбранная волна (Q-07): у каждой корзины своя волна, в интерфейсе они группируются по ISO-неделе старта. */
+        /** @description Выбранная неделя (Q-07): волны корзин (у корзины их может быть несколько) группируются по ISO-неделе старта. */
         WaveWeek: {
             /**
              * @description ISO-год недели старта (на стыке лет показывается рядом с номером).
@@ -6351,10 +6351,10 @@ export interface components {
              * @example 2026-12-16T19:00:00.000Z
              */
             ends_at: string | null;
-            /** @description Волны корзин этой недели, которые видит пользователь (по коду корзины). С `wave_id` — одна волна. */
+            /** @description Волны корзин этой недели, которые видит пользователь (по коду корзины, затем по старту; у одной корзины их может быть несколько). С `wave_id` — одна волна. */
             waves: components["schemas"]["WeekWave"][];
         };
-        /** @description Волна одной корзины в выбранной неделе. */
+        /** @description Одна волна корзины в выбранной неделе. */
         WeekWave: {
             /**
              * Format: uuid
@@ -7443,7 +7443,7 @@ export interface components {
              * @example KVI
              */
             name: string;
-            /** @description Текущая волна корзины — последняя по старту (активная, а если её нет — последняя закрытая); `null` — у корзины ещё не было волн. */
+            /** @description Текущая волна корзины для этого маркета. У корзины может быть несколько волн одновременно: берётся идущая (`active`) волна, в которой у маркета есть задание (из таких — самая поздняя по старту); если такой нет — последняя по старту волна корзины. `null` — у корзины ещё не было волн. */
             current_wave: components["schemas"]["BoundBasketWave"] | null;
         };
         /** @description Волна корзины и состояние маркета в ней. */
@@ -11924,6 +11924,7 @@ export interface components {
              * @example null
              */
             region_id: string | null;
+            /** @description Задания по статусам — по всем волнам (сборам) недели. */
             tasks: components["schemas"]["WaveStatusCounts"];
             /**
              * @description Маркетов (разных) с заданиями: «из 21 маркета».
@@ -11936,7 +11937,7 @@ export interface components {
              * @example 75
              */
             progress_percent: number | null;
-            /** @description Покрытие цен по всем видимым строкам (метрика `coverage` справочника по черновым данным, Q-41); `null` — метрики нет в справочнике. */
+            /** @description Покрытие цен по всем видимым строкам всех волн (сборов) недели (метрика `coverage` справочника по черновым данным, Q-41); `null` — метрики нет в справочнике. */
             price_coverage: components["schemas"]["DashboardMetricValue"] | null;
             /** @description «Ход волны по регионам» — в порядке справочника регионов. */
             regions: components["schemas"]["DashboardRegionProgress"][];
@@ -11980,7 +11981,7 @@ export interface components {
              */
             not_collected: number;
         };
-        /** @description Строки по статусам. */
+        /** @description Строки по статусам — по всем волнам (сборам) недели. */
         DashboardRowProgress: {
             /**
              * @description Строк (SKU × маркет) в заданиях.
@@ -12048,7 +12049,7 @@ export interface components {
              */
             value: number | null;
         };
-        /** @description Ход волны в регионе. */
+        /** @description Ход сбора в регионе — по всем волнам (сборам) недели. */
         DashboardRegionProgress: {
             region: components["schemas"]["Region"];
             tasks: components["schemas"]["WaveStatusCounts"];
@@ -12064,7 +12065,7 @@ export interface components {
              */
             progress_percent: number | null;
             /**
-             * @description Метрика `coverage` справочника по строкам региона (доля 0…1, формат — в `price_coverage` сводки); `null` — не считается.
+             * @description Метрика `coverage` справочника по строкам региона во всех волнах недели (доля 0…1, формат — в `price_coverage` сводки); `null` — не считается.
              * @example 0.82
              */
             price_coverage: number | null;
@@ -12072,7 +12073,7 @@ export interface components {
         /** @description «Сбор по дням волны»: строка считается в дне своей последней отметки оператором (`entered_at`). */
         DashboardCollection: {
             /**
-             * @description «Проверено» на карточке: строк, отмеченных оператором за волну.
+             * @description «Проверено» на карточке: строк, отмеченных оператором, по всем волнам (сборам) недели.
              * @example 1340
              */
             checked_total: number;
@@ -12118,14 +12119,14 @@ export interface components {
              */
             basket_id: string;
             /**
-             * @description Строк отмечено в этот день по корзине.
+             * @description Строк отмечено в этот день по корзине, по всем волнам (сборам) недели.
              * @example 60
              */
             rows: number;
         };
-        /** @description «Матрица покрытия»: маркеты × корзины со статусом маркета в волне. */
+        /** @description «Матрица покрытия»: маркеты × волны корзин недели со статусом маркета в волне. */
         DashboardMatrix: {
-            /** @description Выбранная волна; колонки — `wave.waves[].basket`. `null` — волн нет. */
+            /** @description Выбранная неделя; колонки — `wave.waves[]`, по одной на волну (по коду корзины, затем по старту). `null` — волн нет. */
             wave: components["schemas"]["WaveWeek"] | null;
             /** @description Маркеты по сети и названию. */
             items: components["schemas"]["DashboardMatrixRow"][];
@@ -12139,14 +12140,20 @@ export interface components {
              * @example 0194a1b2-0000-7000-8000-000000000001
              */
             region_id: string;
-            /** @description Ячейки по корзинам, где у маркета есть задание; корзины без задания у маркета опущены («—»). */
+            /** @description Ячейки по волнам, где у маркета есть задание (по коду корзины, затем по старту волны); волны без задания у маркета опущены («—»). */
             cells: components["schemas"]["DashboardMatrixCell"][];
         };
         /** @description Ячейка матрицы. */
         DashboardMatrixCell: {
             /**
              * Format: uuid
-             * @description Колонка: корзина из `wave.waves[].basket`.
+             * @description Колонка матрицы: волна из `wave.waves[].id`. У корзины в неделе может быть несколько волн, поэтому ячейку ищут по волне, а не по корзине.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * Format: uuid
+             * @description Корзина волны (`wave.waves[].basket`).
              * @example 019a8d2e-4c10-7f00-8000-0000000000b1
              */
             basket_id: string;
@@ -12355,6 +12362,18 @@ export interface components {
             region_id: string;
             /** @description Назначенный оператор; `null` — свободный маркет. */
             operator: components["schemas"]["DashboardPersonRef"] | null;
+            /**
+             * Format: uuid
+             * @description Волна задания. У корзины в одной неделе может быть несколько волн, поэтому один маркет с одной корзиной может встретиться в списке дважды.
+             * @example 019a8d2e-4c10-7f00-8000-000000000051
+             */
+            wave_id: string;
+            /**
+             * Format: date-time
+             * @description Старт волны: вместе с `wave_ends_at` — период сбора, по нему различают волны одной корзины.
+             * @example 2026-12-13T19:00:00.000Z
+             */
+            wave_starts_at: string;
             /**
              * Format: date-time
              * @description Срок сбора волны.
@@ -15512,7 +15531,7 @@ export interface components {
         /** @description Результат ручного создания волны. */
         GenerateWaveResult: {
             /**
-             * @description `true` — волна создана сейчас; `false` — волна этой ISO-недели у корзины уже была, возвращена она (повтор безопасен).
+             * @description `true` — сбор создан сейчас; `false` — это повтор запроса в течение 10 секунд, возвращён уже созданный сбор.
              * @example true
              */
             created: boolean;
@@ -38588,7 +38607,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Волна этой недели (созданная сейчас или уже существовавшая). */
+            /** @description Новый сбор (или уже созданный, если запрос повторён). */
             200: {
                 headers: {
                     [name: string]: unknown;

@@ -10,8 +10,13 @@ import {
 
 export const MatrixCellSchema = z
   .object({
+    wave_id: z.uuid().meta({
+      description:
+        'Колонка матрицы: волна из `wave.waves[].id`. У корзины в неделе может быть несколько волн, поэтому ячейку ищут по волне, а не по корзине.',
+      example: DASHBOARD_EXAMPLE.waveId,
+    }),
     basket_id: z.uuid().meta({
-      description: 'Колонка: корзина из `wave.waves[].basket`.',
+      description: 'Корзина волны (`wave.waves[].basket`).',
       example: DASHBOARD_EXAMPLE.basketId,
     }),
     task_id: z.uuid().meta({
@@ -41,7 +46,7 @@ export const MatrixRowSchema = z
     }),
     cells: z.array(MatrixCellSchema).meta({
       description:
-        'Ячейки по корзинам, где у маркета есть задание; корзины без задания у маркета опущены («—»).',
+        'Ячейки по волнам, где у маркета есть задание (по коду корзины, затем по старту волны); волны без задания у маркета опущены («—»).',
     }),
   })
   .meta({ id: 'DashboardMatrixRow', description: 'Строка матрицы — маркет.' });
@@ -50,7 +55,7 @@ export const DashboardMatrixSchema = z
   .object({
     wave: WaveWeekSchema.nullable().meta({
       description:
-        'Выбранная волна; колонки — `wave.waves[].basket`. `null` — волн нет.',
+        'Выбранная неделя; колонки — `wave.waves[]`, по одной на волну (по коду корзины, затем по старту). `null` — волн нет.',
     }),
     items: z.array(MatrixRowSchema).meta({
       description: 'Маркеты по сети и названию.',
@@ -59,7 +64,7 @@ export const DashboardMatrixSchema = z
   .meta({
     id: 'DashboardMatrix',
     description:
-      '«Матрица покрытия»: маркеты × корзины со статусом маркета в волне.',
+      '«Матрица покрытия»: маркеты × волны корзин недели со статусом маркета в волне.',
   });
 
 export type DashboardMatrix = z.infer<typeof DashboardMatrixSchema>;

@@ -10,6 +10,7 @@ export const DASHBOARD_EXAMPLE = {
   operatorId: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5a6b',
   rowId: '0194a1b2-7c3d-7e8f-9a0b-1c2d3e4f5d30',
   regionId: '0194a1b2-0000-7000-8000-000000000001',
+  waveId: '019a8d2e-4c10-7f00-8000-000000000051',
 } as const;
 
 export const StoreRefSchema = z

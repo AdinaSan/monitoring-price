@@ -105,6 +105,8 @@ export class DashboardAttentionService {
           basket: market.basket,
           region_id: market.regionId,
           operator: person(market.operatorId, market.operatorName),
+          wave_id: market.waveId,
+          wave_starts_at: market.waveStartsAt.toISOString(),
           wave_ends_at: market.waveEndsAt.toISOString(),
         })),
       },

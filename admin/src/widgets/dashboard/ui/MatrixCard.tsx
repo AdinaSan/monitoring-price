@@ -14,16 +14,16 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { TASK_TAG, useDashboardMatrix } from "@/entities/dashboard";
-import type { DashboardMatrixRow, DashboardQuery, WaveWeek } from "@/shared/api";
+import type { DashboardMatrixRow, DashboardQuery } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
+import { useLocale } from "@/shared/i18n";
 import { QueryErrorState, RowsSkeleton } from "@/shared/ui";
+import { type WaveColumn, waveColumns } from "../model/wave-columns";
 
-type Basket = WaveWeek["waves"][number]["basket"];
-
-/** Статус задания как ссылка в «Проверку»; нет задания «маркет × корзина» — тире. */
-function MatrixCell({ row, basket }: { row: DashboardMatrixRow; basket: Basket }) {
+/** Статус задания как ссылка в «Проверку»; нет задания «маркет × волна» — тире. */
+function MatrixCell({ row, column }: { row: DashboardMatrixRow; column: WaveColumn }) {
   const { t } = useTranslation();
-  const cell = row.cells.find((item) => item.basket_id === basket.id);
+  const cell = row.cells.find((item) => item.wave_id === column.id);
   if (!cell) return <span className="text-text-tertiary">—</span>;
   const status = t(`market_status.${cell.status}`);
   return (
@@ -31,7 +31,7 @@ function MatrixCell({ row, basket }: { row: DashboardMatrixRow; basket: Basket }
       to={ROUTES.review}
       aria-label={t("dashboard_screen.matrix_cell", {
         store: row.store.name,
-        basket: basket.code,
+        basket: column.label,
         status,
       })}
       className="inline-flex min-h-tap items-center no-underline focus-visible:focus-ring"
@@ -43,12 +43,13 @@ function MatrixCell({ row, basket }: { row: DashboardMatrixRow; basket: Basket }
 
 const storeTitle = (row: DashboardMatrixRow) => `${row.store.chain_name} · ${row.store.name}`;
 
-/** «Матрица покрытия» (Main): маркеты × корзины недели; на телефоне — карточка на маркет. */
+/** «Матрица покрытия» (Main): маркеты × волны корзин недели; на телефоне — карточка на маркет. */
 export function MatrixCard({ query, className }: { query: DashboardQuery; className?: string }) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
+  const { locale } = useLocale();
   const { data, error, isPending, refetch } = useDashboardMatrix(query);
-  const baskets = data?.wave?.waves.map((item) => item.basket) ?? [];
+  const columns = waveColumns(data?.wave?.waves ?? [], locale);
 
   let body;
   if (isPending) body = <RowsSkeleton />;
@@ -62,10 +63,10 @@ export function MatrixCard({ query, className }: { query: DashboardQuery; classN
           <li key={row.store.id} className="flex flex-col gap-1 rounded-field bg-surface-2 p-3">
             <span className="text-body-strong">{storeTitle(row)}</span>
             <ul className="flex flex-col">
-              {baskets.map((basket) => (
-                <li key={basket.id} className="flex items-center justify-between gap-3">
-                  <span className="text-label text-text-secondary">{basket.code}</span>
-                  <MatrixCell row={row} basket={basket} />
+              {columns.map((column) => (
+                <li key={column.id} className="flex items-center justify-between gap-3">
+                  <span className="text-label text-text-secondary">{column.label}</span>
+                  <MatrixCell row={row} column={column} />
                 </li>
               ))}
             </ul>
@@ -80,8 +81,8 @@ export function MatrixCard({ query, className }: { query: DashboardQuery; classN
           <TableHeader>
             <TableRow>
               <TableHead>{t("dashboard_screen.matrix_store")}</TableHead>
-              {baskets.map((basket) => (
-                <TableHead key={basket.id}>{basket.code}</TableHead>
+              {columns.map((column) => (
+                <TableHead key={column.id}>{column.label}</TableHead>
               ))}
             </TableRow>
           </TableHeader>
@@ -89,9 +90,9 @@ export function MatrixCard({ query, className }: { query: DashboardQuery; classN
             {data.items.map((row) => (
               <TableRow key={row.store.id}>
                 <TableCell className="text-body-strong">{storeTitle(row)}</TableCell>
-                {baskets.map((basket) => (
-                  <TableCell key={basket.id}>
-                    <MatrixCell row={row} basket={basket} />
+                {columns.map((column) => (
+                  <TableCell key={column.id}>
+                    <MatrixCell row={row} column={column} />
                   </TableCell>
                 ))}
               </TableRow>

@@ -92,9 +92,15 @@ export function wavesOfWeek(
   week: WeekKey,
 ): MockWave[] {
   const ids = new Set(tasks.map((task) => task.waveId));
-  return world.waves.filter(
-    (wave) => ids.has(wave.id) && wave.isoYear === week.isoYear && wave.number === week.number,
-  );
+  return world.waves
+    .filter(
+      (wave) => ids.has(wave.id) && wave.isoYear === week.isoYear && wave.number === week.number,
+    )
+    .sort(
+      (a, b) =>
+        a.basket.code.localeCompare(b.basket.code) ||
+        Date.parse(a.startsAt) - Date.parse(b.startsAt),
+    );
 }
 
 /** `WaveWeek`: границы недели — от самого раннего старта до самого позднего срока. */

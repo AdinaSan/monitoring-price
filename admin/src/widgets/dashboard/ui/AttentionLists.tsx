@@ -9,6 +9,7 @@ import type {
 } from "@/shared/api";
 import { ROUTES } from "@/shared/config/routes";
 import { useLocale } from "@/shared/i18n";
+import { wavePeriod } from "@/shared/lib/format-values";
 
 /** Вид тега причины, по которой маркет требует внимания. */
 const KIND_TAG: Readonly<Record<AttentionMarketKind, StatusTagStatus>> = {
@@ -29,9 +30,10 @@ function ReviewLink() {
   );
 }
 
-/** Маркеты, требующие решения: сеть · маркет, корзина и оператор, причины тегами (Q-53). */
+/** Маркеты, требующие решения: сеть · маркет, корзина с периодом сбора и оператор, причины тегами (Q-53). */
 export function AttentionMarkets({ items }: { items: readonly DashboardAttentionMarket[] }) {
   const { t } = useTranslation();
+  const { locale } = useLocale();
   return (
     <GroupList variant="outline">
       {items.map((market) => (
@@ -45,6 +47,7 @@ export function AttentionMarkets({ items }: { items: readonly DashboardAttention
             </span>
             <span className="text-label text-text-secondary">
               {market.basket.code}
+              {` · ${wavePeriod(market.wave_starts_at, market.wave_ends_at, locale)}`}
               {market.operator ? ` · ${market.operator.full_name}` : ""}
             </span>
             <span className="flex flex-wrap gap-1.5">

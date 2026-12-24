@@ -59,6 +59,7 @@ export class DashboardMarketsService {
       };
       const rows = counts.get(task.taskId) ?? NO_ROWS;
       row.cells.push({
+        wave_id: task.waveId,
         basket_id: task.basketId,
         task_id: task.taskId,
         status: task.status,

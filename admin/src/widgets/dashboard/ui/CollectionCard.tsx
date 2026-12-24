@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { DashboardSummary } from "@/shared/api";
 import { useLocale } from "@/shared/i18n";
-import { seriesClass } from "../model/basket-series";
+import { seriesBaskets, seriesClass } from "../model/basket-series";
 import { CollectionBars } from "./CollectionBars";
 import { StatusBreakdown } from "./StatusBreakdown";
 
@@ -29,7 +29,7 @@ export function CollectionCard({ summary, className }: CollectionCardProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const [view, setView] = useState<CollectionView>("days");
-  const baskets = summary.wave?.waves ?? [];
+  const baskets = seriesBaskets(summary.wave?.waves ?? []);
   const { collection } = summary;
 
   return (
@@ -53,10 +53,10 @@ export function CollectionCard({ summary, className }: CollectionCardProps) {
         />
         <Kpi value={formatNumber(collection.checked_today, locale)} label={t("dashboard.today")} />
         <ul className="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-label">
-          {baskets.map((item, index) => (
-            <li key={item.id} className="flex items-center gap-2">
+          {baskets.map((basket, index) => (
+            <li key={basket.id} className="flex items-center gap-2">
               <i aria-hidden className={cn("size-3 rounded-tag", seriesClass(index))} />
-              {item.basket.code}
+              {basket.code}
             </li>
           ))}
         </ul>

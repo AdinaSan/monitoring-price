@@ -113,7 +113,7 @@ export const WeekWaveSchema = z
   })
   .meta({
     id: 'WeekWave',
-    description: 'Волна одной корзины в выбранной неделе.',
+    description: 'Одна волна корзины в выбранной неделе.',
   });
 
 export const WaveWeekSchema = z
@@ -137,13 +137,13 @@ export const WaveWeekSchema = z
     }),
     waves: z.array(WeekWaveSchema).meta({
       description:
-        'Волны корзин этой недели, которые видит пользователь (по коду корзины). С `wave_id` — одна волна.',
+        'Волны корзин этой недели, которые видит пользователь (по коду корзины, затем по старту; у одной корзины их может быть несколько). С `wave_id` — одна волна.',
     }),
   })
   .meta({
     id: 'WaveWeek',
     description:
-      'Выбранная волна (Q-07): у каждой корзины своя волна, в интерфейсе они группируются по ISO-неделе старта.',
+      'Выбранная неделя (Q-07): волны корзин (у корзины их может быть несколько) группируются по ISO-неделе старта.',
   });
 
 export type WaveWeekDto = z.infer<typeof WaveWeekSchema>;
