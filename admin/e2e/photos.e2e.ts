@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { pick } from "./support/pick";
 import { ACCOUNTS, signIn } from "./support/session";
 
 test.describe("Фото (AD-5.07)", () => {
@@ -16,11 +17,28 @@ test.describe("Фото (AD-5.07)", () => {
     await expect(viewer).toBeHidden();
   });
 
-  test("«По SKU»: подсказка, затем коллаж по ссылке с SKU", async ({ page }) => {
+  test("фильтры: маркет ждёт сбора, оператор из «Фильтров» виден меткой", async ({
+    page,
+    isMobile,
+  }) => {
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    await page.goto("/photos");
+    await expect(page.getByText(t("photos_screen.filter_store_blocked"))).toBeVisible();
+    await page.getByRole("button", { name: t("filters.open"), exact: true }).click();
+    await pick(page, t("photos_screen.filter_operator"), "Тимур Каюмов");
+    if (isMobile) await page.getByRole("button", { name: t("filters.done"), exact: true }).click();
+    await expect(page).toHaveURL(/operator=/);
+    await page.getByRole("button", { name: t("filters.remove", { name: "Тимур Каюмов" }) }).click();
+    await expect(page).not.toHaveURL(/operator=/);
+  });
+
+  test("«Один товар»: подсказка, выбор товара, фото рядом", async ({ page }) => {
     const t = await signIn(page, ACCOUNTS.superadmin);
     await page.goto("/photos");
     await page.getByRole("radio", { name: t("photos_screen.view_sku") }).click();
     await expect(page.getByText(t("photos_screen.sku_pick_text"))).toBeVisible();
+    await pick(page, t("photos_screen.filter_sku"), "Кефир 2,5% 900 мл");
+    await expect(page.getByRole("heading", { name: "Кефир 2,5% 900 мл" })).toBeVisible();
   });
 
   test("из просмотра фото — в профиль оператора и в карточку товара", async ({ page }) => {

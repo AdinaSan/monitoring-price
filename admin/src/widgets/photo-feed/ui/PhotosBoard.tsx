@@ -27,14 +27,14 @@ function FeedView({ filters }: { filters: ReturnType<typeof usePhotoFilters> }) 
 
 /**
  * «Фото» (Photos и PhotosSku, AD-5.07): вид «Все фото» — лента с фильтрами и просмотром во весь экран;
- * вид «По SKU» — коллаж одного SKU по маркетам волны. Вид и фильтры хранятся в адресе, регион — в шапке.
+ * вид «Один товар» — коллаж одного SKU по маркетам волны. Вид и фильтры хранятся в адресе, регион — в шапке.
  */
 export function PhotosBoard() {
   const { t } = useTranslation();
   const filters = usePhotoFilters();
   const waves = useReviewWaves();
   const { view, values, regionId } = filters;
-  /** В виде «По SKU» волна обязательна: без выбора берём самую свежую. */
+  /** В виде «Один товар» волна обязательна: без выбора берём самую свежую. */
   const waveId = values.wave || (view === "sku" ? (waves.data?.items[0]?.id ?? "") : "");
 
   const viewOptions = PHOTO_VIEWS.map((value) => ({
