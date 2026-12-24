@@ -1,8 +1,8 @@
-import { Banner, Button, Field, Input, StatusTag, toast } from "@pm/ui";
+import { Banner, Button, Field, Input, toast } from "@pm/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SkuLink } from "@/entities/link";
-import { useAcceptRow } from "@/entities/review";
+import { hasRemark, useAcceptRow } from "@/entities/review";
 import { reviewErrorText } from "@/features/review-actions";
 import type { ReviewRow } from "@/shared/api";
 import { useLocale } from "@/shared/i18n/use-locale";
@@ -17,6 +17,8 @@ export interface RemarkCardProps {
   onReturn: (row: ReviewRow) => void;
   onOpen: (rowId: string) => void;
   onPhotos: OpenRowPhotos;
+  /** Решение уже принято, карточку открыли, чтобы его изменить: «Отмена» закрывает её. */
+  onCancel?: () => void;
 }
 
 /** «12 500» → 12500; пусто или не целое положительное — null. */
@@ -27,9 +29,17 @@ function parsePrice(text: string): number | null {
 
 /**
  * Строка с замечанием системы (макет «Проверка»): причина словами, цена конкурента рядом с прошлой
- * и нашей, фото ценника и три действия — цена верная, исправить цену, вернуть оператору.
+ * и нашей, фото ценника и три действия — цена верная, исправить цену, вернуть оператору. У решённой
+ * строки остаются действия, которые меняют решение.
  */
-export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: RemarkCardProps) {
+export function RemarkCard({
+  row,
+  editable,
+  onReturn,
+  onOpen,
+  onPhotos,
+  onCancel,
+}: RemarkCardProps) {
   const { t } = useTranslation();
   const { locale } = useLocale();
   const format = useRowFormat();
@@ -38,7 +48,8 @@ export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: Remark
   const [fixing, setFixing] = useState(false);
   const [price, setPrice] = useState("");
   const corrected = parsePrice(price);
-  const resolved = row.status === "office_checked";
+  const canAccept = row.status !== "office_checked";
+  const canReturn = row.status !== "rework";
 
   const doAccept = (shelf: number | null) =>
     accept.mutate(
@@ -70,22 +81,19 @@ export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: Remark
       aria-label={row.sku.name}
       className="flex flex-col gap-3 rounded-card border border-border bg-surface-1 p-4"
     >
-      <div className="flex flex-wrap items-start gap-2">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h4 className="text-item font-bold break-words">
-            <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
-          </h4>
-          <span className="text-label text-text-secondary">SAP {row.sku.code}</span>
-        </div>
-        {resolved ? (
-          <StatusTag status="checked">{t("review_screen.accepted_tag")}</StatusTag>
-        ) : null}
+      <div className="flex min-w-0 flex-col gap-1">
+        <h3 className="text-item font-bold break-words">
+          <SkuLink skuId={row.sku.id}>{row.sku.name}</SkuLink>
+        </h3>
+        <span className="text-label text-text-secondary">SAP {row.sku.code}</span>
       </div>
-      <Banner variant="warning">
-        {reasons(row).map((reason) => (
-          <p key={reason}>{reason}</p>
-        ))}
-      </Banner>
+      {hasRemark(row) ? (
+        <Banner variant="warning">
+          {reasons(row).map((reason) => (
+            <p key={reason}>{reason}</p>
+          ))}
+        </Banner>
+      ) : null}
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <dl className="flex flex-wrap gap-x-8 gap-y-2">
           {facts.map(([label, value], index) => (
@@ -107,7 +115,7 @@ export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: Remark
           {row.comment}
         </p>
       ) : null}
-      {editable && !resolved && fixing ? (
+      {editable && fixing ? (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
           <Field label={t("review_screen.fix_price_label")} className="sm:w-48">
             <Input
@@ -133,17 +141,26 @@ export function RemarkCard({ row, editable, onReturn, onOpen, onPhotos }: Remark
         </div>
       ) : null}
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        {editable && !resolved && !fixing ? (
+        {editable && !fixing ? (
           <>
-            <Button variant="secondary" loading={accept.isPending} onClick={() => doAccept(null)}>
-              {t("review_screen.price_ok")}
-            </Button>
+            {canAccept ? (
+              <Button variant="secondary" loading={accept.isPending} onClick={() => doAccept(null)}>
+                {t("review_screen.price_ok")}
+              </Button>
+            ) : null}
             <Button variant="secondary" onClick={() => setFixing(true)}>
               {t("review_screen.fix_price")}
             </Button>
-            <Button variant="ghost" onClick={() => onReturn(row)}>
-              {t("review_screen.return_short")}
-            </Button>
+            {canReturn ? (
+              <Button variant="ghost" onClick={() => onReturn(row)}>
+                {t("review_screen.return_short")}
+              </Button>
+            ) : null}
+            {onCancel ? (
+              <Button variant="ghost" onClick={onCancel}>
+                {t("actions.cancel")}
+              </Button>
+            ) : null}
           </>
         ) : null}
         <Button

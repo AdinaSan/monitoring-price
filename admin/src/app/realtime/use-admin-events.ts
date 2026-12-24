@@ -5,6 +5,7 @@ import { basketKeys } from "@/entities/basket";
 import { dashboardKeys } from "@/entities/dashboard";
 import { operatorKeys } from "@/entities/operator";
 import { photoKeys } from "@/entities/photo";
+import { reviewKeys } from "@/entities/review";
 import { ADMIN_EVENTS_PATH } from "@/shared/api/events";
 import { env } from "@/shared/config/env";
 import {
@@ -15,13 +16,14 @@ import {
   type StreamStatus,
 } from "@/shared/lib/sse";
 
-/** Ключи кэша, которые меняются от событий заданий и строк: задания волн, назначения, волны корзин, дашборд, активность операторов, фото. */
+/** Ключи кэша, которые меняются от событий заданий и строк: задания волн, назначения, волны корзин, дашборд, активность операторов, фото, «Проверка». */
 const LIVE_QUERY_KEYS = [
   assignmentKeys.all,
   basketKeys.all,
   dashboardKeys.all,
   operatorKeys.all,
   photoKeys.all,
+  reviewKeys.all,
 ] as const;
 
 /** В dev-моке SSE нет: поток не запускается. */

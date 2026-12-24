@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstMarketToWork, groupRows, isClean, isOpenRemark, marketGroup } from "./review-groups";
+import { groupRows, isClean, isOpenRemark } from "./review-groups";
 
 const row = (status: Parameters<typeof isClean>[0]["status"], warnings: string[] = []) => ({
   status,
@@ -41,33 +41,5 @@ describe("группы строк «Проверки»", () => {
     expect(isOpenRemark(row("office_checked", ["price_deviation"]))).toBe(false);
     expect(isOpenRemark(row("rework", ["price_deviation"]))).toBe(false);
     expect(isOpenRemark(row("entered"))).toBe(false);
-  });
-});
-
-describe("группы маркетов", () => {
-  const store = (
-    status: Parameters<typeof marketGroup>[0]["status"],
-    sent: string | null = null,
-  ) => ({ status, sent_to_approval_at: sent });
-
-  it("показывает, чей сейчас ход", () => {
-    expect(marketGroup(store("collected"))).toBe("to_review");
-    expect(marketGroup(store("collected", "2026-12-24T10:00:00Z"))).toBe("to_approve");
-    expect(marketGroup(store("in_progress"))).toBe("at_operator");
-    expect(marketGroup(store("rework"))).toBe("at_operator");
-    expect(marketGroup(store("not_started"))).toBe("at_operator");
-    expect(marketGroup(store("approved", "2026-12-24T10:00:00Z"))).toBe("done");
-    expect(marketGroup(store("not_collected"))).toBe("done");
-  });
-
-  it("первый маркет для работы зависит от прав", () => {
-    const stores = [
-      store("in_progress"),
-      store("collected", "2026-12-24T10:00:00Z"),
-      store("collected"),
-    ];
-    expect(firstMarketToWork(stores, { edit: true, approve: true })).toBe(stores[2]);
-    expect(firstMarketToWork(stores, { edit: false, approve: true })).toBe(stores[1]);
-    expect(firstMarketToWork(stores, { edit: false, approve: false })).toBeNull();
   });
 });

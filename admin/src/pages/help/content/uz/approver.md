@@ -2,9 +2,9 @@
 
 Tasdiqlovçi dökonga yakuniy «Tasdiqlandi» holatini qöyadi: şundan keyingina maʼlumotlar rasmiy eksport va PI'ga tuşadi. U qatorlarni tuzatmaydi va qaytarmaydi — izohlarni menejerga beradi.
 
-1. [Tekşiruv](/review)ni oçing, yiğişni va «Tasdiqni kutmoqda» guruhidagi dökonni tanlang. Kompyuterda işi bor dökon özi oçiladi.
-2. Qatorlarni körib çiqing: izohlar, narxlar, rasmlar. Özgarişlar tarixini köriş uçun qatorni bosing. Dökonni kim yuborgani yuqorida yozilgan.
-3. «Tasdiqlaş»ni bosing. Şundan keyin narxlar indeks va eksportga kiradi.
+1. [Tekşiruv](/review)ni oçing, yiğişni va «Tasdiqni kutmoqda» guruhidagi dökonni tanlang. Kompyuterda işi bor dökon özi oçiladi — birdaniga «Yakun» qadamida.
+2. «Izohlar» va «Izohsiz» qadamlarini körib çiqing: menejer nima qaror qilgani, narxlar, rasmlar. Özgarişlar tarixini köriş uçun tovarni bosing. Tekşiruvni kim yakunlagani «Yakun» qadamida yozilgan.
+3. «Yakun» qadamida «Dökonni tasdiqlaş»ni bosing. Şundan keyin narxlar indekslar va eksportga kiradi, «Keyingi dökon» esa keyingisini oçadi.
 
 Sizda faqat tasdiqlaş huquqi bölsa, [boşqaruv paneli](/)dagi birinçi plitka — «Tasdiqlaşni kutmoqda»; «Oçiş va tasdiqlaş» tugmasi birinçi şunday dökonga olib boradi.
 

@@ -10,10 +10,10 @@ Töliq sinov — bitta savat, bitta dökon, törtta rol — taxminan bir soat ol
 4. Superadmin: haqiqiy poçtali menejer va tasdiqlovçi kiritilgan.
 5. Menejer: operator yaratildi, havola yuborildi. Superadmin uni «Kim tekşiradi»da tanlab, «Işga tuşiriş», keyin «Yiğişni hozir boşlaş»ni bosdi — topşiriqlar paydo böldi.
 6. Operator: havola orqali kirdi, dökonni oldi, «Dolzarb», yangi narx, analog, «Mavjud emas» va rasm kiritdi, ikkita narxni oldingisidan yoki biznikidan keskin farq bilan kiritdi, yiğişni yakunladi.
-7. Menejer: [Tekşiruv](/review)da «Izohsizlarni qabul qiliş»ni bosdi — izohsiz qatorlar qabul qilindi; «Eʼtibor talab qiladi»dagi kartoçkada sabab, narxlar va rasm körinadi; bir qatorni tuzatdi («Narxni tuzatiş»), boşqasini qaytardi («Operatorga qaytariş»).
+7. Menejer: [Tekşiruv](/review)da «Izohlar» qadamida kartoçka sabab, narxlar va rasmni körsatadi; bir narxni tuzatdi («Narxni tuzatiş»), boşqa qatorni qaytardi («Operatorga qaytariş») — kartoçkalar yiğildi; «Izohsiz» qadamida «Hammasini qabul qiliş»ni bosdi; «Yakun» qadamida sonlar mos, tugma örniga operator qatorni tuzatayotgani yozilgan.
 8. Operator: bildirişnoma oldi va qatorni tuzatdi.
-9. Menejer: tuzatişni qabul qildi («Izohsizlarni qabul qiliş» yoki «Narx töğri») va «Tasdiqlaşga yuboriş»ni bosdi; şundan keyin qatorlar özgarmaydi.
-10. Tasdiqlovçi: «Tasdiqni kutmoqda»dan dökonni oçib «Tasdiqlaş»ni bosdi; tekşirgan menejer özi tasdiqlay olmadi.
+9. Menejer: tuzatişni qabul qildi («Hammasini qabul qiliş» yoki «Narx töğri») va «Yakun» qadamida «Tasdiqlaşga yuboriş»ni bosdi; şundan keyin qatorlar özgarmaydi.
+10. Tasdiqlovçi: «Tasdiqni kutmoqda»dan dökonni oçib «Dökonni tasdiqlaş»ni bosdi; tekşirgan menejer özi tasdiqlay olmadi.
 11. Ofis: «Faqat tasdiqlanganlar» eksportida dökon bor, narxlar va rasmlar mos.
 12. Tasdiqlovçi: [Indekslar](/indexes) ekranida raqobatçining rasmiy PIsi paydo böldi, «N tadan M topildi» yiğilgan bilan mos.
 13. Menejer yoki tasdiqlovçi: [boşqaruv paneli](/)da plitkalar va «Hozirgi yiğişlar» kerakli dökon yoki yiğişga olib boradi; «Grafiklar va vidjetlar»ni oçdi → «Sozlaş» → vidjet qöşdi, ölçam va tartibni özgartirdi, olib taşladi, «Tiklaş»; sahifa qayta yuklangandan keyin bölim oçiq qoldi.

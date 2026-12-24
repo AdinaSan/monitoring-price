@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { basketImportPath, basketPath, ROUTES } from "../src/shared/config/routes";
 import { openAnalytics } from "./support/dashboard";
+import { openReviewMarket, REVIEW_MARKET, reviewStep } from "./support/review";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /**
@@ -181,6 +182,27 @@ for (const width of [360, 1280] as const) {
       const title = t(`basket_wizard.title_${part}`);
       await page.getByRole("button", { name: `${t("basket_wizard.edit")}: ${title}` }).click();
       await check(`страница, ${part}`);
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
+for (const width of [360, 1024, 1280] as const) {
+  test(`${String(width)} px: шаги проверки маркета без прокрутки вбок`, async ({ page }) => {
+    desktopOnly();
+    await page.setViewportSize({ width, height: HEIGHT });
+    const t = await signIn(page, ACCOUNTS.superadmin);
+    const problems: string[] = [];
+    for (const market of [REVIEW_MARKET.remarks, REVIEW_MARKET.unfinished]) {
+      await openReviewMarket(page, t, market);
+      for (const step of ["remarks", "clean", "result"] as const) {
+        await reviewStep(page, t, step).click();
+        await page.waitForLoadState("networkidle");
+        const { pageOverflow, offenders } = await overflowOf(page, TOLERANCE_PX);
+        if (pageOverflow > TOLERANCE_PX || offenders.length > 0) {
+          problems.push(`${market}, ${step}: +${String(pageOverflow)}px; ${offenders.join("; ")}`);
+        }
+      }
     }
     expect(problems).toEqual([]);
   });

@@ -7,19 +7,31 @@ export {
   useReviewRows,
   useReviewStores,
   useReviewWaves,
+  useRowCorrections,
   useRowHistory,
   useSendToApproval,
   useThankRow,
 } from "./api/use-review";
 export { isAcceptable, isDeviationAlert, MARKET_TAG, ROW_TAG } from "./model/review-status";
+export { groupRows, hasRemark, isClean, isOpenRemark, type RowGroups } from "./model/review-groups";
 export {
   firstMarketToWork,
-  groupRows,
-  hasRemark,
-  isClean,
-  isOpenRemark,
-  MARKET_GROUPS,
   marketGroup,
+  marketGroups,
+  marketNote,
   type MarketGroup,
-  type RowGroups,
-} from "./model/review-groups";
+  type MarketNote,
+  type ReviewRights,
+} from "./model/market-groups";
+export {
+  firstStep,
+  isEditable,
+  isReviewStep,
+  REVIEW_STEPS,
+  reviewOutcome,
+  stepRows,
+  stepStates,
+  type ReviewOutcome,
+  type ReviewStep,
+  type StepRows,
+} from "./model/review-steps";

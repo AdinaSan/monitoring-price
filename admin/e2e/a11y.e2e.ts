@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { ROUTES } from "../src/shared/config/routes";
 import { openAnalytics } from "./support/dashboard";
+import { openReviewMarket, REVIEW_MARKET, reviewStep } from "./support/review";
 import { ACCOUNTS, signIn } from "./support/session";
 
 /** Разделы админки для проверки доступности (AD-6.03): WCAG 2.2 A/AA через axe-core. */
@@ -90,6 +91,18 @@ test("мастер корзины: каждый шаг без нарушений
     if (step === "where") await page.getByRole("checkbox", { name: /^Сеть А/ }).click();
     await page.waitForLoadState("networkidle");
     expect(await violationsOf(page), step).toEqual([]);
+  }
+});
+
+test("проверка маркета: каждый шаг без нарушений доступности", async ({ page }) => {
+  const t = await signIn(page, ACCOUNTS.superadmin);
+  for (const market of [REVIEW_MARKET.remarks, REVIEW_MARKET.unfinished, REVIEW_MARKET.approved]) {
+    await openReviewMarket(page, t, market);
+    for (const step of ["remarks", "clean", "result"] as const) {
+      await reviewStep(page, t, step).click();
+      await page.waitForLoadState("networkidle");
+      expect(await violationsOf(page), `${market}: ${step}`).toEqual([]);
+    }
   }
 });
 

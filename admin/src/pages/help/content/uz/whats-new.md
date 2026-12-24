@@ -11,7 +11,7 @@ Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 - **Narxlar va sotuvlar bitta faylda** barça savatlar uçun — «Bizning dökonlar»dan.
 - **Vidjetlar tuşunarliroq** — katalogda «Nima uçun» va misol, panelda tanlangan filtrlar va maʼlumot bölmasa sababi.
 - **Superadmin dökonni bir qadamda tasdiqlaydi** — «Dökonni tasdiqlaş», özi tekşirgan bölsa ham.
-- **Yangi «Tekşiruv»** — izohsiz qatorlar bitta «Izohsizlarni qabul qiliş» tugmasi bilan qabul qilinadi. Izohli qatorlar kartoçkalarda körsatiladi: sabab, oldingi va bizning narx.
+- **Qadamma-qadam tekşiruv** — «Izohlar», «Izohsiz», «Yakun». Ekranda bitta iş va bitta asosiy tugma, yonida nima qolgani körinadi. Belgilanmagan tovarlar bitta qatorga yiğilgan, dökonni yuborib bölmasa — sababi yozilgan. Batafsil — [Menejer](/help/manager).
 - **Yangi «Boşqaruv paneli»** — «bugun nima qiliş kerak» uçta plitkasi va joriy yiğişlar borişi. Grafiklar va vidjetlar — yiğiladigan «Grafiklar va vidjetlar» bölimida. Havolalar kerakli dökonni oçadi.
 - **Endi bu «yiğiş» deyiladi.** Yiğiş savat va sanalar bilan nomlanadi («KVI · 28–30-dekabr»). Savatda bir neçta yiğiş bölişi mumkin, yangisini istalgan kuni boşlaş mumkin. Hafta raqami faqat Excel va hisobotlarda qoldi.
 - **Savat operatorlari** — savat yaratişda va uning sahifasida tanlanadi. Dökonlar ular örtasida özi bölinadi. Batafsil — [Hammasi qanday işlaydi](/help/scenario).

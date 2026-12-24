@@ -163,7 +163,8 @@ export function createReviewHandlers(ctx: MockContext, baskets: BasketsState): R
     listReviewRows: async (taskId, filter) => {
       await ctx.pause();
       const target = market(taskId, user("review.view"));
-      return target.rows.filter((row) => {
+      // Как ответ сервера — новые объекты: иначе кэш запросов не заметил бы изменения строк.
+      return structuredClone(target.rows).filter((row) => {
         if (filter === "warnings") return row.warnings.length > 0;
         if (filter === "not_checked")
           return ["entered", "actual", "attention"].includes(row.status);

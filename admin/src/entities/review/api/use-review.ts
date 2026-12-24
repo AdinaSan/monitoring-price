@@ -1,10 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   adminApi,
   type AcceptRowRequest,
   type ReturnRowRequest,
+  type ReviewRow,
   type ReviewRowFilter,
 } from "@/shared/api";
+import { wasCorrected } from "../model/row-correction";
 
 export const reviewKeys = {
   all: ["review"] as const,
@@ -50,6 +52,28 @@ export function useRowHistory(rowId: string | null) {
     queryFn: () => adminApi.getRowHistory(rowId ?? ""),
     enabled: rowId !== null,
   });
+}
+
+/** Решение по строке не меняется, пока у неё та же версия: перечитывать его незачем. */
+const correctionKey = (row: Pick<ReviewRow, "id" | "version">) =>
+  ["review-correction", row.id, row.version] as const;
+
+/**
+ * Какие из принятых строк приняли с исправленной ценой. В самой строке этого нет, поэтому берём из
+ * истории — по одному запросу на версию строки.
+ */
+export function useRowCorrections(
+  rows: readonly Pick<ReviewRow, "id" | "version" | "status">[],
+): ReadonlySet<string> {
+  const accepted = rows.filter((row) => row.status === "office_checked");
+  const results = useQueries({
+    queries: accepted.map((row) => ({
+      queryKey: correctionKey(row),
+      queryFn: async () => wasCorrected((await adminApi.getRowHistory(row.id)).items),
+      staleTime: Infinity,
+    })),
+  });
+  return new Set(accepted.filter((_, index) => results[index]?.data).map((row) => row.id));
 }
 
 /** После любого действия — перечитать маркеты, строки и историю (статусы и версии меняются вместе). */

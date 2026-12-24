@@ -43,8 +43,8 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 /** Профиль оператора. */
 export const operatorPath = (id: string): string => `${ROUTES.operators}/${id}`;
 
-/** Параметры адреса «Проверки»: сбор и маркет (задание), чтобы ссылка открывала нужный маркет. */
-export const REVIEW_PARAM = { wave: "wave", market: "market" } as const;
+/** Параметры адреса «Проверки»: сбор, маркет (задание) и шаг, чтобы ссылка открывала нужное место. */
+export const REVIEW_PARAM = { wave: "wave", market: "market", step: "step" } as const;
 
 /** Адрес «Проверки» с открытым сбором и, если задан, маркетом (заданием) в нём. */
 export function reviewPath(waveId: string, taskId?: string): string {

@@ -17,3 +17,6 @@ export { HeadingHint } from "./HeadingHint";
 export { InfoHint } from "./InfoHint";
 export { TermHint, type HintTerm } from "./TermHint";
 export { TurnoverHint } from "./TurnoverHint";
+export { StepBar, type StepBarItem } from "./steps/StepBar";
+export { StepSummary, type StepSummaryItem } from "./steps/StepSummary";
+export { StepFooter } from "./steps/StepFooter";

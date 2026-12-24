@@ -34,19 +34,25 @@ At the top of the [dashboard](/) is what needs doing today: the «Waiting for re
 
 ## Review a store
 
-1. Open [Review](/review) and pick the collection in the list at the top right — it is named «basket · dates». On the left the stores are grouped by whose move it is: «Waiting for review», «Waiting for approval», «With operators», «Done». On a computer the first store that needs work opens by itself. On a phone you see the list first; «All stores» takes you back to it.
-2. Click «Accept without remarks (N)». Every row the operator marked that has no remark is accepted in one action.
-3. Look through the «Need attention» section. Each card says why the system flagged the row and shows the competitor price, the previous price and our price, the price tag photo and the operator's comment. Choose an action:
-   - «The price is right» — the row is accepted;
-   - «Fix the price» — enter the right price and click «Save», the row is accepted with it;
+Open [Review](/review) and pick the collection in the list at the top right — it is named «basket · dates». On the left the stores are grouped by whose move it is: «To review», «With the operator», «Done». On a computer the first store that needs work opens by itself. On a phone you see the list first; «All stores» takes you back to it.
+
+A store is reviewed in three steps. The first step with work opens, and you can go to any of them. The «Summary» is always next to the steps: what is resolved and what is left.
+
+1. **Remarks** — only the items where the system noticed an odd price. The card shows the reason, the competitor price, the previous price and our price, and the price tag photo. Choose an action:
+   - «The price is right» — the item is accepted;
+   - «Fix the price» — enter the right price and click «Save»;
    - «Return to the operator» — give a reason and a comment, the operator gets a Telegram message.
-4. When nothing is left, click «Send for approval».
 
-The hint under the buttons always says what is left to do and why the store cannot be sent yet: for example, some rows were returned to the operator or they have not marked every item. Such rows are in the «Returned to the operator» and «Not marked by the operator» sections, the rest are in «Without remarks».
+   A resolved card folds into one line, «Change» opens it again. Returned items say «Waiting for the operator» — you can still move on.
 
-Click a row (on a card — «Details») to see its history and competitors' promotions. There you can also «Accept with correction», «Return for rework» or say «Thank you».
+2. **Without remarks** — «Accept all (N)» accepts the other items at once. «Show items» opens the list: you can look at any item and return it.
+3. **Result** — how many items are accepted, fixed, returned and not marked. The «Send for approval» button is here too. If it is missing, the screen says why.
 
-After a store is sent for approval, its rows cannot be changed. The open collection and store are kept in the page address, so you can send the link to a colleague. If a colleague changes a row at the same time, the system shows the current version.
+**The operator has not marked every item.** The store cannot be sent until they finish. The operator has already finished the collection, so the store is closed for them. To open it again, return any item and ask in the comment to mark the rest. Once the collection is over, items can no longer be marked.
+
+Click an item (on a card — «Details») to see its history and competitors' promotions. There you can also «Accept with correction», «Return for rework» or say «Thank you».
+
+After a store is sent for approval, its prices cannot be changed, and «Next store» opens the next one that needs work. The collection, store and step are kept in the page address, so you can send the link to a colleague. If a colleague changes an item at the same time, the system shows the current version.
 
 ## Price index and widgets
 

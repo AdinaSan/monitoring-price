@@ -34,19 +34,25 @@ Odatda dökonlarni tizim özi taqsimlaydi — superadmin savatda tanlagan operat
 
 ## Dökonni tekşiriş
 
-1. [Tekşiruv](/review)ni oçing va yuqori öngdagi röyxatdan yiğişni tanlang — u «savat · sanalar» deb ataladi. Çapda dökonlar hozir kimning navbati ekaniga qarab bölingan: «Tekşiruvni kutmoqda», «Tasdiqni kutmoqda», «Operatorlarda», «Tayyor». Kompyuterda işi bor birinçi dökon özi oçiladi. Telefonda avval röyxat körinadi, unga qaytiş — «Barça dökonlar».
-2. «Izohsizlarni qabul qiliş (N)» tugmasini bosing. Operator belgilagan, izohi yöq barça qatorlar bitta amalda qabul qilinadi.
-3. «Eʼtibor talab qiladi» bölimini körib çiqing. Kartoçkada tizim qatorni nima uçun belgilagani yozilgan, raqobatçi narxi, oldingi va bizning narx, narx yorliği rasmi va operator izohi körinadi. Amalni tanlang:
-   - «Narx töğri» — qator qabul qilinadi;
-   - «Narxni tuzatiş» — töğri narxni kiritib, «Saqlaş»ni bosing, qator şu narx bilan qabul qilinadi;
+[Tekşiruv](/review)ni oçing va yuqori öngdagi röyxatdan yiğişni tanlang — u «savat · sanalar» deb ataladi. Çapda dökonlar hozir kimning navbati ekaniga qarab bölingan: «Tekşiriş kerak», «Operatorda», «Tayyor». Kompyuterda işi bor birinçi dökon özi oçiladi. Telefonda avval röyxat körinadi, unga qaytiş — «Barça dökonlar».
+
+Dökon uçta qadamda tekşiriladi. Işi bor birinçi qadam oçiladi, istalgan qadamga ötiş mumkin. Yonida doim «Yakun» körinadi: nima hal qilingan va nima qolgan.
+
+1. **Izohlar** — faqat tizim ğalati narx payqagan tovarlar. Kartoçkada sabab, raqobatçi narxi, oldingi va bizning narx, narx yorliği rasmi bor. Amalni tanlang:
+   - «Narx töğri» — tovar qabul qilinadi;
+   - «Narxni tuzatiş» — töğri narxni kiritib, «Saqlaş»ni bosing;
    - «Operatorga qaytariş» — sabab va izohni körsating, operator Telegramʼda xabar oladi.
-4. Heç narsa qolmaganda «Tasdiqlaşga yuboriş»ni bosing.
 
-Tugmalar ostidagi eslatma doim nima qiliş qolganini va dökonni hozirça nega yuborib bölmasligini aytadi: masalan, bir qism qatorlar operatorga qaytarilgan yoki u barça tovarlarni belgilamagan. Bunday qatorlar «Operatorda qayta işlaşda» va «Operator belgilamagan» bölimlarida, qolganlari «Izohsiz» bölimida turadi.
+   Hal qilingan kartoçka bitta qatorga yiğiladi, «Özgartiriş» uni qayta oçadi. Qaytarilgan tovarlarda «Operatorni kutyapmiz» deb yozilgan — bu davom etişga xalaqit bermaydi.
 
-Qatorni bosing (kartoçkada — «Batafsil»), uning tarixi va raqobatçilar aksiyalarini körasiz. Öşa yerda «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» yoki «Rahmat» ham bor.
+2. **Izohsiz** — «Hammasini qabul qiliş (N)» qolgan tovarlarni birdaniga qabul qiladi. «Tovarlarni körsatiş» röyxatni oçadi: istalgan tovarni köriş va qaytariş mumkin.
+3. **Yakun** — neçtasi qabul qilingan, tuzatilgan, qaytarilgan va belgilanmagan. «Tasdiqlaşga yuboriş» tugmasi ham şu yerda. Tugma bölmasa, ekranda sababi yozilgan.
 
-Tasdiqlaşga yuborilgandan keyin qatorlarni özgartirib bölmaydi. Oçiq yiğiş va dökon sahifa manzilida saqlanadi — havolani hamkasbga yuboriş mumkin. Qatorni bir vaqtda hamkasb özgartirsa, tizim joriy versiyani körsatadi.
+**Operator barça tovarlarni belgilamagan.** U tugatmaguniça dökonni yuborib bölmaydi. Operator yiğişni yakunlagan va dökon unda yopilgan. Uni qayta oçiş uçun istalgan tovarni qaytaring va izohda qolganlarini belgilaşni sörang. Yiğiş tugagandan keyin tovarlarni belgilab bölmaydi.
+
+Tovarni bosing (kartoçkada — «Batafsil»), uning tarixi va raqobatçilar aksiyalarini körasiz. Öşa yerda «Tuzatib qabul qiliş», «Qayta işlaşga qaytariş» yoki «Rahmat» ham bor.
+
+Tasdiqlaşga yuborilgandan keyin narxlarni özgartirib bölmaydi, «Keyingi dökon» esa işi bor keyingisini oçadi. Yiğiş, dökon va qadam sahifa manzilida saqlanadi — havolani hamkasbga yuboriş mumkin. Tovarni bir vaqtda hamkasb özgartirsa, tizim joriy versiyani körsatadi.
 
 ## Indekslar va vidjetlar
 

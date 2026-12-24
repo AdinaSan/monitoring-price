@@ -11,7 +11,7 @@ Changes by date — newest first.
 - **Prices and sales in one file** for all baskets — from «Our stores».
 - **Clearer widgets** — «What it’s for» and an example in the catalogue; chosen filters on the dashboard and the reason when there is no data.
 - **The superadmin approves a store in one step** — «Approve the store», even if they reviewed it themselves.
-- **New «Review»** — rows without remarks are accepted with one «Accept without remarks» button. Rows with remarks are shown as cards: the reason, the previous price and our price.
+- **Review in steps** — «Remarks», «Without remarks», «Result». One thing to do and one main button on the screen, with what is left next to it. Items that are not marked fold into one line, and if a store cannot be sent, the screen says why. Details — [Manager](/help/manager).
 - **New «Dashboard»** — three «what to do today» tiles and the progress of running collections. Charts and widgets are in the collapsible «Charts and widgets» section. Links open the right store.
 - **They are now called «collections».** A collection is named by basket and dates («KVI · 28–30 December»). A basket can have several collections, and you can start a new one on any day. The week number remains only in Excel files and reports.
 - **Basket operators** — chosen when you create a basket and on its page. Stores are split between them automatically. Details — [How it all works](/help/scenario).

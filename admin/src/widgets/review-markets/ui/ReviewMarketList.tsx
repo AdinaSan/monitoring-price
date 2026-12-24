@@ -1,103 +1,73 @@
-import { marketStatusLabelKey } from "@pm/i18n";
-import { cn, CountBadge, StatusTag } from "@pm/ui";
+import {
+  appIcons,
+  cn,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  CountBadge,
+  Icon,
+} from "@pm/ui";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MARKET_GROUPS, MARKET_TAG, marketGroup } from "@/entities/review";
+import { marketGroup, marketGroups, type MarketGroup, type ReviewRights } from "@/entities/review";
 import type { ReviewStore } from "@/shared/api";
-import { MetaParts } from "@/shared/ui";
+import { MarketCard } from "./MarketCard";
 
 export interface ReviewMarketListProps {
   stores: readonly ReviewStore[];
+  can: ReviewRights;
   selectedId: string | null;
   onSelect: (taskId: string) => void;
-  className?: string;
-}
-
-function MarketCard({
-  store,
-  selected,
-  onSelect,
-}: {
-  store: ReviewStore;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const { t } = useTranslation();
-  const toReview = marketGroup(store) === "to_review";
-  return (
-    <button
-      type="button"
-      aria-current={selected}
-      onClick={onSelect}
-      className={cn(
-        "flex w-full flex-col items-start gap-1 rounded-card border bg-surface-1 p-3 text-left",
-        "hover:bg-surface-2 focus-visible:focus-ring",
-        selected ? "border-border-strong" : "border-border",
-      )}
-    >
-      <span className="text-body-strong break-words">
-        {store.store.chain_name} · {store.store.name}
-      </span>
-      <span className="text-label text-text-secondary">
-        <MetaParts
-          parts={[
-            store.operator?.full_name ?? t("review_screen.free_market"),
-            t("review_screen.rows_checked", {
-              done: store.rows.office_checked,
-              total: store.rows.total,
-            }),
-          ]}
-        />
-      </span>
-      <span className="flex flex-wrap gap-1">
-        {toReview && store.rows.attention > 0 ? (
-          <StatusTag status="warning">
-            {t("review_screen.tag_remarks", { count: store.rows.attention })}
-          </StatusTag>
-        ) : null}
-        {toReview ? null : (
-          <StatusTag status={MARKET_TAG[store.status]}>
-            {t(marketStatusLabelKey(store.status))}
-          </StatusTag>
-        )}
-      </span>
-    </button>
-  );
 }
 
 /**
- * Маркеты сбора по тому, чей сейчас ход (макет «Проверка», левая колонка): ждут проверки, ждут
- * утверждения, у операторов, готово. Пустые группы не показываются.
+ * Маркеты сбора по тому, чей сейчас ход. Открыты первая непустая группа и группа выбранного маркета,
+ * остальные свёрнуты; пустые не показываются.
  */
-export function ReviewMarketList({
-  stores,
-  selectedId,
-  onSelect,
-  className,
-}: ReviewMarketListProps) {
+export function ReviewMarketList({ stores, can, selectedId, onSelect }: ReviewMarketListProps) {
   const { t } = useTranslation();
+  const [toggled, setToggled] = useState<Partial<Record<MarketGroup, boolean>>>({});
+  const groups = marketGroups(can)
+    .map((group) => ({
+      group,
+      items: stores.filter((store) => marketGroup(store, can) === group),
+    }))
+    .filter(({ items }) => items.length > 0);
   return (
-    <nav className={cn("flex flex-col gap-4", className)} aria-label={t("review_screen.markets")}>
-      {MARKET_GROUPS.map((group) => {
-        const items = stores.filter((store) => marketGroup(store) === group);
-        if (items.length === 0) return null;
+    <nav className="flex flex-col gap-2" aria-label={t("review_screen.markets")}>
+      {groups.map(({ group, items }, index) => {
+        const open =
+          toggled[group] ?? (index === 0 || items.some((store) => store.task_id === selectedId));
         return (
-          <section key={group} className="flex flex-col gap-2">
-            <h2 className="flex items-center gap-2 text-body-strong">
-              {t(`review_screen.group_${group}`)}
-              <CountBadge>{items.length}</CountBadge>
+          <Collapsible
+            key={group}
+            open={open}
+            onOpenChange={(next) => setToggled((state) => ({ ...state, [group]: next }))}
+          >
+            <h2>
+              <CollapsibleTrigger className="flex min-h-tap w-full cursor-pointer items-center gap-2 rounded-tag text-left text-body-strong focus-visible:focus-ring">
+                <Icon
+                  icon={appIcons.chevronDown}
+                  className={cn("shrink-0 transition-transform", open && "rotate-180")}
+                />
+                {t(`review_screen.group_${group}`)}
+                <CountBadge>{items.length}</CountBadge>
+              </CollapsibleTrigger>
             </h2>
-            <ul className="flex flex-col gap-2">
-              {items.map((store) => (
-                <li key={store.task_id}>
-                  <MarketCard
-                    store={store}
-                    selected={store.task_id === selectedId}
-                    onSelect={() => onSelect(store.task_id)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
+            <CollapsibleContent>
+              <ul className="flex flex-col gap-2 pb-2">
+                {items.map((store) => (
+                  <li key={store.task_id}>
+                    <MarketCard
+                      store={store}
+                      selected={store.task_id === selectedId}
+                      onSelect={() => onSelect(store.task_id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </CollapsibleContent>
+          </Collapsible>
         );
       })}
     </nav>

@@ -10,10 +10,10 @@ A full run — one basket, one store, four roles — takes about an hour.
 4. Superadmin: a manager and an approver with real email addresses are added.
 5. Manager: the operator is created, the link is sent. The superadmin chose them in «Who checks», clicked «Launch», then «Start collection now» — tasks appeared.
 6. Operator: signed in, took the store, marked «Up to date», entered a new price, an analog, «Out of stock» and a photo, entered two prices very different from the previous or our price, finished.
-7. Manager: in [Review](/review) clicked «Accept without remarks» — rows without remarks were accepted; a card in «Need attention» shows the reason, prices and photo; corrected one row («Fix the price») and returned another («Return to the operator»).
+7. Manager: in [Review](/review), on the «Remarks» step the card shows the reason, prices and photo; corrected one price («Fix the price») and returned another row («Return to the operator») — the cards folded; on «Without remarks» clicked «Accept all»; on «Result» the numbers match, and instead of the button it says the operator is fixing a row.
 8. Operator: got the notification and fixed the row.
-9. Manager: accepted the fix («Accept without remarks» or «The price is right») and clicked «Send for approval»; rows no longer change after that.
-10. Approver: opened the store from «Waiting for approval» and clicked «Approve»; the manager who reviewed it could not approve it.
+9. Manager: accepted the fix («Accept all» or «The price is right») and on «Result» clicked «Send for approval»; rows no longer change after that.
+10. Approver: opened the store from «Waiting for approval» and clicked «Approve the store»; the manager who reviewed it could not approve it.
 11. Office: the «Approved only» export contains the store; prices and photos match.
 12. Approver: on the [Price index](/indexes) screen the competitor has an official PI, and «N of M found» matches what was collected.
 13. Manager or approver: on the [dashboard](/) the tiles and «Collections now» lead to the right store or collection; opened «Charts and widgets» → «Customize» → added a widget, changed its size and order, removed it, «Reset»; after a reload the section stayed open.

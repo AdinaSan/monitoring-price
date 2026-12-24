@@ -35,11 +35,15 @@ const K_TASK = 61;
 const K_REVIEW_PHOTO = 74;
 const K_ROW = 62;
 const K_STORE = 64;
+/** Запас номеров строк на маркет: id строк разных маркетов не пересекаются. */
+const ROWS_PER_MARKET = 1000;
 const TASHKENT = MOCK_REGIONS[0]?.id ?? "";
 const SAMARKAND = MOCK_REGIONS[1]?.id ?? "";
 
 /** SKU мока: место в справочнике (с 1), прошлая и текущая цена (null — не отмечено), статус, предупреждения. */
-const ROWS: readonly [number, number | null, number | null, ReviewRowStatus, boolean][] = [
+type RowSpec = readonly [number, number | null, number | null, ReviewRowStatus, boolean];
+
+const ROWS: readonly RowSpec[] = [
   [1, 14_500, 14_900, "entered", false],
   [2, 12_000, 12_000, "actual", false],
   [3, 18_900, 32_900, "attention", true],
@@ -52,14 +56,37 @@ const ROWS: readonly [number, number | null, number | null, ReviewRowStatus, boo
   [22, 21_900, 23_400, "rework", false],
 ];
 
-/** Маркеты: магазин, сеть, регион, статус, передан ли на утверждение, все ли SKU отмечены (Q-51). */
-const MARKETS: readonly [string, string, string, ReviewMarketStatus, boolean, boolean][] = [
-  ["Юнусабад", "Сеть Б", TASHKENT, "collected", false, false],
-  ["Чиланзар", "Makro", TASHKENT, "rework", false, false],
-  ["Сергели", "Havas", TASHKENT, "collected", true, true],
-  ["Мирзо-Улугбек", "Korzinka Go", TASHKENT, "in_progress", false, false],
-  ["Самарканд центр", "Makro", SAMARKAND, "approved", true, true],
-  ["Сиаб", "Сеть Б", SAMARKAND, "collected", false, true],
+/** Недособранный большой маркет: 101 товар, из них 1 с замечанием, 22 без замечаний, 78 не отмечены. */
+const UNFINISHED_TOTAL = 101;
+const UNFINISHED_CLEAN = 22;
+const SKU_PLACES = 60;
+const BASE_PRICE = 9_000;
+const PRICE_STEP = 300;
+const UNFINISHED_ROWS: readonly RowSpec[] = Array.from({ length: UNFINISHED_TOTAL }, (_, index) => {
+  const place = (index % SKU_PLACES) + 1;
+  const previous = BASE_PRICE + index * PRICE_STEP;
+  if (index === 0) return [place, previous, previous * 2, "attention", true];
+  return index <= UNFINISHED_CLEAN
+    ? [place, previous, previous + PRICE_STEP, "entered", false]
+    : [place, previous, null, "not_marked", false];
+});
+
+/**
+ * Что со строками маркета: `partial` — один SKU не отмечен, `complete` — отмечены все (Q-51),
+ * `checked` — офис уже принял все строки, `unfinished` — сбор завершён с 78 неотмеченными.
+ */
+type RowsPlan = "partial" | "complete" | "checked" | "unfinished";
+
+/** Маркеты: магазин, сеть, регион, статус, передан ли на утверждение, строки. */
+const MARKETS: readonly [string, string, string, ReviewMarketStatus, boolean, RowsPlan][] = [
+  ["Юнусабад", "Сеть Б", TASHKENT, "collected", false, "partial"],
+  ["Чиланзар", "Makro", TASHKENT, "rework", false, "partial"],
+  ["Сергели", "Havas", TASHKENT, "collected", true, "checked"],
+  ["Мирзо-Улугбек", "Korzinka Go", TASHKENT, "in_progress", false, "partial"],
+  ["Самарканд центр", "Makro", SAMARKAND, "approved", true, "checked"],
+  ["Сиаб", "Сеть Б", SAMARKAND, "collected", false, "complete"],
+  ["Алмазар", "Makro", TASHKENT, "collected", false, "unfinished"],
+  ["Яшнабад", "Havas", TASHKENT, "collected", false, "checked"],
 ];
 
 /** Насколько наша цена в моке выше прошлой цены конкурента. */
@@ -84,16 +111,19 @@ function seedPhoto(
   price: number | null,
 ): ReviewRow["photos"][number] {
   const uri = photoDataUri(market + index, price);
-  return { id: seedId(K_REVIEW_PHOTO, market * 100 + index), url: uri, thumb_url: uri };
+  return { id: seedId(K_REVIEW_PHOTO, market * ROWS_PER_MARKET + index), url: uri, thumb_url: uri };
 }
 
-function row(market: number, index: number, statusOverride?: ReviewRowStatus): ReviewRow {
-  const [place, previous, price, status, warning] = ROWS[index] ??
-    ROWS[0] ?? [1, null, null, "not_marked", false];
+function row(
+  market: number,
+  index: number,
+  [place, previous, price, status, warning]: RowSpec,
+  statusOverride?: ReviewRowStatus,
+): ReviewRow {
   const finalStatus = statusOverride ?? status;
   const marked = finalStatus !== "not_marked";
   return {
-    id: seedId(K_ROW, market * 100 + index),
+    id: seedId(K_ROW, market * ROWS_PER_MARKET + index),
     version: 2,
     status: finalStatus,
     sku: {
@@ -130,15 +160,15 @@ function row(market: number, index: number, statusOverride?: ReviewRowStatus): R
 
 /** Маркеты волны для проверки: строятся при первом обращении к волне. */
 export function seedReviewMarkets(waveId: string, waveIndex: number): MockReviewMarket[] {
-  return MARKETS.map(([store, chain, regionId, status, sent, complete], n) => {
+  return MARKETS.map(([store, chain, regionId, status, sent, plan], n) => {
     const market = waveIndex * 10 + n;
-    const approved = status === "approved";
-    const rows = ROWS.map((_, index) => {
-      if (approved || sent) return row(market, index, "office_checked");
-      if (complete && index === UNMARKED_INDEX) return row(market, index, "actual");
-      if (status !== "rework" && ROWS[index]?.[3] === "rework")
-        return row(market, index, "entered");
-      return row(market, index);
+    const rows = (plan === "unfinished" ? UNFINISHED_ROWS : ROWS).map((spec, index) => {
+      if (plan === "unfinished") return row(market, index, spec);
+      if (plan === "checked") return row(market, index, spec, "office_checked");
+      if (plan === "complete" && index === UNMARKED_INDEX)
+        return row(market, index, spec, "actual");
+      if (status !== "rework" && spec[3] === "rework") return row(market, index, spec, "entered");
+      return row(market, index, spec);
     });
     return {
       taskId: seedId(K_TASK, market),
@@ -154,7 +184,7 @@ export function seedReviewMarkets(waveId: string, waveIndex: number): MockReview
       collectedAt: status === "in_progress" ? null : MOCK_NOW_ISO,
       sentAt: sent ? MOCK_NOW_ISO : null,
       sentBy: sent ? { id: MOCK_REVIEWER_ID, full_name: "Малика Турсунова" } : null,
-      approvedAt: approved ? MOCK_NOW_ISO : null,
+      approvedAt: status === "approved" ? MOCK_NOW_ISO : null,
       reviewerIds: new Set(sent ? [MOCK_REVIEWER_ID] : []),
       rows,
       history: new Map(),

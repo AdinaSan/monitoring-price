@@ -67,14 +67,13 @@ Yiğiş boşlanişidan oldin tekşiring:
 
 ## 4-qadam. Narxlarni tekşiriş
 
-[Tekşiruv](/review) → yiğiş → «Tekşiruvni kutmoqda» guruhidagi dökon. Şu tartibda bajaring:
+[Tekşiruv](/review) → yiğiş → «Tekşiriş kerak» guruhidagi dökon. Keyin uçta qadam:
 
-1. «Izohsizlarni qabul qiliş (N)»ni bosing — izohsiz qatorlar birdaniga qabul qilinadi.
-2. «Eʼtibor talab qiladi» bölimidagi kartoçkalarni körib çiqing: sabab, narxlar va narx yorliği rasmi. Narx töğri — «Narx töğri». Xato rasmda körinadi — «Narxni tuzatiş». Tuşunarsiz — izoh bilan «Operatorga qaytariş»: operatorga xabar boradi.
-3. Tugmalar ostidagi eslatmani öqing: unda yana nima qolgani yozilgan.
-4. Hammasi tekşirildi — «Tasdiqlaşga yuboriş».
+1. **Izohlar** — sabab, narxlar va narx yorliği rasmi. Narx töğri — «Narx töğri». Xato rasmda körinadi — «Narxni tuzatiş». Tuşunarsiz — izoh bilan «Operatorga qaytariş»: operatorga xabar boradi.
+2. **Izohsiz** — «Hammasini qabul qiliş (N)».
+3. **Yakun** — «Tasdiqlaşga yuboriş». Tugma bölmasa, nima xalaqit berayotgani yozilgan.
 
-Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bosadi. Bu boşqa odam bölişi kerak: qatorlarni tekşirgan odam tasdiqlamaydi.
+Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Dökonni tasdiqlaş»ni bosadi. Bu boşqa odam bölişi kerak: qatorlarni tekşirgan odam tasdiqlamaydi. Superadmin özi, yubormasdan tasdiqlaydi.
 
 ## 5-qadam. Natijani köriş
 
@@ -90,6 +89,6 @@ Tasdiqlovçi «Tasdiqni kutmoqda» guruhidagi dökonni oçib «Tasdiqlaş»ni bo
 | Yiğişga vaqt yetmayapti           | Savat sahifasi → «Savat yiğişlari» → joriy yiğişda «Muddatni özgartiriş»                                                    |
 | Savat özgardi, yiğişda esa eskisi | Özgarişlar keyingi yiğişdan amal qiladi, joriy yiğiş avvalgidek yakunlanadi                                                 |
 | Operator dökonni körmayapti       | U savatda tanlanmagan va dökonga biriktirilmagan yoki dökon hududi unga qöşilmagan                                          |
-| «Tasdiqlaşga yuboriş» tugmasi yöq | Eslatmada nima qolgani yozilgan: izohli, qayta işlaşdagi yoki belgilanmagan qatorlar                                        |
+| «Tasdiqlaşga yuboriş» tugmasi yöq | Sababi «Yakun» qadamida yozilgan: izohlar, operatordagi yoki belgilanmagan tovarlar qolgan                                  |
 | PI böş                            | Yiğiş hali tasdiqlanmagan — «Qoralama»ni yoqing                                                                             |
 | PIda tovarlar savatdagidan kam    | Raqobatçida topilmaganlar hisoblanmaydi. Yonida neçta topilgani yozilgan                                                    |

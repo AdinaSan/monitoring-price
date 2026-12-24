@@ -67,14 +67,13 @@ Open the [dashboard](/):
 
 ## Step 4. Review prices
 
-[Review](/review) → collection → a store from «Waiting for review». Go in this order:
+[Review](/review) → collection → a store from «To review». Then three steps:
 
-1. Click «Accept without remarks (N)» — all rows without remarks are accepted at once.
-2. Look through the cards in «Need attention»: the reason, the prices and the price tag photo. The price is right — «The price is right». A typo is visible on the photo — «Fix the price». Unclear — «Return to the operator» with a comment: the operator gets a message.
-3. Read the hint under the buttons: it says what is still left.
-4. Everything is reviewed — «Send for approval».
+1. **Remarks** — the reason, the prices and the price tag photo. The price is right — «The price is right». A typo is visible on the photo — «Fix the price». Unclear — «Return to the operator» with a comment: the operator gets a message.
+2. **Without remarks** — «Accept all (N)».
+3. **Result** — «Send for approval». If there is no button, it says what is in the way.
 
-The approver opens the store from «Waiting for approval» and clicks «Approve». It must be another person: whoever reviewed the rows does not approve them.
+The approver opens the store from «Waiting for approval» and clicks «Approve the store». It must be another person: whoever reviewed the rows does not approve them. The superadmin approves without sending it first.
 
 ## Step 5. See the result
 
@@ -90,6 +89,6 @@ The approver opens the store from «Waiting for approval» and clicks «Approve�
 | Not enough time to collect                            | Basket page → «Basket collections» → «Change the end date» of the running collection                             |
 | The basket changed but the collection has the old one | Changes apply from the next collection, the current one is finished as it was                                    |
 | The operator does not see a store                     | They are not chosen in the basket or pinned to the store, or the store region is not added to them               |
-| There is no «Send for approval» button                | The hint under the buttons says what is left: rows with remarks, in rework or not marked                         |
+| There is no «Send for approval» button                | The «Result» step says why: remarks, items with the operator or not marked items are left                        |
 | PI is empty                                           | The collection is not approved yet — turn on «Draft»                                                             |
 | PI has fewer products than the basket                 | Products not found at the competitor are not counted. See «N of M found» next to it                              |
