@@ -2,6 +2,11 @@
 
 Changes by date — newest first.
 
+## 25 December 2026
+
+- **Simpler «Operators»** — the list shows what each operator is doing now; for someone who has not joined the bot yet, the link can be reissued right from the row; «Access» is under «Filters».
+- **Operator profile in tabs** — «Markets», «Statistics», «Access». Phone, region and last sign-in are in the header. Markets of the running collections are one list, with «Assign a free market» and «Remove» right there. Details — [Manager](/help/manager).
+
 ## 24 December 2026
 
 - **A new basket takes four steps**: «What», «Where», «Who», «When». No code to enter, and an unfinished basket can be saved as a draft. The basket page is laid out the same way. Details — [Superadmin](/help/superadmin).

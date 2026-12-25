@@ -1,9 +1,16 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import {
   adminApi,
   type PutStoreAssignmentRequest,
   type StoreAssignmentChange,
   type TaskAssignment,
+  type Wave,
   type WaveTask,
   type WaveTasksQuery,
 } from "@/shared/api";
@@ -28,7 +35,7 @@ export function useOperatorStoreAssignments(operatorId: string) {
   });
 }
 
-/** Активные волны — для разовых назначений (`GET /admin/waves?status=active`). */
+/** Идущие сборы — для разовых назначений (`GET /admin/waves?status=active`). */
 export function useActiveWaves() {
   return useQuery({
     queryKey: assignmentKeys.activeWaves(),
@@ -36,35 +43,56 @@ export function useActiveWaves() {
   });
 }
 
-/** Задания волны с фильтрами (`GET /admin/waves/{id}/tasks`). */
-export function useWaveTasks(waveId: string, query: WaveTasksQuery) {
-  return useQuery({
-    queryKey: assignmentKeys.waveTasks(waveId, query),
-    queryFn: () => adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
-  });
+/** Задание вместе со сбором, в котором оно стоит: в профиле оператора сборы идут одним списком. */
+export interface CollectionTask {
+  wave: Wave;
+  task: WaveTask;
+}
+
+function tasksOf(
+  waves: readonly Wave[],
+  queries: readonly WaveTasksQuery[],
+  keep: (task: WaveTask) => boolean,
+) {
+  const pairs = waves.flatMap((wave) => queries.map((query) => ({ wave, query })));
+  return {
+    queries: pairs.map(({ wave, query }) => ({
+      queryKey: assignmentKeys.waveTasks(wave.id, query),
+      queryFn: () =>
+        adminApi.listWaveTasks(wave.id, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
+    })),
+    combine: (results: readonly UseQueryResult<{ items: WaveTask[] }>[]) => ({
+      items: results.flatMap((result, index): CollectionTask[] => {
+        const wave = pairs[index]?.wave;
+        if (wave === undefined || result.data === undefined) return [];
+        return result.data.items.filter(keep).map((task) => ({ wave, task }));
+      }),
+      isLoaded: results.every((result) => result.isSuccess),
+      error: results.find((result) => result.error !== null)?.error ?? null,
+      refetch: () => {
+        for (const result of results) void result.refetch();
+      },
+    }),
+  };
+}
+
+/** Маркеты оператора во всех идущих сборах (`GET /admin/waves/{id}/tasks?operator_id=`): запрос на сбор. */
+export function useOperatorCollectionTasks(waves: readonly Wave[], operatorId: string) {
+  return useQueries(tasksOf(waves, [{ operator_id: operatorId }], () => true));
 }
 
 /** Какие свободные маркеты можно отдать оператору: начатые — после ушедшего в архив, цены сохранены. */
 const ASSIGNABLE_STATUSES: readonly WaveTask["status"][] = ["not_started", "in_progress", "rework"];
 
-/** Свободные не собранные задания волны в регионах оператора: по запросу на регион. */
-export function useFreeWaveTasks(waveId: string, regionIds: readonly string[]) {
-  return useQueries({
-    queries: regionIds.map((regionId) => {
-      const query = { region_id: regionId, unassigned: "true" } as const;
-      return {
-        queryKey: assignmentKeys.waveTasks(waveId, query),
-        queryFn: () =>
-          adminApi.listWaveTasks(waveId, { ...query, page_size: ASSIGNMENTS_PAGE_SIZE }),
-      };
-    }),
-    combine: (results) => ({
-      items: results
-        .flatMap((result) => result.data?.items ?? [])
-        .filter((task) => ASSIGNABLE_STATUSES.includes(task.status)),
-      isLoaded: results.every((result) => result.isSuccess),
-    }),
-  });
+/** Свободные не собранные маркеты идущих сборов в регионах оператора: запрос на сбор и регион. */
+export function useFreeCollectionTasks(waves: readonly Wave[], regionIds: readonly string[]) {
+  return useQueries(
+    tasksOf(
+      waves,
+      regionIds.map((regionId) => ({ region_id: regionId, unassigned: "true" as const })),
+      (task) => ASSIGNABLE_STATUSES.includes(task.status),
+    ),
+  );
 }
 
 function useRefreshAssignments() {

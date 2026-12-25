@@ -7,6 +7,7 @@ export {
   useOperatorStoreAssignments,
   usePutStoreAssignment,
   useUnassignTask,
-  useFreeWaveTasks,
-  useWaveTasks,
+  useFreeCollectionTasks,
+  useOperatorCollectionTasks,
+  type CollectionTask,
 } from "./api/use-assignments";

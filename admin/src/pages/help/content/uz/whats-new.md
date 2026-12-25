@@ -2,6 +2,11 @@
 
 Tizimdagi özgarişlar sanalar böyiça — avval yangilari.
 
+## 2026-yil 25-dekabr
+
+- **«Operatorlar» soddaroq** — röyxatda operator hozir nima qilayotgani körinadi, botga hali ulanmaganiga havolani satrning özidan qayta beriş mumkin; «Ruxsat» — «Filtrlar»da.
+- **Operator profili bölimlarga ajratildi** — «Dökonlar», «Statistika», «Ruxsat». Telefon, hudud va oxirgi kiriş — sarlavhada. Joriy yiğişlardagi dökonlar — bitta röyxatda: «Böş dökonni biriktiriş» va «Olib taşlaş» ham öşa yerda. Batafsil — [Menejer](/help/manager).
+
 ## 2026-yil 24-dekabr
 
 - **Yangi savat — törtta qadamda**: «Nima», «Qayerda», «Kim», «Qaçon». Kod kiritiş şart emas, tugallanmagan savatni qoralama qilib saqlaş mumkin. Savat sahifasi ham şunday tuzilgan. Batafsil — [Superadmin](/help/superadmin).

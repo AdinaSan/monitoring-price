@@ -17,15 +17,17 @@ const SHAHZOD = "Шахзод Рахимов";
 const ARCHIVED = "Жасур Эргашев";
 
 describe("OperatorsList: список и фильтры", () => {
-  it("показывает активных и приглашённых таблицей с тегом доступа; запрос — вкладка «Активные»", async () => {
+  it("таблица: у подключённого — что он делает сейчас, у остальных — тег доступа; запрос — вкладка «Активные»", async () => {
     await signIn("r.saidov");
     const list = spyOnOperatorList();
     renderOperators();
     const row = (await screen.findByText(AZIZ)).closest("tr");
-    expect(row).toHaveTextContent(i18n.t("operator_access.linked"));
+    expect(row).toHaveTextContent(i18n.t("operators.status_offline"));
+    expect(row).not.toHaveTextContent(i18n.t("operator_access.linked"));
     expect(screen.getByText(SHAHZOD).closest("tr")).toHaveTextContent(
       i18n.t("operator_access.awaiting_activation"),
     );
+    expect(screen.queryByRole("columnheader", { name: "Язык" })).toBeNull();
     expect(screen.queryByText(ARCHIVED)).toBeNull();
     expect(list).toHaveBeenCalledWith({ page: 1, page_size: 20, status: "invited,active" });
   });
@@ -111,7 +113,47 @@ describe("OperatorsList: список и фильтры", () => {
     const card = (await screen.findByText(AZIZ)).closest("li");
     expect(card).not.toBeNull();
     expect(screen.queryByRole("table")).toBeNull();
-    expect(card).toHaveTextContent(i18n.t("operator_access.linked"));
+    expect(card).toHaveTextContent(i18n.t("operators.status_offline"));
+  });
+
+  it("«Доступ» спрятан в «Фильтры»; выбранное видно меткой и снимается одним нажатием", async () => {
+    await signIn("r.saidov");
+    const list = spyOnOperatorList();
+    renderOperators();
+    const user = userEvent.setup();
+    await screen.findByText(AZIZ);
+    expect(screen.queryByRole("combobox", { name: /Доступ/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: i18n.t("filters.open") }));
+    await user.click(
+      screen.getByRole("combobox", { name: new RegExp(i18n.t("operators.filter_access")) }),
+    );
+    await user.click(
+      await screen.findByRole("option", { name: i18n.t("operator_access.awaiting_activation") }),
+    );
+    await waitFor(() =>
+      expect(list).toHaveBeenLastCalledWith(
+        expect.objectContaining({ access: "awaiting_activation" }),
+      ),
+    );
+    expect(await screen.findByText(SHAHZOD)).toBeInTheDocument();
+    const chips = screen.getByRole("list", { name: i18n.t("filters.active") });
+    await user.click(within(chips).getByRole("button"));
+    await waitFor(() => expect(list.mock.lastCall?.[0]).not.toHaveProperty("access"));
+  });
+
+  it("тому, кто ещё не подключился, новую ссылку выдают прямо из строки", async () => {
+    await signIn("r.saidov");
+    renderOperators();
+    const user = userEvent.setup();
+    const row = (await screen.findByText(SHAHZOD)).closest("tr");
+    if (!row) throw new Error("нет строки оператора");
+    await user.click(within(row).getByRole("button", { name: i18n.t("operators.action_reissue") }));
+    expect(await screen.findByRole("alertdialog")).toBeVisible();
+    const aziz = screen.getByText(AZIZ).closest("tr");
+    if (!aziz) throw new Error("нет строки оператора");
+    expect(
+      within(aziz).queryByRole("button", { name: i18n.t("operators.action_reissue") }),
+    ).toBeNull();
   });
 });
 

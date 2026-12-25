@@ -34,7 +34,7 @@ export interface CollectionRef {
   ends_at: string;
 }
 
-const LABEL_SEPARATOR = " · ";
+export const LABEL_SEPARATOR = " · ";
 
 /** «KVI · 28–30 дек». */
 export function collectionLabel(wave: Omit<CollectionRef, "id">, locale: Locale): string {

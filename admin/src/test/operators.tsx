@@ -40,9 +40,9 @@ export function renderOperators(path = "/operators") {
 /** Id оператора «Азиз Каримов» (сид мока): привязан, регион — Ташкент. */
 export const AZIZ_ID = "0194a1b2-7c3d-7e8f-9a0b-000900000100";
 
-/** Рисует профиль оператора внутри закрытой зоны, как на странице `/operators/:id`. */
-export function renderOperatorProfile(id = AZIZ_ID) {
-  return renderRoutes(routes, `/operators/${id}`);
+/** Рисует профиль оператора внутри закрытой зоны, как на странице `/operators/:id`; `tab` — открытая вкладка. */
+export function renderOperatorProfile(id = AZIZ_ID, tab?: "stats" | "access") {
+  return renderRoutes(routes, `/operators/${id}${tab ? `?tab=${tab}` : ""}`);
 }
 
 /** Шпион за запросами списка операторов текущего тестового адаптера. */

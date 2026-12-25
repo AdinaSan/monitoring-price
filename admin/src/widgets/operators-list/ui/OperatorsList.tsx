@@ -22,8 +22,8 @@ interface PendingAction {
 }
 
 /**
- * «Операторы» (Operators): вкладки по статусу, поиск, фильтр «Доступ», регион из шапки; таблица или карточки,
- * постраничный вывод. Приглашение — по ссылке («Копировать» / «Поделиться», SMS нет, Q-12).
+ * «Операторы» (Operators): вкладки по статусу и поиск на виду, «Доступ» — в «Фильтрах», регион из шапки;
+ * таблица или карточки, постраничный вывод. Приглашение — по ссылке («Копировать» / «Поделиться», SMS нет, Q-12).
  * `embedded` — вкладкой в «Настройки → Роли», без заголовка страницы.
  * Состояния: скелет, «никого нет» / «ничего не найдено», ошибка с повтором (403 — «Нет прав»).
  */
@@ -100,7 +100,7 @@ export function OperatorsList({ embedded = false }: { embedded?: boolean }) {
           </Button>
         ) : null}
       </div>
-      <OperatorFilters values={filters} onChange={update} />
+      <OperatorFilters values={filters} onChange={update} onReset={reset} />
       {body}
       <CreateOperatorDialog open={creating} onOpenChange={setCreating} onCreated={setIssued} />
       {editing ? <EditOperatorDialog operator={editing} onClose={() => setEditing(null)} /> : null}

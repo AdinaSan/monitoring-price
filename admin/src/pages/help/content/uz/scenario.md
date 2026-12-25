@@ -24,8 +24,8 @@ Birinçi usuldan boşlang: savatda operatorlarni tanlang — dökonlar özi böl
 | Usul                      | Qaçon kerak                                            | Qayerda                                                                                           |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | **Savat operatorlari**    | Odatiy holat: savatni şu odamlar yiğadi                | [Savat](/settings/baskets) → «Kim tekşiradi» → «Özgartiriş»                                       |
-| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Doimiy dökonlar» → «Dökonni biriktiriş»                                       |
-| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Yiğiş uçun bir martalik biriktiriş» → «Yiğişga biriktiriş»                    |
+| **Dökonni biriktiriş**    | Operator bu dökonga har doim boradi                    | Operator profili → «Dökonlar» → «Doimiy dökonlar» → «Dökonni biriktiriş»                          |
+| **Yiğişga biriktiriş**    | Bir martalik almaştiriş: kasallik, taʼtil, yangi dökon | Operator profili → «Dökonlar» → «Yiğişdagi dökonlar» → «Böş dökonni biriktiriş»                   |
 | **Operator özi tanlaydi** | Dökonlar köp, biriktirişni istamaysiz                  | [Parametrlar](/settings/parameters) → «Operatorlar özlariga tayinlanmagan dökonlarni oliş mumkin» |
 
 Operatorlar bir neçta bölsa, dökon kimga beriladi:

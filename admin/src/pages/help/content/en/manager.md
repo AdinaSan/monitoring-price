@@ -26,7 +26,7 @@ An operator cannot be deleted for good: the price history depends on them. Use t
 
 Step by step — in [How it all works](/help/scenario).
 
-Usually the system hands out stores itself, between the operators the superadmin chose in the basket. For exceptions: «Operator profile» → «Assign a market» (every new collection) or «Assign to the collection» (once).
+Usually the system hands out stores itself, between the operators the superadmin chose in the basket. For exceptions: «Operator profile» → «Markets» tab: «Permanent markets» → «Assign a market» (every new collection) or «Markets in collection» → «Assign a free market» (once).
 
 ## Follow the collection
 
